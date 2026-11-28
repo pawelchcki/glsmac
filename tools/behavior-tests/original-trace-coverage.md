@@ -1426,6 +1426,15 @@ in the HUD and reopened editor after OK.
 [Classic Scenario Editor numeric contract](ui/classic-scenario-values.md) ·
 [Original observations](ui/observations/smac-gog-classic-scenario-values.json)
 
+The classic bulk Workshop upgrade records 30 checkpoints. A normal build
+and original Hurry create a second Scout Patrol. The Workshop quote scales
+from 30 for one Scout to 60 for two. Declining preserves the two units, and
+confirming charges exactly 60. The stack shows three Laser Squads. The city
+shows a new Laser Squad project with an empty waiting queue, and the reopened
+Workshop independently displays three active and zero in production.
+[Classic bulk upgrade contract](ui/classic-workshop-bulk-upgrade.md) ·
+[Original observations](ui/observations/smac-gog-classic-workshop-bulk-upgrade.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
