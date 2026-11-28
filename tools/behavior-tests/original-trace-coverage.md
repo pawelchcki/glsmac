@@ -1647,6 +1647,15 @@ map are measured.
 [Classic special scenario rules contract](ui/classic-scenario-rules.md) ·
 [Original observations](ui/observations/smac-gog-classic-scenario-rules.json)
 
+Two original sea-level cases record nine all-player checkpoints and seven
+native events. A declared schedule progresses to the original trigger. Sea
+level changes from zero to one and exactly three of 1,600 native tile records
+switch to Ocean Shelf. The selected lowland's readback changes from Elev: 10m
+and Endangered to Depth: 37m. The original Chief Planetologist alert and OK
+are measured. The working-city readback changes assignment without growth.
+[Original sea-level turn contract](state_trace/sea-level-turn-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-sea-level-turn.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

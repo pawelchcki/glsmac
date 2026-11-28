@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-original-sea-level-below-threshold",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "seeded-first-city-scheduled-sea-change",
+          "profile": "sea-level-turn-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid-with-three-declared-lowland-contours",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "lowland_tiles": [
+            [
+              20,
+              66
+            ],
+            [
+              21,
+              67
+            ],
+            [
+              20,
+              68
+            ]
+          ],
+          "test_contour": 60,
+          "initial_progress": 18,
+          "schedule": {
+            "step": 1,
+            "threshold": 20,
+            "pending": 1
+          }
+        },
+        "actions": [
+          {
+            "id": "held",
+            "kind": "start-and-hold"
+          },
+          {
+            "id": "prepared",
+            "kind": "stage-schedule"
+          },
+          {
+            "id": "end-turn",
+            "kind": "end-turn"
+          },
+          {
+            "id": "selected-lowland",
+            "kind": "select-original-lowland-tile"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "held",
+            "after_action": "held"
+          },
+          {
+            "id": "prepared",
+            "after_action": "prepared"
+          },
+          {
+            "id": "settled-map",
+            "after_action": "end-turn"
+          },
+          {
+            "id": "selected-lowland",
+            "after_action": "selected-lowland"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gaian-original-sea-level-rising-sea",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "seeded-first-city-scheduled-sea-change",
+          "profile": "sea-level-turn-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid-with-three-declared-lowland-contours",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "lowland_tiles": [
+            [
+              20,
+              66
+            ],
+            [
+              21,
+              67
+            ],
+            [
+              20,
+              68
+            ]
+          ],
+          "test_contour": 60,
+          "initial_progress": 19,
+          "schedule": {
+            "step": 1,
+            "threshold": 20,
+            "pending": 1
+          }
+        },
+        "actions": [
+          {
+            "id": "held",
+            "kind": "start-and-hold"
+          },
+          {
+            "id": "prepared",
+            "kind": "stage-schedule"
+          },
+          {
+            "id": "end-turn",
+            "kind": "end-turn"
+          },
+          {
+            "id": "acknowledge",
+            "kind": "acknowledge-sea-rise-warning"
+          },
+          {
+            "id": "selected-lowland",
+            "kind": "select-original-lowland-tile"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "held",
+            "after_action": "held"
+          },
+          {
+            "id": "prepared",
+            "after_action": "prepared"
+          },
+          {
+            "id": "sea-rise-warning",
+            "after_action": "end-turn"
+          },
+          {
+            "id": "settled-map",
+            "after_action": "acknowledge"
+          },
+          {
+            "id": "selected-lowland",
+            "after_action": "selected-lowland"
+          }
+        ]
+      }
+    }
+  ]
+}

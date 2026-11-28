@@ -116,7 +116,8 @@ jobs:
           test_ecology_compute_reference test_classic_scenario_technology
           test_workshop_research_auto_prune_off test_ecology_positive_reference
           test_classic_scenario_file test_classic_scenario_create_unit
-          test_workshop_tooltips test_classic_scenario_rules -v
+          test_workshop_tooltips test_classic_scenario_rules
+          test_sea_level_turn_reference -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v
