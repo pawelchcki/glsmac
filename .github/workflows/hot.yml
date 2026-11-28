@@ -82,7 +82,8 @@ jobs:
           test_first_city_governor_modes test_ai_city_growth_reference
           test_probe_research_data_reference test_workshop_built_retirement
           test_ai_facility_production_reference test_datalinks_crossrefs
-          test_workshop_queued_retirement test_resign_locations -v
+          test_workshop_queued_retirement test_resign_locations
+          test_ai_facility_completion_reference -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v

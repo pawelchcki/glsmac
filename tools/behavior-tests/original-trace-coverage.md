@@ -1049,6 +1049,16 @@ controls and measures the native modal flag. The guarded world is stable.
 [Resignation and score contract](ui/resign-locations.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-resign-locations.json)
 
+A separate University AI facility trace follows an ordinary original turn
+from a declared near-complete Recycling Tanks project. It records five
+all-player checkpoints and nine native events. University Base at `(12,8)`
+adds three minerals to the staged 35, spends 36, installs Recycling Tanks and
+selects Colony Pod with two minerals remaining. Nutrient, mineral and energy
+intake each increase by one. The natural opening and staged mineral write
+are measured separately.
+[AI facility completion contract](state_trace/ai-facility-completion-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-facility-completion.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
