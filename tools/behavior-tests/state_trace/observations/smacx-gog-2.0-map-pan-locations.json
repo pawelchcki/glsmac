@@ -1,0 +1,691 @@
+{
+  "captured_at": "2026-11-28T14:31:32.884511+00:00",
+  "observations": [
+    {
+      "case_sha256": "c51c4006545f7b416fbe0c9aee670fe3f7ef6a383425b873eb50f0ff01454d5e",
+      "id": "gaian-first-city-map-pan",
+      "output": {
+        "checkpoints": [
+          {
+            "after_action": "first-city",
+            "id": "first-city",
+            "state": {
+              "bases": [
+                {
+                  "id": "base:player:1:19:67:0",
+                  "owner": "player:1",
+                  "population": 1,
+                  "tile_offset_bytes": 59356,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "id": "base:player:2:1:3:0",
+                  "owner": "player:2",
+                  "population": 1,
+                  "tile_offset_bytes": 2640,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "id": "base:player:3:12:8:0",
+                  "owner": "player:3",
+                  "population": 1,
+                  "tile_offset_bytes": 7304,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "id": "base:player:4:37:53:0",
+                  "owner": "player:4",
+                  "population": 1,
+                  "tile_offset_bytes": 47432,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "id": "base:player:5:32:20:0",
+                  "owner": "player:5",
+                  "population": 1,
+                  "tile_offset_bytes": 18304,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "id": "base:player:6:9:13:0",
+                  "owner": "player:6",
+                  "population": 1,
+                  "tile_offset_bytes": 11616,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "id": "base:player:7:14:60:0",
+                  "owner": "player:7",
+                  "population": 1,
+                  "tile_offset_bytes": 53108,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "faction": "GAIANS",
+                  "id": "player:1"
+                },
+                {
+                  "faction": "HIVE",
+                  "id": "player:2"
+                },
+                {
+                  "faction": "UNIV",
+                  "id": "player:3"
+                },
+                {
+                  "faction": "MORGAN",
+                  "id": "player:4"
+                },
+                {
+                  "faction": "SPARTANS",
+                  "id": "player:5"
+                },
+                {
+                  "faction": "BELIEVE",
+                  "id": "player:6"
+                },
+                {
+                  "faction": "PEACE",
+                  "id": "player:7"
+                }
+              ],
+              "rendered_map": {
+                "elements": [
+                  {
+                    "bounds": [
+                      488,
+                      331,
+                      569,
+                      342
+                    ],
+                    "entity_id": "base:player:1:19:67:0",
+                    "kind": "base-name-glyphs",
+                    "text": "GAIA'S LANDING",
+                    "tile_offset_bytes": 59356,
+                    "tile_xy": [
+                      19,
+                      67
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      519,
+                      273,
+                      532,
+                      300
+                    ],
+                    "entity_id": "unit:player:1:scout-patrol:19:67:0",
+                    "kind": "scout-highlight-pixels",
+                    "tile_offset_bytes": 59356,
+                    "tile_xy": [
+                      19,
+                      67
+                    ]
+                  }
+                ],
+                "native_camera": {
+                  "pixel_origin_xy": [
+                    0,
+                    0
+                  ],
+                  "pixels_per_half_tile_xy": [
+                    48,
+                    24
+                  ],
+                  "pixels_per_tile_xy": [
+                    96,
+                    48
+                  ],
+                  "target_tile_xy": [
+                    19,
+                    67
+                  ],
+                  "top_left_tile_xy": [
+                    8,
+                    54
+                  ],
+                  "zoom_factor": 0
+                },
+                "pixel_space": "viewport-pixels-top-left",
+                "viewport_size": [
+                  1024,
+                  768
+                ]
+              },
+              "turn": 1,
+              "units": [
+                {
+                  "id": "unit:player:1:scout-patrol:19:67:0",
+                  "owner": "player:1",
+                  "prototype": "scout-patrol",
+                  "tile_offset_bytes": 59356,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "id": "unit:player:2:scout-patrol:1:3:0",
+                  "owner": "player:2",
+                  "prototype": "scout-patrol",
+                  "tile_offset_bytes": 2640,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "id": "unit:player:3:scout-patrol:12:8:0",
+                  "owner": "player:3",
+                  "prototype": "scout-patrol",
+                  "tile_offset_bytes": 7304,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "id": "unit:player:4:scout-patrol:37:53:0",
+                  "owner": "player:4",
+                  "prototype": "scout-patrol",
+                  "tile_offset_bytes": 47432,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "id": "unit:player:5:scout-rover:32:20:0",
+                  "owner": "player:5",
+                  "prototype": "scout-rover",
+                  "tile_offset_bytes": 18304,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "id": "unit:player:6:scout-patrol:9:13:0",
+                  "owner": "player:6",
+                  "prototype": "scout-patrol",
+                  "tile_offset_bytes": 11616,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "id": "unit:player:7:scout-patrol:14:60:0",
+                  "owner": "player:7",
+                  "prototype": "scout-patrol",
+                  "tile_offset_bytes": 53108,
+                  "x": 14,
+                  "y": 60
+                }
+              ]
+            }
+          },
+          {
+            "after_action": "pan-east",
+            "id": "pan-east",
+            "state": {
+              "bases": [
+                {
+                  "id": "base:player:1:19:67:0",
+                  "owner": "player:1",
+                  "population": 1,
+                  "tile_offset_bytes": 59356,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "id": "base:player:2:1:3:0",
+                  "owner": "player:2",
+                  "population": 1,
+                  "tile_offset_bytes": 2640,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "id": "base:player:3:12:8:0",
+                  "owner": "player:3",
+                  "population": 1,
+                  "tile_offset_bytes": 7304,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "id": "base:player:4:37:53:0",
+                  "owner": "player:4",
+                  "population": 1,
+                  "tile_offset_bytes": 47432,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "id": "base:player:5:32:20:0",
+                  "owner": "player:5",
+                  "population": 1,
+                  "tile_offset_bytes": 18304,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "id": "base:player:6:9:13:0",
+                  "owner": "player:6",
+                  "population": 1,
+                  "tile_offset_bytes": 11616,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "id": "base:player:7:14:60:0",
+                  "owner": "player:7",
+                  "population": 1,
+                  "tile_offset_bytes": 53108,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "faction": "GAIANS",
+                  "id": "player:1"
+                },
+                {
+                  "faction": "HIVE",
+                  "id": "player:2"
+                },
+                {
+                  "faction": "UNIV",
+                  "id": "player:3"
+                },
+                {
+                  "faction": "MORGAN",
+                  "id": "player:4"
+                },
+                {
+                  "faction": "SPARTANS",
+                  "id": "player:5"
+                },
+                {
+                  "faction": "BELIEVE",
+                  "id": "player:6"
+                },
+                {
+                  "faction": "PEACE",
+                  "id": "player:7"
+                }
+              ],
+              "rendered_map": {
+                "elements": [
+                  {
+                    "bounds": [
+                      296,
+                      331,
+                      377,
+                      342
+                    ],
+                    "entity_id": "base:player:1:19:67:0",
+                    "kind": "base-name-glyphs",
+                    "text": "GAIA'S LANDING",
+                    "tile_offset_bytes": 59356,
+                    "tile_xy": [
+                      19,
+                      67
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      327,
+                      273,
+                      340,
+                      300
+                    ],
+                    "entity_id": "unit:player:1:scout-patrol:19:67:0",
+                    "kind": "scout-highlight-pixels",
+                    "tile_offset_bytes": 59356,
+                    "tile_xy": [
+                      19,
+                      67
+                    ]
+                  }
+                ],
+                "native_camera": {
+                  "pixel_origin_xy": [
+                    0,
+                    0
+                  ],
+                  "pixels_per_half_tile_xy": [
+                    48,
+                    24
+                  ],
+                  "pixels_per_tile_xy": [
+                    96,
+                    48
+                  ],
+                  "target_tile_xy": [
+                    23,
+                    67
+                  ],
+                  "top_left_tile_xy": [
+                    12,
+                    54
+                  ],
+                  "zoom_factor": 0
+                },
+                "pixel_space": "viewport-pixels-top-left",
+                "viewport_size": [
+                  1024,
+                  768
+                ]
+              },
+              "turn": 1,
+              "units": [
+                {
+                  "id": "unit:player:1:scout-patrol:19:67:0",
+                  "owner": "player:1",
+                  "prototype": "scout-patrol",
+                  "tile_offset_bytes": 59356,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "id": "unit:player:2:scout-patrol:1:3:0",
+                  "owner": "player:2",
+                  "prototype": "scout-patrol",
+                  "tile_offset_bytes": 2640,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "id": "unit:player:3:scout-patrol:12:8:0",
+                  "owner": "player:3",
+                  "prototype": "scout-patrol",
+                  "tile_offset_bytes": 7304,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "id": "unit:player:4:scout-patrol:37:53:0",
+                  "owner": "player:4",
+                  "prototype": "scout-patrol",
+                  "tile_offset_bytes": 47432,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "id": "unit:player:5:scout-rover:32:20:0",
+                  "owner": "player:5",
+                  "prototype": "scout-rover",
+                  "tile_offset_bytes": 18304,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "id": "unit:player:6:scout-patrol:9:13:0",
+                  "owner": "player:6",
+                  "prototype": "scout-patrol",
+                  "tile_offset_bytes": 11616,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "id": "unit:player:7:scout-patrol:14:60:0",
+                  "owner": "player:7",
+                  "prototype": "scout-patrol",
+                  "tile_offset_bytes": 53108,
+                  "x": 14,
+                  "y": 60
+                }
+              ]
+            }
+          },
+          {
+            "after_action": "center-selected-cell",
+            "id": "center-selected-cell",
+            "state": {
+              "bases": [
+                {
+                  "id": "base:player:1:19:67:0",
+                  "owner": "player:1",
+                  "population": 1,
+                  "tile_offset_bytes": 59356,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "id": "base:player:2:1:3:0",
+                  "owner": "player:2",
+                  "population": 1,
+                  "tile_offset_bytes": 2640,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "id": "base:player:3:12:8:0",
+                  "owner": "player:3",
+                  "population": 1,
+                  "tile_offset_bytes": 7304,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "id": "base:player:4:37:53:0",
+                  "owner": "player:4",
+                  "population": 1,
+                  "tile_offset_bytes": 47432,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "id": "base:player:5:32:20:0",
+                  "owner": "player:5",
+                  "population": 1,
+                  "tile_offset_bytes": 18304,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "id": "base:player:6:9:13:0",
+                  "owner": "player:6",
+                  "population": 1,
+                  "tile_offset_bytes": 11616,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "id": "base:player:7:14:60:0",
+                  "owner": "player:7",
+                  "population": 1,
+                  "tile_offset_bytes": 53108,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "faction": "GAIANS",
+                  "id": "player:1"
+                },
+                {
+                  "faction": "HIVE",
+                  "id": "player:2"
+                },
+                {
+                  "faction": "UNIV",
+                  "id": "player:3"
+                },
+                {
+                  "faction": "MORGAN",
+                  "id": "player:4"
+                },
+                {
+                  "faction": "SPARTANS",
+                  "id": "player:5"
+                },
+                {
+                  "faction": "BELIEVE",
+                  "id": "player:6"
+                },
+                {
+                  "faction": "PEACE",
+                  "id": "player:7"
+                }
+              ],
+              "rendered_map": {
+                "elements": [
+                  {
+                    "bounds": [
+                      488,
+                      331,
+                      569,
+                      342
+                    ],
+                    "entity_id": "base:player:1:19:67:0",
+                    "kind": "base-name-glyphs",
+                    "text": "GAIA'S LANDING",
+                    "tile_offset_bytes": 59356,
+                    "tile_xy": [
+                      19,
+                      67
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      519,
+                      273,
+                      532,
+                      300
+                    ],
+                    "entity_id": "unit:player:1:scout-patrol:19:67:0",
+                    "kind": "scout-highlight-pixels",
+                    "tile_offset_bytes": 59356,
+                    "tile_xy": [
+                      19,
+                      67
+                    ]
+                  }
+                ],
+                "native_camera": {
+                  "pixel_origin_xy": [
+                    0,
+                    0
+                  ],
+                  "pixels_per_half_tile_xy": [
+                    48,
+                    24
+                  ],
+                  "pixels_per_tile_xy": [
+                    96,
+                    48
+                  ],
+                  "target_tile_xy": [
+                    19,
+                    67
+                  ],
+                  "top_left_tile_xy": [
+                    8,
+                    54
+                  ],
+                  "zoom_factor": 0
+                },
+                "pixel_space": "viewport-pixels-top-left",
+                "viewport_size": [
+                  1024,
+                  768
+                ]
+              },
+              "turn": 1,
+              "units": [
+                {
+                  "id": "unit:player:1:scout-patrol:19:67:0",
+                  "owner": "player:1",
+                  "prototype": "scout-patrol",
+                  "tile_offset_bytes": 59356,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "id": "unit:player:2:scout-patrol:1:3:0",
+                  "owner": "player:2",
+                  "prototype": "scout-patrol",
+                  "tile_offset_bytes": 2640,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "id": "unit:player:3:scout-patrol:12:8:0",
+                  "owner": "player:3",
+                  "prototype": "scout-patrol",
+                  "tile_offset_bytes": 7304,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "id": "unit:player:4:scout-patrol:37:53:0",
+                  "owner": "player:4",
+                  "prototype": "scout-patrol",
+                  "tile_offset_bytes": 47432,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "id": "unit:player:5:scout-rover:32:20:0",
+                  "owner": "player:5",
+                  "prototype": "scout-rover",
+                  "tile_offset_bytes": 18304,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "id": "unit:player:6:scout-patrol:9:13:0",
+                  "owner": "player:6",
+                  "prototype": "scout-patrol",
+                  "tile_offset_bytes": 11616,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "id": "unit:player:7:scout-patrol:14:60:0",
+                  "owner": "player:7",
+                  "prototype": "scout-patrol",
+                  "tile_offset_bytes": 53108,
+                  "x": 14,
+                  "y": 60
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "0a64355f9565f6f7d585b0702b8ab10ab2c9456eb5fb4ef2c27a4da0a0302420",
+    "adapter_version": 1,
+    "algorithm": "game.state_trace.v1",
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "rendered-map-pan-v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "map_sha256": "b561f828c7bb1108cb02732d2e9ffcfcc9e920f93e48356dcca7ec85e37c7628",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "24432958ea7177c22b3766512cc7cc3e3674b7094e36de296d67ac90337cbd19",
+  "version": 1
+}

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "design-workshop-nested-weapon-and-strip-locations",
+      "algorithm": "ui.workshop_nested_locations.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "reference_rng_seed": 1
+        },
+        "actions": ["open", "open-weapon-picker", "choose-hand-weapons", "close"]
+      }
+    }
+  ]
+}

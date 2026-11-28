@@ -1,0 +1,1285 @@
+{
+  "captured_at": "2026-11-28T14:25:45.962184+00:00",
+  "observations": [
+    {
+      "case_sha256": "db0da3167f763ccd76f79f7c58b6559e807a7cfe15e217f6b771a4eab3b0fd6e",
+      "id": "first-city-save-load-locations",
+      "output": {
+        "checkpoints": [
+          {
+            "checkpoint": "save-dialog",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    331,
+                    154,
+                    693,
+                    555
+                  ],
+                  "id": "dialog",
+                  "label": "SAVE",
+                  "measurement": "painted-composite-difference",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    354,
+                    154,
+                    670,
+                    544
+                  ],
+                  "id": "visible-outline",
+                  "label": "Visible outline",
+                  "measurement": "contiguous-visible-frame",
+                  "parent": "dialog",
+                  "role": "frame"
+                },
+                {
+                  "bounds": [
+                    357,
+                    158,
+                    667,
+                    182
+                  ],
+                  "id": "title-panel",
+                  "label": "Title panel",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    495,
+                    164,
+                    528,
+                    175
+                  ],
+                  "id": "caption",
+                  "label": "SAVE",
+                  "measurement": "glyph-pixels",
+                  "parent": "title-panel",
+                  "role": "caption"
+                },
+                {
+                  "bounds": [
+                    359,
+                    186,
+                    664,
+                    223
+                  ],
+                  "id": "visible-file-entries",
+                  "label": "Visible file entries",
+                  "measurement": "visible-row-union",
+                  "parent": "visible-outline",
+                  "role": "list"
+                },
+                {
+                  "bounds": [
+                    359,
+                    186,
+                    664,
+                    202
+                  ],
+                  "id": "entry-parent",
+                  "label": "..",
+                  "measurement": "painted-highlight",
+                  "parent": "visible-file-entries",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    364,
+                    188,
+                    379,
+                    201
+                  ],
+                  "id": "entry-parent-icon",
+                  "label": ".. icon",
+                  "measurement": "painted-icon",
+                  "parent": "entry-parent",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    385,
+                    198,
+                    389,
+                    199
+                  ],
+                  "id": "entry-parent-label",
+                  "label": "..",
+                  "measurement": "glyph-pixels",
+                  "parent": "entry-parent",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    359,
+                    186,
+                    664,
+                    202
+                  ],
+                  "id": "file-row-highlight",
+                  "label": "..",
+                  "measurement": "painted-highlight",
+                  "parent": "entry-parent",
+                  "role": "selection-highlight",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    364,
+                    210,
+                    407,
+                    223
+                  ],
+                  "id": "entry-auto",
+                  "label": "AUTO",
+                  "measurement": "visible-content-union",
+                  "parent": "visible-file-entries",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    364,
+                    210,
+                    379,
+                    223
+                  ],
+                  "id": "entry-auto-icon",
+                  "label": "AUTO icon",
+                  "measurement": "painted-icon",
+                  "parent": "entry-auto",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    385,
+                    212,
+                    407,
+                    221
+                  ],
+                  "id": "entry-auto-label",
+                  "label": "AUTO",
+                  "measurement": "glyph-pixels",
+                  "parent": "entry-auto",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    362,
+                    476,
+                    662,
+                    496
+                  ],
+                  "id": "filename",
+                  "label": "Filename",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "textbox"
+                },
+                {
+                  "bounds": [
+                    366,
+                    479,
+                    543,
+                    493
+                  ],
+                  "id": "filename-selection",
+                  "label": "Filename selection",
+                  "measurement": "painted-highlight",
+                  "parent": "filename",
+                  "role": "text-selection",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    367,
+                    482,
+                    542,
+                    492
+                  ],
+                  "id": "filename-ink",
+                  "label": "Default Gaian filename",
+                  "measurement": "glyph-pixels",
+                  "parent": "filename",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    364,
+                    502,
+                    510,
+                    522
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    427,
+                    508,
+                    446,
+                    518
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    513,
+                    502,
+                    660,
+                    522
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    558,
+                    508,
+                    613,
+                    518
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "save_present": false,
+            "screen": "save"
+          },
+          {
+            "checkpoint": "reopened-save",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    331,
+                    154,
+                    693,
+                    555
+                  ],
+                  "id": "dialog",
+                  "label": "SAVE",
+                  "measurement": "painted-composite-difference",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    354,
+                    154,
+                    670,
+                    544
+                  ],
+                  "id": "visible-outline",
+                  "label": "Visible outline",
+                  "measurement": "contiguous-visible-frame",
+                  "parent": "dialog",
+                  "role": "frame"
+                },
+                {
+                  "bounds": [
+                    357,
+                    158,
+                    667,
+                    182
+                  ],
+                  "id": "title-panel",
+                  "label": "Title panel",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    495,
+                    164,
+                    528,
+                    175
+                  ],
+                  "id": "caption",
+                  "label": "SAVE",
+                  "measurement": "glyph-pixels",
+                  "parent": "title-panel",
+                  "role": "caption"
+                },
+                {
+                  "bounds": [
+                    359,
+                    186,
+                    664,
+                    223
+                  ],
+                  "id": "visible-file-entries",
+                  "label": "Visible file entries",
+                  "measurement": "visible-row-union",
+                  "parent": "visible-outline",
+                  "role": "list"
+                },
+                {
+                  "bounds": [
+                    359,
+                    186,
+                    664,
+                    202
+                  ],
+                  "id": "entry-parent",
+                  "label": "..",
+                  "measurement": "painted-highlight",
+                  "parent": "visible-file-entries",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    364,
+                    188,
+                    379,
+                    201
+                  ],
+                  "id": "entry-parent-icon",
+                  "label": ".. icon",
+                  "measurement": "painted-icon",
+                  "parent": "entry-parent",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    385,
+                    198,
+                    389,
+                    199
+                  ],
+                  "id": "entry-parent-label",
+                  "label": "..",
+                  "measurement": "glyph-pixels",
+                  "parent": "entry-parent",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    359,
+                    186,
+                    664,
+                    202
+                  ],
+                  "id": "file-row-highlight",
+                  "label": "..",
+                  "measurement": "painted-highlight",
+                  "parent": "entry-parent",
+                  "role": "selection-highlight",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    364,
+                    210,
+                    407,
+                    223
+                  ],
+                  "id": "entry-auto",
+                  "label": "AUTO",
+                  "measurement": "visible-content-union",
+                  "parent": "visible-file-entries",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    364,
+                    210,
+                    379,
+                    223
+                  ],
+                  "id": "entry-auto-icon",
+                  "label": "AUTO icon",
+                  "measurement": "painted-icon",
+                  "parent": "entry-auto",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    385,
+                    212,
+                    407,
+                    221
+                  ],
+                  "id": "entry-auto-label",
+                  "label": "AUTO",
+                  "measurement": "glyph-pixels",
+                  "parent": "entry-auto",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    362,
+                    476,
+                    662,
+                    496
+                  ],
+                  "id": "filename",
+                  "label": "Filename",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "textbox"
+                },
+                {
+                  "bounds": [
+                    366,
+                    479,
+                    543,
+                    493
+                  ],
+                  "id": "filename-selection",
+                  "label": "Filename selection",
+                  "measurement": "painted-highlight",
+                  "parent": "filename",
+                  "role": "text-selection",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    367,
+                    482,
+                    542,
+                    492
+                  ],
+                  "id": "filename-ink",
+                  "label": "Default Gaian filename",
+                  "measurement": "glyph-pixels",
+                  "parent": "filename",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    364,
+                    502,
+                    510,
+                    522
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    427,
+                    508,
+                    446,
+                    518
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    513,
+                    502,
+                    660,
+                    522
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    558,
+                    508,
+                    613,
+                    518
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "save_present": false,
+            "screen": "save"
+          },
+          {
+            "checkpoint": "named-save",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    331,
+                    154,
+                    693,
+                    555
+                  ],
+                  "id": "dialog",
+                  "label": "SAVE",
+                  "measurement": "painted-composite-difference",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    354,
+                    154,
+                    670,
+                    544
+                  ],
+                  "id": "visible-outline",
+                  "label": "Visible outline",
+                  "measurement": "contiguous-visible-frame",
+                  "parent": "dialog",
+                  "role": "frame"
+                },
+                {
+                  "bounds": [
+                    357,
+                    158,
+                    667,
+                    182
+                  ],
+                  "id": "title-panel",
+                  "label": "Title panel",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    495,
+                    164,
+                    528,
+                    175
+                  ],
+                  "id": "caption",
+                  "label": "SAVE",
+                  "measurement": "glyph-pixels",
+                  "parent": "title-panel",
+                  "role": "caption"
+                },
+                {
+                  "bounds": [
+                    359,
+                    186,
+                    664,
+                    223
+                  ],
+                  "id": "visible-file-entries",
+                  "label": "Visible file entries",
+                  "measurement": "visible-row-union",
+                  "parent": "visible-outline",
+                  "role": "list"
+                },
+                {
+                  "bounds": [
+                    359,
+                    186,
+                    664,
+                    202
+                  ],
+                  "id": "entry-parent",
+                  "label": "..",
+                  "measurement": "painted-highlight",
+                  "parent": "visible-file-entries",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    364,
+                    188,
+                    379,
+                    201
+                  ],
+                  "id": "entry-parent-icon",
+                  "label": ".. icon",
+                  "measurement": "painted-icon",
+                  "parent": "entry-parent",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    385,
+                    198,
+                    389,
+                    199
+                  ],
+                  "id": "entry-parent-label",
+                  "label": "..",
+                  "measurement": "glyph-pixels",
+                  "parent": "entry-parent",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    359,
+                    186,
+                    664,
+                    202
+                  ],
+                  "id": "file-row-highlight",
+                  "label": "..",
+                  "measurement": "painted-highlight",
+                  "parent": "entry-parent",
+                  "role": "selection-highlight",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    364,
+                    210,
+                    407,
+                    223
+                  ],
+                  "id": "entry-auto",
+                  "label": "AUTO",
+                  "measurement": "visible-content-union",
+                  "parent": "visible-file-entries",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    364,
+                    210,
+                    379,
+                    223
+                  ],
+                  "id": "entry-auto-icon",
+                  "label": "AUTO icon",
+                  "measurement": "painted-icon",
+                  "parent": "entry-auto",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    385,
+                    212,
+                    407,
+                    221
+                  ],
+                  "id": "entry-auto-label",
+                  "label": "AUTO",
+                  "measurement": "glyph-pixels",
+                  "parent": "entry-auto",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    362,
+                    476,
+                    662,
+                    496
+                  ],
+                  "id": "filename",
+                  "label": "Filename",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "textbox"
+                },
+                {
+                  "bounds": [
+                    366,
+                    482,
+                    431,
+                    491
+                  ],
+                  "id": "filename-ink",
+                  "label": "TRACE.SAV",
+                  "measurement": "glyph-pixels",
+                  "parent": "filename",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    364,
+                    502,
+                    510,
+                    522
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    427,
+                    508,
+                    446,
+                    518
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    513,
+                    502,
+                    660,
+                    522
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    558,
+                    508,
+                    613,
+                    518
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "save_present": false,
+            "screen": "save"
+          },
+          {
+            "checkpoint": "load-dialog",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    331,
+                    154,
+                    693,
+                    555
+                  ],
+                  "id": "dialog",
+                  "label": "LOAD",
+                  "measurement": "painted-composite-difference",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    354,
+                    154,
+                    670,
+                    544
+                  ],
+                  "id": "visible-outline",
+                  "label": "Visible outline",
+                  "measurement": "contiguous-visible-frame",
+                  "parent": "dialog",
+                  "role": "frame"
+                },
+                {
+                  "bounds": [
+                    357,
+                    158,
+                    667,
+                    182
+                  ],
+                  "id": "title-panel",
+                  "label": "Title panel",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    495,
+                    164,
+                    528,
+                    175
+                  ],
+                  "id": "caption",
+                  "label": "LOAD",
+                  "measurement": "glyph-pixels",
+                  "parent": "title-panel",
+                  "role": "caption"
+                },
+                {
+                  "bounds": [
+                    359,
+                    188,
+                    664,
+                    246
+                  ],
+                  "id": "visible-file-entries",
+                  "label": "Visible file entries",
+                  "measurement": "visible-row-union",
+                  "parent": "visible-outline",
+                  "role": "list"
+                },
+                {
+                  "bounds": [
+                    364,
+                    188,
+                    389,
+                    201
+                  ],
+                  "id": "entry-parent",
+                  "label": "..",
+                  "measurement": "visible-content-union",
+                  "parent": "visible-file-entries",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    364,
+                    188,
+                    379,
+                    201
+                  ],
+                  "id": "entry-parent-icon",
+                  "label": ".. icon",
+                  "measurement": "painted-icon",
+                  "parent": "entry-parent",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    385,
+                    198,
+                    389,
+                    199
+                  ],
+                  "id": "entry-parent-label",
+                  "label": "..",
+                  "measurement": "glyph-pixels",
+                  "parent": "entry-parent",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    364,
+                    210,
+                    407,
+                    223
+                  ],
+                  "id": "entry-auto",
+                  "label": "AUTO",
+                  "measurement": "visible-content-union",
+                  "parent": "visible-file-entries",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    364,
+                    210,
+                    379,
+                    223
+                  ],
+                  "id": "entry-auto-icon",
+                  "label": "AUTO icon",
+                  "measurement": "painted-icon",
+                  "parent": "entry-auto",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    385,
+                    212,
+                    407,
+                    221
+                  ],
+                  "id": "entry-auto-label",
+                  "label": "AUTO",
+                  "measurement": "glyph-pixels",
+                  "parent": "entry-auto",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    359,
+                    230,
+                    664,
+                    246
+                  ],
+                  "id": "entry-file",
+                  "label": "TRACE.SAV",
+                  "measurement": "painted-highlight",
+                  "parent": "visible-file-entries",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    364,
+                    232,
+                    379,
+                    245
+                  ],
+                  "id": "entry-file-icon",
+                  "label": "TRACE.SAV icon",
+                  "measurement": "painted-icon",
+                  "parent": "entry-file",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    384,
+                    234,
+                    449,
+                    243
+                  ],
+                  "id": "entry-file-label",
+                  "label": "TRACE.SAV",
+                  "measurement": "glyph-pixels",
+                  "parent": "entry-file",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    359,
+                    230,
+                    664,
+                    246
+                  ],
+                  "id": "file-row-highlight",
+                  "label": "TRACE.SAV",
+                  "measurement": "painted-highlight",
+                  "parent": "entry-file",
+                  "role": "selection-highlight",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    362,
+                    476,
+                    662,
+                    496
+                  ],
+                  "id": "filename",
+                  "label": "Filename",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "textbox"
+                },
+                {
+                  "bounds": [
+                    366,
+                    479,
+                    434,
+                    493
+                  ],
+                  "id": "filename-selection",
+                  "label": "Filename selection",
+                  "measurement": "painted-highlight",
+                  "parent": "filename",
+                  "role": "text-selection",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    366,
+                    482,
+                    431,
+                    491
+                  ],
+                  "id": "filename-ink",
+                  "label": "TRACE.SAV",
+                  "measurement": "glyph-pixels",
+                  "parent": "filename",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    364,
+                    502,
+                    510,
+                    522
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    427,
+                    508,
+                    446,
+                    518
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    513,
+                    502,
+                    660,
+                    522
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    558,
+                    508,
+                    613,
+                    518
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "save_present": true,
+            "screen": "load"
+          },
+          {
+            "checkpoint": "load-summary",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    172,
+                    255,
+                    851,
+                    555
+                  ],
+                  "id": "dialog",
+                  "label": "DIFFICULTY LEVEL: CITIZEN",
+                  "measurement": "painted-composite-difference",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    195,
+                    255,
+                    828,
+                    531
+                  ],
+                  "id": "visible-outline",
+                  "label": "Visible outline",
+                  "measurement": "contiguous-visible-frame",
+                  "parent": "dialog",
+                  "role": "frame"
+                },
+                {
+                  "bounds": [
+                    199,
+                    259,
+                    824,
+                    283
+                  ],
+                  "id": "title-panel",
+                  "label": "Title panel",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    414,
+                    266,
+                    602,
+                    276
+                  ],
+                  "id": "caption",
+                  "label": "DIFFICULTY LEVEL: CITIZEN",
+                  "measurement": "glyph-pixels",
+                  "parent": "title-panel",
+                  "role": "caption"
+                },
+                {
+                  "bounds": [
+                    200,
+                    287,
+                    331,
+                    444
+                  ],
+                  "id": "portrait",
+                  "label": "Leader portrait",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    336,
+                    287,
+                    824,
+                    336
+                  ],
+                  "id": "summary-info",
+                  "label": "Loaded game details",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    489,
+                    293,
+                    672,
+                    308
+                  ],
+                  "id": "leader-and-faction",
+                  "label": "LADY DEIRDRE OF THE GAIANS",
+                  "measurement": "glyph-pixels",
+                  "parent": "summary-info",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    517,
+                    313,
+                    640,
+                    325
+                  ],
+                  "id": "mission-year",
+                  "label": "MISSION YEAR 2101",
+                  "measurement": "glyph-pixels",
+                  "parent": "summary-info",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    206,
+                    459,
+                    508,
+                    479
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    347,
+                    463,
+                    366,
+                    475
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    514,
+                    459,
+                    816,
+                    479
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    637,
+                    463,
+                    694,
+                    475
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "save_present": true,
+            "screen": "load-summary"
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "86de4090cc8ec7f4540711e776b7d7d10da1f49eb08a2338e52114a022c57581",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.save_load_locations.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "0ef3e03c603684235e2303411fc3253ed4c166028123c37fabfc69cbe0389c3b",
+  "version": 1
+}

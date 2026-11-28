@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "name": "Original Base Operations panes, controls, and selected production row",
+  "cases": [
+    {
+      "id": "gaian-first-city-base-operations-locations",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "natural-startup",
+          "profile": "base-operations-locations-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1
+        },
+        "actions": [
+          {
+            "id": "first-city-map",
+            "kind": "snapshot"
+          },
+          {
+            "id": "menu",
+            "kind": "click",
+            "args": {
+              "xy": [
+                60,
+                540
+              ]
+            }
+          },
+          {
+            "id": "headquarters",
+            "kind": "click",
+            "args": {
+              "xy": [
+                25,
+                376
+              ]
+            }
+          },
+          {
+            "id": "report-open",
+            "kind": "click",
+            "args": {
+              "xy": [
+                280,
+                570
+              ]
+            }
+          },
+          {
+            "id": "production-row-selected",
+            "kind": "click",
+            "args": {
+              "xy": [
+                300,
+                75
+              ]
+            }
+          },
+          {
+            "id": "report-closed",
+            "kind": "keyboard",
+            "args": {
+              "key": "Escape"
+            }
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "first-city-map",
+            "after_action": "first-city-map"
+          },
+          {
+            "id": "report-open",
+            "after_action": "report-open"
+          },
+          {
+            "id": "production-row-selected",
+            "after_action": "production-row-selected"
+          },
+          {
+            "id": "report-closed",
+            "after_action": "report-closed"
+          }
+        ]
+      }
+    }
+  ]
+}

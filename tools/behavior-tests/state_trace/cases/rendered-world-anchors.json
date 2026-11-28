@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "Original painted city label and Scout-to-cell locations",
+  "cases": [
+    {
+      "id": "gaian-first-city-scout-one-cell-east",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "natural-startup",
+          "profile": "rendered-world-anchors-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1
+        },
+        "actions": [
+          {"id": "first-city", "kind": "snapshot"},
+          {"id": "scout-one-cell-east", "kind": "move-scout-east"}
+        ]
+      }
+    }
+  ]
+}

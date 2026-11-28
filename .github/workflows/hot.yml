@@ -54,7 +54,13 @@ jobs:
           test_workshop_production_trace test_workshop_upgrade_trace
           test_ai_difficulty_reference test_diplomacy_live_reference
           test_hotseat_first_round_reference test_multiplayer_locations_reference
-          test_workshop_geometry_reference test_world_locations_reference -v
+          test_workshop_geometry_reference test_world_locations_reference
+          test_workshop_quote_locations test_workshop_nested_locations
+          test_rendered_world_reference test_map_zoom_reference test_save_load_locations
+          test_live_scout_combat_reference test_map_pan_reference test_audio_visual_locations
+          test_classic_menu_locations test_map_hud_locations test_preferences_widget_tree
+          test_map_pick_reference test_workshop_component_locations
+          test_base_operations_locations_reference test_workshop_widget_tree -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v

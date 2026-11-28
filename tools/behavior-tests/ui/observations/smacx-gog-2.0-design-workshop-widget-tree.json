@@ -1,0 +1,1206 @@
+{
+  "captured_at": "2026-11-28T14:48:31.449891+00:00",
+  "observations": [
+    {
+      "case_sha256": "98c4da59cbb32e9a4ff4a31a6ad9bc8dfcbcce771630271a3c766554b23f2e34",
+      "id": "original-design-workshop-native-widget-tree",
+      "output": {
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "action": "initial",
+            "modal_state": 0,
+            "painted_button_bounds": {},
+            "widgets": [
+              {
+                "child_count": 9,
+                "id": "workshop",
+                "kind": "design-window",
+                "local_bounds": [
+                  216,
+                  168,
+                  839,
+                  555
+                ],
+                "local_visible": false,
+                "parent": null,
+                "registry_index": null,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  216,
+                  168,
+                  839,
+                  555
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "rename",
+                "kind": "flat-button",
+                "local_bounds": [
+                  135,
+                  347,
+                  240,
+                  367
+                ],
+                "local_visible": false,
+                "parent": "workshop",
+                "registry_index": 0,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  351,
+                  515,
+                  456,
+                  535
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "done",
+                "kind": "flat-button",
+                "local_bounds": [
+                  27,
+                  347,
+                  132,
+                  367
+                ],
+                "local_visible": false,
+                "parent": "workshop",
+                "registry_index": 1,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  243,
+                  515,
+                  348,
+                  535
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "cancel",
+                "kind": "flat-button",
+                "local_bounds": [
+                  459,
+                  347,
+                  564,
+                  367
+                ],
+                "local_visible": false,
+                "parent": "workshop",
+                "registry_index": 2,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  675,
+                  515,
+                  780,
+                  535
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "upgrade",
+                "kind": "flat-button",
+                "local_bounds": [
+                  351,
+                  347,
+                  456,
+                  367
+                ],
+                "local_visible": false,
+                "parent": "workshop",
+                "registry_index": 3,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  567,
+                  515,
+                  672,
+                  535
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "obsolete",
+                "kind": "flat-button",
+                "local_bounds": [
+                  243,
+                  347,
+                  348,
+                  367
+                ],
+                "local_visible": false,
+                "parent": "workshop",
+                "registry_index": 4,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  459,
+                  515,
+                  564,
+                  535
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "workshop/child-5",
+                "kind": "flat-button",
+                "local_bounds": [
+                  351,
+                  321,
+                  456,
+                  341
+                ],
+                "local_visible": false,
+                "parent": "workshop",
+                "registry_index": 5,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  567,
+                  489,
+                  672,
+                  509
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "retire",
+                "kind": "flat-button",
+                "local_bounds": [
+                  459,
+                  321,
+                  564,
+                  341
+                ],
+                "local_visible": false,
+                "parent": "workshop",
+                "registry_index": 6,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  675,
+                  489,
+                  780,
+                  509
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "workshop/child-7",
+                "kind": "flat-button",
+                "local_bounds": [
+                  135,
+                  321,
+                  240,
+                  341
+                ],
+                "local_visible": false,
+                "parent": "workshop",
+                "registry_index": 7,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  351,
+                  489,
+                  456,
+                  509
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "apply",
+                "kind": "flat-button",
+                "local_bounds": [
+                  27,
+                  321,
+                  132,
+                  341
+                ],
+                "local_visible": false,
+                "parent": "workshop",
+                "registry_index": 8,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  243,
+                  489,
+                  348,
+                  509
+                ]
+              }
+            ]
+          },
+          {
+            "action": "open",
+            "modal_state": 1,
+            "painted_button_bounds": {
+              "apply": [
+                243,
+                489,
+                348,
+                509
+              ],
+              "cancel": [
+                675,
+                515,
+                780,
+                535
+              ],
+              "done": [
+                243,
+                515,
+                348,
+                535
+              ],
+              "obsolete": [
+                459,
+                515,
+                564,
+                535
+              ],
+              "rename": [
+                351,
+                515,
+                456,
+                535
+              ],
+              "retire": [
+                675,
+                489,
+                780,
+                509
+              ],
+              "upgrade": [
+                567,
+                515,
+                672,
+                535
+              ]
+            },
+            "widgets": [
+              {
+                "child_count": 9,
+                "id": "workshop",
+                "kind": "design-window",
+                "local_bounds": [
+                  216,
+                  168,
+                  839,
+                  555
+                ],
+                "local_visible": true,
+                "parent": null,
+                "registry_index": null,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  216,
+                  168,
+                  839,
+                  555
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "rename",
+                "kind": "flat-button",
+                "local_bounds": [
+                  135,
+                  347,
+                  240,
+                  367
+                ],
+                "local_visible": true,
+                "parent": "workshop",
+                "registry_index": 0,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  351,
+                  515,
+                  456,
+                  535
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "done",
+                "kind": "flat-button",
+                "local_bounds": [
+                  27,
+                  347,
+                  132,
+                  367
+                ],
+                "local_visible": true,
+                "parent": "workshop",
+                "registry_index": 1,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  243,
+                  515,
+                  348,
+                  535
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "cancel",
+                "kind": "flat-button",
+                "local_bounds": [
+                  459,
+                  347,
+                  564,
+                  367
+                ],
+                "local_visible": true,
+                "parent": "workshop",
+                "registry_index": 2,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  675,
+                  515,
+                  780,
+                  535
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "upgrade",
+                "kind": "flat-button",
+                "local_bounds": [
+                  351,
+                  347,
+                  456,
+                  367
+                ],
+                "local_visible": true,
+                "parent": "workshop",
+                "registry_index": 3,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  567,
+                  515,
+                  672,
+                  535
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "obsolete",
+                "kind": "flat-button",
+                "local_bounds": [
+                  243,
+                  347,
+                  348,
+                  367
+                ],
+                "local_visible": true,
+                "parent": "workshop",
+                "registry_index": 4,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  459,
+                  515,
+                  564,
+                  535
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "workshop/child-5",
+                "kind": "flat-button",
+                "local_bounds": [
+                  351,
+                  321,
+                  456,
+                  341
+                ],
+                "local_visible": false,
+                "parent": "workshop",
+                "registry_index": 5,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  567,
+                  489,
+                  672,
+                  509
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "retire",
+                "kind": "flat-button",
+                "local_bounds": [
+                  459,
+                  321,
+                  564,
+                  341
+                ],
+                "local_visible": true,
+                "parent": "workshop",
+                "registry_index": 6,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  675,
+                  489,
+                  780,
+                  509
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "workshop/child-7",
+                "kind": "flat-button",
+                "local_bounds": [
+                  135,
+                  321,
+                  240,
+                  341
+                ],
+                "local_visible": false,
+                "parent": "workshop",
+                "registry_index": 7,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  351,
+                  489,
+                  456,
+                  509
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "apply",
+                "kind": "flat-button",
+                "local_bounds": [
+                  27,
+                  321,
+                  132,
+                  341
+                ],
+                "local_visible": true,
+                "parent": "workshop",
+                "registry_index": 8,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  243,
+                  489,
+                  348,
+                  509
+                ]
+              }
+            ]
+          },
+          {
+            "action": "close",
+            "modal_state": 0,
+            "painted_button_bounds": {},
+            "widgets": [
+              {
+                "child_count": 9,
+                "id": "workshop",
+                "kind": "design-window",
+                "local_bounds": [
+                  216,
+                  168,
+                  839,
+                  555
+                ],
+                "local_visible": false,
+                "parent": null,
+                "registry_index": null,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  216,
+                  168,
+                  839,
+                  555
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "rename",
+                "kind": "flat-button",
+                "local_bounds": [
+                  135,
+                  347,
+                  240,
+                  367
+                ],
+                "local_visible": false,
+                "parent": "workshop",
+                "registry_index": 0,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  351,
+                  515,
+                  456,
+                  535
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "done",
+                "kind": "flat-button",
+                "local_bounds": [
+                  27,
+                  347,
+                  132,
+                  367
+                ],
+                "local_visible": false,
+                "parent": "workshop",
+                "registry_index": 1,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  243,
+                  515,
+                  348,
+                  535
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "cancel",
+                "kind": "flat-button",
+                "local_bounds": [
+                  459,
+                  347,
+                  564,
+                  367
+                ],
+                "local_visible": false,
+                "parent": "workshop",
+                "registry_index": 2,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  675,
+                  515,
+                  780,
+                  535
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "upgrade",
+                "kind": "flat-button",
+                "local_bounds": [
+                  351,
+                  347,
+                  456,
+                  367
+                ],
+                "local_visible": false,
+                "parent": "workshop",
+                "registry_index": 3,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  567,
+                  515,
+                  672,
+                  535
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "obsolete",
+                "kind": "flat-button",
+                "local_bounds": [
+                  243,
+                  347,
+                  348,
+                  367
+                ],
+                "local_visible": false,
+                "parent": "workshop",
+                "registry_index": 4,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  459,
+                  515,
+                  564,
+                  535
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "workshop/child-5",
+                "kind": "flat-button",
+                "local_bounds": [
+                  351,
+                  321,
+                  456,
+                  341
+                ],
+                "local_visible": false,
+                "parent": "workshop",
+                "registry_index": 5,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  567,
+                  489,
+                  672,
+                  509
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "retire",
+                "kind": "flat-button",
+                "local_bounds": [
+                  459,
+                  321,
+                  564,
+                  341
+                ],
+                "local_visible": false,
+                "parent": "workshop",
+                "registry_index": 6,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  675,
+                  489,
+                  780,
+                  509
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "workshop/child-7",
+                "kind": "flat-button",
+                "local_bounds": [
+                  135,
+                  321,
+                  240,
+                  341
+                ],
+                "local_visible": false,
+                "parent": "workshop",
+                "registry_index": 7,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  351,
+                  489,
+                  456,
+                  509
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "apply",
+                "kind": "flat-button",
+                "local_bounds": [
+                  27,
+                  321,
+                  132,
+                  341
+                ],
+                "local_visible": false,
+                "parent": "workshop",
+                "registry_index": 8,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  243,
+                  489,
+                  348,
+                  509
+                ]
+              }
+            ]
+          },
+          {
+            "action": "reopen",
+            "modal_state": 1,
+            "painted_button_bounds": {
+              "apply": [
+                243,
+                489,
+                348,
+                509
+              ],
+              "cancel": [
+                675,
+                515,
+                780,
+                535
+              ],
+              "done": [
+                243,
+                515,
+                348,
+                535
+              ],
+              "obsolete": [
+                459,
+                515,
+                564,
+                535
+              ],
+              "rename": [
+                351,
+                515,
+                456,
+                535
+              ],
+              "retire": [
+                675,
+                489,
+                780,
+                509
+              ],
+              "upgrade": [
+                567,
+                515,
+                672,
+                535
+              ]
+            },
+            "widgets": [
+              {
+                "child_count": 9,
+                "id": "workshop",
+                "kind": "design-window",
+                "local_bounds": [
+                  216,
+                  168,
+                  839,
+                  555
+                ],
+                "local_visible": true,
+                "parent": null,
+                "registry_index": null,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  216,
+                  168,
+                  839,
+                  555
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "rename",
+                "kind": "flat-button",
+                "local_bounds": [
+                  135,
+                  347,
+                  240,
+                  367
+                ],
+                "local_visible": true,
+                "parent": "workshop",
+                "registry_index": 0,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  351,
+                  515,
+                  456,
+                  535
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "done",
+                "kind": "flat-button",
+                "local_bounds": [
+                  27,
+                  347,
+                  132,
+                  367
+                ],
+                "local_visible": true,
+                "parent": "workshop",
+                "registry_index": 1,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  243,
+                  515,
+                  348,
+                  535
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "cancel",
+                "kind": "flat-button",
+                "local_bounds": [
+                  459,
+                  347,
+                  564,
+                  367
+                ],
+                "local_visible": true,
+                "parent": "workshop",
+                "registry_index": 2,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  675,
+                  515,
+                  780,
+                  535
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "upgrade",
+                "kind": "flat-button",
+                "local_bounds": [
+                  351,
+                  347,
+                  456,
+                  367
+                ],
+                "local_visible": true,
+                "parent": "workshop",
+                "registry_index": 3,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  567,
+                  515,
+                  672,
+                  535
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "obsolete",
+                "kind": "flat-button",
+                "local_bounds": [
+                  243,
+                  347,
+                  348,
+                  367
+                ],
+                "local_visible": true,
+                "parent": "workshop",
+                "registry_index": 4,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  459,
+                  515,
+                  564,
+                  535
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "workshop/child-5",
+                "kind": "flat-button",
+                "local_bounds": [
+                  351,
+                  321,
+                  456,
+                  341
+                ],
+                "local_visible": false,
+                "parent": "workshop",
+                "registry_index": 5,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  567,
+                  489,
+                  672,
+                  509
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "retire",
+                "kind": "flat-button",
+                "local_bounds": [
+                  459,
+                  321,
+                  564,
+                  341
+                ],
+                "local_visible": true,
+                "parent": "workshop",
+                "registry_index": 6,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  675,
+                  489,
+                  780,
+                  509
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "workshop/child-7",
+                "kind": "flat-button",
+                "local_bounds": [
+                  135,
+                  321,
+                  240,
+                  341
+                ],
+                "local_visible": false,
+                "parent": "workshop",
+                "registry_index": 7,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  351,
+                  489,
+                  456,
+                  509
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "apply",
+                "kind": "flat-button",
+                "local_bounds": [
+                  27,
+                  321,
+                  132,
+                  341
+                ],
+                "local_visible": true,
+                "parent": "workshop",
+                "registry_index": 8,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  243,
+                  489,
+                  348,
+                  509
+                ]
+              }
+            ]
+          },
+          {
+            "action": "close-again",
+            "modal_state": 0,
+            "painted_button_bounds": {},
+            "widgets": [
+              {
+                "child_count": 9,
+                "id": "workshop",
+                "kind": "design-window",
+                "local_bounds": [
+                  216,
+                  168,
+                  839,
+                  555
+                ],
+                "local_visible": false,
+                "parent": null,
+                "registry_index": null,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  216,
+                  168,
+                  839,
+                  555
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "rename",
+                "kind": "flat-button",
+                "local_bounds": [
+                  135,
+                  347,
+                  240,
+                  367
+                ],
+                "local_visible": false,
+                "parent": "workshop",
+                "registry_index": 0,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  351,
+                  515,
+                  456,
+                  535
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "done",
+                "kind": "flat-button",
+                "local_bounds": [
+                  27,
+                  347,
+                  132,
+                  367
+                ],
+                "local_visible": false,
+                "parent": "workshop",
+                "registry_index": 1,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  243,
+                  515,
+                  348,
+                  535
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "cancel",
+                "kind": "flat-button",
+                "local_bounds": [
+                  459,
+                  347,
+                  564,
+                  367
+                ],
+                "local_visible": false,
+                "parent": "workshop",
+                "registry_index": 2,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  675,
+                  515,
+                  780,
+                  535
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "upgrade",
+                "kind": "flat-button",
+                "local_bounds": [
+                  351,
+                  347,
+                  456,
+                  367
+                ],
+                "local_visible": false,
+                "parent": "workshop",
+                "registry_index": 3,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  567,
+                  515,
+                  672,
+                  535
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "obsolete",
+                "kind": "flat-button",
+                "local_bounds": [
+                  243,
+                  347,
+                  348,
+                  367
+                ],
+                "local_visible": false,
+                "parent": "workshop",
+                "registry_index": 4,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  459,
+                  515,
+                  564,
+                  535
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "workshop/child-5",
+                "kind": "flat-button",
+                "local_bounds": [
+                  351,
+                  321,
+                  456,
+                  341
+                ],
+                "local_visible": false,
+                "parent": "workshop",
+                "registry_index": 5,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  567,
+                  489,
+                  672,
+                  509
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "retire",
+                "kind": "flat-button",
+                "local_bounds": [
+                  459,
+                  321,
+                  564,
+                  341
+                ],
+                "local_visible": false,
+                "parent": "workshop",
+                "registry_index": 6,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  675,
+                  489,
+                  780,
+                  509
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "workshop/child-7",
+                "kind": "flat-button",
+                "local_bounds": [
+                  135,
+                  321,
+                  240,
+                  341
+                ],
+                "local_visible": false,
+                "parent": "workshop",
+                "registry_index": 7,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  351,
+                  489,
+                  456,
+                  509
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "apply",
+                "kind": "flat-button",
+                "local_bounds": [
+                  27,
+                  321,
+                  132,
+                  341
+                ],
+                "local_visible": false,
+                "parent": "workshop",
+                "registry_index": 8,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  243,
+                  489,
+                  348,
+                  509
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "98cab2996da4dc5974d530fc966f15c7848384dfb2573c7e9578055c31fc2889",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.design_workshop_widget_tree.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "name": "smacx-original-ui",
+    "observation": "Original Workshop child registry, native rectangles and labeled button paint.",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "1c93db9d1338b92b23ca1d999b186e5feaeedcbe29ead8f702519233f6108cd3",
+  "version": 1
+}

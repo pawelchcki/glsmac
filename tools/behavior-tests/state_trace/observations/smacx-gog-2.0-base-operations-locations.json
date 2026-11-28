@@ -1,0 +1,1677 @@
+{
+  "captured_at": "2026-11-28T14:45:55.681234+00:00",
+  "observations": [
+    {
+      "case_sha256": "e90230ae810da02f4cbc8b46698780e40e52235a4b900912b5a120a5846b7c3d",
+      "id": "gaian-first-city-base-operations-locations",
+      "output": {
+        "checkpoints": [
+          {
+            "after_action": "first-city-map",
+            "id": "first-city-map",
+            "state": {
+              "base_operations": {
+                "controls": [],
+                "native": null,
+                "panes": {},
+                "pixel_space": "viewport-pixels-top-left",
+                "production_row": null,
+                "title": null,
+                "viewport_size": [
+                  1024,
+                  768
+                ],
+                "visible": false
+              },
+              "bases": [
+                {
+                  "id": "base:player:1:19:67:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:1",
+                  "population": 1,
+                  "project": "formers",
+                  "resources": {
+                    "minerals": 9,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "id": "base:player:2:1:3:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:2",
+                  "population": 1,
+                  "project": "scout-patrol",
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "id": "base:player:3:12:8:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:3",
+                  "population": 1,
+                  "project": "scout-patrol",
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "id": "base:player:4:37:53:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:4",
+                  "population": 1,
+                  "project": "scout-patrol",
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "id": "base:player:5:32:20:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:5",
+                  "population": 1,
+                  "project": "scout-patrol",
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "id": "base:player:6:9:13:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:6",
+                  "population": 1,
+                  "project": "scout-patrol",
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "id": "base:player:7:14:60:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:7",
+                  "population": 1,
+                  "project": "scout-patrol",
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "faction": "GAIANS",
+                  "id": "player:1"
+                },
+                {
+                  "faction": "HIVE",
+                  "id": "player:2"
+                },
+                {
+                  "faction": "UNIV",
+                  "id": "player:3"
+                },
+                {
+                  "faction": "MORGAN",
+                  "id": "player:4"
+                },
+                {
+                  "faction": "SPARTANS",
+                  "id": "player:5"
+                },
+                {
+                  "faction": "BELIEVE",
+                  "id": "player:6"
+                },
+                {
+                  "faction": "PEACE",
+                  "id": "player:7"
+                }
+              ],
+              "research": {
+                "player:1": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "target_id": -1
+                },
+                "player:2": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "target_id": -1
+                },
+                "player:3": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    2
+                  ],
+                  "target_id": -1
+                },
+                "player:4": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "target_id": -1
+                },
+                "player:5": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "target_id": -1
+                },
+                "player:6": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "target_id": -1
+                },
+                "player:7": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "target_id": -1
+                }
+              },
+              "turn": 1,
+              "units": [
+                {
+                  "damage": 0,
+                  "id": "unit:player:1:scout-patrol:19:67:0",
+                  "movement_spent": 0,
+                  "order_code": 0,
+                  "owner": "player:1",
+                  "prototype": "scout-patrol",
+                  "work": 0,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:2:scout-patrol:1:3:0",
+                  "movement_spent": 0,
+                  "order_code": 0,
+                  "owner": "player:2",
+                  "prototype": "scout-patrol",
+                  "work": 0,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:3:scout-patrol:12:8:0",
+                  "movement_spent": 0,
+                  "order_code": 0,
+                  "owner": "player:3",
+                  "prototype": "scout-patrol",
+                  "work": 0,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:4:scout-patrol:37:53:0",
+                  "movement_spent": 0,
+                  "order_code": 0,
+                  "owner": "player:4",
+                  "prototype": "scout-patrol",
+                  "work": 0,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:5:scout-rover:32:20:0",
+                  "movement_spent": 0,
+                  "order_code": 0,
+                  "owner": "player:5",
+                  "prototype": "scout-rover",
+                  "work": 0,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:6:scout-patrol:9:13:0",
+                  "movement_spent": 0,
+                  "order_code": 0,
+                  "owner": "player:6",
+                  "prototype": "scout-patrol",
+                  "work": 0,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:7:scout-patrol:14:60:0",
+                  "movement_spent": 0,
+                  "order_code": 0,
+                  "owner": "player:7",
+                  "prototype": "scout-patrol",
+                  "work": 0,
+                  "x": 14,
+                  "y": 60
+                }
+              ]
+            }
+          },
+          {
+            "after_action": "report-open",
+            "id": "report-open",
+            "state": {
+              "base_operations": {
+                "controls": [
+                  {
+                    "bounds": [
+                      193,
+                      31,
+                      403,
+                      51
+                    ],
+                    "id": "production",
+                    "kind": "tab",
+                    "label": {
+                      "bounds": [
+                        252,
+                        36,
+                        343,
+                        46
+                      ],
+                      "text": "PRODUCTION"
+                    },
+                    "selected": true
+                  },
+                  {
+                    "bounds": [
+                      405,
+                      31,
+                      617,
+                      51
+                    ],
+                    "id": "citizens",
+                    "kind": "tab",
+                    "label": {
+                      "bounds": [
+                        480,
+                        36,
+                        540,
+                        46
+                      ],
+                      "text": "CITIZENS"
+                    },
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      619,
+                      31,
+                      831,
+                      51
+                    ],
+                    "id": "garrison",
+                    "kind": "tab",
+                    "label": {
+                      "bounds": [
+                        688,
+                        36,
+                        760,
+                        46
+                      ],
+                      "text": "GARRISON"
+                    },
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      265,
+                      510,
+                      511,
+                      530
+                    ],
+                    "id": "datalinks",
+                    "kind": "button",
+                    "label": {
+                      "bounds": [
+                        348,
+                        515,
+                        423,
+                        525
+                      ],
+                      "text": "DATALINKS"
+                    }
+                  },
+                  {
+                    "bounds": [
+                      513,
+                      510,
+                      759,
+                      530
+                    ],
+                    "id": "close",
+                    "kind": "button",
+                    "label": {
+                      "bounds": [
+                        613,
+                        515,
+                        658,
+                        525
+                      ],
+                      "text": "CLOSE"
+                    }
+                  }
+                ],
+                "native": {
+                  "local_bounds": {
+                    "client": [
+                      26,
+                      3,
+                      670,
+                      500
+                    ],
+                    "focus_row": [
+                      29,
+                      56,
+                      668,
+                      96
+                    ],
+                    "frame": [
+                      23,
+                      0,
+                      673,
+                      553
+                    ]
+                  },
+                  "selection_code": -1
+                },
+                "panes": {
+                  "footer-inset": [
+                    262,
+                    507,
+                    762,
+                    533
+                  ],
+                  "heading-and-tabs": [
+                    190,
+                    6,
+                    834,
+                    54
+                  ],
+                  "heading-inset": [
+                    193,
+                    9,
+                    831,
+                    29
+                  ],
+                  "production-list": [
+                    190,
+                    56,
+                    834,
+                    503
+                  ]
+                },
+                "pixel_space": "viewport-pixels-top-left",
+                "production_row": {
+                  "city": {
+                    "bounds": [
+                      240,
+                      65,
+                      330,
+                      74
+                    ],
+                    "text": "GAIA'S LANDING"
+                  },
+                  "entity_id": "base:player:1:19:67:0",
+                  "icons": {
+                    "city": [
+                      196,
+                      67,
+                      230,
+                      92
+                    ],
+                    "project": [
+                      442,
+                      70,
+                      474,
+                      94
+                    ]
+                  },
+                  "outline_bounds": [
+                    193,
+                    59,
+                    831,
+                    99
+                  ],
+                  "outline_rgb": [
+                    59,
+                    90,
+                    51
+                  ],
+                  "project": {
+                    "bounds": [
+                      493,
+                      74,
+                      539,
+                      83
+                    ],
+                    "text": "FORMERS"
+                  },
+                  "selected": false,
+                  "status": {
+                    "bounds": [
+                      737,
+                      74,
+                      825,
+                      85
+                    ],
+                    "text": "(9/16) TURNS: 7"
+                  },
+                  "tile_xy": [
+                    19,
+                    67
+                  ]
+                },
+                "title": {
+                  "bounds": [
+                    427,
+                    13,
+                    596,
+                    24
+                  ],
+                  "text": "GAIAN BASE OPERATIONS"
+                },
+                "viewport_size": [
+                  1024,
+                  768
+                ],
+                "visible": true
+              },
+              "bases": [
+                {
+                  "id": "base:player:1:19:67:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:1",
+                  "population": 1,
+                  "project": "formers",
+                  "resources": {
+                    "minerals": 9,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "id": "base:player:2:1:3:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:2",
+                  "population": 1,
+                  "project": "scout-patrol",
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "id": "base:player:3:12:8:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:3",
+                  "population": 1,
+                  "project": "scout-patrol",
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "id": "base:player:4:37:53:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:4",
+                  "population": 1,
+                  "project": "scout-patrol",
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "id": "base:player:5:32:20:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:5",
+                  "population": 1,
+                  "project": "scout-patrol",
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "id": "base:player:6:9:13:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:6",
+                  "population": 1,
+                  "project": "scout-patrol",
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "id": "base:player:7:14:60:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:7",
+                  "population": 1,
+                  "project": "scout-patrol",
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "faction": "GAIANS",
+                  "id": "player:1"
+                },
+                {
+                  "faction": "HIVE",
+                  "id": "player:2"
+                },
+                {
+                  "faction": "UNIV",
+                  "id": "player:3"
+                },
+                {
+                  "faction": "MORGAN",
+                  "id": "player:4"
+                },
+                {
+                  "faction": "SPARTANS",
+                  "id": "player:5"
+                },
+                {
+                  "faction": "BELIEVE",
+                  "id": "player:6"
+                },
+                {
+                  "faction": "PEACE",
+                  "id": "player:7"
+                }
+              ],
+              "research": {
+                "player:1": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "target_id": -1
+                },
+                "player:2": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "target_id": -1
+                },
+                "player:3": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    2
+                  ],
+                  "target_id": -1
+                },
+                "player:4": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "target_id": -1
+                },
+                "player:5": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "target_id": -1
+                },
+                "player:6": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "target_id": -1
+                },
+                "player:7": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "target_id": -1
+                }
+              },
+              "turn": 1,
+              "units": [
+                {
+                  "damage": 0,
+                  "id": "unit:player:1:scout-patrol:19:67:0",
+                  "movement_spent": 0,
+                  "order_code": 0,
+                  "owner": "player:1",
+                  "prototype": "scout-patrol",
+                  "work": 0,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:2:scout-patrol:1:3:0",
+                  "movement_spent": 0,
+                  "order_code": 0,
+                  "owner": "player:2",
+                  "prototype": "scout-patrol",
+                  "work": 0,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:3:scout-patrol:12:8:0",
+                  "movement_spent": 0,
+                  "order_code": 0,
+                  "owner": "player:3",
+                  "prototype": "scout-patrol",
+                  "work": 0,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:4:scout-patrol:37:53:0",
+                  "movement_spent": 0,
+                  "order_code": 0,
+                  "owner": "player:4",
+                  "prototype": "scout-patrol",
+                  "work": 0,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:5:scout-rover:32:20:0",
+                  "movement_spent": 0,
+                  "order_code": 0,
+                  "owner": "player:5",
+                  "prototype": "scout-rover",
+                  "work": 0,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:6:scout-patrol:9:13:0",
+                  "movement_spent": 0,
+                  "order_code": 0,
+                  "owner": "player:6",
+                  "prototype": "scout-patrol",
+                  "work": 0,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:7:scout-patrol:14:60:0",
+                  "movement_spent": 0,
+                  "order_code": 0,
+                  "owner": "player:7",
+                  "prototype": "scout-patrol",
+                  "work": 0,
+                  "x": 14,
+                  "y": 60
+                }
+              ]
+            }
+          },
+          {
+            "after_action": "production-row-selected",
+            "id": "production-row-selected",
+            "state": {
+              "base_operations": {
+                "controls": [
+                  {
+                    "bounds": [
+                      193,
+                      31,
+                      403,
+                      51
+                    ],
+                    "id": "production",
+                    "kind": "tab",
+                    "label": {
+                      "bounds": [
+                        252,
+                        36,
+                        343,
+                        46
+                      ],
+                      "text": "PRODUCTION"
+                    },
+                    "selected": true
+                  },
+                  {
+                    "bounds": [
+                      405,
+                      31,
+                      617,
+                      51
+                    ],
+                    "id": "citizens",
+                    "kind": "tab",
+                    "label": {
+                      "bounds": [
+                        480,
+                        36,
+                        540,
+                        46
+                      ],
+                      "text": "CITIZENS"
+                    },
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      619,
+                      31,
+                      831,
+                      51
+                    ],
+                    "id": "garrison",
+                    "kind": "tab",
+                    "label": {
+                      "bounds": [
+                        688,
+                        36,
+                        760,
+                        46
+                      ],
+                      "text": "GARRISON"
+                    },
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      265,
+                      510,
+                      511,
+                      530
+                    ],
+                    "id": "datalinks",
+                    "kind": "button",
+                    "label": {
+                      "bounds": [
+                        348,
+                        515,
+                        423,
+                        525
+                      ],
+                      "text": "DATALINKS"
+                    }
+                  },
+                  {
+                    "bounds": [
+                      513,
+                      510,
+                      759,
+                      530
+                    ],
+                    "id": "close",
+                    "kind": "button",
+                    "label": {
+                      "bounds": [
+                        613,
+                        515,
+                        658,
+                        525
+                      ],
+                      "text": "CLOSE"
+                    }
+                  }
+                ],
+                "native": {
+                  "local_bounds": {
+                    "client": [
+                      26,
+                      3,
+                      670,
+                      500
+                    ],
+                    "focus_row": [
+                      29,
+                      56,
+                      668,
+                      96
+                    ],
+                    "frame": [
+                      23,
+                      0,
+                      673,
+                      553
+                    ]
+                  },
+                  "selection_code": 1024
+                },
+                "panes": {
+                  "footer-inset": [
+                    262,
+                    507,
+                    762,
+                    533
+                  ],
+                  "heading-and-tabs": [
+                    190,
+                    6,
+                    834,
+                    54
+                  ],
+                  "heading-inset": [
+                    193,
+                    9,
+                    831,
+                    29
+                  ],
+                  "production-list": [
+                    190,
+                    56,
+                    834,
+                    503
+                  ]
+                },
+                "pixel_space": "viewport-pixels-top-left",
+                "production_row": {
+                  "city": {
+                    "bounds": [
+                      240,
+                      65,
+                      330,
+                      74
+                    ],
+                    "text": "GAIA'S LANDING"
+                  },
+                  "entity_id": "base:player:1:19:67:0",
+                  "icons": {
+                    "city": [
+                      196,
+                      67,
+                      230,
+                      92
+                    ],
+                    "project": [
+                      442,
+                      70,
+                      474,
+                      94
+                    ]
+                  },
+                  "outline_bounds": [
+                    193,
+                    59,
+                    831,
+                    99
+                  ],
+                  "outline_rgb": [
+                    0,
+                    235,
+                    0
+                  ],
+                  "project": {
+                    "bounds": [
+                      493,
+                      74,
+                      539,
+                      83
+                    ],
+                    "text": "FORMERS"
+                  },
+                  "selected": true,
+                  "status": {
+                    "bounds": [
+                      737,
+                      74,
+                      825,
+                      85
+                    ],
+                    "text": "(9/16) TURNS: 7"
+                  },
+                  "tile_xy": [
+                    19,
+                    67
+                  ]
+                },
+                "title": {
+                  "bounds": [
+                    427,
+                    13,
+                    596,
+                    24
+                  ],
+                  "text": "GAIAN BASE OPERATIONS"
+                },
+                "viewport_size": [
+                  1024,
+                  768
+                ],
+                "visible": true
+              },
+              "bases": [
+                {
+                  "id": "base:player:1:19:67:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:1",
+                  "population": 1,
+                  "project": "formers",
+                  "resources": {
+                    "minerals": 9,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "id": "base:player:2:1:3:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:2",
+                  "population": 1,
+                  "project": "scout-patrol",
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "id": "base:player:3:12:8:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:3",
+                  "population": 1,
+                  "project": "scout-patrol",
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "id": "base:player:4:37:53:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:4",
+                  "population": 1,
+                  "project": "scout-patrol",
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "id": "base:player:5:32:20:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:5",
+                  "population": 1,
+                  "project": "scout-patrol",
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "id": "base:player:6:9:13:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:6",
+                  "population": 1,
+                  "project": "scout-patrol",
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "id": "base:player:7:14:60:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:7",
+                  "population": 1,
+                  "project": "scout-patrol",
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "faction": "GAIANS",
+                  "id": "player:1"
+                },
+                {
+                  "faction": "HIVE",
+                  "id": "player:2"
+                },
+                {
+                  "faction": "UNIV",
+                  "id": "player:3"
+                },
+                {
+                  "faction": "MORGAN",
+                  "id": "player:4"
+                },
+                {
+                  "faction": "SPARTANS",
+                  "id": "player:5"
+                },
+                {
+                  "faction": "BELIEVE",
+                  "id": "player:6"
+                },
+                {
+                  "faction": "PEACE",
+                  "id": "player:7"
+                }
+              ],
+              "research": {
+                "player:1": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "target_id": -1
+                },
+                "player:2": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "target_id": -1
+                },
+                "player:3": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    2
+                  ],
+                  "target_id": -1
+                },
+                "player:4": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "target_id": -1
+                },
+                "player:5": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "target_id": -1
+                },
+                "player:6": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "target_id": -1
+                },
+                "player:7": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "target_id": -1
+                }
+              },
+              "turn": 1,
+              "units": [
+                {
+                  "damage": 0,
+                  "id": "unit:player:1:scout-patrol:19:67:0",
+                  "movement_spent": 0,
+                  "order_code": 0,
+                  "owner": "player:1",
+                  "prototype": "scout-patrol",
+                  "work": 0,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:2:scout-patrol:1:3:0",
+                  "movement_spent": 0,
+                  "order_code": 0,
+                  "owner": "player:2",
+                  "prototype": "scout-patrol",
+                  "work": 0,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:3:scout-patrol:12:8:0",
+                  "movement_spent": 0,
+                  "order_code": 0,
+                  "owner": "player:3",
+                  "prototype": "scout-patrol",
+                  "work": 0,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:4:scout-patrol:37:53:0",
+                  "movement_spent": 0,
+                  "order_code": 0,
+                  "owner": "player:4",
+                  "prototype": "scout-patrol",
+                  "work": 0,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:5:scout-rover:32:20:0",
+                  "movement_spent": 0,
+                  "order_code": 0,
+                  "owner": "player:5",
+                  "prototype": "scout-rover",
+                  "work": 0,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:6:scout-patrol:9:13:0",
+                  "movement_spent": 0,
+                  "order_code": 0,
+                  "owner": "player:6",
+                  "prototype": "scout-patrol",
+                  "work": 0,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:7:scout-patrol:14:60:0",
+                  "movement_spent": 0,
+                  "order_code": 0,
+                  "owner": "player:7",
+                  "prototype": "scout-patrol",
+                  "work": 0,
+                  "x": 14,
+                  "y": 60
+                }
+              ]
+            }
+          },
+          {
+            "after_action": "report-closed",
+            "id": "report-closed",
+            "state": {
+              "base_operations": {
+                "controls": [],
+                "native": null,
+                "panes": {},
+                "pixel_space": "viewport-pixels-top-left",
+                "production_row": null,
+                "title": null,
+                "viewport_size": [
+                  1024,
+                  768
+                ],
+                "visible": false
+              },
+              "bases": [
+                {
+                  "id": "base:player:1:19:67:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:1",
+                  "population": 1,
+                  "project": "formers",
+                  "resources": {
+                    "minerals": 9,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "id": "base:player:2:1:3:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:2",
+                  "population": 1,
+                  "project": "scout-patrol",
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "id": "base:player:3:12:8:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:3",
+                  "population": 1,
+                  "project": "scout-patrol",
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "id": "base:player:4:37:53:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:4",
+                  "population": 1,
+                  "project": "scout-patrol",
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "id": "base:player:5:32:20:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:5",
+                  "population": 1,
+                  "project": "scout-patrol",
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "id": "base:player:6:9:13:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:6",
+                  "population": 1,
+                  "project": "scout-patrol",
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "id": "base:player:7:14:60:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:7",
+                  "population": 1,
+                  "project": "scout-patrol",
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "faction": "GAIANS",
+                  "id": "player:1"
+                },
+                {
+                  "faction": "HIVE",
+                  "id": "player:2"
+                },
+                {
+                  "faction": "UNIV",
+                  "id": "player:3"
+                },
+                {
+                  "faction": "MORGAN",
+                  "id": "player:4"
+                },
+                {
+                  "faction": "SPARTANS",
+                  "id": "player:5"
+                },
+                {
+                  "faction": "BELIEVE",
+                  "id": "player:6"
+                },
+                {
+                  "faction": "PEACE",
+                  "id": "player:7"
+                }
+              ],
+              "research": {
+                "player:1": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "target_id": -1
+                },
+                "player:2": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "target_id": -1
+                },
+                "player:3": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    2
+                  ],
+                  "target_id": -1
+                },
+                "player:4": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "target_id": -1
+                },
+                "player:5": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "target_id": -1
+                },
+                "player:6": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "target_id": -1
+                },
+                "player:7": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "target_id": -1
+                }
+              },
+              "turn": 1,
+              "units": [
+                {
+                  "damage": 0,
+                  "id": "unit:player:1:scout-patrol:19:67:0",
+                  "movement_spent": 0,
+                  "order_code": 0,
+                  "owner": "player:1",
+                  "prototype": "scout-patrol",
+                  "work": 0,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:2:scout-patrol:1:3:0",
+                  "movement_spent": 0,
+                  "order_code": 0,
+                  "owner": "player:2",
+                  "prototype": "scout-patrol",
+                  "work": 0,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:3:scout-patrol:12:8:0",
+                  "movement_spent": 0,
+                  "order_code": 0,
+                  "owner": "player:3",
+                  "prototype": "scout-patrol",
+                  "work": 0,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:4:scout-patrol:37:53:0",
+                  "movement_spent": 0,
+                  "order_code": 0,
+                  "owner": "player:4",
+                  "prototype": "scout-patrol",
+                  "work": 0,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:5:scout-rover:32:20:0",
+                  "movement_spent": 0,
+                  "order_code": 0,
+                  "owner": "player:5",
+                  "prototype": "scout-rover",
+                  "work": 0,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:6:scout-patrol:9:13:0",
+                  "movement_spent": 0,
+                  "order_code": 0,
+                  "owner": "player:6",
+                  "prototype": "scout-patrol",
+                  "work": 0,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:7:scout-patrol:14:60:0",
+                  "movement_spent": 0,
+                  "order_code": 0,
+                  "owner": "player:7",
+                  "prototype": "scout-patrol",
+                  "work": 0,
+                  "x": 14,
+                  "y": 60
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "606d938266e4db86825c6819c470b938ad3e5e7401bcec63eaebb1bfb5a2f5b1",
+    "adapter_version": 1,
+    "algorithm": "game.state_trace.v1",
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "base-operations-locations-v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "map_sha256": "b561f828c7bb1108cb02732d2e9ffcfcc9e920f93e48356dcca7ec85e37c7628",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "4bf227dd0d4c2cce02d47e3fcf5bade100e44cd6f8306bb2213f94671031bbf7",
+  "version": 1
+}

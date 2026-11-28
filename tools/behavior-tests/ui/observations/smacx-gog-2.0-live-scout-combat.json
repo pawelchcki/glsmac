@@ -1,0 +1,4670 @@
+{
+  "captured_at": "2026-11-28T14:29:10.456129+00:00",
+  "observations": [
+    {
+      "case_sha256": "7985d18d2aa0197b5a68e5dd10347676adcae4a71550280abbf5939b9829ebe1",
+      "id": "gaian-scout-confirmation-cancel-and-execute",
+      "output": {
+        "trace": [
+          {
+            "id": "staged",
+            "world": {
+              "bases": [
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 1,
+                  "population": 1,
+                  "project_id": 1,
+                  "raw_minerals": 9,
+                  "raw_nutrients": 0,
+                  "runtime_id": 0,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 2,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 1,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 3,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 2,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 4,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 3,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 5,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 4,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 6,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 5,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 7,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 6,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "alive": true,
+                  "faction_filename": "GAIANS",
+                  "id": 1,
+                  "identity": {
+                    "adjective": "Gaian",
+                    "formal_name": "Gaia's Stepdaughters",
+                    "leader_description": "beautiful",
+                    "leader_name": "Deirdre",
+                    "leader_title": "Lady",
+                    "noun": "Gaians"
+                  },
+                  "is_human": true,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "HIVE",
+                  "id": 2,
+                  "identity": {
+                    "adjective": "Hive",
+                    "formal_name": "Human Hive",
+                    "leader_description": "ruthless",
+                    "leader_name": "Yang",
+                    "leader_title": "Chairman",
+                    "noun": "Hive"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "UNIV",
+                  "id": 3,
+                  "identity": {
+                    "adjective": "University",
+                    "formal_name": "University of Planet",
+                    "leader_description": "brilliant",
+                    "leader_name": "Zakharov",
+                    "leader_title": "Provost",
+                    "noun": "University"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    2
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "MORGAN",
+                  "id": 4,
+                  "identity": {
+                    "adjective": "Morganic",
+                    "formal_name": "Morgan Industries",
+                    "leader_description": "shrewd",
+                    "leader_name": "Morgan",
+                    "leader_title": "CEO",
+                    "noun": "Morganites"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "SPARTANS",
+                  "id": 5,
+                  "identity": {
+                    "adjective": "Spartan",
+                    "formal_name": "Spartan Federation",
+                    "leader_description": "vigilant",
+                    "leader_name": "Santiago",
+                    "leader_title": "Colonel",
+                    "noun": "Spartans"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "BELIEVE",
+                  "id": 6,
+                  "identity": {
+                    "adjective": "Believing",
+                    "formal_name": "The Lord's Believers",
+                    "leader_description": "pious",
+                    "leader_name": "Miriam",
+                    "leader_title": "Sister",
+                    "noun": "Believers"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "PEACE",
+                  "id": 7,
+                  "identity": {
+                    "adjective": "Peacekeeper",
+                    "formal_name": "Peacekeeping Forces",
+                    "leader_description": "humane",
+                    "leader_name": "Lal",
+                    "leader_title": "Brother",
+                    "noun": "Peacekeepers"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                }
+              ],
+              "turn": 1,
+              "units": [
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 1,
+                  "prototype": "Scout Patrol",
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 2,
+                  "prototype": "Scout Patrol",
+                  "x": 20,
+                  "y": 68
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 3,
+                  "prototype": "Scout Patrol",
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 4,
+                  "prototype": "Scout Patrol",
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 5,
+                  "prototype": "Scout Rover",
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 6,
+                  "prototype": "Scout Patrol",
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 7,
+                  "prototype": "Scout Patrol",
+                  "x": 14,
+                  "y": 60
+                }
+              ]
+            }
+          },
+          {
+            "id": "enemy-spotted",
+            "notice": {
+              "locations": {
+                "elements": [
+                  {
+                    "bounds": [
+                      426,
+                      528,
+                      595,
+                      539
+                    ],
+                    "id": "spotted",
+                    "label": "UNIT SPOTTED",
+                    "measurement": "glyph-pixels",
+                    "parent": null,
+                    "role": "text"
+                  }
+                ],
+                "size": [
+                  1024,
+                  768
+                ],
+                "space": "viewport-pixels-top-left"
+              }
+            },
+            "world": {
+              "bases": [
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 1,
+                  "population": 1,
+                  "project_id": 1,
+                  "raw_minerals": 9,
+                  "raw_nutrients": 0,
+                  "runtime_id": 0,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 2,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 1,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 3,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 2,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 4,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 3,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 5,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 4,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 6,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 5,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 7,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 6,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "alive": true,
+                  "faction_filename": "GAIANS",
+                  "id": 1,
+                  "identity": {
+                    "adjective": "Gaian",
+                    "formal_name": "Gaia's Stepdaughters",
+                    "leader_description": "beautiful",
+                    "leader_name": "Deirdre",
+                    "leader_title": "Lady",
+                    "noun": "Gaians"
+                  },
+                  "is_human": true,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "HIVE",
+                  "id": 2,
+                  "identity": {
+                    "adjective": "Hive",
+                    "formal_name": "Human Hive",
+                    "leader_description": "ruthless",
+                    "leader_name": "Yang",
+                    "leader_title": "Chairman",
+                    "noun": "Hive"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "UNIV",
+                  "id": 3,
+                  "identity": {
+                    "adjective": "University",
+                    "formal_name": "University of Planet",
+                    "leader_description": "brilliant",
+                    "leader_name": "Zakharov",
+                    "leader_title": "Provost",
+                    "noun": "University"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    2
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "MORGAN",
+                  "id": 4,
+                  "identity": {
+                    "adjective": "Morganic",
+                    "formal_name": "Morgan Industries",
+                    "leader_description": "shrewd",
+                    "leader_name": "Morgan",
+                    "leader_title": "CEO",
+                    "noun": "Morganites"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "SPARTANS",
+                  "id": 5,
+                  "identity": {
+                    "adjective": "Spartan",
+                    "formal_name": "Spartan Federation",
+                    "leader_description": "vigilant",
+                    "leader_name": "Santiago",
+                    "leader_title": "Colonel",
+                    "noun": "Spartans"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "BELIEVE",
+                  "id": 6,
+                  "identity": {
+                    "adjective": "Believing",
+                    "formal_name": "The Lord's Believers",
+                    "leader_description": "pious",
+                    "leader_name": "Miriam",
+                    "leader_title": "Sister",
+                    "noun": "Believers"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "PEACE",
+                  "id": 7,
+                  "identity": {
+                    "adjective": "Peacekeeper",
+                    "formal_name": "Peacekeeping Forces",
+                    "leader_description": "humane",
+                    "leader_name": "Lal",
+                    "leader_title": "Brother",
+                    "noun": "Peacekeepers"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                }
+              ],
+              "turn": 1,
+              "units": [
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 1,
+                  "prototype": "Scout Patrol",
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 2,
+                  "prototype": "Scout Patrol",
+                  "x": 20,
+                  "y": 68
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 3,
+                  "prototype": "Scout Patrol",
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 4,
+                  "prototype": "Scout Patrol",
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 5,
+                  "prototype": "Scout Rover",
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 6,
+                  "prototype": "Scout Patrol",
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 7,
+                  "prototype": "Scout Patrol",
+                  "x": 14,
+                  "y": 60
+                }
+              ]
+            }
+          },
+          {
+            "dialog": {
+              "entries": [
+                "NO. CALL OFF THE ATTACK.",
+                "YOS. PROCEED AS ORDERED."
+              ],
+              "locations": {
+                "elements": [
+                  {
+                    "bounds": [
+                      453,
+                      266,
+                      568,
+                      276
+                    ],
+                    "id": "caption",
+                    "label": "SECURITY CHIEF",
+                    "measurement": "glyph-pixels",
+                    "parent": null,
+                    "role": "text"
+                  },
+                  {
+                    "bounds": [
+                      390,
+                      293,
+                      816,
+                      308
+                    ],
+                    "id": "introduction",
+                    "label": "OUR FORCES ARE READY TO BEGIN THE ASSAULT, LADY DEIRDRE. THEIR",
+                    "measurement": "glyph-pixels",
+                    "parent": null,
+                    "role": "text"
+                  },
+                  {
+                    "bounds": [
+                      390,
+                      313,
+                      718,
+                      328
+                    ],
+                    "id": "odds",
+                    "label": "ODDS ARE12 TO 7: SHALL | ORDER THEM TO PROCEED?",
+                    "measurement": "glyph-pixels",
+                    "parent": null,
+                    "role": "text"
+                  },
+                  {
+                    "bounds": [
+                      178,
+                      287,
+                      378,
+                      407
+                    ],
+                    "id": "illustration",
+                    "label": "Attack illustration",
+                    "measurement": "painted-frame",
+                    "parent": null,
+                    "role": "image"
+                  },
+                  {
+                    "bounds": [
+                      183,
+                      420,
+                      838,
+                      440
+                    ],
+                    "id": "row-0",
+                    "label": "NO. CALL OFF THE ATTACK.",
+                    "measurement": "painted-control",
+                    "parent": null,
+                    "role": "option",
+                    "selected": true
+                  },
+                  {
+                    "bounds": [
+                      183,
+                      442,
+                      838,
+                      462
+                    ],
+                    "id": "row-1",
+                    "label": "YOS. PROCEED AS ORDERED.",
+                    "measurement": "painted-control",
+                    "parent": null,
+                    "role": "option",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      183,
+                      472,
+                      838,
+                      492
+                    ],
+                    "id": "ok",
+                    "label": "OK",
+                    "measurement": "painted-control",
+                    "parent": null,
+                    "role": "button"
+                  }
+                ],
+                "size": [
+                  1024,
+                  768
+                ],
+                "space": "viewport-pixels-top-left"
+              },
+              "odds": [
+                12,
+                7
+              ],
+              "selected": 0
+            },
+            "id": "first-odds",
+            "world": {
+              "bases": [
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 1,
+                  "population": 1,
+                  "project_id": 1,
+                  "raw_minerals": 9,
+                  "raw_nutrients": 0,
+                  "runtime_id": 0,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 2,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 1,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 3,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 2,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 4,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 3,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 5,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 4,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 6,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 5,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 7,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 6,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "alive": true,
+                  "faction_filename": "GAIANS",
+                  "id": 1,
+                  "identity": {
+                    "adjective": "Gaian",
+                    "formal_name": "Gaia's Stepdaughters",
+                    "leader_description": "beautiful",
+                    "leader_name": "Deirdre",
+                    "leader_title": "Lady",
+                    "noun": "Gaians"
+                  },
+                  "is_human": true,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "HIVE",
+                  "id": 2,
+                  "identity": {
+                    "adjective": "Hive",
+                    "formal_name": "Human Hive",
+                    "leader_description": "ruthless",
+                    "leader_name": "Yang",
+                    "leader_title": "Chairman",
+                    "noun": "Hive"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "UNIV",
+                  "id": 3,
+                  "identity": {
+                    "adjective": "University",
+                    "formal_name": "University of Planet",
+                    "leader_description": "brilliant",
+                    "leader_name": "Zakharov",
+                    "leader_title": "Provost",
+                    "noun": "University"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    2
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "MORGAN",
+                  "id": 4,
+                  "identity": {
+                    "adjective": "Morganic",
+                    "formal_name": "Morgan Industries",
+                    "leader_description": "shrewd",
+                    "leader_name": "Morgan",
+                    "leader_title": "CEO",
+                    "noun": "Morganites"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "SPARTANS",
+                  "id": 5,
+                  "identity": {
+                    "adjective": "Spartan",
+                    "formal_name": "Spartan Federation",
+                    "leader_description": "vigilant",
+                    "leader_name": "Santiago",
+                    "leader_title": "Colonel",
+                    "noun": "Spartans"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "BELIEVE",
+                  "id": 6,
+                  "identity": {
+                    "adjective": "Believing",
+                    "formal_name": "The Lord's Believers",
+                    "leader_description": "pious",
+                    "leader_name": "Miriam",
+                    "leader_title": "Sister",
+                    "noun": "Believers"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "PEACE",
+                  "id": 7,
+                  "identity": {
+                    "adjective": "Peacekeeper",
+                    "formal_name": "Peacekeeping Forces",
+                    "leader_description": "humane",
+                    "leader_name": "Lal",
+                    "leader_title": "Brother",
+                    "noun": "Peacekeepers"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                }
+              ],
+              "turn": 1,
+              "units": [
+                {
+                  "damage": 0,
+                  "movement_spent": 3,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 1,
+                  "prototype": "Scout Patrol",
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 2,
+                  "prototype": "Scout Patrol",
+                  "x": 20,
+                  "y": 68
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 3,
+                  "prototype": "Scout Patrol",
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 4,
+                  "prototype": "Scout Patrol",
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 5,
+                  "prototype": "Scout Rover",
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 6,
+                  "prototype": "Scout Patrol",
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 7,
+                  "prototype": "Scout Patrol",
+                  "x": 14,
+                  "y": 60
+                }
+              ]
+            }
+          },
+          {
+            "dialog": {
+              "entries": [
+                "YOS, SWITCH TO MAIN VIEWSCREEN.",
+                "NO, CLOSE THE CHANNEL.",
+                "DISPLAY FACTION LEADER PROFILE."
+              ],
+              "locations": {
+                "elements": [
+                  {
+                    "bounds": [
+                      413,
+                      223,
+                      609,
+                      233
+                    ],
+                    "id": "caption",
+                    "label": "COMMUNICATIONS OFFICER",
+                    "measurement": "glyph-pixels",
+                    "parent": null,
+                    "role": "text"
+                  },
+                  {
+                    "bounds": [
+                      321,
+                      250,
+                      816,
+                      265
+                    ],
+                    "id": "message",
+                    "label": "| HAVE CHAIRMAN YANG OF THE HIVE ON CHANNEL 4. SHALL | PUT HIM THROUGH?",
+                    "measurement": "glyph-pixels",
+                    "parent": null,
+                    "role": "text"
+                  },
+                  {
+                    "bounds": [
+                      178,
+                      244,
+                      309,
+                      401
+                    ],
+                    "id": "portrait",
+                    "label": "Chairman Yang portrait",
+                    "measurement": "painted-frame",
+                    "parent": null,
+                    "role": "image"
+                  },
+                  {
+                    "bounds": [
+                      183,
+                      414,
+                      838,
+                      434
+                    ],
+                    "id": "row-0",
+                    "label": "YOS, SWITCH TO MAIN VIEWSCREEN.",
+                    "measurement": "painted-control",
+                    "parent": null,
+                    "role": "option",
+                    "selected": true
+                  },
+                  {
+                    "bounds": [
+                      183,
+                      436,
+                      838,
+                      456
+                    ],
+                    "id": "row-1",
+                    "label": "NO, CLOSE THE CHANNEL.",
+                    "measurement": "painted-control",
+                    "parent": null,
+                    "role": "option",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      183,
+                      458,
+                      838,
+                      478
+                    ],
+                    "id": "row-2",
+                    "label": "DISPLAY FACTION LEADER PROFILE.",
+                    "measurement": "painted-control",
+                    "parent": null,
+                    "role": "option",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      183,
+                      488,
+                      838,
+                      508
+                    ],
+                    "id": "ok",
+                    "label": "OK",
+                    "measurement": "painted-control",
+                    "parent": null,
+                    "role": "button"
+                  }
+                ],
+                "size": [
+                  1024,
+                  768
+                ],
+                "space": "viewport-pixels-top-left"
+              },
+              "selected": 0
+            },
+            "id": "cancelled-incoming-call",
+            "world": {
+              "bases": [
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 1,
+                  "population": 1,
+                  "project_id": 1,
+                  "raw_minerals": 9,
+                  "raw_nutrients": 0,
+                  "runtime_id": 0,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 2,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 1,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 3,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 2,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 4,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 3,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 5,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 4,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 6,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 5,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 7,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 6,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "alive": true,
+                  "faction_filename": "GAIANS",
+                  "id": 1,
+                  "identity": {
+                    "adjective": "Gaian",
+                    "formal_name": "Gaia's Stepdaughters",
+                    "leader_description": "beautiful",
+                    "leader_name": "Deirdre",
+                    "leader_title": "Lady",
+                    "noun": "Gaians"
+                  },
+                  "is_human": true,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "HIVE",
+                  "id": 2,
+                  "identity": {
+                    "adjective": "Hive",
+                    "formal_name": "Human Hive",
+                    "leader_description": "ruthless",
+                    "leader_name": "Yang",
+                    "leader_title": "Chairman",
+                    "noun": "Hive"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "UNIV",
+                  "id": 3,
+                  "identity": {
+                    "adjective": "University",
+                    "formal_name": "University of Planet",
+                    "leader_description": "brilliant",
+                    "leader_name": "Zakharov",
+                    "leader_title": "Provost",
+                    "noun": "University"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    2
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "MORGAN",
+                  "id": 4,
+                  "identity": {
+                    "adjective": "Morganic",
+                    "formal_name": "Morgan Industries",
+                    "leader_description": "shrewd",
+                    "leader_name": "Morgan",
+                    "leader_title": "CEO",
+                    "noun": "Morganites"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "SPARTANS",
+                  "id": 5,
+                  "identity": {
+                    "adjective": "Spartan",
+                    "formal_name": "Spartan Federation",
+                    "leader_description": "vigilant",
+                    "leader_name": "Santiago",
+                    "leader_title": "Colonel",
+                    "noun": "Spartans"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "BELIEVE",
+                  "id": 6,
+                  "identity": {
+                    "adjective": "Believing",
+                    "formal_name": "The Lord's Believers",
+                    "leader_description": "pious",
+                    "leader_name": "Miriam",
+                    "leader_title": "Sister",
+                    "noun": "Believers"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "PEACE",
+                  "id": 7,
+                  "identity": {
+                    "adjective": "Peacekeeper",
+                    "formal_name": "Peacekeeping Forces",
+                    "leader_description": "humane",
+                    "leader_name": "Lal",
+                    "leader_title": "Brother",
+                    "noun": "Peacekeepers"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                }
+              ],
+              "turn": 1,
+              "units": [
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 1,
+                  "prototype": "Scout Patrol",
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 2,
+                  "prototype": "Scout Patrol",
+                  "x": 20,
+                  "y": 68
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 3,
+                  "prototype": "Scout Patrol",
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 4,
+                  "prototype": "Scout Patrol",
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 5,
+                  "prototype": "Scout Rover",
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 6,
+                  "prototype": "Scout Patrol",
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 7,
+                  "prototype": "Scout Patrol",
+                  "x": 14,
+                  "y": 60
+                }
+              ]
+            }
+          },
+          {
+            "dialog": {
+              "entries": [
+                "YOS, SWITCH TO MAIN VIEWSCREEN.",
+                "NO, CLOSE THE CHANNEL.",
+                "DISPLAY FACTION LEADER PROFILE."
+              ],
+              "locations": {
+                "elements": [
+                  {
+                    "bounds": [
+                      413,
+                      223,
+                      609,
+                      233
+                    ],
+                    "id": "caption",
+                    "label": "COMMUNICATIONS OFFICER",
+                    "measurement": "glyph-pixels",
+                    "parent": null,
+                    "role": "text"
+                  },
+                  {
+                    "bounds": [
+                      321,
+                      250,
+                      816,
+                      265
+                    ],
+                    "id": "message",
+                    "label": "| HAVE CHAIRMAN YANG OF THE HIVE ON CHANNEL 4. SHALL | PUT HIM THROUGH?",
+                    "measurement": "glyph-pixels",
+                    "parent": null,
+                    "role": "text"
+                  },
+                  {
+                    "bounds": [
+                      178,
+                      244,
+                      309,
+                      401
+                    ],
+                    "id": "portrait",
+                    "label": "Chairman Yang portrait",
+                    "measurement": "painted-frame",
+                    "parent": null,
+                    "role": "image"
+                  },
+                  {
+                    "bounds": [
+                      183,
+                      414,
+                      838,
+                      434
+                    ],
+                    "id": "row-0",
+                    "label": "YOS, SWITCH TO MAIN VIEWSCREEN.",
+                    "measurement": "painted-control",
+                    "parent": null,
+                    "role": "option",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      183,
+                      436,
+                      838,
+                      456
+                    ],
+                    "id": "row-1",
+                    "label": "NO, CLOSE THE CHANNEL.",
+                    "measurement": "painted-control",
+                    "parent": null,
+                    "role": "option",
+                    "selected": true
+                  },
+                  {
+                    "bounds": [
+                      183,
+                      458,
+                      838,
+                      478
+                    ],
+                    "id": "row-2",
+                    "label": "DISPLAY FACTION LEADER PROFILE.",
+                    "measurement": "painted-control",
+                    "parent": null,
+                    "role": "option",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      183,
+                      488,
+                      838,
+                      508
+                    ],
+                    "id": "ok",
+                    "label": "OK",
+                    "measurement": "painted-control",
+                    "parent": null,
+                    "role": "button"
+                  }
+                ],
+                "size": [
+                  1024,
+                  768
+                ],
+                "space": "viewport-pixels-top-left"
+              },
+              "selected": 1
+            },
+            "id": "close-call-selected",
+            "world": {
+              "bases": [
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 1,
+                  "population": 1,
+                  "project_id": 1,
+                  "raw_minerals": 9,
+                  "raw_nutrients": 0,
+                  "runtime_id": 0,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 2,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 1,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 3,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 2,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 4,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 3,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 5,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 4,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 6,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 5,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 7,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 6,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "alive": true,
+                  "faction_filename": "GAIANS",
+                  "id": 1,
+                  "identity": {
+                    "adjective": "Gaian",
+                    "formal_name": "Gaia's Stepdaughters",
+                    "leader_description": "beautiful",
+                    "leader_name": "Deirdre",
+                    "leader_title": "Lady",
+                    "noun": "Gaians"
+                  },
+                  "is_human": true,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "HIVE",
+                  "id": 2,
+                  "identity": {
+                    "adjective": "Hive",
+                    "formal_name": "Human Hive",
+                    "leader_description": "ruthless",
+                    "leader_name": "Yang",
+                    "leader_title": "Chairman",
+                    "noun": "Hive"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "UNIV",
+                  "id": 3,
+                  "identity": {
+                    "adjective": "University",
+                    "formal_name": "University of Planet",
+                    "leader_description": "brilliant",
+                    "leader_name": "Zakharov",
+                    "leader_title": "Provost",
+                    "noun": "University"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    2
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "MORGAN",
+                  "id": 4,
+                  "identity": {
+                    "adjective": "Morganic",
+                    "formal_name": "Morgan Industries",
+                    "leader_description": "shrewd",
+                    "leader_name": "Morgan",
+                    "leader_title": "CEO",
+                    "noun": "Morganites"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "SPARTANS",
+                  "id": 5,
+                  "identity": {
+                    "adjective": "Spartan",
+                    "formal_name": "Spartan Federation",
+                    "leader_description": "vigilant",
+                    "leader_name": "Santiago",
+                    "leader_title": "Colonel",
+                    "noun": "Spartans"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "BELIEVE",
+                  "id": 6,
+                  "identity": {
+                    "adjective": "Believing",
+                    "formal_name": "The Lord's Believers",
+                    "leader_description": "pious",
+                    "leader_name": "Miriam",
+                    "leader_title": "Sister",
+                    "noun": "Believers"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "PEACE",
+                  "id": 7,
+                  "identity": {
+                    "adjective": "Peacekeeper",
+                    "formal_name": "Peacekeeping Forces",
+                    "leader_description": "humane",
+                    "leader_name": "Lal",
+                    "leader_title": "Brother",
+                    "noun": "Peacekeepers"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                }
+              ],
+              "turn": 1,
+              "units": [
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 1,
+                  "prototype": "Scout Patrol",
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 2,
+                  "prototype": "Scout Patrol",
+                  "x": 20,
+                  "y": 68
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 3,
+                  "prototype": "Scout Patrol",
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 4,
+                  "prototype": "Scout Patrol",
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 5,
+                  "prototype": "Scout Rover",
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 6,
+                  "prototype": "Scout Patrol",
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 7,
+                  "prototype": "Scout Patrol",
+                  "x": 14,
+                  "y": 60
+                }
+              ]
+            }
+          },
+          {
+            "id": "call-closed",
+            "world": {
+              "bases": [
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 1,
+                  "population": 1,
+                  "project_id": 1,
+                  "raw_minerals": 9,
+                  "raw_nutrients": 0,
+                  "runtime_id": 0,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 2,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 1,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 3,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 2,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 4,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 3,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 5,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 4,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 6,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 5,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 7,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 6,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "alive": true,
+                  "faction_filename": "GAIANS",
+                  "id": 1,
+                  "identity": {
+                    "adjective": "Gaian",
+                    "formal_name": "Gaia's Stepdaughters",
+                    "leader_description": "beautiful",
+                    "leader_name": "Deirdre",
+                    "leader_title": "Lady",
+                    "noun": "Gaians"
+                  },
+                  "is_human": true,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "HIVE",
+                  "id": 2,
+                  "identity": {
+                    "adjective": "Hive",
+                    "formal_name": "Human Hive",
+                    "leader_description": "ruthless",
+                    "leader_name": "Yang",
+                    "leader_title": "Chairman",
+                    "noun": "Hive"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "UNIV",
+                  "id": 3,
+                  "identity": {
+                    "adjective": "University",
+                    "formal_name": "University of Planet",
+                    "leader_description": "brilliant",
+                    "leader_name": "Zakharov",
+                    "leader_title": "Provost",
+                    "noun": "University"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    2
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "MORGAN",
+                  "id": 4,
+                  "identity": {
+                    "adjective": "Morganic",
+                    "formal_name": "Morgan Industries",
+                    "leader_description": "shrewd",
+                    "leader_name": "Morgan",
+                    "leader_title": "CEO",
+                    "noun": "Morganites"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "SPARTANS",
+                  "id": 5,
+                  "identity": {
+                    "adjective": "Spartan",
+                    "formal_name": "Spartan Federation",
+                    "leader_description": "vigilant",
+                    "leader_name": "Santiago",
+                    "leader_title": "Colonel",
+                    "noun": "Spartans"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "BELIEVE",
+                  "id": 6,
+                  "identity": {
+                    "adjective": "Believing",
+                    "formal_name": "The Lord's Believers",
+                    "leader_description": "pious",
+                    "leader_name": "Miriam",
+                    "leader_title": "Sister",
+                    "noun": "Believers"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "PEACE",
+                  "id": 7,
+                  "identity": {
+                    "adjective": "Peacekeeper",
+                    "formal_name": "Peacekeeping Forces",
+                    "leader_description": "humane",
+                    "leader_name": "Lal",
+                    "leader_title": "Brother",
+                    "noun": "Peacekeepers"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                }
+              ],
+              "turn": 1,
+              "units": [
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 1,
+                  "prototype": "Scout Patrol",
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 2,
+                  "prototype": "Scout Patrol",
+                  "x": 20,
+                  "y": 68
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 3,
+                  "prototype": "Scout Patrol",
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 4,
+                  "prototype": "Scout Patrol",
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 5,
+                  "prototype": "Scout Rover",
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 6,
+                  "prototype": "Scout Patrol",
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 7,
+                  "prototype": "Scout Patrol",
+                  "x": 14,
+                  "y": 60
+                }
+              ]
+            }
+          },
+          {
+            "dialog": {
+              "entries": [
+                "NO. CALL OFF THE ATTACK.",
+                "YOS. PROCEED AS ORDERED."
+              ],
+              "locations": {
+                "elements": [
+                  {
+                    "bounds": [
+                      453,
+                      266,
+                      568,
+                      276
+                    ],
+                    "id": "caption",
+                    "label": "SECURITY CHIEF",
+                    "measurement": "glyph-pixels",
+                    "parent": null,
+                    "role": "text"
+                  },
+                  {
+                    "bounds": [
+                      390,
+                      293,
+                      816,
+                      308
+                    ],
+                    "id": "introduction",
+                    "label": "OUR FORCES ARE READY TO BEGIN THE ASSAULT, LADY DEIRDRE. THEIR",
+                    "measurement": "glyph-pixels",
+                    "parent": null,
+                    "role": "text"
+                  },
+                  {
+                    "bounds": [
+                      390,
+                      313,
+                      718,
+                      328
+                    ],
+                    "id": "odds",
+                    "label": "ODDS ARE12 TO 7: SHALL | ORDER THEM TO PROCEED?",
+                    "measurement": "glyph-pixels",
+                    "parent": null,
+                    "role": "text"
+                  },
+                  {
+                    "bounds": [
+                      178,
+                      287,
+                      378,
+                      407
+                    ],
+                    "id": "illustration",
+                    "label": "Attack illustration",
+                    "measurement": "painted-frame",
+                    "parent": null,
+                    "role": "image"
+                  },
+                  {
+                    "bounds": [
+                      183,
+                      420,
+                      838,
+                      440
+                    ],
+                    "id": "row-0",
+                    "label": "NO. CALL OFF THE ATTACK.",
+                    "measurement": "painted-control",
+                    "parent": null,
+                    "role": "option",
+                    "selected": true
+                  },
+                  {
+                    "bounds": [
+                      183,
+                      442,
+                      838,
+                      462
+                    ],
+                    "id": "row-1",
+                    "label": "YOS. PROCEED AS ORDERED.",
+                    "measurement": "painted-control",
+                    "parent": null,
+                    "role": "option",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      183,
+                      472,
+                      838,
+                      492
+                    ],
+                    "id": "ok",
+                    "label": "OK",
+                    "measurement": "painted-control",
+                    "parent": null,
+                    "role": "button"
+                  }
+                ],
+                "size": [
+                  1024,
+                  768
+                ],
+                "space": "viewport-pixels-top-left"
+              },
+              "odds": [
+                12,
+                7
+              ],
+              "selected": 0
+            },
+            "id": "second-odds",
+            "world": {
+              "bases": [
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 1,
+                  "population": 1,
+                  "project_id": 1,
+                  "raw_minerals": 9,
+                  "raw_nutrients": 0,
+                  "runtime_id": 0,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 2,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 1,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 3,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 2,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 4,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 3,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 5,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 4,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 6,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 5,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 7,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 6,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "alive": true,
+                  "faction_filename": "GAIANS",
+                  "id": 1,
+                  "identity": {
+                    "adjective": "Gaian",
+                    "formal_name": "Gaia's Stepdaughters",
+                    "leader_description": "beautiful",
+                    "leader_name": "Deirdre",
+                    "leader_title": "Lady",
+                    "noun": "Gaians"
+                  },
+                  "is_human": true,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "HIVE",
+                  "id": 2,
+                  "identity": {
+                    "adjective": "Hive",
+                    "formal_name": "Human Hive",
+                    "leader_description": "ruthless",
+                    "leader_name": "Yang",
+                    "leader_title": "Chairman",
+                    "noun": "Hive"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "UNIV",
+                  "id": 3,
+                  "identity": {
+                    "adjective": "University",
+                    "formal_name": "University of Planet",
+                    "leader_description": "brilliant",
+                    "leader_name": "Zakharov",
+                    "leader_title": "Provost",
+                    "noun": "University"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    2
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "MORGAN",
+                  "id": 4,
+                  "identity": {
+                    "adjective": "Morganic",
+                    "formal_name": "Morgan Industries",
+                    "leader_description": "shrewd",
+                    "leader_name": "Morgan",
+                    "leader_title": "CEO",
+                    "noun": "Morganites"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "SPARTANS",
+                  "id": 5,
+                  "identity": {
+                    "adjective": "Spartan",
+                    "formal_name": "Spartan Federation",
+                    "leader_description": "vigilant",
+                    "leader_name": "Santiago",
+                    "leader_title": "Colonel",
+                    "noun": "Spartans"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "BELIEVE",
+                  "id": 6,
+                  "identity": {
+                    "adjective": "Believing",
+                    "formal_name": "The Lord's Believers",
+                    "leader_description": "pious",
+                    "leader_name": "Miriam",
+                    "leader_title": "Sister",
+                    "noun": "Believers"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "PEACE",
+                  "id": 7,
+                  "identity": {
+                    "adjective": "Peacekeeper",
+                    "formal_name": "Peacekeeping Forces",
+                    "leader_description": "humane",
+                    "leader_name": "Lal",
+                    "leader_title": "Brother",
+                    "noun": "Peacekeepers"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                }
+              ],
+              "turn": 1,
+              "units": [
+                {
+                  "damage": 0,
+                  "movement_spent": 3,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 1,
+                  "prototype": "Scout Patrol",
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 2,
+                  "prototype": "Scout Patrol",
+                  "x": 20,
+                  "y": 68
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 3,
+                  "prototype": "Scout Patrol",
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 4,
+                  "prototype": "Scout Patrol",
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 5,
+                  "prototype": "Scout Rover",
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 6,
+                  "prototype": "Scout Patrol",
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 7,
+                  "prototype": "Scout Patrol",
+                  "x": 14,
+                  "y": 60
+                }
+              ]
+            }
+          },
+          {
+            "dialog": {
+              "entries": [
+                "NO. CALL OFF THE ATTACK.",
+                "YOS. PROCEED AS ORDERED."
+              ],
+              "locations": {
+                "elements": [
+                  {
+                    "bounds": [
+                      453,
+                      266,
+                      568,
+                      276
+                    ],
+                    "id": "caption",
+                    "label": "SECURITY CHIEF",
+                    "measurement": "glyph-pixels",
+                    "parent": null,
+                    "role": "text"
+                  },
+                  {
+                    "bounds": [
+                      390,
+                      293,
+                      816,
+                      308
+                    ],
+                    "id": "introduction",
+                    "label": "OUR FORCES ARE READY TO BEGIN THE ASSAULT, LADY DEIRDRE. THEIR",
+                    "measurement": "glyph-pixels",
+                    "parent": null,
+                    "role": "text"
+                  },
+                  {
+                    "bounds": [
+                      390,
+                      313,
+                      718,
+                      328
+                    ],
+                    "id": "odds",
+                    "label": "ODDS ARE12 TO 7: SHALL | ORDER THEM TO PROCEED?",
+                    "measurement": "glyph-pixels",
+                    "parent": null,
+                    "role": "text"
+                  },
+                  {
+                    "bounds": [
+                      178,
+                      287,
+                      378,
+                      407
+                    ],
+                    "id": "illustration",
+                    "label": "Attack illustration",
+                    "measurement": "painted-frame",
+                    "parent": null,
+                    "role": "image"
+                  },
+                  {
+                    "bounds": [
+                      183,
+                      420,
+                      838,
+                      440
+                    ],
+                    "id": "row-0",
+                    "label": "NO. CALL OFF THE ATTACK.",
+                    "measurement": "painted-control",
+                    "parent": null,
+                    "role": "option",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      183,
+                      442,
+                      838,
+                      462
+                    ],
+                    "id": "row-1",
+                    "label": "YOS. PROCEED AS ORDERED.",
+                    "measurement": "painted-control",
+                    "parent": null,
+                    "role": "option",
+                    "selected": true
+                  },
+                  {
+                    "bounds": [
+                      183,
+                      472,
+                      838,
+                      492
+                    ],
+                    "id": "ok",
+                    "label": "OK",
+                    "measurement": "painted-control",
+                    "parent": null,
+                    "role": "button"
+                  }
+                ],
+                "size": [
+                  1024,
+                  768
+                ],
+                "space": "viewport-pixels-top-left"
+              },
+              "odds": [
+                12,
+                7
+              ],
+              "selected": 1
+            },
+            "id": "proceed-selected",
+            "world": {
+              "bases": [
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 1,
+                  "population": 1,
+                  "project_id": 1,
+                  "raw_minerals": 9,
+                  "raw_nutrients": 0,
+                  "runtime_id": 0,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 2,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 1,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 3,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 2,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 4,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 3,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 5,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 4,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 6,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 5,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 7,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 6,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "alive": true,
+                  "faction_filename": "GAIANS",
+                  "id": 1,
+                  "identity": {
+                    "adjective": "Gaian",
+                    "formal_name": "Gaia's Stepdaughters",
+                    "leader_description": "beautiful",
+                    "leader_name": "Deirdre",
+                    "leader_title": "Lady",
+                    "noun": "Gaians"
+                  },
+                  "is_human": true,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "HIVE",
+                  "id": 2,
+                  "identity": {
+                    "adjective": "Hive",
+                    "formal_name": "Human Hive",
+                    "leader_description": "ruthless",
+                    "leader_name": "Yang",
+                    "leader_title": "Chairman",
+                    "noun": "Hive"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "UNIV",
+                  "id": 3,
+                  "identity": {
+                    "adjective": "University",
+                    "formal_name": "University of Planet",
+                    "leader_description": "brilliant",
+                    "leader_name": "Zakharov",
+                    "leader_title": "Provost",
+                    "noun": "University"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    2
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "MORGAN",
+                  "id": 4,
+                  "identity": {
+                    "adjective": "Morganic",
+                    "formal_name": "Morgan Industries",
+                    "leader_description": "shrewd",
+                    "leader_name": "Morgan",
+                    "leader_title": "CEO",
+                    "noun": "Morganites"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "SPARTANS",
+                  "id": 5,
+                  "identity": {
+                    "adjective": "Spartan",
+                    "formal_name": "Spartan Federation",
+                    "leader_description": "vigilant",
+                    "leader_name": "Santiago",
+                    "leader_title": "Colonel",
+                    "noun": "Spartans"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "BELIEVE",
+                  "id": 6,
+                  "identity": {
+                    "adjective": "Believing",
+                    "formal_name": "The Lord's Believers",
+                    "leader_description": "pious",
+                    "leader_name": "Miriam",
+                    "leader_title": "Sister",
+                    "noun": "Believers"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "PEACE",
+                  "id": 7,
+                  "identity": {
+                    "adjective": "Peacekeeper",
+                    "formal_name": "Peacekeeping Forces",
+                    "leader_description": "humane",
+                    "leader_name": "Lal",
+                    "leader_title": "Brother",
+                    "noun": "Peacekeepers"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                }
+              ],
+              "turn": 1,
+              "units": [
+                {
+                  "damage": 0,
+                  "movement_spent": 3,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 1,
+                  "prototype": "Scout Patrol",
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 2,
+                  "prototype": "Scout Patrol",
+                  "x": 20,
+                  "y": 68
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 3,
+                  "prototype": "Scout Patrol",
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 4,
+                  "prototype": "Scout Patrol",
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 5,
+                  "prototype": "Scout Rover",
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 6,
+                  "prototype": "Scout Patrol",
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 7,
+                  "prototype": "Scout Patrol",
+                  "x": 14,
+                  "y": 60
+                }
+              ]
+            }
+          },
+          {
+            "id": "promotion",
+            "notice": {
+              "locations": {
+                "elements": [
+                  {
+                    "bounds": [
+                      454,
+                      266,
+                      569,
+                      276
+                    ],
+                    "id": "caption",
+                    "label": "SECURITY CHIEF",
+                    "measurement": "glyph-pixels",
+                    "parent": null,
+                    "role": "caption"
+                  },
+                  {
+                    "bounds": [
+                      389,
+                      307,
+                      567,
+                      325
+                    ],
+                    "id": "promotion",
+                    "label": "ACHIEVED GREEN STATUS.",
+                    "measurement": "glyph-pixels",
+                    "parent": null,
+                    "role": "promotion"
+                  },
+                  {
+                    "bounds": [
+                      182,
+                      422,
+                      840,
+                      442
+                    ],
+                    "id": "ok",
+                    "label": "OK",
+                    "measurement": "painted-control",
+                    "parent": null,
+                    "role": "button"
+                  }
+                ],
+                "size": [
+                  1024,
+                  768
+                ],
+                "space": "viewport-pixels-top-left"
+              },
+              "message": "ACHIEVED GREEN STATUS."
+            },
+            "world": {
+              "bases": [
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 1,
+                  "population": 1,
+                  "project_id": 1,
+                  "raw_minerals": 9,
+                  "raw_nutrients": 0,
+                  "runtime_id": 0,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 2,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 1,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 3,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 2,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 4,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 3,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 5,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 4,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 6,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 5,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 7,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 6,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "alive": true,
+                  "faction_filename": "GAIANS",
+                  "id": 1,
+                  "identity": {
+                    "adjective": "Gaian",
+                    "formal_name": "Gaia's Stepdaughters",
+                    "leader_description": "beautiful",
+                    "leader_name": "Deirdre",
+                    "leader_title": "Lady",
+                    "noun": "Gaians"
+                  },
+                  "is_human": true,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "HIVE",
+                  "id": 2,
+                  "identity": {
+                    "adjective": "Hive",
+                    "formal_name": "Human Hive",
+                    "leader_description": "ruthless",
+                    "leader_name": "Yang",
+                    "leader_title": "Chairman",
+                    "noun": "Hive"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "UNIV",
+                  "id": 3,
+                  "identity": {
+                    "adjective": "University",
+                    "formal_name": "University of Planet",
+                    "leader_description": "brilliant",
+                    "leader_name": "Zakharov",
+                    "leader_title": "Provost",
+                    "noun": "University"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    2
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "MORGAN",
+                  "id": 4,
+                  "identity": {
+                    "adjective": "Morganic",
+                    "formal_name": "Morgan Industries",
+                    "leader_description": "shrewd",
+                    "leader_name": "Morgan",
+                    "leader_title": "CEO",
+                    "noun": "Morganites"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "SPARTANS",
+                  "id": 5,
+                  "identity": {
+                    "adjective": "Spartan",
+                    "formal_name": "Spartan Federation",
+                    "leader_description": "vigilant",
+                    "leader_name": "Santiago",
+                    "leader_title": "Colonel",
+                    "noun": "Spartans"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "BELIEVE",
+                  "id": 6,
+                  "identity": {
+                    "adjective": "Believing",
+                    "formal_name": "The Lord's Believers",
+                    "leader_description": "pious",
+                    "leader_name": "Miriam",
+                    "leader_title": "Sister",
+                    "noun": "Believers"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "PEACE",
+                  "id": 7,
+                  "identity": {
+                    "adjective": "Peacekeeper",
+                    "formal_name": "Peacekeeping Forces",
+                    "leader_description": "humane",
+                    "leader_name": "Lal",
+                    "leader_title": "Brother",
+                    "noun": "Peacekeepers"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                }
+              ],
+              "turn": 1,
+              "units": [
+                {
+                  "damage": 1,
+                  "movement_spent": 3,
+                  "native_morale": 2,
+                  "order_code": 0,
+                  "owner": 1,
+                  "prototype": "Scout Patrol",
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 10,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 2,
+                  "prototype": "Scout Patrol",
+                  "x": 20,
+                  "y": 68
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 3,
+                  "prototype": "Scout Patrol",
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 4,
+                  "prototype": "Scout Patrol",
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 5,
+                  "prototype": "Scout Rover",
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 6,
+                  "prototype": "Scout Patrol",
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 7,
+                  "prototype": "Scout Patrol",
+                  "x": 14,
+                  "y": 60
+                }
+              ]
+            }
+          },
+          {
+            "id": "first-battle-milestone",
+            "notice": {
+              "caption": "LADY DEIRDRE WINS THE FIRST PLANETARY BATTLE AGAINST CHAIRMAN YANG OF THE HIVE!",
+              "locations": {
+                "elements": [
+                  {
+                    "bounds": [
+                      257,
+                      132,
+                      739,
+                      143
+                    ],
+                    "id": "caption",
+                    "label": "LADY DEIRDRE WINS THE FIRST PLANETARY BATTLE AGAINST CHAIRMAN YANG OF THE HIVE!",
+                    "measurement": "glyph-pixels",
+                    "parent": null,
+                    "role": "caption"
+                  },
+                  {
+                    "bounds": [
+                      824,
+                      748,
+                      1024,
+                      767
+                    ],
+                    "id": "back",
+                    "label": "BACK",
+                    "measurement": "painted-control",
+                    "parent": null,
+                    "role": "button"
+                  }
+                ],
+                "size": [
+                  1024,
+                  768
+                ],
+                "space": "viewport-pixels-top-left"
+              }
+            },
+            "world": {
+              "bases": [
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 1,
+                  "population": 1,
+                  "project_id": 1,
+                  "raw_minerals": 9,
+                  "raw_nutrients": 0,
+                  "runtime_id": 0,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 2,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 1,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 3,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 2,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 4,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 3,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 5,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 4,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 6,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 5,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 7,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 6,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "alive": true,
+                  "faction_filename": "GAIANS",
+                  "id": 1,
+                  "identity": {
+                    "adjective": "Gaian",
+                    "formal_name": "Gaia's Stepdaughters",
+                    "leader_description": "beautiful",
+                    "leader_name": "Deirdre",
+                    "leader_title": "Lady",
+                    "noun": "Gaians"
+                  },
+                  "is_human": true,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "HIVE",
+                  "id": 2,
+                  "identity": {
+                    "adjective": "Hive",
+                    "formal_name": "Human Hive",
+                    "leader_description": "ruthless",
+                    "leader_name": "Yang",
+                    "leader_title": "Chairman",
+                    "noun": "Hive"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "UNIV",
+                  "id": 3,
+                  "identity": {
+                    "adjective": "University",
+                    "formal_name": "University of Planet",
+                    "leader_description": "brilliant",
+                    "leader_name": "Zakharov",
+                    "leader_title": "Provost",
+                    "noun": "University"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    2
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "MORGAN",
+                  "id": 4,
+                  "identity": {
+                    "adjective": "Morganic",
+                    "formal_name": "Morgan Industries",
+                    "leader_description": "shrewd",
+                    "leader_name": "Morgan",
+                    "leader_title": "CEO",
+                    "noun": "Morganites"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "SPARTANS",
+                  "id": 5,
+                  "identity": {
+                    "adjective": "Spartan",
+                    "formal_name": "Spartan Federation",
+                    "leader_description": "vigilant",
+                    "leader_name": "Santiago",
+                    "leader_title": "Colonel",
+                    "noun": "Spartans"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "BELIEVE",
+                  "id": 6,
+                  "identity": {
+                    "adjective": "Believing",
+                    "formal_name": "The Lord's Believers",
+                    "leader_description": "pious",
+                    "leader_name": "Miriam",
+                    "leader_title": "Sister",
+                    "noun": "Believers"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "PEACE",
+                  "id": 7,
+                  "identity": {
+                    "adjective": "Peacekeeper",
+                    "formal_name": "Peacekeeping Forces",
+                    "leader_description": "humane",
+                    "leader_name": "Lal",
+                    "leader_title": "Brother",
+                    "noun": "Peacekeepers"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                }
+              ],
+              "turn": 1,
+              "units": [
+                {
+                  "damage": 1,
+                  "movement_spent": 3,
+                  "native_morale": 2,
+                  "order_code": 0,
+                  "owner": 1,
+                  "prototype": "Scout Patrol",
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 3,
+                  "prototype": "Scout Patrol",
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 4,
+                  "prototype": "Scout Patrol",
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 5,
+                  "prototype": "Scout Rover",
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 6,
+                  "prototype": "Scout Patrol",
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 7,
+                  "prototype": "Scout Patrol",
+                  "x": 14,
+                  "y": 60
+                }
+              ]
+            }
+          },
+          {
+            "id": "milestone-gallery",
+            "notice": {
+              "locations": {
+                "elements": [
+                  {
+                    "bounds": [
+                      824,
+                      748,
+                      1024,
+                      767
+                    ],
+                    "id": "close",
+                    "label": "CLOSE",
+                    "measurement": "painted-control",
+                    "parent": null,
+                    "role": "button"
+                  }
+                ],
+                "size": [
+                  1024,
+                  768
+                ],
+                "space": "viewport-pixels-top-left"
+              }
+            },
+            "world": {
+              "bases": [
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 1,
+                  "population": 1,
+                  "project_id": 1,
+                  "raw_minerals": 9,
+                  "raw_nutrients": 0,
+                  "runtime_id": 0,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 2,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 1,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 3,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 2,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 4,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 3,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 5,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 4,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 6,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 5,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 7,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 6,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "alive": true,
+                  "faction_filename": "GAIANS",
+                  "id": 1,
+                  "identity": {
+                    "adjective": "Gaian",
+                    "formal_name": "Gaia's Stepdaughters",
+                    "leader_description": "beautiful",
+                    "leader_name": "Deirdre",
+                    "leader_title": "Lady",
+                    "noun": "Gaians"
+                  },
+                  "is_human": true,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "HIVE",
+                  "id": 2,
+                  "identity": {
+                    "adjective": "Hive",
+                    "formal_name": "Human Hive",
+                    "leader_description": "ruthless",
+                    "leader_name": "Yang",
+                    "leader_title": "Chairman",
+                    "noun": "Hive"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "UNIV",
+                  "id": 3,
+                  "identity": {
+                    "adjective": "University",
+                    "formal_name": "University of Planet",
+                    "leader_description": "brilliant",
+                    "leader_name": "Zakharov",
+                    "leader_title": "Provost",
+                    "noun": "University"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    2
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "MORGAN",
+                  "id": 4,
+                  "identity": {
+                    "adjective": "Morganic",
+                    "formal_name": "Morgan Industries",
+                    "leader_description": "shrewd",
+                    "leader_name": "Morgan",
+                    "leader_title": "CEO",
+                    "noun": "Morganites"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "SPARTANS",
+                  "id": 5,
+                  "identity": {
+                    "adjective": "Spartan",
+                    "formal_name": "Spartan Federation",
+                    "leader_description": "vigilant",
+                    "leader_name": "Santiago",
+                    "leader_title": "Colonel",
+                    "noun": "Spartans"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "BELIEVE",
+                  "id": 6,
+                  "identity": {
+                    "adjective": "Believing",
+                    "formal_name": "The Lord's Believers",
+                    "leader_description": "pious",
+                    "leader_name": "Miriam",
+                    "leader_title": "Sister",
+                    "noun": "Believers"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "PEACE",
+                  "id": 7,
+                  "identity": {
+                    "adjective": "Peacekeeper",
+                    "formal_name": "Peacekeeping Forces",
+                    "leader_description": "humane",
+                    "leader_name": "Lal",
+                    "leader_title": "Brother",
+                    "noun": "Peacekeepers"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                }
+              ],
+              "turn": 1,
+              "units": [
+                {
+                  "damage": 1,
+                  "movement_spent": 3,
+                  "native_morale": 2,
+                  "order_code": 0,
+                  "owner": 1,
+                  "prototype": "Scout Patrol",
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 3,
+                  "prototype": "Scout Patrol",
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 4,
+                  "prototype": "Scout Patrol",
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 5,
+                  "prototype": "Scout Rover",
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 6,
+                  "prototype": "Scout Patrol",
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 7,
+                  "prototype": "Scout Patrol",
+                  "x": 14,
+                  "y": 60
+                }
+              ]
+            }
+          },
+          {
+            "id": "resolved",
+            "world": {
+              "bases": [
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 1,
+                  "population": 1,
+                  "project_id": 1,
+                  "raw_minerals": 9,
+                  "raw_nutrients": 0,
+                  "runtime_id": 0,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 2,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 1,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 3,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 2,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 4,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 3,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 5,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 4,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 6,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 5,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "doctor_codes": [
+                    1
+                  ],
+                  "owner": 7,
+                  "population": 1,
+                  "project_id": 2,
+                  "raw_minerals": 5,
+                  "raw_nutrients": 0,
+                  "runtime_id": 6,
+                  "specialists": 1,
+                  "worked_mask": 1,
+                  "workers": 0,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "alive": true,
+                  "faction_filename": "GAIANS",
+                  "id": 1,
+                  "identity": {
+                    "adjective": "Gaian",
+                    "formal_name": "Gaia's Stepdaughters",
+                    "leader_description": "beautiful",
+                    "leader_name": "Deirdre",
+                    "leader_title": "Lady",
+                    "noun": "Gaians"
+                  },
+                  "is_human": true,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "HIVE",
+                  "id": 2,
+                  "identity": {
+                    "adjective": "Hive",
+                    "formal_name": "Human Hive",
+                    "leader_description": "ruthless",
+                    "leader_name": "Yang",
+                    "leader_title": "Chairman",
+                    "noun": "Hive"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "UNIV",
+                  "id": 3,
+                  "identity": {
+                    "adjective": "University",
+                    "formal_name": "University of Planet",
+                    "leader_description": "brilliant",
+                    "leader_name": "Zakharov",
+                    "leader_title": "Provost",
+                    "noun": "University"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    2
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "MORGAN",
+                  "id": 4,
+                  "identity": {
+                    "adjective": "Morganic",
+                    "formal_name": "Morgan Industries",
+                    "leader_description": "shrewd",
+                    "leader_name": "Morgan",
+                    "leader_title": "CEO",
+                    "noun": "Morganites"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "SPARTANS",
+                  "id": 5,
+                  "identity": {
+                    "adjective": "Spartan",
+                    "formal_name": "Spartan Federation",
+                    "leader_description": "vigilant",
+                    "leader_name": "Santiago",
+                    "leader_title": "Colonel",
+                    "noun": "Spartans"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "BELIEVE",
+                  "id": 6,
+                  "identity": {
+                    "adjective": "Believing",
+                    "formal_name": "The Lord's Believers",
+                    "leader_description": "pious",
+                    "leader_name": "Miriam",
+                    "leader_title": "Sister",
+                    "noun": "Believers"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                },
+                {
+                  "alive": true,
+                  "faction_filename": "PEACE",
+                  "id": 7,
+                  "identity": {
+                    "adjective": "Peacekeeper",
+                    "formal_name": "Peacekeeping Forces",
+                    "leader_description": "humane",
+                    "leader_name": "Lal",
+                    "leader_title": "Brother",
+                    "noun": "Peacekeepers"
+                  },
+                  "is_human": false,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "research_accumulated": 0,
+                  "research_target": -1
+                }
+              ],
+              "turn": 1,
+              "units": [
+                {
+                  "damage": 1,
+                  "movement_spent": 3,
+                  "native_morale": 2,
+                  "order_code": 0,
+                  "owner": 1,
+                  "prototype": "Scout Patrol",
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 3,
+                  "prototype": "Scout Patrol",
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 4,
+                  "prototype": "Scout Patrol",
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 5,
+                  "prototype": "Scout Rover",
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 6,
+                  "prototype": "Scout Patrol",
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "movement_spent": 0,
+                  "native_morale": 1,
+                  "order_code": 0,
+                  "owner": 7,
+                  "prototype": "Scout Patrol",
+                  "x": 14,
+                  "y": 60
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "147ec2ec4706c7282d934206b15a4a18f1774c31661085343b82c16923c8bcb6",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.live_scout_combat.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "name": "smacx-original-ui",
+    "observation": "All playable factions and original battle controls and positions",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "3eadbdd1852717b66540069e96965c3cab63a1d0db871fa2033d8c74edecadcb",
+  "version": 1
+}
