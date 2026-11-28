@@ -1638,6 +1638,15 @@ silence before entry and after leaving with Music and Voice disabled.
 [Original Workshop tooltips contract](ui/design-workshop-tooltips.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-design-workshop-tooltips.json)
 
+The classic Special Scenario Rules case records 29 checkpoints and all 15
+rule rows. The original Cancel discards the draft and OK persists the paired
+restrictions on reopening. In normal map mode, the HQ menu omits Social
+Engineering and the city production chooser offers four projects without
+Colony Pod. All 20 cells, Formers focus, original Cancel and the return to
+map are measured.
+[Classic special scenario rules contract](ui/classic-scenario-rules.md) ·
+[Original observations](ui/observations/smac-gog-classic-scenario-rules.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
