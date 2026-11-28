@@ -1568,6 +1568,24 @@ Actual victory evaluation remains open.
 [Classic scenario victory contract](ui/classic-scenario-victory.md) ·
 [Original observations](ui/observations/smac-gog-classic-scenario-victory.json)
 
+The live original auto-designed Recon Rover build adds 17 checkpoints.
+Gaia's Landing chooses the already prototyped slot 64, then spends two
+ordinary turns with mineral stock 14, 15 and 0. The original unit is born
+at its home base `(19,67)` with two moves. Both Rover production options
+and the empty waiting queue persist. The same turn's Doctrine: Flexibility
+and three automatic naval proposals also have measured original locations.
+[Original auto-designed Recon Rover build contract](ui/design-workshop-auto-recon-production.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-auto-recon-production.json)
+
+Two original Eco Damage computation cases record eight all-player
+checkpoints and 28 native events. With the same declared worked terrain
+and mineral context, Centauri Preserve lowers the final intermediate
+pressure from 39 to 20. Both branches return and display zero Eco Damage.
+The original city readout and 21 worked-radius locations are measured.
+A positive final value, other facility effects and later accumulation remain open.
+[Original Eco Damage computation contract](state_trace/ecology-compute-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ecology-compute.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
