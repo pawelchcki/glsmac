@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "name": "Original Workshop retirement with a built design in a nonempty queue",
+  "cases": [
+    {
+      "id": "workshop-retire-a-built-and-queued-laser-squad",
+      "algorithm": "ui.workshop_queued_retirement.v1",
+      "input": {
+        "production_case": "workshop-produce-first-laser-squad",
+        "start_checkpoint": "close-gallery",
+        "actions": [
+          "open-base",
+          "open-queue",
+          "select-laser",
+          "insert-laser",
+          "select-scout",
+          "insert-scout",
+          "select-pod",
+          "insert-pod",
+          "accept-queue",
+          "close-base",
+          "open-stock",
+          "select-built",
+          "request-retire",
+          "highlight-retire",
+          "confirm-retire",
+          "close-workshop",
+          "reopen-city",
+          "reopen-queue",
+          "cancel-reopened",
+          "finish-map"
+        ]
+      }
+    }
+  ]
+}

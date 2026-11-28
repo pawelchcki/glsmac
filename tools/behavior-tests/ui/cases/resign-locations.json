@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "Original resignation confirmation, score and Planetary Archives locations",
+  "cases": [
+    {
+      "id": "resign-default-decline",
+      "algorithm": "ui.resign_locations.v1",
+      "input": {
+        "seed": 1,
+        "viewport": [1024, 768],
+        "actions": [[60, 540], [25, 358], [280, 611], "Return"]
+      }
+    },
+    {
+      "id": "resign-confirm-and-archives",
+      "algorithm": "ui.resign_locations.v1",
+      "input": {
+        "seed": 1,
+        "viewport": [1024, 768],
+        "actions": [[60, 540], [25, 358], [280, 611], [500, 352], [509, 380], [635, 521]]
+      }
+    }
+  ]
+}

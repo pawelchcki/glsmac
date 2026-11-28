@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "Original Datalinks technology cross-references and list scrolling",
+  "cases": [
+    {
+      "id": "first-city-datalinks-technology-diagram-links",
+      "algorithm": "ui.datalinks_crossrefs.v1",
+      "input": {
+        "seed": 1,
+        "steps": [
+          {"id": "first-city-map"},
+          {"id": "datalinks-open", "category": "ALL CATEGORIES", "article": "ZONE OF CONTROL", "clicks": [[60, 540], [25, 376], [280, 490]]},
+          {"id": "tech-advances", "category": "TECH ADVANCES", "article": "ADAPTIVE DOCTRINE", "clicks": [[886, 605]]},
+          {"id": "dependent-technology", "category": "TECH ADVANCES", "article": "ADVANCED MILITARY ALGORITHMS", "clicks": [[799, 208]], "park_pointer": [600, 541]},
+          {"id": "back-from-dependent", "category": "TECH ADVANCES", "article": "ADAPTIVE DOCTRINE", "clicks": [[385, 513]]},
+          {"id": "prerequisite-technology", "category": "TECH ADVANCES", "article": "POLYMORPHIC SOFTWARE", "clicks": [[433, 180]], "park_pointer": [600, 541]},
+          {"id": "back-from-prerequisite", "category": "TECH ADVANCES", "article": "ADAPTIVE DOCTRINE", "clicks": [[385, 513]]},
+          {"id": "browse-down", "category": "TECH ADVANCES", "article": "ADAPTIVE DOCTRINE", "clicks": [[330, 478]]},
+          {"id": "browse-up", "category": "TECH ADVANCES", "article": "ADAPTIVE DOCTRINE", "clicks": [[330, 73]]},
+          {"id": "datalinks-closed", "clicks": [[634, 511]]}
+        ]
+      }
+    }
+  ]
+}
