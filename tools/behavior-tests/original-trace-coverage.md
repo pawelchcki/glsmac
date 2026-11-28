@@ -1134,6 +1134,95 @@ and both unit designs remain available.
 [Individual upgrade contract](ui/design-workshop-individual-upgrade.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-design-workshop-individual-upgrade.json)
 
+The original Landmarks trace has 22 checkpoints. An active-unit map click
+pans the camera while keeping the command cursor on the Scout tile. View
+Map lets the same click move the cursor to `(21,67)`. Naming that landmark,
+declining erasure, and confirming erasure all have original painted and
+native evidence. Loading restores the native marker at the Load Summary
+and its original label position after OK. All 1,600 tile records and the
+all-player world stay fixed.
+[Landmark locations contract](ui/landmark-locations.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-landmark-locations.json)
+
+The original Peacekeeper AI Road and Solar Collector trace records seven
+all-player checkpoints and 34 native events. A declared starting Former
+moves to `(15,59)` and selects and completes a Road. It then selects Solar
+Collector and progresses through work values 2, 4 and 6 before completion.
+The original clears both completed orders and preserves the Farm and Road.
+The tile stays outside Gaian visibility throughout this route.
+[AI infrastructure contract](state_trace/ai-rival-infrastructure-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-rival-infrastructure.json)
+
+The separate classic original Workshop trace records ten checkpoints
+and 914 viewport measurements. It covers first-use Tour and Continue,
+the 10 roster cells, 14 presets, three original choices across 20 Weapon
+picker cells, draft changes, Cancel, reopen and Done. Selecting Colony
+Module shows a Colony Pod at 30 minerals. Cancel and reopening restore
+Scout Infantry at 10. The trace observes paint in the classic binary.
+[Classic Workshop contract](ui/classic-workshop-locations.md) ·
+[Original observations](ui/observations/smac-gog-classic-workshop-locations.json)
+
+The separate classic first-city trace independently matches the original
+landing prefix and adds six checkpoints. It measures the city Tour message
+and pointer, the city controls, all eight queue rows and all 20 production
+picker cells. The five classic options include Formers and Stockpile Energy.
+Clicking Stockpile Energy changes focus and Cancel preserves the displayed
+Formers project. City OK restores the original map HUD.
+[Classic city production contract](ui/classic-city-production-locations.md) ·
+[Original observations](ui/observations/smac-gog-classic-city-production-locations.json)
+
+The original Hive AI Mine trace records 11 all-player checkpoints and 50
+native events. A declared starting Former moves to `(2,2)`, where the
+original adds a Road before selecting Mine. Native work rises from 2 to 14
+before Mine completion at MY2111. The original clears the order and work
+and preserves the Farm and Road. The Mine's rendered bounds are unobserved.
+[AI Mine contract](state_trace/ai-rival-mine-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-rival-mine.json)
+
+The separate classic Social Engineering trace records 28 checkpoints.
+It locates the first-use guide, policy and modifier grid, ratings, faction
+icons and every allocation control in the observed views. Reset and Cancel
+restore the starting rates and retain the Labs lock. OK keeps edited values.
+An actual original save and load restores the 50/10/40 split after the
+player separately commits 50/0/50. The classic evidence is painted and
+verified through the game's save interface.
+[Classic allocation contract](ui/classic-social-locations.md) ·
+[Original observations](ui/observations/smac-gog-classic-social-locations.json)
+
+The separate classic first-turn trace adds six checkpoints after the
+independently repeated landing. Turn Complete shows the Operations Director
+warning, with Cancel selected. Accepting that default keeps MY2101. Choosing
+Yes and pressing OK advances the original displayed year to MY2102. Both
+choices, the warning frame and the painted campaign and Scout readouts
+have measured coordinates.
+[Classic first-turn contract](ui/classic-first-turn-warning.md) ·
+[Original observations](ui/observations/smac-gog-classic-first-turn-warning.json)
+
+The classic Workshop stock Apply trace records 14 checkpoints and
+measures the production picker, Workshop and resulting city views. Apply
+matches the 30-mineral Colony Pod draft to the original `* Colony` design.
+Done returns to the picker with Formers focused. Choosing Colony Pod and
+pressing OK changes the city project. Reopening and canceling preserve it.
+[Classic stock Apply contract](ui/classic-workshop-stock-apply.md) ·
+[Original observations](ui/observations/smac-gog-classic-workshop-stock-apply.json)
+
+The original Pirates Sea Former trace records five all-player checkpoints
+and 33 native events. On the declared coastal map, the source-granted Sea
+Former sails from `(2,76)` to `(2,78)`. The original selects Kelp Farm and
+works through values 2, 4 and 6 before completion. The Kelp Farm bit is the
+only change to the observed tile items. The tile stays outside Gaian visibility.
+[Pirates Kelp Farm contract](state_trace/ai-pirate-kelp-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-pirate-kelp.json)
+
+The classic Warning and Map Preferences trace records 13 checkpoints and
+locates all 17 warning choices across two pages plus eight Map Preferences
+choices. Cancel preserves the Gaia's Landing label. OK hides it, and a
+second OK restores the label to its original position in each run. The
+absolute label height varies across generated maps, so the published label
+rectangle uses its initial glyph origin. The other viewport bounds are exact.
+[Classic Map Preferences contract](ui/classic-map-preferences.md) ·
+[Original observations](ui/observations/smac-gog-classic-map-preferences.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

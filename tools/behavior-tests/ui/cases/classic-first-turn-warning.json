@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "Classic original first-turn confirmation, refusal and actual turn advance",
+  "cases": [
+    {
+      "id": "classic-first-turn-warning-both-replies",
+      "algorithm": "ui.classic_first_turn_warning.v1",
+      "input": {
+        "landing_prefix": "classic-gaian-planetfall-first-base-and-tour-close",
+        "viewport": [1024, 768],
+        "actions": [
+          {"id": "warning-open", "control": "turn-complete", "click": [903, 586]},
+          {"id": "warning-default-decline", "key": "Enter"},
+          {"id": "warning-reopen", "control": "turn-complete", "click": [903, 586]},
+          {"id": "warning-choose-yes", "control": "yes", "click": [506, 372]},
+          {"id": "warning-confirm", "control": "ok", "click": [506, 402]}
+        ]
+      }
+    }
+  ]
+}

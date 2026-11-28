@@ -1,0 +1,3854 @@
+{
+  "captured_at": "2026-11-28T18:36:34.671182+00:00",
+  "observations": [
+    {
+      "case_sha256": "3bf8a595a815f6beb1be14fb1dc40d8d11e3ca58501b1303302292576636074c",
+      "id": "name-erase-and-reload-trace-ridge",
+      "output": {
+        "native_tiles_checked": 1600,
+        "relationships": {
+          "player:1": {
+            "agenda": [
+              0,
+              0,
+              0,
+              0,
+              512,
+              0,
+              0,
+              0
+            ],
+            "energy": 11,
+            "friction": [
+              6,
+              4,
+              1,
+              4,
+              6,
+              6,
+              2,
+              1
+            ],
+            "last_spoke": [
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            "native_counter": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "patience": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "status": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "player:2": {
+            "agenda": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              512,
+              0
+            ],
+            "energy": 10,
+            "friction": [
+              4,
+              7,
+              5,
+              1,
+              6,
+              4,
+              1,
+              7
+            ],
+            "last_spoke": [
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            "native_counter": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "patience": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "status": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "player:3": {
+            "agenda": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              512,
+              0
+            ],
+            "energy": 10,
+            "friction": [
+              1,
+              7,
+              1,
+              4,
+              2,
+              7,
+              3,
+              5
+            ],
+            "last_spoke": [
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            "native_counter": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "patience": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "status": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "player:4": {
+            "agenda": [
+              0,
+              512,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "energy": 110,
+            "friction": [
+              4,
+              1,
+              1,
+              6,
+              2,
+              1,
+              7,
+              4
+            ],
+            "last_spoke": [
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            "native_counter": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "patience": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "status": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "player:5": {
+            "agenda": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              512
+            ],
+            "energy": 10,
+            "friction": [
+              1,
+              1,
+              4,
+              1,
+              3,
+              7,
+              2,
+              7
+            ],
+            "last_spoke": [
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            "native_counter": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "patience": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "status": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "player:6": {
+            "agenda": [
+              0,
+              0,
+              512,
+              512,
+              0,
+              0,
+              0,
+              0
+            ],
+            "energy": 10,
+            "friction": [
+              3,
+              2,
+              1,
+              5,
+              1,
+              1,
+              3,
+              1
+            ],
+            "last_spoke": [
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            "native_counter": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "patience": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "status": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "player:7": {
+            "agenda": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              512,
+              0,
+              0
+            ],
+            "energy": 10,
+            "friction": [
+              2,
+              1,
+              5,
+              5,
+              7,
+              7,
+              2,
+              2
+            ],
+            "last_spoke": [
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            "native_counter": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "patience": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "status": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "target_tile": {
+          "address_offset_bytes": 59400,
+          "climate": 96,
+          "contour": 64,
+          "items": 4096,
+          "landmarks": 4194304,
+          "occupant_slot": 0,
+          "region": 1,
+          "territory_owner_slot": 1,
+          "visibility_mask": 2,
+          "x": 21,
+          "y": 67
+        },
+        "tile_columns": [
+          "address_offset_bytes",
+          "x",
+          "y",
+          "climate",
+          "contour",
+          "region",
+          "visibility_mask",
+          "territory_owner_slot",
+          "occupant_slot",
+          "items",
+          "landmarks"
+        ],
+        "trace": [
+          {
+            "id": "map-ready",
+            "native": {
+              "camera": {
+                "pixel_origin_xy": [
+                  0,
+                  0
+                ],
+                "pixels_per_half_tile_xy": [
+                  48,
+                  24
+                ],
+                "pixels_per_tile_xy": [
+                  96,
+                  48
+                ],
+                "target_tile_xy": [
+                  19,
+                  67
+                ],
+                "top_left_tile_xy": [
+                  8,
+                  54
+                ],
+                "zoom_factor": 0
+              },
+              "cursor": [
+                19,
+                67
+              ],
+              "landmarks": [],
+              "modal": 0,
+              "mode": 1,
+              "selection": 0
+            },
+            "paint": {
+              "label": null,
+              "landmark_commands": null,
+              "menu_headers": []
+            },
+            "panel": "map",
+            "save_present": false,
+            "tile_changes": []
+          },
+          {
+            "id": "unit-mode-camera-pick",
+            "native": {
+              "camera": {
+                "pixel_origin_xy": [
+                  0,
+                  0
+                ],
+                "pixels_per_half_tile_xy": [
+                  48,
+                  24
+                ],
+                "pixels_per_tile_xy": [
+                  96,
+                  48
+                ],
+                "target_tile_xy": [
+                  21,
+                  67
+                ],
+                "top_left_tile_xy": [
+                  10,
+                  54
+                ],
+                "zoom_factor": 0
+              },
+              "cursor": [
+                19,
+                67
+              ],
+              "landmarks": [],
+              "modal": 0,
+              "mode": 1,
+              "selection": 0
+            },
+            "paint": {
+              "label": null,
+              "landmark_commands": null,
+              "menu_headers": []
+            },
+            "panel": "map",
+            "save_present": false,
+            "tile_changes": []
+          },
+          {
+            "id": "center-scout",
+            "native": {
+              "camera": {
+                "pixel_origin_xy": [
+                  0,
+                  0
+                ],
+                "pixels_per_half_tile_xy": [
+                  48,
+                  24
+                ],
+                "pixels_per_tile_xy": [
+                  96,
+                  48
+                ],
+                "target_tile_xy": [
+                  19,
+                  67
+                ],
+                "top_left_tile_xy": [
+                  8,
+                  54
+                ],
+                "zoom_factor": 0
+              },
+              "cursor": [
+                19,
+                67
+              ],
+              "landmarks": [],
+              "modal": 0,
+              "mode": 1,
+              "selection": 0
+            },
+            "paint": {
+              "label": null,
+              "landmark_commands": null,
+              "menu_headers": []
+            },
+            "panel": "map",
+            "save_present": false,
+            "tile_changes": []
+          },
+          {
+            "id": "view-mode",
+            "native": {
+              "camera": {
+                "pixel_origin_xy": [
+                  0,
+                  0
+                ],
+                "pixels_per_half_tile_xy": [
+                  48,
+                  24
+                ],
+                "pixels_per_tile_xy": [
+                  96,
+                  48
+                ],
+                "target_tile_xy": [
+                  19,
+                  67
+                ],
+                "top_left_tile_xy": [
+                  8,
+                  54
+                ],
+                "zoom_factor": 0
+              },
+              "cursor": [
+                19,
+                67
+              ],
+              "landmarks": [],
+              "modal": 0,
+              "mode": 0,
+              "selection": 0
+            },
+            "paint": {
+              "label": null,
+              "landmark_commands": null,
+              "menu_headers": []
+            },
+            "panel": "map",
+            "save_present": false,
+            "tile_changes": []
+          },
+          {
+            "id": "view-mode-tile-pick",
+            "native": {
+              "camera": {
+                "pixel_origin_xy": [
+                  0,
+                  0
+                ],
+                "pixels_per_half_tile_xy": [
+                  48,
+                  24
+                ],
+                "pixels_per_tile_xy": [
+                  96,
+                  48
+                ],
+                "target_tile_xy": [
+                  21,
+                  67
+                ],
+                "top_left_tile_xy": [
+                  10,
+                  54
+                ],
+                "zoom_factor": 0
+              },
+              "cursor": [
+                21,
+                67
+              ],
+              "landmarks": [],
+              "modal": 0,
+              "mode": 0,
+              "selection": 0
+            },
+            "paint": {
+              "label": null,
+              "landmark_commands": null,
+              "menu_headers": []
+            },
+            "panel": "map",
+            "save_present": false,
+            "tile_changes": []
+          },
+          {
+            "id": "landmark-commands",
+            "native": {
+              "camera": {
+                "pixel_origin_xy": [
+                  0,
+                  0
+                ],
+                "pixels_per_half_tile_xy": [
+                  48,
+                  24
+                ],
+                "pixels_per_tile_xy": [
+                  96,
+                  48
+                ],
+                "target_tile_xy": [
+                  21,
+                  67
+                ],
+                "top_left_tile_xy": [
+                  10,
+                  54
+                ],
+                "zoom_factor": 0
+              },
+              "cursor": [
+                21,
+                67
+              ],
+              "landmarks": [],
+              "modal": 1,
+              "mode": 0,
+              "selection": 0
+            },
+            "paint": {
+              "label": null,
+              "landmark_commands": [
+                {
+                  "bounds": [
+                    140,
+                    341,
+                    453,
+                    361
+                  ],
+                  "glyph_bounds": [
+                    152,
+                    345,
+                    439,
+                    357
+                  ],
+                  "index": 17,
+                  "label": "NAME LANDMARK",
+                  "right_glyph_bounds": [
+                    392,
+                    345,
+                    439,
+                    357
+                  ],
+                  "tone": "light"
+                },
+                {
+                  "bounds": [
+                    140,
+                    361,
+                    453,
+                    381
+                  ],
+                  "glyph_bounds": [
+                    152,
+                    365,
+                    438,
+                    377
+                  ],
+                  "index": 18,
+                  "label": "ERASE LANDMARK",
+                  "right_glyph_bounds": [
+                    359,
+                    365,
+                    438,
+                    377
+                  ],
+                  "tone": "light"
+                }
+              ],
+              "menu_headers": [
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    349,
+                    133,
+                    366
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    352,
+                    50,
+                    364
+                  ],
+                  "index": 0,
+                  "label": "GAME"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    367,
+                    133,
+                    384
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    370,
+                    28,
+                    383
+                  ],
+                  "index": 1,
+                  "label": "HQ"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    385,
+                    133,
+                    402
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    388,
+                    79,
+                    400
+                  ],
+                  "index": 2,
+                  "label": "NETWORK"
+                },
+                {
+                  "active": true,
+                  "bounds": [
+                    5,
+                    403,
+                    133,
+                    421
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    406,
+                    39,
+                    418
+                  ],
+                  "index": 3,
+                  "label": "MAP"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    421,
+                    133,
+                    438
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    424,
+                    60,
+                    436
+                  ],
+                  "index": 4,
+                  "label": "ACTION"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    439,
+                    133,
+                    456
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    442,
+                    97,
+                    454
+                  ],
+                  "index": 5,
+                  "label": "TERRAFORM"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    457,
+                    133,
+                    474
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    460,
+                    82,
+                    472
+                  ],
+                  "index": 6,
+                  "label": "SCENARIO"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    475,
+                    133,
+                    492
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    478,
+                    76,
+                    490
+                  ],
+                  "index": 7,
+                  "label": "EDIT MAP"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    493,
+                    133,
+                    510
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    496,
+                    45,
+                    508
+                  ],
+                  "index": 8,
+                  "label": "HELP"
+                }
+              ]
+            },
+            "panel": "cascade",
+            "save_present": false,
+            "tile_changes": []
+          },
+          {
+            "id": "name-open",
+            "native": {
+              "camera": {
+                "pixel_origin_xy": [
+                  0,
+                  0
+                ],
+                "pixels_per_half_tile_xy": [
+                  48,
+                  24
+                ],
+                "pixels_per_tile_xy": [
+                  96,
+                  48
+                ],
+                "target_tile_xy": [
+                  21,
+                  67
+                ],
+                "top_left_tile_xy": [
+                  10,
+                  54
+                ],
+                "zoom_factor": 0
+              },
+              "cursor": [
+                21,
+                67
+              ],
+              "landmarks": [],
+              "modal": 1,
+              "mode": 0,
+              "selection": 0
+            },
+            "paint": {
+              "caption": {
+                "bounds": [
+                  407,
+                  266,
+                  613,
+                  276
+                ],
+                "label": "ENTER NAME FOR LANDMARK"
+              },
+              "caption_frame": [
+                175,
+                259,
+                849,
+                283
+              ],
+              "controls": [
+                {
+                  "bounds": [
+                    181,
+                    334,
+                    508,
+                    354
+                  ],
+                  "glyph_bounds": [
+                    335,
+                    338,
+                    354,
+                    350
+                  ],
+                  "label": "OK"
+                },
+                {
+                  "bounds": [
+                    514,
+                    334,
+                    841,
+                    354
+                  ],
+                  "glyph_bounds": [
+                    649,
+                    338,
+                    706,
+                    350
+                  ],
+                  "label": "CANCEL"
+                }
+              ],
+              "draft": null,
+              "label": {
+                "bounds": [
+                  185,
+                  298,
+                  226,
+                  310
+                ],
+                "label": "NAME:"
+              },
+              "name_frame": [
+                178,
+                290,
+                844,
+                322
+              ]
+            },
+            "panel": "name",
+            "save_present": false,
+            "tile_changes": []
+          },
+          {
+            "id": "name-draft",
+            "native": {
+              "camera": {
+                "pixel_origin_xy": [
+                  0,
+                  0
+                ],
+                "pixels_per_half_tile_xy": [
+                  48,
+                  24
+                ],
+                "pixels_per_tile_xy": [
+                  96,
+                  48
+                ],
+                "target_tile_xy": [
+                  21,
+                  67
+                ],
+                "top_left_tile_xy": [
+                  10,
+                  54
+                ],
+                "zoom_factor": 0
+              },
+              "cursor": [
+                21,
+                67
+              ],
+              "landmarks": [],
+              "modal": 1,
+              "mode": 0,
+              "selection": 0
+            },
+            "paint": {
+              "caption": {
+                "bounds": [
+                  407,
+                  266,
+                  613,
+                  276
+                ],
+                "label": "ENTER NAME FOR LANDMARK"
+              },
+              "caption_frame": [
+                175,
+                259,
+                849,
+                283
+              ],
+              "controls": [
+                {
+                  "bounds": [
+                    181,
+                    334,
+                    508,
+                    354
+                  ],
+                  "glyph_bounds": [
+                    335,
+                    338,
+                    354,
+                    350
+                  ],
+                  "label": "OK"
+                },
+                {
+                  "bounds": [
+                    514,
+                    334,
+                    841,
+                    354
+                  ],
+                  "glyph_bounds": [
+                    649,
+                    338,
+                    706,
+                    350
+                  ],
+                  "label": "CANCEL"
+                }
+              ],
+              "draft": {
+                "bounds": [
+                  233,
+                  298,
+                  330,
+                  310
+                ],
+                "label": "TRACE RIDGE"
+              },
+              "label": {
+                "bounds": [
+                  185,
+                  298,
+                  226,
+                  310
+                ],
+                "label": "NAME:"
+              },
+              "name_frame": [
+                178,
+                290,
+                844,
+                322
+              ]
+            },
+            "panel": "draft",
+            "save_present": false,
+            "tile_changes": []
+          },
+          {
+            "id": "name-confirm",
+            "native": {
+              "camera": {
+                "pixel_origin_xy": [
+                  0,
+                  0
+                ],
+                "pixels_per_half_tile_xy": [
+                  48,
+                  24
+                ],
+                "pixels_per_tile_xy": [
+                  96,
+                  48
+                ],
+                "target_tile_xy": [
+                  21,
+                  67
+                ],
+                "top_left_tile_xy": [
+                  10,
+                  54
+                ],
+                "zoom_factor": 0
+              },
+              "cursor": [
+                21,
+                67
+              ],
+              "landmarks": [
+                {
+                  "label": "TRACE RIDGE",
+                  "slot": 0,
+                  "tile": [
+                    21,
+                    67
+                  ]
+                }
+              ],
+              "modal": 0,
+              "mode": 0,
+              "selection": 0
+            },
+            "paint": {
+              "label": {
+                "bounds": [
+                  488,
+                  331,
+                  570,
+                  340
+                ],
+                "label": "TRACE RIDGE"
+              },
+              "landmark_commands": null,
+              "menu_headers": [
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    349,
+                    133,
+                    366
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    352,
+                    50,
+                    364
+                  ],
+                  "index": 0,
+                  "label": "GAME"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    367,
+                    133,
+                    384
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    370,
+                    28,
+                    383
+                  ],
+                  "index": 1,
+                  "label": "HQ"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    385,
+                    133,
+                    402
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    388,
+                    79,
+                    400
+                  ],
+                  "index": 2,
+                  "label": "NETWORK"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    403,
+                    133,
+                    420
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    406,
+                    39,
+                    418
+                  ],
+                  "index": 3,
+                  "label": "MAP"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    421,
+                    133,
+                    438
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    424,
+                    60,
+                    436
+                  ],
+                  "index": 4,
+                  "label": "ACTION"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    439,
+                    133,
+                    456
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    442,
+                    97,
+                    454
+                  ],
+                  "index": 5,
+                  "label": "TERRAFORM"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    457,
+                    133,
+                    474
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    460,
+                    82,
+                    472
+                  ],
+                  "index": 6,
+                  "label": "SCENARIO"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    475,
+                    133,
+                    492
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    478,
+                    76,
+                    490
+                  ],
+                  "index": 7,
+                  "label": "EDIT MAP"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    493,
+                    133,
+                    510
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    496,
+                    45,
+                    508
+                  ],
+                  "index": 8,
+                  "label": "HELP"
+                }
+              ]
+            },
+            "panel": "parent",
+            "save_present": false,
+            "tile_changes": []
+          },
+          {
+            "id": "named-map",
+            "native": {
+              "camera": {
+                "pixel_origin_xy": [
+                  0,
+                  0
+                ],
+                "pixels_per_half_tile_xy": [
+                  48,
+                  24
+                ],
+                "pixels_per_tile_xy": [
+                  96,
+                  48
+                ],
+                "target_tile_xy": [
+                  21,
+                  67
+                ],
+                "top_left_tile_xy": [
+                  10,
+                  54
+                ],
+                "zoom_factor": 0
+              },
+              "cursor": [
+                21,
+                67
+              ],
+              "landmarks": [
+                {
+                  "label": "TRACE RIDGE",
+                  "slot": 0,
+                  "tile": [
+                    21,
+                    67
+                  ]
+                }
+              ],
+              "modal": 0,
+              "mode": 0,
+              "selection": 0
+            },
+            "paint": {
+              "label": {
+                "bounds": [
+                  488,
+                  331,
+                  570,
+                  340
+                ],
+                "label": "TRACE RIDGE"
+              },
+              "landmark_commands": null,
+              "menu_headers": []
+            },
+            "panel": "map",
+            "save_present": false,
+            "tile_changes": []
+          },
+          {
+            "id": "save-open",
+            "native": {
+              "camera": {
+                "pixel_origin_xy": [
+                  0,
+                  0
+                ],
+                "pixels_per_half_tile_xy": [
+                  48,
+                  24
+                ],
+                "pixels_per_tile_xy": [
+                  96,
+                  48
+                ],
+                "target_tile_xy": [
+                  21,
+                  67
+                ],
+                "top_left_tile_xy": [
+                  10,
+                  54
+                ],
+                "zoom_factor": 0
+              },
+              "cursor": [
+                21,
+                67
+              ],
+              "landmarks": [
+                {
+                  "label": "TRACE RIDGE",
+                  "slot": 0,
+                  "tile": [
+                    21,
+                    67
+                  ]
+                }
+              ],
+              "modal": 1,
+              "mode": 0,
+              "selection": 0
+            },
+            "paint": {
+              "elements": [
+                {
+                  "bounds": [
+                    331,
+                    154,
+                    693,
+                    555
+                  ],
+                  "id": "dialog",
+                  "label": "SAVE",
+                  "measurement": "painted-composite-difference",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    354,
+                    154,
+                    670,
+                    544
+                  ],
+                  "id": "visible-outline",
+                  "label": "Visible outline",
+                  "measurement": "contiguous-visible-frame",
+                  "parent": "dialog",
+                  "role": "frame"
+                },
+                {
+                  "bounds": [
+                    357,
+                    158,
+                    667,
+                    182
+                  ],
+                  "id": "title-panel",
+                  "label": "Title panel",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    495,
+                    164,
+                    528,
+                    175
+                  ],
+                  "id": "caption",
+                  "label": "SAVE",
+                  "measurement": "glyph-pixels",
+                  "parent": "title-panel",
+                  "role": "caption"
+                },
+                {
+                  "bounds": [
+                    359,
+                    186,
+                    664,
+                    223
+                  ],
+                  "id": "visible-file-entries",
+                  "label": "Visible file entries",
+                  "measurement": "visible-row-union",
+                  "parent": "visible-outline",
+                  "role": "list"
+                },
+                {
+                  "bounds": [
+                    359,
+                    186,
+                    664,
+                    202
+                  ],
+                  "id": "entry-parent",
+                  "label": "..",
+                  "measurement": "painted-highlight",
+                  "parent": "visible-file-entries",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    364,
+                    188,
+                    379,
+                    201
+                  ],
+                  "id": "entry-parent-icon",
+                  "label": ".. icon",
+                  "measurement": "painted-icon",
+                  "parent": "entry-parent",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    385,
+                    198,
+                    389,
+                    199
+                  ],
+                  "id": "entry-parent-label",
+                  "label": "..",
+                  "measurement": "glyph-pixels",
+                  "parent": "entry-parent",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    359,
+                    186,
+                    664,
+                    202
+                  ],
+                  "id": "file-row-highlight",
+                  "label": "..",
+                  "measurement": "painted-highlight",
+                  "parent": "entry-parent",
+                  "role": "selection-highlight",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    364,
+                    210,
+                    407,
+                    223
+                  ],
+                  "id": "entry-auto",
+                  "label": "AUTO",
+                  "measurement": "visible-content-union",
+                  "parent": "visible-file-entries",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    364,
+                    210,
+                    379,
+                    223
+                  ],
+                  "id": "entry-auto-icon",
+                  "label": "AUTO icon",
+                  "measurement": "painted-icon",
+                  "parent": "entry-auto",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    385,
+                    212,
+                    407,
+                    221
+                  ],
+                  "id": "entry-auto-label",
+                  "label": "AUTO",
+                  "measurement": "glyph-pixels",
+                  "parent": "entry-auto",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    362,
+                    476,
+                    662,
+                    496
+                  ],
+                  "id": "filename",
+                  "label": "Filename",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "textbox"
+                },
+                {
+                  "bounds": [
+                    366,
+                    479,
+                    543,
+                    493
+                  ],
+                  "id": "filename-selection",
+                  "label": "Filename selection",
+                  "measurement": "painted-highlight",
+                  "parent": "filename",
+                  "role": "text-selection",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    367,
+                    482,
+                    542,
+                    492
+                  ],
+                  "id": "filename-ink",
+                  "label": "Default Gaian filename",
+                  "measurement": "glyph-pixels",
+                  "parent": "filename",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    364,
+                    502,
+                    510,
+                    522
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    427,
+                    508,
+                    446,
+                    518
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    513,
+                    502,
+                    660,
+                    522
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    558,
+                    508,
+                    613,
+                    518
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "panel": "save-dialog",
+            "save_present": false,
+            "tile_changes": []
+          },
+          {
+            "id": "save-filename",
+            "native": {
+              "camera": {
+                "pixel_origin_xy": [
+                  0,
+                  0
+                ],
+                "pixels_per_half_tile_xy": [
+                  48,
+                  24
+                ],
+                "pixels_per_tile_xy": [
+                  96,
+                  48
+                ],
+                "target_tile_xy": [
+                  21,
+                  67
+                ],
+                "top_left_tile_xy": [
+                  10,
+                  54
+                ],
+                "zoom_factor": 0
+              },
+              "cursor": [
+                21,
+                67
+              ],
+              "landmarks": [
+                {
+                  "label": "TRACE RIDGE",
+                  "slot": 0,
+                  "tile": [
+                    21,
+                    67
+                  ]
+                }
+              ],
+              "modal": 1,
+              "mode": 0,
+              "selection": 0
+            },
+            "paint": {
+              "elements": [
+                {
+                  "bounds": [
+                    331,
+                    154,
+                    693,
+                    555
+                  ],
+                  "id": "dialog",
+                  "label": "SAVE",
+                  "measurement": "painted-composite-difference",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    354,
+                    154,
+                    670,
+                    544
+                  ],
+                  "id": "visible-outline",
+                  "label": "Visible outline",
+                  "measurement": "contiguous-visible-frame",
+                  "parent": "dialog",
+                  "role": "frame"
+                },
+                {
+                  "bounds": [
+                    357,
+                    158,
+                    667,
+                    182
+                  ],
+                  "id": "title-panel",
+                  "label": "Title panel",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    495,
+                    164,
+                    528,
+                    175
+                  ],
+                  "id": "caption",
+                  "label": "SAVE",
+                  "measurement": "glyph-pixels",
+                  "parent": "title-panel",
+                  "role": "caption"
+                },
+                {
+                  "bounds": [
+                    359,
+                    186,
+                    664,
+                    223
+                  ],
+                  "id": "visible-file-entries",
+                  "label": "Visible file entries",
+                  "measurement": "visible-row-union",
+                  "parent": "visible-outline",
+                  "role": "list"
+                },
+                {
+                  "bounds": [
+                    359,
+                    186,
+                    664,
+                    202
+                  ],
+                  "id": "entry-parent",
+                  "label": "..",
+                  "measurement": "painted-highlight",
+                  "parent": "visible-file-entries",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    364,
+                    188,
+                    379,
+                    201
+                  ],
+                  "id": "entry-parent-icon",
+                  "label": ".. icon",
+                  "measurement": "painted-icon",
+                  "parent": "entry-parent",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    385,
+                    198,
+                    389,
+                    199
+                  ],
+                  "id": "entry-parent-label",
+                  "label": "..",
+                  "measurement": "glyph-pixels",
+                  "parent": "entry-parent",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    359,
+                    186,
+                    664,
+                    202
+                  ],
+                  "id": "file-row-highlight",
+                  "label": "..",
+                  "measurement": "painted-highlight",
+                  "parent": "entry-parent",
+                  "role": "selection-highlight",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    364,
+                    210,
+                    407,
+                    223
+                  ],
+                  "id": "entry-auto",
+                  "label": "AUTO",
+                  "measurement": "visible-content-union",
+                  "parent": "visible-file-entries",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    364,
+                    210,
+                    379,
+                    223
+                  ],
+                  "id": "entry-auto-icon",
+                  "label": "AUTO icon",
+                  "measurement": "painted-icon",
+                  "parent": "entry-auto",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    385,
+                    212,
+                    407,
+                    221
+                  ],
+                  "id": "entry-auto-label",
+                  "label": "AUTO",
+                  "measurement": "glyph-pixels",
+                  "parent": "entry-auto",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    362,
+                    476,
+                    662,
+                    496
+                  ],
+                  "id": "filename",
+                  "label": "Filename",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "textbox"
+                },
+                {
+                  "bounds": [
+                    366,
+                    482,
+                    431,
+                    491
+                  ],
+                  "id": "filename-ink",
+                  "label": "TRACE.SAV",
+                  "measurement": "glyph-pixels",
+                  "parent": "filename",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    364,
+                    502,
+                    510,
+                    522
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    427,
+                    508,
+                    446,
+                    518
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    513,
+                    502,
+                    660,
+                    522
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    558,
+                    508,
+                    613,
+                    518
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "panel": "named-save",
+            "save_present": false,
+            "tile_changes": []
+          },
+          {
+            "id": "saved",
+            "native": {
+              "camera": {
+                "pixel_origin_xy": [
+                  0,
+                  0
+                ],
+                "pixels_per_half_tile_xy": [
+                  48,
+                  24
+                ],
+                "pixels_per_tile_xy": [
+                  96,
+                  48
+                ],
+                "target_tile_xy": [
+                  21,
+                  67
+                ],
+                "top_left_tile_xy": [
+                  10,
+                  54
+                ],
+                "zoom_factor": 0
+              },
+              "cursor": [
+                21,
+                67
+              ],
+              "landmarks": [
+                {
+                  "label": "TRACE RIDGE",
+                  "slot": 0,
+                  "tile": [
+                    21,
+                    67
+                  ]
+                }
+              ],
+              "modal": 0,
+              "mode": 0,
+              "selection": 0
+            },
+            "paint": {
+              "label": {
+                "bounds": [
+                  488,
+                  331,
+                  570,
+                  340
+                ],
+                "label": "TRACE RIDGE"
+              },
+              "landmark_commands": null,
+              "menu_headers": []
+            },
+            "panel": "map",
+            "save_present": true,
+            "tile_changes": []
+          },
+          {
+            "id": "erase-open",
+            "native": {
+              "camera": {
+                "pixel_origin_xy": [
+                  0,
+                  0
+                ],
+                "pixels_per_half_tile_xy": [
+                  48,
+                  24
+                ],
+                "pixels_per_tile_xy": [
+                  96,
+                  48
+                ],
+                "target_tile_xy": [
+                  21,
+                  67
+                ],
+                "top_left_tile_xy": [
+                  10,
+                  54
+                ],
+                "zoom_factor": 0
+              },
+              "cursor": [
+                21,
+                67
+              ],
+              "landmarks": [
+                {
+                  "label": "TRACE RIDGE",
+                  "slot": 0,
+                  "tile": [
+                    21,
+                    67
+                  ]
+                }
+              ],
+              "modal": 1,
+              "mode": 0,
+              "selection": 0
+            },
+            "paint": {
+              "caption": {
+                "bounds": [
+                  428,
+                  266,
+                  592,
+                  276
+                ],
+                "label": "OPERATIONS DIRECTOR"
+              },
+              "caption_frame": [
+                176,
+                259,
+                847,
+                283
+              ],
+              "choices": [
+                {
+                  "bounds": [
+                    182,
+                    320,
+                    839,
+                    340
+                  ],
+                  "glyph_bounds": [
+                    186,
+                    324,
+                    207,
+                    336
+                  ],
+                  "label": "NO",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    182,
+                    342,
+                    839,
+                    362
+                  ],
+                  "glyph_bounds": [
+                    185,
+                    346,
+                    215,
+                    358
+                  ],
+                  "label": "YES",
+                  "selected": false
+                }
+              ],
+              "ok": {
+                "bounds": [
+                  182,
+                  372,
+                  839,
+                  392
+                ],
+                "glyph_bounds": [
+                  501,
+                  376,
+                  520,
+                  388
+                ],
+                "label": "OK"
+              },
+              "prompt": {
+                "bounds": [
+                  183,
+                  293,
+                  437,
+                  305
+                ],
+                "label": "TRACE RIDGE"
+              },
+              "prompt_frame": [
+                176,
+                287,
+                846,
+                315
+              ]
+            },
+            "panel": "erase-no",
+            "save_present": true,
+            "tile_changes": []
+          },
+          {
+            "id": "erase-declined",
+            "native": {
+              "camera": {
+                "pixel_origin_xy": [
+                  0,
+                  0
+                ],
+                "pixels_per_half_tile_xy": [
+                  48,
+                  24
+                ],
+                "pixels_per_tile_xy": [
+                  96,
+                  48
+                ],
+                "target_tile_xy": [
+                  21,
+                  67
+                ],
+                "top_left_tile_xy": [
+                  10,
+                  54
+                ],
+                "zoom_factor": 0
+              },
+              "cursor": [
+                21,
+                67
+              ],
+              "landmarks": [
+                {
+                  "label": "TRACE RIDGE",
+                  "slot": 0,
+                  "tile": [
+                    21,
+                    67
+                  ]
+                }
+              ],
+              "modal": 0,
+              "mode": 0,
+              "selection": 0
+            },
+            "paint": {
+              "label": {
+                "bounds": [
+                  488,
+                  331,
+                  570,
+                  340
+                ],
+                "label": "TRACE RIDGE"
+              },
+              "landmark_commands": null,
+              "menu_headers": [
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    349,
+                    133,
+                    366
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    352,
+                    50,
+                    364
+                  ],
+                  "index": 0,
+                  "label": "GAME"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    367,
+                    133,
+                    384
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    370,
+                    28,
+                    383
+                  ],
+                  "index": 1,
+                  "label": "HQ"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    385,
+                    133,
+                    402
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    388,
+                    79,
+                    400
+                  ],
+                  "index": 2,
+                  "label": "NETWORK"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    403,
+                    133,
+                    420
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    406,
+                    39,
+                    418
+                  ],
+                  "index": 3,
+                  "label": "MAP"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    421,
+                    133,
+                    438
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    424,
+                    60,
+                    436
+                  ],
+                  "index": 4,
+                  "label": "ACTION"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    439,
+                    133,
+                    456
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    442,
+                    97,
+                    454
+                  ],
+                  "index": 5,
+                  "label": "TERRAFORM"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    457,
+                    133,
+                    474
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    460,
+                    82,
+                    472
+                  ],
+                  "index": 6,
+                  "label": "SCENARIO"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    475,
+                    133,
+                    492
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    478,
+                    76,
+                    490
+                  ],
+                  "index": 7,
+                  "label": "EDIT MAP"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    493,
+                    133,
+                    510
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    496,
+                    45,
+                    508
+                  ],
+                  "index": 8,
+                  "label": "HELP"
+                }
+              ]
+            },
+            "panel": "parent",
+            "save_present": true,
+            "tile_changes": []
+          },
+          {
+            "id": "erase-reopened",
+            "native": {
+              "camera": {
+                "pixel_origin_xy": [
+                  0,
+                  0
+                ],
+                "pixels_per_half_tile_xy": [
+                  48,
+                  24
+                ],
+                "pixels_per_tile_xy": [
+                  96,
+                  48
+                ],
+                "target_tile_xy": [
+                  21,
+                  67
+                ],
+                "top_left_tile_xy": [
+                  10,
+                  54
+                ],
+                "zoom_factor": 0
+              },
+              "cursor": [
+                21,
+                67
+              ],
+              "landmarks": [
+                {
+                  "label": "TRACE RIDGE",
+                  "slot": 0,
+                  "tile": [
+                    21,
+                    67
+                  ]
+                }
+              ],
+              "modal": 1,
+              "mode": 0,
+              "selection": 0
+            },
+            "paint": {
+              "caption": {
+                "bounds": [
+                  428,
+                  266,
+                  592,
+                  276
+                ],
+                "label": "OPERATIONS DIRECTOR"
+              },
+              "caption_frame": [
+                176,
+                259,
+                847,
+                283
+              ],
+              "choices": [
+                {
+                  "bounds": [
+                    182,
+                    320,
+                    839,
+                    340
+                  ],
+                  "glyph_bounds": [
+                    186,
+                    324,
+                    207,
+                    336
+                  ],
+                  "label": "NO",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    182,
+                    342,
+                    839,
+                    362
+                  ],
+                  "glyph_bounds": [
+                    185,
+                    346,
+                    215,
+                    358
+                  ],
+                  "label": "YES",
+                  "selected": false
+                }
+              ],
+              "ok": {
+                "bounds": [
+                  182,
+                  372,
+                  839,
+                  392
+                ],
+                "glyph_bounds": [
+                  501,
+                  376,
+                  520,
+                  388
+                ],
+                "label": "OK"
+              },
+              "prompt": {
+                "bounds": [
+                  183,
+                  293,
+                  437,
+                  305
+                ],
+                "label": "TRACE RIDGE"
+              },
+              "prompt_frame": [
+                176,
+                287,
+                846,
+                315
+              ]
+            },
+            "panel": "erase-no",
+            "save_present": true,
+            "tile_changes": []
+          },
+          {
+            "id": "erase-yes-selected",
+            "native": {
+              "camera": {
+                "pixel_origin_xy": [
+                  0,
+                  0
+                ],
+                "pixels_per_half_tile_xy": [
+                  48,
+                  24
+                ],
+                "pixels_per_tile_xy": [
+                  96,
+                  48
+                ],
+                "target_tile_xy": [
+                  21,
+                  67
+                ],
+                "top_left_tile_xy": [
+                  10,
+                  54
+                ],
+                "zoom_factor": 0
+              },
+              "cursor": [
+                21,
+                67
+              ],
+              "landmarks": [
+                {
+                  "label": "TRACE RIDGE",
+                  "slot": 0,
+                  "tile": [
+                    21,
+                    67
+                  ]
+                }
+              ],
+              "modal": 1,
+              "mode": 0,
+              "selection": 0
+            },
+            "paint": {
+              "caption": {
+                "bounds": [
+                  428,
+                  266,
+                  592,
+                  276
+                ],
+                "label": "OPERATIONS DIRECTOR"
+              },
+              "caption_frame": [
+                176,
+                259,
+                847,
+                283
+              ],
+              "choices": [
+                {
+                  "bounds": [
+                    182,
+                    320,
+                    839,
+                    340
+                  ],
+                  "glyph_bounds": [
+                    186,
+                    324,
+                    207,
+                    336
+                  ],
+                  "label": "NO",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    182,
+                    342,
+                    839,
+                    362
+                  ],
+                  "glyph_bounds": [
+                    185,
+                    346,
+                    215,
+                    358
+                  ],
+                  "label": "YES",
+                  "selected": true
+                }
+              ],
+              "ok": {
+                "bounds": [
+                  182,
+                  372,
+                  839,
+                  392
+                ],
+                "glyph_bounds": [
+                  501,
+                  376,
+                  520,
+                  388
+                ],
+                "label": "OK"
+              },
+              "prompt": {
+                "bounds": [
+                  183,
+                  293,
+                  437,
+                  305
+                ],
+                "label": "TRACE RIDGE"
+              },
+              "prompt_frame": [
+                176,
+                287,
+                846,
+                315
+              ]
+            },
+            "panel": "erase-yes",
+            "save_present": true,
+            "tile_changes": []
+          },
+          {
+            "id": "erase-confirmed",
+            "native": {
+              "camera": {
+                "pixel_origin_xy": [
+                  0,
+                  0
+                ],
+                "pixels_per_half_tile_xy": [
+                  48,
+                  24
+                ],
+                "pixels_per_tile_xy": [
+                  96,
+                  48
+                ],
+                "target_tile_xy": [
+                  21,
+                  67
+                ],
+                "top_left_tile_xy": [
+                  10,
+                  54
+                ],
+                "zoom_factor": 0
+              },
+              "cursor": [
+                21,
+                67
+              ],
+              "landmarks": [],
+              "modal": 0,
+              "mode": 0,
+              "selection": 0
+            },
+            "paint": {
+              "label": null,
+              "landmark_commands": null,
+              "menu_headers": [
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    349,
+                    133,
+                    366
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    352,
+                    50,
+                    364
+                  ],
+                  "index": 0,
+                  "label": "GAME"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    367,
+                    133,
+                    384
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    370,
+                    28,
+                    383
+                  ],
+                  "index": 1,
+                  "label": "HQ"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    385,
+                    133,
+                    402
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    388,
+                    79,
+                    400
+                  ],
+                  "index": 2,
+                  "label": "NETWORK"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    403,
+                    133,
+                    420
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    406,
+                    39,
+                    418
+                  ],
+                  "index": 3,
+                  "label": "MAP"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    421,
+                    133,
+                    438
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    424,
+                    60,
+                    436
+                  ],
+                  "index": 4,
+                  "label": "ACTION"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    439,
+                    133,
+                    456
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    442,
+                    97,
+                    454
+                  ],
+                  "index": 5,
+                  "label": "TERRAFORM"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    457,
+                    133,
+                    474
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    460,
+                    82,
+                    472
+                  ],
+                  "index": 6,
+                  "label": "SCENARIO"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    475,
+                    133,
+                    492
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    478,
+                    76,
+                    490
+                  ],
+                  "index": 7,
+                  "label": "EDIT MAP"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    493,
+                    133,
+                    510
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    496,
+                    45,
+                    508
+                  ],
+                  "index": 8,
+                  "label": "HELP"
+                }
+              ]
+            },
+            "panel": "parent",
+            "save_present": true,
+            "tile_changes": []
+          },
+          {
+            "id": "erased-map",
+            "native": {
+              "camera": {
+                "pixel_origin_xy": [
+                  0,
+                  0
+                ],
+                "pixels_per_half_tile_xy": [
+                  48,
+                  24
+                ],
+                "pixels_per_tile_xy": [
+                  96,
+                  48
+                ],
+                "target_tile_xy": [
+                  21,
+                  67
+                ],
+                "top_left_tile_xy": [
+                  10,
+                  54
+                ],
+                "zoom_factor": 0
+              },
+              "cursor": [
+                21,
+                67
+              ],
+              "landmarks": [],
+              "modal": 0,
+              "mode": 0,
+              "selection": 0
+            },
+            "paint": {
+              "label": null,
+              "landmark_commands": null,
+              "menu_headers": []
+            },
+            "panel": "map",
+            "save_present": true,
+            "tile_changes": []
+          },
+          {
+            "id": "load-open",
+            "native": {
+              "camera": {
+                "pixel_origin_xy": [
+                  0,
+                  0
+                ],
+                "pixels_per_half_tile_xy": [
+                  48,
+                  24
+                ],
+                "pixels_per_tile_xy": [
+                  96,
+                  48
+                ],
+                "target_tile_xy": [
+                  21,
+                  67
+                ],
+                "top_left_tile_xy": [
+                  10,
+                  54
+                ],
+                "zoom_factor": 0
+              },
+              "cursor": [
+                21,
+                67
+              ],
+              "landmarks": [],
+              "modal": 1,
+              "mode": 0,
+              "selection": 0
+            },
+            "paint": {
+              "elements": [
+                {
+                  "bounds": [
+                    331,
+                    154,
+                    693,
+                    555
+                  ],
+                  "id": "dialog",
+                  "label": "LOAD",
+                  "measurement": "painted-composite-difference",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    354,
+                    154,
+                    670,
+                    544
+                  ],
+                  "id": "visible-outline",
+                  "label": "Visible outline",
+                  "measurement": "contiguous-visible-frame",
+                  "parent": "dialog",
+                  "role": "frame"
+                },
+                {
+                  "bounds": [
+                    357,
+                    158,
+                    667,
+                    182
+                  ],
+                  "id": "title-panel",
+                  "label": "Title panel",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    495,
+                    164,
+                    528,
+                    175
+                  ],
+                  "id": "caption",
+                  "label": "LOAD",
+                  "measurement": "glyph-pixels",
+                  "parent": "title-panel",
+                  "role": "caption"
+                },
+                {
+                  "bounds": [
+                    359,
+                    188,
+                    664,
+                    246
+                  ],
+                  "id": "visible-file-entries",
+                  "label": "Visible file entries",
+                  "measurement": "visible-row-union",
+                  "parent": "visible-outline",
+                  "role": "list"
+                },
+                {
+                  "bounds": [
+                    364,
+                    188,
+                    389,
+                    201
+                  ],
+                  "id": "entry-parent",
+                  "label": "..",
+                  "measurement": "visible-content-union",
+                  "parent": "visible-file-entries",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    364,
+                    188,
+                    379,
+                    201
+                  ],
+                  "id": "entry-parent-icon",
+                  "label": ".. icon",
+                  "measurement": "painted-icon",
+                  "parent": "entry-parent",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    385,
+                    198,
+                    389,
+                    199
+                  ],
+                  "id": "entry-parent-label",
+                  "label": "..",
+                  "measurement": "glyph-pixels",
+                  "parent": "entry-parent",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    364,
+                    210,
+                    407,
+                    223
+                  ],
+                  "id": "entry-auto",
+                  "label": "AUTO",
+                  "measurement": "visible-content-union",
+                  "parent": "visible-file-entries",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    364,
+                    210,
+                    379,
+                    223
+                  ],
+                  "id": "entry-auto-icon",
+                  "label": "AUTO icon",
+                  "measurement": "painted-icon",
+                  "parent": "entry-auto",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    385,
+                    212,
+                    407,
+                    221
+                  ],
+                  "id": "entry-auto-label",
+                  "label": "AUTO",
+                  "measurement": "glyph-pixels",
+                  "parent": "entry-auto",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    359,
+                    230,
+                    664,
+                    246
+                  ],
+                  "id": "entry-file",
+                  "label": "TRACE.SAV",
+                  "measurement": "painted-highlight",
+                  "parent": "visible-file-entries",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    364,
+                    232,
+                    379,
+                    245
+                  ],
+                  "id": "entry-file-icon",
+                  "label": "TRACE.SAV icon",
+                  "measurement": "painted-icon",
+                  "parent": "entry-file",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    384,
+                    234,
+                    449,
+                    243
+                  ],
+                  "id": "entry-file-label",
+                  "label": "TRACE.SAV",
+                  "measurement": "glyph-pixels",
+                  "parent": "entry-file",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    359,
+                    230,
+                    664,
+                    246
+                  ],
+                  "id": "file-row-highlight",
+                  "label": "TRACE.SAV",
+                  "measurement": "painted-highlight",
+                  "parent": "entry-file",
+                  "role": "selection-highlight",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    362,
+                    476,
+                    662,
+                    496
+                  ],
+                  "id": "filename",
+                  "label": "Filename",
+                  "measurement": "painted-frame",
+                  "parent": "visible-outline",
+                  "role": "textbox"
+                },
+                {
+                  "bounds": [
+                    366,
+                    479,
+                    434,
+                    493
+                  ],
+                  "id": "filename-selection",
+                  "label": "Filename selection",
+                  "measurement": "painted-highlight",
+                  "parent": "filename",
+                  "role": "text-selection",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    366,
+                    482,
+                    431,
+                    491
+                  ],
+                  "id": "filename-ink",
+                  "label": "TRACE.SAV",
+                  "measurement": "glyph-pixels",
+                  "parent": "filename",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    364,
+                    502,
+                    510,
+                    522
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    427,
+                    508,
+                    446,
+                    518
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    513,
+                    502,
+                    660,
+                    522
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    558,
+                    508,
+                    613,
+                    518
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "panel": "load-dialog",
+            "save_present": true,
+            "tile_changes": []
+          },
+          {
+            "id": "load-summary",
+            "native": {
+              "camera": {
+                "pixel_origin_xy": [
+                  0,
+                  0
+                ],
+                "pixels_per_half_tile_xy": [
+                  48,
+                  24
+                ],
+                "pixels_per_tile_xy": [
+                  96,
+                  48
+                ],
+                "target_tile_xy": [
+                  21,
+                  67
+                ],
+                "top_left_tile_xy": [
+                  10,
+                  54
+                ],
+                "zoom_factor": 0
+              },
+              "cursor": [
+                21,
+                67
+              ],
+              "landmarks": [
+                {
+                  "label": "TRACE RIDGE",
+                  "slot": 0,
+                  "tile": [
+                    21,
+                    67
+                  ]
+                }
+              ],
+              "modal": 1,
+              "mode": 0,
+              "selection": 0
+            },
+            "paint": {
+              "caption": {
+                "bounds": [
+                  414,
+                  266,
+                  602,
+                  276
+                ],
+                "label": "DIFFICULTY LEVEL: CITIZEN"
+              },
+              "caption_frame": [
+                199,
+                259,
+                824,
+                283
+              ],
+              "controls": [
+                {
+                  "bounds": [
+                    206,
+                    459,
+                    508,
+                    479
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    347,
+                    463,
+                    366,
+                    475
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    514,
+                    459,
+                    816,
+                    479
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "visible-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    637,
+                    463,
+                    694,
+                    475
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                }
+              ],
+              "leader": {
+                "bounds": [
+                  489,
+                  293,
+                  672,
+                  308
+                ],
+                "label": "LADY DEIRDRE OF THE GAIANS"
+              },
+              "portrait_paint": [
+                200,
+                287,
+                331,
+                444
+              ],
+              "year": {
+                "bounds": [
+                  517,
+                  313,
+                  640,
+                  325
+                ],
+                "label": "MISSION YEAR 2101"
+              }
+            },
+            "panel": "load-summary",
+            "save_present": true,
+            "tile_changes": []
+          },
+          {
+            "id": "reloaded",
+            "native": {
+              "camera": {
+                "pixel_origin_xy": [
+                  0,
+                  0
+                ],
+                "pixels_per_half_tile_xy": [
+                  48,
+                  24
+                ],
+                "pixels_per_tile_xy": [
+                  96,
+                  48
+                ],
+                "target_tile_xy": [
+                  21,
+                  67
+                ],
+                "top_left_tile_xy": [
+                  10,
+                  54
+                ],
+                "zoom_factor": 0
+              },
+              "cursor": [
+                21,
+                67
+              ],
+              "landmarks": [
+                {
+                  "label": "TRACE RIDGE",
+                  "slot": 0,
+                  "tile": [
+                    21,
+                    67
+                  ]
+                }
+              ],
+              "modal": 0,
+              "mode": 0,
+              "selection": 0
+            },
+            "paint": {
+              "label": {
+                "bounds": [
+                  488,
+                  331,
+                  570,
+                  340
+                ],
+                "label": "TRACE RIDGE"
+              },
+              "landmark_commands": null,
+              "menu_headers": []
+            },
+            "panel": "map",
+            "save_present": true,
+            "tile_changes": []
+          }
+        ],
+        "world": {
+          "bases": [
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 1,
+              "population": 1,
+              "project_id": 1,
+              "raw_minerals": 9,
+              "raw_nutrients": 0,
+              "runtime_id": 0,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 2,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 1,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 3,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 2,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 4,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 3,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 5,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 4,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 6,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 5,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 7,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 6,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 14,
+              "y": 60
+            }
+          ],
+          "map": {
+            "height": 80,
+            "width": 40
+          },
+          "players": [
+            {
+              "alive": true,
+              "faction_filename": "GAIANS",
+              "id": 1,
+              "identity": {
+                "adjective": "Gaian",
+                "formal_name": "Gaia's Stepdaughters",
+                "leader_description": "beautiful",
+                "leader_name": "Deirdre",
+                "leader_title": "Lady",
+                "noun": "Gaians"
+              },
+              "is_human": true,
+              "owned_tech_ids": [
+                6
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "HIVE",
+              "id": 2,
+              "identity": {
+                "adjective": "Hive",
+                "formal_name": "Human Hive",
+                "leader_description": "ruthless",
+                "leader_name": "Yang",
+                "leader_title": "Chairman",
+                "noun": "Hive"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                43
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "UNIV",
+              "id": 3,
+              "identity": {
+                "adjective": "University",
+                "formal_name": "University of Planet",
+                "leader_description": "brilliant",
+                "leader_name": "Zakharov",
+                "leader_title": "Provost",
+                "noun": "University"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                2
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "MORGAN",
+              "id": 4,
+              "identity": {
+                "adjective": "Morganic",
+                "formal_name": "Morgan Industries",
+                "leader_description": "shrewd",
+                "leader_name": "Morgan",
+                "leader_title": "CEO",
+                "noun": "Morganites"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                1
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "SPARTANS",
+              "id": 5,
+              "identity": {
+                "adjective": "Spartan",
+                "formal_name": "Spartan Federation",
+                "leader_description": "vigilant",
+                "leader_name": "Santiago",
+                "leader_title": "Colonel",
+                "noun": "Spartans"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                5
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "BELIEVE",
+              "id": 6,
+              "identity": {
+                "adjective": "Believing",
+                "formal_name": "The Lord's Believers",
+                "leader_description": "pious",
+                "leader_name": "Miriam",
+                "leader_title": "Sister",
+                "noun": "Believers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                4
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "PEACE",
+              "id": 7,
+              "identity": {
+                "adjective": "Peacekeeper",
+                "formal_name": "Peacekeeping Forces",
+                "leader_description": "humane",
+                "leader_name": "Lal",
+                "leader_title": "Brother",
+                "noun": "Peacekeepers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                0
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            }
+          ],
+          "turn": 1,
+          "units": [
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 1,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 0,
+              "work": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 2,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 1,
+              "work": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 3,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 2,
+              "work": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 4,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 3,
+              "work": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 5,
+              "prototype_id": 320,
+              "prototype_name": "Scout Rover",
+              "runtime_id": 4,
+              "work": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 6,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 5,
+              "work": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 7,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 6,
+              "work": 0,
+              "x": 14,
+              "y": 60
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "61cf53debd96d7bd58607b81483b44edc06ccff881f444061d4824fc848f3bf6",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.landmark_locations.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "map_sha256": "b561f828c7bb1108cb02732d2e9ffcfcc9e920f93e48356dcca7ec85e37c7628",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "8e12d2b6dee3a7805efa31f9cbbc19a88a77076a91bbeb78628086a5e239f32f",
+  "version": 1
+}

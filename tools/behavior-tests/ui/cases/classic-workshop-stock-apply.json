@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "Classic original Workshop Apply reuses a basic city production recipe",
+  "cases": [
+    {
+      "id": "classic-workshop-apply-stock-colony-pod-from-city",
+      "algorithm": "ui.classic_workshop_stock_apply.v1",
+      "input": {
+        "executable": "terran.exe",
+        "viewport": [1024, 768],
+        "prefix": "classic-gaian-planetfall-first-base-and-tour-close",
+        "steps": [
+          {"id": "city-tour", "input": "Enter", "screen": "city-tour"},
+          {"id": "open-city", "input": [472, 735], "target": "tour-close", "screen": "city", "project": "FORMERS"},
+          {"id": "production-before", "input": [180, 722], "target": "change-production", "screen": "production", "focus": 2, "project": "FORMERS"},
+          {"id": "workshop-tour", "input": [458, 513], "target": "workshop", "screen": "workshop-tour"},
+          {"id": "examine-formers", "input": [479, 733], "target": "tour-continue", "screen": "formers"},
+          {"id": "open-equipment", "input": [296, 307], "target": "weapon", "screen": "equipment"},
+          {"id": "choose-colony-module", "input": [727, 408], "target": "weapon-2-4", "screen": "colony-draft"},
+          {"id": "apply", "input": [294, 501], "target": "apply", "screen": "colony-basic"},
+          {"id": "production-after", "input": [290, 525], "target": "done", "screen": "production", "focus": 2, "project": "FORMERS"},
+          {"id": "focus-colony", "input": [376, 118], "target": "colony-pod", "screen": "production", "focus": 1, "project": "FORMERS"},
+          {"id": "confirm-colony", "input": [561, 514], "target": "ok", "screen": "city", "project": "COLONY POD"},
+          {"id": "reopen-production", "input": [189, 722], "target": "change-production", "screen": "production", "focus": 1, "project": "COLONY POD"},
+          {"id": "cancel-picker", "input": [668, 514], "target": "cancel", "screen": "city", "project": "COLONY POD"},
+          {"id": "close-city", "input": [649, 523], "target": "ok", "screen": "map"}
+        ]
+      }
+    }
+  ]
+}
