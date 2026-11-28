@@ -369,6 +369,14 @@ excluded from the stationary glyph and highlight bounds.
 [Save and Load location contract](ui/save-load-locations.md) ·
 [Original spatial observations](ui/observations/smacx-gog-2.0-save-load-locations.json)
 
+The classic `terran.exe` menu trace adds a separate executable baseline
+with five repeat-2 checkpoints. All seven main menu buttons and five map
+choices have painted plate and glyph rectangles. Down moves selection to
+Quick Start at stable geometry. Enter opens the map-type menu after Up
+returns selection to Start Game. Escape restores the original menu.
+[Classic menu location contract](ui/classic-menu-locations.md) ·
+[Original spatial observations](ui/observations/smac-gog-classic-menu-locations.json)
+
 The nested Weapon picker location trace measures 92 painted element
 rectangles and 75 glyph bounds across five checkpoints. It covers ten
 visible roster cells, fourteen preset buttons, and twenty picker cells,
@@ -381,7 +389,7 @@ the picker opens and closes.
 
 | Domain | Existing original observations | Scenario families still needed |
 | --- | --- | --- |
-| Launch, setup and first-city journey | Menu selection/navigation, custom dimensions, roster/faction identity, first base and one turn, opening backdrop samples, sampled pod landing and tutorial paths. [UI inventory](ui/README.md) · [Opening sequence](ui/opening-sequence-contract.md) · [Setup controls](state_trace/setup-controls/contract-v1.md) | Intro playback and skip, complete menu/option branch transitions, map/scenario/save selectors, min/max and rejected inputs, stock expansion and mixed rosters, preference side effects and launch/return paths. |
+| Launch, setup and first-city journey | Menu selection/navigation including separate classic Start Game geometry, custom dimensions, roster/faction identity, first base and one turn, opening backdrop samples, sampled pod landing and tutorial paths. [UI inventory](ui/README.md) · [Opening sequence](ui/opening-sequence-contract.md) · [Setup controls](state_trace/setup-controls/contract-v1.md) | Intro playback and skip, complete menu/option branch transitions, map/scenario/save selectors, min/max and rejected inputs, stock expansion and mixed rosters, preference side effects and launch/return paths. |
 | Map and exploration | Bounded distance routines, selected generated-world dimensions, road and full-movement fungus traces, first-city tile census, rendered anchors, three zoom levels, and an eastward pan with recenter. [Helper contracts](contracts.md) · [Road network](ui/road-network-contract.md) · [Fungus entry](ui/reference-drafts/fungus-full-entry-contract.md) | Seeded generation and topology, picking and scrolling, fog/reveal/shared visibility, altitude and coastlines, landmarks, pods and artifacts, pathfinding and wrapping, map/scenario editor and file round trips. |
 | Terrain, terraforming and ecology | Declared land yields and a subset of Former execution, menus and road interactions. [Economy contracts](economy/README.md) · [Former work](ui/former-work-contract.md) · [Terraform menu](ui/terraform-menu-work-contract.md) | Sea and advanced orders, work cooperation and automation, completion/cancellation, transport and network infrastructure, height and adjacent effects, ecological damage, random phenomena, sea level and native growth/encounters. |
 | Unit orders, travel and support | Selection, Hold/Skip/Wait/Sentry and scoped activation/movement, disbanding and recycling. [UI inventory](ui/README.md) · [Former movement](ui/former-movement-contract.md) · [Unit recycling](ui/unit-recycling-contract.md) | Order/context discovery across unit classes, durable automation, queued routes, stacking and zone restrictions, naval/air travel, transport boarding/unloading, healing, morale, support/home base, and probe operations. |
