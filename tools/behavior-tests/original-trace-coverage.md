@@ -1451,6 +1451,15 @@ Workshop independently displays three active and zero in production.
 [Classic bulk upgrade contract](ui/classic-workshop-bulk-upgrade.md) ·
 [Original observations](ui/observations/smac-gog-classic-workshop-bulk-upgrade.json)
 
+The classic map file trace records 23 checkpoints. It measures the Windows
+Save Map dialog and classic in-game Load Map selector. Cancel leaves both
+private file state and the selected Scout unchanged. Saving produces a
+private original map. Loading clears the unit and occupant paints at
+MY2101. The original resave differs as a complete file and preserves the
+first four bytes of each of the 3,200 recorded tile records.
+[Classic map file contract](ui/classic-map-file.md) ·
+[Original observations](ui/observations/smac-gog-classic-map-file.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
