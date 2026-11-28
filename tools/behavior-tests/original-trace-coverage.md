@@ -1613,6 +1613,15 @@ agree with the enabled baseline.
 [Original Auto-prune off contract](ui/design-workshop-research-auto-prune-off.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-design-workshop-research-auto-prune-off.json)
 
+The classic scenario file route records 47 checkpoints. The original Save
+selector writes a private version-86 scenario after a separate Cancel leaves
+it absent. Canceling Load preserves the reset live values. Confirming the
+original Load restores the technology-objective flag and count 234, while
+MY2101 and the Scout remain visible. Map and Information keep their toolbar
+locations and the Terrain side control disappears after Load.
+[Classic scenario file contract](ui/classic-scenario-file.md) ·
+[Original observations](ui/observations/smac-gog-classic-scenario-file.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

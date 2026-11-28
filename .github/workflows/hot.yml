@@ -114,7 +114,8 @@ jobs:
           test_classic_faction_personality_strategy test_workshop_auto_design_proposal_yes
           test_classic_scenario_victory test_workshop_auto_recon_production
           test_ecology_compute_reference test_classic_scenario_technology
-          test_workshop_research_auto_prune_off test_ecology_positive_reference -v
+          test_workshop_research_auto_prune_off test_ecology_positive_reference
+          test_classic_scenario_file -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v
