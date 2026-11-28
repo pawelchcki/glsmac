@@ -1708,6 +1708,15 @@ facility list and three or six citizen portraits have measured locations.
 [Original flooded-city contract](state_trace/flooded-city-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-flooded-city.json)
 
+The classic Scout Home case records 28 checkpoints through assignment,
+support roster and restoration. Confirming Gaia's Landing in the original
+Home dialog adds one Scout icon to Forces Supported. Opening that icon
+shows the same Scout, its home, one move and No Orders. Restoring None
+empties the roster and restores Independent on the map, with the same
+stationed stack, selected tile and visible mineral strip.
+[Original Scout home contract](ui/classic-scenario-edit-home.md) ·
+[Original observations](ui/observations/smac-gog-classic-scenario-edit-home.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
