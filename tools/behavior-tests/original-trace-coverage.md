@@ -1096,6 +1096,15 @@ main menu and clears the observed world counts.
 [Highest Score and Replay contract](ui/highest-score.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-highest-score.json)
 
+The original Map and Base Grid trace locates their two menu rows and records
+seven checkpoints. It records every changed pixel as horizontal spans in the
+observed map area, outside the declared Scout blink region. The regular grid
+changes 1,820 pixels, including 477 red when Base Grid is also on. Base Grid
+alone changes 473 red pixels. Turning both off restores the baseline. The
+native camera and all-player world stay fixed.
+[Grid locations contract](ui/map-grid-locations.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-map-grid-locations.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
