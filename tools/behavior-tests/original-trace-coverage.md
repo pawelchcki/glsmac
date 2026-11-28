@@ -1171,6 +1171,14 @@ Formers project. City OK restores the original map HUD.
 [Classic city production contract](ui/classic-city-production-locations.md) ·
 [Original observations](ui/observations/smac-gog-classic-city-production-locations.json)
 
+The original Hive AI Mine trace records 11 all-player checkpoints and 50
+native events. A declared starting Former moves to `(2,2)`, where the
+original adds a Road before selecting Mine. Native work rises from 2 to 14
+before Mine completion at MY2111. The original clears the order and work
+and preserves the Farm and Road. The Mine's rendered bounds are unobserved.
+[AI Mine contract](state_trace/ai-rival-mine-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-rival-mine.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
