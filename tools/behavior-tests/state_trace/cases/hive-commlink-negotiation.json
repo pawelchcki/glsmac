@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "name": "Original Hive Commlink negotiation and treaty refusal",
+  "cases": [
+    {
+      "id": "gaian-hail-hive-decline-proposals",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "natural-startup",
+          "profile": "hive-commlink-negotiation-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "contact": [
+            {"from": 1, "to": 2, "prior_status": 0, "initial_status": 8},
+            {"from": 2, "to": 1, "prior_status": 0, "initial_status": 8}
+          ]
+        },
+        "actions": [
+          {"id": "initial-known-contact", "kind": "snapshot"},
+          {"id": "commlink-open", "kind": "open-commlink"},
+          {"id": "hive-greeting", "kind": "hail-yang"},
+          {"id": "tech-barter", "kind": "acknowledge-greeting"},
+          {"id": "tech-appeal", "kind": "decline-barter"},
+          {"id": "treaty-offer", "kind": "decline-appeal"},
+          {"id": "treaty-refusal-highlight", "kind": "select-treaty-refusal"},
+          {"id": "truce-further-business", "kind": "decline-treaty"},
+          {"id": "returned-to-map", "kind": "end-conversation"}
+        ]
+      }
+    }
+  ]
+}

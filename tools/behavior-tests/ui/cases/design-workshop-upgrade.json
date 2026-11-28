@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "name": "Original Workshop Laser Infantry upgrade",
+  "cases": [
+    {
+      "id": "workshop-upgrade-built-laser-infantry",
+      "algorithm": "ui.design_workshop_upgrade_trace.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "reference_rng_seed": 1,
+          "starting_technology_override": {
+            "from": "Ecology",
+            "to": "Physic"
+          },
+          "mineral_store": "natural",
+          "year_limit": 2104,
+          "additional_starting_technology": "Indust",
+          "energy_bonus": 100
+        },
+        "actions": [
+          "open-workshop",
+          "open-weapon-picker",
+          "select-laser",
+          "apply-source-design",
+          "close-workshop",
+          "open-base",
+          "open-production-picker",
+          "highlight-source-production",
+          "confirm-production",
+          "close-base",
+          "hold-human-units",
+          "advance-turn-2102",
+          "advance-turn-2103",
+          "advance-turn-2104",
+          "reopen-workshop",
+          "select-built-design",
+          "request-upgrade",
+          "cancel-default",
+          "reopen-quote",
+          "highlight-confirm",
+          "confirm-upgrade",
+          "return-to-map"
+        ]
+      }
+    }
+  ]
+}

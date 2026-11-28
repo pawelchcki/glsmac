@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "name": "Original Design Workshop new prototype lifecycle",
+  "cases": [
+    {
+      "id": "workshop-apply-new-laser-infantry",
+      "algorithm": "ui.design_workshop_creation_trace.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "reference_rng_seed": 1,
+          "starting_technology_override": {
+            "from": "Ecology",
+            "to": "Physic"
+          }
+        },
+        "actions": [
+          "open",
+          "open-weapon-picker",
+          "select-laser",
+          "apply",
+          "done",
+          "reopen",
+          "escape"
+        ]
+      }
+    }
+  ]
+}

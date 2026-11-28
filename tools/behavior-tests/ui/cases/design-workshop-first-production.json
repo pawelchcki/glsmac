@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "name": "Original Design Workshop first unit production",
+  "cases": [
+    {
+      "id": "workshop-produce-first-laser-squad",
+      "algorithm": "ui.design_workshop_first_production_trace.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "reference_rng_seed": 1,
+          "starting_technology_override": {
+            "from": "Ecology",
+            "to": "Physic"
+          },
+          "mineral_store": "natural",
+          "year_limit": 2104
+        },
+        "actions": [
+          "open-workshop",
+          "apply-laser",
+          "close-workshop",
+          "open-base",
+          "open-production-picker",
+          "highlight-laser",
+          "confirm-production",
+          "close-base",
+          "hold-human-units",
+          "advance-turn-2102",
+          "advance-turn-2103",
+          "advance-turn-2104",
+          "leave-milestone",
+          "close-gallery"
+        ]
+      }
+    }
+  ]
+}

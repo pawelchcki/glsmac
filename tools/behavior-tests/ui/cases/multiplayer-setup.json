@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "name": "Original multiplayer setup transport and role selection",
+  "cases": [
+    {
+      "id": "network-role-and-hotseat-setup",
+      "algorithm": "ui.multiplayer_setup.v1",
+      "input": {
+        "actions": [
+          {"choose": "MULTIPLAYER"},
+          {"key": "End"},
+          {"key": "Enter"},
+          {"choose": "JOIN"},
+          {"choose": "CANCEL"},
+          {"choose": "MULTIPLAYER"},
+          {"choose": "HOTSEAT/PLAY-BY-EMAIL"},
+          {"choose": "OK"},
+          {"key": "Escape"}
+        ]
+      }
+    }
+  ]
+}
