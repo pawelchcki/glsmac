@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "name": "Original Needlejet two-ability design and Save/Load",
+  "cases": [
+    {
+      "id": "workshop-dual-ability-needlejet-edit-save-reload",
+      "algorithm": "ui.workshop_needlejet_dual_ability.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "reference_rng_seed": 1,
+          "viewport": [1024, 768],
+          "added_starting_technologies": ["DocAir", "Integ", "Neural"],
+          "save_filename": "TRACE.SAV"
+        },
+        "actions": [
+          "open", "open-first", "cancel-first", "open-second", "highlight-second", "cancel-second",
+          "reopen-second", "highlight-again", "choose-second", "apply-both", "done", "reopen", "reselect",
+          "leave-for-save", "save-dialog", "named-save", "confirm-save", "reopen-to-edit", "select-saved",
+          "edit-second", "choose-none", "apply-single", "leave-single", "open-load", "load-dialog",
+          "load-summary", "confirm-load", "reopen-loaded", "select-restored", "finish"
+        ]
+      }
+    }
+  ]
+}

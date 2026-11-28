@@ -83,7 +83,11 @@ jobs:
           test_probe_research_data_reference test_workshop_built_retirement
           test_ai_facility_production_reference test_datalinks_crossrefs
           test_workshop_queued_retirement test_resign_locations
-          test_ai_facility_completion_reference -v
+          test_ai_facility_completion_reference test_probe_sabotage_reference
+          test_social_energy_allocation test_workshop_needlejet_dual_ability
+          test_highest_score test_map_grid_locations
+          test_ai_pirate_naval_reference test_base_locator_locations
+          test_workshop_individual_upgrade -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v

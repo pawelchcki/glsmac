@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "Original Base Locator controls, city view, cancel and recenter",
+  "cases": [
+    {
+      "id": "first-city-locate-base-and-zoom",
+      "algorithm": "ui.base_locator_locations.v1",
+      "input": {
+        "seed": 1,
+        "viewport": [1024, 768],
+        "actions": [
+          {"id": "pan", "click": [956, 685]},
+          {"id": "open", "key": "ctrl+b"},
+          {"id": "sort-size", "control": "sort-size", "click": [331, 334]},
+          {"id": "sort-distance", "control": "sort-distance", "click": [447, 334]},
+          {"id": "sort-name", "control": "sort-name", "click": [210, 334]},
+          {"id": "zoom", "control": "zoom", "click": [571, 335]},
+          {"id": "city-closed", "key": "Escape"},
+          {"id": "pan-again", "click": [956, 685]},
+          {"id": "open-for-cancel", "key": "ctrl+b"},
+          {"id": "cancel", "control": "cancel", "click": [810, 335]},
+          {"id": "open-for-ok", "key": "ctrl+b"},
+          {"id": "ok", "control": "ok", "click": [691, 335]}
+        ]
+      }
+    }
+  ]
+}

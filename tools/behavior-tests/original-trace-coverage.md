@@ -1059,6 +1059,81 @@ are measured separately.
 [AI facility completion contract](state_trace/ai-facility-completion-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-facility-completion.json)
 
+The original Probe Team targeted sabotage trace locates ten checkpoints
+including the target picker, fortified HQ warning and loss report. Selecting
+Scout Patrol production at Hive headquarters exposes a 0% chance and a -50%
+modifier. Proceeding produces a compromised team report. Acknowledging it
+removes the Probe Team. The Hive's two mineral fields remain at five, and its
+project and facilities stay fixed. Successful sabotage and the other replies
+remain open.
+[Targeted sabotage contract](state_trace/probe-sabotage.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-probe-sabotage.json)
+
+The original Social Engineering allocation trace records 13 checkpoints
+and measures all six arrows, three locks, bars, captions and 18 policy and
+footer controls. The Labs lock holds Labs at 50% while Psych draws from
+Economy. Reset and Cancel restore native rates and preserve the lock. One
+Psych click immediately after Reset reaches 20% in both repeats. OK keeps the
+40/10/50 split on reopening. All six opponents' rates stay fixed.
+[Energy allocation contract](ui/social-energy-allocation.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-social-energy-allocation.json)
+
+The original dual-ability Needlejet trace records 31 checkpoints and measures
+both Special Ability selectors, design card geometry and the original file
+selectors. Air Superiority and High Morale create Trained Gun Tactical with
+a 32-mineral quote. Removing High Morale creates a separate 24-mineral Gun
+Tactical. Loading the earlier save removes the second design and restores the
+original pair of abilities and reselected controls.
+[Dual-ability Needlejet contract](ui/design-workshop-needlejet-dual-ability.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-needlejet-dual-ability.json)
+
+The original Highest Score and Replay case repeats the affirmative resignation
+prefix independently and adds 17 checkpoints. It measures six score category
+and seven faction tooltips, all five ranked cells and the score panes. The
+six other faction filters clear their boards. Gaians restores the populated
+board. Replay 2100 has two matching painted samples. Close returns to the
+main menu and clears the observed world counts.
+[Highest Score and Replay contract](ui/highest-score.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-highest-score.json)
+
+The original Map and Base Grid trace locates their two menu rows and records
+seven checkpoints. It records every changed pixel as horizontal spans in the
+observed map area, outside the declared Scout blink region. The regular grid
+changes 1,820 pixels, including 477 red when Base Grid is also on. Base Grid
+alone changes 473 red pixels. Turning both off restores the baseline. The
+native camera and all-player world stay fixed.
+[Grid locations contract](ui/map-grid-locations.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-map-grid-locations.json)
+
+The original Pirates coastal trace has six all-player checkpoints and 50
+native events. A Sea Escape Pod founds a second sea base at `(37,75)`. The
+starting Unity Gunship makes four recorded shelf-water moves. The original
+Pirates AI naturally selects Transport Foil. A separate declared mineral
+increase enables an early build at `(2,76)`. The new Foil spends movement and
+changes orders while remaining at its home base. The affected water route is
+outside Gaian visibility. A longer natural run diverged and is recorded as
+limited evidence in the contract.
+[Pirates naval contract](state_trace/ai-pirate-naval-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-pirate-naval.json)
+
+The original Base Locator trace measures all six controls and 13 checkpoints.
+Sort: Size adds the one city's population to the selected row. Zoom returns
+from `(29,57)` to Gaia's Landing at `(19,67)` and opens its city window. OK
+recenters and stays on the map. Cancel leaves the camera panned away. The
+trace measures original minimap bounds, city labels and the native city
+registry and controls reached by Zoom.
+[Base Locator contract](ui/base-locator-locations.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-base-locator-locations.json)
+
+Two original individual Upgrade Unit routes record 14 checkpoints and
+191 measured viewport elements. The 40-credit upgrade offers a single
+acknowledgment at 14 credits. At 114 credits, declining preserves the unit.
+Confirming through Ctrl+U costs 40, upgrades the same unit in place, spends
+its remaining movement and paints Already Moved. The original queued project
+and both unit designs remain available.
+[Individual upgrade contract](ui/design-workshop-individual-upgrade.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-individual-upgrade.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

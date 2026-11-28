@@ -1,0 +1,5284 @@
+{
+  "captured_at": "2026-11-28T18:25:53.622998+00:00",
+  "observations": [
+    {
+      "case_sha256": "c5dbc778099213b52dc608307b44591771b1b24f3d7afca510f8ee572c2ff534",
+      "id": "retire-from-archives-through-highest-score-and-replay",
+      "output": {
+        "prefix": {
+          "size": [
+            1024,
+            768
+          ],
+          "space": "viewport-pixels-top-left",
+          "trace": [
+            {
+              "id": "map-ready",
+              "input": null,
+              "native": {
+                "alive_mask": 255,
+                "human_mask": 2,
+                "modal_flag": 0,
+                "turn": 1
+              },
+              "paint": {
+                "child": null,
+                "headers": [],
+                "menu_bounds": null,
+                "menu_control": [
+                  11,
+                  531,
+                  117,
+                  545
+                ]
+              }
+            },
+            {
+              "id": "game-menu",
+              "input": [
+                60,
+                540
+              ],
+              "native": {
+                "alive_mask": 255,
+                "human_mask": 2,
+                "modal_flag": 0,
+                "turn": 1
+              },
+              "paint": {
+                "child": null,
+                "headers": [
+                  {
+                    "active": false,
+                    "bounds": [
+                      5,
+                      349,
+                      133,
+                      366
+                    ],
+                    "glyph_bounds": [
+                      9,
+                      352,
+                      50,
+                      364
+                    ],
+                    "index": 0,
+                    "label": "GAME"
+                  },
+                  {
+                    "active": false,
+                    "bounds": [
+                      5,
+                      367,
+                      133,
+                      384
+                    ],
+                    "glyph_bounds": [
+                      9,
+                      370,
+                      28,
+                      383
+                    ],
+                    "index": 1,
+                    "label": "HQ"
+                  },
+                  {
+                    "active": false,
+                    "bounds": [
+                      5,
+                      385,
+                      133,
+                      402
+                    ],
+                    "glyph_bounds": [
+                      9,
+                      388,
+                      79,
+                      400
+                    ],
+                    "index": 2,
+                    "label": "NETWORK"
+                  },
+                  {
+                    "active": false,
+                    "bounds": [
+                      5,
+                      403,
+                      133,
+                      420
+                    ],
+                    "glyph_bounds": [
+                      9,
+                      406,
+                      39,
+                      418
+                    ],
+                    "index": 3,
+                    "label": "MAP"
+                  },
+                  {
+                    "active": false,
+                    "bounds": [
+                      5,
+                      421,
+                      133,
+                      438
+                    ],
+                    "glyph_bounds": [
+                      8,
+                      424,
+                      60,
+                      436
+                    ],
+                    "index": 4,
+                    "label": "ACTION"
+                  },
+                  {
+                    "active": false,
+                    "bounds": [
+                      5,
+                      439,
+                      133,
+                      456
+                    ],
+                    "glyph_bounds": [
+                      8,
+                      442,
+                      97,
+                      454
+                    ],
+                    "index": 5,
+                    "label": "TERRAFORM"
+                  },
+                  {
+                    "active": false,
+                    "bounds": [
+                      5,
+                      457,
+                      133,
+                      474
+                    ],
+                    "glyph_bounds": [
+                      9,
+                      460,
+                      82,
+                      472
+                    ],
+                    "index": 6,
+                    "label": "SCENARIO"
+                  },
+                  {
+                    "active": false,
+                    "bounds": [
+                      5,
+                      475,
+                      133,
+                      492
+                    ],
+                    "glyph_bounds": [
+                      9,
+                      478,
+                      76,
+                      490
+                    ],
+                    "index": 7,
+                    "label": "EDIT MAP"
+                  },
+                  {
+                    "active": false,
+                    "bounds": [
+                      5,
+                      493,
+                      133,
+                      510
+                    ],
+                    "glyph_bounds": [
+                      9,
+                      496,
+                      45,
+                      508
+                    ],
+                    "index": 8,
+                    "label": "HELP"
+                  }
+                ],
+                "menu_bounds": [
+                  5,
+                  346,
+                  133,
+                  510
+                ],
+                "menu_control": [
+                  0,
+                  521,
+                  130,
+                  545
+                ]
+              }
+            },
+            {
+              "id": "game-cascade",
+              "input": [
+                25,
+                358
+              ],
+              "native": {
+                "alive_mask": 255,
+                "human_mask": 2,
+                "modal_flag": 1,
+                "turn": 1
+              },
+              "paint": {
+                "child": {
+                  "bounds": [
+                    140,
+                    362,
+                    421,
+                    662
+                  ],
+                  "parent_index": 0,
+                  "rows": [
+                    {
+                      "bounds": [
+                        140,
+                        362,
+                        421,
+                        382
+                      ],
+                      "glyph_bounds": [
+                        152,
+                        366,
+                        407,
+                        381
+                      ],
+                      "index": 0,
+                      "label": "SWITCH TO SIMPLE MENUS",
+                      "right_glyph_bounds": [
+                        386,
+                        366,
+                        407,
+                        378
+                      ],
+                      "tone": "light"
+                    },
+                    {
+                      "bounds": [
+                        140,
+                        382,
+                        421,
+                        402
+                      ],
+                      "glyph_bounds": null,
+                      "index": 1,
+                      "right_glyph_bounds": null,
+                      "separator": true
+                    },
+                    {
+                      "bounds": [
+                        140,
+                        402,
+                        421,
+                        422
+                      ],
+                      "glyph_bounds": [
+                        151,
+                        406,
+                        408,
+                        419
+                      ],
+                      "index": 2,
+                      "label": "PREFERENCES...",
+                      "right_glyph_bounds": [
+                        368,
+                        406,
+                        408,
+                        418
+                      ],
+                      "tone": "light"
+                    },
+                    {
+                      "bounds": [
+                        140,
+                        422,
+                        421,
+                        442
+                      ],
+                      "glyph_bounds": [
+                        151,
+                        426,
+                        408,
+                        441
+                      ],
+                      "index": 3,
+                      "label": "WARNING PREFERENCES...",
+                      "right_glyph_bounds": [
+                        365,
+                        426,
+                        408,
+                        438
+                      ],
+                      "tone": "light"
+                    },
+                    {
+                      "bounds": [
+                        140,
+                        442,
+                        421,
+                        462
+                      ],
+                      "glyph_bounds": [
+                        151,
+                        446,
+                        408,
+                        459
+                      ],
+                      "index": 4,
+                      "label": "ADVANCED PREFERENCES...",
+                      "right_glyph_bounds": [
+                        367,
+                        446,
+                        408,
+                        458
+                      ],
+                      "tone": "light"
+                    },
+                    {
+                      "bounds": [
+                        140,
+                        462,
+                        421,
+                        482
+                      ],
+                      "glyph_bounds": [
+                        151,
+                        466,
+                        409,
+                        479
+                      ],
+                      "index": 5,
+                      "label": "AUTOMATION PREFERENCES...",
+                      "right_glyph_bounds": [
+                        368,
+                        466,
+                        409,
+                        478
+                      ],
+                      "tone": "light"
+                    },
+                    {
+                      "bounds": [
+                        140,
+                        482,
+                        421,
+                        502
+                      ],
+                      "glyph_bounds": [
+                        151,
+                        486,
+                        407,
+                        499
+                      ],
+                      "index": 6,
+                      "label": "AUDIO/VISUAL PREFERENCES...",
+                      "right_glyph_bounds": [
+                        373,
+                        486,
+                        407,
+                        498
+                      ],
+                      "tone": "light"
+                    },
+                    {
+                      "bounds": [
+                        140,
+                        502,
+                        421,
+                        522
+                      ],
+                      "glyph_bounds": [
+                        151,
+                        506,
+                        408,
+                        521
+                      ],
+                      "index": 7,
+                      "label": "MAP DISPLAY PREFERENCES...",
+                      "right_glyph_bounds": [
+                        366,
+                        506,
+                        408,
+                        518
+                      ],
+                      "tone": "light"
+                    },
+                    {
+                      "bounds": [
+                        140,
+                        522,
+                        421,
+                        542
+                      ],
+                      "glyph_bounds": null,
+                      "index": 8,
+                      "right_glyph_bounds": null,
+                      "separator": true
+                    },
+                    {
+                      "bounds": [
+                        140,
+                        542,
+                        421,
+                        562
+                      ],
+                      "glyph_bounds": [
+                        151,
+                        546,
+                        408,
+                        559
+                      ],
+                      "index": 9,
+                      "label": "SAVE GAME...",
+                      "right_glyph_bounds": [
+                        368,
+                        546,
+                        408,
+                        558
+                      ],
+                      "tone": "light"
+                    },
+                    {
+                      "bounds": [
+                        140,
+                        562,
+                        421,
+                        582
+                      ],
+                      "glyph_bounds": [
+                        151,
+                        566,
+                        409,
+                        579
+                      ],
+                      "index": 10,
+                      "label": "LOAD GAME...",
+                      "right_glyph_bounds": [
+                        370,
+                        566,
+                        409,
+                        578
+                      ],
+                      "tone": "light"
+                    },
+                    {
+                      "bounds": [
+                        140,
+                        582,
+                        421,
+                        602
+                      ],
+                      "glyph_bounds": null,
+                      "index": 11,
+                      "right_glyph_bounds": null,
+                      "separator": true
+                    },
+                    {
+                      "bounds": [
+                        140,
+                        602,
+                        421,
+                        622
+                      ],
+                      "glyph_bounds": [
+                        151,
+                        606,
+                        407,
+                        621
+                      ],
+                      "index": 12,
+                      "label": "RESIGN",
+                      "right_glyph_bounds": [
+                        359,
+                        606,
+                        407,
+                        619
+                      ],
+                      "tone": "light"
+                    },
+                    {
+                      "bounds": [
+                        140,
+                        622,
+                        421,
+                        642
+                      ],
+                      "glyph_bounds": [
+                        152,
+                        626,
+                        406,
+                        639
+                      ],
+                      "index": 13,
+                      "label": "START NEW GAME",
+                      "right_glyph_bounds": [
+                        326,
+                        626,
+                        406,
+                        639
+                      ],
+                      "tone": "light"
+                    },
+                    {
+                      "bounds": [
+                        140,
+                        642,
+                        421,
+                        662
+                      ],
+                      "glyph_bounds": [
+                        151,
+                        646,
+                        408,
+                        659
+                      ],
+                      "index": 14,
+                      "label": "QUIT",
+                      "right_glyph_bounds": [
+                        367,
+                        646,
+                        408,
+                        659
+                      ],
+                      "tone": "light"
+                    }
+                  ]
+                },
+                "headers": [
+                  {
+                    "active": true,
+                    "bounds": [
+                      5,
+                      349,
+                      133,
+                      367
+                    ],
+                    "glyph_bounds": [
+                      9,
+                      352,
+                      50,
+                      364
+                    ],
+                    "index": 0,
+                    "label": "GAME"
+                  },
+                  {
+                    "active": false,
+                    "bounds": [
+                      5,
+                      367,
+                      133,
+                      384
+                    ],
+                    "glyph_bounds": [
+                      9,
+                      370,
+                      28,
+                      383
+                    ],
+                    "index": 1,
+                    "label": "HQ"
+                  },
+                  {
+                    "active": false,
+                    "bounds": [
+                      5,
+                      385,
+                      133,
+                      402
+                    ],
+                    "glyph_bounds": [
+                      9,
+                      388,
+                      79,
+                      400
+                    ],
+                    "index": 2,
+                    "label": "NETWORK"
+                  },
+                  {
+                    "active": false,
+                    "bounds": [
+                      5,
+                      403,
+                      133,
+                      420
+                    ],
+                    "glyph_bounds": [
+                      9,
+                      406,
+                      39,
+                      418
+                    ],
+                    "index": 3,
+                    "label": "MAP"
+                  },
+                  {
+                    "active": false,
+                    "bounds": [
+                      5,
+                      421,
+                      133,
+                      438
+                    ],
+                    "glyph_bounds": [
+                      8,
+                      424,
+                      60,
+                      436
+                    ],
+                    "index": 4,
+                    "label": "ACTION"
+                  },
+                  {
+                    "active": false,
+                    "bounds": [
+                      5,
+                      439,
+                      133,
+                      456
+                    ],
+                    "glyph_bounds": [
+                      8,
+                      442,
+                      97,
+                      454
+                    ],
+                    "index": 5,
+                    "label": "TERRAFORM"
+                  },
+                  {
+                    "active": false,
+                    "bounds": [
+                      5,
+                      457,
+                      133,
+                      474
+                    ],
+                    "glyph_bounds": [
+                      9,
+                      460,
+                      82,
+                      472
+                    ],
+                    "index": 6,
+                    "label": "SCENARIO"
+                  },
+                  {
+                    "active": false,
+                    "bounds": [
+                      5,
+                      475,
+                      133,
+                      492
+                    ],
+                    "glyph_bounds": [
+                      9,
+                      478,
+                      76,
+                      490
+                    ],
+                    "index": 7,
+                    "label": "EDIT MAP"
+                  },
+                  {
+                    "active": false,
+                    "bounds": [
+                      5,
+                      493,
+                      133,
+                      510
+                    ],
+                    "glyph_bounds": [
+                      9,
+                      496,
+                      45,
+                      508
+                    ],
+                    "index": 8,
+                    "label": "HELP"
+                  }
+                ],
+                "menu_bounds": [
+                  5,
+                  346,
+                  133,
+                  510
+                ],
+                "menu_control": [
+                  11,
+                  531,
+                  117,
+                  545
+                ]
+              }
+            },
+            {
+              "id": "confirm-default",
+              "input": [
+                280,
+                611
+              ],
+              "native": {
+                "alive_mask": 255,
+                "human_mask": 2,
+                "modal_flag": 1,
+                "turn": 1
+              },
+              "paint": {
+                "choices": [
+                  {
+                    "bounds": [
+                      272,
+                      320,
+                      749,
+                      340
+                    ],
+                    "glyph_bounds": [
+                      276,
+                      324,
+                      486,
+                      338
+                    ],
+                    "label": "SORRY, I'M AFRAID I CAN'T DO THAT.",
+                    "selected": true
+                  },
+                  {
+                    "bounds": [
+                      272,
+                      342,
+                      749,
+                      362
+                    ],
+                    "glyph_bounds": [
+                      275,
+                      346,
+                      483,
+                      360
+                    ],
+                    "label": "YES, OPEN THE POD BAY DOORS!",
+                    "selected": false
+                  }
+                ],
+                "frame_bounds": [
+                  266,
+                  259,
+                  757,
+                  366
+                ],
+                "ok": {
+                  "bounds": [
+                    272,
+                    372,
+                    749,
+                    392
+                  ],
+                  "glyph_bounds": [
+                    501,
+                    376,
+                    520,
+                    388
+                  ],
+                  "label": "OK"
+                },
+                "prompt": {
+                  "bounds": [
+                    272,
+                    293,
+                    436,
+                    308
+                  ],
+                  "label": "ARE YOU READY TO RETIRE?"
+                },
+                "title": {
+                  "bounds": [
+                    406,
+                    266,
+                    612,
+                    276
+                  ],
+                  "label": "SID MEIER'S ALPHA CENTAURI"
+                }
+              }
+            },
+            {
+              "id": "confirm-yes",
+              "input": [
+                500,
+                352
+              ],
+              "native": {
+                "alive_mask": 255,
+                "human_mask": 2,
+                "modal_flag": 1,
+                "turn": 1
+              },
+              "paint": {
+                "choices": [
+                  {
+                    "bounds": [
+                      272,
+                      320,
+                      749,
+                      340
+                    ],
+                    "glyph_bounds": [
+                      276,
+                      324,
+                      486,
+                      338
+                    ],
+                    "label": "SORRY, I'M AFRAID I CAN'T DO THAT.",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      272,
+                      342,
+                      749,
+                      362
+                    ],
+                    "glyph_bounds": [
+                      275,
+                      346,
+                      483,
+                      360
+                    ],
+                    "label": "YES, OPEN THE POD BAY DOORS!",
+                    "selected": true
+                  }
+                ],
+                "frame_bounds": [
+                  266,
+                  259,
+                  757,
+                  366
+                ],
+                "ok": {
+                  "bounds": [
+                    272,
+                    372,
+                    749,
+                    392
+                  ],
+                  "glyph_bounds": [
+                    501,
+                    376,
+                    520,
+                    388
+                  ],
+                  "label": "OK"
+                },
+                "prompt": {
+                  "bounds": [
+                    272,
+                    293,
+                    436,
+                    308
+                  ],
+                  "label": "ARE YOU READY TO RETIRE?"
+                },
+                "title": {
+                  "bounds": [
+                    406,
+                    266,
+                    612,
+                    276
+                  ],
+                  "label": "SID MEIER'S ALPHA CENTAURI"
+                }
+              }
+            },
+            {
+              "id": "score",
+              "input": [
+                509,
+                380
+              ],
+              "native": {
+                "alive_mask": 255,
+                "human_mask": 2,
+                "modal_flag": 1,
+                "turn": 1
+              },
+              "paint": {
+                "controls": [
+                  {
+                    "bounds": [
+                      265,
+                      510,
+                      511,
+                      530
+                    ],
+                    "glyph_bounds": [
+                      348,
+                      515,
+                      423,
+                      525
+                    ],
+                    "label": "DATALINKS"
+                  },
+                  {
+                    "bounds": [
+                      513,
+                      510,
+                      759,
+                      530
+                    ],
+                    "glyph_bounds": [
+                      613,
+                      515,
+                      658,
+                      525
+                    ],
+                    "label": "CLOSE"
+                  }
+                ],
+                "frame_bounds": [
+                  193,
+                  9,
+                  831,
+                  500
+                ],
+                "hud_caption": {
+                  "bounds": [
+                    411,
+                    587,
+                    689,
+                    600
+                  ],
+                  "label": "GAIAN ALPHA CENTAURI SCORE, M.Y. 2101"
+                },
+                "hud_icons": [
+                  {
+                    "bounds": [
+                      263,
+                      714,
+                      290,
+                      747
+                    ],
+                    "highlighted": false,
+                    "index": 0
+                  },
+                  {
+                    "bounds": [
+                      305,
+                      714,
+                      332,
+                      747
+                    ],
+                    "highlighted": false,
+                    "index": 1
+                  },
+                  {
+                    "bounds": [
+                      347,
+                      714,
+                      374,
+                      747
+                    ],
+                    "highlighted": false,
+                    "index": 2
+                  },
+                  {
+                    "bounds": [
+                      389,
+                      714,
+                      416,
+                      747
+                    ],
+                    "highlighted": false,
+                    "index": 3
+                  },
+                  {
+                    "bounds": [
+                      431,
+                      714,
+                      458,
+                      747
+                    ],
+                    "highlighted": false,
+                    "index": 4
+                  },
+                  {
+                    "bounds": [
+                      473,
+                      714,
+                      500,
+                      747
+                    ],
+                    "highlighted": false,
+                    "index": 5
+                  },
+                  {
+                    "bounds": [
+                      515,
+                      714,
+                      542,
+                      748
+                    ],
+                    "highlighted": true,
+                    "index": 6
+                  }
+                ],
+                "rows": [
+                  {
+                    "label": {
+                      "bounds": [
+                        198,
+                        37,
+                        255,
+                        48
+                      ],
+                      "label": "POPULATION"
+                    },
+                    "value": {
+                      "bounds": [
+                        811,
+                        37,
+                        826,
+                        46
+                      ],
+                      "label": "+1"
+                    }
+                  },
+                  {
+                    "label": {
+                      "bounds": [
+                        197,
+                        51,
+                        260,
+                        62
+                      ],
+                      "label": "TECHNOLOGY"
+                    },
+                    "value": {
+                      "bounds": [
+                        811,
+                        51,
+                        826,
+                        60
+                      ],
+                      "label": "+1"
+                    }
+                  },
+                  {
+                    "label": {
+                      "bounds": [
+                        197,
+                        79,
+                        312,
+                        90
+                      ],
+                      "label": "ALPHA CENTAURI SCORE"
+                    },
+                    "value": {
+                      "bounds": [
+                        821,
+                        79,
+                        826,
+                        88
+                      ],
+                      "label": "2"
+                    }
+                  }
+                ],
+                "title": {
+                  "bounds": [
+                    409,
+                    13,
+                    615,
+                    24
+                  ],
+                  "label": "GAIAN ALPHA CENTAURI SCORE"
+                }
+              }
+            },
+            {
+              "id": "archives",
+              "input": [
+                635,
+                521
+              ],
+              "native": {
+                "alive_mask": 255,
+                "human_mask": 2,
+                "modal_flag": 1,
+                "turn": 1
+              },
+              "paint": {
+                "art": {
+                  "book": [
+                    189,
+                    223,
+                    366,
+                    368
+                  ],
+                  "divider": [
+                    419,
+                    113,
+                    421,
+                    644
+                  ],
+                  "portrait": [
+                    247,
+                    523,
+                    302,
+                    624
+                  ]
+                },
+                "close": {
+                  "bounds": [
+                    768,
+                    649,
+                    888,
+                    669
+                  ],
+                  "glyph_bounds": [
+                    805,
+                    654,
+                    850,
+                    664
+                  ],
+                  "label": "CLOSE"
+                },
+                "explanation": [
+                  {
+                    "bounds": [
+                      165,
+                      398,
+                      382,
+                      416
+                    ],
+                    "label": "FOLLOWING YOUR RETIREMENT, THE"
+                  },
+                  {
+                    "bounds": [
+                      185,
+                      420,
+                      364,
+                      438
+                    ],
+                    "label": "PEOPLE COLLECT YOUR MOST"
+                  },
+                  {
+                    "bounds": [
+                      182,
+                      442,
+                      369,
+                      460
+                    ],
+                    "label": "MEMORABLE WRITINGS INTO A"
+                  },
+                  {
+                    "bounds": [
+                      173,
+                      464,
+                      379,
+                      478
+                    ],
+                    "label": "HOLOBOOK OF WISDOM ENTITLED:"
+                  }
+                ],
+                "rating": {
+                  "bounds": [
+                    483,
+                    652,
+                    681,
+                    670
+                  ],
+                  "label": "ALPHA CENTAURI RATING: 0%"
+                },
+                "title": [
+                  {
+                    "bounds": [
+                      202,
+                      114,
+                      349,
+                      132
+                    ],
+                    "label": "WELCOME TO THE"
+                  },
+                  {
+                    "bounds": [
+                      189,
+                      143,
+                      367,
+                      166
+                    ],
+                    "label": "PLANETARY ARCHIVES"
+                  }
+                ],
+                "title_of_work": {
+                  "bounds": [
+                    434,
+                    632,
+                    711,
+                    643
+                  ],
+                  "label": "LADY DEIRDRE'S BIG BOOK OF RECYCLING TANKS HUMOR"
+                }
+              }
+            }
+          ],
+          "world": {
+            "bases": [
+              {
+                "doctor_codes": [
+                  1
+                ],
+                "owner": 1,
+                "population": 1,
+                "project_id": 1,
+                "raw_minerals": 9,
+                "raw_nutrients": 0,
+                "runtime_id": 0,
+                "specialists": 1,
+                "worked_mask": 1,
+                "workers": 0,
+                "x": 19,
+                "y": 67
+              },
+              {
+                "doctor_codes": [
+                  1
+                ],
+                "owner": 2,
+                "population": 1,
+                "project_id": 2,
+                "raw_minerals": 5,
+                "raw_nutrients": 0,
+                "runtime_id": 1,
+                "specialists": 1,
+                "worked_mask": 1,
+                "workers": 0,
+                "x": 1,
+                "y": 3
+              },
+              {
+                "doctor_codes": [
+                  1
+                ],
+                "owner": 3,
+                "population": 1,
+                "project_id": 2,
+                "raw_minerals": 5,
+                "raw_nutrients": 0,
+                "runtime_id": 2,
+                "specialists": 1,
+                "worked_mask": 1,
+                "workers": 0,
+                "x": 12,
+                "y": 8
+              },
+              {
+                "doctor_codes": [
+                  1
+                ],
+                "owner": 4,
+                "population": 1,
+                "project_id": 2,
+                "raw_minerals": 5,
+                "raw_nutrients": 0,
+                "runtime_id": 3,
+                "specialists": 1,
+                "worked_mask": 1,
+                "workers": 0,
+                "x": 37,
+                "y": 53
+              },
+              {
+                "doctor_codes": [
+                  1
+                ],
+                "owner": 5,
+                "population": 1,
+                "project_id": 2,
+                "raw_minerals": 5,
+                "raw_nutrients": 0,
+                "runtime_id": 4,
+                "specialists": 1,
+                "worked_mask": 1,
+                "workers": 0,
+                "x": 32,
+                "y": 20
+              },
+              {
+                "doctor_codes": [
+                  1
+                ],
+                "owner": 6,
+                "population": 1,
+                "project_id": 2,
+                "raw_minerals": 5,
+                "raw_nutrients": 0,
+                "runtime_id": 5,
+                "specialists": 1,
+                "worked_mask": 1,
+                "workers": 0,
+                "x": 9,
+                "y": 13
+              },
+              {
+                "doctor_codes": [
+                  1
+                ],
+                "owner": 7,
+                "population": 1,
+                "project_id": 2,
+                "raw_minerals": 5,
+                "raw_nutrients": 0,
+                "runtime_id": 6,
+                "specialists": 1,
+                "worked_mask": 1,
+                "workers": 0,
+                "x": 14,
+                "y": 60
+              }
+            ],
+            "map": {
+              "height": 80,
+              "width": 40
+            },
+            "players": [
+              {
+                "alive": true,
+                "faction_filename": "GAIANS",
+                "id": 1,
+                "identity": {
+                  "adjective": "Gaian",
+                  "formal_name": "Gaia's Stepdaughters",
+                  "leader_description": "beautiful",
+                  "leader_name": "Deirdre",
+                  "leader_title": "Lady",
+                  "noun": "Gaians"
+                },
+                "is_human": true,
+                "owned_tech_ids": [
+                  6
+                ],
+                "research_accumulated": 0,
+                "research_target": -1
+              },
+              {
+                "alive": true,
+                "faction_filename": "HIVE",
+                "id": 2,
+                "identity": {
+                  "adjective": "Hive",
+                  "formal_name": "Human Hive",
+                  "leader_description": "ruthless",
+                  "leader_name": "Yang",
+                  "leader_title": "Chairman",
+                  "noun": "Hive"
+                },
+                "is_human": false,
+                "owned_tech_ids": [
+                  43
+                ],
+                "research_accumulated": 0,
+                "research_target": -1
+              },
+              {
+                "alive": true,
+                "faction_filename": "UNIV",
+                "id": 3,
+                "identity": {
+                  "adjective": "University",
+                  "formal_name": "University of Planet",
+                  "leader_description": "brilliant",
+                  "leader_name": "Zakharov",
+                  "leader_title": "Provost",
+                  "noun": "University"
+                },
+                "is_human": false,
+                "owned_tech_ids": [
+                  2
+                ],
+                "research_accumulated": 0,
+                "research_target": -1
+              },
+              {
+                "alive": true,
+                "faction_filename": "MORGAN",
+                "id": 4,
+                "identity": {
+                  "adjective": "Morganic",
+                  "formal_name": "Morgan Industries",
+                  "leader_description": "shrewd",
+                  "leader_name": "Morgan",
+                  "leader_title": "CEO",
+                  "noun": "Morganites"
+                },
+                "is_human": false,
+                "owned_tech_ids": [
+                  1
+                ],
+                "research_accumulated": 0,
+                "research_target": -1
+              },
+              {
+                "alive": true,
+                "faction_filename": "SPARTANS",
+                "id": 5,
+                "identity": {
+                  "adjective": "Spartan",
+                  "formal_name": "Spartan Federation",
+                  "leader_description": "vigilant",
+                  "leader_name": "Santiago",
+                  "leader_title": "Colonel",
+                  "noun": "Spartans"
+                },
+                "is_human": false,
+                "owned_tech_ids": [
+                  5
+                ],
+                "research_accumulated": 0,
+                "research_target": -1
+              },
+              {
+                "alive": true,
+                "faction_filename": "BELIEVE",
+                "id": 6,
+                "identity": {
+                  "adjective": "Believing",
+                  "formal_name": "The Lord's Believers",
+                  "leader_description": "pious",
+                  "leader_name": "Miriam",
+                  "leader_title": "Sister",
+                  "noun": "Believers"
+                },
+                "is_human": false,
+                "owned_tech_ids": [
+                  4
+                ],
+                "research_accumulated": 0,
+                "research_target": -1
+              },
+              {
+                "alive": true,
+                "faction_filename": "PEACE",
+                "id": 7,
+                "identity": {
+                  "adjective": "Peacekeeper",
+                  "formal_name": "Peacekeeping Forces",
+                  "leader_description": "humane",
+                  "leader_name": "Lal",
+                  "leader_title": "Brother",
+                  "noun": "Peacekeepers"
+                },
+                "is_human": false,
+                "owned_tech_ids": [
+                  0
+                ],
+                "research_accumulated": 0,
+                "research_target": -1
+              }
+            ],
+            "turn": 1,
+            "units": [
+              {
+                "damage": 0,
+                "movement_spent": 0,
+                "order_code": 0,
+                "owner": 1,
+                "prototype_id": 2,
+                "prototype_name": "Scout Patrol",
+                "runtime_id": 0,
+                "work": 0,
+                "x": 19,
+                "y": 67
+              },
+              {
+                "damage": 0,
+                "movement_spent": 0,
+                "order_code": 0,
+                "owner": 2,
+                "prototype_id": 2,
+                "prototype_name": "Scout Patrol",
+                "runtime_id": 1,
+                "work": 0,
+                "x": 1,
+                "y": 3
+              },
+              {
+                "damage": 0,
+                "movement_spent": 0,
+                "order_code": 0,
+                "owner": 3,
+                "prototype_id": 2,
+                "prototype_name": "Scout Patrol",
+                "runtime_id": 2,
+                "work": 0,
+                "x": 12,
+                "y": 8
+              },
+              {
+                "damage": 0,
+                "movement_spent": 0,
+                "order_code": 0,
+                "owner": 4,
+                "prototype_id": 2,
+                "prototype_name": "Scout Patrol",
+                "runtime_id": 3,
+                "work": 0,
+                "x": 37,
+                "y": 53
+              },
+              {
+                "damage": 0,
+                "movement_spent": 0,
+                "order_code": 0,
+                "owner": 5,
+                "prototype_id": 320,
+                "prototype_name": "Scout Rover",
+                "runtime_id": 4,
+                "work": 0,
+                "x": 32,
+                "y": 20
+              },
+              {
+                "damage": 0,
+                "movement_spent": 0,
+                "order_code": 0,
+                "owner": 6,
+                "prototype_id": 2,
+                "prototype_name": "Scout Patrol",
+                "runtime_id": 5,
+                "work": 0,
+                "x": 9,
+                "y": 13
+              },
+              {
+                "damage": 0,
+                "movement_spent": 0,
+                "order_code": 0,
+                "owner": 7,
+                "prototype_id": 2,
+                "prototype_name": "Scout Patrol",
+                "runtime_id": 6,
+                "work": 0,
+                "x": 14,
+                "y": 60
+              }
+            ]
+          }
+        },
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "id": "highest-score",
+            "input": [
+              824,
+              658
+            ],
+            "native": {
+              "alive_mask": 255,
+              "base_count": 7,
+              "human_mask": 2,
+              "modal_flag": 1,
+              "turn": 1,
+              "unit_count": 7
+            },
+            "paint": {
+              "analysis_frame": [
+                667,
+                348,
+                885,
+                627
+              ],
+              "analysis_rows": [
+                {
+                  "label": {
+                    "bounds": [
+                      723,
+                      352,
+                      829,
+                      363
+                    ],
+                    "label": "HIGHEST SCORE"
+                  }
+                },
+                {
+                  "label": {
+                    "bounds": [
+                      681,
+                      369,
+                      870,
+                      380
+                    ],
+                    "label": "HIGHEST TECH LEVEL SCORE"
+                  }
+                },
+                {
+                  "label": {
+                    "bounds": [
+                      678,
+                      386,
+                      868,
+                      397
+                    ],
+                    "label": "HIGHEST ENERGY RESERVES"
+                  }
+                },
+                {
+                  "label": {
+                    "bounds": [
+                      754,
+                      403,
+                      798,
+                      414
+                    ],
+                    "label": "SCORE"
+                  }
+                },
+                {
+                  "label": {
+                    "bounds": [
+                      679,
+                      420,
+                      873,
+                      431
+                    ],
+                    "label": "HIGHEST POPULATION SCORE"
+                  }
+                },
+                {
+                  "label": {
+                    "bounds": [
+                      675,
+                      437,
+                      800,
+                      448
+                    ],
+                    "label": "SECRET PROJECTS"
+                  },
+                  "value": {
+                    "bounds": [
+                      871,
+                      437,
+                      877,
+                      448
+                    ],
+                    "label": "0"
+                  }
+                },
+                {
+                  "label": {
+                    "bounds": [
+                      674,
+                      454,
+                      776,
+                      465
+                    ],
+                    "label": "TECHNOLOGIES"
+                  },
+                  "value": {
+                    "bounds": [
+                      872,
+                      454,
+                      876,
+                      465
+                    ],
+                    "label": "1"
+                  }
+                },
+                {
+                  "label": {
+                    "bounds": [
+                      675,
+                      471,
+                      803,
+                      482
+                    ],
+                    "label": "ENERGY RESERVES"
+                  },
+                  "value": {
+                    "bounds": [
+                      865,
+                      471,
+                      876,
+                      482
+                    ],
+                    "label": "11"
+                  }
+                },
+                {
+                  "label": {
+                    "bounds": [
+                      675,
+                      488,
+                      757,
+                      499
+                    ],
+                    "label": "POPULATION"
+                  },
+                  "value": {
+                    "bounds": [
+                      872,
+                      488,
+                      876,
+                      499
+                    ],
+                    "label": "1"
+                  }
+                },
+                {
+                  "label": {
+                    "bounds": [
+                      675,
+                      505,
+                      748,
+                      516
+                    ],
+                    "label": "DIFFICULTY"
+                  },
+                  "value": {
+                    "bounds": [
+                      828,
+                      505,
+                      876,
+                      516
+                    ],
+                    "label": "CITIZEN"
+                  }
+                },
+                {
+                  "label": {
+                    "bounds": [
+                      674,
+                      522,
+                      836,
+                      533
+                    ],
+                    "label": "ALPHA CENTAURI SCORE"
+                  },
+                  "value": {
+                    "bounds": [
+                      871,
+                      522,
+                      877,
+                      533
+                    ],
+                    "label": "2"
+                  }
+                },
+                {
+                  "label": {
+                    "bounds": [
+                      674,
+                      539,
+                      839,
+                      550
+                    ],
+                    "label": "ALPHA CENTAURI RATING"
+                  },
+                  "value": {
+                    "bounds": [
+                      860,
+                      539,
+                      878,
+                      550
+                    ],
+                    "label": "0%"
+                  }
+                }
+              ],
+              "category_icons": [
+                {
+                  "bright_pixels": 800,
+                  "index": 0,
+                  "paint_bounds": [
+                    230,
+                    136,
+                    268,
+                    183
+                  ]
+                },
+                {
+                  "bright_pixels": 532,
+                  "index": 1,
+                  "paint_bounds": [
+                    338,
+                    140,
+                    376,
+                    179
+                  ]
+                },
+                {
+                  "bright_pixels": 418,
+                  "index": 2,
+                  "paint_bounds": [
+                    444,
+                    138,
+                    487,
+                    182
+                  ]
+                },
+                {
+                  "bright_pixels": 451,
+                  "index": 3,
+                  "paint_bounds": [
+                    564,
+                    137,
+                    582,
+                    183
+                  ]
+                },
+                {
+                  "bright_pixels": 262,
+                  "index": 4,
+                  "paint_bounds": [
+                    657,
+                    128,
+                    704,
+                    189
+                  ]
+                },
+                {
+                  "bright_pixels": 139,
+                  "index": 5,
+                  "paint_bounds": [
+                    770,
+                    141,
+                    809,
+                    179
+                  ]
+                }
+              ],
+              "category_separator": [
+                140,
+                198,
+                890,
+                204
+              ],
+              "close": {
+                "bounds": [
+                  667,
+                  632,
+                  885,
+                  664
+                ],
+                "glyph_bounds": [
+                  753,
+                  642,
+                  798,
+                  652
+                ],
+                "label": "CLOSE"
+              },
+              "faction_icons": [
+                {
+                  "bright_pixels": 393,
+                  "index": 0,
+                  "paint_bounds": [
+                    158,
+                    225,
+                    228,
+                    295
+                  ]
+                },
+                {
+                  "bright_pixels": 3,
+                  "index": 1,
+                  "paint_bounds": [
+                    265,
+                    225,
+                    335,
+                    295
+                  ]
+                },
+                {
+                  "bright_pixels": 26,
+                  "index": 2,
+                  "paint_bounds": [
+                    372,
+                    227,
+                    442,
+                    293
+                  ]
+                },
+                {
+                  "bright_pixels": 0,
+                  "index": 3,
+                  "paint_bounds": [
+                    480,
+                    241,
+                    548,
+                    282
+                  ]
+                },
+                {
+                  "bright_pixels": 29,
+                  "index": 4,
+                  "paint_bounds": [
+                    597,
+                    235,
+                    644,
+                    287
+                  ]
+                },
+                {
+                  "bright_pixels": 13,
+                  "index": 5,
+                  "paint_bounds": [
+                    693,
+                    226,
+                    763,
+                    294
+                  ]
+                },
+                {
+                  "bright_pixels": 42,
+                  "index": 6,
+                  "paint_bounds": [
+                    801,
+                    232,
+                    870,
+                    289
+                  ]
+                }
+              ],
+              "headers": [
+                {
+                  "bounds": [
+                    225,
+                    327,
+                    332,
+                    339
+                  ],
+                  "frame": [
+                    144,
+                    318,
+                    415,
+                    349
+                  ],
+                  "label": "TOP 5 SCORES"
+                },
+                {
+                  "bounds": [
+                    496,
+                    327,
+                    584,
+                    339
+                  ],
+                  "frame": [
+                    418,
+                    318,
+                    664,
+                    349
+                  ],
+                  "label": "WORLD MAP"
+                },
+                {
+                  "bounds": [
+                    712,
+                    327,
+                    838,
+                    339
+                  ],
+                  "frame": [
+                    667,
+                    318,
+                    885,
+                    349
+                  ],
+                  "label": "SCORE ANALYSIS"
+                }
+              ],
+              "illustration_paint": [
+                424,
+                481,
+                657,
+                605
+              ],
+              "ranked_cells": [
+                {
+                  "frame": [
+                    147,
+                    348,
+                    412,
+                    409
+                  ],
+                  "lines": [
+                    {
+                      "bounds": [
+                        242,
+                        353,
+                        315,
+                        367
+                      ],
+                      "label": "LADY DEIRDRE"
+                    },
+                    {
+                      "bounds": [
+                        259,
+                        370,
+                        298,
+                        381
+                      ],
+                      "label": "GAIANS"
+                    },
+                    {
+                      "bounds": [
+                        238,
+                        387,
+                        256,
+                        398
+                      ],
+                      "label": "0%"
+                    },
+                    {
+                      "bounds": [
+                        266,
+                        387,
+                        320,
+                        398
+                      ],
+                      "label": "M.Y.2101"
+                    }
+                  ],
+                  "rank": 1
+                },
+                {
+                  "frame": [
+                    147,
+                    411,
+                    412,
+                    472
+                  ],
+                  "lines": [],
+                  "rank": 2
+                },
+                {
+                  "frame": [
+                    147,
+                    474,
+                    412,
+                    535
+                  ],
+                  "lines": [],
+                  "rank": 3
+                },
+                {
+                  "frame": [
+                    147,
+                    537,
+                    412,
+                    598
+                  ],
+                  "lines": [],
+                  "rank": 4
+                },
+                {
+                  "frame": [
+                    147,
+                    600,
+                    412,
+                    661
+                  ],
+                  "lines": [],
+                  "rank": 5
+                }
+              ],
+              "title": {
+                "bounds": [
+                  439,
+                  96,
+                  598,
+                  113
+                ],
+                "label": "HIGHEST SCORE"
+              },
+              "title_bar": [
+                145,
+                95,
+                885,
+                116
+              ],
+              "world_map": {
+                "content": {
+                  "green_marker": [
+                    530,
+                    450,
+                    536,
+                    453
+                  ],
+                  "terrain_paint": [
+                    506,
+                    447,
+                    553,
+                    458
+                  ],
+                  "viewport_outline": [
+                    469,
+                    429,
+                    607,
+                    466
+                  ]
+                },
+                "frame": [
+                  418,
+                  348,
+                  664,
+                  471
+                ]
+              }
+            },
+            "view": "board"
+          },
+          {
+            "id": "total-score",
+            "input": [
+              249,
+              160
+            ],
+            "native": {
+              "alive_mask": 255,
+              "base_count": 7,
+              "human_mask": 2,
+              "modal_flag": 1,
+              "turn": 1,
+              "unit_count": 7
+            },
+            "paint": {
+              "icon_delta": null,
+              "observed_icon": {
+                "bright_pixels": 800,
+                "index": 0,
+                "paint_bounds": [
+                  230,
+                  136,
+                  268,
+                  183
+                ]
+              },
+              "tooltip": {
+                "frame": [
+                  196,
+                  105,
+                  301,
+                  119
+                ],
+                "glyph_bounds": [
+                  200,
+                  108,
+                  297,
+                  117
+                ],
+                "label": "HIGHEST SCORE"
+              }
+            },
+            "view": "category"
+          },
+          {
+            "id": "tech-score",
+            "input": [
+              355,
+              160
+            ],
+            "native": {
+              "alive_mask": 255,
+              "base_count": 7,
+              "human_mask": 2,
+              "modal_flag": 1,
+              "turn": 1,
+              "unit_count": 7
+            },
+            "paint": {
+              "icon_delta": null,
+              "observed_icon": {
+                "bright_pixels": 532,
+                "index": 1,
+                "paint_bounds": [
+                  338,
+                  140,
+                  376,
+                  179
+                ]
+              },
+              "tooltip": {
+                "frame": [
+                  265,
+                  105,
+                  447,
+                  119
+                ],
+                "glyph_bounds": [
+                  269,
+                  108,
+                  442,
+                  117
+                ],
+                "label": "HIGHEST TECH LEVEL SCORE"
+              }
+            },
+            "view": "category"
+          },
+          {
+            "id": "energy-score",
+            "input": [
+              465,
+              160
+            ],
+            "native": {
+              "alive_mask": 255,
+              "base_count": 7,
+              "human_mask": 2,
+              "modal_flag": 1,
+              "turn": 1,
+              "unit_count": 7
+            },
+            "paint": {
+              "icon_delta": null,
+              "observed_icon": {
+                "bright_pixels": 418,
+                "index": 2,
+                "paint_bounds": [
+                  444,
+                  138,
+                  487,
+                  182
+                ]
+              },
+              "tooltip": {
+                "frame": [
+                  350,
+                  105,
+                  578,
+                  119
+                ],
+                "glyph_bounds": [
+                  354,
+                  108,
+                  572,
+                  117
+                ],
+                "label": "HIGHEST ENERGY RESERVES SCORE"
+              }
+            },
+            "view": "category"
+          },
+          {
+            "id": "population-score",
+            "input": [
+              573,
+              160
+            ],
+            "native": {
+              "alive_mask": 255,
+              "base_count": 7,
+              "human_mask": 2,
+              "modal_flag": 1,
+              "turn": 1,
+              "unit_count": 7
+            },
+            "paint": {
+              "icon_delta": null,
+              "observed_icon": {
+                "bright_pixels": 451,
+                "index": 3,
+                "paint_bounds": [
+                  564,
+                  137,
+                  582,
+                  183
+                ]
+              },
+              "tooltip": {
+                "frame": [
+                  480,
+                  105,
+                  665,
+                  119
+                ],
+                "glyph_bounds": [
+                  484,
+                  108,
+                  660,
+                  117
+                ],
+                "label": "HIGHEST POPULATION SCORE"
+              }
+            },
+            "view": "category"
+          },
+          {
+            "id": "conquest-score",
+            "input": [
+              681,
+              160
+            ],
+            "native": {
+              "alive_mask": 255,
+              "base_count": 7,
+              "human_mask": 2,
+              "modal_flag": 1,
+              "turn": 1,
+              "unit_count": 7
+            },
+            "paint": {
+              "icon_delta": [
+                653,
+                128,
+                708,
+                192
+              ],
+              "observed_icon": {
+                "bright_pixels": 600,
+                "index": 4,
+                "paint_bounds": [
+                  657,
+                  128,
+                  704,
+                  189
+                ]
+              },
+              "tooltip": {
+                "frame": [
+                  592,
+                  105,
+                  768,
+                  119
+                ],
+                "glyph_bounds": [
+                  596,
+                  108,
+                  763,
+                  118
+                ],
+                "label": "FASTEST CONQUEST SCORE"
+              }
+            },
+            "view": "category"
+          },
+          {
+            "id": "transcendence-score",
+            "input": [
+              789,
+              160
+            ],
+            "native": {
+              "alive_mask": 255,
+              "base_count": 7,
+              "human_mask": 2,
+              "modal_flag": 1,
+              "turn": 1,
+              "unit_count": 7
+            },
+            "paint": {
+              "icon_delta": [
+                758,
+                142,
+                813,
+                184
+              ],
+              "observed_icon": {
+                "bright_pixels": 359,
+                "index": 5,
+                "paint_bounds": [
+                  770,
+                  141,
+                  809,
+                  179
+                ]
+              },
+              "tooltip": {
+                "frame": [
+                  679,
+                  105,
+                  897,
+                  119
+                ],
+                "glyph_bounds": [
+                  683,
+                  108,
+                  891,
+                  117
+                ],
+                "label": "FASTEST TRANSCENDENCE SCORE"
+              }
+            },
+            "view": "category"
+          },
+          {
+            "id": "hive-score",
+            "input": [
+              301,
+              258
+            ],
+            "native": {
+              "alive_mask": 255,
+              "base_count": 7,
+              "human_mask": 2,
+              "modal_flag": 1,
+              "turn": 1,
+              "unit_count": 7
+            },
+            "paint": {
+              "analysis_frame": [
+                667,
+                348,
+                885,
+                627
+              ],
+              "analysis_rows": [],
+              "category_icons": [
+                {
+                  "bright_pixels": 321,
+                  "index": 0,
+                  "paint_bounds": [
+                    230,
+                    136,
+                    268,
+                    183
+                  ]
+                },
+                {
+                  "bright_pixels": 163,
+                  "index": 1,
+                  "paint_bounds": [
+                    338,
+                    140,
+                    376,
+                    179
+                  ]
+                },
+                {
+                  "bright_pixels": 165,
+                  "index": 2,
+                  "paint_bounds": [
+                    444,
+                    138,
+                    486,
+                    181
+                  ]
+                },
+                {
+                  "bright_pixels": 197,
+                  "index": 3,
+                  "paint_bounds": [
+                    564,
+                    138,
+                    582,
+                    183
+                  ]
+                },
+                {
+                  "bright_pixels": 262,
+                  "index": 4,
+                  "paint_bounds": [
+                    657,
+                    128,
+                    704,
+                    189
+                  ]
+                },
+                {
+                  "bright_pixels": 139,
+                  "index": 5,
+                  "paint_bounds": [
+                    770,
+                    141,
+                    809,
+                    179
+                  ]
+                }
+              ],
+              "category_separator": [
+                140,
+                198,
+                890,
+                204
+              ],
+              "close": {
+                "bounds": [
+                  667,
+                  632,
+                  885,
+                  664
+                ],
+                "glyph_bounds": [
+                  753,
+                  642,
+                  798,
+                  652
+                ],
+                "label": "CLOSE"
+              },
+              "faction_icons": [
+                {
+                  "bright_pixels": 0,
+                  "index": 0,
+                  "paint_bounds": [
+                    158,
+                    226,
+                    228,
+                    295
+                  ]
+                },
+                {
+                  "bright_pixels": 902,
+                  "index": 1,
+                  "paint_bounds": [
+                    265,
+                    225,
+                    335,
+                    295
+                  ]
+                },
+                {
+                  "bright_pixels": 26,
+                  "index": 2,
+                  "paint_bounds": [
+                    372,
+                    227,
+                    442,
+                    293
+                  ]
+                },
+                {
+                  "bright_pixels": 0,
+                  "index": 3,
+                  "paint_bounds": [
+                    480,
+                    241,
+                    548,
+                    282
+                  ]
+                },
+                {
+                  "bright_pixels": 29,
+                  "index": 4,
+                  "paint_bounds": [
+                    597,
+                    235,
+                    644,
+                    287
+                  ]
+                },
+                {
+                  "bright_pixels": 13,
+                  "index": 5,
+                  "paint_bounds": [
+                    693,
+                    226,
+                    763,
+                    294
+                  ]
+                },
+                {
+                  "bright_pixels": 42,
+                  "index": 6,
+                  "paint_bounds": [
+                    801,
+                    232,
+                    870,
+                    289
+                  ]
+                }
+              ],
+              "headers": [
+                {
+                  "bounds": [
+                    225,
+                    327,
+                    332,
+                    339
+                  ],
+                  "frame": [
+                    144,
+                    318,
+                    415,
+                    349
+                  ],
+                  "label": "TOP 5 SCORES"
+                },
+                {
+                  "bounds": [
+                    496,
+                    327,
+                    584,
+                    339
+                  ],
+                  "frame": [
+                    418,
+                    318,
+                    664,
+                    349
+                  ],
+                  "label": "WORLD MAP"
+                },
+                {
+                  "bounds": [
+                    712,
+                    327,
+                    838,
+                    339
+                  ],
+                  "frame": [
+                    667,
+                    318,
+                    885,
+                    349
+                  ],
+                  "label": "SCORE ANALYSIS"
+                }
+              ],
+              "illustration_paint": null,
+              "ranked_cells": [
+                {
+                  "frame": [
+                    147,
+                    348,
+                    412,
+                    409
+                  ],
+                  "lines": [],
+                  "rank": 1
+                },
+                {
+                  "frame": [
+                    147,
+                    411,
+                    412,
+                    472
+                  ],
+                  "lines": [],
+                  "rank": 2
+                },
+                {
+                  "frame": [
+                    147,
+                    474,
+                    412,
+                    535
+                  ],
+                  "lines": [],
+                  "rank": 3
+                },
+                {
+                  "frame": [
+                    147,
+                    537,
+                    412,
+                    598
+                  ],
+                  "lines": [],
+                  "rank": 4
+                },
+                {
+                  "frame": [
+                    147,
+                    600,
+                    412,
+                    661
+                  ],
+                  "lines": [],
+                  "rank": 5
+                }
+              ],
+              "title": null,
+              "title_bar": [
+                145,
+                95,
+                885,
+                116
+              ],
+              "tooltip": {
+                "frame": [
+                  223,
+                  211,
+                  376,
+                  225
+                ],
+                "glyph_bounds": [
+                  227,
+                  214,
+                  371,
+                  224
+                ],
+                "label": "CHAIRMAN YANG OF THE HIVE"
+              },
+              "world_map": {
+                "content": null,
+                "frame": [
+                  418,
+                  348,
+                  664,
+                  471
+                ]
+              }
+            },
+            "view": "faction"
+          },
+          {
+            "id": "university-score",
+            "input": [
+              407,
+              258
+            ],
+            "native": {
+              "alive_mask": 255,
+              "base_count": 7,
+              "human_mask": 2,
+              "modal_flag": 1,
+              "turn": 1,
+              "unit_count": 7
+            },
+            "paint": {
+              "analysis_frame": [
+                667,
+                348,
+                885,
+                627
+              ],
+              "analysis_rows": [],
+              "category_icons": [
+                {
+                  "bright_pixels": 321,
+                  "index": 0,
+                  "paint_bounds": [
+                    230,
+                    136,
+                    268,
+                    183
+                  ]
+                },
+                {
+                  "bright_pixels": 163,
+                  "index": 1,
+                  "paint_bounds": [
+                    338,
+                    140,
+                    376,
+                    179
+                  ]
+                },
+                {
+                  "bright_pixels": 165,
+                  "index": 2,
+                  "paint_bounds": [
+                    444,
+                    138,
+                    486,
+                    181
+                  ]
+                },
+                {
+                  "bright_pixels": 197,
+                  "index": 3,
+                  "paint_bounds": [
+                    564,
+                    138,
+                    582,
+                    183
+                  ]
+                },
+                {
+                  "bright_pixels": 262,
+                  "index": 4,
+                  "paint_bounds": [
+                    657,
+                    128,
+                    704,
+                    189
+                  ]
+                },
+                {
+                  "bright_pixels": 139,
+                  "index": 5,
+                  "paint_bounds": [
+                    770,
+                    141,
+                    809,
+                    179
+                  ]
+                }
+              ],
+              "category_separator": [
+                140,
+                198,
+                890,
+                204
+              ],
+              "close": {
+                "bounds": [
+                  667,
+                  632,
+                  885,
+                  664
+                ],
+                "glyph_bounds": [
+                  753,
+                  642,
+                  798,
+                  652
+                ],
+                "label": "CLOSE"
+              },
+              "faction_icons": [
+                {
+                  "bright_pixels": 0,
+                  "index": 0,
+                  "paint_bounds": [
+                    158,
+                    226,
+                    228,
+                    295
+                  ]
+                },
+                {
+                  "bright_pixels": 3,
+                  "index": 1,
+                  "paint_bounds": [
+                    265,
+                    225,
+                    335,
+                    295
+                  ]
+                },
+                {
+                  "bright_pixels": 787,
+                  "index": 2,
+                  "paint_bounds": [
+                    372,
+                    227,
+                    442,
+                    293
+                  ]
+                },
+                {
+                  "bright_pixels": 0,
+                  "index": 3,
+                  "paint_bounds": [
+                    480,
+                    241,
+                    548,
+                    282
+                  ]
+                },
+                {
+                  "bright_pixels": 29,
+                  "index": 4,
+                  "paint_bounds": [
+                    597,
+                    235,
+                    644,
+                    287
+                  ]
+                },
+                {
+                  "bright_pixels": 13,
+                  "index": 5,
+                  "paint_bounds": [
+                    693,
+                    226,
+                    763,
+                    294
+                  ]
+                },
+                {
+                  "bright_pixels": 42,
+                  "index": 6,
+                  "paint_bounds": [
+                    801,
+                    232,
+                    870,
+                    289
+                  ]
+                }
+              ],
+              "headers": [
+                {
+                  "bounds": [
+                    225,
+                    327,
+                    332,
+                    339
+                  ],
+                  "frame": [
+                    144,
+                    318,
+                    415,
+                    349
+                  ],
+                  "label": "TOP 5 SCORES"
+                },
+                {
+                  "bounds": [
+                    496,
+                    327,
+                    584,
+                    339
+                  ],
+                  "frame": [
+                    418,
+                    318,
+                    664,
+                    349
+                  ],
+                  "label": "WORLD MAP"
+                },
+                {
+                  "bounds": [
+                    712,
+                    327,
+                    838,
+                    339
+                  ],
+                  "frame": [
+                    667,
+                    318,
+                    885,
+                    349
+                  ],
+                  "label": "SCORE ANALYSIS"
+                }
+              ],
+              "illustration_paint": null,
+              "ranked_cells": [
+                {
+                  "frame": [
+                    147,
+                    348,
+                    412,
+                    409
+                  ],
+                  "lines": [],
+                  "rank": 1
+                },
+                {
+                  "frame": [
+                    147,
+                    411,
+                    412,
+                    472
+                  ],
+                  "lines": [],
+                  "rank": 2
+                },
+                {
+                  "frame": [
+                    147,
+                    474,
+                    412,
+                    535
+                  ],
+                  "lines": [],
+                  "rank": 3
+                },
+                {
+                  "frame": [
+                    147,
+                    537,
+                    412,
+                    598
+                  ],
+                  "lines": [],
+                  "rank": 4
+                },
+                {
+                  "frame": [
+                    147,
+                    600,
+                    412,
+                    661
+                  ],
+                  "lines": [],
+                  "rank": 5
+                }
+              ],
+              "title": null,
+              "title_bar": [
+                145,
+                95,
+                885,
+                116
+              ],
+              "tooltip": {
+                "frame": [
+                  311,
+                  211,
+                  502,
+                  225
+                ],
+                "glyph_bounds": [
+                  315,
+                  214,
+                  497,
+                  224
+                ],
+                "label": "PROVOST ZAKHAROV OF THE UNIVERSITY"
+              },
+              "world_map": {
+                "content": null,
+                "frame": [
+                  418,
+                  348,
+                  664,
+                  471
+                ]
+              }
+            },
+            "view": "faction"
+          },
+          {
+            "id": "morgan-score",
+            "input": [
+              514,
+              258
+            ],
+            "native": {
+              "alive_mask": 255,
+              "base_count": 7,
+              "human_mask": 2,
+              "modal_flag": 1,
+              "turn": 1,
+              "unit_count": 7
+            },
+            "paint": {
+              "analysis_frame": [
+                667,
+                348,
+                885,
+                627
+              ],
+              "analysis_rows": [],
+              "category_icons": [
+                {
+                  "bright_pixels": 321,
+                  "index": 0,
+                  "paint_bounds": [
+                    230,
+                    136,
+                    268,
+                    183
+                  ]
+                },
+                {
+                  "bright_pixels": 163,
+                  "index": 1,
+                  "paint_bounds": [
+                    338,
+                    140,
+                    376,
+                    179
+                  ]
+                },
+                {
+                  "bright_pixels": 165,
+                  "index": 2,
+                  "paint_bounds": [
+                    444,
+                    138,
+                    486,
+                    181
+                  ]
+                },
+                {
+                  "bright_pixels": 197,
+                  "index": 3,
+                  "paint_bounds": [
+                    564,
+                    138,
+                    582,
+                    183
+                  ]
+                },
+                {
+                  "bright_pixels": 262,
+                  "index": 4,
+                  "paint_bounds": [
+                    657,
+                    128,
+                    704,
+                    189
+                  ]
+                },
+                {
+                  "bright_pixels": 139,
+                  "index": 5,
+                  "paint_bounds": [
+                    770,
+                    141,
+                    809,
+                    179
+                  ]
+                }
+              ],
+              "category_separator": [
+                140,
+                198,
+                890,
+                204
+              ],
+              "close": {
+                "bounds": [
+                  667,
+                  632,
+                  885,
+                  664
+                ],
+                "glyph_bounds": [
+                  753,
+                  642,
+                  798,
+                  652
+                ],
+                "label": "CLOSE"
+              },
+              "faction_icons": [
+                {
+                  "bright_pixels": 0,
+                  "index": 0,
+                  "paint_bounds": [
+                    158,
+                    226,
+                    228,
+                    295
+                  ]
+                },
+                {
+                  "bright_pixels": 3,
+                  "index": 1,
+                  "paint_bounds": [
+                    265,
+                    225,
+                    335,
+                    295
+                  ]
+                },
+                {
+                  "bright_pixels": 26,
+                  "index": 2,
+                  "paint_bounds": [
+                    372,
+                    227,
+                    442,
+                    293
+                  ]
+                },
+                {
+                  "bright_pixels": 279,
+                  "index": 3,
+                  "paint_bounds": [
+                    479,
+                    241,
+                    549,
+                    282
+                  ]
+                },
+                {
+                  "bright_pixels": 29,
+                  "index": 4,
+                  "paint_bounds": [
+                    597,
+                    235,
+                    644,
+                    287
+                  ]
+                },
+                {
+                  "bright_pixels": 13,
+                  "index": 5,
+                  "paint_bounds": [
+                    693,
+                    226,
+                    763,
+                    294
+                  ]
+                },
+                {
+                  "bright_pixels": 42,
+                  "index": 6,
+                  "paint_bounds": [
+                    801,
+                    232,
+                    870,
+                    289
+                  ]
+                }
+              ],
+              "headers": [
+                {
+                  "bounds": [
+                    225,
+                    327,
+                    332,
+                    339
+                  ],
+                  "frame": [
+                    144,
+                    318,
+                    415,
+                    349
+                  ],
+                  "label": "TOP 5 SCORES"
+                },
+                {
+                  "bounds": [
+                    496,
+                    327,
+                    584,
+                    339
+                  ],
+                  "frame": [
+                    418,
+                    318,
+                    664,
+                    349
+                  ],
+                  "label": "WORLD MAP"
+                },
+                {
+                  "bounds": [
+                    712,
+                    327,
+                    838,
+                    339
+                  ],
+                  "frame": [
+                    667,
+                    318,
+                    885,
+                    349
+                  ],
+                  "label": "SCORE ANALYSIS"
+                }
+              ],
+              "illustration_paint": null,
+              "ranked_cells": [
+                {
+                  "frame": [
+                    147,
+                    348,
+                    412,
+                    409
+                  ],
+                  "lines": [],
+                  "rank": 1
+                },
+                {
+                  "frame": [
+                    147,
+                    411,
+                    412,
+                    472
+                  ],
+                  "lines": [],
+                  "rank": 2
+                },
+                {
+                  "frame": [
+                    147,
+                    474,
+                    412,
+                    535
+                  ],
+                  "lines": [],
+                  "rank": 3
+                },
+                {
+                  "frame": [
+                    147,
+                    537,
+                    412,
+                    598
+                  ],
+                  "lines": [],
+                  "rank": 4
+                },
+                {
+                  "frame": [
+                    147,
+                    600,
+                    412,
+                    661
+                  ],
+                  "lines": [],
+                  "rank": 5
+                }
+              ],
+              "title": null,
+              "title_bar": [
+                145,
+                95,
+                885,
+                116
+              ],
+              "tooltip": {
+                "frame": [
+                  427,
+                  211,
+                  601,
+                  225
+                ],
+                "glyph_bounds": [
+                  431,
+                  214,
+                  596,
+                  224
+                ],
+                "label": "CEO MORGAN OF THE MORGANITES"
+              },
+              "world_map": {
+                "content": null,
+                "frame": [
+                  418,
+                  348,
+                  664,
+                  471
+                ]
+              }
+            },
+            "view": "faction"
+          },
+          {
+            "id": "spartan-score",
+            "input": [
+              621,
+              258
+            ],
+            "native": {
+              "alive_mask": 255,
+              "base_count": 7,
+              "human_mask": 2,
+              "modal_flag": 1,
+              "turn": 1,
+              "unit_count": 7
+            },
+            "paint": {
+              "analysis_frame": [
+                667,
+                348,
+                885,
+                627
+              ],
+              "analysis_rows": [],
+              "category_icons": [
+                {
+                  "bright_pixels": 321,
+                  "index": 0,
+                  "paint_bounds": [
+                    230,
+                    136,
+                    268,
+                    183
+                  ]
+                },
+                {
+                  "bright_pixels": 163,
+                  "index": 1,
+                  "paint_bounds": [
+                    338,
+                    140,
+                    376,
+                    179
+                  ]
+                },
+                {
+                  "bright_pixels": 165,
+                  "index": 2,
+                  "paint_bounds": [
+                    444,
+                    138,
+                    486,
+                    181
+                  ]
+                },
+                {
+                  "bright_pixels": 197,
+                  "index": 3,
+                  "paint_bounds": [
+                    564,
+                    138,
+                    582,
+                    183
+                  ]
+                },
+                {
+                  "bright_pixels": 262,
+                  "index": 4,
+                  "paint_bounds": [
+                    657,
+                    128,
+                    704,
+                    189
+                  ]
+                },
+                {
+                  "bright_pixels": 139,
+                  "index": 5,
+                  "paint_bounds": [
+                    770,
+                    141,
+                    809,
+                    179
+                  ]
+                }
+              ],
+              "category_separator": [
+                140,
+                198,
+                890,
+                204
+              ],
+              "close": {
+                "bounds": [
+                  667,
+                  632,
+                  885,
+                  664
+                ],
+                "glyph_bounds": [
+                  753,
+                  642,
+                  798,
+                  652
+                ],
+                "label": "CLOSE"
+              },
+              "faction_icons": [
+                {
+                  "bright_pixels": 0,
+                  "index": 0,
+                  "paint_bounds": [
+                    158,
+                    226,
+                    228,
+                    295
+                  ]
+                },
+                {
+                  "bright_pixels": 3,
+                  "index": 1,
+                  "paint_bounds": [
+                    265,
+                    225,
+                    335,
+                    295
+                  ]
+                },
+                {
+                  "bright_pixels": 26,
+                  "index": 2,
+                  "paint_bounds": [
+                    372,
+                    227,
+                    442,
+                    293
+                  ]
+                },
+                {
+                  "bright_pixels": 0,
+                  "index": 3,
+                  "paint_bounds": [
+                    480,
+                    241,
+                    548,
+                    282
+                  ]
+                },
+                {
+                  "bright_pixels": 1356,
+                  "index": 4,
+                  "paint_bounds": [
+                    597,
+                    235,
+                    644,
+                    287
+                  ]
+                },
+                {
+                  "bright_pixels": 13,
+                  "index": 5,
+                  "paint_bounds": [
+                    693,
+                    226,
+                    763,
+                    294
+                  ]
+                },
+                {
+                  "bright_pixels": 42,
+                  "index": 6,
+                  "paint_bounds": [
+                    801,
+                    232,
+                    870,
+                    289
+                  ]
+                }
+              ],
+              "headers": [
+                {
+                  "bounds": [
+                    225,
+                    327,
+                    332,
+                    339
+                  ],
+                  "frame": [
+                    144,
+                    318,
+                    415,
+                    349
+                  ],
+                  "label": "TOP 5 SCORES"
+                },
+                {
+                  "bounds": [
+                    496,
+                    327,
+                    584,
+                    339
+                  ],
+                  "frame": [
+                    418,
+                    318,
+                    664,
+                    349
+                  ],
+                  "label": "WORLD MAP"
+                },
+                {
+                  "bounds": [
+                    712,
+                    327,
+                    838,
+                    339
+                  ],
+                  "frame": [
+                    667,
+                    318,
+                    885,
+                    349
+                  ],
+                  "label": "SCORE ANALYSIS"
+                }
+              ],
+              "illustration_paint": null,
+              "ranked_cells": [
+                {
+                  "frame": [
+                    147,
+                    348,
+                    412,
+                    409
+                  ],
+                  "lines": [],
+                  "rank": 1
+                },
+                {
+                  "frame": [
+                    147,
+                    411,
+                    412,
+                    472
+                  ],
+                  "lines": [],
+                  "rank": 2
+                },
+                {
+                  "frame": [
+                    147,
+                    474,
+                    412,
+                    535
+                  ],
+                  "lines": [],
+                  "rank": 3
+                },
+                {
+                  "frame": [
+                    147,
+                    537,
+                    412,
+                    598
+                  ],
+                  "lines": [],
+                  "rank": 4
+                },
+                {
+                  "frame": [
+                    147,
+                    600,
+                    412,
+                    661
+                  ],
+                  "lines": [],
+                  "rank": 5
+                }
+              ],
+              "title": null,
+              "title_bar": [
+                145,
+                95,
+                885,
+                116
+              ],
+              "tooltip": {
+                "frame": [
+                  528,
+                  211,
+                  714,
+                  225
+                ],
+                "glyph_bounds": [
+                  532,
+                  214,
+                  711,
+                  224
+                ],
+                "label": "COLONEL SANTIAGO OF THE SPARTANS"
+              },
+              "world_map": {
+                "content": null,
+                "frame": [
+                  418,
+                  348,
+                  664,
+                  471
+                ]
+              }
+            },
+            "view": "faction"
+          },
+          {
+            "id": "believer-score",
+            "input": [
+              728,
+              258
+            ],
+            "native": {
+              "alive_mask": 255,
+              "base_count": 7,
+              "human_mask": 2,
+              "modal_flag": 1,
+              "turn": 1,
+              "unit_count": 7
+            },
+            "paint": {
+              "analysis_frame": [
+                667,
+                348,
+                885,
+                627
+              ],
+              "analysis_rows": [],
+              "category_icons": [
+                {
+                  "bright_pixels": 321,
+                  "index": 0,
+                  "paint_bounds": [
+                    230,
+                    136,
+                    268,
+                    183
+                  ]
+                },
+                {
+                  "bright_pixels": 163,
+                  "index": 1,
+                  "paint_bounds": [
+                    338,
+                    140,
+                    376,
+                    179
+                  ]
+                },
+                {
+                  "bright_pixels": 165,
+                  "index": 2,
+                  "paint_bounds": [
+                    444,
+                    138,
+                    486,
+                    181
+                  ]
+                },
+                {
+                  "bright_pixels": 197,
+                  "index": 3,
+                  "paint_bounds": [
+                    564,
+                    138,
+                    582,
+                    183
+                  ]
+                },
+                {
+                  "bright_pixels": 262,
+                  "index": 4,
+                  "paint_bounds": [
+                    657,
+                    128,
+                    704,
+                    189
+                  ]
+                },
+                {
+                  "bright_pixels": 139,
+                  "index": 5,
+                  "paint_bounds": [
+                    770,
+                    141,
+                    809,
+                    179
+                  ]
+                }
+              ],
+              "category_separator": [
+                140,
+                198,
+                890,
+                204
+              ],
+              "close": {
+                "bounds": [
+                  667,
+                  632,
+                  885,
+                  664
+                ],
+                "glyph_bounds": [
+                  753,
+                  642,
+                  798,
+                  652
+                ],
+                "label": "CLOSE"
+              },
+              "faction_icons": [
+                {
+                  "bright_pixels": 0,
+                  "index": 0,
+                  "paint_bounds": [
+                    158,
+                    226,
+                    228,
+                    295
+                  ]
+                },
+                {
+                  "bright_pixels": 3,
+                  "index": 1,
+                  "paint_bounds": [
+                    265,
+                    225,
+                    335,
+                    295
+                  ]
+                },
+                {
+                  "bright_pixels": 26,
+                  "index": 2,
+                  "paint_bounds": [
+                    372,
+                    227,
+                    442,
+                    293
+                  ]
+                },
+                {
+                  "bright_pixels": 0,
+                  "index": 3,
+                  "paint_bounds": [
+                    480,
+                    241,
+                    548,
+                    282
+                  ]
+                },
+                {
+                  "bright_pixels": 29,
+                  "index": 4,
+                  "paint_bounds": [
+                    597,
+                    235,
+                    644,
+                    287
+                  ]
+                },
+                {
+                  "bright_pixels": 2870,
+                  "index": 5,
+                  "paint_bounds": [
+                    693,
+                    226,
+                    763,
+                    295
+                  ]
+                },
+                {
+                  "bright_pixels": 42,
+                  "index": 6,
+                  "paint_bounds": [
+                    801,
+                    232,
+                    870,
+                    289
+                  ]
+                }
+              ],
+              "headers": [
+                {
+                  "bounds": [
+                    225,
+                    327,
+                    332,
+                    339
+                  ],
+                  "frame": [
+                    144,
+                    318,
+                    415,
+                    349
+                  ],
+                  "label": "TOP 5 SCORES"
+                },
+                {
+                  "bounds": [
+                    496,
+                    327,
+                    584,
+                    339
+                  ],
+                  "frame": [
+                    418,
+                    318,
+                    664,
+                    349
+                  ],
+                  "label": "WORLD MAP"
+                },
+                {
+                  "bounds": [
+                    712,
+                    327,
+                    838,
+                    339
+                  ],
+                  "frame": [
+                    667,
+                    318,
+                    885,
+                    349
+                  ],
+                  "label": "SCORE ANALYSIS"
+                }
+              ],
+              "illustration_paint": null,
+              "ranked_cells": [
+                {
+                  "frame": [
+                    147,
+                    348,
+                    412,
+                    409
+                  ],
+                  "lines": [],
+                  "rank": 1
+                },
+                {
+                  "frame": [
+                    147,
+                    411,
+                    412,
+                    472
+                  ],
+                  "lines": [],
+                  "rank": 2
+                },
+                {
+                  "frame": [
+                    147,
+                    474,
+                    412,
+                    535
+                  ],
+                  "lines": [],
+                  "rank": 3
+                },
+                {
+                  "frame": [
+                    147,
+                    537,
+                    412,
+                    598
+                  ],
+                  "lines": [],
+                  "rank": 4
+                },
+                {
+                  "frame": [
+                    147,
+                    600,
+                    412,
+                    661
+                  ],
+                  "lines": [],
+                  "rank": 5
+                }
+              ],
+              "title": null,
+              "title_bar": [
+                145,
+                95,
+                885,
+                116
+              ],
+              "tooltip": {
+                "frame": [
+                  646,
+                  211,
+                  810,
+                  225
+                ],
+                "glyph_bounds": [
+                  650,
+                  214,
+                  807,
+                  223
+                ],
+                "label": "SISTER MIRIAM OF THE BELIEVERS"
+              },
+              "world_map": {
+                "content": null,
+                "frame": [
+                  418,
+                  348,
+                  664,
+                  471
+                ]
+              }
+            },
+            "view": "faction"
+          },
+          {
+            "id": "peacekeeper-score",
+            "input": [
+              835,
+              258
+            ],
+            "native": {
+              "alive_mask": 255,
+              "base_count": 7,
+              "human_mask": 2,
+              "modal_flag": 1,
+              "turn": 1,
+              "unit_count": 7
+            },
+            "paint": {
+              "analysis_frame": [
+                667,
+                348,
+                885,
+                627
+              ],
+              "analysis_rows": [],
+              "category_icons": [
+                {
+                  "bright_pixels": 321,
+                  "index": 0,
+                  "paint_bounds": [
+                    230,
+                    136,
+                    268,
+                    183
+                  ]
+                },
+                {
+                  "bright_pixels": 163,
+                  "index": 1,
+                  "paint_bounds": [
+                    338,
+                    140,
+                    376,
+                    179
+                  ]
+                },
+                {
+                  "bright_pixels": 165,
+                  "index": 2,
+                  "paint_bounds": [
+                    444,
+                    138,
+                    486,
+                    181
+                  ]
+                },
+                {
+                  "bright_pixels": 197,
+                  "index": 3,
+                  "paint_bounds": [
+                    564,
+                    138,
+                    582,
+                    183
+                  ]
+                },
+                {
+                  "bright_pixels": 262,
+                  "index": 4,
+                  "paint_bounds": [
+                    657,
+                    128,
+                    704,
+                    189
+                  ]
+                },
+                {
+                  "bright_pixels": 139,
+                  "index": 5,
+                  "paint_bounds": [
+                    770,
+                    141,
+                    809,
+                    179
+                  ]
+                }
+              ],
+              "category_separator": [
+                140,
+                198,
+                890,
+                204
+              ],
+              "close": {
+                "bounds": [
+                  667,
+                  632,
+                  885,
+                  664
+                ],
+                "glyph_bounds": [
+                  753,
+                  642,
+                  798,
+                  652
+                ],
+                "label": "CLOSE"
+              },
+              "faction_icons": [
+                {
+                  "bright_pixels": 0,
+                  "index": 0,
+                  "paint_bounds": [
+                    158,
+                    226,
+                    228,
+                    295
+                  ]
+                },
+                {
+                  "bright_pixels": 3,
+                  "index": 1,
+                  "paint_bounds": [
+                    265,
+                    225,
+                    335,
+                    295
+                  ]
+                },
+                {
+                  "bright_pixels": 26,
+                  "index": 2,
+                  "paint_bounds": [
+                    372,
+                    227,
+                    442,
+                    293
+                  ]
+                },
+                {
+                  "bright_pixels": 0,
+                  "index": 3,
+                  "paint_bounds": [
+                    480,
+                    241,
+                    548,
+                    282
+                  ]
+                },
+                {
+                  "bright_pixels": 29,
+                  "index": 4,
+                  "paint_bounds": [
+                    597,
+                    235,
+                    644,
+                    287
+                  ]
+                },
+                {
+                  "bright_pixels": 13,
+                  "index": 5,
+                  "paint_bounds": [
+                    693,
+                    226,
+                    763,
+                    294
+                  ]
+                },
+                {
+                  "bright_pixels": 804,
+                  "index": 6,
+                  "paint_bounds": [
+                    800,
+                    230,
+                    870,
+                    290
+                  ]
+                }
+              ],
+              "headers": [
+                {
+                  "bounds": [
+                    225,
+                    327,
+                    332,
+                    339
+                  ],
+                  "frame": [
+                    144,
+                    318,
+                    415,
+                    349
+                  ],
+                  "label": "TOP 5 SCORES"
+                },
+                {
+                  "bounds": [
+                    496,
+                    327,
+                    584,
+                    339
+                  ],
+                  "frame": [
+                    418,
+                    318,
+                    664,
+                    349
+                  ],
+                  "label": "WORLD MAP"
+                },
+                {
+                  "bounds": [
+                    712,
+                    327,
+                    838,
+                    339
+                  ],
+                  "frame": [
+                    667,
+                    318,
+                    885,
+                    349
+                  ],
+                  "label": "SCORE ANALYSIS"
+                }
+              ],
+              "illustration_paint": null,
+              "ranked_cells": [
+                {
+                  "frame": [
+                    147,
+                    348,
+                    412,
+                    409
+                  ],
+                  "lines": [],
+                  "rank": 1
+                },
+                {
+                  "frame": [
+                    147,
+                    411,
+                    412,
+                    472
+                  ],
+                  "lines": [],
+                  "rank": 2
+                },
+                {
+                  "frame": [
+                    147,
+                    474,
+                    412,
+                    535
+                  ],
+                  "lines": [],
+                  "rank": 3
+                },
+                {
+                  "frame": [
+                    147,
+                    537,
+                    412,
+                    598
+                  ],
+                  "lines": [],
+                  "rank": 4
+                },
+                {
+                  "frame": [
+                    147,
+                    600,
+                    412,
+                    661
+                  ],
+                  "lines": [],
+                  "rank": 5
+                }
+              ],
+              "title": null,
+              "title_bar": [
+                145,
+                95,
+                885,
+                116
+              ],
+              "tooltip": {
+                "frame": [
+                  744,
+                  211,
+                  925,
+                  225
+                ],
+                "glyph_bounds": [
+                  748,
+                  214,
+                  922,
+                  224
+                ],
+                "label": "BROTHER LAL OF THE PEACEKEEPERS"
+              },
+              "world_map": {
+                "content": null,
+                "frame": [
+                  418,
+                  348,
+                  664,
+                  471
+                ]
+              }
+            },
+            "view": "faction"
+          },
+          {
+            "id": "restore-gaian-score",
+            "input": [
+              194,
+              258
+            ],
+            "native": {
+              "alive_mask": 255,
+              "base_count": 7,
+              "human_mask": 2,
+              "modal_flag": 1,
+              "turn": 1,
+              "unit_count": 7
+            },
+            "paint": {
+              "analysis_frame": [
+                667,
+                348,
+                885,
+                627
+              ],
+              "analysis_rows": [
+                {
+                  "label": {
+                    "bounds": [
+                      723,
+                      352,
+                      829,
+                      363
+                    ],
+                    "label": "HIGHEST SCORE"
+                  }
+                },
+                {
+                  "label": {
+                    "bounds": [
+                      681,
+                      369,
+                      870,
+                      380
+                    ],
+                    "label": "HIGHEST TECH LEVEL SCORE"
+                  }
+                },
+                {
+                  "label": {
+                    "bounds": [
+                      678,
+                      386,
+                      868,
+                      397
+                    ],
+                    "label": "HIGHEST ENERGY RESERVES"
+                  }
+                },
+                {
+                  "label": {
+                    "bounds": [
+                      754,
+                      403,
+                      798,
+                      414
+                    ],
+                    "label": "SCORE"
+                  }
+                },
+                {
+                  "label": {
+                    "bounds": [
+                      679,
+                      420,
+                      873,
+                      431
+                    ],
+                    "label": "HIGHEST POPULATION SCORE"
+                  }
+                },
+                {
+                  "label": {
+                    "bounds": [
+                      675,
+                      437,
+                      800,
+                      448
+                    ],
+                    "label": "SECRET PROJECTS"
+                  },
+                  "value": {
+                    "bounds": [
+                      871,
+                      437,
+                      877,
+                      448
+                    ],
+                    "label": "0"
+                  }
+                },
+                {
+                  "label": {
+                    "bounds": [
+                      674,
+                      454,
+                      776,
+                      465
+                    ],
+                    "label": "TECHNOLOGIES"
+                  },
+                  "value": {
+                    "bounds": [
+                      872,
+                      454,
+                      876,
+                      465
+                    ],
+                    "label": "1"
+                  }
+                },
+                {
+                  "label": {
+                    "bounds": [
+                      675,
+                      471,
+                      803,
+                      482
+                    ],
+                    "label": "ENERGY RESERVES"
+                  },
+                  "value": {
+                    "bounds": [
+                      865,
+                      471,
+                      876,
+                      482
+                    ],
+                    "label": "11"
+                  }
+                },
+                {
+                  "label": {
+                    "bounds": [
+                      675,
+                      488,
+                      757,
+                      499
+                    ],
+                    "label": "POPULATION"
+                  },
+                  "value": {
+                    "bounds": [
+                      872,
+                      488,
+                      876,
+                      499
+                    ],
+                    "label": "1"
+                  }
+                },
+                {
+                  "label": {
+                    "bounds": [
+                      675,
+                      505,
+                      748,
+                      516
+                    ],
+                    "label": "DIFFICULTY"
+                  },
+                  "value": {
+                    "bounds": [
+                      828,
+                      505,
+                      876,
+                      516
+                    ],
+                    "label": "CITIZEN"
+                  }
+                },
+                {
+                  "label": {
+                    "bounds": [
+                      674,
+                      522,
+                      836,
+                      533
+                    ],
+                    "label": "ALPHA CENTAURI SCORE"
+                  },
+                  "value": {
+                    "bounds": [
+                      871,
+                      522,
+                      877,
+                      533
+                    ],
+                    "label": "2"
+                  }
+                },
+                {
+                  "label": {
+                    "bounds": [
+                      674,
+                      539,
+                      839,
+                      550
+                    ],
+                    "label": "ALPHA CENTAURI RATING"
+                  },
+                  "value": {
+                    "bounds": [
+                      860,
+                      539,
+                      878,
+                      550
+                    ],
+                    "label": "0%"
+                  }
+                }
+              ],
+              "category_icons": [
+                {
+                  "bright_pixels": 800,
+                  "index": 0,
+                  "paint_bounds": [
+                    230,
+                    136,
+                    268,
+                    183
+                  ]
+                },
+                {
+                  "bright_pixels": 532,
+                  "index": 1,
+                  "paint_bounds": [
+                    338,
+                    140,
+                    376,
+                    179
+                  ]
+                },
+                {
+                  "bright_pixels": 418,
+                  "index": 2,
+                  "paint_bounds": [
+                    444,
+                    138,
+                    487,
+                    182
+                  ]
+                },
+                {
+                  "bright_pixels": 451,
+                  "index": 3,
+                  "paint_bounds": [
+                    564,
+                    137,
+                    582,
+                    183
+                  ]
+                },
+                {
+                  "bright_pixels": 262,
+                  "index": 4,
+                  "paint_bounds": [
+                    657,
+                    128,
+                    704,
+                    189
+                  ]
+                },
+                {
+                  "bright_pixels": 139,
+                  "index": 5,
+                  "paint_bounds": [
+                    770,
+                    141,
+                    809,
+                    179
+                  ]
+                }
+              ],
+              "category_separator": [
+                140,
+                198,
+                890,
+                204
+              ],
+              "close": {
+                "bounds": [
+                  667,
+                  632,
+                  885,
+                  664
+                ],
+                "glyph_bounds": [
+                  753,
+                  642,
+                  798,
+                  652
+                ],
+                "label": "CLOSE"
+              },
+              "faction_icons": [
+                {
+                  "bright_pixels": 393,
+                  "index": 0,
+                  "paint_bounds": [
+                    158,
+                    225,
+                    228,
+                    295
+                  ]
+                },
+                {
+                  "bright_pixels": 3,
+                  "index": 1,
+                  "paint_bounds": [
+                    265,
+                    225,
+                    335,
+                    295
+                  ]
+                },
+                {
+                  "bright_pixels": 26,
+                  "index": 2,
+                  "paint_bounds": [
+                    372,
+                    227,
+                    442,
+                    293
+                  ]
+                },
+                {
+                  "bright_pixels": 0,
+                  "index": 3,
+                  "paint_bounds": [
+                    480,
+                    241,
+                    548,
+                    282
+                  ]
+                },
+                {
+                  "bright_pixels": 29,
+                  "index": 4,
+                  "paint_bounds": [
+                    597,
+                    235,
+                    644,
+                    287
+                  ]
+                },
+                {
+                  "bright_pixels": 13,
+                  "index": 5,
+                  "paint_bounds": [
+                    693,
+                    226,
+                    763,
+                    294
+                  ]
+                },
+                {
+                  "bright_pixels": 42,
+                  "index": 6,
+                  "paint_bounds": [
+                    801,
+                    232,
+                    870,
+                    289
+                  ]
+                }
+              ],
+              "headers": [
+                {
+                  "bounds": [
+                    225,
+                    327,
+                    332,
+                    339
+                  ],
+                  "frame": [
+                    144,
+                    318,
+                    415,
+                    349
+                  ],
+                  "label": "TOP 5 SCORES"
+                },
+                {
+                  "bounds": [
+                    496,
+                    327,
+                    584,
+                    339
+                  ],
+                  "frame": [
+                    418,
+                    318,
+                    664,
+                    349
+                  ],
+                  "label": "WORLD MAP"
+                },
+                {
+                  "bounds": [
+                    712,
+                    327,
+                    838,
+                    339
+                  ],
+                  "frame": [
+                    667,
+                    318,
+                    885,
+                    349
+                  ],
+                  "label": "SCORE ANALYSIS"
+                }
+              ],
+              "illustration_paint": [
+                424,
+                481,
+                657,
+                605
+              ],
+              "ranked_cells": [
+                {
+                  "frame": [
+                    147,
+                    348,
+                    412,
+                    409
+                  ],
+                  "lines": [
+                    {
+                      "bounds": [
+                        242,
+                        353,
+                        315,
+                        367
+                      ],
+                      "label": "LADY DEIRDRE"
+                    },
+                    {
+                      "bounds": [
+                        259,
+                        370,
+                        298,
+                        381
+                      ],
+                      "label": "GAIANS"
+                    },
+                    {
+                      "bounds": [
+                        238,
+                        387,
+                        256,
+                        398
+                      ],
+                      "label": "0%"
+                    },
+                    {
+                      "bounds": [
+                        266,
+                        387,
+                        320,
+                        398
+                      ],
+                      "label": "M.Y.2101"
+                    }
+                  ],
+                  "rank": 1
+                },
+                {
+                  "frame": [
+                    147,
+                    411,
+                    412,
+                    472
+                  ],
+                  "lines": [],
+                  "rank": 2
+                },
+                {
+                  "frame": [
+                    147,
+                    474,
+                    412,
+                    535
+                  ],
+                  "lines": [],
+                  "rank": 3
+                },
+                {
+                  "frame": [
+                    147,
+                    537,
+                    412,
+                    598
+                  ],
+                  "lines": [],
+                  "rank": 4
+                },
+                {
+                  "frame": [
+                    147,
+                    600,
+                    412,
+                    661
+                  ],
+                  "lines": [],
+                  "rank": 5
+                }
+              ],
+              "title": {
+                "bounds": [
+                  439,
+                  96,
+                  598,
+                  113
+                ],
+                "label": "HIGHEST SCORE"
+              },
+              "title_bar": [
+                145,
+                95,
+                885,
+                116
+              ],
+              "tooltip": {
+                "frame": [
+                  117,
+                  211,
+                  269,
+                  225
+                ],
+                "glyph_bounds": [
+                  121,
+                  214,
+                  265,
+                  224
+                ],
+                "label": "LADY DEIRDRE OF THE GAIANS"
+              },
+              "world_map": {
+                "content": {
+                  "green_marker": [
+                    530,
+                    450,
+                    536,
+                    453
+                  ],
+                  "terrain_paint": [
+                    506,
+                    447,
+                    553,
+                    458
+                  ],
+                  "viewport_outline": [
+                    469,
+                    429,
+                    607,
+                    466
+                  ]
+                },
+                "frame": [
+                  418,
+                  348,
+                  664,
+                  471
+                ]
+              }
+            },
+            "view": "faction"
+          },
+          {
+            "id": "replay-open",
+            "input": [
+              775,
+              649
+            ],
+            "native": {
+              "alive_mask": 255,
+              "base_count": 7,
+              "human_mask": 2,
+              "modal_flag": 1,
+              "turn": 1,
+              "unit_count": 7
+            },
+            "paint": {
+              "close": {
+                "bounds": [
+                  115,
+                  661,
+                  909,
+                  681
+                ],
+                "glyph_bounds": [
+                  493,
+                  666,
+                  531,
+                  676
+                ],
+                "label": "CLOSE"
+              },
+              "frame": [
+                112,
+                84,
+                912,
+                684
+              ],
+              "map_layers": [
+                {
+                  "bounds": [
+                    260,
+                    139,
+                    752,
+                    192
+                  ],
+                  "pixels": 6912,
+                  "rgb": [
+                    0,
+                    0,
+                    255
+                  ]
+                },
+                {
+                  "bounds": [
+                    404,
+                    469,
+                    656,
+                    588
+                  ],
+                  "pixels": 16992,
+                  "rgb": [
+                    0,
+                    235,
+                    0
+                  ]
+                },
+                {
+                  "bounds": [
+                    260,
+                    139,
+                    752,
+                    600
+                  ],
+                  "pixels": 107712,
+                  "rgb": [
+                    113,
+                    92,
+                    71
+                  ]
+                },
+                {
+                  "bounds": [
+                    332,
+                    415,
+                    584,
+                    534
+                  ],
+                  "pixels": 18432,
+                  "rgb": [
+                    164,
+                    176,
+                    232
+                  ]
+                },
+                {
+                  "bounds": [
+                    272,
+                    163,
+                    524,
+                    264
+                  ],
+                  "pixels": 14976,
+                  "rgb": [
+                    235,
+                    92,
+                    0
+                  ]
+                },
+                {
+                  "bounds": [
+                    260,
+                    373,
+                    752,
+                    504
+                  ],
+                  "pixels": 22320,
+                  "rgb": [
+                    255,
+                    255,
+                    0
+                  ]
+                },
+                {
+                  "bounds": [
+                    368,
+                    139,
+                    572,
+                    216
+                  ],
+                  "pixels": 9216,
+                  "rgb": [
+                    255,
+                    255,
+                    255
+                  ]
+                }
+              ],
+              "map_paint": [
+                260,
+                139,
+                752,
+                600
+              ],
+              "title": {
+                "bounds": [
+                  469,
+                  93,
+                  554,
+                  106
+                ],
+                "label": "REPLAY: 2100"
+              },
+              "title_frame": [
+                116,
+                88,
+                908,
+                108
+              ]
+            },
+            "view": "replay"
+          },
+          {
+            "id": "replay-resample",
+            "input": null,
+            "native": {
+              "alive_mask": 255,
+              "base_count": 7,
+              "human_mask": 2,
+              "modal_flag": 1,
+              "turn": 1,
+              "unit_count": 7
+            },
+            "paint": {
+              "close": {
+                "bounds": [
+                  115,
+                  661,
+                  909,
+                  681
+                ],
+                "glyph_bounds": [
+                  493,
+                  666,
+                  531,
+                  676
+                ],
+                "label": "CLOSE"
+              },
+              "frame": [
+                112,
+                84,
+                912,
+                684
+              ],
+              "map_layers": [
+                {
+                  "bounds": [
+                    260,
+                    139,
+                    752,
+                    192
+                  ],
+                  "pixels": 6912,
+                  "rgb": [
+                    0,
+                    0,
+                    255
+                  ]
+                },
+                {
+                  "bounds": [
+                    404,
+                    469,
+                    656,
+                    588
+                  ],
+                  "pixels": 16992,
+                  "rgb": [
+                    0,
+                    235,
+                    0
+                  ]
+                },
+                {
+                  "bounds": [
+                    260,
+                    139,
+                    752,
+                    600
+                  ],
+                  "pixels": 107712,
+                  "rgb": [
+                    113,
+                    92,
+                    71
+                  ]
+                },
+                {
+                  "bounds": [
+                    332,
+                    415,
+                    584,
+                    534
+                  ],
+                  "pixels": 18432,
+                  "rgb": [
+                    164,
+                    176,
+                    232
+                  ]
+                },
+                {
+                  "bounds": [
+                    272,
+                    163,
+                    524,
+                    264
+                  ],
+                  "pixels": 14976,
+                  "rgb": [
+                    235,
+                    92,
+                    0
+                  ]
+                },
+                {
+                  "bounds": [
+                    260,
+                    373,
+                    752,
+                    504
+                  ],
+                  "pixels": 22320,
+                  "rgb": [
+                    255,
+                    255,
+                    0
+                  ]
+                },
+                {
+                  "bounds": [
+                    368,
+                    139,
+                    572,
+                    216
+                  ],
+                  "pixels": 9216,
+                  "rgb": [
+                    255,
+                    255,
+                    255
+                  ]
+                }
+              ],
+              "map_paint": [
+                260,
+                139,
+                752,
+                600
+              ],
+              "title": {
+                "bounds": [
+                  469,
+                  93,
+                  554,
+                  106
+                ],
+                "label": "REPLAY: 2100"
+              },
+              "title_frame": [
+                116,
+                88,
+                908,
+                108
+              ]
+            },
+            "view": "replay"
+          },
+          {
+            "id": "replay-close",
+            "input": [
+              510,
+              673
+            ],
+            "native": {
+              "alive_mask": 1,
+              "base_count": 0,
+              "human_mask": 2,
+              "modal_flag": 1,
+              "turn": 0,
+              "unit_count": 0
+            },
+            "paint": [
+              {
+                "glyph_bounds": [
+                  777,
+                  282,
+                  894,
+                  294
+                ],
+                "label": "START GAME",
+                "selected": true
+              },
+              {
+                "glyph_bounds": [
+                  775,
+                  357,
+                  897,
+                  372
+                ],
+                "label": "QUICK START",
+                "selected": false
+              },
+              {
+                "glyph_bounds": [
+                  789,
+                  432,
+                  882,
+                  444
+                ],
+                "label": "SCENARIO",
+                "selected": false
+              },
+              {
+                "glyph_bounds": [
+                  781,
+                  507,
+                  889,
+                  519
+                ],
+                "label": "LOAD GAME",
+                "selected": false
+              },
+              {
+                "glyph_bounds": [
+                  772,
+                  582,
+                  899,
+                  594
+                ],
+                "label": "MULTIPLAYER",
+                "selected": false
+              },
+              {
+                "glyph_bounds": [
+                  770,
+                  657,
+                  900,
+                  669
+                ],
+                "label": "VIEW CREDITS",
+                "selected": false
+              },
+              {
+                "glyph_bounds": [
+                  787,
+                  732,
+                  884,
+                  744
+                ],
+                "label": "EXIT GAME",
+                "selected": false
+              }
+            ],
+            "view": "exit"
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "e1fe67dcdf6b86a5124c5840e8e1c9307c5bceebf52db9b9d0ddfed7c96e5d7b",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.highest_score.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "map_sha256": "b561f828c7bb1108cb02732d2e9ffcfcc9e920f93e48356dcca7ec85e37c7628",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "3779686f3339fbc7dc25c65fd66275f990f6fdcf3c508addaf7385f2b6f34426",
+  "version": 1
+}
