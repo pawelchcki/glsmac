@@ -1293,6 +1293,15 @@ the same within-run minimap target. Other Zoom entry points remain open.
 [Classic Locator preference contract](ui/classic-base-locator-preference.md) ·
 [Original observations](ui/observations/smac-gog-classic-base-locator-preference.json)
 
+The classic original Laser Squad production trace records 17 checkpoints
+through actual first prototype completion at MY2103. From starts with two
+displayed net minerals, two ordinary turns build the new 2-1-1 unit. The
+trace measures the production picker, milestone, gallery, build notice, first
+unit guide and selectable unit. Workshop then reports Prototype Complete,
+one active and one in production.
+[Classic Laser production contract](ui/classic-workshop-laser-production.md) ·
+[Original observations](ui/observations/smac-gog-classic-workshop-laser-production.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
