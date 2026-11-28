@@ -1726,6 +1726,15 @@ through its next turn and the original research-priority dialog.
 [Original queued upgrade contract](ui/design-workshop-queued-upgrade.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-design-workshop-queued-upgrade.json)
 
+The classic Damage Incurred case records 29 checkpoints on the same Scout.
+The original stores five and paints yellow 50% with shortened unit and
+stack bars. It also stores ten and eleven, painting red 100% with no
+colored bar for either value. Confirming zero removes the damage line and
+restores both green bars. The Scout remains selected with one move across
+the same-turn edits.
+[Original damage edit contract](ui/classic-scenario-edit-damage.md) ·
+[Original observations](ui/observations/smac-gog-classic-scenario-edit-damage.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
