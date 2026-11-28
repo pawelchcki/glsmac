@@ -1586,6 +1586,15 @@ A positive final value, other facility effects and later accumulation remain ope
 [Original Eco Damage computation contract](state_trace/ecology-compute-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ecology-compute.json)
 
+The classic Edit Technology route records 45 checkpoints. The original
+Player chooser and scroll controls expose 23 technology rows and visible
+status. Granting Applied Physics shows the original breakthrough, adds
+Laser to the Workshop picker and changes the draft to Laser Squad.
+Revocation restores the original status, Scout Infantry draft and stock
+weapon choices. Both changes survive reopening in the same session.
+[Classic technology editor contract](ui/classic-scenario-technology.md) ·
+[Original observations](ui/observations/smac-gog-classic-scenario-technology.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
