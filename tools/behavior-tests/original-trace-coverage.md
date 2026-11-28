@@ -244,6 +244,16 @@ come from ordinary original AI turns.
 [AI Former Forest contract](state_trace/ai-rival-former-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-rival-former.json)
 
+
+The University growth trace records nine checkpoints and 26 native
+original events on the declared farm and resource map. Population rises
+from one to two, and the worked mask adds tile (14,8) while retaining the
+center and earlier worked tile. The original routine reads three nutrients
+and zero minerals or energy from the new tile. The city intake increases
+from five to eight, and its surplus rises from three to four.
+[AI city growth contract](state_trace/ai-city-growth-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-city-growth.json)
+
 The opening production trace adds one repeat-2 original scenario and three
 checkpoints. It changes only the Spartan starting mineral store from 5 to 25
 before recording. In the next round one new Spartan Scout Patrol appears at
