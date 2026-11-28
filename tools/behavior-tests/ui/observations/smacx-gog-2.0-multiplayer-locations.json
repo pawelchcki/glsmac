@@ -1,0 +1,1383 @@
+{
+  "captured_at": "2026-11-28T14:00:56.527636+00:00",
+  "observations": [
+    {
+      "case_sha256": "d9d17c1b22d60ec6685bef87e496941f05d63e64282fa30978c429f0c11580e6",
+      "id": "network-role-and-hotseat-locations",
+      "output": {
+        "checkpoints": [
+          {
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    777,
+                    282,
+                    894,
+                    294
+                  ],
+                  "id": "row-0",
+                  "label": "START GAME",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    775,
+                    357,
+                    897,
+                    372
+                  ],
+                  "id": "row-1",
+                  "label": "QUICK START",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    789,
+                    432,
+                    882,
+                    444
+                  ],
+                  "id": "row-2",
+                  "label": "SCENARIO",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    781,
+                    507,
+                    889,
+                    519
+                  ],
+                  "id": "row-3",
+                  "label": "LOAD GAME",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    772,
+                    582,
+                    899,
+                    594
+                  ],
+                  "id": "row-4",
+                  "label": "MULTIPLAYER",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    770,
+                    657,
+                    900,
+                    669
+                  ],
+                  "id": "row-5",
+                  "label": "VIEW CREDITS",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    787,
+                    732,
+                    884,
+                    744
+                  ],
+                  "id": "row-6",
+                  "label": "EXIT GAME",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "state": {
+              "caption": null,
+              "entries": [
+                "START GAME",
+                "QUICK START",
+                "SCENARIO",
+                "LOAD GAME",
+                "MULTIPLAYER",
+                "VIEW CREDITS",
+                "EXIT GAME"
+              ],
+              "kind": "sliding-menu",
+              "selected": [
+                "START GAME"
+              ]
+            }
+          },
+          {
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    261,
+                    284,
+                    763,
+                    484
+                  ],
+                  "id": "window",
+                  "label": "MULTIPLAYER SETUP",
+                  "measurement": "painted-frame",
+                  "parent": null,
+                  "role": "window"
+                },
+                {
+                  "bounds": [
+                    438,
+                    295,
+                    584,
+                    305
+                  ],
+                  "id": "caption",
+                  "label": "MULTIPLAYER SETUP",
+                  "measurement": "glyph-pixels",
+                  "parent": "window",
+                  "role": "caption"
+                },
+                {
+                  "bounds": [
+                    272,
+                    322,
+                    397,
+                    334
+                  ],
+                  "id": "prompt",
+                  "label": "SELECT A SERVICE...",
+                  "measurement": "glyph-pixels",
+                  "parent": "window",
+                  "role": "prompt"
+                },
+                {
+                  "bounds": [
+                    271,
+                    348,
+                    751,
+                    364
+                  ],
+                  "id": "row-0",
+                  "label": "INTERNET TCP/IP CONNECTION FOR DIRECTPLAY",
+                  "measurement": "painted-control",
+                  "parent": "window",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    271,
+                    367,
+                    751,
+                    383
+                  ],
+                  "id": "row-1",
+                  "label": "IPX CONNECTION FOR DIRECTPLAY",
+                  "measurement": "painted-control",
+                  "parent": "window",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    271,
+                    386,
+                    751,
+                    402
+                  ],
+                  "id": "row-2",
+                  "label": "MODEM CONNECTION FOR DIRECTPLAY",
+                  "measurement": "painted-control",
+                  "parent": "window",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    271,
+                    405,
+                    751,
+                    421
+                  ],
+                  "id": "row-3",
+                  "label": "SERIAL CONNECTION FOR DIRECTPLAY",
+                  "measurement": "painted-control",
+                  "parent": "window",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    271,
+                    424,
+                    751,
+                    440
+                  ],
+                  "id": "row-4",
+                  "label": "HOTSEAT/PLAY-BY-EMAIL",
+                  "measurement": "painted-control",
+                  "parent": "window",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    271,
+                    449,
+                    508,
+                    469
+                  ],
+                  "id": "button-0",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "window",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    514,
+                    449,
+                    751,
+                    469
+                  ],
+                  "id": "button-1",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "window",
+                  "role": "button"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "state": {
+              "buttons": [
+                "OK",
+                "CANCEL"
+              ],
+              "caption": "MULTIPLAYER SETUP",
+              "entries": [
+                "INTERNET TCP/IP CONNECTION FOR DIRECTPLAY",
+                "IPX CONNECTION FOR DIRECTPLAY",
+                "MODEM CONNECTION FOR DIRECTPLAY",
+                "SERIAL CONNECTION FOR DIRECTPLAY",
+                "HOTSEAT/PLAY-BY-EMAIL"
+              ],
+              "kind": "transport",
+              "prompt": "SELECT A SERVICE...",
+              "selected": [
+                "INTERNET TCP/IP CONNECTION FOR DIRECTPLAY"
+              ]
+            }
+          },
+          {
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    261,
+                    284,
+                    763,
+                    484
+                  ],
+                  "id": "window",
+                  "label": "MULTIPLAYER SETUP",
+                  "measurement": "painted-frame",
+                  "parent": null,
+                  "role": "window"
+                },
+                {
+                  "bounds": [
+                    438,
+                    295,
+                    584,
+                    305
+                  ],
+                  "id": "caption",
+                  "label": "MULTIPLAYER SETUP",
+                  "measurement": "glyph-pixels",
+                  "parent": "window",
+                  "role": "caption"
+                },
+                {
+                  "bounds": [
+                    272,
+                    322,
+                    397,
+                    334
+                  ],
+                  "id": "prompt",
+                  "label": "SELECT A SERVICE...",
+                  "measurement": "glyph-pixels",
+                  "parent": "window",
+                  "role": "prompt"
+                },
+                {
+                  "bounds": [
+                    271,
+                    348,
+                    751,
+                    364
+                  ],
+                  "id": "row-0",
+                  "label": "INTERNET TCP/IP CONNECTION FOR DIRECTPLAY",
+                  "measurement": "painted-control",
+                  "parent": "window",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    271,
+                    367,
+                    751,
+                    383
+                  ],
+                  "id": "row-1",
+                  "label": "IPX CONNECTION FOR DIRECTPLAY",
+                  "measurement": "painted-control",
+                  "parent": "window",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    271,
+                    386,
+                    751,
+                    402
+                  ],
+                  "id": "row-2",
+                  "label": "MODEM CONNECTION FOR DIRECTPLAY",
+                  "measurement": "painted-control",
+                  "parent": "window",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    271,
+                    405,
+                    751,
+                    421
+                  ],
+                  "id": "row-3",
+                  "label": "SERIAL CONNECTION FOR DIRECTPLAY",
+                  "measurement": "painted-control",
+                  "parent": "window",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    271,
+                    424,
+                    751,
+                    440
+                  ],
+                  "id": "row-4",
+                  "label": "HOTSEAT/PLAY-BY-EMAIL",
+                  "measurement": "painted-control",
+                  "parent": "window",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    271,
+                    449,
+                    508,
+                    469
+                  ],
+                  "id": "button-0",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "window",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    514,
+                    449,
+                    751,
+                    469
+                  ],
+                  "id": "button-1",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "window",
+                  "role": "button"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "state": {
+              "buttons": [
+                "OK",
+                "CANCEL"
+              ],
+              "caption": "MULTIPLAYER SETUP",
+              "entries": [
+                "INTERNET TCP/IP CONNECTION FOR DIRECTPLAY",
+                "IPX CONNECTION FOR DIRECTPLAY",
+                "MODEM CONNECTION FOR DIRECTPLAY",
+                "SERIAL CONNECTION FOR DIRECTPLAY",
+                "HOTSEAT/PLAY-BY-EMAIL"
+              ],
+              "kind": "transport",
+              "prompt": "SELECT A SERVICE...",
+              "selected": [
+                "INTERNET TCP/IP CONNECTION FOR DIRECTPLAY"
+              ]
+            }
+          },
+          {
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    262,
+                    308,
+                    761,
+                    460
+                  ],
+                  "id": "window",
+                  "label": "HOST OR JOIN SESSION",
+                  "measurement": "painted-frame",
+                  "parent": null,
+                  "role": "window"
+                },
+                {
+                  "bounds": [
+                    429,
+                    319,
+                    592,
+                    329
+                  ],
+                  "id": "caption",
+                  "label": "HOST OR JOIN SESSION",
+                  "measurement": "glyph-pixels",
+                  "parent": "window",
+                  "role": "caption"
+                },
+                {
+                  "bounds": [
+                    272,
+                    346,
+                    682,
+                    361
+                  ],
+                  "id": "prompt",
+                  "label": "WOULD YOU LIKE TO HOST A NEW GAME OR JOIN AN EXISTING ONE?",
+                  "measurement": "glyph-pixels",
+                  "parent": "window",
+                  "role": "prompt"
+                },
+                {
+                  "bounds": [
+                    272,
+                    373,
+                    749,
+                    393
+                  ],
+                  "id": "row-0",
+                  "label": "HOST",
+                  "measurement": "painted-control",
+                  "parent": "window",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    272,
+                    395,
+                    749,
+                    415
+                  ],
+                  "id": "row-1",
+                  "label": "JOIN",
+                  "measurement": "painted-control",
+                  "parent": "window",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    273,
+                    425,
+                    508,
+                    445
+                  ],
+                  "id": "button-0",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "window",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    514,
+                    425,
+                    749,
+                    445
+                  ],
+                  "id": "button-1",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "window",
+                  "role": "button"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "state": {
+              "buttons": [
+                "OK",
+                "CANCEL"
+              ],
+              "caption": "HOST OR JOIN SESSION",
+              "entries": [
+                "HOST",
+                "JOIN"
+              ],
+              "kind": "host-or-join",
+              "prompt": "WOULD YOU LIKE TO HOST A NEW GAME OR JOIN AN EXISTING ONE?",
+              "selected": [
+                "HOST"
+              ]
+            }
+          },
+          {
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    262,
+                    308,
+                    761,
+                    460
+                  ],
+                  "id": "window",
+                  "label": "HOST OR JOIN SESSION",
+                  "measurement": "painted-frame",
+                  "parent": null,
+                  "role": "window"
+                },
+                {
+                  "bounds": [
+                    429,
+                    319,
+                    592,
+                    329
+                  ],
+                  "id": "caption",
+                  "label": "HOST OR JOIN SESSION",
+                  "measurement": "glyph-pixels",
+                  "parent": "window",
+                  "role": "caption"
+                },
+                {
+                  "bounds": [
+                    272,
+                    346,
+                    682,
+                    361
+                  ],
+                  "id": "prompt",
+                  "label": "WOULD YOU LIKE TO HOST A NEW GAME OR JOIN AN EXISTING ONE?",
+                  "measurement": "glyph-pixels",
+                  "parent": "window",
+                  "role": "prompt"
+                },
+                {
+                  "bounds": [
+                    272,
+                    373,
+                    749,
+                    393
+                  ],
+                  "id": "row-0",
+                  "label": "HOST",
+                  "measurement": "painted-control",
+                  "parent": "window",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    272,
+                    395,
+                    749,
+                    415
+                  ],
+                  "id": "row-1",
+                  "label": "JOIN",
+                  "measurement": "painted-control",
+                  "parent": "window",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    273,
+                    425,
+                    508,
+                    445
+                  ],
+                  "id": "button-0",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "window",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    514,
+                    425,
+                    749,
+                    445
+                  ],
+                  "id": "button-1",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "window",
+                  "role": "button"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "state": {
+              "buttons": [
+                "OK",
+                "CANCEL"
+              ],
+              "caption": "HOST OR JOIN SESSION",
+              "entries": [
+                "HOST",
+                "JOIN"
+              ],
+              "kind": "host-or-join",
+              "prompt": "WOULD YOU LIKE TO HOST A NEW GAME OR JOIN AN EXISTING ONE?",
+              "selected": [
+                "JOIN"
+              ]
+            }
+          },
+          {
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    777,
+                    282,
+                    894,
+                    294
+                  ],
+                  "id": "row-0",
+                  "label": "START GAME",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    775,
+                    357,
+                    897,
+                    372
+                  ],
+                  "id": "row-1",
+                  "label": "QUICK START",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    789,
+                    432,
+                    882,
+                    444
+                  ],
+                  "id": "row-2",
+                  "label": "SCENARIO",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    781,
+                    507,
+                    889,
+                    519
+                  ],
+                  "id": "row-3",
+                  "label": "LOAD GAME",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    772,
+                    582,
+                    899,
+                    594
+                  ],
+                  "id": "row-4",
+                  "label": "MULTIPLAYER",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    770,
+                    657,
+                    900,
+                    669
+                  ],
+                  "id": "row-5",
+                  "label": "VIEW CREDITS",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    787,
+                    732,
+                    884,
+                    744
+                  ],
+                  "id": "row-6",
+                  "label": "EXIT GAME",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "state": {
+              "caption": null,
+              "entries": [
+                "START GAME",
+                "QUICK START",
+                "SCENARIO",
+                "LOAD GAME",
+                "MULTIPLAYER",
+                "VIEW CREDITS",
+                "EXIT GAME"
+              ],
+              "kind": "sliding-menu",
+              "selected": [
+                "MULTIPLAYER"
+              ]
+            }
+          },
+          {
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    261,
+                    284,
+                    763,
+                    484
+                  ],
+                  "id": "window",
+                  "label": "MULTIPLAYER SETUP",
+                  "measurement": "painted-frame",
+                  "parent": null,
+                  "role": "window"
+                },
+                {
+                  "bounds": [
+                    438,
+                    295,
+                    584,
+                    305
+                  ],
+                  "id": "caption",
+                  "label": "MULTIPLAYER SETUP",
+                  "measurement": "glyph-pixels",
+                  "parent": "window",
+                  "role": "caption"
+                },
+                {
+                  "bounds": [
+                    272,
+                    322,
+                    397,
+                    334
+                  ],
+                  "id": "prompt",
+                  "label": "SELECT A SERVICE...",
+                  "measurement": "glyph-pixels",
+                  "parent": "window",
+                  "role": "prompt"
+                },
+                {
+                  "bounds": [
+                    271,
+                    348,
+                    751,
+                    364
+                  ],
+                  "id": "row-0",
+                  "label": "INTERNET TCP/IP CONNECTION FOR DIRECTPLAY",
+                  "measurement": "painted-control",
+                  "parent": "window",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    271,
+                    367,
+                    751,
+                    383
+                  ],
+                  "id": "row-1",
+                  "label": "IPX CONNECTION FOR DIRECTPLAY",
+                  "measurement": "painted-control",
+                  "parent": "window",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    271,
+                    386,
+                    751,
+                    402
+                  ],
+                  "id": "row-2",
+                  "label": "MODEM CONNECTION FOR DIRECTPLAY",
+                  "measurement": "painted-control",
+                  "parent": "window",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    271,
+                    405,
+                    751,
+                    421
+                  ],
+                  "id": "row-3",
+                  "label": "SERIAL CONNECTION FOR DIRECTPLAY",
+                  "measurement": "painted-control",
+                  "parent": "window",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    271,
+                    424,
+                    751,
+                    440
+                  ],
+                  "id": "row-4",
+                  "label": "HOTSEAT/PLAY-BY-EMAIL",
+                  "measurement": "painted-control",
+                  "parent": "window",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    271,
+                    449,
+                    508,
+                    469
+                  ],
+                  "id": "button-0",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "window",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    514,
+                    449,
+                    751,
+                    469
+                  ],
+                  "id": "button-1",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "window",
+                  "role": "button"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "state": {
+              "buttons": [
+                "OK",
+                "CANCEL"
+              ],
+              "caption": "MULTIPLAYER SETUP",
+              "entries": [
+                "INTERNET TCP/IP CONNECTION FOR DIRECTPLAY",
+                "IPX CONNECTION FOR DIRECTPLAY",
+                "MODEM CONNECTION FOR DIRECTPLAY",
+                "SERIAL CONNECTION FOR DIRECTPLAY",
+                "HOTSEAT/PLAY-BY-EMAIL"
+              ],
+              "kind": "transport",
+              "prompt": "SELECT A SERVICE...",
+              "selected": [
+                "INTERNET TCP/IP CONNECTION FOR DIRECTPLAY"
+              ]
+            }
+          },
+          {
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    261,
+                    284,
+                    763,
+                    484
+                  ],
+                  "id": "window",
+                  "label": "MULTIPLAYER SETUP",
+                  "measurement": "painted-frame",
+                  "parent": null,
+                  "role": "window"
+                },
+                {
+                  "bounds": [
+                    438,
+                    295,
+                    584,
+                    305
+                  ],
+                  "id": "caption",
+                  "label": "MULTIPLAYER SETUP",
+                  "measurement": "glyph-pixels",
+                  "parent": "window",
+                  "role": "caption"
+                },
+                {
+                  "bounds": [
+                    272,
+                    322,
+                    397,
+                    334
+                  ],
+                  "id": "prompt",
+                  "label": "SELECT A SERVICE...",
+                  "measurement": "glyph-pixels",
+                  "parent": "window",
+                  "role": "prompt"
+                },
+                {
+                  "bounds": [
+                    271,
+                    348,
+                    751,
+                    364
+                  ],
+                  "id": "row-0",
+                  "label": "INTERNET TCP/IP CONNECTION FOR DIRECTPLAY",
+                  "measurement": "painted-control",
+                  "parent": "window",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    271,
+                    367,
+                    751,
+                    383
+                  ],
+                  "id": "row-1",
+                  "label": "IPX CONNECTION FOR DIRECTPLAY",
+                  "measurement": "painted-control",
+                  "parent": "window",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    271,
+                    386,
+                    751,
+                    402
+                  ],
+                  "id": "row-2",
+                  "label": "MODEM CONNECTION FOR DIRECTPLAY",
+                  "measurement": "painted-control",
+                  "parent": "window",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    271,
+                    405,
+                    751,
+                    421
+                  ],
+                  "id": "row-3",
+                  "label": "SERIAL CONNECTION FOR DIRECTPLAY",
+                  "measurement": "painted-control",
+                  "parent": "window",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    271,
+                    424,
+                    751,
+                    440
+                  ],
+                  "id": "row-4",
+                  "label": "HOTSEAT/PLAY-BY-EMAIL",
+                  "measurement": "painted-control",
+                  "parent": "window",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    271,
+                    449,
+                    508,
+                    469
+                  ],
+                  "id": "button-0",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "window",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    514,
+                    449,
+                    751,
+                    469
+                  ],
+                  "id": "button-1",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "window",
+                  "role": "button"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "state": {
+              "buttons": [
+                "OK",
+                "CANCEL"
+              ],
+              "caption": "MULTIPLAYER SETUP",
+              "entries": [
+                "INTERNET TCP/IP CONNECTION FOR DIRECTPLAY",
+                "IPX CONNECTION FOR DIRECTPLAY",
+                "MODEM CONNECTION FOR DIRECTPLAY",
+                "SERIAL CONNECTION FOR DIRECTPLAY",
+                "HOTSEAT/PLAY-BY-EMAIL"
+              ],
+              "kind": "transport",
+              "prompt": "SELECT A SERVICE...",
+              "selected": [
+                "HOTSEAT/PLAY-BY-EMAIL"
+              ]
+            }
+          },
+          {
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    725,
+                    487,
+                    929,
+                    499
+                  ],
+                  "id": "caption",
+                  "label": "HOTSEAT/EMAIL GAME",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "caption"
+                },
+                {
+                  "bounds": [
+                    719,
+                    582,
+                    952,
+                    594
+                  ],
+                  "id": "row-0",
+                  "label": "NEW MULTIPLAYER GAME",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    722,
+                    657,
+                    949,
+                    669
+                  ],
+                  "id": "row-1",
+                  "label": "MULTIPLAYER SCENARIO",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    715,
+                    732,
+                    957,
+                    744
+                  ],
+                  "id": "row-2",
+                  "label": "LOAD MULTIPLAYER GAME",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "state": {
+              "caption": "HOTSEAT/EMAIL GAME",
+              "entries": [
+                "NEW MULTIPLAYER GAME",
+                "MULTIPLAYER SCENARIO",
+                "LOAD MULTIPLAYER GAME"
+              ],
+              "kind": "sliding-menu",
+              "selected": [
+                "NEW MULTIPLAYER GAME"
+              ]
+            }
+          },
+          {
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    777,
+                    282,
+                    894,
+                    294
+                  ],
+                  "id": "row-0",
+                  "label": "START GAME",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    775,
+                    357,
+                    897,
+                    372
+                  ],
+                  "id": "row-1",
+                  "label": "QUICK START",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    789,
+                    432,
+                    882,
+                    444
+                  ],
+                  "id": "row-2",
+                  "label": "SCENARIO",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    781,
+                    507,
+                    889,
+                    519
+                  ],
+                  "id": "row-3",
+                  "label": "LOAD GAME",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    772,
+                    582,
+                    899,
+                    594
+                  ],
+                  "id": "row-4",
+                  "label": "MULTIPLAYER",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    770,
+                    657,
+                    900,
+                    669
+                  ],
+                  "id": "row-5",
+                  "label": "VIEW CREDITS",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    787,
+                    732,
+                    884,
+                    744
+                  ],
+                  "id": "row-6",
+                  "label": "EXIT GAME",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "state": {
+              "caption": null,
+              "entries": [
+                "START GAME",
+                "QUICK START",
+                "SCENARIO",
+                "LOAD GAME",
+                "MULTIPLAYER",
+                "VIEW CREDITS",
+                "EXIT GAME"
+              ],
+              "kind": "sliding-menu",
+              "selected": [
+                "MULTIPLAYER"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "93d65a42c6a388224a008549127be11ba9f2940c1ef12299fca80d5de57f9312",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.multiplayer_locations.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "name": "smacx-original-ui",
+    "observation": "Original menu glyph bounds, modal frames and painted control bounds",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "1ea94daded881eba54677718336b7f0b71d27af36ca5dd04903c663dbadc0c80",
+  "version": 1
+}

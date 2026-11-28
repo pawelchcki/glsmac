@@ -272,6 +272,21 @@ All seven factions, bases and units are observed at each in-world checkpoint.
 [Hotseat contract](state_trace/hotseat-first-round-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-hotseat-first-round.json)
 
+## Spatial evidence
+
+Locations retain their coordinate space. World tile coordinates use the
+original staggered grid. Screen rectangles use the original viewport's
+top-left pixel origin and exclusive right and bottom edges. Each recording
+states how it measured a location and which element families it covers.
+
+The multiplayer setup location trace repeats the original setup case at
+ten checkpoints and records 79 element locations. It measures the two modal
+frames, their control fills, and observed glyphs for titles, prompts, and
+sliding options. Every visible selectable row has its own location plus its
+highlight state. Native hitboxes and backdrop geometry remain open.
+[Multiplayer location contract](ui/multiplayer-locations.md) ·
+[Original spatial observations](ui/observations/smacx-gog-2.0-multiplayer-locations.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
