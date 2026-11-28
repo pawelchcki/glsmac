@@ -246,5 +246,49 @@ class AiOpeningReferenceTests(unittest.TestCase):
         self.assertEqual(stock_spartan['resources']['minerals'], 6)
         self.assertEqual(spartan_base['project'], stock_spartan['project'])
 
+    def test_ai_first_round_hardware_events_preserve_order_and_world_state(self):
+        suite = compare.read_json(DIRECTORY / 'cases/ai-first-round-order.json')
+        record_path = DIRECTORY / 'observations/smacx-gog-2.0-ai-first-round-order.json'
+        self.assertEqual(hashlib.sha256(record_path.read_bytes()).hexdigest(),
+                         'e2b3be30a73f765af846fe117f6f6ce5725509a3fd688ceb7741626573c2d886')
+        record = compare.read_json(record_path)
+        observations = compare.validate_observations(record, suite)
+        self.assertEqual(record['reference']['profile'], 'ai-first-round-order-v1')
+        self.assertEqual(record['repeat'], 2)
+        case, = suite['cases']
+        points = validate_reference_output(observations[case['id']], case['input'])
+        held, advanced = [point['state'] for point in points]
+        trace = advanced['turn_trace']
+
+        stock = compare.read_json(DIRECTORY / 'observations/smacx-gog-2.0-ai-opening-turns.json')
+        stock_points = stock['observations'][0]['output']['checkpoints']
+        self.assertEqual(held, stock_points[1]['state'])
+        self.assertEqual({key: state for key, state in advanced.items() if key != 'turn_trace'},
+                         stock_points[2]['state'])
+
+        writes = [event for event in trace['events'] if event['kind'] == 'position-write']
+        self.assertEqual(len(writes), 16)
+        self.assertTrue(all(event['active'] == 5 and event['turn'] == 1 for event in writes))
+        placed = [(event['x'], event['y']) for event in writes if min(event['x'], event['y']) >= 0]
+        self.assertEqual(placed, [(34, 20), (35, 19)])
+        prior, = [unit for unit in held['units'] if unit['id'] == trace['watched_unit']]
+        self.assertEqual((prior['owner'], prior['prototype']), ('player:5', 'scout-rover'))
+        self.assertEqual((prior['x'], prior['y']), (32, 20))
+        final, = [unit for unit in advanced['units'] if unit['id'] == trace['watched_unit']]
+        self.assertEqual((final['x'], final['y']), placed[-1])
+
+        # All 16 writes fall immediately after the Spartan turn entry and
+        # before the next faction upkeep. Retain every phase call in order.
+        events = trace['events']
+        indices = [i for i, event in enumerate(events) if event['kind'] == 'position-write']
+        self.assertEqual(indices, list(range(8, 24)))
+        calls = [(event['kind'], event['turn'], event['active'], event.get('faction'))
+                 for event in events if event['kind'] != 'position-write']
+        expected = [(kind, 1, slot, slot) for slot in range(2, 8)
+                    for kind in ('faction-upkeep', 'enemy-turn')]
+        expected.extend([('turn-upkeep', 1, 7, None), ('faction-upkeep', 2, 0, 0),
+                         ('enemy-turn', 2, 0, 0), ('faction-upkeep', 2, 1, 1)])
+        self.assertEqual(calls, expected)
+
 if __name__ == '__main__':
     unittest.main()

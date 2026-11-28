@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "name": "Original Social Engineering activation after one normal turn",
+  "cases": [
+    {
+      "id": "gaian-police-state-confirm-next-year",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "natural-startup",
+          "profile": "social-politics-activation-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "starting_technology_override": {
+            "from": "Ecology",
+            "to": "DocLoy"
+          },
+          "added_starting_energy": 100
+        },
+        "actions": [
+          {
+            "id": "first-city",
+            "kind": "initial-snapshot"
+          },
+          {
+            "id": "politics-open",
+            "kind": "open"
+          },
+          {
+            "id": "police-state-draft",
+            "kind": "choose-police-state"
+          },
+          {
+            "id": "politics-closed",
+            "kind": "confirm"
+          },
+          {
+            "id": "held-first-year-units",
+            "kind": "hold-all-ready-human-units"
+          },
+          {
+            "id": "next-year",
+            "kind": "end-turn"
+          },
+          {
+            "id": "politics-reopened",
+            "kind": "open"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gaian-police-state-cancel-next-year",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "natural-startup",
+          "profile": "social-politics-activation-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "starting_technology_override": {
+            "from": "Ecology",
+            "to": "DocLoy"
+          },
+          "added_starting_energy": 100
+        },
+        "actions": [
+          {
+            "id": "first-city",
+            "kind": "initial-snapshot"
+          },
+          {
+            "id": "politics-open",
+            "kind": "open"
+          },
+          {
+            "id": "police-state-draft",
+            "kind": "choose-police-state"
+          },
+          {
+            "id": "politics-closed",
+            "kind": "cancel"
+          },
+          {
+            "id": "held-first-year-units",
+            "kind": "hold-all-ready-human-units"
+          },
+          {
+            "id": "next-year",
+            "kind": "end-turn"
+          },
+          {
+            "id": "politics-reopened",
+            "kind": "open"
+          }
+        ]
+      }
+    }
+  ]
+}

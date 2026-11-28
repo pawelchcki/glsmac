@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-citizen-first-round-order-and-spartan-rover",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "natural-startup",
+          "profile": "ai-first-round-order-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "watch": {"faction": "SPARTANS", "prototype": "scout-rover"}
+        },
+        "actions": [
+          {"id": "held-year-2101", "kind": "hold-all-ready-human-units"},
+          {"id": "year-2102", "kind": "end-turn"}
+        ]
+      }
+    }
+  ]
+}
