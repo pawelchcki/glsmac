@@ -1302,6 +1302,14 @@ one active and one in production.
 [Classic Laser production contract](ui/classic-workshop-laser-production.md) ·
 [Original observations](ui/observations/smac-gog-classic-workshop-laser-production.json)
 
+Two original AI maintenance cases record ten all-player checkpoints and
+54 native events. A declared Recreation Commons at the Hive retains its
+fee quote during the first round and debits one credit at the following
+upkeep. The stock control keeps that credit. The faction-granted Hive
+Perimeter Defense and University Network Node charge zero in this route.
+[AI maintenance contract](state_trace/ai-facility-maintenance-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-facility-maintenance.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
