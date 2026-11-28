@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "name": "Classic original capital context menus and Zoom to Base",
+  "cases": [
+    {
+      "id": "classic-simple-detailed-and-restored-capital-context-menu",
+      "algorithm": "ui.classic_context_menu_locations.v1",
+      "input": {
+        "landing_prefix": "classic-gaian-planetfall-first-base-and-tour-close",
+        "viewport": [1024, 768],
+        "capital_click": {"x": 525, "above_base_name": 25},
+        "actions": [
+          {"id": "simple-context", "right_click": true},
+          {"id": "close-simple", "key": "Escape"},
+          {"id": "advanced-open", "key": "ctrl+o"},
+          {"id": "detailed-on", "control": "DETAILED RIGHT-CLICK MENUS.", "click": [427, 411]},
+          {"id": "commit-detailed", "control": "OK", "click": [305, 497]},
+          {"id": "advanced-reopen", "key": "ctrl+o"},
+          {"id": "advanced-close", "control": "CANCEL", "click": [302, 520]},
+          {"id": "detailed-context", "right_click": true},
+          {"id": "zoom-to-base", "context_command": "ZOOM TO BASE"},
+          {"id": "city-ready", "control": "tour-close", "click": [472, 735]},
+          {"id": "city-close", "control": "ok", "click": [649, 523]},
+          {"id": "advanced-restore", "key": "ctrl+o"},
+          {"id": "detailed-off", "control": "DETAILED RIGHT-CLICK MENUS.", "click": [427, 411]},
+          {"id": "commit-simple", "control": "OK", "click": [305, 497]},
+          {"id": "restored-context", "right_click": true},
+          {"id": "close-context", "key": "Escape"}
+        ]
+      }
+    }
+  ]
+}

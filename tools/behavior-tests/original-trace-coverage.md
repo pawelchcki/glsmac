@@ -1345,6 +1345,31 @@ selected row. Completion and orbital attacks remain open.
 [Classic project and orbital reports contract](ui/classic-project-orbital-reports.md) ·
 [Original observations](ui/observations/smac-gog-classic-project-orbital-reports.json)
 
+The classic Workshop Obsolete trace follows a completed Laser Squad through
+19 checkpoints. Marking the design hides it from production choices and
+preserves the built unit and active project. Reopening Workshop restores the
+normal roster entry. Applying a marked design retains the obsolete status,
+and toggling it again restores the focused picker entry. The trace measures
+roster cards, buttons, visible preview text, the selected unit HUD and all
+20 cells in each measured picker.
+[Classic Workshop Obsolete contract](ui/classic-workshop-laser-obsolete.md) ·
+[Original observations](ui/observations/smac-gog-classic-workshop-laser-obsolete.json)
+
+The classic capital right-click trace records 16 checkpoints, including the
+option change, all 21 simple rows and all 24 detailed rows, Zoom to Base,
+and the restored simple menu. The menu rows use relative bounds because the
+initial capital label height varies. The individual runs retain the original
+absolute pointer and menu positions.
+[Classic capital context-menu contract](ui/classic-context-menu-locations.md) ·
+[Original observations](ui/observations/smac-gog-classic-context-menu-locations.json)
+
+Two classic gameplay menu cases record 15 checkpoints. The detailed sweep
+measures nine catalogs of commands, labels, separators and shortcuts. A
+second case reaches the original Simple Menus announcement and measures its
+controls. The simplified catalogs and command effects have separate gaps.
+[Classic gameplay menu contract](ui/classic-menu-modes.md) ·
+[Original observations](ui/observations/smac-gog-classic-menu-modes.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

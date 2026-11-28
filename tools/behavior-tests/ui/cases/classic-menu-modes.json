@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "name": "Classic original detailed cascades and simplified-menu announcement",
+  "cases": [
+    {
+      "id": "classic-detailed-all-nine-gameplay-cascades",
+      "algorithm": "ui.classic_menu_modes.v1",
+      "input": {
+        "landing_prefix": "classic-gaian-planetfall-first-base-and-tour-close",
+        "viewport": [
+          1024,
+          768
+        ],
+        "actions": [
+          {
+            "id": "root-detailed",
+            "click": [
+              60,
+              540
+            ]
+          },
+          {
+            "id": "detailed-game",
+            "click": [
+              25,
+              358
+            ]
+          },
+          {
+            "id": "detailed-hq",
+            "click": [
+              25,
+              376
+            ]
+          },
+          {
+            "id": "detailed-network",
+            "click": [
+              25,
+              394
+            ]
+          },
+          {
+            "id": "detailed-map",
+            "click": [
+              25,
+              412
+            ]
+          },
+          {
+            "id": "detailed-action",
+            "click": [
+              25,
+              430
+            ]
+          },
+          {
+            "id": "detailed-terraform",
+            "click": [
+              25,
+              448
+            ]
+          },
+          {
+            "id": "detailed-scenario",
+            "click": [
+              25,
+              466
+            ]
+          },
+          {
+            "id": "detailed-edit-map",
+            "click": [
+              25,
+              484
+            ]
+          },
+          {
+            "id": "detailed-help",
+            "click": [
+              25,
+              502
+            ]
+          },
+          {
+            "id": "hide-child",
+            "key": "Escape"
+          },
+          {
+            "id": "close-root",
+            "click": [
+              60,
+              540
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "classic-switch-simple-menus-announcement",
+      "algorithm": "ui.classic_menu_modes.v1",
+      "input": {
+        "landing_prefix": "classic-gaian-planetfall-first-base-and-tour-close",
+        "viewport": [
+          1024,
+          768
+        ],
+        "actions": [
+          {
+            "id": "root-detailed",
+            "click": [
+              60,
+              540
+            ]
+          },
+          {
+            "id": "detailed-game",
+            "click": [
+              25,
+              358
+            ]
+          },
+          {
+            "id": "switch-simple",
+            "control": "SWITCH TO SIMPLE MENUS",
+            "click": [
+              234,
+              372
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

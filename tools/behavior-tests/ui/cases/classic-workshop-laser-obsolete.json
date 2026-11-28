@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "name": "Classic original built Laser Squad Obsolete and reactivation",
+  "cases": [
+    {
+      "id": "classic-obsolete-built-laser-squad-and-restore",
+      "algorithm": "ui.classic_workshop_laser_obsolete.v1",
+      "input": {
+        "executable": "terran.exe",
+        "viewport": [1024, 768],
+        "production_prefix": "classic-laser-squad-first-prototype-from-gaia-landing",
+        "steps": [
+          {"id": "mark-obsolete", "input": [510, 524], "target": "obsolete", "screen": "marked"},
+          {"id": "select-obsolete", "input": [205, 730], "target": "roster-2", "screen": "selected"},
+          {"id": "leave-marked", "input": [289, 523], "target": "done", "screen": "map"},
+          {"id": "marked-city", "input": "Enter", "screen": "city"},
+          {"id": "marked-picker", "input": [180, 722], "target": "change-production", "screen": "picker-marked"},
+          {"id": "cancel-marked-picker", "input": "Escape", "screen": "city"},
+          {"id": "leave-marked-city", "input": [649, 523], "target": "ok", "screen": "map"},
+          {"id": "reopen-workshop", "input": "u", "screen": "reopened"},
+          {"id": "select-restored", "input": [347, 733], "target": "roster-4", "screen": "completed"},
+          {"id": "mark-again", "input": [510, 524], "target": "obsolete", "screen": "marked"},
+          {"id": "select-again", "input": [205, 729], "target": "roster-2", "screen": "selected"},
+          {"id": "apply-marked", "input": [294, 500], "target": "apply", "screen": "applied"},
+          {"id": "reactivate", "input": [510, 524], "target": "obsolete", "screen": "reactivated"},
+          {"id": "close-reactivated", "input": [289, 523], "target": "done", "screen": "map"},
+          {"id": "restored-city", "input": "Enter", "screen": "city"},
+          {"id": "restored-picker", "input": [180, 722], "target": "change-production", "screen": "picker-restored"},
+          {"id": "cancel-restored", "input": [668, 514], "target": "cancel", "screen": "city"},
+          {"id": "end-map", "input": [649, 523], "target": "ok", "screen": "map"}
+        ]
+      }
+    }
+  ]
+}
