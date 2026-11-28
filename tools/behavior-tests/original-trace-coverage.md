@@ -1162,6 +1162,15 @@ Scout Infantry at 10. The trace observes paint in the classic binary.
 [Classic Workshop contract](ui/classic-workshop-locations.md) ·
 [Original observations](ui/observations/smac-gog-classic-workshop-locations.json)
 
+The separate classic first-city trace independently matches the original
+landing prefix and adds six checkpoints. It measures the city Tour message
+and pointer, the city controls, all eight queue rows and all 20 production
+picker cells. The five classic options include Formers and Stockpile Energy.
+Clicking Stockpile Energy changes focus and Cancel preserves the displayed
+Formers project. City OK restores the original map HUD.
+[Classic city production contract](ui/classic-city-production-locations.md) ·
+[Original observations](ui/observations/smac-gog-classic-city-production-locations.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

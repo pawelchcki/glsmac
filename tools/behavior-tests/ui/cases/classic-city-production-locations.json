@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "Classic original first-city Tour, controls and production picker locations",
+  "cases": [
+    {
+      "id": "classic-first-city-tour-and-production-cancel",
+      "algorithm": "ui.classic_city_production_locations.v1",
+      "input": {
+        "landing_prefix": "classic-gaian-planetfall-first-base-and-tour-close",
+        "viewport": [1024, 768],
+        "actions": [
+          {"id": "city-tour", "key": "Enter"},
+          {"id": "city-open", "control": "tour-close", "click": [472, 735]},
+          {"id": "production-open", "control": "change-production", "click": [180, 722]},
+          {"id": "production-focus-energy", "control": "stockpile-energy", "click": [645, 119]},
+          {"id": "production-cancel", "control": "cancel", "click": [668, 514]},
+          {"id": "city-close", "control": "ok", "click": [649, 523]}
+        ]
+      }
+    }
+  ]
+}
