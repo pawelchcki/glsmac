@@ -1753,6 +1753,14 @@ The HQ route restores the root gameplay menu before Menu returns to the map.
 [Original stock Scenario contract](ui/classic-stock-scenario.md) ·
 [Original observations](ui/observations/smac-gog-classic-stock-scenario.json)
 
+The original Workshop queued upgrade shortfall case records 23 checkpoints.
+At 14 energy the original 40-energy upgrade opens an Operations Director
+notice with one OK control. Down preserves the notice. Enter and pointer OK
+both return to the selected design. The fielded unit, active project,
+waiting queue, offers and treasury stay the same when the city reopens.
+[Original queued upgrade shortfall contract](ui/design-workshop-queued-upgrade-shortfall.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-queued-upgrade-shortfall.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

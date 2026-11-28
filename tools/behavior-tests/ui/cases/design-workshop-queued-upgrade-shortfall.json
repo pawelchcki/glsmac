@@ -1,0 +1,214 @@
+{
+  "version": 1,
+  "name": "Original Workshop Upgrade treasury shortfall with a built unit and waiting production",
+  "cases": [
+    {
+      "id": "workshop-bulk-upgrade-shortfall-with-waiting-orders",
+      "algorithm": "ui.workshop_queued_upgrade_shortfall.v1",
+      "input": {
+        "starting_energy_bonus": 0,
+        "steps": [
+          {
+            "id": "built-source",
+            "screen": "map",
+            "turn": 4
+          },
+          {
+            "id": "open-city",
+            "screen": "city",
+            "turn": 4,
+            "control": "Return"
+          },
+          {
+            "id": "open-queue",
+            "screen": "queue",
+            "turn": 4,
+            "control": [
+              188,
+              584
+            ],
+            "park": true
+          },
+          {
+            "id": "select-first-source",
+            "screen": "queue",
+            "turn": 4,
+            "control": [
+              241,
+              120
+            ]
+          },
+          {
+            "id": "insert-first-source",
+            "screen": "queue",
+            "turn": 4,
+            "control": [
+              562,
+              516
+            ],
+            "park": true
+          },
+          {
+            "id": "select-scout",
+            "screen": "queue",
+            "turn": 4,
+            "control": [
+              646,
+              120
+            ]
+          },
+          {
+            "id": "insert-scout",
+            "screen": "queue",
+            "turn": 4,
+            "control": [
+              562,
+              516
+            ],
+            "park": true
+          },
+          {
+            "id": "select-second-source",
+            "screen": "queue",
+            "turn": 4,
+            "control": [
+              241,
+              120
+            ]
+          },
+          {
+            "id": "insert-second-source",
+            "screen": "queue",
+            "turn": 4,
+            "control": [
+              562,
+              516
+            ],
+            "park": true
+          },
+          {
+            "id": "store-queue",
+            "screen": "city",
+            "turn": 4,
+            "control": [
+              356,
+              516
+            ],
+            "park": true
+          },
+          {
+            "id": "return-to-map",
+            "screen": "map",
+            "turn": 4,
+            "control": "Escape"
+          },
+          {
+            "id": "open-workshop",
+            "screen": "workshop",
+            "turn": 4,
+            "control": "u",
+            "park": true
+          },
+          {
+            "id": "select-source-design",
+            "screen": "workshop",
+            "turn": 4,
+            "control": [
+              349,
+              728
+            ],
+            "park": true,
+            "usage": true
+          },
+          {
+            "id": "request-upgrade",
+            "screen": "shortfall",
+            "turn": 4,
+            "control": [
+              615,
+              524
+            ],
+            "park": true
+          },
+          {
+            "id": "press-down",
+            "screen": "shortfall",
+            "turn": 4,
+            "control": "Down"
+          },
+          {
+            "id": "acknowledge-enter",
+            "screen": "workshop",
+            "turn": 4,
+            "control": "Return",
+            "park": true,
+            "usage": true
+          },
+          {
+            "id": "reopen-shortfall",
+            "screen": "shortfall",
+            "turn": 4,
+            "control": [
+              615,
+              524
+            ],
+            "park": true
+          },
+          {
+            "id": "acknowledge-ok",
+            "screen": "workshop",
+            "turn": 4,
+            "control": [
+              510,
+              464
+            ],
+            "park": true,
+            "usage": true
+          },
+          {
+            "id": "close-workshop",
+            "screen": "map",
+            "turn": 4,
+            "control": [
+              295,
+              524
+            ],
+            "park": true
+          },
+          {
+            "id": "reopen-city",
+            "screen": "city",
+            "turn": 4,
+            "control": "Return"
+          },
+          {
+            "id": "reopen-queue",
+            "screen": "queue",
+            "turn": 4,
+            "control": [
+              188,
+              584
+            ],
+            "park": true
+          },
+          {
+            "id": "close-queue",
+            "screen": "city",
+            "turn": 4,
+            "control": [
+              768,
+              516
+            ],
+            "park": true
+          },
+          {
+            "id": "finish-map",
+            "screen": "map",
+            "turn": 4,
+            "control": "Escape"
+          }
+        ]
+      }
+    }
+  ]
+}
