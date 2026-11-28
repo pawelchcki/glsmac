@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "Original full-price first-city Hurry and repeated click",
+  "cases": [
+    {
+      "id": "first-city-hurry-pay-full-for-formers",
+      "algorithm": "ui.first_city_hurry_full.v1",
+      "input": {
+        "fixture": {
+          "faction": "gaians",
+          "difficulty": "citizen",
+          "reference_rng_seed": 1,
+          "terrain": "flat-arid-40x80-v1",
+          "gaian_starting_bonus": "ENERGY, 100",
+          "executable": "terranx.exe",
+          "viewport": [1024, 768]
+        },
+        "actions": [
+          "open-base", "open-quote", "cancel-quote", "reopen-quote", "focus-full-payment",
+          "confirm-full-payment", "click-hurry-after-funding", "close-base"
+        ]
+      }
+    }
+  ]
+}
