@@ -93,7 +93,8 @@ jobs:
           test_classic_social_locations test_classic_first_turn_warning
           test_classic_workshop_stock_apply test_ai_pirate_kelp_reference
           test_classic_map_preferences test_classic_hq_reports
-          test_ai_pirate_sea_founding_reference test_classic_workshop_laser -v
+          test_ai_pirate_sea_founding_reference test_classic_workshop_laser
+          test_classic_preferences_gamma -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v

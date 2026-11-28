@@ -1249,6 +1249,15 @@ with generated terrain. Their vertical glyph locations are recorded.
 [Classic Laser Squad contract](ui/classic-workshop-laser.md) ·
 [Original observations](ui/observations/smac-gog-classic-workshop-laser.json)
 
+The classic Preferences and Gamma trace has ten checkpoints. It locates
+all visible Basic, Advanced, Automation and Audio/Visual options, with
+four audio toggles and each slider's arrows, thumb and track. The original
+Gamma right arrow moves the preview from 1.000000 to 1.010000 and changes
+five sampled grayscale values. Cancel restores the original preview and
+returning to the map restores the captured HUD.
+[Classic Gamma contract](ui/classic-preferences-gamma.md) ·
+[Original observations](ui/observations/smac-gog-classic-preferences-gamma.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
