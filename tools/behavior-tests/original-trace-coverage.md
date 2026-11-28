@@ -1116,6 +1116,15 @@ limited evidence in the contract.
 [Pirates naval contract](state_trace/ai-pirate-naval-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-pirate-naval.json)
 
+The original Base Locator trace measures all six controls and 13 checkpoints.
+Sort: Size adds the one city's population to the selected row. Zoom returns
+from `(29,57)` to Gaia's Landing at `(19,67)` and opens its city window. OK
+recenters and stays on the map. Cancel leaves the camera panned away. The
+trace measures original minimap bounds, city labels and the native city
+registry and controls reached by Zoom.
+[Base Locator contract](ui/base-locator-locations.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-base-locator-locations.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

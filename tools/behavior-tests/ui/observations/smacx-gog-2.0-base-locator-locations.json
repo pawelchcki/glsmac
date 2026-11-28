@@ -1,0 +1,2575 @@
+{
+  "captured_at": "2026-11-28T18:32:27.368278+00:00",
+  "observations": [
+    {
+      "case_sha256": "6d9053317dd55d71351b220c4e6e1e797dc5be1999011762bd5a113b4d7318af",
+      "id": "first-city-locate-base-and-zoom",
+      "output": {
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "action": {
+              "id": "initial"
+            },
+            "base": {
+              "id": "base:player:1:19:67:0",
+              "name": "Gaia's Landing",
+              "tile": [
+                19,
+                67
+              ]
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                8,
+                54
+              ],
+              "zoom_factor": 0
+            },
+            "modal_flag": 0,
+            "paint": {
+              "base_glyph_bounds": [
+                488,
+                331,
+                569,
+                342
+              ],
+              "minimap_native_bounds": [
+                780,
+                599,
+                1019,
+                718
+              ]
+            },
+            "view": "map"
+          },
+          {
+            "action": {
+              "click": [
+                956,
+                685
+              ],
+              "id": "pan"
+            },
+            "base": {
+              "id": "base:player:1:19:67:0",
+              "name": "Gaia's Landing",
+              "tile": [
+                19,
+                67
+              ]
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                29,
+                57
+              ],
+              "top_left_tile_xy": [
+                18,
+                44
+              ],
+              "zoom_factor": 0
+            },
+            "modal_flag": 0,
+            "paint": {
+              "base_glyph_bounds": null,
+              "minimap_native_bounds": [
+                780,
+                599,
+                1019,
+                718
+              ]
+            },
+            "view": "map"
+          },
+          {
+            "action": {
+              "id": "open",
+              "key": "ctrl+b"
+            },
+            "base": {
+              "id": "base:player:1:19:67:0",
+              "name": "Gaia's Landing",
+              "tile": [
+                19,
+                67
+              ]
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                29,
+                57
+              ],
+              "top_left_tile_xy": [
+                18,
+                44
+              ],
+              "zoom_factor": 0
+            },
+            "modal_flag": 1,
+            "paint": {
+              "buttons": {
+                "cancel": {
+                  "bounds": [
+                    756,
+                    324,
+                    871,
+                    344
+                  ],
+                  "glyph_bounds": [
+                    785,
+                    328,
+                    842,
+                    340
+                  ],
+                  "label": "CANCEL"
+                },
+                "ok": {
+                  "bounds": [
+                    635,
+                    324,
+                    750,
+                    344
+                  ],
+                  "glyph_bounds": [
+                    683,
+                    328,
+                    702,
+                    340
+                  ],
+                  "label": "OK"
+                },
+                "sort-distance": {
+                  "bounds": [
+                    393,
+                    324,
+                    508,
+                    344
+                  ],
+                  "glyph_bounds": [
+                    419,
+                    328,
+                    482,
+                    340
+                  ],
+                  "label": "SORT: DIST"
+                },
+                "sort-name": {
+                  "bounds": [
+                    151,
+                    324,
+                    266,
+                    344
+                  ],
+                  "glyph_bounds": [
+                    171,
+                    328,
+                    246,
+                    340
+                  ],
+                  "label": "SORT: NAME"
+                },
+                "sort-size": {
+                  "bounds": [
+                    272,
+                    324,
+                    387,
+                    344
+                  ],
+                  "glyph_bounds": [
+                    296,
+                    328,
+                    363,
+                    340
+                  ],
+                  "label": "SORT: SIZE"
+                },
+                "zoom": {
+                  "bounds": [
+                    514,
+                    324,
+                    629,
+                    344
+                  ],
+                  "glyph_bounds": [
+                    553,
+                    328,
+                    590,
+                    340
+                  ],
+                  "label": "ZOOM"
+                }
+              },
+              "header_frame": [
+                145,
+                259,
+                879,
+                312
+              ],
+              "rows": [
+                {
+                  "bounds": [
+                    151,
+                    293,
+                    871,
+                    309
+                  ],
+                  "name": {
+                    "bounds": [
+                      158,
+                      295,
+                      258,
+                      308
+                    ],
+                    "text": "GAIA'S LANDING"
+                  },
+                  "range_label": {
+                    "bounds": [
+                      792,
+                      295,
+                      867,
+                      307
+                    ],
+                    "text": "DISTANCE: 0"
+                  },
+                  "selected": true
+                }
+              ],
+              "title": {
+                "bounds": [
+                  433,
+                  266,
+                  586,
+                  276
+                ],
+                "text": "SELECT BASE TO FIND"
+              }
+            },
+            "view": "locator"
+          },
+          {
+            "action": {
+              "click": [
+                331,
+                334
+              ],
+              "control": "sort-size",
+              "id": "sort-size"
+            },
+            "base": {
+              "id": "base:player:1:19:67:0",
+              "name": "Gaia's Landing",
+              "tile": [
+                19,
+                67
+              ]
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                29,
+                57
+              ],
+              "top_left_tile_xy": [
+                18,
+                44
+              ],
+              "zoom_factor": 0
+            },
+            "modal_flag": 1,
+            "paint": {
+              "buttons": {
+                "cancel": {
+                  "bounds": [
+                    756,
+                    324,
+                    871,
+                    344
+                  ],
+                  "glyph_bounds": [
+                    785,
+                    328,
+                    842,
+                    340
+                  ],
+                  "label": "CANCEL"
+                },
+                "ok": {
+                  "bounds": [
+                    635,
+                    324,
+                    750,
+                    344
+                  ],
+                  "glyph_bounds": [
+                    683,
+                    328,
+                    702,
+                    340
+                  ],
+                  "label": "OK"
+                },
+                "sort-distance": {
+                  "bounds": [
+                    393,
+                    324,
+                    508,
+                    344
+                  ],
+                  "glyph_bounds": [
+                    419,
+                    328,
+                    482,
+                    340
+                  ],
+                  "label": "SORT: DIST"
+                },
+                "sort-name": {
+                  "bounds": [
+                    151,
+                    324,
+                    266,
+                    344
+                  ],
+                  "glyph_bounds": [
+                    171,
+                    328,
+                    246,
+                    340
+                  ],
+                  "label": "SORT: NAME"
+                },
+                "sort-size": {
+                  "bounds": [
+                    272,
+                    324,
+                    387,
+                    344
+                  ],
+                  "glyph_bounds": [
+                    296,
+                    328,
+                    363,
+                    340
+                  ],
+                  "label": "SORT: SIZE"
+                },
+                "zoom": {
+                  "bounds": [
+                    514,
+                    324,
+                    629,
+                    344
+                  ],
+                  "glyph_bounds": [
+                    553,
+                    328,
+                    590,
+                    340
+                  ],
+                  "label": "ZOOM"
+                }
+              },
+              "header_frame": [
+                145,
+                259,
+                879,
+                312
+              ],
+              "rows": [
+                {
+                  "bounds": [
+                    151,
+                    293,
+                    871,
+                    309
+                  ],
+                  "name": {
+                    "bounds": [
+                      158,
+                      295,
+                      258,
+                      308
+                    ],
+                    "text": "GAIA'S LANDING"
+                  },
+                  "range_label": {
+                    "bounds": [
+                      734,
+                      295,
+                      866,
+                      308
+                    ],
+                    "text": "DISTANCE: 0, SIZE: 1"
+                  },
+                  "selected": true
+                }
+              ],
+              "title": {
+                "bounds": [
+                  433,
+                  266,
+                  586,
+                  276
+                ],
+                "text": "SELECT BASE TO FIND"
+              }
+            },
+            "view": "locator"
+          },
+          {
+            "action": {
+              "click": [
+                447,
+                334
+              ],
+              "control": "sort-distance",
+              "id": "sort-distance"
+            },
+            "base": {
+              "id": "base:player:1:19:67:0",
+              "name": "Gaia's Landing",
+              "tile": [
+                19,
+                67
+              ]
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                29,
+                57
+              ],
+              "top_left_tile_xy": [
+                18,
+                44
+              ],
+              "zoom_factor": 0
+            },
+            "modal_flag": 1,
+            "paint": {
+              "buttons": {
+                "cancel": {
+                  "bounds": [
+                    756,
+                    324,
+                    871,
+                    344
+                  ],
+                  "glyph_bounds": [
+                    785,
+                    328,
+                    842,
+                    340
+                  ],
+                  "label": "CANCEL"
+                },
+                "ok": {
+                  "bounds": [
+                    635,
+                    324,
+                    750,
+                    344
+                  ],
+                  "glyph_bounds": [
+                    683,
+                    328,
+                    702,
+                    340
+                  ],
+                  "label": "OK"
+                },
+                "sort-distance": {
+                  "bounds": [
+                    393,
+                    324,
+                    508,
+                    344
+                  ],
+                  "glyph_bounds": [
+                    419,
+                    328,
+                    482,
+                    340
+                  ],
+                  "label": "SORT: DIST"
+                },
+                "sort-name": {
+                  "bounds": [
+                    151,
+                    324,
+                    266,
+                    344
+                  ],
+                  "glyph_bounds": [
+                    171,
+                    328,
+                    246,
+                    340
+                  ],
+                  "label": "SORT: NAME"
+                },
+                "sort-size": {
+                  "bounds": [
+                    272,
+                    324,
+                    387,
+                    344
+                  ],
+                  "glyph_bounds": [
+                    296,
+                    328,
+                    363,
+                    340
+                  ],
+                  "label": "SORT: SIZE"
+                },
+                "zoom": {
+                  "bounds": [
+                    514,
+                    324,
+                    629,
+                    344
+                  ],
+                  "glyph_bounds": [
+                    553,
+                    328,
+                    590,
+                    340
+                  ],
+                  "label": "ZOOM"
+                }
+              },
+              "header_frame": [
+                145,
+                259,
+                879,
+                312
+              ],
+              "rows": [
+                {
+                  "bounds": [
+                    151,
+                    293,
+                    871,
+                    309
+                  ],
+                  "name": {
+                    "bounds": [
+                      158,
+                      295,
+                      258,
+                      308
+                    ],
+                    "text": "GAIA'S LANDING"
+                  },
+                  "range_label": {
+                    "bounds": [
+                      792,
+                      295,
+                      867,
+                      307
+                    ],
+                    "text": "DISTANCE: 0"
+                  },
+                  "selected": true
+                }
+              ],
+              "title": {
+                "bounds": [
+                  433,
+                  266,
+                  586,
+                  276
+                ],
+                "text": "SELECT BASE TO FIND"
+              }
+            },
+            "view": "locator"
+          },
+          {
+            "action": {
+              "click": [
+                210,
+                334
+              ],
+              "control": "sort-name",
+              "id": "sort-name"
+            },
+            "base": {
+              "id": "base:player:1:19:67:0",
+              "name": "Gaia's Landing",
+              "tile": [
+                19,
+                67
+              ]
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                29,
+                57
+              ],
+              "top_left_tile_xy": [
+                18,
+                44
+              ],
+              "zoom_factor": 0
+            },
+            "modal_flag": 1,
+            "paint": {
+              "buttons": {
+                "cancel": {
+                  "bounds": [
+                    756,
+                    324,
+                    871,
+                    344
+                  ],
+                  "glyph_bounds": [
+                    785,
+                    328,
+                    842,
+                    340
+                  ],
+                  "label": "CANCEL"
+                },
+                "ok": {
+                  "bounds": [
+                    635,
+                    324,
+                    750,
+                    344
+                  ],
+                  "glyph_bounds": [
+                    683,
+                    328,
+                    702,
+                    340
+                  ],
+                  "label": "OK"
+                },
+                "sort-distance": {
+                  "bounds": [
+                    393,
+                    324,
+                    508,
+                    344
+                  ],
+                  "glyph_bounds": [
+                    419,
+                    328,
+                    482,
+                    340
+                  ],
+                  "label": "SORT: DIST"
+                },
+                "sort-name": {
+                  "bounds": [
+                    151,
+                    324,
+                    266,
+                    344
+                  ],
+                  "glyph_bounds": [
+                    171,
+                    328,
+                    246,
+                    340
+                  ],
+                  "label": "SORT: NAME"
+                },
+                "sort-size": {
+                  "bounds": [
+                    272,
+                    324,
+                    387,
+                    344
+                  ],
+                  "glyph_bounds": [
+                    296,
+                    328,
+                    363,
+                    340
+                  ],
+                  "label": "SORT: SIZE"
+                },
+                "zoom": {
+                  "bounds": [
+                    514,
+                    324,
+                    629,
+                    344
+                  ],
+                  "glyph_bounds": [
+                    553,
+                    328,
+                    590,
+                    340
+                  ],
+                  "label": "ZOOM"
+                }
+              },
+              "header_frame": [
+                145,
+                259,
+                879,
+                312
+              ],
+              "rows": [
+                {
+                  "bounds": [
+                    151,
+                    293,
+                    871,
+                    309
+                  ],
+                  "name": {
+                    "bounds": [
+                      158,
+                      295,
+                      258,
+                      308
+                    ],
+                    "text": "GAIA'S LANDING"
+                  },
+                  "range_label": {
+                    "bounds": [
+                      792,
+                      295,
+                      867,
+                      307
+                    ],
+                    "text": "DISTANCE: 0"
+                  },
+                  "selected": true
+                }
+              ],
+              "title": {
+                "bounds": [
+                  433,
+                  266,
+                  586,
+                  276
+                ],
+                "text": "SELECT BASE TO FIND"
+              }
+            },
+            "view": "locator"
+          },
+          {
+            "action": {
+              "click": [
+                571,
+                335
+              ],
+              "control": "zoom",
+              "id": "zoom"
+            },
+            "base": {
+              "id": "base:player:1:19:67:0",
+              "name": "Gaia's Landing",
+              "tile": [
+                19,
+                67
+              ]
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                8,
+                54
+              ],
+              "zoom_factor": 0
+            },
+            "city_widgets": [
+              {
+                "child_count": 13,
+                "id": "city",
+                "kind": "base-window",
+                "local_bounds": [
+                  149,
+                  65,
+                  907,
+                  555
+                ],
+                "local_visible": true,
+                "parent": null,
+                "registry_index": null,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  149,
+                  65,
+                  907,
+                  555
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "hidden-city-button",
+                "kind": "flat-button",
+                "local_bounds": [
+                  569,
+                  231,
+                  693,
+                  251
+                ],
+                "local_visible": false,
+                "parent": "city",
+                "registry_index": 0,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  718,
+                  296,
+                  842,
+                  316
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "governor-conquer",
+                "kind": "flat-button",
+                "local_bounds": [
+                  584,
+                  7,
+                  696,
+                  27
+                ],
+                "local_visible": true,
+                "parent": "city",
+                "registry_index": 1,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  733,
+                  72,
+                  845,
+                  92
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "governor-build",
+                "kind": "flat-button",
+                "local_bounds": [
+                  470,
+                  7,
+                  582,
+                  27
+                ],
+                "local_visible": true,
+                "parent": "city",
+                "registry_index": 2,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  619,
+                  72,
+                  731,
+                  92
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "governor-next",
+                "kind": "flat-button",
+                "local_bounds": [
+                  448,
+                  7,
+                  468,
+                  27
+                ],
+                "local_visible": true,
+                "parent": "city",
+                "registry_index": 3,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  597,
+                  72,
+                  617,
+                  92
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "governor",
+                "kind": "flat-button",
+                "local_bounds": [
+                  280,
+                  7,
+                  446,
+                  27
+                ],
+                "local_visible": true,
+                "parent": "city",
+                "registry_index": 4,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  429,
+                  72,
+                  595,
+                  92
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "governor-previous",
+                "kind": "flat-button",
+                "local_bounds": [
+                  258,
+                  7,
+                  278,
+                  27
+                ],
+                "local_visible": true,
+                "parent": "city",
+                "registry_index": 5,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  407,
+                  72,
+                  427,
+                  92
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "governor-discover",
+                "kind": "flat-button",
+                "local_bounds": [
+                  144,
+                  7,
+                  256,
+                  27
+                ],
+                "local_visible": true,
+                "parent": "city",
+                "registry_index": 6,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  293,
+                  72,
+                  405,
+                  92
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "governor-explore",
+                "kind": "flat-button",
+                "local_bounds": [
+                  30,
+                  7,
+                  142,
+                  27
+                ],
+                "local_visible": true,
+                "parent": "city",
+                "registry_index": 7,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  179,
+                  72,
+                  291,
+                  92
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "psych-tab",
+                "kind": "flat-button",
+                "local_bounds": [
+                  429,
+                  234,
+                  557,
+                  254
+                ],
+                "local_visible": true,
+                "parent": "city",
+                "registry_index": 8,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  578,
+                  299,
+                  706,
+                  319
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "support-tab",
+                "kind": "flat-button",
+                "local_bounds": [
+                  299,
+                  234,
+                  427,
+                  254
+                ],
+                "local_visible": true,
+                "parent": "city",
+                "registry_index": 9,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  448,
+                  299,
+                  576,
+                  319
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "resource-tab",
+                "kind": "flat-button",
+                "local_bounds": [
+                  169,
+                  234,
+                  297,
+                  254
+                ],
+                "local_visible": true,
+                "parent": "city",
+                "registry_index": 10,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  318,
+                  299,
+                  446,
+                  319
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "rename",
+                "kind": "flat-button",
+                "local_bounds": [
+                  131,
+                  449,
+                  369,
+                  469
+                ],
+                "local_visible": true,
+                "parent": "city",
+                "registry_index": 11,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  280,
+                  514,
+                  518,
+                  534
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "ok",
+                "kind": "flat-button",
+                "local_bounds": [
+                  381,
+                  449,
+                  619,
+                  469
+                ],
+                "local_visible": true,
+                "parent": "city",
+                "registry_index": 12,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  530,
+                  514,
+                  768,
+                  534
+                ]
+              }
+            ],
+            "modal_flag": 0,
+            "paint": {
+              "base_title": "GAIA'S LANDING",
+              "chooser": null,
+              "elements": {
+                "allocation-economy-cells": {
+                  "bounds": [
+                    318,
+                    439,
+                    845,
+                    462
+                  ],
+                  "measurement": "painted-frame"
+                },
+                "allocation-labs-cells": {
+                  "bounds": [
+                    318,
+                    460,
+                    845,
+                    483
+                  ],
+                  "measurement": "painted-frame"
+                },
+                "allocation-pane": {
+                  "bounds": [
+                    315,
+                    417,
+                    848,
+                    506
+                  ],
+                  "measurement": "painted-frame"
+                },
+                "allocation-psych-cells": {
+                  "bounds": [
+                    318,
+                    481,
+                    845,
+                    503
+                  ],
+                  "measurement": "painted-frame"
+                },
+                "base-tiles": {
+                  "bounds": [
+                    322,
+                    103,
+                    704,
+                    294
+                  ],
+                  "measurement": "painted-content"
+                },
+                "change-production": {
+                  "bounds": [
+                    139,
+                    714,
+                    237,
+                    734
+                  ],
+                  "measurement": "painted-control"
+                },
+                "citizen-portrait": {
+                  "bounds": [
+                    269,
+                    628,
+                    307,
+                    676
+                  ],
+                  "measurement": "painted-content"
+                },
+                "city-name": {
+                  "bounds": [
+                    401,
+                    590,
+                    623,
+                    614
+                  ],
+                  "measurement": "glyphs"
+                },
+                "city-title-frame": {
+                  "bounds": [
+                    266,
+                    581,
+                    759,
+                    622
+                  ],
+                  "measurement": "painted-frame"
+                },
+                "commerce-pane": {
+                  "bounds": [
+                    176,
+                    255,
+                    312,
+                    449
+                  ],
+                  "measurement": "painted-frame"
+                },
+                "facilities-pane": {
+                  "bounds": [
+                    712,
+                    98,
+                    848,
+                    322
+                  ],
+                  "measurement": "painted-frame"
+                },
+                "forces-supported-pane": {
+                  "bounds": [
+                    783,
+                    571,
+                    1016,
+                    759
+                  ],
+                  "measurement": "painted-frame"
+                },
+                "garrison-flag": {
+                  "bounds": [
+                    252,
+                    711,
+                    268,
+                    734
+                  ],
+                  "measurement": "painted-content"
+                },
+                "governor": {
+                  "bounds": [
+                    430,
+                    73,
+                    594,
+                    91
+                  ],
+                  "measurement": "painted-control"
+                },
+                "governor-build": {
+                  "bounds": [
+                    620,
+                    73,
+                    730,
+                    91
+                  ],
+                  "measurement": "painted-control"
+                },
+                "governor-conquer": {
+                  "bounds": [
+                    734,
+                    73,
+                    844,
+                    91
+                  ],
+                  "measurement": "painted-control"
+                },
+                "governor-discover": {
+                  "bounds": [
+                    294,
+                    73,
+                    404,
+                    91
+                  ],
+                  "measurement": "painted-control"
+                },
+                "governor-explore": {
+                  "bounds": [
+                    180,
+                    73,
+                    290,
+                    91
+                  ],
+                  "measurement": "painted-control"
+                },
+                "governor-next": {
+                  "bounds": [
+                    597,
+                    72,
+                    617,
+                    92
+                  ],
+                  "measurement": "painted-control"
+                },
+                "governor-portrait": {
+                  "bounds": [
+                    709,
+                    629,
+                    755,
+                    674
+                  ],
+                  "measurement": "painted-content"
+                },
+                "governor-previous": {
+                  "bounds": [
+                    407,
+                    72,
+                    427,
+                    92
+                  ],
+                  "measurement": "painted-control"
+                },
+                "hurry-production": {
+                  "bounds": [
+                    139,
+                    736,
+                    237,
+                    756
+                  ],
+                  "measurement": "painted-control"
+                },
+                "inhabitants-frame": {
+                  "bounds": [
+                    266,
+                    625,
+                    759,
+                    679
+                  ],
+                  "measurement": "painted-frame"
+                },
+                "mission-pane": {
+                  "bounds": [
+                    176,
+                    452,
+                    312,
+                    508
+                  ],
+                  "measurement": "painted-frame"
+                },
+                "next-base": {
+                  "bounds": [
+                    737,
+                    585,
+                    755,
+                    618
+                  ],
+                  "measurement": "painted-control"
+                },
+                "nutrient-grid": {
+                  "bounds": [
+                    185,
+                    126,
+                    303,
+                    216
+                  ],
+                  "measurement": "painted-content"
+                },
+                "nutrients-pane": {
+                  "bounds": [
+                    176,
+                    98,
+                    312,
+                    252
+                  ],
+                  "measurement": "painted-frame"
+                },
+                "ok": {
+                  "bounds": [
+                    530,
+                    514,
+                    768,
+                    534
+                  ],
+                  "measurement": "painted-control"
+                },
+                "previous-base": {
+                  "bounds": [
+                    270,
+                    585,
+                    288,
+                    618
+                  ],
+                  "measurement": "painted-control"
+                },
+                "production-grid": {
+                  "bounds": [
+                    17,
+                    659,
+                    127,
+                    721
+                  ],
+                  "measurement": "painted-content"
+                },
+                "production-illustration": {
+                  "bounds": [
+                    49,
+                    590,
+                    98,
+                    624
+                  ],
+                  "measurement": "painted-content"
+                },
+                "production-pane": {
+                  "bounds": [
+                    8,
+                    571,
+                    136,
+                    759
+                  ],
+                  "measurement": "painted-frame"
+                },
+                "psych-tab": {
+                  "bounds": [
+                    578,
+                    299,
+                    706,
+                    319
+                  ],
+                  "measurement": "painted-control",
+                  "selected": false
+                },
+                "queue": {
+                  "bounds": [
+                    143,
+                    574,
+                    238,
+                    594
+                  ],
+                  "measurement": "painted-control"
+                },
+                "queue-pane": {
+                  "bounds": [
+                    139,
+                    571,
+                    241,
+                    713
+                  ],
+                  "measurement": "painted-frame"
+                },
+                "queue-row-1": {
+                  "bounds": [
+                    149,
+                    601,
+                    219,
+                    612
+                  ],
+                  "measurement": "glyphs"
+                },
+                "queue-row-2": {
+                  "bounds": [
+                    149,
+                    615,
+                    219,
+                    626
+                  ],
+                  "measurement": "glyphs"
+                },
+                "queue-row-3": {
+                  "bounds": [
+                    149,
+                    629,
+                    219,
+                    640
+                  ],
+                  "measurement": "glyphs"
+                },
+                "queue-row-4": {
+                  "bounds": [
+                    148,
+                    643,
+                    219,
+                    654
+                  ],
+                  "measurement": "glyphs"
+                },
+                "queue-row-5": {
+                  "bounds": [
+                    149,
+                    657,
+                    219,
+                    668
+                  ],
+                  "measurement": "glyphs"
+                },
+                "queue-row-6": {
+                  "bounds": [
+                    149,
+                    671,
+                    219,
+                    682
+                  ],
+                  "measurement": "glyphs"
+                },
+                "queue-row-7": {
+                  "bounds": [
+                    149,
+                    685,
+                    219,
+                    696
+                  ],
+                  "measurement": "glyphs"
+                },
+                "queue-row-8": {
+                  "bounds": [
+                    149,
+                    699,
+                    219,
+                    710
+                  ],
+                  "measurement": "glyphs"
+                },
+                "rename": {
+                  "bounds": [
+                    280,
+                    514,
+                    518,
+                    534
+                  ],
+                  "measurement": "painted-control"
+                },
+                "resource-energy-bar": {
+                  "bounds": [
+                    514,
+                    375,
+                    708,
+                    385
+                  ],
+                  "measurement": "painted-bar"
+                },
+                "resource-minerals-bar": {
+                  "bounds": [
+                    514,
+                    354,
+                    703,
+                    364
+                  ],
+                  "measurement": "painted-bar"
+                },
+                "resource-nutrients-bar": {
+                  "bounds": [
+                    514,
+                    333,
+                    708,
+                    343
+                  ],
+                  "measurement": "painted-bar"
+                },
+                "resource-pane": {
+                  "bounds": [
+                    315,
+                    325,
+                    848,
+                    414
+                  ],
+                  "measurement": "painted-frame"
+                },
+                "resource-tab": {
+                  "bounds": [
+                    318,
+                    299,
+                    446,
+                    319
+                  ],
+                  "measurement": "painted-control",
+                  "selected": true
+                },
+                "support-tab": {
+                  "bounds": [
+                    448,
+                    299,
+                    576,
+                    319
+                  ],
+                  "measurement": "painted-control",
+                  "selected": false
+                },
+                "unit-stack-frame": {
+                  "bounds": [
+                    244,
+                    703,
+                    764,
+                    759
+                  ],
+                  "measurement": "painted-frame"
+                }
+              },
+              "screen": "city"
+            },
+            "view": "city"
+          },
+          {
+            "action": {
+              "id": "city-closed",
+              "key": "Escape"
+            },
+            "base": {
+              "id": "base:player:1:19:67:0",
+              "name": "Gaia's Landing",
+              "tile": [
+                19,
+                67
+              ]
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                8,
+                54
+              ],
+              "zoom_factor": 0
+            },
+            "modal_flag": 0,
+            "paint": {
+              "base_glyph_bounds": [
+                488,
+                331,
+                569,
+                342
+              ],
+              "minimap_native_bounds": [
+                780,
+                599,
+                1019,
+                718
+              ]
+            },
+            "view": "map"
+          },
+          {
+            "action": {
+              "click": [
+                956,
+                685
+              ],
+              "id": "pan-again"
+            },
+            "base": {
+              "id": "base:player:1:19:67:0",
+              "name": "Gaia's Landing",
+              "tile": [
+                19,
+                67
+              ]
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                29,
+                57
+              ],
+              "top_left_tile_xy": [
+                18,
+                44
+              ],
+              "zoom_factor": 0
+            },
+            "modal_flag": 0,
+            "paint": {
+              "base_glyph_bounds": null,
+              "minimap_native_bounds": [
+                780,
+                599,
+                1019,
+                718
+              ]
+            },
+            "view": "map"
+          },
+          {
+            "action": {
+              "id": "open-for-cancel",
+              "key": "ctrl+b"
+            },
+            "base": {
+              "id": "base:player:1:19:67:0",
+              "name": "Gaia's Landing",
+              "tile": [
+                19,
+                67
+              ]
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                29,
+                57
+              ],
+              "top_left_tile_xy": [
+                18,
+                44
+              ],
+              "zoom_factor": 0
+            },
+            "modal_flag": 1,
+            "paint": {
+              "buttons": {
+                "cancel": {
+                  "bounds": [
+                    756,
+                    324,
+                    871,
+                    344
+                  ],
+                  "glyph_bounds": [
+                    785,
+                    328,
+                    842,
+                    340
+                  ],
+                  "label": "CANCEL"
+                },
+                "ok": {
+                  "bounds": [
+                    635,
+                    324,
+                    750,
+                    344
+                  ],
+                  "glyph_bounds": [
+                    683,
+                    328,
+                    702,
+                    340
+                  ],
+                  "label": "OK"
+                },
+                "sort-distance": {
+                  "bounds": [
+                    393,
+                    324,
+                    508,
+                    344
+                  ],
+                  "glyph_bounds": [
+                    419,
+                    328,
+                    482,
+                    340
+                  ],
+                  "label": "SORT: DIST"
+                },
+                "sort-name": {
+                  "bounds": [
+                    151,
+                    324,
+                    266,
+                    344
+                  ],
+                  "glyph_bounds": [
+                    171,
+                    328,
+                    246,
+                    340
+                  ],
+                  "label": "SORT: NAME"
+                },
+                "sort-size": {
+                  "bounds": [
+                    272,
+                    324,
+                    387,
+                    344
+                  ],
+                  "glyph_bounds": [
+                    296,
+                    328,
+                    363,
+                    340
+                  ],
+                  "label": "SORT: SIZE"
+                },
+                "zoom": {
+                  "bounds": [
+                    514,
+                    324,
+                    629,
+                    344
+                  ],
+                  "glyph_bounds": [
+                    553,
+                    328,
+                    590,
+                    340
+                  ],
+                  "label": "ZOOM"
+                }
+              },
+              "header_frame": [
+                145,
+                259,
+                879,
+                312
+              ],
+              "rows": [
+                {
+                  "bounds": [
+                    151,
+                    293,
+                    871,
+                    309
+                  ],
+                  "name": {
+                    "bounds": [
+                      158,
+                      295,
+                      258,
+                      308
+                    ],
+                    "text": "GAIA'S LANDING"
+                  },
+                  "range_label": {
+                    "bounds": [
+                      792,
+                      295,
+                      867,
+                      307
+                    ],
+                    "text": "DISTANCE: 0"
+                  },
+                  "selected": true
+                }
+              ],
+              "title": {
+                "bounds": [
+                  433,
+                  266,
+                  586,
+                  276
+                ],
+                "text": "SELECT BASE TO FIND"
+              }
+            },
+            "view": "locator"
+          },
+          {
+            "action": {
+              "click": [
+                810,
+                335
+              ],
+              "control": "cancel",
+              "id": "cancel"
+            },
+            "base": {
+              "id": "base:player:1:19:67:0",
+              "name": "Gaia's Landing",
+              "tile": [
+                19,
+                67
+              ]
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                29,
+                57
+              ],
+              "top_left_tile_xy": [
+                18,
+                44
+              ],
+              "zoom_factor": 0
+            },
+            "modal_flag": 0,
+            "paint": {
+              "base_glyph_bounds": null,
+              "minimap_native_bounds": [
+                780,
+                599,
+                1019,
+                718
+              ]
+            },
+            "view": "map"
+          },
+          {
+            "action": {
+              "id": "open-for-ok",
+              "key": "ctrl+b"
+            },
+            "base": {
+              "id": "base:player:1:19:67:0",
+              "name": "Gaia's Landing",
+              "tile": [
+                19,
+                67
+              ]
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                29,
+                57
+              ],
+              "top_left_tile_xy": [
+                18,
+                44
+              ],
+              "zoom_factor": 0
+            },
+            "modal_flag": 1,
+            "paint": {
+              "buttons": {
+                "cancel": {
+                  "bounds": [
+                    756,
+                    324,
+                    871,
+                    344
+                  ],
+                  "glyph_bounds": [
+                    785,
+                    328,
+                    842,
+                    340
+                  ],
+                  "label": "CANCEL"
+                },
+                "ok": {
+                  "bounds": [
+                    635,
+                    324,
+                    750,
+                    344
+                  ],
+                  "glyph_bounds": [
+                    683,
+                    328,
+                    702,
+                    340
+                  ],
+                  "label": "OK"
+                },
+                "sort-distance": {
+                  "bounds": [
+                    393,
+                    324,
+                    508,
+                    344
+                  ],
+                  "glyph_bounds": [
+                    419,
+                    328,
+                    482,
+                    340
+                  ],
+                  "label": "SORT: DIST"
+                },
+                "sort-name": {
+                  "bounds": [
+                    151,
+                    324,
+                    266,
+                    344
+                  ],
+                  "glyph_bounds": [
+                    171,
+                    328,
+                    246,
+                    340
+                  ],
+                  "label": "SORT: NAME"
+                },
+                "sort-size": {
+                  "bounds": [
+                    272,
+                    324,
+                    387,
+                    344
+                  ],
+                  "glyph_bounds": [
+                    296,
+                    328,
+                    363,
+                    340
+                  ],
+                  "label": "SORT: SIZE"
+                },
+                "zoom": {
+                  "bounds": [
+                    514,
+                    324,
+                    629,
+                    344
+                  ],
+                  "glyph_bounds": [
+                    553,
+                    328,
+                    590,
+                    340
+                  ],
+                  "label": "ZOOM"
+                }
+              },
+              "header_frame": [
+                145,
+                259,
+                879,
+                312
+              ],
+              "rows": [
+                {
+                  "bounds": [
+                    151,
+                    293,
+                    871,
+                    309
+                  ],
+                  "name": {
+                    "bounds": [
+                      158,
+                      295,
+                      258,
+                      308
+                    ],
+                    "text": "GAIA'S LANDING"
+                  },
+                  "range_label": {
+                    "bounds": [
+                      792,
+                      295,
+                      867,
+                      307
+                    ],
+                    "text": "DISTANCE: 0"
+                  },
+                  "selected": true
+                }
+              ],
+              "title": {
+                "bounds": [
+                  433,
+                  266,
+                  586,
+                  276
+                ],
+                "text": "SELECT BASE TO FIND"
+              }
+            },
+            "view": "locator"
+          },
+          {
+            "action": {
+              "click": [
+                691,
+                335
+              ],
+              "control": "ok",
+              "id": "ok"
+            },
+            "base": {
+              "id": "base:player:1:19:67:0",
+              "name": "Gaia's Landing",
+              "tile": [
+                19,
+                67
+              ]
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                8,
+                54
+              ],
+              "zoom_factor": 0
+            },
+            "modal_flag": 0,
+            "paint": {
+              "base_glyph_bounds": [
+                488,
+                331,
+                569,
+                342
+              ],
+              "minimap_native_bounds": [
+                780,
+                599,
+                1019,
+                718
+              ]
+            },
+            "view": "map"
+          }
+        ],
+        "world": {
+          "bases": [
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 1,
+              "population": 1,
+              "project_id": 1,
+              "raw_minerals": 9,
+              "raw_nutrients": 0,
+              "runtime_id": 0,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 2,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 1,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 3,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 2,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 4,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 3,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 5,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 4,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 6,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 5,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 7,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 6,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 14,
+              "y": 60
+            }
+          ],
+          "map": {
+            "height": 80,
+            "width": 40
+          },
+          "players": [
+            {
+              "alive": true,
+              "faction_filename": "GAIANS",
+              "id": 1,
+              "identity": {
+                "adjective": "Gaian",
+                "formal_name": "Gaia's Stepdaughters",
+                "leader_description": "beautiful",
+                "leader_name": "Deirdre",
+                "leader_title": "Lady",
+                "noun": "Gaians"
+              },
+              "is_human": true,
+              "owned_tech_ids": [
+                6
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "HIVE",
+              "id": 2,
+              "identity": {
+                "adjective": "Hive",
+                "formal_name": "Human Hive",
+                "leader_description": "ruthless",
+                "leader_name": "Yang",
+                "leader_title": "Chairman",
+                "noun": "Hive"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                43
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "UNIV",
+              "id": 3,
+              "identity": {
+                "adjective": "University",
+                "formal_name": "University of Planet",
+                "leader_description": "brilliant",
+                "leader_name": "Zakharov",
+                "leader_title": "Provost",
+                "noun": "University"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                2
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "MORGAN",
+              "id": 4,
+              "identity": {
+                "adjective": "Morganic",
+                "formal_name": "Morgan Industries",
+                "leader_description": "shrewd",
+                "leader_name": "Morgan",
+                "leader_title": "CEO",
+                "noun": "Morganites"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                1
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "SPARTANS",
+              "id": 5,
+              "identity": {
+                "adjective": "Spartan",
+                "formal_name": "Spartan Federation",
+                "leader_description": "vigilant",
+                "leader_name": "Santiago",
+                "leader_title": "Colonel",
+                "noun": "Spartans"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                5
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "BELIEVE",
+              "id": 6,
+              "identity": {
+                "adjective": "Believing",
+                "formal_name": "The Lord's Believers",
+                "leader_description": "pious",
+                "leader_name": "Miriam",
+                "leader_title": "Sister",
+                "noun": "Believers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                4
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "PEACE",
+              "id": 7,
+              "identity": {
+                "adjective": "Peacekeeper",
+                "formal_name": "Peacekeeping Forces",
+                "leader_description": "humane",
+                "leader_name": "Lal",
+                "leader_title": "Brother",
+                "noun": "Peacekeepers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                0
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            }
+          ],
+          "turn": 1,
+          "units": [
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 1,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 0,
+              "work": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 2,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 1,
+              "work": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 3,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 2,
+              "work": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 4,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 3,
+              "work": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 5,
+              "prototype_id": 320,
+              "prototype_name": "Scout Rover",
+              "runtime_id": 4,
+              "work": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 6,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 5,
+              "work": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 7,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 6,
+              "work": 0,
+              "x": 14,
+              "y": 60
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "cbb1d8a5a684796307268895bd5fa30bee33f731ac363d12faf59bf28b6b5d97",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.base_locator_locations.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "map_sha256": "b561f828c7bb1108cb02732d2e9ffcfcc9e920f93e48356dcca7ec85e37c7628",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "3684eddad8aa8faa4631cde3a98e950595d0c5182aff4e56a0683596629f2175",
+  "version": 1
+}
