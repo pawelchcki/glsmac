@@ -1919,6 +1919,15 @@ Hive traces. The cause of the University divergence remains unresolved.
 [Original University research contract](state_trace/ai-university-research-variant-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-university-research-variant.json)
 
+The classic Recycling Tanks case adds 25 checkpoints. Original Toggle
+installs the facility from the editor's Not Available row and changes the
+visible Facilities list immediately. Reopening the city refreshes its
+Resource pane, with one additional nutrient, mineral and energy in both
+observed runs. Removing the Tanks immediately clears the facility row.
+Reopening again restores the original intake values.
+[Original facility editor contract](ui/classic-scenario-base-facilities.md) ·
+[Original observations](ui/observations/smac-gog-classic-scenario-base-facilities.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

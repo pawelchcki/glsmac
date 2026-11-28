@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "name": "Classic original Recycling Tanks facility and resource display refresh",
+  "cases": [
+    {
+      "id": "classic-gaia-recycling-tanks-add-refresh-remove",
+      "algorithm": "ui.classic_scenario_base_facilities.v1",
+      "input": {
+        "executable": "terran.exe",
+        "city_editor_prefix": "classic-gaians-base-population-increase-and-reversal",
+        "steps": [
+          {"id": "city-tour", "view": "city-tour", "actions": ["Enter"]},
+          {"id": "stock-city", "view": "city", "actions": [[472, 735]]},
+          {"id": "stock-map", "view": "map", "actions": [[650, 523]]},
+          {"id": "scenario-disabled", "view": "scenario", "actions": [[25, 538], [25, 466]]},
+          {"id": "editor-warning", "view": "warning", "actions": [[233, 11]], "choice": 0},
+          {"id": "enable-focused", "view": "warning", "actions": [[229, 373]], "choice": 1},
+          {"id": "scenario-enabled", "view": "scenario", "actions": [[510, 402], [25, 466]], "active": true},
+          {"id": "editor-map", "view": "map", "actions": ["Escape", [60, 539]]},
+          {"id": "editor-city", "view": "city", "actions": ["Enter"], "active": true},
+          {"id": "facility-menu", "view": "base-menu", "actions": [[780, 307]]},
+          {"id": "facilities-baseline", "view": "facility-editor", "actions": [[600, 518]], "tooltip": true, "move": [939, 548]},
+          {"id": "recycling-focused", "view": "facility-editor", "actions": [[300, 316]], "focus": 2, "tooltip": true, "move": [939, 548]},
+          {"id": "recycling-toggled-on", "view": "facility-editor", "actions": [[320, 520]], "focus": 2, "installed": true, "move": [939, 548]},
+          {"id": "install-editor-done", "view": "city-facilities", "actions": [[705, 520]], "active": true, "installed": true, "intake_delta": 0},
+          {"id": "installed-map", "view": "map", "actions": [[650, 523]]},
+          {"id": "installed-city-reopened", "view": "city-facilities", "actions": ["Enter"], "active": true, "installed": true, "intake_delta": 1},
+          {"id": "installed-reread", "view": "facility-editor", "actions": [[780, 307], [600, 518]], "installed": true, "move": [939, 548]},
+          {"id": "installed-focused", "view": "facility-editor", "actions": [[300, 316]], "focus": 2, "installed": true, "move": [939, 548]},
+          {"id": "recycling-toggled-off", "view": "facility-editor", "actions": [[320, 520]], "focus": 2, "move": [939, 548]},
+          {"id": "remove-editor-done", "view": "city-facilities", "actions": [[705, 520]], "active": true, "intake_delta": 1},
+          {"id": "removed-map", "view": "map", "actions": [[650, 523]]},
+          {"id": "removed-city-reopened", "view": "city-facilities", "actions": ["Enter"], "active": true, "intake_delta": 0},
+          {"id": "removed-reread", "view": "facility-editor", "actions": [[780, 307], [600, 518]], "move": [939, 548]},
+          {"id": "restored-editor-done", "view": "city-facilities", "actions": [[705, 520]], "active": true, "intake_delta": 0},
+          {"id": "restored-map", "view": "map", "actions": [[650, 523]]}
+        ]
+      }
+    }
+  ]
+}
