@@ -1465,10 +1465,19 @@ The paired original ecology trace records 13 all-player checkpoints and
 high-damage input to the original MY2102 ecology step grows fungus on one
 of 1,600 cells at `(20,62)`. The zero-damage control grows none. The original
 Book of Planet cover and story, Operations Director warning, map banner and
-Xenofungus tile label have measured locations. Natural damage calculation,
-wildlife spawning and audio remain open.
+Xenofungus tile label have measured locations. Natural damage calculation
+and audio remain open.
 [Original ecology bloom contract](state_trace/ecology-bloom-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ecology-bloom.json)
+
+Two original outbreak cases record 18 all-player checkpoints and 24 native
+events. Both produce fungus at the same tile under the shared high-damage
+input. The declared clean-minerals setting 5 yields no wildlife, while 6
+creates a neutral Fungal Tower and then Mind Worms at `(20,62)`. The trace
+measures the shared warning, both interlude paths and final Xenofungus label.
+Neutral sprites, later movement and general thresholds remain open.
+[Original ecology outbreak contract](state_trace/ecology-outbreak-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ecology-outbreak.json)
 
 The classic Scenario Editor movie selector records 19 checkpoints and all
 33 original titles across four scrolled views. It measures row and focus
