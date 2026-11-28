@@ -414,6 +414,15 @@ the picker opens and closes.
 [Nested Workshop location contract](ui/design-workshop-nested-locations.md) ·
 [Original spatial observations](ui/observations/smacx-gog-2.0-design-workshop-nested-locations.json)
 
+The Chassis and Armor picker trace adds 13 checkpoints and 132 measured
+rectangles in two independent runs. It covers the shared painted frame,
+all nine exposed Chassis cells, fourteen Armor cells, labeled initial
+options, and stable Armor silhouettes. Hover moves the brighter outline
+while the draft stays on the first option. Escape and reopen restore
+selection paint and geometry with all committed designs unchanged.
+[Chassis and Armor picker contract](ui/design-workshop-component-locations.md) ·
+[Original spatial observations](ui/observations/smacx-gog-2.0-design-workshop-component-locations.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
