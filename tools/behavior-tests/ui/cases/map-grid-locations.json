@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "Original Map and Base Grid controls and visible stroke locations",
+  "cases": [
+    {
+      "id": "original-map-and-base-grid-cycle",
+      "algorithm": "ui.map_grid_locations.v1",
+      "input": {
+        "seed": 1,
+        "viewport": [1024, 768],
+        "actions": [
+          {"id": "map-cascade", "clicks": [[60, 540], [25, 412]]},
+          {"id": "menu-closed", "key": "Escape", "click": [60, 540]},
+          {"id": "map-grid-only", "key": "ctrl+g"},
+          {"id": "both-grids", "key": "ctrl+shift+g"},
+          {"id": "base-grid-only", "key": "ctrl+g"},
+          {"id": "grids-restored", "key": "ctrl+shift+g"}
+        ]
+      }
+    }
+  ]
+}

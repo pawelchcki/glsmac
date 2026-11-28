@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "name": "Original individual Action Upgrade Unit, insufficient and sufficient treasury",
+  "cases": [
+    {
+      "id": "workshop-individual-upgrade-insufficient-energy",
+      "algorithm": "ui.workshop_individual_upgrade.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "reference_rng_seed": 1,
+          "starting_technology_override": {
+            "from": "Ecology",
+            "to": "Physic"
+          },
+          "mineral_store": "natural",
+          "year_limit": 2104,
+          "additional_starting_technology": "Indust",
+          "energy_bonus": 0
+        },
+        "actions": [
+          "open-menu",
+          "open-action",
+          "request-upgrade",
+          "acknowledge"
+        ]
+      }
+    },
+    {
+      "id": "workshop-individual-upgrade-confirmed",
+      "algorithm": "ui.workshop_individual_upgrade.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "reference_rng_seed": 1,
+          "starting_technology_override": {
+            "from": "Ecology",
+            "to": "Physic"
+          },
+          "mineral_store": "natural",
+          "year_limit": 2104,
+          "additional_starting_technology": "Indust",
+          "energy_bonus": 100
+        },
+        "actions": [
+          "open-menu",
+          "open-action",
+          "request-upgrade",
+          "decline",
+          "reopen-quote",
+          "highlight-confirm",
+          "confirm-upgrade",
+          "inspect-spent"
+        ]
+      }
+    }
+  ]
+}

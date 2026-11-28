@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-probe-team-sabotage-denied-at-hive-headquarters",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "live-original-probe-encounter",
+          "profile": "probe-sabotage-hq-denial-v1",
+          "reference_case": "gaian-probe-team-infiltrates-the-hive",
+          "mission": "targeted-production-sabotage"
+        },
+        "actions": [
+          {"id": "mission-menu", "kind": "replay-probe-encounter-to-mission-menu"},
+          {"id": "select-sabotage", "kind": "choose-sabotage-mission", "args": {"click": [400, 401], "view": "mission-selected", "selection": 1, "row": 2}},
+          {"id": "scope-menu", "kind": "confirm-sabotage", "args": {"key": "Return", "view": "scope", "selection": 1, "row": 0}},
+          {"id": "specific-target", "kind": "choose-specific-sabotage", "args": {"click": [410, 451], "view": "scope", "selection": 1, "row": 1}},
+          {"id": "target-menu", "kind": "confirm-specific-sabotage", "args": {"key": "Return", "view": "target", "selection": 1, "row": 0}},
+          {"id": "select-production", "kind": "choose-production-target", "args": {"click": [420, 372], "view": "target", "selection": 1, "row": 1}},
+          {"id": "hq-security-warning", "kind": "confirm-production-target", "args": {"key": "Return", "view": "security", "selection": 1, "row": 0}},
+          {"id": "select-proceed", "kind": "choose-proceed", "args": {"click": [430, 451], "view": "security", "selection": 1, "row": 1}},
+          {"id": "team-compromised", "kind": "attempt-activation", "args": {"key": "Return", "view": "compromised", "selection": 1}},
+          {"id": "resolved", "kind": "acknowledge-compromised", "args": {"key": "Return", "view": "map", "selection": 0}}
+        ],
+        "checkpoints": [
+          {"id": "mission-menu", "after_action": "mission-menu"},
+          {"id": "select-sabotage", "after_action": "select-sabotage"},
+          {"id": "scope-menu", "after_action": "scope-menu"},
+          {"id": "specific-target", "after_action": "specific-target"},
+          {"id": "target-menu", "after_action": "target-menu"},
+          {"id": "select-production", "after_action": "select-production"},
+          {"id": "hq-security-warning", "after_action": "hq-security-warning"},
+          {"id": "select-proceed", "after_action": "select-proceed"},
+          {"id": "team-compromised", "after_action": "team-compromised"},
+          {"id": "resolved", "after_action": "resolved"}
+        ]
+      }
+    }
+  ]
+}
