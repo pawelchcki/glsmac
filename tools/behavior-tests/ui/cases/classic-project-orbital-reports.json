@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "name": "Classic original Secret Project Reports and Satellite Survey",
+  "cases": [
+    {
+      "id": "classic-gaian-weather-paradigm-and-orbital-prerequisite",
+      "algorithm": "ui.classic_project_orbital_reports.v1",
+      "input": {
+        "executable": "terran.exe",
+        "prefix": "classic-gaian-planetfall-first-base-and-tour-close",
+        "steps": [
+          {"id": "headquarters", "view": "hq", "clicks": [[60, 540], [25, 376]]},
+          {"id": "empty-projects", "view": "projects", "stage": "empty", "clicks": [[280, 590]]},
+          {"id": "empty-project-click", "view": "projects", "stage": "empty", "clicks": [[240, 49]]},
+          {"id": "satellite-summary", "view": "satellite", "tab": "satellite-summary", "clicks": [[444, 733]]},
+          {"id": "orbital-attack-view", "view": "satellite", "tab": "orbital-attack-view", "clicks": [[656, 40]]},
+          {"id": "empty-faction-target", "view": "satellite", "tab": "orbital-attack-view", "clicks": [[104, 609]]},
+          {"id": "empty-satellite-target", "view": "satellite", "tab": "orbital-attack-view", "clicks": [[892, 609]]},
+          {"id": "satellite-summary-restored", "view": "satellite", "tab": "satellite-summary", "clicks": [[353, 40]]},
+          {"id": "map-before-production", "view": "map", "clicks": [[635, 521]]},
+          {"id": "city-tour", "view": "city-tour", "key": "Enter"},
+          {"id": "city-open", "view": "city", "clicks": [[475, 735]]},
+          {"id": "production-open", "view": "picker", "focus": 2, "clicks": [[181, 721]]},
+          {"id": "weather-focused", "view": "picker", "focus": 4, "clicks": [[783, 119]]},
+          {"id": "weather-confirmed", "view": "weather-city", "clicks": [[560, 515]]},
+          {"id": "map-project-started", "view": "map", "clicks": [[650, 523]]},
+          {"id": "weather-building", "view": "projects", "stage": "construction", "clicks": [[60, 540], [25, 376], [280, 590]]},
+          {"id": "weather-selected", "view": "projects", "stage": "selected", "clicks": [[300, 52]]},
+          {"id": "satellite-after-building", "view": "satellite", "tab": "satellite-summary", "clicks": [[444, 733]]},
+          {"id": "weather-report-restored", "view": "projects", "stage": "construction", "clicks": [[401, 733]]},
+          {"id": "map-restored", "view": "map", "clicks": [[635, 521]]}
+        ]
+      }
+    }
+  ]
+}

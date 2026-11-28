@@ -1336,6 +1336,15 @@ damage 9, they attack, remove the Scout and survive. The trace keeps all
 [Hive psi encounter contract](state_trace/ai-hive-psi-attack-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-psi-attack.json)
 
+The classic Secret Project and Satellite Survey trace records 20 checkpoints.
+Selecting The Weather Paradigm in the original city adds an Under Construction
+row. Selecting it exposes the description and original locator marker.
+Satellite Summary shows its unmet prerequisite. Orbital Attack opens a globe
+and two empty target panes. Returning preserves the project and clears the
+selected row. Completion and orbital attacks remain open.
+[Classic project and orbital reports contract](ui/classic-project-orbital-reports.md) ·
+[Original observations](ui/observations/smac-gog-classic-project-orbital-reports.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

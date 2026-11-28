@@ -98,7 +98,8 @@ jobs:
           test_ai_morgan_free_market_reference test_classic_base_operations
           test_classic_base_locator_preference test_classic_workshop_laser_production
           test_ai_facility_maintenance_reference test_classic_military_nexus
-          test_classic_workshop_laser_retire test_ai_hive_psi_attack_reference -v
+          test_classic_workshop_laser_retire test_ai_hive_psi_attack_reference
+          test_classic_project_orbital_reports -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v
