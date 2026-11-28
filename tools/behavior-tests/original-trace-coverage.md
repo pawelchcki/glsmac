@@ -307,6 +307,13 @@ client, and independently painted rectangles.
 [Workshop geometry contract](ui/design-workshop-geometry.md) ·
 [Original spatial observations](ui/observations/smacx-gog-2.0-design-workshop-geometry.json)
 
+The Workshop upgrade quote location trace measures sixteen painted elements
+at three checkpoints, including the shell, inset outline, panels, text,
+options, selected fill, and confirmation button. Down moves the highlight
+from Cancel to Confirm while the other measured bounds stay fixed.
+[Upgrade quote location contract](ui/workshop-upgrade-quote-locations.md) ·
+[Original spatial observations](ui/observations/smacx-gog-2.0-workshop-upgrade-quote-locations.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

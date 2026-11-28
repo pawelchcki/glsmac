@@ -1,0 +1,760 @@
+{
+  "captured_at": "2026-11-28T14:09:00.388001+00:00",
+  "observations": [
+    {
+      "case_sha256": "aaed50a60046daec1fe0bb303e4abcd68bee054ce58da52009fcc8c5c3c80e95",
+      "id": "workshop-upgrade-quote-locations",
+      "output": {
+        "checkpoints": [
+          {
+            "checkpoint": "request-upgrade",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    164,
+                    253,
+                    859,
+                    514
+                  ],
+                  "id": "dialog",
+                  "label": "OPERATIONS DIRECTOR",
+                  "measurement": "painted-composite-component",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    171,
+                    260,
+                    852,
+                    509
+                  ],
+                  "id": "dialog-outline",
+                  "label": "Dialog inset outline",
+                  "measurement": "painted-frame",
+                  "parent": "dialog",
+                  "role": "frame"
+                },
+                {
+                  "bounds": [
+                    177,
+                    266,
+                    846,
+                    290
+                  ],
+                  "id": "title-panel",
+                  "label": "Title panel",
+                  "measurement": "painted-frame",
+                  "parent": "dialog-outline",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    428,
+                    273,
+                    592,
+                    283
+                  ],
+                  "id": "caption",
+                  "label": "OPERATIONS DIRECTOR",
+                  "measurement": "glyph-pixels",
+                  "parent": "title-panel",
+                  "role": "caption"
+                },
+                {
+                  "bounds": [
+                    178,
+                    294,
+                    378,
+                    414
+                  ],
+                  "id": "portrait",
+                  "label": "Operations Director illustration",
+                  "measurement": "painted-frame",
+                  "parent": "dialog-outline",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    383,
+                    294,
+                    846,
+                    363
+                  ],
+                  "id": "message-panel",
+                  "label": "Upgrade message panel",
+                  "measurement": "painted-frame",
+                  "parent": "dialog-outline",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    390,
+                    300,
+                    841,
+                    315
+                  ],
+                  "id": "message-line-0",
+                  "label": "SHALL WE UPGRADE OUR SINGLE OBSOLETE LASER INFANTRY (2-1-1) UNIT TO",
+                  "measurement": "glyph-pixels",
+                  "parent": "message-panel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    389,
+                    320,
+                    846,
+                    335
+                  ],
+                  "id": "message-line-1",
+                  "label": "THE NEW LASER SQUAD (2-2-1) MODEL AT A COST OF 40 ENERGY CREDITS?",
+                  "measurement": "glyph-pixels",
+                  "parent": "message-panel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    390,
+                    340,
+                    493,
+                    355
+                  ],
+                  "id": "message-line-2",
+                  "label": "(114 AVAILABLE).",
+                  "measurement": "glyph-pixels",
+                  "parent": "message-panel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    183,
+                    427,
+                    838,
+                    447
+                  ],
+                  "id": "choice-0",
+                  "label": "Cancel upgrade",
+                  "measurement": "painted-control",
+                  "parent": "dialog-outline",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    187,
+                    431,
+                    347,
+                    445
+                  ],
+                  "id": "choice-0-label",
+                  "label": "Cancel upgrade",
+                  "measurement": "glyph-pixels",
+                  "parent": "choice-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    183,
+                    427,
+                    838,
+                    447
+                  ],
+                  "id": "choice-highlight",
+                  "label": "Cancel upgrade",
+                  "measurement": "painted-highlight",
+                  "parent": "choice-0",
+                  "role": "selection-highlight",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    183,
+                    449,
+                    838,
+                    469
+                  ],
+                  "id": "choice-1",
+                  "label": "Confirm upgrade",
+                  "measurement": "painted-control",
+                  "parent": "dialog-outline",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    186,
+                    453,
+                    479,
+                    468
+                  ],
+                  "id": "choice-1-label",
+                  "label": "Confirm upgrade",
+                  "measurement": "glyph-pixels",
+                  "parent": "choice-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    183,
+                    479,
+                    838,
+                    499
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "dialog-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    501,
+                    483,
+                    520,
+                    495
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "quote": {
+              "available_energy": 114,
+              "caption": "OPERATIONS DIRECTOR",
+              "cost_energy": 40,
+              "lines": [
+                "SHALL WE UPGRADE OUR SINGLE OBSOLETE LASER INFANTRY (2-1-1) UNIT TO",
+                "THE NEW LASER SQUAD (2-2-1) MODEL AT A COST OF 40 ENERGY CREDITS?",
+                "(114 AVAILABLE)."
+              ],
+              "screen": "upgrade-quote",
+              "selected": 0
+            }
+          },
+          {
+            "checkpoint": "reopen-quote",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    164,
+                    253,
+                    859,
+                    514
+                  ],
+                  "id": "dialog",
+                  "label": "OPERATIONS DIRECTOR",
+                  "measurement": "painted-composite-component",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    171,
+                    260,
+                    852,
+                    509
+                  ],
+                  "id": "dialog-outline",
+                  "label": "Dialog inset outline",
+                  "measurement": "painted-frame",
+                  "parent": "dialog",
+                  "role": "frame"
+                },
+                {
+                  "bounds": [
+                    177,
+                    266,
+                    846,
+                    290
+                  ],
+                  "id": "title-panel",
+                  "label": "Title panel",
+                  "measurement": "painted-frame",
+                  "parent": "dialog-outline",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    428,
+                    273,
+                    592,
+                    283
+                  ],
+                  "id": "caption",
+                  "label": "OPERATIONS DIRECTOR",
+                  "measurement": "glyph-pixels",
+                  "parent": "title-panel",
+                  "role": "caption"
+                },
+                {
+                  "bounds": [
+                    178,
+                    294,
+                    378,
+                    414
+                  ],
+                  "id": "portrait",
+                  "label": "Operations Director illustration",
+                  "measurement": "painted-frame",
+                  "parent": "dialog-outline",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    383,
+                    294,
+                    846,
+                    363
+                  ],
+                  "id": "message-panel",
+                  "label": "Upgrade message panel",
+                  "measurement": "painted-frame",
+                  "parent": "dialog-outline",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    390,
+                    300,
+                    841,
+                    315
+                  ],
+                  "id": "message-line-0",
+                  "label": "SHALL WE UPGRADE OUR SINGLE OBSOLETE LASER INFANTRY (2-1-1) UNIT TO",
+                  "measurement": "glyph-pixels",
+                  "parent": "message-panel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    389,
+                    320,
+                    846,
+                    335
+                  ],
+                  "id": "message-line-1",
+                  "label": "THE NEW LASER SQUAD (2-2-1) MODEL AT A COST OF 40 ENERGY CREDITS?",
+                  "measurement": "glyph-pixels",
+                  "parent": "message-panel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    390,
+                    340,
+                    493,
+                    355
+                  ],
+                  "id": "message-line-2",
+                  "label": "(114 AVAILABLE).",
+                  "measurement": "glyph-pixels",
+                  "parent": "message-panel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    183,
+                    427,
+                    838,
+                    447
+                  ],
+                  "id": "choice-0",
+                  "label": "Cancel upgrade",
+                  "measurement": "painted-control",
+                  "parent": "dialog-outline",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    187,
+                    431,
+                    347,
+                    445
+                  ],
+                  "id": "choice-0-label",
+                  "label": "Cancel upgrade",
+                  "measurement": "glyph-pixels",
+                  "parent": "choice-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    183,
+                    427,
+                    838,
+                    447
+                  ],
+                  "id": "choice-highlight",
+                  "label": "Cancel upgrade",
+                  "measurement": "painted-highlight",
+                  "parent": "choice-0",
+                  "role": "selection-highlight",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    183,
+                    449,
+                    838,
+                    469
+                  ],
+                  "id": "choice-1",
+                  "label": "Confirm upgrade",
+                  "measurement": "painted-control",
+                  "parent": "dialog-outline",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    186,
+                    453,
+                    479,
+                    468
+                  ],
+                  "id": "choice-1-label",
+                  "label": "Confirm upgrade",
+                  "measurement": "glyph-pixels",
+                  "parent": "choice-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    183,
+                    479,
+                    838,
+                    499
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "dialog-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    501,
+                    483,
+                    520,
+                    495
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "quote": {
+              "available_energy": 114,
+              "caption": "OPERATIONS DIRECTOR",
+              "cost_energy": 40,
+              "lines": [
+                "SHALL WE UPGRADE OUR SINGLE OBSOLETE LASER INFANTRY (2-1-1) UNIT TO",
+                "THE NEW LASER SQUAD (2-2-1) MODEL AT A COST OF 40 ENERGY CREDITS?",
+                "(114 AVAILABLE)."
+              ],
+              "screen": "upgrade-quote",
+              "selected": 0
+            }
+          },
+          {
+            "checkpoint": "highlight-confirm",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    164,
+                    253,
+                    859,
+                    514
+                  ],
+                  "id": "dialog",
+                  "label": "OPERATIONS DIRECTOR",
+                  "measurement": "painted-composite-component",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    171,
+                    260,
+                    852,
+                    509
+                  ],
+                  "id": "dialog-outline",
+                  "label": "Dialog inset outline",
+                  "measurement": "painted-frame",
+                  "parent": "dialog",
+                  "role": "frame"
+                },
+                {
+                  "bounds": [
+                    177,
+                    266,
+                    846,
+                    290
+                  ],
+                  "id": "title-panel",
+                  "label": "Title panel",
+                  "measurement": "painted-frame",
+                  "parent": "dialog-outline",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    428,
+                    273,
+                    592,
+                    283
+                  ],
+                  "id": "caption",
+                  "label": "OPERATIONS DIRECTOR",
+                  "measurement": "glyph-pixels",
+                  "parent": "title-panel",
+                  "role": "caption"
+                },
+                {
+                  "bounds": [
+                    178,
+                    294,
+                    378,
+                    414
+                  ],
+                  "id": "portrait",
+                  "label": "Operations Director illustration",
+                  "measurement": "painted-frame",
+                  "parent": "dialog-outline",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    383,
+                    294,
+                    846,
+                    363
+                  ],
+                  "id": "message-panel",
+                  "label": "Upgrade message panel",
+                  "measurement": "painted-frame",
+                  "parent": "dialog-outline",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    390,
+                    300,
+                    841,
+                    315
+                  ],
+                  "id": "message-line-0",
+                  "label": "SHALL WE UPGRADE OUR SINGLE OBSOLETE LASER INFANTRY (2-1-1) UNIT TO",
+                  "measurement": "glyph-pixels",
+                  "parent": "message-panel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    389,
+                    320,
+                    846,
+                    335
+                  ],
+                  "id": "message-line-1",
+                  "label": "THE NEW LASER SQUAD (2-2-1) MODEL AT A COST OF 40 ENERGY CREDITS?",
+                  "measurement": "glyph-pixels",
+                  "parent": "message-panel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    390,
+                    340,
+                    493,
+                    355
+                  ],
+                  "id": "message-line-2",
+                  "label": "(114 AVAILABLE).",
+                  "measurement": "glyph-pixels",
+                  "parent": "message-panel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    183,
+                    427,
+                    838,
+                    447
+                  ],
+                  "id": "choice-0",
+                  "label": "Cancel upgrade",
+                  "measurement": "painted-control",
+                  "parent": "dialog-outline",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    187,
+                    431,
+                    347,
+                    445
+                  ],
+                  "id": "choice-0-label",
+                  "label": "Cancel upgrade",
+                  "measurement": "glyph-pixels",
+                  "parent": "choice-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    183,
+                    449,
+                    838,
+                    469
+                  ],
+                  "id": "choice-1",
+                  "label": "Confirm upgrade",
+                  "measurement": "painted-control",
+                  "parent": "dialog-outline",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    186,
+                    453,
+                    479,
+                    468
+                  ],
+                  "id": "choice-1-label",
+                  "label": "Confirm upgrade",
+                  "measurement": "glyph-pixels",
+                  "parent": "choice-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    183,
+                    449,
+                    838,
+                    469
+                  ],
+                  "id": "choice-highlight",
+                  "label": "Confirm upgrade",
+                  "measurement": "painted-highlight",
+                  "parent": "choice-1",
+                  "role": "selection-highlight",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    183,
+                    479,
+                    838,
+                    499
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "dialog-outline",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    501,
+                    483,
+                    520,
+                    495
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "quote": {
+              "available_energy": 114,
+              "caption": "OPERATIONS DIRECTOR",
+              "cost_energy": 40,
+              "lines": [
+                "SHALL WE UPGRADE OUR SINGLE OBSOLETE LASER INFANTRY (2-1-1) UNIT TO",
+                "THE NEW LASER SQUAD (2-2-1) MODEL AT A COST OF 40 ENERGY CREDITS?",
+                "(114 AVAILABLE)."
+              ],
+              "screen": "upgrade-quote",
+              "selected": 1
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "6dcf7c4f9afee908affba33af50d0d341c3657bfa41981ecea455c1168ca3892",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.design_workshop_upgrade_locations.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "fixture": {
+      "additional_starting_technology": "Indust",
+      "difficulty": "Citizen",
+      "energy_bonus": 100,
+      "faction": "GAIANS",
+      "height": 80,
+      "mineral_store": "natural",
+      "reference_rng_seed": 1,
+      "starting_technology_override": {
+        "from": "Ecology",
+        "to": "Physic"
+      },
+      "terrain": "flat-arid",
+      "viewport": [
+        1024,
+        768
+      ],
+      "width": 40,
+      "year_limit": 2104
+    },
+    "gaian_source": {
+      "original_sha256": "6c25fe3492f83a9ac3a8da7c7e2ddc0a62134c46e244f8872e1e9067b2564cf2",
+      "overridden_sha256": "4d02241e4e0e75bd93bd14ad724d616c820769c6c0d52e5cc2bd3669cb6fc963",
+      "upgrade_fixture_sha256": "596125fee352d68e003e913c495e65c3213fd0ee6dadae793cc8cad1167da9cc"
+    },
+    "kind": "original-executable",
+    "map_sha256": "b561f828c7bb1108cb02732d2e9ffcfcc9e920f93e48356dcca7ec85e37c7628",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "fa3b93aa7e8083e47998843255f6fff28e82d48c2e876d0f8335bea0e98b0343",
+  "version": 1
+}
