@@ -589,6 +589,15 @@ leaves the original bilateral Truce.
 [Hive diplomacy location contract](ui/hive-diplomacy-locations.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-hive-diplomacy-locations.json)
 
+The lower-map picking trace records eight checkpoints in two original
+runs. A World Map click at (895, 650) centers the native camera on
+(19, 35). The same point in Detail Map leaves the camera fixed. A second
+World Map point produces target (25, 65) and shifts the painted base
+label and white frame. C restores the camera after each World Map click.
+The city and the other observed world entities retain their native tiles.
+[Lower map picking contract](state_trace/minimap-pick-locations.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-minimap-pick-locations.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
