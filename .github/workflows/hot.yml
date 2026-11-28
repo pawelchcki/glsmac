@@ -48,7 +48,9 @@ jobs:
         working-directory: tools/behavior-tests
         run: >-
           python3 -m unittest test_combat_original test_diplomacy_original
-          test_save_load_reference test_workshop_trace test_workshop_creation_trace -v
+          test_save_load_reference test_workshop_trace test_workshop_creation_trace
+          test_workshop_retirement_trace test_multiplayer_setup_reference
+          test_social_engineering_reference -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v

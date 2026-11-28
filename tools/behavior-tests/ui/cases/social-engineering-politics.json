@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "name": "Original Social Engineering Politics availability and commit",
+  "cases": [
+    {
+      "id": "funded-stock-gaian-police-state-locked",
+      "algorithm": "ui.social_engineering_politics.v1",
+      "input": {
+        "fixture": "first-city-gaian-citizen-flat40x80-seed1",
+        "profile": "stock-ecology",
+        "added_starting_energy": 100,
+        "actions": ["open", "choose-police-state", "cancel"]
+      }
+    },
+    {
+      "id": "funded-doctrine-loyalty-police-state-reset-cancel-confirm",
+      "algorithm": "ui.social_engineering_politics.v1",
+      "input": {
+        "fixture": "first-city-gaian-citizen-flat40x80-seed1",
+        "profile": "doctrine-loyalty",
+        "starting_technology_override": {"from": "Ecology", "to": "DocLoy"},
+        "added_starting_energy": 100,
+        "actions": [
+          "open", "choose-police-state", "reset", "choose-police-state", "cancel",
+          "open", "choose-police-state", "confirm", "open", "cancel"
+        ]
+      }
+    }
+  ]
+}

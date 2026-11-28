@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "name": "Original Design Workshop retirement cancellation and confirmation",
+  "cases": [
+    {
+      "id": "workshop-retire-unbuilt-laser-squad",
+      "algorithm": "ui.design_workshop_retirement_trace.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "reference_rng_seed": 1,
+          "starting_technology_override": {
+            "from": "Ecology",
+            "to": "Physic"
+          }
+        },
+        "actions": [
+          "open",
+          "apply-laser",
+          "request-retirement",
+          "accept-default-cancel",
+          "request-retirement-again",
+          "highlight-retire",
+          "confirm-retirement",
+          "done",
+          "reopen",
+          "escape"
+        ]
+      }
+    }
+  ]
+}
