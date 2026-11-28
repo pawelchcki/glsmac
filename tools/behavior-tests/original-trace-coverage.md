@@ -234,6 +234,16 @@ Spartan subtrace matches the earlier focused recording.
 [All-rival movement contract](state_trace/ai-rival-movement-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-rival-movement.json)
 
+
+The rival Former trace follows one declared Hive starting unit through
+seven original checkpoints and 26 native events. The AI arrives at (1,1),
+assigns Forest, and advances work through 2, 4 and 6. Completion clears
+its order and adds exactly the native Forest bit. Only the unit and
+Centauri Ecology are granted by the fixture. Actual assignment and work
+come from ordinary original AI turns.
+[AI Former Forest contract](state_trace/ai-rival-former-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-rival-former.json)
+
 The opening production trace adds one repeat-2 original scenario and three
 checkpoints. It changes only the Spartan starting mineral store from 5 to 25
 before recording. In the next round one new Spartan Scout Patrol appears at
@@ -932,7 +942,7 @@ and the unchanged observed world are captured alongside the sample result.
 | --- | --- | --- |
 | Launch, setup and first-city journey | Menu selection/navigation including separate classic Start Game, map size, difficulty, custom rules, faction identity and Planetfall geometry, custom dimensions, roster/faction identity, first base and one turn, opening backdrop samples, sampled pod landing and tutorial paths. [UI inventory](ui/README.md) · [Opening sequence](ui/opening-sequence-contract.md) · [Setup controls](state_trace/setup-controls/contract-v1.md) | Intro playback and skip, complete menu/option branch transitions, map/scenario/save selectors, min/max and rejected inputs, stock expansion and mixed rosters, preference side effects and launch/return paths. |
 | Map and exploration | Bounded distance routines, selected generated-world dimensions, road and full-movement fungus traces, first-city tile census, rendered anchors, three zoom levels, eastward pan, and viewport and minimap picking. [Helper contracts](contracts.md) · [Road network](ui/road-network-contract.md) · [Fungus entry](ui/reference-drafts/fungus-full-entry-contract.md) | Additional generation, topology, picking and scroll contexts, additional fog, reveal and shared visibility, altitude and coastlines, landmarks, pods and artifacts, pathfinding and wrapping, map/scenario editor and file round trips. |
-| Terrain, terraforming and ecology | Declared land yields and a subset of Former execution, menus and road interactions. [Economy contracts](economy/README.md) · [Former work](ui/former-work-contract.md) · [Terraform menu](ui/terraform-menu-work-contract.md) | Sea and advanced orders, work cooperation and automation, completion/cancellation, transport and network infrastructure, height and adjacent effects, ecological damage, random phenomena, sea level and native growth/encounters. |
+| Terrain, terraforming and ecology | Declared land yields and a subset of Former execution, AI Forest completion, menus and road interactions. [Economy contracts](economy/README.md) · [Former work](ui/former-work-contract.md) · [Terraform menu](ui/terraform-menu-work-contract.md) | Sea and advanced orders, work cooperation and automation, completion/cancellation, transport and network infrastructure, height and adjacent effects, ecological damage, random phenomena, sea level and native growth/encounters. |
 | Unit orders, travel and support | Selection, Hold/Skip/Wait/Sentry and scoped activation/movement, disbanding and recycling. [UI inventory](ui/README.md) · [Former movement](ui/former-movement-contract.md) · [Unit recycling](ui/unit-recycling-contract.md) | Order/context discovery across unit classes, durable automation, queued routes, stacking and zone restrictions, further naval and air travel, fuel exhaustion, further transport and cargo variants, healing, morale, support/home base, and probe operations. |
 | Combat and conquest | Original helper strength and morale outputs plus a player-initiated Scout encounter and a Hive-initiated attack cover odds, cancellation, promotion and casualties. [Candidate combat tests](../../docs/combat-lifecycle-coverage-validation.md) | Additional attack eligibility and odds, a wider range of conventional and psi encounters, bases, artillery, air/naval/stack fights, native life, retreat, capture and ownership transfer. |
 | Bases, citizens and production | Bounded founding, joining, rename, first-city HUD and citizen choice locations, starvation, startup stocks, switch loss, Choose Production focus, waiting-queue insert and delete, confirmed partial and full Hurry payments and actual Workshop unit births. [UI inventory](ui/README.md) · [Economy](economy/README.md) · [Startup production](ui/initial-production-controls-contract.md) | Multi-city navigation, growth and starvation across conditions, drones/talents/specialists, allocation and governors, remaining queue and Hurry branches, facility and Secret Project lifecycles, capture, relocation and loss. |
