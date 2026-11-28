@@ -1470,6 +1470,14 @@ wildlife spawning and audio remain open.
 [Original ecology bloom contract](state_trace/ecology-bloom-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ecology-bloom.json)
 
+The classic Scenario Editor movie selector records 19 checkpoints and all
+33 original titles across four scrolled views. It measures row and focus
+locations, scroll controls, OK and Cancel. Cancel returns to the editor map
+and reopening restores the initial highlight. Two installed movie selections
+reached a Wine error window. Video playback, frames, skip and audio remain open.
+[Classic movie selector contract](ui/classic-movie-selector.md) ·
+[Original observations](ui/observations/smac-gog-classic-movie-selector.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
