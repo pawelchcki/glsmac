@@ -80,7 +80,8 @@ jobs:
           test_original_main_audio test_ai_rival_former_reference test_probe_infiltration_reference
           test_base_window_widget_tree test_probe_drain_energy_reference test_workshop_obsolete
           test_first_city_governor_modes test_ai_city_growth_reference
-          test_probe_research_data_reference test_workshop_built_retirement -v
+          test_probe_research_data_reference test_workshop_built_retirement
+          test_ai_facility_production_reference -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v

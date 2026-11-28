@@ -1014,6 +1014,15 @@ project to Stockpile Energy. The waiting queue was empty throughout this case.
 [Built retirement contract](ui/design-workshop-built-retirement.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-design-workshop-built-retirement.json)
 
+An original University AI facility trace records six all-player checkpoints
+and 26 native events. University Base chooses Recycling Tanks with one
+mineral stored and accumulates to 13. It switches to Formers and retains
+those 13 minerals. The Recycling Tanks facility bit remains clear, and
+the University treasury is stable at each of the four observed queue
+changes. Four checkpoints match the independent rival Pod route.
+[AI facility production contract](state_trace/ai-facility-production-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-facility-production.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
