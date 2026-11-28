@@ -1551,6 +1551,14 @@ and effects on AI decisions remain open.
 [Classic faction personality and strategy contract](ui/classic-faction-personality-strategy.md) ·
 [Original observations](ui/observations/smac-gog-classic-faction-personality-strategy.json)
 
+The original affirmative Auto Design proposal adds ten checkpoints after
+the matched research and prompt. Yes opens Workshop on committed Recon
+Rover. The first Cancel presents committed Scout Rover and the second
+opens the pending research goals. Both centered previews quote 16. The
+city retains both two-turn offers and its Formers project after the route.
+[Original affirmative proposal contract](ui/design-workshop-auto-design-proposal-yes.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-auto-design-proposal-yes.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
