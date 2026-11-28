@@ -370,6 +370,17 @@ bounds and slider value stay fixed.
 [Audio/Visual Preferences contract](ui/audio-visual-locations.md) ·
 [Original spatial observations](ui/observations/smacx-gog-2.0-audio-visual-locations.json)
 
+The native Preferences tree trace reads every registered child of the
+original Preferences root at five checkpoints in two independent runs.
+The 35 entries include seven checkbox lists and eight nested scroll arrows.
+The observer records registry indices, verified parent links, local and
+viewport bounds, and inherited visibility. Escape hides the subtree while
+retaining its registrations. Each open checkpoint independently matches
+14 measured button rectangles to the translated native bounds. Paint
+order and occlusion remain open.
+[Preferences native widget tree contract](ui/preferences-widget-tree.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-preferences-widget-tree.json)
+
 The Save and Load location trace measures 90 painted element rectangles
 across five checkpoints in two independent original runs. It includes the
 file selector shell, visible file rows and selection, filename field,
@@ -408,7 +419,7 @@ the picker opens and closes.
 | Diplomacy, probes, council and endings | The Hive call covers rendered bargaining, refusal and bilateral truce from a known contact. Directed relationship helpers measure authored status and counter behavior. [All-player identity](state_trace/all-player-identity/contract-v1.md) · [State-trace scope](state_trace/README.md) | First-contact discovery, successful treaties and pacts, completed trade and map exchanges, other negotiations and coercion, probe mission/defense, council proposals/votes, conquest/diplomatic/economic/transcendence victories and loss/resignation/score. |
 | Save/load, settings, maps and scenarios | First-city Save, Cancel and same-process Load and painted selector geometry are recorded. One Audio/Visual preference edit covers Cancel and reopening. An earlier original-created save served as fixture transport for a bounded fresh-load check. [Saved-fixture scope](ui/reference-archives/unit-menu-context-saved-v26/README.md) | Ordinary and autosave round trips at multiple phases, overwrite and invalid saves, setup changes and persistent preferences, scenario rules and editor, map import/export, classic/expansion compatibility. |
 | Multiplayer | Bounded TCP/IP and Hotseat setup menu controls are recorded in the multiplayer scenario above. [Domain register](properties.json) | Same-machine turns, play-by-email and applicable network modes, role/lobby setup beyond those menus, simultaneous and sequential turn orders, cross-client state, chat, reconnect, save/reload and desynchronization recovery. |
-| Presentation and accessibility | Bounded menu text and ordering, selected HUD values, sampled backdrop/landing visuals. Separate original telemetry proves constructor, destructor and focus/modal writes in an intro-disabled prefix. No full semantic presentation case has been accepted. [Opening art](ui/opening-art-contract.md) · [Pod landing](ui/pod-landing-contract.md) · [Presentation capability record](state_trace/presentation-original-capability-v1.json) | Complete window/widget tree and lifetimes, focus/modal stack, pointer and keyboard, resize/scaling, tooltips, typography, animation frame pacing, video, sound/music request and playback/stop, and per-channel timing. Record audio requests and actual playback separately. |
+| Presentation and accessibility | Bounded menu text and ordering, selected HUD values, sampled backdrop/landing visuals. Separate original telemetry proves constructor, destructor and focus/modal writes in an intro-disabled prefix. A Preferences capture enumerates the local and viewport location of every registered native child under one root. [Opening art](ui/opening-art-contract.md) · [Pod landing](ui/pod-landing-contract.md) · [Presentation capability record](state_trace/presentation-original-capability-v1.json) | Complete window/widget tree and lifetimes, focus/modal stack, pointer and keyboard, resize/scaling, tooltips, typography, animation frame pacing, video, sound/music request and playback/stop, and per-channel timing. Record audio requests and actual playback separately. |
 | Installed data and customization | Declared edits to source labels, faction data, rules and production inputs, with corresponding observed changes. [Installed-data and UI scope](README.md) | Broader rule tables, alternate language/encoding, data precedence and invalid inputs, user scenarios/custom factions, prerequisites, and source-dependent presentation or side effects. |
 
 ## Capturing the remaining scenarios
