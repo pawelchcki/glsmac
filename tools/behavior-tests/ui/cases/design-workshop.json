@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "name": "Original Design Workshop stock-to-draft lifecycle",
+  "cases": [
+    {
+      "id": "workshop-stock-formers-to-scout",
+      "algorithm": "ui.design_workshop_trace.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "reference_rng_seed": 1
+        },
+        "actions": [
+          "open",
+          "select-stock-formers",
+          "open-weapon-picker",
+          "choose-hand-weapons",
+          "apply",
+          "cancel",
+          "reopen",
+          "escape"
+        ]
+      }
+    }
+  ]
+}

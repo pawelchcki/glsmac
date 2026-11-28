@@ -472,8 +472,12 @@ class OriginalOracle:
         return {key: bool(result)}
 
     def execute(self, algorithm, arguments, fixture=(), *, function=None,
-                dependencies=(), mutable=(), allow_argument_writes=False):
-        """Execute only pinned original function instructions with a fresh fixture."""
+                dependencies=(), mutable=(), allow_argument_writes=False, readback=()):
+        """Execute original instructions and optionally return declared fixture bytes.
+
+        With readback ranges, return (result, bytes for each range in order).
+        Without them, return the signed integer result.
+        """
         uc = self.unicorn
         regs = self.registers
         _name, entry, end = function or FUNCTIONS[algorithm]
@@ -482,6 +486,10 @@ class OriginalOracle:
         if any(not any(low <= start < end <= high for low, high in fixture_ranges)
                for start, end in mutable):
             raise ProbeError("mutable range must be fully initialized by its fixture")
+
+        if any(not any(low <= start < end <= high for low, high in fixture_ranges)
+               for start, end in readback):
+            raise ProbeError("readback range must be fully initialized by its fixture")
         if algorithm in (ALGORITHM, VECTOR_DISTANCE, RAW_VECTOR_DISTANCE):
             allowed_code += ((ABS, 0x00644F45),)
         instruction_limit = MAX_INSTRUCTIONS * (10 if algorithm == TECH_PREREQUISITE else 1)
@@ -581,6 +589,9 @@ class OriginalOracle:
         if any(emulator.reg_read(register) != value for register, value in preserved.items()):
             raise ProbeError("original execution changed a callee-preserved register")
         result = struct.unpack("<i", struct.pack("<I", emulator.reg_read(regs.UC_X86_REG_EAX)))[0]
+        if readback:
+            return result, tuple(bytes(emulator.mem_read(start, end - start))
+                                 for start, end in readback)
         return result
 
 
