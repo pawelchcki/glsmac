@@ -1475,9 +1475,18 @@ events. Both produce fungus at the same tile under the shared high-damage
 input. The declared clean-minerals setting 5 yields no wildlife, while 6
 creates a neutral Fungal Tower and then Mind Worms at `(20,62)`. The trace
 measures the shared warning, both interlude paths and final Xenofungus label.
-Neutral sprites, later movement and general thresholds remain open.
+Neutral sprites and general thresholds remain open.
 [Original ecology outbreak contract](state_trace/ecology-outbreak-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ecology-outbreak.json)
+
+The original neutral-turn follow-up records three new settled checkpoints
+and 36 native events after the matched outbreak. The Mind Worms move through
+`(20,62)`, `(21,61)` and `(22,60)`, spending three movement thirds per turn.
+The Fungal Tower stays on the bloom tile. The trace separates native planning
+from position writes and measures the year, selection and Xenofungus HUD.
+Other destinations, combat and audio remain open.
+[Original neutral-turn contract](state_trace/ecology-neutral-turn-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ecology-neutral-turn.json)
 
 The classic Scenario Editor movie selector records 19 checkpoints and all
 33 original titles across four scrolled views. It measures row and focus
