@@ -26,9 +26,10 @@ positions of visibly labelled picker cells. Pixel captures and original binaries
 stay outside the repository.
 
 Coverage includes this stock-to-draft and duplicate-Apply path at 1024 × 768.
-Creating a distinct prototype, renaming, retirement, obsolescence, upgrading,
-other components, component eligibility across tech levels, sound and preview
-animation are still open. The recording measures original behavior only.
+A separate [creation trace](design-workshop-creation.md) covers a distinct
+Laser Squad under a starting-technology override. Renaming, retirement,
+obsolescence, upgrading, other components, broader tech levels, sound and
+preview animation remain open. The recording measures original behavior only.
 
 ## Re-record
 
