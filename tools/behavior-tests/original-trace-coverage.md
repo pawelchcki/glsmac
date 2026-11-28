@@ -244,6 +244,16 @@ come from ordinary original AI turns.
 [AI Former Forest contract](state_trace/ai-rival-former-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-rival-former.json)
 
+
+The University growth trace records nine checkpoints and 26 native
+original events on the declared farm and resource map. Population rises
+from one to two, and the worked mask adds tile (14,8) while retaining the
+center and earlier worked tile. The original routine reads three nutrients
+and zero minerals or energy from the new tile. The city intake increases
+from five to eight, and its surplus rises from three to four.
+[AI city growth contract](state_trace/ai-city-growth-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-city-growth.json)
+
 The opening production trace adds one repeat-2 original scenario and three
 checkpoints. It changes only the Spartan starting mineral store from 5 to 25
 before recording. In the next round one new Spartan Scout Patrol appears at
@@ -985,6 +995,69 @@ off clears the highlight and retains the selected project. All observed
 minerals, waiting queue and other world fields stay fixed.
 [Governor modes contract](ui/first-city-governor-modes.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-first-city-governor-modes.json)
+
+The original Probe Team Procure Research Data trace records six checkpoints
+and three acknowledgment controls. Extraction increments the Hive's theft
+counter for Gaia. Acknowledging the report gives Gaia Doctrine: Loyalty
+and preserves Hive ownership. Acknowledging acquisition removes the Probe
+Team and sets the target base's `0x40` flag. All seven treasuries and the
+directed relationship status fields stay fixed. The case covers one
+successful extraction and resulting team loss.
+[Research data contract](state_trace/probe-research-data.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-probe-research-data.json)
+
+The original Workshop retirement trace records nine checkpoints including the
+Chief Engineer warning, its two choices and the resulting first-city display.
+Dismissing the warning preserves the built Laser Squad and its active project.
+Confirming disbands the squad, reclaims design slot 64 and switches its active
+project to Stockpile Energy. The waiting queue was empty throughout this case.
+[Built retirement contract](ui/design-workshop-built-retirement.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-built-retirement.json)
+
+An original University AI facility trace records six all-player checkpoints
+and 26 native events. University Base chooses Recycling Tanks with one
+mineral stored and accumulates to 13. It switches to Formers and retains
+those 13 minerals. The Recycling Tanks facility bit remains clear, and
+the University treasury is stable at each of the four observed queue
+changes. Four checkpoints match the independent rival Pod route.
+[AI facility production contract](state_trace/ai-facility-production-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-facility-production.json)
+
+The original Datalinks diagram trace records ten checkpoints and measures
+all 16 category controls, list rows, card links, connectors, scrollbar
+arrows and highlights in the exercised article view. Adaptive Doctrine's
+links open Advanced Military Algorithms and Polymorphic Software. Back
+restores Adaptive Doctrine from both links. The Polymorphic Software link
+scrolls to its entry and retains a highlighted branch. Manual scrolling
+leaves the current article and history fixed.
+[Datalinks cross-reference contract](ui/datalinks-crossrefs.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-datalinks-crossrefs.json)
+
+The original Workshop retirement with a populated queue records 21 checkpoints.
+Confirming removes the built and waiting Laser Squads, moves the active project
+to Stockpile Energy and preserves the two waiting projects in order. A direct
+click reopens the city in the same year and verifies both original rows. The
+trace covers all 20 queue cells, all six footer controls and the focused row.
+[Queued retirement contract](ui/design-workshop-queued-retirement.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-queued-retirement.json)
+
+Two original resignation routes record 12 checkpoints. Declining from the
+original default returns to the primary menu on the map. Confirming opens a
+Gaian score of 2 at MY2101 and closing that report opens the Planetary Archives
+with a 0% rating. The trace locates the menu, confirmation, score and Archives
+controls and measures the native modal flag. The guarded world is stable.
+[Resignation and score contract](ui/resign-locations.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-resign-locations.json)
+
+A separate University AI facility trace follows an ordinary original turn
+from a declared near-complete Recycling Tanks project. It records five
+all-player checkpoints and nine native events. University Base at `(12,8)`
+adds three minerals to the staged 35, spends 36, installs Recycling Tanks and
+selects Colony Pod with two minerals remaining. Nutrient, mineral and energy
+intake each increase by one. The natural opening and staged mineral write
+are measured separately.
+[AI facility completion contract](state_trace/ai-facility-completion-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-facility-completion.json)
 
 ## Other gameplay and presentation domains
 

@@ -1,0 +1,2925 @@
+{
+  "captured_at": "2026-11-28T18:06:53.583497+00:00",
+  "observations": [
+    {
+      "case_sha256": "58cb8535b3a31ab0b9ac7f6a2b7e7b592ed70876d2c95702ae7c1e9c6d2ba440",
+      "id": "resign-default-decline",
+      "output": {
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "id": "map-ready",
+            "input": null,
+            "native": {
+              "alive_mask": 255,
+              "human_mask": 2,
+              "modal_flag": 0,
+              "turn": 1
+            },
+            "paint": {
+              "child": null,
+              "headers": [],
+              "menu_bounds": null,
+              "menu_control": [
+                11,
+                531,
+                117,
+                545
+              ]
+            }
+          },
+          {
+            "id": "game-menu",
+            "input": [
+              60,
+              540
+            ],
+            "native": {
+              "alive_mask": 255,
+              "human_mask": 2,
+              "modal_flag": 0,
+              "turn": 1
+            },
+            "paint": {
+              "child": null,
+              "headers": [
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    349,
+                    133,
+                    366
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    352,
+                    50,
+                    364
+                  ],
+                  "index": 0,
+                  "label": "GAME"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    367,
+                    133,
+                    384
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    370,
+                    28,
+                    383
+                  ],
+                  "index": 1,
+                  "label": "HQ"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    385,
+                    133,
+                    402
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    388,
+                    79,
+                    400
+                  ],
+                  "index": 2,
+                  "label": "NETWORK"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    403,
+                    133,
+                    420
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    406,
+                    39,
+                    418
+                  ],
+                  "index": 3,
+                  "label": "MAP"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    421,
+                    133,
+                    438
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    424,
+                    60,
+                    436
+                  ],
+                  "index": 4,
+                  "label": "ACTION"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    439,
+                    133,
+                    456
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    442,
+                    97,
+                    454
+                  ],
+                  "index": 5,
+                  "label": "TERRAFORM"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    457,
+                    133,
+                    474
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    460,
+                    82,
+                    472
+                  ],
+                  "index": 6,
+                  "label": "SCENARIO"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    475,
+                    133,
+                    492
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    478,
+                    76,
+                    490
+                  ],
+                  "index": 7,
+                  "label": "EDIT MAP"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    493,
+                    133,
+                    510
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    496,
+                    45,
+                    508
+                  ],
+                  "index": 8,
+                  "label": "HELP"
+                }
+              ],
+              "menu_bounds": [
+                5,
+                346,
+                133,
+                510
+              ],
+              "menu_control": [
+                0,
+                521,
+                130,
+                545
+              ]
+            }
+          },
+          {
+            "id": "game-cascade",
+            "input": [
+              25,
+              358
+            ],
+            "native": {
+              "alive_mask": 255,
+              "human_mask": 2,
+              "modal_flag": 1,
+              "turn": 1
+            },
+            "paint": {
+              "child": {
+                "bounds": [
+                  140,
+                  362,
+                  421,
+                  662
+                ],
+                "parent_index": 0,
+                "rows": [
+                  {
+                    "bounds": [
+                      140,
+                      362,
+                      421,
+                      382
+                    ],
+                    "glyph_bounds": [
+                      152,
+                      366,
+                      407,
+                      381
+                    ],
+                    "index": 0,
+                    "label": "SWITCH TO SIMPLE MENUS",
+                    "right_glyph_bounds": [
+                      386,
+                      366,
+                      407,
+                      378
+                    ],
+                    "tone": "light"
+                  },
+                  {
+                    "bounds": [
+                      140,
+                      382,
+                      421,
+                      402
+                    ],
+                    "glyph_bounds": null,
+                    "index": 1,
+                    "right_glyph_bounds": null,
+                    "separator": true
+                  },
+                  {
+                    "bounds": [
+                      140,
+                      402,
+                      421,
+                      422
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      406,
+                      408,
+                      419
+                    ],
+                    "index": 2,
+                    "label": "PREFERENCES...",
+                    "right_glyph_bounds": [
+                      368,
+                      406,
+                      408,
+                      418
+                    ],
+                    "tone": "light"
+                  },
+                  {
+                    "bounds": [
+                      140,
+                      422,
+                      421,
+                      442
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      426,
+                      408,
+                      441
+                    ],
+                    "index": 3,
+                    "label": "WARNING PREFERENCES...",
+                    "right_glyph_bounds": [
+                      365,
+                      426,
+                      408,
+                      438
+                    ],
+                    "tone": "light"
+                  },
+                  {
+                    "bounds": [
+                      140,
+                      442,
+                      421,
+                      462
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      446,
+                      408,
+                      459
+                    ],
+                    "index": 4,
+                    "label": "ADVANCED PREFERENCES...",
+                    "right_glyph_bounds": [
+                      367,
+                      446,
+                      408,
+                      458
+                    ],
+                    "tone": "light"
+                  },
+                  {
+                    "bounds": [
+                      140,
+                      462,
+                      421,
+                      482
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      466,
+                      409,
+                      479
+                    ],
+                    "index": 5,
+                    "label": "AUTOMATION PREFERENCES...",
+                    "right_glyph_bounds": [
+                      368,
+                      466,
+                      409,
+                      478
+                    ],
+                    "tone": "light"
+                  },
+                  {
+                    "bounds": [
+                      140,
+                      482,
+                      421,
+                      502
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      486,
+                      407,
+                      499
+                    ],
+                    "index": 6,
+                    "label": "AUDIO/VISUAL PREFERENCES...",
+                    "right_glyph_bounds": [
+                      373,
+                      486,
+                      407,
+                      498
+                    ],
+                    "tone": "light"
+                  },
+                  {
+                    "bounds": [
+                      140,
+                      502,
+                      421,
+                      522
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      506,
+                      408,
+                      521
+                    ],
+                    "index": 7,
+                    "label": "MAP DISPLAY PREFERENCES...",
+                    "right_glyph_bounds": [
+                      366,
+                      506,
+                      408,
+                      518
+                    ],
+                    "tone": "light"
+                  },
+                  {
+                    "bounds": [
+                      140,
+                      522,
+                      421,
+                      542
+                    ],
+                    "glyph_bounds": null,
+                    "index": 8,
+                    "right_glyph_bounds": null,
+                    "separator": true
+                  },
+                  {
+                    "bounds": [
+                      140,
+                      542,
+                      421,
+                      562
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      546,
+                      408,
+                      559
+                    ],
+                    "index": 9,
+                    "label": "SAVE GAME...",
+                    "right_glyph_bounds": [
+                      368,
+                      546,
+                      408,
+                      558
+                    ],
+                    "tone": "light"
+                  },
+                  {
+                    "bounds": [
+                      140,
+                      562,
+                      421,
+                      582
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      566,
+                      409,
+                      579
+                    ],
+                    "index": 10,
+                    "label": "LOAD GAME...",
+                    "right_glyph_bounds": [
+                      370,
+                      566,
+                      409,
+                      578
+                    ],
+                    "tone": "light"
+                  },
+                  {
+                    "bounds": [
+                      140,
+                      582,
+                      421,
+                      602
+                    ],
+                    "glyph_bounds": null,
+                    "index": 11,
+                    "right_glyph_bounds": null,
+                    "separator": true
+                  },
+                  {
+                    "bounds": [
+                      140,
+                      602,
+                      421,
+                      622
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      606,
+                      407,
+                      621
+                    ],
+                    "index": 12,
+                    "label": "RESIGN",
+                    "right_glyph_bounds": [
+                      359,
+                      606,
+                      407,
+                      619
+                    ],
+                    "tone": "light"
+                  },
+                  {
+                    "bounds": [
+                      140,
+                      622,
+                      421,
+                      642
+                    ],
+                    "glyph_bounds": [
+                      152,
+                      626,
+                      406,
+                      639
+                    ],
+                    "index": 13,
+                    "label": "START NEW GAME",
+                    "right_glyph_bounds": [
+                      326,
+                      626,
+                      406,
+                      639
+                    ],
+                    "tone": "light"
+                  },
+                  {
+                    "bounds": [
+                      140,
+                      642,
+                      421,
+                      662
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      646,
+                      408,
+                      659
+                    ],
+                    "index": 14,
+                    "label": "QUIT",
+                    "right_glyph_bounds": [
+                      367,
+                      646,
+                      408,
+                      659
+                    ],
+                    "tone": "light"
+                  }
+                ]
+              },
+              "headers": [
+                {
+                  "active": true,
+                  "bounds": [
+                    5,
+                    349,
+                    133,
+                    367
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    352,
+                    50,
+                    364
+                  ],
+                  "index": 0,
+                  "label": "GAME"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    367,
+                    133,
+                    384
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    370,
+                    28,
+                    383
+                  ],
+                  "index": 1,
+                  "label": "HQ"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    385,
+                    133,
+                    402
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    388,
+                    79,
+                    400
+                  ],
+                  "index": 2,
+                  "label": "NETWORK"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    403,
+                    133,
+                    420
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    406,
+                    39,
+                    418
+                  ],
+                  "index": 3,
+                  "label": "MAP"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    421,
+                    133,
+                    438
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    424,
+                    60,
+                    436
+                  ],
+                  "index": 4,
+                  "label": "ACTION"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    439,
+                    133,
+                    456
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    442,
+                    97,
+                    454
+                  ],
+                  "index": 5,
+                  "label": "TERRAFORM"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    457,
+                    133,
+                    474
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    460,
+                    82,
+                    472
+                  ],
+                  "index": 6,
+                  "label": "SCENARIO"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    475,
+                    133,
+                    492
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    478,
+                    76,
+                    490
+                  ],
+                  "index": 7,
+                  "label": "EDIT MAP"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    493,
+                    133,
+                    510
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    496,
+                    45,
+                    508
+                  ],
+                  "index": 8,
+                  "label": "HELP"
+                }
+              ],
+              "menu_bounds": [
+                5,
+                346,
+                133,
+                510
+              ],
+              "menu_control": [
+                11,
+                531,
+                117,
+                545
+              ]
+            }
+          },
+          {
+            "id": "confirm-default",
+            "input": [
+              280,
+              611
+            ],
+            "native": {
+              "alive_mask": 255,
+              "human_mask": 2,
+              "modal_flag": 1,
+              "turn": 1
+            },
+            "paint": {
+              "choices": [
+                {
+                  "bounds": [
+                    272,
+                    320,
+                    749,
+                    340
+                  ],
+                  "glyph_bounds": [
+                    276,
+                    324,
+                    486,
+                    338
+                  ],
+                  "label": "SORRY, I'M AFRAID I CAN'T DO THAT.",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    272,
+                    342,
+                    749,
+                    362
+                  ],
+                  "glyph_bounds": [
+                    275,
+                    346,
+                    483,
+                    360
+                  ],
+                  "label": "YES, OPEN THE POD BAY DOORS!",
+                  "selected": false
+                }
+              ],
+              "frame_bounds": [
+                266,
+                259,
+                757,
+                366
+              ],
+              "ok": {
+                "bounds": [
+                  272,
+                  372,
+                  749,
+                  392
+                ],
+                "glyph_bounds": [
+                  501,
+                  376,
+                  520,
+                  388
+                ],
+                "label": "OK"
+              },
+              "prompt": {
+                "bounds": [
+                  272,
+                  293,
+                  436,
+                  308
+                ],
+                "label": "ARE YOU READY TO RETIRE?"
+              },
+              "title": {
+                "bounds": [
+                  406,
+                  266,
+                  612,
+                  276
+                ],
+                "label": "SID MEIER'S ALPHA CENTAURI"
+              }
+            }
+          },
+          {
+            "id": "declined",
+            "input": "Return",
+            "native": {
+              "alive_mask": 255,
+              "human_mask": 2,
+              "modal_flag": 0,
+              "turn": 1
+            },
+            "paint": {
+              "child": null,
+              "headers": [
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    349,
+                    133,
+                    366
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    352,
+                    50,
+                    364
+                  ],
+                  "index": 0,
+                  "label": "GAME"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    367,
+                    133,
+                    384
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    370,
+                    28,
+                    383
+                  ],
+                  "index": 1,
+                  "label": "HQ"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    385,
+                    133,
+                    402
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    388,
+                    79,
+                    400
+                  ],
+                  "index": 2,
+                  "label": "NETWORK"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    403,
+                    133,
+                    420
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    406,
+                    39,
+                    418
+                  ],
+                  "index": 3,
+                  "label": "MAP"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    421,
+                    133,
+                    438
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    424,
+                    60,
+                    436
+                  ],
+                  "index": 4,
+                  "label": "ACTION"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    439,
+                    133,
+                    456
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    442,
+                    97,
+                    454
+                  ],
+                  "index": 5,
+                  "label": "TERRAFORM"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    457,
+                    133,
+                    474
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    460,
+                    82,
+                    472
+                  ],
+                  "index": 6,
+                  "label": "SCENARIO"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    475,
+                    133,
+                    492
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    478,
+                    76,
+                    490
+                  ],
+                  "index": 7,
+                  "label": "EDIT MAP"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    493,
+                    133,
+                    510
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    496,
+                    45,
+                    508
+                  ],
+                  "index": 8,
+                  "label": "HELP"
+                }
+              ],
+              "menu_bounds": [
+                5,
+                346,
+                133,
+                510
+              ],
+              "menu_control": [
+                11,
+                531,
+                117,
+                545
+              ]
+            }
+          }
+        ],
+        "world": {
+          "bases": [
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 1,
+              "population": 1,
+              "project_id": 1,
+              "raw_minerals": 9,
+              "raw_nutrients": 0,
+              "runtime_id": 0,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 2,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 1,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 3,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 2,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 4,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 3,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 5,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 4,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 6,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 5,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 7,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 6,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 14,
+              "y": 60
+            }
+          ],
+          "map": {
+            "height": 80,
+            "width": 40
+          },
+          "players": [
+            {
+              "alive": true,
+              "faction_filename": "GAIANS",
+              "id": 1,
+              "identity": {
+                "adjective": "Gaian",
+                "formal_name": "Gaia's Stepdaughters",
+                "leader_description": "beautiful",
+                "leader_name": "Deirdre",
+                "leader_title": "Lady",
+                "noun": "Gaians"
+              },
+              "is_human": true,
+              "owned_tech_ids": [
+                6
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "HIVE",
+              "id": 2,
+              "identity": {
+                "adjective": "Hive",
+                "formal_name": "Human Hive",
+                "leader_description": "ruthless",
+                "leader_name": "Yang",
+                "leader_title": "Chairman",
+                "noun": "Hive"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                43
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "UNIV",
+              "id": 3,
+              "identity": {
+                "adjective": "University",
+                "formal_name": "University of Planet",
+                "leader_description": "brilliant",
+                "leader_name": "Zakharov",
+                "leader_title": "Provost",
+                "noun": "University"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                2
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "MORGAN",
+              "id": 4,
+              "identity": {
+                "adjective": "Morganic",
+                "formal_name": "Morgan Industries",
+                "leader_description": "shrewd",
+                "leader_name": "Morgan",
+                "leader_title": "CEO",
+                "noun": "Morganites"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                1
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "SPARTANS",
+              "id": 5,
+              "identity": {
+                "adjective": "Spartan",
+                "formal_name": "Spartan Federation",
+                "leader_description": "vigilant",
+                "leader_name": "Santiago",
+                "leader_title": "Colonel",
+                "noun": "Spartans"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                5
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "BELIEVE",
+              "id": 6,
+              "identity": {
+                "adjective": "Believing",
+                "formal_name": "The Lord's Believers",
+                "leader_description": "pious",
+                "leader_name": "Miriam",
+                "leader_title": "Sister",
+                "noun": "Believers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                4
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "PEACE",
+              "id": 7,
+              "identity": {
+                "adjective": "Peacekeeper",
+                "formal_name": "Peacekeeping Forces",
+                "leader_description": "humane",
+                "leader_name": "Lal",
+                "leader_title": "Brother",
+                "noun": "Peacekeepers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                0
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            }
+          ],
+          "turn": 1,
+          "units": [
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 1,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 0,
+              "work": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 2,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 1,
+              "work": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 3,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 2,
+              "work": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 4,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 3,
+              "work": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 5,
+              "prototype_id": 320,
+              "prototype_name": "Scout Rover",
+              "runtime_id": 4,
+              "work": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 6,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 5,
+              "work": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 7,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 6,
+              "work": 0,
+              "x": 14,
+              "y": 60
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_sha256": "0f79a0f8fef31e32e8e6c0c398e7199c6676b95654bb3a2b22d115404a61b6c1",
+      "id": "resign-confirm-and-archives",
+      "output": {
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "id": "map-ready",
+            "input": null,
+            "native": {
+              "alive_mask": 255,
+              "human_mask": 2,
+              "modal_flag": 0,
+              "turn": 1
+            },
+            "paint": {
+              "child": null,
+              "headers": [],
+              "menu_bounds": null,
+              "menu_control": [
+                11,
+                531,
+                117,
+                545
+              ]
+            }
+          },
+          {
+            "id": "game-menu",
+            "input": [
+              60,
+              540
+            ],
+            "native": {
+              "alive_mask": 255,
+              "human_mask": 2,
+              "modal_flag": 0,
+              "turn": 1
+            },
+            "paint": {
+              "child": null,
+              "headers": [
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    349,
+                    133,
+                    366
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    352,
+                    50,
+                    364
+                  ],
+                  "index": 0,
+                  "label": "GAME"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    367,
+                    133,
+                    384
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    370,
+                    28,
+                    383
+                  ],
+                  "index": 1,
+                  "label": "HQ"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    385,
+                    133,
+                    402
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    388,
+                    79,
+                    400
+                  ],
+                  "index": 2,
+                  "label": "NETWORK"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    403,
+                    133,
+                    420
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    406,
+                    39,
+                    418
+                  ],
+                  "index": 3,
+                  "label": "MAP"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    421,
+                    133,
+                    438
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    424,
+                    60,
+                    436
+                  ],
+                  "index": 4,
+                  "label": "ACTION"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    439,
+                    133,
+                    456
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    442,
+                    97,
+                    454
+                  ],
+                  "index": 5,
+                  "label": "TERRAFORM"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    457,
+                    133,
+                    474
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    460,
+                    82,
+                    472
+                  ],
+                  "index": 6,
+                  "label": "SCENARIO"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    475,
+                    133,
+                    492
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    478,
+                    76,
+                    490
+                  ],
+                  "index": 7,
+                  "label": "EDIT MAP"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    493,
+                    133,
+                    510
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    496,
+                    45,
+                    508
+                  ],
+                  "index": 8,
+                  "label": "HELP"
+                }
+              ],
+              "menu_bounds": [
+                5,
+                346,
+                133,
+                510
+              ],
+              "menu_control": [
+                0,
+                521,
+                130,
+                545
+              ]
+            }
+          },
+          {
+            "id": "game-cascade",
+            "input": [
+              25,
+              358
+            ],
+            "native": {
+              "alive_mask": 255,
+              "human_mask": 2,
+              "modal_flag": 1,
+              "turn": 1
+            },
+            "paint": {
+              "child": {
+                "bounds": [
+                  140,
+                  362,
+                  421,
+                  662
+                ],
+                "parent_index": 0,
+                "rows": [
+                  {
+                    "bounds": [
+                      140,
+                      362,
+                      421,
+                      382
+                    ],
+                    "glyph_bounds": [
+                      152,
+                      366,
+                      407,
+                      381
+                    ],
+                    "index": 0,
+                    "label": "SWITCH TO SIMPLE MENUS",
+                    "right_glyph_bounds": [
+                      386,
+                      366,
+                      407,
+                      378
+                    ],
+                    "tone": "light"
+                  },
+                  {
+                    "bounds": [
+                      140,
+                      382,
+                      421,
+                      402
+                    ],
+                    "glyph_bounds": null,
+                    "index": 1,
+                    "right_glyph_bounds": null,
+                    "separator": true
+                  },
+                  {
+                    "bounds": [
+                      140,
+                      402,
+                      421,
+                      422
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      406,
+                      408,
+                      419
+                    ],
+                    "index": 2,
+                    "label": "PREFERENCES...",
+                    "right_glyph_bounds": [
+                      368,
+                      406,
+                      408,
+                      418
+                    ],
+                    "tone": "light"
+                  },
+                  {
+                    "bounds": [
+                      140,
+                      422,
+                      421,
+                      442
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      426,
+                      408,
+                      441
+                    ],
+                    "index": 3,
+                    "label": "WARNING PREFERENCES...",
+                    "right_glyph_bounds": [
+                      365,
+                      426,
+                      408,
+                      438
+                    ],
+                    "tone": "light"
+                  },
+                  {
+                    "bounds": [
+                      140,
+                      442,
+                      421,
+                      462
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      446,
+                      408,
+                      459
+                    ],
+                    "index": 4,
+                    "label": "ADVANCED PREFERENCES...",
+                    "right_glyph_bounds": [
+                      367,
+                      446,
+                      408,
+                      458
+                    ],
+                    "tone": "light"
+                  },
+                  {
+                    "bounds": [
+                      140,
+                      462,
+                      421,
+                      482
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      466,
+                      409,
+                      479
+                    ],
+                    "index": 5,
+                    "label": "AUTOMATION PREFERENCES...",
+                    "right_glyph_bounds": [
+                      368,
+                      466,
+                      409,
+                      478
+                    ],
+                    "tone": "light"
+                  },
+                  {
+                    "bounds": [
+                      140,
+                      482,
+                      421,
+                      502
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      486,
+                      407,
+                      499
+                    ],
+                    "index": 6,
+                    "label": "AUDIO/VISUAL PREFERENCES...",
+                    "right_glyph_bounds": [
+                      373,
+                      486,
+                      407,
+                      498
+                    ],
+                    "tone": "light"
+                  },
+                  {
+                    "bounds": [
+                      140,
+                      502,
+                      421,
+                      522
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      506,
+                      408,
+                      521
+                    ],
+                    "index": 7,
+                    "label": "MAP DISPLAY PREFERENCES...",
+                    "right_glyph_bounds": [
+                      366,
+                      506,
+                      408,
+                      518
+                    ],
+                    "tone": "light"
+                  },
+                  {
+                    "bounds": [
+                      140,
+                      522,
+                      421,
+                      542
+                    ],
+                    "glyph_bounds": null,
+                    "index": 8,
+                    "right_glyph_bounds": null,
+                    "separator": true
+                  },
+                  {
+                    "bounds": [
+                      140,
+                      542,
+                      421,
+                      562
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      546,
+                      408,
+                      559
+                    ],
+                    "index": 9,
+                    "label": "SAVE GAME...",
+                    "right_glyph_bounds": [
+                      368,
+                      546,
+                      408,
+                      558
+                    ],
+                    "tone": "light"
+                  },
+                  {
+                    "bounds": [
+                      140,
+                      562,
+                      421,
+                      582
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      566,
+                      409,
+                      579
+                    ],
+                    "index": 10,
+                    "label": "LOAD GAME...",
+                    "right_glyph_bounds": [
+                      370,
+                      566,
+                      409,
+                      578
+                    ],
+                    "tone": "light"
+                  },
+                  {
+                    "bounds": [
+                      140,
+                      582,
+                      421,
+                      602
+                    ],
+                    "glyph_bounds": null,
+                    "index": 11,
+                    "right_glyph_bounds": null,
+                    "separator": true
+                  },
+                  {
+                    "bounds": [
+                      140,
+                      602,
+                      421,
+                      622
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      606,
+                      407,
+                      621
+                    ],
+                    "index": 12,
+                    "label": "RESIGN",
+                    "right_glyph_bounds": [
+                      359,
+                      606,
+                      407,
+                      619
+                    ],
+                    "tone": "light"
+                  },
+                  {
+                    "bounds": [
+                      140,
+                      622,
+                      421,
+                      642
+                    ],
+                    "glyph_bounds": [
+                      152,
+                      626,
+                      406,
+                      639
+                    ],
+                    "index": 13,
+                    "label": "START NEW GAME",
+                    "right_glyph_bounds": [
+                      326,
+                      626,
+                      406,
+                      639
+                    ],
+                    "tone": "light"
+                  },
+                  {
+                    "bounds": [
+                      140,
+                      642,
+                      421,
+                      662
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      646,
+                      408,
+                      659
+                    ],
+                    "index": 14,
+                    "label": "QUIT",
+                    "right_glyph_bounds": [
+                      367,
+                      646,
+                      408,
+                      659
+                    ],
+                    "tone": "light"
+                  }
+                ]
+              },
+              "headers": [
+                {
+                  "active": true,
+                  "bounds": [
+                    5,
+                    349,
+                    133,
+                    367
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    352,
+                    50,
+                    364
+                  ],
+                  "index": 0,
+                  "label": "GAME"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    367,
+                    133,
+                    384
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    370,
+                    28,
+                    383
+                  ],
+                  "index": 1,
+                  "label": "HQ"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    385,
+                    133,
+                    402
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    388,
+                    79,
+                    400
+                  ],
+                  "index": 2,
+                  "label": "NETWORK"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    403,
+                    133,
+                    420
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    406,
+                    39,
+                    418
+                  ],
+                  "index": 3,
+                  "label": "MAP"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    421,
+                    133,
+                    438
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    424,
+                    60,
+                    436
+                  ],
+                  "index": 4,
+                  "label": "ACTION"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    439,
+                    133,
+                    456
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    442,
+                    97,
+                    454
+                  ],
+                  "index": 5,
+                  "label": "TERRAFORM"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    457,
+                    133,
+                    474
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    460,
+                    82,
+                    472
+                  ],
+                  "index": 6,
+                  "label": "SCENARIO"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    475,
+                    133,
+                    492
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    478,
+                    76,
+                    490
+                  ],
+                  "index": 7,
+                  "label": "EDIT MAP"
+                },
+                {
+                  "active": false,
+                  "bounds": [
+                    5,
+                    493,
+                    133,
+                    510
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    496,
+                    45,
+                    508
+                  ],
+                  "index": 8,
+                  "label": "HELP"
+                }
+              ],
+              "menu_bounds": [
+                5,
+                346,
+                133,
+                510
+              ],
+              "menu_control": [
+                11,
+                531,
+                117,
+                545
+              ]
+            }
+          },
+          {
+            "id": "confirm-default",
+            "input": [
+              280,
+              611
+            ],
+            "native": {
+              "alive_mask": 255,
+              "human_mask": 2,
+              "modal_flag": 1,
+              "turn": 1
+            },
+            "paint": {
+              "choices": [
+                {
+                  "bounds": [
+                    272,
+                    320,
+                    749,
+                    340
+                  ],
+                  "glyph_bounds": [
+                    276,
+                    324,
+                    486,
+                    338
+                  ],
+                  "label": "SORRY, I'M AFRAID I CAN'T DO THAT.",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    272,
+                    342,
+                    749,
+                    362
+                  ],
+                  "glyph_bounds": [
+                    275,
+                    346,
+                    483,
+                    360
+                  ],
+                  "label": "YES, OPEN THE POD BAY DOORS!",
+                  "selected": false
+                }
+              ],
+              "frame_bounds": [
+                266,
+                259,
+                757,
+                366
+              ],
+              "ok": {
+                "bounds": [
+                  272,
+                  372,
+                  749,
+                  392
+                ],
+                "glyph_bounds": [
+                  501,
+                  376,
+                  520,
+                  388
+                ],
+                "label": "OK"
+              },
+              "prompt": {
+                "bounds": [
+                  272,
+                  293,
+                  436,
+                  308
+                ],
+                "label": "ARE YOU READY TO RETIRE?"
+              },
+              "title": {
+                "bounds": [
+                  406,
+                  266,
+                  612,
+                  276
+                ],
+                "label": "SID MEIER'S ALPHA CENTAURI"
+              }
+            }
+          },
+          {
+            "id": "confirm-yes",
+            "input": [
+              500,
+              352
+            ],
+            "native": {
+              "alive_mask": 255,
+              "human_mask": 2,
+              "modal_flag": 1,
+              "turn": 1
+            },
+            "paint": {
+              "choices": [
+                {
+                  "bounds": [
+                    272,
+                    320,
+                    749,
+                    340
+                  ],
+                  "glyph_bounds": [
+                    276,
+                    324,
+                    486,
+                    338
+                  ],
+                  "label": "SORRY, I'M AFRAID I CAN'T DO THAT.",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    272,
+                    342,
+                    749,
+                    362
+                  ],
+                  "glyph_bounds": [
+                    275,
+                    346,
+                    483,
+                    360
+                  ],
+                  "label": "YES, OPEN THE POD BAY DOORS!",
+                  "selected": true
+                }
+              ],
+              "frame_bounds": [
+                266,
+                259,
+                757,
+                366
+              ],
+              "ok": {
+                "bounds": [
+                  272,
+                  372,
+                  749,
+                  392
+                ],
+                "glyph_bounds": [
+                  501,
+                  376,
+                  520,
+                  388
+                ],
+                "label": "OK"
+              },
+              "prompt": {
+                "bounds": [
+                  272,
+                  293,
+                  436,
+                  308
+                ],
+                "label": "ARE YOU READY TO RETIRE?"
+              },
+              "title": {
+                "bounds": [
+                  406,
+                  266,
+                  612,
+                  276
+                ],
+                "label": "SID MEIER'S ALPHA CENTAURI"
+              }
+            }
+          },
+          {
+            "id": "score",
+            "input": [
+              509,
+              380
+            ],
+            "native": {
+              "alive_mask": 255,
+              "human_mask": 2,
+              "modal_flag": 1,
+              "turn": 1
+            },
+            "paint": {
+              "controls": [
+                {
+                  "bounds": [
+                    265,
+                    510,
+                    511,
+                    530
+                  ],
+                  "glyph_bounds": [
+                    348,
+                    515,
+                    423,
+                    525
+                  ],
+                  "label": "DATALINKS"
+                },
+                {
+                  "bounds": [
+                    513,
+                    510,
+                    759,
+                    530
+                  ],
+                  "glyph_bounds": [
+                    613,
+                    515,
+                    658,
+                    525
+                  ],
+                  "label": "CLOSE"
+                }
+              ],
+              "frame_bounds": [
+                193,
+                9,
+                831,
+                500
+              ],
+              "hud_caption": {
+                "bounds": [
+                  411,
+                  587,
+                  689,
+                  600
+                ],
+                "label": "GAIAN ALPHA CENTAURI SCORE, M.Y. 2101"
+              },
+              "hud_icons": [
+                {
+                  "bounds": [
+                    263,
+                    714,
+                    290,
+                    747
+                  ],
+                  "highlighted": false,
+                  "index": 0
+                },
+                {
+                  "bounds": [
+                    305,
+                    714,
+                    332,
+                    747
+                  ],
+                  "highlighted": false,
+                  "index": 1
+                },
+                {
+                  "bounds": [
+                    347,
+                    714,
+                    374,
+                    747
+                  ],
+                  "highlighted": false,
+                  "index": 2
+                },
+                {
+                  "bounds": [
+                    389,
+                    714,
+                    416,
+                    747
+                  ],
+                  "highlighted": false,
+                  "index": 3
+                },
+                {
+                  "bounds": [
+                    431,
+                    714,
+                    458,
+                    747
+                  ],
+                  "highlighted": false,
+                  "index": 4
+                },
+                {
+                  "bounds": [
+                    473,
+                    714,
+                    500,
+                    747
+                  ],
+                  "highlighted": false,
+                  "index": 5
+                },
+                {
+                  "bounds": [
+                    515,
+                    714,
+                    542,
+                    748
+                  ],
+                  "highlighted": true,
+                  "index": 6
+                }
+              ],
+              "rows": [
+                {
+                  "label": {
+                    "bounds": [
+                      198,
+                      37,
+                      255,
+                      48
+                    ],
+                    "label": "POPULATION"
+                  },
+                  "value": {
+                    "bounds": [
+                      811,
+                      37,
+                      826,
+                      46
+                    ],
+                    "label": "+1"
+                  }
+                },
+                {
+                  "label": {
+                    "bounds": [
+                      197,
+                      51,
+                      260,
+                      62
+                    ],
+                    "label": "TECHNOLOGY"
+                  },
+                  "value": {
+                    "bounds": [
+                      811,
+                      51,
+                      826,
+                      60
+                    ],
+                    "label": "+1"
+                  }
+                },
+                {
+                  "label": {
+                    "bounds": [
+                      197,
+                      79,
+                      312,
+                      90
+                    ],
+                    "label": "ALPHA CENTAURI SCORE"
+                  },
+                  "value": {
+                    "bounds": [
+                      821,
+                      79,
+                      826,
+                      88
+                    ],
+                    "label": "2"
+                  }
+                }
+              ],
+              "title": {
+                "bounds": [
+                  409,
+                  13,
+                  615,
+                  24
+                ],
+                "label": "GAIAN ALPHA CENTAURI SCORE"
+              }
+            }
+          },
+          {
+            "id": "archives",
+            "input": [
+              635,
+              521
+            ],
+            "native": {
+              "alive_mask": 255,
+              "human_mask": 2,
+              "modal_flag": 1,
+              "turn": 1
+            },
+            "paint": {
+              "art": {
+                "book": [
+                  189,
+                  223,
+                  366,
+                  368
+                ],
+                "divider": [
+                  419,
+                  113,
+                  421,
+                  644
+                ],
+                "portrait": [
+                  247,
+                  523,
+                  302,
+                  624
+                ]
+              },
+              "close": {
+                "bounds": [
+                  768,
+                  649,
+                  888,
+                  669
+                ],
+                "glyph_bounds": [
+                  805,
+                  654,
+                  850,
+                  664
+                ],
+                "label": "CLOSE"
+              },
+              "explanation": [
+                {
+                  "bounds": [
+                    165,
+                    398,
+                    382,
+                    416
+                  ],
+                  "label": "FOLLOWING YOUR RETIREMENT, THE"
+                },
+                {
+                  "bounds": [
+                    185,
+                    420,
+                    364,
+                    438
+                  ],
+                  "label": "PEOPLE COLLECT YOUR MOST"
+                },
+                {
+                  "bounds": [
+                    182,
+                    442,
+                    369,
+                    460
+                  ],
+                  "label": "MEMORABLE WRITINGS INTO A"
+                },
+                {
+                  "bounds": [
+                    173,
+                    464,
+                    379,
+                    478
+                  ],
+                  "label": "HOLOBOOK OF WISDOM ENTITLED:"
+                }
+              ],
+              "rating": {
+                "bounds": [
+                  483,
+                  652,
+                  681,
+                  670
+                ],
+                "label": "ALPHA CENTAURI RATING: 0%"
+              },
+              "title": [
+                {
+                  "bounds": [
+                    202,
+                    114,
+                    349,
+                    132
+                  ],
+                  "label": "WELCOME TO THE"
+                },
+                {
+                  "bounds": [
+                    189,
+                    143,
+                    367,
+                    166
+                  ],
+                  "label": "PLANETARY ARCHIVES"
+                }
+              ],
+              "title_of_work": {
+                "bounds": [
+                  434,
+                  632,
+                  711,
+                  643
+                ],
+                "label": "LADY DEIRDRE'S BIG BOOK OF RECYCLING TANKS HUMOR"
+              }
+            }
+          }
+        ],
+        "world": {
+          "bases": [
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 1,
+              "population": 1,
+              "project_id": 1,
+              "raw_minerals": 9,
+              "raw_nutrients": 0,
+              "runtime_id": 0,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 2,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 1,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 3,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 2,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 4,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 3,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 5,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 4,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 6,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 5,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 7,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 6,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 14,
+              "y": 60
+            }
+          ],
+          "map": {
+            "height": 80,
+            "width": 40
+          },
+          "players": [
+            {
+              "alive": true,
+              "faction_filename": "GAIANS",
+              "id": 1,
+              "identity": {
+                "adjective": "Gaian",
+                "formal_name": "Gaia's Stepdaughters",
+                "leader_description": "beautiful",
+                "leader_name": "Deirdre",
+                "leader_title": "Lady",
+                "noun": "Gaians"
+              },
+              "is_human": true,
+              "owned_tech_ids": [
+                6
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "HIVE",
+              "id": 2,
+              "identity": {
+                "adjective": "Hive",
+                "formal_name": "Human Hive",
+                "leader_description": "ruthless",
+                "leader_name": "Yang",
+                "leader_title": "Chairman",
+                "noun": "Hive"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                43
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "UNIV",
+              "id": 3,
+              "identity": {
+                "adjective": "University",
+                "formal_name": "University of Planet",
+                "leader_description": "brilliant",
+                "leader_name": "Zakharov",
+                "leader_title": "Provost",
+                "noun": "University"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                2
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "MORGAN",
+              "id": 4,
+              "identity": {
+                "adjective": "Morganic",
+                "formal_name": "Morgan Industries",
+                "leader_description": "shrewd",
+                "leader_name": "Morgan",
+                "leader_title": "CEO",
+                "noun": "Morganites"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                1
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "SPARTANS",
+              "id": 5,
+              "identity": {
+                "adjective": "Spartan",
+                "formal_name": "Spartan Federation",
+                "leader_description": "vigilant",
+                "leader_name": "Santiago",
+                "leader_title": "Colonel",
+                "noun": "Spartans"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                5
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "BELIEVE",
+              "id": 6,
+              "identity": {
+                "adjective": "Believing",
+                "formal_name": "The Lord's Believers",
+                "leader_description": "pious",
+                "leader_name": "Miriam",
+                "leader_title": "Sister",
+                "noun": "Believers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                4
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "PEACE",
+              "id": 7,
+              "identity": {
+                "adjective": "Peacekeeper",
+                "formal_name": "Peacekeeping Forces",
+                "leader_description": "humane",
+                "leader_name": "Lal",
+                "leader_title": "Brother",
+                "noun": "Peacekeepers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                0
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            }
+          ],
+          "turn": 1,
+          "units": [
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 1,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 0,
+              "work": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 2,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 1,
+              "work": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 3,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 2,
+              "work": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 4,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 3,
+              "work": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 5,
+              "prototype_id": 320,
+              "prototype_name": "Scout Rover",
+              "runtime_id": 4,
+              "work": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 6,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 5,
+              "work": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 7,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 6,
+              "work": 0,
+              "x": 14,
+              "y": 60
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "2adb87ce1f92db95ba636c034c110f68b5905474c0234c84977a51e1ca39a801",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.resign_locations.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "map_sha256": "b561f828c7bb1108cb02732d2e9ffcfcc9e920f93e48356dcca7ec85e37c7628",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "f93978ce29ceb50cc97f1e439733b85d12176d1824857906327ae8b4cf036c89",
+  "version": 1
+}
