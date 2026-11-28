@@ -63,7 +63,7 @@ jobs:
           test_base_operations_locations_reference test_workshop_widget_tree
           test_map_widget_tree test_ai_later_opening_reference test_workshop_persistence
           test_laboratory_locations test_workshop_special_locations test_lower_hud_widget_tree
-          test_ingame_menu_locations -v
+          test_ingame_menu_locations test_first_city_locations -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v

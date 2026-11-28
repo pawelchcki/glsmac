@@ -512,6 +512,15 @@ remain separate scenarios.
 [Gameplay menu location contract](ui/ingame-menu-locations.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-ingame-menu-locations.json)
 
+The first-city and citizen chooser trace adds six checkpoints in two
+original runs. It measures 51 painted city elements, including governor
+controls, resource panes, eight queue rows and the citizen portrait, and
+15 painted chooser elements. Up moves focus from Doctor to Worker at the
+same row locations. Cancel restores the observed city and preserves the
+native specialist, project and world state.
+[First-city location contract](ui/first-city-locations.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-first-city-locations.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
