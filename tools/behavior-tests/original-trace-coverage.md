@@ -728,6 +728,17 @@ cargo spaces. Building and launching the unit remain open.
 [Coastal Foil Workshop contract](ui/design-workshop-coastal-foil.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-design-workshop-coastal-foil.json)
 
+
+The Needlejet Workshop trace adds 20 checkpoints and 234 measured
+locations across two original runs. The declared DocAir and Integ
+bonuses expose the aircraft and the three observed ability rows.
+Hovering over Needlejet then escaping keeps Infantry. Selecting
+Needlejet, applying High Morale, and committing adds a new Trained
+Gun Needlejet row. Reselecting the design restores its displayed quote
+and preview. Actual flight and fuel behavior remain open.
+[Needlejet Workshop contract](ui/design-workshop-needlejet.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-needlejet.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
