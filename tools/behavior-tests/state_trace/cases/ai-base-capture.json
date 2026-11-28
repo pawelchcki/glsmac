@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-citizen-hive-captures-university-base",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "stock-opening-with-adjacent-undefended-base",
+          "profile": "ai-base-capture-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "invader_tile": [11, 7],
+          "defender_tile": [14, 8],
+          "target_tile": [12, 8],
+          "target_population": 2,
+          "added_relationship_flags": 24
+        },
+        "actions": [
+          {"id": "held", "kind": "snapshot"},
+          {"id": "prepared", "kind": "stage-encounter"},
+          {"id": "end-turn", "kind": "end-turn", "args": {"click": [890, 584]}},
+          {"id": "acknowledge-restart", "kind": "acknowledge-notice", "args": {"click": [510, 431]}},
+          {"id": "follow-up-turn", "kind": "hold-human-and-end-turn"}
+        ],
+        "checkpoints": [
+          {"id": "held", "after_action": "held"},
+          {"id": "prepared", "after_action": "prepared"},
+          {"id": "capture-entry", "after_action": "end-turn"},
+          {"id": "university-restart", "after_action": "end-turn"},
+          {"id": "capture-return", "after_action": "acknowledge-restart"},
+          {"id": "year-2102", "after_action": "acknowledge-restart"},
+          {"id": "year-2103", "after_action": "follow-up-turn"}
+        ]
+      }
+    }
+  ]
+}

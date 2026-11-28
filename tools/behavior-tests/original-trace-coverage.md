@@ -1407,6 +1407,16 @@ The Workshop displays two active units and one in production.
 [Classic individual upgrade contract](ui/classic-workshop-individual-upgrade.md) ·
 [Original observations](ui/observations/smac-gog-classic-workshop-individual-upgrade.json)
 
+The original Hive capture trace records seven all-player checkpoints and 16
+native events through MY2103. University Base changes owner at `(12,8)` and
+its population drops from two to one. The Headquarters disappears and the
+Network Node remains. Hive credits rise by 20 during the transfer. The
+Security Chief notice and all four respawned University units are observed
+before the capture returns. Defended capture, the credit breakdown and the
+restart-disabled branch remain open.
+[Hive capture and University restart contract](state_trace/ai-base-capture-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-base-capture.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
