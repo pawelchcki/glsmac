@@ -1258,6 +1258,15 @@ returning to the map restores the captured HUD.
 [Classic Gamma contract](ui/classic-preferences-gamma.md) ·
 [Original observations](ui/observations/smac-gog-classic-preferences-gamma.json)
 
+The classic Tutorial Messages trace has two repeated routes and 20
+checkpoints. Cancel after unchecking Tutorial Messages preserves the first
+City Tour and Workshop Tour overlays. OK keeps the option unchecked.
+First access then opens the same measured City and Workshop windows reached
+by dismissing the original guides. The trace records the checkbox and
+both guide locations, as well as the restored MY2101 map HUD.
+[Classic Tutorial Messages contract](ui/classic-tutorial-preference.md) ·
+[Original observations](ui/observations/smac-gog-classic-tutorial-preference.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

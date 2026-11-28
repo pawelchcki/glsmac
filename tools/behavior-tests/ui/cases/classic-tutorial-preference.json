@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "name": "Classic original Tutorial Messages setting and independent first-use overlays",
+  "cases": [
+    {
+      "id": "classic-tutorial-cancel-preserves-first-use-guides",
+      "algorithm": "ui.classic_tutorial_preference.v1",
+      "input": {
+        "landing_prefix": "classic-gaian-planetfall-first-base-and-tour-close",
+        "viewport": [1024, 768],
+        "actions": [
+          {"id": "preferences-open", "key": "ctrl+p"},
+          {"id": "draft-disable", "control": "TUTORIAL MESSAGES.", "click": [427, 172]},
+          {"id": "cancel-preferences", "control": "CANCEL", "click": [302, 520]},
+          {"id": "city-with-guide", "key": "Enter"},
+          {"id": "city-ready", "control": "tour-close", "click": [472, 735]},
+          {"id": "city-close", "control": "ok", "click": [649, 523]},
+          {"id": "workshop-with-guide", "key": "u"},
+          {"id": "workshop-ready", "control": "tour-continue", "click": [479, 733]},
+          {"id": "workshop-done", "control": "done", "click": [295, 525]},
+          {"id": "preferences-reopen", "key": "ctrl+p"},
+          {"id": "preferences-close", "control": "CANCEL", "click": [302, 520]}
+        ]
+      }
+    },
+    {
+      "id": "classic-tutorial-commit-suppresses-first-use-guides",
+      "algorithm": "ui.classic_tutorial_preference.v1",
+      "input": {
+        "landing_prefix": "classic-gaian-planetfall-first-base-and-tour-close",
+        "viewport": [1024, 768],
+        "actions": [
+          {"id": "preferences-open", "key": "ctrl+p"},
+          {"id": "draft-disable", "control": "TUTORIAL MESSAGES.", "click": [427, 172]},
+          {"id": "confirm-preferences", "control": "OK", "click": [305, 497]},
+          {"id": "city-ready", "key": "Enter"},
+          {"id": "city-close", "control": "ok", "click": [649, 523]},
+          {"id": "workshop-ready", "key": "u"},
+          {"id": "workshop-done", "control": "done", "click": [295, 525]},
+          {"id": "preferences-reopen", "key": "ctrl+p"},
+          {"id": "preferences-close", "control": "CANCEL", "click": [302, 520]}
+        ]
+      }
+    }
+  ]
+}
