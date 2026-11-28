@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "name": "Classic original two-player Hotseat setup and first round",
+  "cases": [
+    {
+      "id": "classic-hotseat-gaians-and-hive-first-round",
+      "algorithm": "ui.classic_hotseat_first_round.v1",
+      "input": {
+        "executable": "terran.exe",
+        "participants": ["Gaians", "Hive"],
+        "map": "random-standard",
+        "difficulty": "Citizen",
+        "rules": "standard",
+        "steps": [
+          {"id": "main", "view": "main"},
+          {"id": "multiplayer-open", "view": "transport", "selected": "INTERNET TCP/IP CONNECTION FOR DIRECTPLAY", "click": [835, 588]},
+          {"id": "hotseat-selected", "view": "transport", "selected": "HOTSEAT/PLAY-BY-EMAIL", "click": [480, 431]},
+          {"id": "hotseat-menu", "view": "hotseat-menu", "click": [389, 459]},
+          {"id": "map-type", "view": "map-type", "click": [829, 587]},
+          {"id": "planet-size", "view": "planet-size", "key": "Enter"},
+          {"id": "difficulty", "view": "difficulty", "key": "Enter"},
+          {"id": "game-rules", "view": "game-rules", "key": "Enter"},
+          {"id": "gaian-roster", "view": "roster", "focus": 0, "key": "Enter"},
+          {"id": "gaian-name", "view": "name", "leader": "DEIRDRE", "click": [742, 738]},
+          {"id": "one-seat", "view": "seats", "count": 1, "focus": "NO", "click": [675, 738]},
+          {"id": "add-human-selected", "view": "seats", "count": 1, "focus": "YES", "click": [238, 446]},
+          {"id": "second-roster", "view": "roster", "focus": 0, "click": [350, 475]},
+          {"id": "duplicate-gaian", "view": "duplicate", "click": [743, 738]},
+          {"id": "duplicate-acknowledged", "view": "roster", "focus": 0, "click": [512, 410]},
+          {"id": "hive-selected", "view": "roster", "focus": 1, "click": [581, 610]},
+          {"id": "hive-name", "view": "name", "leader": "YANG", "click": [743, 738]},
+          {"id": "two-seats", "view": "seats", "count": 2, "focus": "NO", "click": [675, 738]},
+          {"id": "gaian-handoff", "view": "handoff", "seat": "gaia", "year": 2101, "click": [352, 486]},
+          {"id": "gaian-guide", "view": "guide", "click": [680, 484]},
+          {"id": "gaian-active", "view": "active", "seat": "gaia", "order": "NO ORDERS", "click": [360, 737]},
+          {"id": "gaian-held", "view": "active", "seat": "gaia", "order": "HOLD", "key": "Hold"},
+          {"id": "hive-handoff", "view": "handoff", "seat": "hive", "year": 2101, "key": "Enter"},
+          {"id": "hive-active", "view": "active", "seat": "hive", "order": "NO ORDERS", "click": [680, 484]},
+          {"id": "hive-held", "view": "active", "seat": "hive", "order": "HOLD", "key": "Hold"},
+          {"id": "gaian-next-year", "view": "handoff", "seat": "gaia", "year": 2102, "key": "Enter"}
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "version": 1,
+  "name": "Classic original individual Scout Patrol Upgrade Unit at two treasuries",
+  "cases": [
+    {
+      "id": "classic-scout-to-laser-individual-upgrade-unfunded",
+      "algorithm": "ui.classic_workshop_individual_upgrade.v1",
+      "input": {
+        "executable": "terran.exe",
+        "viewport": [
+          1024,
+          768
+        ],
+        "production_prefix": "classic-laser-squad-first-prototype-from-gaia-landing",
+        "energy_bonus": 0,
+        "steps": [
+          {
+            "id": "leave-workshop",
+            "input": [
+              289,
+              523
+            ],
+            "target": "done",
+            "screen": "laser"
+          },
+          {
+            "id": "select-scout",
+            "input": [
+              303,
+              733
+            ],
+            "target": "scout-card",
+            "screen": "scout"
+          },
+          {
+            "id": "open-menu",
+            "input": [
+              65,
+              538
+            ],
+            "target": "menu-button",
+            "screen": "scout",
+            "menu": "root"
+          },
+          {
+            "id": "open-action",
+            "input": [
+              27,
+              427
+            ],
+            "target": "action-header",
+            "screen": "scout",
+            "menu": "action"
+          },
+          {
+            "id": "request-upgrade",
+            "input": [
+              267,
+              309
+            ],
+            "target": "upgrade-command",
+            "screen": "dialog",
+            "menu": "root"
+          },
+          {
+            "id": "acknowledge",
+            "input": "Enter",
+            "screen": "scout",
+            "menu": "root"
+          },
+          {
+            "id": "finished",
+            "input": [
+              65,
+              538
+            ],
+            "target": "menu-button",
+            "screen": "scout"
+          }
+        ]
+      }
+    },
+    {
+      "id": "classic-scout-to-laser-individual-upgrade-funded",
+      "algorithm": "ui.classic_workshop_individual_upgrade.v1",
+      "input": {
+        "executable": "terran.exe",
+        "viewport": [
+          1024,
+          768
+        ],
+        "production_prefix": "classic-laser-squad-first-prototype-from-gaia-landing",
+        "energy_bonus": 100,
+        "steps": [
+          {
+            "id": "leave-workshop",
+            "input": [
+              289,
+              523
+            ],
+            "target": "done",
+            "screen": "laser"
+          },
+          {
+            "id": "select-scout",
+            "input": [
+              303,
+              733
+            ],
+            "target": "scout-card",
+            "screen": "scout"
+          },
+          {
+            "id": "open-menu",
+            "input": [
+              65,
+              538
+            ],
+            "target": "menu-button",
+            "screen": "scout",
+            "menu": "root"
+          },
+          {
+            "id": "open-action",
+            "input": [
+              27,
+              427
+            ],
+            "target": "action-header",
+            "screen": "scout",
+            "menu": "action"
+          },
+          {
+            "id": "request-upgrade",
+            "input": [
+              267,
+              309
+            ],
+            "target": "upgrade-command",
+            "screen": "dialog",
+            "menu": "root",
+            "funded": true,
+            "focus": 0
+          },
+          {
+            "id": "decline",
+            "input": "Enter",
+            "screen": "scout",
+            "menu": "root"
+          },
+          {
+            "id": "reopen-action",
+            "input": [
+              27,
+              427
+            ],
+            "target": "action-header",
+            "screen": "scout",
+            "menu": "action"
+          },
+          {
+            "id": "reopen-quote",
+            "input": [
+              267,
+              309
+            ],
+            "target": "upgrade-command",
+            "screen": "dialog",
+            "menu": "root",
+            "funded": true,
+            "focus": 0
+          },
+          {
+            "id": "select-confirm",
+            "input": [
+              510,
+              451
+            ],
+            "target": "confirm",
+            "screen": "dialog",
+            "menu": "root",
+            "funded": true,
+            "focus": 1
+          },
+          {
+            "id": "confirm-upgrade",
+            "input": [
+              510,
+              483
+            ],
+            "target": "ok",
+            "screen": "upgrade-guide",
+            "menu": "root"
+          },
+          {
+            "id": "close-upgrade-guide",
+            "input": [
+              330,
+              735
+            ],
+            "target": "guide-close",
+            "screen": "upgraded",
+            "menu": "root"
+          },
+          {
+            "id": "close-action-menu",
+            "input": [
+              65,
+              538
+            ],
+            "target": "menu-button",
+            "screen": "upgraded"
+          },
+          {
+            "id": "inspect-upgraded",
+            "input": [
+              306,
+              733
+            ],
+            "target": "second-laser-card",
+            "screen": "defend-guide"
+          },
+          {
+            "id": "close-defend-guide",
+            "input": [
+              475,
+              735
+            ],
+            "target": "guide-close",
+            "screen": "upgraded"
+          },
+          {
+            "id": "city-after-upgrade",
+            "input": "Enter",
+            "screen": "city"
+          },
+          {
+            "id": "leave-city",
+            "input": [
+              649,
+              523
+            ],
+            "target": "ok",
+            "screen": "upgraded"
+          },
+          {
+            "id": "workshop-after-upgrade",
+            "input": "u",
+            "screen": "workshop-reopen"
+          },
+          {
+            "id": "select-upgraded-design",
+            "input": [
+              347,
+              734
+            ],
+            "target": "roster-4",
+            "screen": "workshop-usage"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1380,6 +1380,33 @@ controls. The simplified catalogs and command effects have separate gaps.
 [Classic gameplay menu contract](ui/classic-menu-modes.md) ·
 [Original observations](ui/observations/smac-gog-classic-menu-modes.json)
 
+The classic Scenario Editor trace records 28 checkpoints. It follows both
+warning replies, enabled and disabled menu rows, 25 tool cells, six brush
+swatches, ten brush choices and the two topology notices. Radius 3 persists
+through a canceled switch to Cross. The original reports separate Flat and
+Round notices while the painted editor status continues to read Round.
+Native topology, paint/undo and map file round trips remain open.
+[Classic Scenario Editor contract](ui/classic-scenario-editor.md) ·
+[Original observations](ui/observations/smac-gog-classic-scenario-editor.json)
+
+The classic Hotseat trace records 25 new checkpoints after reproducing the
+classic main menu. It measures the full transport chooser, two local players,
+the duplicate-faction warning, two real Hold orders, and the covered handoff
+screens for Gaians MY2101, Hive MY2101 and Gaians MY2102. The black map,
+password entry field and two handoff controls are measured. Online play,
+password behavior and interrupted-session recovery remain open.
+[Classic Hotseat first-round contract](ui/classic-hotseat-first-round.md) ·
+[Original observations](ui/observations/smac-gog-classic-hotseat-first-round.json)
+
+Two classic individual upgrade cases record 27 checkpoints. The 30-credit
+Scout-to-Laser quote offers only acknowledgment when underfunded. With the
+declared starting reserve grant, declining preserves the Scout and treasury.
+Confirming spends exactly 30, creates a second Laser Squad, and opens the
+original upgrade guide. The same city project and empty waiting queue persist.
+The Workshop displays two active units and one in production.
+[Classic individual upgrade contract](ui/classic-workshop-individual-upgrade.md) ·
+[Original observations](ui/observations/smac-gog-classic-workshop-individual-upgrade.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
