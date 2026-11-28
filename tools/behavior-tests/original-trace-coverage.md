@@ -571,6 +571,15 @@ state stay fixed.
 [Social Engineering widget contract](ui/social-engineering-widget-tree.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-social-engineering-widget-tree.json)
 
+The original Datalinks trace records seven checkpoints across two runs.
+It measures all 16 category controls, list highlights and scrollbar
+positions, two technology diagrams, and the text-line locations in Zone
+of Control. History Back restores Adaptive Doctrine, then restores the
+initial Zone of Control body in the Basic Concepts category with the
+selected list row and scroll thumb moved. The observed world stays fixed.
+[Datalinks location contract](ui/datalinks-locations.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-datalinks-locations.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
