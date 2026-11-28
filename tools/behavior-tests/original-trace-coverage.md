@@ -1946,6 +1946,16 @@ Workshop controls, citizen portraits, Psych rows and worked-tile markers.
 [Original city policing contract](ui/design-workshop-police-city-effect.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-design-workshop-police-city-effect.json)
 
+The classic Dogpile scenario adds 21 original checkpoints after four matching
+Hotseat opening states. The stock scenario restricts the faction chooser,
+records both phases of the name caret, and lists Yang above Santiago after
+Santiago is accepted first. The covered Hive handoff paints Mission Year 0.
+Opening the turn reveals MY2251, the original Vendetta alert and Probe Team
+guide. Both overlays, their controls and nine map captions have measured
+viewport bounds. The trace ends during the first Hive turn.
+[Original Hotseat Dogpile contract](ui/classic-hotseat-dogpile.md) ·
+[Original observations](ui/observations/smac-gog-classic-hotseat-dogpile.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
