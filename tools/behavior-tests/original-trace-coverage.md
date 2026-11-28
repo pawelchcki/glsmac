@@ -56,8 +56,9 @@ state preserved. [Declared fixture](state_trace/explicit-world-contract-v2.md) �
 [Original observations](state_trace/observations/smacx-gog-2.0-explicit-seven-world-v2-native-defaults.json)
 · [Repeat manifest](state_trace/explicit-world-reference-manifest.json)
 
-These snapshots establish selected outcomes at turn boundaries. Within-turn
-AI scoring, causal evaluations and random draws remain unobserved. The
+These snapshots establish selected outcomes at turn boundaries. The later
+execution and selection traces add observed calls during one round. AI
+scoring, causal evaluations and random draws remain unobserved. The
 [candidate opening controller](state_trace/computer-production-contract.md) is
 GLSMAC application coverage. The older [unseeded original
 runs](state_trace/rejected/natural-unseeded-v1/README.md) are rejected because
@@ -170,6 +171,18 @@ Other units' substeps, scoring, timing and later rounds remain open.
 [AI execution-order contract](state_trace/ai-first-round-order-contract.md) ·
 [Cases](state_trace/cases/ai-first-round-order.json) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-first-round-order.json)
+
+
+The original AI base decision trace records 42 guarded native call
+boundaries and two all-player snapshots, both independently matched to
+the first-round order case. Each rival gains one mineral while upkeep
+keeps Scout Patrol active. Its later selector returns Colony Pod, and
+the commit receives that project and updates the live queue. The
+University repeats the same selection and commit with Colony Pod
+already queued. Candidate scores, random draws and the reason for
+that repeat remain open.
+[AI base decisions contract](state_trace/ai-base-decisions-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-base-decisions.json)
 
 The opening production trace adds one repeat-2 original scenario and three
 checkpoints. It changes only the Spartan starting mineral store from 5 to 25
