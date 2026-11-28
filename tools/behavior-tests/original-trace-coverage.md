@@ -332,6 +332,14 @@ The first X restores both painted rectangles and the original camera fields.
 [Map zoom location contract](state_trace/map-zoom-locations.md) ·
 [Original spatial observations](state_trace/observations/smacx-gog-2.0-map-zoom-locations.json)
 
+The Save and Load location trace measures 90 painted element rectangles
+across five checkpoints in two independent original runs. It includes the
+file selector shell, visible file rows and selection, filename field,
+buttons, and the load summary portrait and text. The filename caret is
+excluded from the stationary glyph and highlight bounds.
+[Save and Load location contract](ui/save-load-locations.md) ·
+[Original spatial observations](ui/observations/smacx-gog-2.0-save-load-locations.json)
+
 The nested Weapon picker location trace measures 92 painted element
 rectangles and 75 glyph bounds across five checkpoints. It covers ten
 visible roster cells, fourteen preset buttons, and twenty picker cells,
