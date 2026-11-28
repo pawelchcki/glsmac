@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "name": "Original named landmark cursor, erasure and save/load restoration",
+  "cases": [
+    {
+      "id": "name-erase-and-reload-trace-ridge",
+      "algorithm": "ui.landmark_locations.v1",
+      "input": {
+        "seed": 1,
+        "target": [21, 67],
+        "label": "TRACE RIDGE",
+        "filename": "TRACE.SAV",
+        "steps": [
+          {"id": "map-ready", "panel": "map", "target_x": 19},
+          {"id": "unit-mode-camera-pick", "panel": "map", "target_x": 21, "action": {"clicks": [[624, 312]]}},
+          {"id": "center-scout", "panel": "map", "target_x": 19, "action": {"key": "c"}},
+          {"id": "view-mode", "panel": "map", "target_x": 19, "action": {"key": "BackSpace"}},
+          {"id": "view-mode-tile-pick", "panel": "map", "target_x": 21, "action": {"clicks": [[624, 312]]}},
+          {"id": "landmark-commands", "panel": "cascade", "action": {"clicks": [[60, 540], [25, 412]]}},
+          {"id": "name-open", "panel": "name", "action": {"clicks": [[270, 350]]}},
+          {"id": "name-draft", "panel": "draft", "action": {"type": "TRACE RIDGE"}},
+          {"id": "name-confirm", "panel": "parent", "named": true, "action": {"clicks": [[344, 344]]}},
+          {"id": "named-map", "panel": "map", "named": true, "action": {"clicks": [[60, 540]]}},
+          {"id": "save-open", "panel": "save-dialog", "named": true, "action": {"key": "ctrl+s"}},
+          {"id": "save-filename", "panel": "named-save", "named": true, "action": {"type": "TRACE.SAV"}},
+          {"id": "saved", "panel": "map", "named": true, "action": {"clicks": [[441, 513]]}},
+          {"id": "erase-open", "panel": "erase-no", "named": true, "action": {"clicks": [[60, 540], [25, 412], [270, 371]]}},
+          {"id": "erase-declined", "panel": "parent", "named": true, "action": {"key": "Return"}},
+          {"id": "erase-reopened", "panel": "erase-no", "named": true, "action": {"clicks": [[25, 412], [270, 371]]}},
+          {"id": "erase-yes-selected", "panel": "erase-yes", "named": true, "action": {"clicks": [[230, 350]]}},
+          {"id": "erase-confirmed", "panel": "parent", "action": {"clicks": [[512, 382]]}},
+          {"id": "erased-map", "panel": "map", "action": {"clicks": [[60, 540]]}},
+          {"id": "load-open", "panel": "load-dialog", "action": {"key": "ctrl+l"}},
+          {"id": "load-summary", "panel": "load-summary", "named": true, "action": {"clicks": [[425, 240], [445, 512]]}},
+          {"id": "reloaded", "panel": "map", "named": true, "action": {"clicks": [[356, 470]]}}
+        ]
+      }
+    }
+  ]
+}

@@ -87,7 +87,7 @@ jobs:
           test_social_energy_allocation test_workshop_needlejet_dual_ability
           test_highest_score test_map_grid_locations
           test_ai_pirate_naval_reference test_base_locator_locations
-          test_workshop_individual_upgrade -v
+          test_workshop_individual_upgrade test_landmark_locations -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v

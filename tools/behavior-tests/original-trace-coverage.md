@@ -1134,6 +1134,16 @@ and both unit designs remain available.
 [Individual upgrade contract](ui/design-workshop-individual-upgrade.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-design-workshop-individual-upgrade.json)
 
+The original Landmarks trace has 22 checkpoints. An active-unit map click
+pans the camera while keeping the command cursor on the Scout tile. View
+Map lets the same click move the cursor to `(21,67)`. Naming that landmark,
+declining erasure, and confirming erasure all have original painted and
+native evidence. Loading restores the native marker at the Load Summary
+and its original label position after OK. All 1,600 tile records and the
+all-player world stay fixed.
+[Landmark locations contract](ui/landmark-locations.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-landmark-locations.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
