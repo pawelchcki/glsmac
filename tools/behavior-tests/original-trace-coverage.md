@@ -1223,6 +1223,14 @@ rectangle uses its initial glyph origin. The other viewport bounds are exact.
 [Classic Map Preferences contract](ui/classic-map-preferences.md) ·
 [Original observations](ui/observations/smac-gog-classic-map-preferences.json)
 
+The classic Energy Banks and Laboratory reports trace adds nine checkpoints
+at MY2101. It measures both reports, their footer navigation, the Technology
+and Bases tabs, and the Centauri Ecology and Centauri Empathy links in both
+directions. Each run verifies its own visible reserves, yields and research
+forecast through navigation. The native classic state remains unobserved.
+[Classic HQ reports contract](ui/classic-hq-reports.md) ·
+[Original observations](ui/observations/smac-gog-classic-hq-reports.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

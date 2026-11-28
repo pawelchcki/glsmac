@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "Classic original Headquarters Energy Banks and Laboratory navigation",
+  "cases": [
+    {
+      "id": "classic-first-city-budget-laboratory-and-return",
+      "algorithm": "ui.classic_hq_reports.v1",
+      "input": {
+        "executable": "terran.exe",
+        "prefix": "classic-gaian-planetfall-first-base-and-tour-close",
+        "steps": [
+          {"id": "headquarters", "view": "hq", "clicks": [[60, 540], [25, 376]]},
+          {"id": "energy-open", "view": "budget", "clicks": [[280, 531]]},
+          {"id": "lab-from-budget", "view": "laboratory", "card": "ecology", "tab": "technology", "clicks": [[276, 731]]},
+          {"id": "bases-tab", "view": "laboratory", "card": "ecology", "tab": "bases", "clicks": [[175, 585]]},
+          {"id": "technology-tab", "view": "laboratory", "card": "ecology", "tab": "technology", "clicks": [[69, 585]]},
+          {"id": "empathy-link", "view": "laboratory", "card": "empathy", "tab": "technology", "clicks": [[741, 260]]},
+          {"id": "ecology-restored", "view": "laboratory", "card": "ecology", "tab": "technology", "clicks": [[293, 316]]},
+          {"id": "energy-returned", "view": "budget", "clicks": [[318, 731]]},
+          {"id": "closed-map", "view": "map", "clicks": [[635, 520]]}
+        ]
+      }
+    }
+  ]
+}
