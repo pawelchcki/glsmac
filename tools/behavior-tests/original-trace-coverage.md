@@ -1412,10 +1412,18 @@ native events through MY2103. University Base changes owner at `(12,8)` and
 its population drops from two to one. The Headquarters disappears and the
 Network Node remains. Hive credits rise by 20 during the transfer. The
 Security Chief notice and all four respawned University units are observed
-before the capture returns. Defended capture, the credit breakdown and the
-restart-disabled branch remain open.
+before the capture returns. Defended capture and the credit breakdown remain open.
 [Hive capture and University restart contract](state_trace/ai-base-capture-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-base-capture.json)
+
+The paired Do or Die capture adds seven all-player checkpoints and 14 native
+events. The original Custom Rules control changes one rule. The Hive still
+captures the same base and receives the same credits during transfer. The
+University gets no replacement units or turns and remains inactive at MY2103.
+The Security Chief's changed two-line message is measured against its fixed
+caption, illustration and OK button.
+[Original Do or Die capture contract](state_trace/ai-base-capture-elimination-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-base-capture-elimination.json)
 
 The classic Scenario Editor value trace records 35 checkpoints and every
 faction selection and treasury summary rectangle. The Gaians keep their
