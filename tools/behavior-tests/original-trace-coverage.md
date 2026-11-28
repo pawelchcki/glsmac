@@ -1153,6 +1153,15 @@ The tile stays outside Gaian visibility throughout this route.
 [AI infrastructure contract](state_trace/ai-rival-infrastructure-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-rival-infrastructure.json)
 
+The separate classic original Workshop trace records ten checkpoints
+and 914 viewport measurements. It covers first-use Tour and Continue,
+the 10 roster cells, 14 presets, three original choices across 20 Weapon
+picker cells, draft changes, Cancel, reopen and Done. Selecting Colony
+Module shows a Colony Pod at 30 minerals. Cancel and reopening restore
+Scout Infantry at 10. The trace observes paint in the classic binary.
+[Classic Workshop contract](ui/classic-workshop-locations.md) ·
+[Original observations](ui/observations/smac-gog-classic-workshop-locations.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

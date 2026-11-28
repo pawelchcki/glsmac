@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "Classic original Design Workshop tour, Weapon picker and discarded draft locations",
+  "cases": [
+    {
+      "id": "classic-workshop-colony-module-draft-and-cancel",
+      "algorithm": "ui.classic_workshop_locations.v1",
+      "input": {
+        "executable": "terran.exe",
+        "viewport": [1024, 768],
+        "prefix": "classic-gaian-planetfall-first-base-and-tour-close",
+        "steps": [
+          {"id": "tour-offer", "input": "u", "screen": "tour"},
+          {"id": "continue-to-workshop", "input": [479, 733], "screen": "workshop"},
+          {"id": "open-weapon", "input": [296, 307], "screen": "weapons"},
+          {"id": "escape-weapon", "input": "Escape", "screen": "workshop"},
+          {"id": "reopen-weapon", "input": [296, 307], "screen": "weapons"},
+          {"id": "hover-colony-module", "input": ["move", 728, 402], "screen": "weapons-hover"},
+          {"id": "select-colony-module", "input": [727, 408], "screen": "colony"},
+          {"id": "cancel-draft", "input": [729, 525], "screen": "map"},
+          {"id": "reopen-after-cancel", "input": "u", "screen": "workshop"},
+          {"id": "done", "input": [289, 523], "screen": "map"}
+        ]
+      }
+    }
+  ]
+}
