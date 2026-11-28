@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "name": "Classic original password-protected local Hotseat save and resume",
+  "cases": [
+    {
+      "id": "classic-hotseat-protected-gaian-save-and-resume",
+      "algorithm": "ui.classic_hotseat_save_resume.v1",
+      "input": {
+        "executable": "terran.exe",
+        "prefix": "classic-hotseat-gaians-and-hive-first-round",
+        "prefix_end": "gaian-handoff",
+        "save_name": "LOCAL.SAV",
+        "steps": [
+          {"id": "setup-masked", "view": "handoff", "password": "setup-masked", "seat": "gaia", "year": 2101, "type": "correct"},
+          {"id": "verify-password", "view": "verify", "click": [680, 484]},
+          {"id": "verify-masked", "view": "verify", "masked": true, "type": "correct"},
+          {"id": "gaian-guide", "view": "guide", "click": [345, 364]},
+          {"id": "gaian-active", "view": "active", "seat": "gaia", "order": "NO ORDERS", "click": [360, 737]},
+          {"id": "gaian-held", "view": "active", "seat": "gaia", "order": "HOLD", "key": "Hold"},
+          {"id": "hive-handoff", "view": "handoff", "seat": "hive", "year": 2101, "key": "Enter"},
+          {"id": "hive-active", "view": "active", "seat": "hive", "order": "NO ORDERS", "click": [680, 484]},
+          {"id": "hive-held", "view": "active", "seat": "hive", "order": "HOLD", "key": "Hold"},
+          {"id": "protected-handoff", "view": "handoff", "password": "protected-empty", "seat": "gaia", "year": 2102, "key": "Enter"},
+          {"id": "save-open", "view": "save", "click": [345, 484]},
+          {"id": "save-canceled", "view": "handoff", "password": "protected-empty", "seat": "gaia", "year": 2102, "click": [583, 513]},
+          {"id": "save-reopened", "view": "save", "click": [345, 484]},
+          {"id": "save-named", "view": "save", "named": true, "type": "filename"},
+          {"id": "restarted-main", "view": "main", "wait_for_exit_and_relaunch": true, "click": [438, 513]},
+          {"id": "resume-multiplayer", "view": "transport", "selected": "INTERNET TCP/IP CONNECTION FOR DIRECTPLAY", "click": [835, 588]},
+          {"id": "resume-hotseat-selected", "view": "transport", "selected": "HOTSEAT/PLAY-BY-EMAIL", "click": [480, 431]},
+          {"id": "resume-hotseat-menu", "view": "hotseat-menu", "click": [389, 459]},
+          {"id": "load-open", "view": "load", "click": [830, 738]},
+          {"id": "load-summary", "view": "summary", "click": [445, 521]},
+          {"id": "resumed-protected-handoff", "view": "handoff", "password": "protected-empty", "seat": "gaia", "year": 2102, "click": [356, 478]},
+          {"id": "wrong-password-masked", "view": "handoff", "password": "protected-masked", "seat": "gaia", "year": 2102, "type": "wrong"},
+          {"id": "wrong-password-reselected", "view": "handoff", "password": "protected-selected", "seat": "gaia", "year": 2102, "click": [680, 484]},
+          {"id": "correct-password-masked", "view": "handoff", "password": "protected-masked", "seat": "gaia", "year": 2102, "type": "correct"},
+          {"id": "gaian-resumed", "view": "resumed-map", "seat": "gaia", "click": [680, 484]},
+          {"id": "hive-resumed-handoff", "view": "handoff", "seat": "hive", "year": 2102, "key": "Enter"},
+          {"id": "hive-resumed", "view": "resumed-map", "seat": "hive", "click": [680, 484]}
+        ]
+      }
+    }
+  ]
+}
