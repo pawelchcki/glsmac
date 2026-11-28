@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "Original native map address and all-faction entity locations",
+  "cases": [
+    {
+      "id": "gaian-citizen-all-tile-and-entity-locations",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "natural-startup",
+          "profile": "native-world-locations-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1
+        },
+        "actions": [
+          {"id": "first-city", "kind": "snapshot"},
+          {"id": "held-human-units", "kind": "hold-all-ready-human-units"},
+          {"id": "next-year", "kind": "end-turn"}
+        ]
+      }
+    }
+  ]
+}

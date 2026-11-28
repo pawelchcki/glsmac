@@ -287,6 +287,26 @@ highlight state. Native hitboxes and backdrop geometry remain open.
 [Multiplayer location contract](ui/multiplayer-locations.md) ·
 [Original spatial observations](ui/observations/smacx-gog-2.0-multiplayer-locations.json)
 
+The native world location census records one repeat-2 original scenario at
+three checkpoints. It maps every one of the 1,600 original 44-byte tile
+records to staggered x/y and a relative byte offset. The seven factions, seven
+bases and seven units are linked to their observed tiles and owners.
+Independent native base and vehicle flags agree at every entity location.
+All six opponents move on the next normal turn, and 23 tile rows change.
+Viewport geometry and object kinds beyond this native census remain open.
+[Native world locations contract](state_trace/world-locations.md) ·
+[Cases](state_trace/cases/world-locations.json) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-world-locations.json)
+
+The Design Workshop geometry trace checks the native window and thirteen
+controls at three open checkpoints. Seven action-button rectangles match
+independently measured painted rectangles. Six card borders extend three
+pixels beyond their native content rectangles. Closed checkpoints contain
+no active Workshop controls. The recorder preserves native local, translated
+client, and independently painted rectangles.
+[Workshop geometry contract](ui/design-workshop-geometry.md) ·
+[Original spatial observations](ui/observations/smacx-gog-2.0-design-workshop-geometry.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
