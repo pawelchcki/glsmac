@@ -314,6 +314,24 @@ from Cancel to Confirm while the other measured bounds stay fixed.
 [Upgrade quote location contract](ui/workshop-upgrade-quote-locations.md) ·
 [Original spatial observations](ui/observations/smacx-gog-2.0-workshop-upgrade-quote-locations.json)
 
+The painted world anchor trace links the first Gaian base name and selected
+Scout highlight to their native entity IDs and tiles at two checkpoints in
+two independent original runs. When the Scout moves east from (19, 67) to
+(21, 67), its painted left edge moves 96 pixels, matching the observed
+horizontal tile pitch. The painted base label and native camera remain
+fixed. The capture includes all seven players, seven bases and seven units.
+Other map actors, full sprite bounds and camera movement remain open.
+[Painted world anchor contract](state_trace/rendered-world-anchors.md) ·
+[Original spatial observations](state_trace/observations/smacx-gog-2.0-rendered-world-anchors.json)
+
+The nested Weapon picker location trace measures 92 painted element
+rectangles and 75 glyph bounds across five checkpoints. It covers ten
+visible roster cells, fourteen preset buttons, and twenty picker cells,
+including the clipped last row. Roster and preset bounds remain stable when
+the picker opens and closes.
+[Nested Workshop location contract](ui/design-workshop-nested-locations.md) ·
+[Original spatial observations](ui/observations/smacx-gog-2.0-design-workshop-nested-locations.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

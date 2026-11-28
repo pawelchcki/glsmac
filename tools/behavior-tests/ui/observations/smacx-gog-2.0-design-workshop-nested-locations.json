@@ -1,0 +1,1741 @@
+{
+  "captured_at": "2026-11-28T14:14:44.039806+00:00",
+  "observations": [
+    {
+      "case_sha256": "57a8c9c060564594b41ea0c8514d1ba28ea57ddf32e900855902ebe1bfe8b7dc",
+      "id": "design-workshop-nested-weapon-and-strip-locations",
+      "output": {
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "action": "initial",
+            "modal_state": 0,
+            "presets": [],
+            "roster": [],
+            "weapon_picker": []
+          },
+          {
+            "action": "open",
+            "modal_state": 1,
+            "presets": [
+              {
+                "bounds": [
+                  786,
+                  598,
+                  898,
+                  619
+                ],
+                "column": 0,
+                "glyph_bounds": [
+                  805,
+                  604,
+                  877,
+                  614
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "GARRISON",
+                "measurement": "painted-control",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  901,
+                  598,
+                  1013,
+                  619
+                ],
+                "column": 1,
+                "glyph_bounds": [
+                  910,
+                  604,
+                  999,
+                  614
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "AIR ASSAULT",
+                "measurement": "painted-control",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  786,
+                  621,
+                  898,
+                  642
+                ],
+                "column": 0,
+                "glyph_bounds": [
+                  807,
+                  627,
+                  875,
+                  637
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "INFANTRY",
+                "measurement": "painted-control",
+                "row": 1
+              },
+              {
+                "bounds": [
+                  901,
+                  621,
+                  1013,
+                  642
+                ],
+                "column": 1,
+                "glyph_bounds": [
+                  910,
+                  627,
+                  1001,
+                  637
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "AIR DEFENSE",
+                "measurement": "painted-control",
+                "row": 1
+              },
+              {
+                "bounds": [
+                  786,
+                  644,
+                  898,
+                  665
+                ],
+                "column": 0,
+                "glyph_bounds": [
+                  802,
+                  650,
+                  877,
+                  660
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "ARTILLERY",
+                "measurement": "painted-control",
+                "row": 2
+              },
+              {
+                "bounds": [
+                  901,
+                  644,
+                  1013,
+                  665
+                ],
+                "column": 1,
+                "glyph_bounds": [
+                  924,
+                  650,
+                  990,
+                  660
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "CHOPPER",
+                "measurement": "painted-control",
+                "row": 2
+              },
+              {
+                "bounds": [
+                  786,
+                  667,
+                  898,
+                  688
+                ],
+                "column": 0,
+                "glyph_bounds": [
+                  822,
+                  673,
+                  858,
+                  683
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "TANK",
+                "measurement": "painted-control",
+                "row": 3
+              },
+              {
+                "bounds": [
+                  901,
+                  667,
+                  1013,
+                  688
+                ],
+                "column": 1,
+                "glyph_bounds": [
+                  930,
+                  673,
+                  984,
+                  683
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "MISSILE",
+                "measurement": "painted-control",
+                "row": 3
+              },
+              {
+                "bounds": [
+                  786,
+                  690,
+                  898,
+                  711
+                ],
+                "column": 0,
+                "glyph_bounds": [
+                  817,
+                  696,
+                  865,
+                  706
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "SCOUT",
+                "measurement": "painted-control",
+                "row": 4
+              },
+              {
+                "bounds": [
+                  901,
+                  690,
+                  1013,
+                  711
+                ],
+                "column": 1,
+                "glyph_bounds": [
+                  929,
+                  696,
+                  983,
+                  706
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "BUSTER",
+                "measurement": "painted-control",
+                "row": 4
+              },
+              {
+                "bounds": [
+                  786,
+                  713,
+                  898,
+                  734
+                ],
+                "column": 0,
+                "glyph_bounds": [
+                  819,
+                  719,
+                  863,
+                  729
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "NAVAL",
+                "measurement": "painted-control",
+                "row": 5
+              },
+              {
+                "bounds": [
+                  901,
+                  713,
+                  1013,
+                  734
+                ],
+                "column": 1,
+                "glyph_bounds": [
+                  918,
+                  719,
+                  994,
+                  729
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "PARADROP",
+                "measurement": "painted-control",
+                "row": 5
+              },
+              {
+                "bounds": [
+                  786,
+                  736,
+                  898,
+                  757
+                ],
+                "column": 0,
+                "glyph_bounds": [
+                  798,
+                  742,
+                  882,
+                  752
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "TRANSPORT",
+                "measurement": "painted-control",
+                "row": 6
+              },
+              {
+                "bounds": [
+                  901,
+                  736,
+                  1013,
+                  757
+                ],
+                "column": 1,
+                "glyph_bounds": [
+                  912,
+                  742,
+                  1000,
+                  752
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "AMPHIBIOUS",
+                "measurement": "painted-control",
+                "row": 6
+              }
+            ],
+            "roster": [
+              {
+                "bounds": [
+                  27,
+                  706,
+                  97,
+                  756
+                ],
+                "column": 0,
+                "glyph_bounds": [
+                  36,
+                  709,
+                  87,
+                  727
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "highlighted": false,
+                "measurement": "painted-frame",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  99,
+                  706,
+                  169,
+                  756
+                ],
+                "column": 1,
+                "glyph_bounds": [
+                  108,
+                  709,
+                  159,
+                  727
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "highlighted": false,
+                "measurement": "painted-frame",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  171,
+                  706,
+                  241,
+                  756
+                ],
+                "column": 2,
+                "glyph_bounds": [
+                  176,
+                  710,
+                  216,
+                  719
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "highlighted": false,
+                "measurement": "painted-frame",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  243,
+                  706,
+                  313,
+                  756
+                ],
+                "column": 3,
+                "glyph_bounds": [
+                  248,
+                  710,
+                  292,
+                  717
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "highlighted": false,
+                "measurement": "painted-frame",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  315,
+                  706,
+                  385,
+                  756
+                ],
+                "column": 4,
+                "glyph_bounds": [
+                  320,
+                  710,
+                  355,
+                  717
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "highlighted": false,
+                "measurement": "painted-frame",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  387,
+                  706,
+                  457,
+                  756
+                ],
+                "column": 5,
+                "glyph_bounds": [
+                  390,
+                  709,
+                  455,
+                  718
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "highlighted": true,
+                "measurement": "painted-frame",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  459,
+                  706,
+                  529,
+                  756
+                ],
+                "column": 6,
+                "glyph_bounds": [
+                  462,
+                  709,
+                  527,
+                  718
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "highlighted": false,
+                "measurement": "painted-frame",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  531,
+                  706,
+                  601,
+                  756
+                ],
+                "column": 7,
+                "glyph_bounds": [
+                  534,
+                  709,
+                  599,
+                  718
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "highlighted": false,
+                "measurement": "painted-frame",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  603,
+                  706,
+                  673,
+                  756
+                ],
+                "column": 8,
+                "glyph_bounds": [
+                  606,
+                  709,
+                  671,
+                  718
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "highlighted": false,
+                "measurement": "painted-frame",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  675,
+                  706,
+                  745,
+                  756
+                ],
+                "column": 9,
+                "glyph_bounds": [
+                  678,
+                  709,
+                  743,
+                  718
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "highlighted": false,
+                "measurement": "painted-frame",
+                "row": 0
+              }
+            ],
+            "weapon_picker": []
+          },
+          {
+            "action": "open-weapon-picker",
+            "modal_state": 2,
+            "presets": [
+              {
+                "bounds": [
+                  786,
+                  598,
+                  898,
+                  619
+                ],
+                "column": 0,
+                "glyph_bounds": [
+                  805,
+                  604,
+                  877,
+                  614
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "GARRISON",
+                "measurement": "painted-control",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  901,
+                  598,
+                  1013,
+                  619
+                ],
+                "column": 1,
+                "glyph_bounds": [
+                  910,
+                  604,
+                  999,
+                  614
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "AIR ASSAULT",
+                "measurement": "painted-control",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  786,
+                  621,
+                  898,
+                  642
+                ],
+                "column": 0,
+                "glyph_bounds": [
+                  807,
+                  627,
+                  875,
+                  637
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "INFANTRY",
+                "measurement": "painted-control",
+                "row": 1
+              },
+              {
+                "bounds": [
+                  901,
+                  621,
+                  1013,
+                  642
+                ],
+                "column": 1,
+                "glyph_bounds": [
+                  910,
+                  627,
+                  1001,
+                  637
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "AIR DEFENSE",
+                "measurement": "painted-control",
+                "row": 1
+              },
+              {
+                "bounds": [
+                  786,
+                  644,
+                  898,
+                  665
+                ],
+                "column": 0,
+                "glyph_bounds": [
+                  802,
+                  650,
+                  877,
+                  660
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "ARTILLERY",
+                "measurement": "painted-control",
+                "row": 2
+              },
+              {
+                "bounds": [
+                  901,
+                  644,
+                  1013,
+                  665
+                ],
+                "column": 1,
+                "glyph_bounds": [
+                  924,
+                  650,
+                  990,
+                  660
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "CHOPPER",
+                "measurement": "painted-control",
+                "row": 2
+              },
+              {
+                "bounds": [
+                  786,
+                  667,
+                  898,
+                  688
+                ],
+                "column": 0,
+                "glyph_bounds": [
+                  822,
+                  673,
+                  858,
+                  683
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "TANK",
+                "measurement": "painted-control",
+                "row": 3
+              },
+              {
+                "bounds": [
+                  901,
+                  667,
+                  1013,
+                  688
+                ],
+                "column": 1,
+                "glyph_bounds": [
+                  930,
+                  673,
+                  984,
+                  683
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "MISSILE",
+                "measurement": "painted-control",
+                "row": 3
+              },
+              {
+                "bounds": [
+                  786,
+                  690,
+                  898,
+                  711
+                ],
+                "column": 0,
+                "glyph_bounds": [
+                  817,
+                  696,
+                  865,
+                  706
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "SCOUT",
+                "measurement": "painted-control",
+                "row": 4
+              },
+              {
+                "bounds": [
+                  901,
+                  690,
+                  1013,
+                  711
+                ],
+                "column": 1,
+                "glyph_bounds": [
+                  929,
+                  696,
+                  983,
+                  706
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "BUSTER",
+                "measurement": "painted-control",
+                "row": 4
+              },
+              {
+                "bounds": [
+                  786,
+                  713,
+                  898,
+                  734
+                ],
+                "column": 0,
+                "glyph_bounds": [
+                  819,
+                  719,
+                  863,
+                  729
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "NAVAL",
+                "measurement": "painted-control",
+                "row": 5
+              },
+              {
+                "bounds": [
+                  901,
+                  713,
+                  1013,
+                  734
+                ],
+                "column": 1,
+                "glyph_bounds": [
+                  918,
+                  719,
+                  994,
+                  729
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "PARADROP",
+                "measurement": "painted-control",
+                "row": 5
+              },
+              {
+                "bounds": [
+                  786,
+                  736,
+                  898,
+                  757
+                ],
+                "column": 0,
+                "glyph_bounds": [
+                  798,
+                  742,
+                  882,
+                  752
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "TRANSPORT",
+                "measurement": "painted-control",
+                "row": 6
+              },
+              {
+                "bounds": [
+                  901,
+                  736,
+                  1013,
+                  757
+                ],
+                "column": 1,
+                "glyph_bounds": [
+                  912,
+                  742,
+                  1000,
+                  752
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "AMPHIBIOUS",
+                "measurement": "painted-control",
+                "row": 6
+              }
+            ],
+            "roster": [
+              {
+                "bounds": [
+                  27,
+                  706,
+                  97,
+                  756
+                ],
+                "column": 0,
+                "glyph_bounds": [
+                  36,
+                  709,
+                  87,
+                  727
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "highlighted": false,
+                "measurement": "painted-frame",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  99,
+                  706,
+                  169,
+                  756
+                ],
+                "column": 1,
+                "glyph_bounds": [
+                  108,
+                  709,
+                  159,
+                  727
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "highlighted": false,
+                "measurement": "painted-frame",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  171,
+                  706,
+                  241,
+                  756
+                ],
+                "column": 2,
+                "glyph_bounds": [
+                  176,
+                  710,
+                  216,
+                  719
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "highlighted": false,
+                "measurement": "painted-frame",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  243,
+                  706,
+                  313,
+                  756
+                ],
+                "column": 3,
+                "glyph_bounds": [
+                  248,
+                  710,
+                  292,
+                  717
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "highlighted": false,
+                "measurement": "painted-frame",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  315,
+                  706,
+                  385,
+                  756
+                ],
+                "column": 4,
+                "glyph_bounds": [
+                  320,
+                  710,
+                  355,
+                  717
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "highlighted": false,
+                "measurement": "painted-frame",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  387,
+                  706,
+                  457,
+                  756
+                ],
+                "column": 5,
+                "glyph_bounds": [
+                  390,
+                  709,
+                  455,
+                  718
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "highlighted": true,
+                "measurement": "painted-frame",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  459,
+                  706,
+                  529,
+                  756
+                ],
+                "column": 6,
+                "glyph_bounds": [
+                  462,
+                  709,
+                  527,
+                  718
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "highlighted": false,
+                "measurement": "painted-frame",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  531,
+                  706,
+                  601,
+                  756
+                ],
+                "column": 7,
+                "glyph_bounds": [
+                  534,
+                  709,
+                  599,
+                  718
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "highlighted": false,
+                "measurement": "painted-frame",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  603,
+                  706,
+                  673,
+                  756
+                ],
+                "column": 8,
+                "glyph_bounds": [
+                  606,
+                  709,
+                  671,
+                  718
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "highlighted": false,
+                "measurement": "painted-frame",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  675,
+                  706,
+                  745,
+                  756
+                ],
+                "column": 9,
+                "glyph_bounds": [
+                  678,
+                  709,
+                  743,
+                  718
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "highlighted": false,
+                "measurement": "painted-frame",
+                "row": 0
+              }
+            ],
+            "weapon_picker": [
+              {
+                "bounds": [
+                  243,
+                  172,
+                  348,
+                  263
+                ],
+                "column": 0,
+                "glyph_bounds": [
+                  255,
+                  176,
+                  336,
+                  183
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "highlighted": true,
+                "measurement": "visible-painted-frame",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  351,
+                  172,
+                  456,
+                  263
+                ],
+                "column": 1,
+                "glyph_bounds": null,
+                "glyph_measurement": null,
+                "highlighted": false,
+                "measurement": "visible-painted-frame",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  459,
+                  172,
+                  564,
+                  263
+                ],
+                "column": 2,
+                "glyph_bounds": null,
+                "glyph_measurement": null,
+                "highlighted": false,
+                "measurement": "visible-painted-frame",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  567,
+                  172,
+                  672,
+                  263
+                ],
+                "column": 3,
+                "glyph_bounds": null,
+                "glyph_measurement": null,
+                "highlighted": false,
+                "measurement": "visible-painted-frame",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  675,
+                  172,
+                  780,
+                  263
+                ],
+                "column": 4,
+                "glyph_bounds": null,
+                "glyph_measurement": null,
+                "highlighted": false,
+                "measurement": "visible-painted-frame",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  243,
+                  266,
+                  348,
+                  357
+                ],
+                "column": 0,
+                "glyph_bounds": null,
+                "glyph_measurement": null,
+                "highlighted": false,
+                "measurement": "visible-painted-frame",
+                "row": 1
+              },
+              {
+                "bounds": [
+                  351,
+                  266,
+                  456,
+                  357
+                ],
+                "column": 1,
+                "glyph_bounds": null,
+                "glyph_measurement": null,
+                "highlighted": false,
+                "measurement": "visible-painted-frame",
+                "row": 1
+              },
+              {
+                "bounds": [
+                  459,
+                  266,
+                  564,
+                  357
+                ],
+                "column": 2,
+                "glyph_bounds": null,
+                "glyph_measurement": null,
+                "highlighted": false,
+                "measurement": "visible-painted-frame",
+                "row": 1
+              },
+              {
+                "bounds": [
+                  567,
+                  266,
+                  672,
+                  357
+                ],
+                "column": 3,
+                "glyph_bounds": null,
+                "glyph_measurement": null,
+                "highlighted": false,
+                "measurement": "visible-painted-frame",
+                "row": 1
+              },
+              {
+                "bounds": [
+                  675,
+                  266,
+                  780,
+                  357
+                ],
+                "column": 4,
+                "glyph_bounds": null,
+                "glyph_measurement": null,
+                "highlighted": false,
+                "measurement": "visible-painted-frame",
+                "row": 1
+              },
+              {
+                "bounds": [
+                  243,
+                  360,
+                  348,
+                  451
+                ],
+                "column": 0,
+                "glyph_bounds": null,
+                "glyph_measurement": null,
+                "highlighted": false,
+                "measurement": "visible-painted-frame",
+                "row": 2
+              },
+              {
+                "bounds": [
+                  351,
+                  360,
+                  456,
+                  451
+                ],
+                "column": 1,
+                "glyph_bounds": null,
+                "glyph_measurement": null,
+                "highlighted": false,
+                "measurement": "visible-painted-frame",
+                "row": 2
+              },
+              {
+                "bounds": [
+                  459,
+                  360,
+                  564,
+                  451
+                ],
+                "column": 2,
+                "glyph_bounds": null,
+                "glyph_measurement": null,
+                "highlighted": false,
+                "measurement": "visible-painted-frame",
+                "row": 2
+              },
+              {
+                "bounds": [
+                  567,
+                  360,
+                  672,
+                  451
+                ],
+                "column": 3,
+                "glyph_bounds": null,
+                "glyph_measurement": null,
+                "highlighted": false,
+                "measurement": "visible-painted-frame",
+                "row": 2
+              },
+              {
+                "bounds": [
+                  675,
+                  360,
+                  780,
+                  451
+                ],
+                "column": 4,
+                "glyph_bounds": null,
+                "glyph_measurement": null,
+                "highlighted": false,
+                "measurement": "visible-painted-frame",
+                "row": 2
+              },
+              {
+                "bounds": [
+                  243,
+                  454,
+                  348,
+                  545
+                ],
+                "column": 0,
+                "glyph_bounds": null,
+                "glyph_measurement": null,
+                "highlighted": false,
+                "measurement": "visible-painted-frame",
+                "row": 3
+              },
+              {
+                "bounds": [
+                  351,
+                  454,
+                  456,
+                  544
+                ],
+                "column": 1,
+                "glyph_bounds": null,
+                "glyph_measurement": null,
+                "highlighted": false,
+                "measurement": "visible-painted-frame",
+                "row": 3
+              },
+              {
+                "bounds": [
+                  459,
+                  454,
+                  564,
+                  544
+                ],
+                "column": 2,
+                "glyph_bounds": [
+                  467,
+                  458,
+                  557,
+                  465
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "highlighted": false,
+                "measurement": "visible-painted-frame",
+                "row": 3
+              },
+              {
+                "bounds": [
+                  567,
+                  454,
+                  672,
+                  544
+                ],
+                "column": 3,
+                "glyph_bounds": [
+                  577,
+                  458,
+                  659,
+                  476
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "highlighted": false,
+                "measurement": "visible-painted-frame",
+                "row": 3
+              },
+              {
+                "bounds": [
+                  675,
+                  454,
+                  780,
+                  545
+                ],
+                "column": 4,
+                "glyph_bounds": null,
+                "glyph_measurement": null,
+                "highlighted": false,
+                "measurement": "visible-painted-frame",
+                "row": 3
+              }
+            ]
+          },
+          {
+            "action": "choose-hand-weapons",
+            "modal_state": 1,
+            "presets": [
+              {
+                "bounds": [
+                  786,
+                  598,
+                  898,
+                  619
+                ],
+                "column": 0,
+                "glyph_bounds": [
+                  805,
+                  604,
+                  877,
+                  614
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "GARRISON",
+                "measurement": "painted-control",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  901,
+                  598,
+                  1013,
+                  619
+                ],
+                "column": 1,
+                "glyph_bounds": [
+                  910,
+                  604,
+                  999,
+                  614
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "AIR ASSAULT",
+                "measurement": "painted-control",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  786,
+                  621,
+                  898,
+                  642
+                ],
+                "column": 0,
+                "glyph_bounds": [
+                  807,
+                  627,
+                  875,
+                  637
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "INFANTRY",
+                "measurement": "painted-control",
+                "row": 1
+              },
+              {
+                "bounds": [
+                  901,
+                  621,
+                  1013,
+                  642
+                ],
+                "column": 1,
+                "glyph_bounds": [
+                  910,
+                  627,
+                  1001,
+                  637
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "AIR DEFENSE",
+                "measurement": "painted-control",
+                "row": 1
+              },
+              {
+                "bounds": [
+                  786,
+                  644,
+                  898,
+                  665
+                ],
+                "column": 0,
+                "glyph_bounds": [
+                  802,
+                  650,
+                  877,
+                  660
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "ARTILLERY",
+                "measurement": "painted-control",
+                "row": 2
+              },
+              {
+                "bounds": [
+                  901,
+                  644,
+                  1013,
+                  665
+                ],
+                "column": 1,
+                "glyph_bounds": [
+                  924,
+                  650,
+                  990,
+                  660
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "CHOPPER",
+                "measurement": "painted-control",
+                "row": 2
+              },
+              {
+                "bounds": [
+                  786,
+                  667,
+                  898,
+                  688
+                ],
+                "column": 0,
+                "glyph_bounds": [
+                  822,
+                  673,
+                  858,
+                  683
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "TANK",
+                "measurement": "painted-control",
+                "row": 3
+              },
+              {
+                "bounds": [
+                  901,
+                  667,
+                  1013,
+                  688
+                ],
+                "column": 1,
+                "glyph_bounds": [
+                  930,
+                  673,
+                  984,
+                  683
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "MISSILE",
+                "measurement": "painted-control",
+                "row": 3
+              },
+              {
+                "bounds": [
+                  786,
+                  690,
+                  898,
+                  711
+                ],
+                "column": 0,
+                "glyph_bounds": [
+                  817,
+                  696,
+                  865,
+                  706
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "SCOUT",
+                "measurement": "painted-control",
+                "row": 4
+              },
+              {
+                "bounds": [
+                  901,
+                  690,
+                  1013,
+                  711
+                ],
+                "column": 1,
+                "glyph_bounds": [
+                  929,
+                  696,
+                  983,
+                  706
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "BUSTER",
+                "measurement": "painted-control",
+                "row": 4
+              },
+              {
+                "bounds": [
+                  786,
+                  713,
+                  898,
+                  734
+                ],
+                "column": 0,
+                "glyph_bounds": [
+                  819,
+                  719,
+                  863,
+                  729
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "NAVAL",
+                "measurement": "painted-control",
+                "row": 5
+              },
+              {
+                "bounds": [
+                  901,
+                  713,
+                  1013,
+                  734
+                ],
+                "column": 1,
+                "glyph_bounds": [
+                  918,
+                  719,
+                  994,
+                  729
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "PARADROP",
+                "measurement": "painted-control",
+                "row": 5
+              },
+              {
+                "bounds": [
+                  786,
+                  736,
+                  898,
+                  757
+                ],
+                "column": 0,
+                "glyph_bounds": [
+                  798,
+                  742,
+                  882,
+                  752
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "TRANSPORT",
+                "measurement": "painted-control",
+                "row": 6
+              },
+              {
+                "bounds": [
+                  901,
+                  736,
+                  1013,
+                  757
+                ],
+                "column": 1,
+                "glyph_bounds": [
+                  912,
+                  742,
+                  1000,
+                  752
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "label": "AMPHIBIOUS",
+                "measurement": "painted-control",
+                "row": 6
+              }
+            ],
+            "roster": [
+              {
+                "bounds": [
+                  27,
+                  706,
+                  97,
+                  756
+                ],
+                "column": 0,
+                "glyph_bounds": [
+                  36,
+                  709,
+                  87,
+                  727
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "highlighted": false,
+                "measurement": "painted-frame",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  99,
+                  706,
+                  169,
+                  756
+                ],
+                "column": 1,
+                "glyph_bounds": [
+                  108,
+                  709,
+                  159,
+                  727
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "highlighted": false,
+                "measurement": "painted-frame",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  171,
+                  706,
+                  241,
+                  756
+                ],
+                "column": 2,
+                "glyph_bounds": [
+                  176,
+                  710,
+                  216,
+                  719
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "highlighted": false,
+                "measurement": "painted-frame",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  243,
+                  706,
+                  313,
+                  756
+                ],
+                "column": 3,
+                "glyph_bounds": [
+                  248,
+                  710,
+                  292,
+                  717
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "highlighted": false,
+                "measurement": "painted-frame",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  315,
+                  706,
+                  385,
+                  756
+                ],
+                "column": 4,
+                "glyph_bounds": [
+                  320,
+                  710,
+                  355,
+                  717
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "highlighted": false,
+                "measurement": "painted-frame",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  387,
+                  706,
+                  457,
+                  756
+                ],
+                "column": 5,
+                "glyph_bounds": [
+                  390,
+                  709,
+                  455,
+                  718
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "highlighted": true,
+                "measurement": "painted-frame",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  459,
+                  706,
+                  529,
+                  756
+                ],
+                "column": 6,
+                "glyph_bounds": [
+                  462,
+                  709,
+                  527,
+                  718
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "highlighted": false,
+                "measurement": "painted-frame",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  531,
+                  706,
+                  601,
+                  756
+                ],
+                "column": 7,
+                "glyph_bounds": [
+                  534,
+                  709,
+                  599,
+                  718
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "highlighted": false,
+                "measurement": "painted-frame",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  603,
+                  706,
+                  673,
+                  756
+                ],
+                "column": 8,
+                "glyph_bounds": [
+                  606,
+                  709,
+                  671,
+                  718
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "highlighted": false,
+                "measurement": "painted-frame",
+                "row": 0
+              },
+              {
+                "bounds": [
+                  675,
+                  706,
+                  745,
+                  756
+                ],
+                "column": 9,
+                "glyph_bounds": [
+                  678,
+                  709,
+                  743,
+                  718
+                ],
+                "glyph_measurement": "glyph-pixels",
+                "highlighted": false,
+                "measurement": "painted-frame",
+                "row": 0
+              }
+            ],
+            "weapon_picker": []
+          },
+          {
+            "action": "close",
+            "modal_state": 0,
+            "presets": [],
+            "roster": [],
+            "weapon_picker": []
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "a3cf9397198289fb493cdd3f185aba0c8b494bcf80143b71c1e2ebd712ce720b",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.workshop_nested_locations.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "map_sha256": "b561f828c7bb1108cb02732d2e9ffcfcc9e920f93e48356dcca7ec85e37c7628",
+    "name": "smacx-original-ui",
+    "observation": "Original screenshot pixel bounds and highlights with native Workshop modal and world guards.",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "43f1f697b1b8a38a25b7632624f64e5d23e64342e2b845af8d2c4d4328db6dfc",
+  "version": 1
+}
