@@ -541,6 +541,17 @@ native specialist, project and world state.
 [First-city location contract](ui/first-city-locations.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-first-city-locations.json)
 
+The Social Engineering widget trace records five repeat-verified
+checkpoints across the map and lower HUD registries. The open modal has
+18 direct children, and six allocation arrows plus three locks belong
+to the lower HUD. All 27 native control rectangles agree with independent
+paint measurements. Police State preview changes the draft and registry
+selection. Cancel unregisters the allocation arrows, hides the retained
+locks and restores Frontier on reopening. The observed faction and world
+state stay fixed.
+[Social Engineering widget contract](ui/social-engineering-widget-tree.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-social-engineering-widget-tree.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
