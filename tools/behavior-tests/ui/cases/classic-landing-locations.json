@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "Classic original Planetfall, first base and map HUD locations",
+  "cases": [
+    {
+      "id": "classic-gaian-planetfall-first-base-and-tour-close",
+      "algorithm": "ui.classic_landing_locations.v1",
+      "input": {
+        "executable": "terran.exe",
+        "viewport": [1024, 768],
+        "startup": "Standard random map, Citizen, standard rules, Gaians, default Deirdre",
+        "landing": ["Enter", "Enter", "wait for first base name", "Enter", [365, 735]]
+      }
+    }
+  ]
+}

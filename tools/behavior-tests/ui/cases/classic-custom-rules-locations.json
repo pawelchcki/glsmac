@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "name": "Classic original custom rules checkbox and button locations",
+  "cases": [
+    {
+      "id": "classic-custom-rules-cancel-and-standard-reset",
+      "algorithm": "ui.classic_custom_rules_locations.v1",
+      "input": {
+        "executable": "terran.exe",
+        "viewport": [1024, 768],
+        "actions": [
+          "Enter", "Enter", "Enter", "Enter", "ArrowDown", "ArrowDown", "Enter",
+          [361, 569], [899, 739], "Enter", [361, 569], [443, 739]
+        ]
+      }
+    }
+  ]
+}

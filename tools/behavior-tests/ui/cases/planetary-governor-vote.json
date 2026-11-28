@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "original-gaian-planetary-governor-vote",
+      "algorithm": "ui.planetary_governor_vote.v1",
+      "input": {
+        "opening_reference": "original-council-all-gaian-contacts-agenda",
+        "through": "open-ballot",
+        "actions": ["open-vote", "select-deirdre", "cast-vote", "close-result"]
+      }
+    }
+  ]
+}

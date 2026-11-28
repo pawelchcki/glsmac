@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "name": "Original Workshop Needlejet and Trained Gun Needlejet commit",
+  "cases": [
+    {
+      "id": "workshop-needlejet-trained-gun-design",
+      "algorithm": "ui.workshop_needlejet.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "reference_rng_seed": 1,
+          "viewport": [1024, 768],
+          "added_starting_technologies": ["DocAir", "Integ"]
+        },
+        "actions": [
+          "open-workshop",
+          "open-chassis",
+          "choose-infantry",
+          "reopen-on-infantry",
+          "hover-needlejet",
+          "cancel-hover",
+          "reopen-before-needlejet",
+          "choose-needlejet",
+          "reopen-on-needlejet",
+          "click-unlabelled",
+          "open-ability",
+          "highlight-air-superiority",
+          "highlight-high-morale",
+          "choose-high-morale",
+          "apply-design",
+          "leave",
+          "reopen-workshop",
+          "reselect-design",
+          "close"
+        ]
+      }
+    }
+  ]
+}

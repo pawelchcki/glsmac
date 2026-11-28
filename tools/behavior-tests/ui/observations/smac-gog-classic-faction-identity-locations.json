@@ -1,0 +1,1680 @@
+{
+  "captured_at": "2026-11-28T16:35:47.251398+00:00",
+  "observations": [
+    {
+      "case_sha256": "e36467f14c6679810eee14974f604a4ed3fc314c5cc3ad9308398a79bdb9d858",
+      "id": "classic-faction-profile-and-player-name-return",
+      "output": {
+        "route": [
+          {
+            "id": "main",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    777,
+                    282,
+                    894,
+                    294
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "START GAME",
+                  "plate_bounds": [
+                    684,
+                    269,
+                    971,
+                    303
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": true
+                },
+                {
+                  "glyph_bounds": [
+                    775,
+                    357,
+                    897,
+                    372
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "QUICK START",
+                  "plate_bounds": [
+                    684,
+                    344,
+                    971,
+                    378
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    789,
+                    432,
+                    882,
+                    444
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "SCENARIO",
+                  "plate_bounds": [
+                    684,
+                    419,
+                    971,
+                    453
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    781,
+                    507,
+                    889,
+                    519
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "LOAD GAME",
+                  "plate_bounds": [
+                    684,
+                    494,
+                    971,
+                    528
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    772,
+                    582,
+                    899,
+                    594
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "MULTIPLAYER",
+                  "plate_bounds": [
+                    684,
+                    569,
+                    971,
+                    603
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    770,
+                    657,
+                    900,
+                    669
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "VIEW CREDITS",
+                  "plate_bounds": [
+                    684,
+                    644,
+                    971,
+                    678
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    787,
+                    732,
+                    884,
+                    744
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "EXIT GAME",
+                  "plate_bounds": [
+                    684,
+                    719,
+                    971,
+                    753
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            }
+          },
+          {
+            "id": "map-type",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    744,
+                    432,
+                    926,
+                    444
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "MAKE RANDOM MAP",
+                  "plate_bounds": [
+                    684,
+                    419,
+                    971,
+                    453
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": true
+                },
+                {
+                  "glyph_bounds": [
+                    718,
+                    507,
+                    952,
+                    519
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "CUSTOMIZE RANDOM MAP",
+                  "plate_bounds": [
+                    684,
+                    494,
+                    971,
+                    528
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    741,
+                    582,
+                    929,
+                    594
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "THE MAP OF PLANET",
+                  "plate_bounds": [
+                    684,
+                    569,
+                    971,
+                    603
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    734,
+                    657,
+                    937,
+                    669
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "HUGE MAP OF PLANET",
+                  "plate_bounds": [
+                    684,
+                    644,
+                    971,
+                    678
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    766,
+                    732,
+                    904,
+                    744
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "LOAD MAP FILE",
+                  "plate_bounds": [
+                    684,
+                    719,
+                    971,
+                    753
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            }
+          },
+          {
+            "id": "planet-size",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    776,
+                    357,
+                    895,
+                    369
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "TINY PLANET",
+                  "plate_bounds": [
+                    684,
+                    344,
+                    971,
+                    378
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    767,
+                    432,
+                    905,
+                    444
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "SMALL PLANET",
+                  "plate_bounds": [
+                    684,
+                    419,
+                    971,
+                    453
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    747,
+                    507,
+                    924,
+                    519
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "STANDARD PLANET",
+                  "plate_bounds": [
+                    684,
+                    494,
+                    971,
+                    528
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": true
+                },
+                {
+                  "glyph_bounds": [
+                    766,
+                    582,
+                    905,
+                    594
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "LARGE PLANET",
+                  "plate_bounds": [
+                    684,
+                    569,
+                    971,
+                    603
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    772,
+                    657,
+                    900,
+                    669
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "HUGE PLANET",
+                  "plate_bounds": [
+                    684,
+                    644,
+                    971,
+                    678
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    775,
+                    732,
+                    895,
+                    744
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "CUSTOM SIZE",
+                  "plate_bounds": [
+                    684,
+                    719,
+                    971,
+                    753
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            }
+          },
+          {
+            "id": "difficulty",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    801,
+                    357,
+                    868,
+                    369
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "CITIZEN",
+                  "plate_bounds": [
+                    684,
+                    344,
+                    971,
+                    378
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": true
+                },
+                {
+                  "glyph_bounds": [
+                    783,
+                    432,
+                    888,
+                    444
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "SPECIALIST",
+                  "plate_bounds": [
+                    684,
+                    419,
+                    971,
+                    453
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    800,
+                    507,
+                    871,
+                    519
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "TALENT",
+                  "plate_bounds": [
+                    684,
+                    494,
+                    971,
+                    528
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    787,
+                    582,
+                    884,
+                    594
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "LIBRARIAN",
+                  "plate_bounds": [
+                    684,
+                    569,
+                    971,
+                    603
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    795,
+                    657,
+                    874,
+                    669
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "THINKER",
+                  "plate_bounds": [
+                    684,
+                    644,
+                    971,
+                    678
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    779,
+                    732,
+                    891,
+                    744
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "TRANSCEND",
+                  "plate_bounds": [
+                    684,
+                    719,
+                    971,
+                    753
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            }
+          },
+          {
+            "id": "rules-standard-focused",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    701,
+                    582,
+                    970,
+                    594
+                  ],
+                  "label": "PLAY WITH STANDARD RULES",
+                  "plate_bounds": [
+                    684,
+                    569,
+                    971,
+                    603
+                  ],
+                  "selected": true
+                },
+                {
+                  "glyph_bounds": [
+                    707,
+                    657,
+                    964,
+                    669
+                  ],
+                  "label": "PLAY WITH CURRENT RULES",
+                  "plate_bounds": [
+                    684,
+                    644,
+                    971,
+                    678
+                  ],
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    750,
+                    732,
+                    919,
+                    744
+                  ],
+                  "label": "CUSTOMIZE RULES",
+                  "plate_bounds": [
+                    684,
+                    719,
+                    971,
+                    753
+                  ],
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            }
+          }
+        ],
+        "trace": [
+          {
+            "id": "faction-gaian",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    543,
+                    732,
+                    591,
+                    744
+                  ],
+                  "label": "OTHER",
+                  "plate_bounds": [
+                    482,
+                    728,
+                    653,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    735,
+                    732,
+                    754,
+                    744
+                  ],
+                  "label": "OK",
+                  "plate_bounds": [
+                    659,
+                    728,
+                    830,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    893,
+                    732,
+                    950,
+                    744
+                  ],
+                  "label": "CANCEL",
+                  "plate_bounds": [
+                    836,
+                    728,
+                    1007,
+                    748
+                  ]
+                }
+              ],
+              "faction_frame": [
+                472,
+                545,
+                1019,
+                763
+              ],
+              "profile": {
+                "frame": [
+                  50,
+                  50,
+                  703,
+                  243
+                ],
+                "portrait_frame": [
+                  55,
+                  62,
+                  186,
+                  219
+                ],
+                "text_glyph_bounds": [
+                  196,
+                  68,
+                  682,
+                  200
+                ]
+              },
+              "rows": [
+                {
+                  "epithet_glyph_bounds": [
+                    925,
+                    585,
+                    1007,
+                    599
+                  ],
+                  "label": "GAIA'S STEPDAUGHTERS",
+                  "label_glyph_bounds": [
+                    482,
+                    585,
+                    635,
+                    599
+                  ],
+                  "row_bounds": [
+                    482,
+                    583,
+                    1007,
+                    599
+                  ],
+                  "selected": true
+                },
+                {
+                  "epithet_glyph_bounds": [
+                    918,
+                    604,
+                    1004,
+                    618
+                  ],
+                  "label": "HUMAN HIVE",
+                  "label_glyph_bounds": [
+                    489,
+                    604,
+                    569,
+                    616
+                  ],
+                  "row_bounds": [
+                    482,
+                    602,
+                    1007,
+                    618
+                  ],
+                  "selected": false
+                },
+                {
+                  "epithet_glyph_bounds": [
+                    905,
+                    623,
+                    1007,
+                    637
+                  ],
+                  "label": "UNIVERSITY OF PLANET",
+                  "label_glyph_bounds": [
+                    482,
+                    623,
+                    622,
+                    637
+                  ],
+                  "row_bounds": [
+                    482,
+                    621,
+                    1007,
+                    637
+                  ],
+                  "selected": false
+                },
+                {
+                  "epithet_glyph_bounds": [
+                    925,
+                    642,
+                    1004,
+                    656
+                  ],
+                  "label": "MORGAN INDUSTRIES",
+                  "label_glyph_bounds": [
+                    489,
+                    642,
+                    610,
+                    656
+                  ],
+                  "row_bounds": [
+                    482,
+                    640,
+                    1007,
+                    656
+                  ],
+                  "selected": false
+                },
+                {
+                  "epithet_glyph_bounds": [
+                    893,
+                    661,
+                    1007,
+                    675
+                  ],
+                  "label": "SPARTAN FEDERATION",
+                  "label_glyph_bounds": [
+                    482,
+                    661,
+                    618,
+                    675
+                  ],
+                  "row_bounds": [
+                    482,
+                    659,
+                    1007,
+                    675
+                  ],
+                  "selected": false
+                },
+                {
+                  "epithet_glyph_bounds": [
+                    862,
+                    680,
+                    1003,
+                    694
+                  ],
+                  "label": "THE LORD'S BELIEVERS",
+                  "label_glyph_bounds": [
+                    488,
+                    680,
+                    631,
+                    692
+                  ],
+                  "row_bounds": [
+                    482,
+                    678,
+                    1007,
+                    694
+                  ],
+                  "selected": false
+                },
+                {
+                  "epithet_glyph_bounds": [
+                    877,
+                    699,
+                    1007,
+                    713
+                  ],
+                  "label": "PEACEKEEPING FORCES",
+                  "label_glyph_bounds": [
+                    482,
+                    699,
+                    640,
+                    713
+                  ],
+                  "row_bounds": [
+                    482,
+                    697,
+                    1007,
+                    713
+                  ],
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "glyph_bounds": [
+                  676,
+                  556,
+                  812,
+                  566
+                ],
+                "label": "CHOOSE A FACTION"
+              }
+            }
+          },
+          {
+            "id": "faction-hive",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    543,
+                    732,
+                    591,
+                    744
+                  ],
+                  "label": "OTHER",
+                  "plate_bounds": [
+                    482,
+                    728,
+                    653,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    735,
+                    732,
+                    754,
+                    744
+                  ],
+                  "label": "OK",
+                  "plate_bounds": [
+                    659,
+                    728,
+                    830,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    893,
+                    732,
+                    950,
+                    744
+                  ],
+                  "label": "CANCEL",
+                  "plate_bounds": [
+                    836,
+                    728,
+                    1007,
+                    748
+                  ]
+                }
+              ],
+              "faction_frame": [
+                472,
+                545,
+                1019,
+                763
+              ],
+              "profile": {
+                "frame": [
+                  50,
+                  50,
+                  703,
+                  246
+                ],
+                "portrait_frame": [
+                  55,
+                  62,
+                  186,
+                  219
+                ],
+                "text_glyph_bounds": [
+                  195,
+                  68,
+                  695,
+                  223
+                ]
+              },
+              "rows": [
+                {
+                  "epithet_glyph_bounds": [
+                    925,
+                    585,
+                    1007,
+                    599
+                  ],
+                  "label": "GAIA'S STEPDAUGHTERS",
+                  "label_glyph_bounds": [
+                    482,
+                    585,
+                    635,
+                    599
+                  ],
+                  "row_bounds": [
+                    482,
+                    583,
+                    1007,
+                    599
+                  ],
+                  "selected": false
+                },
+                {
+                  "epithet_glyph_bounds": [
+                    918,
+                    604,
+                    1004,
+                    618
+                  ],
+                  "label": "HUMAN HIVE",
+                  "label_glyph_bounds": [
+                    489,
+                    604,
+                    569,
+                    616
+                  ],
+                  "row_bounds": [
+                    482,
+                    602,
+                    1007,
+                    618
+                  ],
+                  "selected": true
+                },
+                {
+                  "epithet_glyph_bounds": [
+                    905,
+                    623,
+                    1007,
+                    637
+                  ],
+                  "label": "UNIVERSITY OF PLANET",
+                  "label_glyph_bounds": [
+                    482,
+                    623,
+                    622,
+                    637
+                  ],
+                  "row_bounds": [
+                    482,
+                    621,
+                    1007,
+                    637
+                  ],
+                  "selected": false
+                },
+                {
+                  "epithet_glyph_bounds": [
+                    925,
+                    642,
+                    1004,
+                    656
+                  ],
+                  "label": "MORGAN INDUSTRIES",
+                  "label_glyph_bounds": [
+                    489,
+                    642,
+                    610,
+                    656
+                  ],
+                  "row_bounds": [
+                    482,
+                    640,
+                    1007,
+                    656
+                  ],
+                  "selected": false
+                },
+                {
+                  "epithet_glyph_bounds": [
+                    893,
+                    661,
+                    1007,
+                    675
+                  ],
+                  "label": "SPARTAN FEDERATION",
+                  "label_glyph_bounds": [
+                    482,
+                    661,
+                    618,
+                    675
+                  ],
+                  "row_bounds": [
+                    482,
+                    659,
+                    1007,
+                    675
+                  ],
+                  "selected": false
+                },
+                {
+                  "epithet_glyph_bounds": [
+                    862,
+                    680,
+                    1003,
+                    694
+                  ],
+                  "label": "THE LORD'S BELIEVERS",
+                  "label_glyph_bounds": [
+                    488,
+                    680,
+                    631,
+                    692
+                  ],
+                  "row_bounds": [
+                    482,
+                    678,
+                    1007,
+                    694
+                  ],
+                  "selected": false
+                },
+                {
+                  "epithet_glyph_bounds": [
+                    877,
+                    699,
+                    1007,
+                    713
+                  ],
+                  "label": "PEACEKEEPING FORCES",
+                  "label_glyph_bounds": [
+                    482,
+                    699,
+                    640,
+                    713
+                  ],
+                  "row_bounds": [
+                    482,
+                    697,
+                    1007,
+                    713
+                  ],
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "glyph_bounds": [
+                  676,
+                  556,
+                  812,
+                  566
+                ],
+                "label": "CHOOSE A FACTION"
+              }
+            }
+          },
+          {
+            "id": "faction-gaian-restored",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    543,
+                    732,
+                    591,
+                    744
+                  ],
+                  "label": "OTHER",
+                  "plate_bounds": [
+                    482,
+                    728,
+                    653,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    735,
+                    732,
+                    754,
+                    744
+                  ],
+                  "label": "OK",
+                  "plate_bounds": [
+                    659,
+                    728,
+                    830,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    893,
+                    732,
+                    950,
+                    744
+                  ],
+                  "label": "CANCEL",
+                  "plate_bounds": [
+                    836,
+                    728,
+                    1007,
+                    748
+                  ]
+                }
+              ],
+              "faction_frame": [
+                472,
+                545,
+                1019,
+                763
+              ],
+              "profile": {
+                "frame": [
+                  50,
+                  50,
+                  703,
+                  243
+                ],
+                "portrait_frame": [
+                  55,
+                  62,
+                  186,
+                  219
+                ],
+                "text_glyph_bounds": [
+                  196,
+                  68,
+                  682,
+                  200
+                ]
+              },
+              "rows": [
+                {
+                  "epithet_glyph_bounds": [
+                    925,
+                    585,
+                    1007,
+                    599
+                  ],
+                  "label": "GAIA'S STEPDAUGHTERS",
+                  "label_glyph_bounds": [
+                    482,
+                    585,
+                    635,
+                    599
+                  ],
+                  "row_bounds": [
+                    482,
+                    583,
+                    1007,
+                    599
+                  ],
+                  "selected": true
+                },
+                {
+                  "epithet_glyph_bounds": [
+                    918,
+                    604,
+                    1004,
+                    618
+                  ],
+                  "label": "HUMAN HIVE",
+                  "label_glyph_bounds": [
+                    489,
+                    604,
+                    569,
+                    616
+                  ],
+                  "row_bounds": [
+                    482,
+                    602,
+                    1007,
+                    618
+                  ],
+                  "selected": false
+                },
+                {
+                  "epithet_glyph_bounds": [
+                    905,
+                    623,
+                    1007,
+                    637
+                  ],
+                  "label": "UNIVERSITY OF PLANET",
+                  "label_glyph_bounds": [
+                    482,
+                    623,
+                    622,
+                    637
+                  ],
+                  "row_bounds": [
+                    482,
+                    621,
+                    1007,
+                    637
+                  ],
+                  "selected": false
+                },
+                {
+                  "epithet_glyph_bounds": [
+                    925,
+                    642,
+                    1004,
+                    656
+                  ],
+                  "label": "MORGAN INDUSTRIES",
+                  "label_glyph_bounds": [
+                    489,
+                    642,
+                    610,
+                    656
+                  ],
+                  "row_bounds": [
+                    482,
+                    640,
+                    1007,
+                    656
+                  ],
+                  "selected": false
+                },
+                {
+                  "epithet_glyph_bounds": [
+                    893,
+                    661,
+                    1007,
+                    675
+                  ],
+                  "label": "SPARTAN FEDERATION",
+                  "label_glyph_bounds": [
+                    482,
+                    661,
+                    618,
+                    675
+                  ],
+                  "row_bounds": [
+                    482,
+                    659,
+                    1007,
+                    675
+                  ],
+                  "selected": false
+                },
+                {
+                  "epithet_glyph_bounds": [
+                    862,
+                    680,
+                    1003,
+                    694
+                  ],
+                  "label": "THE LORD'S BELIEVERS",
+                  "label_glyph_bounds": [
+                    488,
+                    680,
+                    631,
+                    692
+                  ],
+                  "row_bounds": [
+                    482,
+                    678,
+                    1007,
+                    694
+                  ],
+                  "selected": false
+                },
+                {
+                  "epithet_glyph_bounds": [
+                    877,
+                    699,
+                    1007,
+                    713
+                  ],
+                  "label": "PEACEKEEPING FORCES",
+                  "label_glyph_bounds": [
+                    482,
+                    699,
+                    640,
+                    713
+                  ],
+                  "row_bounds": [
+                    482,
+                    697,
+                    1007,
+                    713
+                  ],
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "glyph_bounds": [
+                  676,
+                  556,
+                  812,
+                  566
+                ],
+                "label": "CHOOSE A FACTION"
+              }
+            }
+          },
+          {
+            "id": "identity-name-open",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    404,
+                    732,
+                    511,
+                    745
+                  ],
+                  "label": "CHANGE GENDER",
+                  "plate_bounds": [
+                    347,
+                    728,
+                    563,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    667,
+                    732,
+                    686,
+                    744
+                  ],
+                  "label": "OK",
+                  "plate_bounds": [
+                    569,
+                    728,
+                    785,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    871,
+                    732,
+                    928,
+                    744
+                  ],
+                  "label": "CANCEL",
+                  "plate_bounds": [
+                    791,
+                    728,
+                    1007,
+                    748
+                  ]
+                }
+              ],
+              "field_outline": [
+                344,
+                684,
+                1010,
+                716
+              ],
+              "identity_frame": [
+                337,
+                649,
+                1019,
+                763
+              ],
+              "name_glyph_bounds": [
+                465,
+                692,
+                509,
+                704
+              ],
+              "name_selection_bounds": [
+                463,
+                688,
+                511,
+                708
+              ],
+              "profile": {
+                "frame": [
+                  50,
+                  50,
+                  703,
+                  243
+                ],
+                "portrait_frame": [
+                  55,
+                  62,
+                  186,
+                  219
+                ],
+                "text_glyph_bounds": [
+                  196,
+                  68,
+                  682,
+                  200
+                ]
+              },
+              "prompt_glyph_bounds": [
+                351,
+                692,
+                458,
+                703
+              ],
+              "selected_name": "DEIRDRE",
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "glyph_bounds": [
+                  611,
+                  660,
+                  745,
+                  670
+                ],
+                "label": "ENTER YOUR NAME"
+              }
+            }
+          },
+          {
+            "id": "identity-canceled",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    543,
+                    732,
+                    591,
+                    744
+                  ],
+                  "label": "OTHER",
+                  "plate_bounds": [
+                    482,
+                    728,
+                    653,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    735,
+                    732,
+                    754,
+                    744
+                  ],
+                  "label": "OK",
+                  "plate_bounds": [
+                    659,
+                    728,
+                    830,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    893,
+                    732,
+                    950,
+                    744
+                  ],
+                  "label": "CANCEL",
+                  "plate_bounds": [
+                    836,
+                    728,
+                    1007,
+                    748
+                  ]
+                }
+              ],
+              "faction_frame": [
+                472,
+                545,
+                1019,
+                763
+              ],
+              "profile": {
+                "frame": [
+                  50,
+                  50,
+                  703,
+                  243
+                ],
+                "portrait_frame": [
+                  55,
+                  62,
+                  186,
+                  219
+                ],
+                "text_glyph_bounds": [
+                  196,
+                  68,
+                  682,
+                  200
+                ]
+              },
+              "rows": [
+                {
+                  "epithet_glyph_bounds": [
+                    925,
+                    585,
+                    1007,
+                    599
+                  ],
+                  "label": "GAIA'S STEPDAUGHTERS",
+                  "label_glyph_bounds": [
+                    482,
+                    585,
+                    635,
+                    599
+                  ],
+                  "row_bounds": [
+                    482,
+                    583,
+                    1007,
+                    599
+                  ],
+                  "selected": true
+                },
+                {
+                  "epithet_glyph_bounds": [
+                    918,
+                    604,
+                    1004,
+                    618
+                  ],
+                  "label": "HUMAN HIVE",
+                  "label_glyph_bounds": [
+                    489,
+                    604,
+                    569,
+                    616
+                  ],
+                  "row_bounds": [
+                    482,
+                    602,
+                    1007,
+                    618
+                  ],
+                  "selected": false
+                },
+                {
+                  "epithet_glyph_bounds": [
+                    905,
+                    623,
+                    1007,
+                    637
+                  ],
+                  "label": "UNIVERSITY OF PLANET",
+                  "label_glyph_bounds": [
+                    482,
+                    623,
+                    622,
+                    637
+                  ],
+                  "row_bounds": [
+                    482,
+                    621,
+                    1007,
+                    637
+                  ],
+                  "selected": false
+                },
+                {
+                  "epithet_glyph_bounds": [
+                    925,
+                    642,
+                    1004,
+                    656
+                  ],
+                  "label": "MORGAN INDUSTRIES",
+                  "label_glyph_bounds": [
+                    489,
+                    642,
+                    610,
+                    656
+                  ],
+                  "row_bounds": [
+                    482,
+                    640,
+                    1007,
+                    656
+                  ],
+                  "selected": false
+                },
+                {
+                  "epithet_glyph_bounds": [
+                    893,
+                    661,
+                    1007,
+                    675
+                  ],
+                  "label": "SPARTAN FEDERATION",
+                  "label_glyph_bounds": [
+                    482,
+                    661,
+                    618,
+                    675
+                  ],
+                  "row_bounds": [
+                    482,
+                    659,
+                    1007,
+                    675
+                  ],
+                  "selected": false
+                },
+                {
+                  "epithet_glyph_bounds": [
+                    862,
+                    680,
+                    1003,
+                    694
+                  ],
+                  "label": "THE LORD'S BELIEVERS",
+                  "label_glyph_bounds": [
+                    488,
+                    680,
+                    631,
+                    692
+                  ],
+                  "row_bounds": [
+                    482,
+                    678,
+                    1007,
+                    694
+                  ],
+                  "selected": false
+                },
+                {
+                  "epithet_glyph_bounds": [
+                    877,
+                    699,
+                    1007,
+                    713
+                  ],
+                  "label": "PEACEKEEPING FORCES",
+                  "label_glyph_bounds": [
+                    482,
+                    699,
+                    640,
+                    713
+                  ],
+                  "row_bounds": [
+                    482,
+                    697,
+                    1007,
+                    713
+                  ],
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "glyph_bounds": [
+                  676,
+                  556,
+                  812,
+                  566
+                ],
+                "label": "CHOOSE A FACTION"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "c207127e9ea7d9acfb0c7c5df9ff05692cacd4f785aa18699b6801d24d319231",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.classic_faction_identity_locations.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "0a61eb3642df750c0d5e516c3e3efeb4ad5ae7e1ce3163617759449327952a01",
+    "kind": "original-executable",
+    "name": "smac-classic-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "3a7b1a5c8a7ec72c96a59c76128164991e190b5873e3dd796c716e127a94ee4a",
+  "version": 1
+}

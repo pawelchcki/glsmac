@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "name": "Original coastal Workshop Transport production and initial launch",
+  "cases": [
+    {
+      "id": "workshop-coastal-transport-production-east-launch",
+      "algorithm": "ui.workshop_naval_launch.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid-with-shallow-coast",
+          "reference_rng_seed": 1,
+          "viewport": [1024, 768],
+          "shallow_patch": {"bounds": [20, 63, 27, 72], "contour": 50},
+          "added_starting_technologies": ["DocFlex", "Indust"],
+          "confirmed_project_mineral_input": {"natural": 9, "staged": 31, "project_id": 68},
+          "year_limit": 2102
+        },
+        "actions": [
+          "open-workshop",
+          "open-weapon",
+          "choose-transport",
+          "open-armor",
+          "choose-synthmetal",
+          "apply-design",
+          "leave-workshop",
+          "open-base",
+          "open-production-picker",
+          "highlight-transport",
+          "confirm-production",
+          "close-base",
+          "hold-scout",
+          "stage-minerals",
+          "complete-production",
+          "launch-east"
+        ]
+      }
+    }
+  ]
+}

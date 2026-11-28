@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "name": "Classic original faction roster and player name locations",
+  "cases": [
+    {
+      "id": "classic-faction-profile-and-player-name-return",
+      "algorithm": "ui.classic_faction_identity_locations.v1",
+      "input": {
+        "executable": "terran.exe",
+        "viewport": [1024, 768],
+        "keys": ["Enter", "Enter", "Enter", "Enter", "Enter", "ArrowDown", "ArrowUp", "Enter", "Escape"]
+      }
+    }
+  ]
+}
