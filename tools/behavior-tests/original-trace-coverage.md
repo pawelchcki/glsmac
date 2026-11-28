@@ -1078,6 +1078,15 @@ Psych click immediately after Reset reaches 20% in both repeats. OK keeps the
 [Energy allocation contract](ui/social-energy-allocation.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-social-energy-allocation.json)
 
+The original dual-ability Needlejet trace records 31 checkpoints and measures
+both Special Ability selectors, design card geometry and the original file
+selectors. Air Superiority and High Morale create Trained Gun Tactical with
+a 32-mineral quote. Removing High Morale creates a separate 24-mineral Gun
+Tactical. Loading the earlier save removes the second design and restores the
+original pair of abilities and reselected controls.
+[Dual-ability Needlejet contract](ui/design-workshop-needlejet-dual-ability.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-needlejet-dual-ability.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
