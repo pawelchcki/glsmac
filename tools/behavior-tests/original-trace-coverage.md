@@ -1214,6 +1214,15 @@ only change to the observed tile items. The tile stays outside Gaian visibility.
 [Pirates Kelp Farm contract](state_trace/ai-pirate-kelp-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-pirate-kelp.json)
 
+The classic Warning and Map Preferences trace records 13 checkpoints and
+locates all 17 warning choices across two pages plus eight Map Preferences
+choices. Cancel preserves the Gaia's Landing label. OK hides it, and a
+second OK restores the label to its original position in each run. The
+absolute label height varies across generated maps, so the published label
+rectangle uses its initial glyph origin. The other viewport bounds are exact.
+[Classic Map Preferences contract](ui/classic-map-preferences.md) ·
+[Original observations](ui/observations/smac-gog-classic-map-preferences.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
