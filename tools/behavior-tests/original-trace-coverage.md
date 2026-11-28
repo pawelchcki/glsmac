@@ -434,6 +434,16 @@ the picker opens and closes.
 [Nested Workshop location contract](ui/design-workshop-nested-locations.md) ·
 [Original spatial observations](ui/observations/smacx-gog-2.0-design-workshop-nested-locations.json)
 
+The Workshop disk persistence trace adds 23 matching checkpoints in two
+original runs. The player creates a Laser Squad, saves, retires the
+prototype, and holds the Scout. Accepting the filename for reload restores
+the saved native world and the committed design while the Load summary
+is still open. The design returns to the same native slot with the same
+components, material quotes, and painted roster location. Other design
+classes, naming edits and fresh-process loading remain open.
+[Workshop persistence contract](ui/design-workshop-persistence.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-persistence.json)
+
 The native Workshop tree trace records the window and all nine registered
 children at five checkpoints in each of two independent runs. It measures
 local and viewport bounds and retains two hidden button slots by ordinal.

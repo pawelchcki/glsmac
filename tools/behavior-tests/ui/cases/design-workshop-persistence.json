@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "name": "Original Workshop disk persistence after retiring a saved design",
+  "cases": [
+    {
+      "id": "workshop-save-retire-restore-laser-squad",
+      "algorithm": "ui.workshop_persistence.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "reference_rng_seed": 1,
+          "starting_technology_override": {"from": "Ecology", "to": "Physic"},
+          "viewport": [1024, 768],
+          "save_filename": "LASER.SAV"
+        },
+        "actions": [
+          "open-workshop",
+          "open-weapon-picker",
+          "select-laser",
+          "apply-design",
+          "close-to-save",
+          "open-save",
+          "name-save",
+          "confirm-save",
+          "reopen-to-retire",
+          "select-design-to-retire",
+          "request-retirement",
+          "highlight-retire-choice",
+          "confirm-retirement",
+          "close-after-retirement",
+          "hold-scout",
+          "open-load",
+          "choose-load-file",
+          "confirm-file-choice",
+          "confirm-load",
+          "reopen-loaded-workshop",
+          "select-restored-design",
+          "close-loaded-workshop"
+        ]
+      }
+    }
+  ]
+}
