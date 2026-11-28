@@ -1,0 +1,4832 @@
+{
+  "captured_at": "2026-11-28T19:38:02.748162+00:00",
+  "observations": [
+    {
+      "case_sha256": "71f08e34051b7131e69364ecd38114589988c902ed08606258307b8522412b54",
+      "id": "gaian-citizen-hive-mind-worm-scout-damage-6",
+      "output": {
+        "checkpoints": [
+          {
+            "after_action": "held",
+            "id": "held",
+            "state": {
+              "bases": [
+                {
+                  "id": "base:player:1:19:67:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Gaia's Landing",
+                  "native_slot": 0,
+                  "owner": "player:1",
+                  "population": 1,
+                  "project": {
+                    "id": 1,
+                    "name": "formers"
+                  },
+                  "resources": {
+                    "minerals": 9,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "id": "base:player:2:1:3:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "The Hive",
+                  "native_slot": 1,
+                  "owner": "player:2",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "id": "base:player:3:12:8:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "University Base",
+                  "native_slot": 2,
+                  "owner": "player:3",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "id": "base:player:4:37:53:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Morgan Industries",
+                  "native_slot": 3,
+                  "owner": "player:4",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "id": "base:player:5:32:20:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Sparta Command",
+                  "native_slot": 4,
+                  "owner": "player:5",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "id": "base:player:6:9:13:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "New Jerusalem",
+                  "native_slot": 5,
+                  "owner": "player:6",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "id": "base:player:7:14:60:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "U.N. Headquarters",
+                  "native_slot": 6,
+                  "owner": "player:7",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "encounter": {
+                "relations": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    2,
+                    0
+                  ],
+                  [
+                    1,
+                    3,
+                    0
+                  ],
+                  [
+                    1,
+                    4,
+                    0
+                  ],
+                  [
+                    1,
+                    5,
+                    0
+                  ],
+                  [
+                    1,
+                    6,
+                    0
+                  ],
+                  [
+                    1,
+                    7,
+                    0
+                  ],
+                  [
+                    2,
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    3,
+                    0
+                  ],
+                  [
+                    2,
+                    4,
+                    0
+                  ],
+                  [
+                    2,
+                    5,
+                    0
+                  ],
+                  [
+                    2,
+                    6,
+                    0
+                  ],
+                  [
+                    2,
+                    7,
+                    0
+                  ],
+                  [
+                    3,
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    1,
+                    0
+                  ],
+                  [
+                    3,
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    4,
+                    0
+                  ],
+                  [
+                    3,
+                    5,
+                    0
+                  ],
+                  [
+                    3,
+                    6,
+                    0
+                  ],
+                  [
+                    3,
+                    7,
+                    0
+                  ],
+                  [
+                    4,
+                    0,
+                    0
+                  ],
+                  [
+                    4,
+                    1,
+                    0
+                  ],
+                  [
+                    4,
+                    2,
+                    0
+                  ],
+                  [
+                    4,
+                    3,
+                    0
+                  ],
+                  [
+                    4,
+                    4,
+                    0
+                  ],
+                  [
+                    4,
+                    5,
+                    0
+                  ],
+                  [
+                    4,
+                    6,
+                    0
+                  ],
+                  [
+                    4,
+                    7,
+                    0
+                  ],
+                  [
+                    5,
+                    0,
+                    0
+                  ],
+                  [
+                    5,
+                    1,
+                    0
+                  ],
+                  [
+                    5,
+                    2,
+                    0
+                  ],
+                  [
+                    5,
+                    3,
+                    0
+                  ],
+                  [
+                    5,
+                    4,
+                    0
+                  ],
+                  [
+                    5,
+                    5,
+                    0
+                  ],
+                  [
+                    5,
+                    6,
+                    0
+                  ],
+                  [
+                    5,
+                    7,
+                    0
+                  ],
+                  [
+                    6,
+                    0,
+                    0
+                  ],
+                  [
+                    6,
+                    1,
+                    0
+                  ],
+                  [
+                    6,
+                    2,
+                    0
+                  ],
+                  [
+                    6,
+                    3,
+                    0
+                  ],
+                  [
+                    6,
+                    4,
+                    0
+                  ],
+                  [
+                    6,
+                    5,
+                    0
+                  ],
+                  [
+                    6,
+                    6,
+                    0
+                  ],
+                  [
+                    6,
+                    7,
+                    0
+                  ],
+                  [
+                    7,
+                    0,
+                    0
+                  ],
+                  [
+                    7,
+                    1,
+                    0
+                  ],
+                  [
+                    7,
+                    2,
+                    0
+                  ],
+                  [
+                    7,
+                    3,
+                    0
+                  ],
+                  [
+                    7,
+                    4,
+                    0
+                  ],
+                  [
+                    7,
+                    5,
+                    0
+                  ],
+                  [
+                    7,
+                    6,
+                    0
+                  ],
+                  [
+                    7,
+                    7,
+                    0
+                  ]
+                ],
+                "tiles": [
+                  {
+                    "climate": 96,
+                    "items": 4096,
+                    "occupant": 0,
+                    "role": "attacker_tile",
+                    "territory_owner": 2,
+                    "visible_mask": 4,
+                    "x": 1,
+                    "y": 5
+                  },
+                  {
+                    "climate": 96,
+                    "items": 4096,
+                    "occupant": 0,
+                    "role": "defender_tile",
+                    "territory_owner": 2,
+                    "visible_mask": 4,
+                    "x": 2,
+                    "y": 6
+                  }
+                ]
+              },
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "faction": "GAIANS",
+                  "id": "player:1",
+                  "is_human": true
+                },
+                {
+                  "faction": "HIVE",
+                  "id": "player:2",
+                  "is_human": false
+                },
+                {
+                  "faction": "UNIV",
+                  "id": "player:3",
+                  "is_human": false
+                },
+                {
+                  "faction": "MORGAN",
+                  "id": "player:4",
+                  "is_human": false
+                },
+                {
+                  "faction": "SPARTANS",
+                  "id": "player:5",
+                  "is_human": false
+                },
+                {
+                  "faction": "BELIEVE",
+                  "id": "player:6",
+                  "is_human": false
+                },
+                {
+                  "faction": "PEACE",
+                  "id": "player:7",
+                  "is_human": false
+                }
+              ],
+              "research": {
+                "player:1": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "target_id": -1
+                },
+                "player:2": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "target_id": -1
+                },
+                "player:3": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    2
+                  ],
+                  "target_id": -1
+                },
+                "player:4": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "target_id": -1
+                },
+                "player:5": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "target_id": -1
+                },
+                "player:6": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "target_id": -1
+                },
+                "player:7": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "target_id": -1
+                }
+              },
+              "turn": 1,
+              "units": [
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:1:scout-patrol",
+                  "movement_spent_thirds": 0,
+                  "native_morale": 1,
+                  "native_slot": 0,
+                  "order_code": 2,
+                  "owner": "player:1",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:2:scout-patrol",
+                  "movement_spent_thirds": 0,
+                  "native_morale": 1,
+                  "native_slot": 1,
+                  "order_code": 0,
+                  "owner": "player:2",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:2:mind-worms",
+                  "movement_spent_thirds": 0,
+                  "native_morale": 1,
+                  "native_slot": 2,
+                  "order_code": 0,
+                  "owner": "player:2",
+                  "prototype": "mind-worms",
+                  "prototype_id": 8,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:3:scout-patrol",
+                  "movement_spent_thirds": 0,
+                  "native_morale": 1,
+                  "native_slot": 3,
+                  "order_code": 0,
+                  "owner": "player:3",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:4:scout-patrol",
+                  "movement_spent_thirds": 0,
+                  "native_morale": 1,
+                  "native_slot": 4,
+                  "order_code": 0,
+                  "owner": "player:4",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:5:scout-rover",
+                  "movement_spent_thirds": 0,
+                  "native_morale": 1,
+                  "native_slot": 5,
+                  "order_code": 0,
+                  "owner": "player:5",
+                  "prototype": "scout-rover",
+                  "prototype_id": 320,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:6:scout-patrol",
+                  "movement_spent_thirds": 0,
+                  "native_morale": 1,
+                  "native_slot": 6,
+                  "order_code": 0,
+                  "owner": "player:6",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:7:scout-patrol",
+                  "movement_spent_thirds": 0,
+                  "native_morale": 1,
+                  "native_slot": 7,
+                  "order_code": 0,
+                  "owner": "player:7",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 14,
+                  "y": 60
+                }
+              ]
+            }
+          },
+          {
+            "after_action": "prepared",
+            "id": "prepared",
+            "state": {
+              "bases": [
+                {
+                  "id": "base:player:1:19:67:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Gaia's Landing",
+                  "native_slot": 0,
+                  "owner": "player:1",
+                  "population": 1,
+                  "project": {
+                    "id": 1,
+                    "name": "formers"
+                  },
+                  "resources": {
+                    "minerals": 9,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "id": "base:player:2:1:3:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "The Hive",
+                  "native_slot": 1,
+                  "owner": "player:2",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "id": "base:player:3:12:8:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "University Base",
+                  "native_slot": 2,
+                  "owner": "player:3",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "id": "base:player:4:37:53:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Morgan Industries",
+                  "native_slot": 3,
+                  "owner": "player:4",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "id": "base:player:5:32:20:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Sparta Command",
+                  "native_slot": 4,
+                  "owner": "player:5",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "id": "base:player:6:9:13:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "New Jerusalem",
+                  "native_slot": 5,
+                  "owner": "player:6",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "id": "base:player:7:14:60:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "U.N. Headquarters",
+                  "native_slot": 6,
+                  "owner": "player:7",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "encounter": {
+                "relations": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    2,
+                    24
+                  ],
+                  [
+                    1,
+                    3,
+                    0
+                  ],
+                  [
+                    1,
+                    4,
+                    0
+                  ],
+                  [
+                    1,
+                    5,
+                    0
+                  ],
+                  [
+                    1,
+                    6,
+                    0
+                  ],
+                  [
+                    1,
+                    7,
+                    0
+                  ],
+                  [
+                    2,
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    1,
+                    24
+                  ],
+                  [
+                    2,
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    3,
+                    0
+                  ],
+                  [
+                    2,
+                    4,
+                    0
+                  ],
+                  [
+                    2,
+                    5,
+                    0
+                  ],
+                  [
+                    2,
+                    6,
+                    0
+                  ],
+                  [
+                    2,
+                    7,
+                    0
+                  ],
+                  [
+                    3,
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    1,
+                    0
+                  ],
+                  [
+                    3,
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    4,
+                    0
+                  ],
+                  [
+                    3,
+                    5,
+                    0
+                  ],
+                  [
+                    3,
+                    6,
+                    0
+                  ],
+                  [
+                    3,
+                    7,
+                    0
+                  ],
+                  [
+                    4,
+                    0,
+                    0
+                  ],
+                  [
+                    4,
+                    1,
+                    0
+                  ],
+                  [
+                    4,
+                    2,
+                    0
+                  ],
+                  [
+                    4,
+                    3,
+                    0
+                  ],
+                  [
+                    4,
+                    4,
+                    0
+                  ],
+                  [
+                    4,
+                    5,
+                    0
+                  ],
+                  [
+                    4,
+                    6,
+                    0
+                  ],
+                  [
+                    4,
+                    7,
+                    0
+                  ],
+                  [
+                    5,
+                    0,
+                    0
+                  ],
+                  [
+                    5,
+                    1,
+                    0
+                  ],
+                  [
+                    5,
+                    2,
+                    0
+                  ],
+                  [
+                    5,
+                    3,
+                    0
+                  ],
+                  [
+                    5,
+                    4,
+                    0
+                  ],
+                  [
+                    5,
+                    5,
+                    0
+                  ],
+                  [
+                    5,
+                    6,
+                    0
+                  ],
+                  [
+                    5,
+                    7,
+                    0
+                  ],
+                  [
+                    6,
+                    0,
+                    0
+                  ],
+                  [
+                    6,
+                    1,
+                    0
+                  ],
+                  [
+                    6,
+                    2,
+                    0
+                  ],
+                  [
+                    6,
+                    3,
+                    0
+                  ],
+                  [
+                    6,
+                    4,
+                    0
+                  ],
+                  [
+                    6,
+                    5,
+                    0
+                  ],
+                  [
+                    6,
+                    6,
+                    0
+                  ],
+                  [
+                    6,
+                    7,
+                    0
+                  ],
+                  [
+                    7,
+                    0,
+                    0
+                  ],
+                  [
+                    7,
+                    1,
+                    0
+                  ],
+                  [
+                    7,
+                    2,
+                    0
+                  ],
+                  [
+                    7,
+                    3,
+                    0
+                  ],
+                  [
+                    7,
+                    4,
+                    0
+                  ],
+                  [
+                    7,
+                    5,
+                    0
+                  ],
+                  [
+                    7,
+                    6,
+                    0
+                  ],
+                  [
+                    7,
+                    7,
+                    0
+                  ]
+                ],
+                "tiles": [
+                  {
+                    "climate": 96,
+                    "items": 4098,
+                    "occupant": 2,
+                    "role": "attacker_tile",
+                    "territory_owner": 2,
+                    "visible_mask": 4,
+                    "x": 1,
+                    "y": 5
+                  },
+                  {
+                    "climate": 96,
+                    "items": 4098,
+                    "occupant": 1,
+                    "role": "defender_tile",
+                    "territory_owner": 2,
+                    "visible_mask": 4,
+                    "x": 2,
+                    "y": 6
+                  }
+                ]
+              },
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "faction": "GAIANS",
+                  "id": "player:1",
+                  "is_human": true
+                },
+                {
+                  "faction": "HIVE",
+                  "id": "player:2",
+                  "is_human": false
+                },
+                {
+                  "faction": "UNIV",
+                  "id": "player:3",
+                  "is_human": false
+                },
+                {
+                  "faction": "MORGAN",
+                  "id": "player:4",
+                  "is_human": false
+                },
+                {
+                  "faction": "SPARTANS",
+                  "id": "player:5",
+                  "is_human": false
+                },
+                {
+                  "faction": "BELIEVE",
+                  "id": "player:6",
+                  "is_human": false
+                },
+                {
+                  "faction": "PEACE",
+                  "id": "player:7",
+                  "is_human": false
+                }
+              ],
+              "research": {
+                "player:1": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "target_id": -1
+                },
+                "player:2": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "target_id": -1
+                },
+                "player:3": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    2
+                  ],
+                  "target_id": -1
+                },
+                "player:4": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "target_id": -1
+                },
+                "player:5": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "target_id": -1
+                },
+                "player:6": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "target_id": -1
+                },
+                "player:7": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "target_id": -1
+                }
+              },
+              "turn": 1,
+              "units": [
+                {
+                  "damage": 6,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:1:scout-patrol",
+                  "movement_spent_thirds": 0,
+                  "native_morale": 1,
+                  "native_slot": 0,
+                  "order_code": 2,
+                  "owner": "player:1",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 2,
+                  "y": 6
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:2:scout-patrol",
+                  "movement_spent_thirds": 0,
+                  "native_morale": 1,
+                  "native_slot": 1,
+                  "order_code": 0,
+                  "owner": "player:2",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:2:mind-worms",
+                  "movement_spent_thirds": 0,
+                  "native_morale": 1,
+                  "native_slot": 2,
+                  "order_code": 0,
+                  "owner": "player:2",
+                  "prototype": "mind-worms",
+                  "prototype_id": 8,
+                  "x": 1,
+                  "y": 5
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:3:scout-patrol",
+                  "movement_spent_thirds": 0,
+                  "native_morale": 1,
+                  "native_slot": 3,
+                  "order_code": 0,
+                  "owner": "player:3",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:4:scout-patrol",
+                  "movement_spent_thirds": 0,
+                  "native_morale": 1,
+                  "native_slot": 4,
+                  "order_code": 0,
+                  "owner": "player:4",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:5:scout-rover",
+                  "movement_spent_thirds": 0,
+                  "native_morale": 1,
+                  "native_slot": 5,
+                  "order_code": 0,
+                  "owner": "player:5",
+                  "prototype": "scout-rover",
+                  "prototype_id": 320,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:6:scout-patrol",
+                  "movement_spent_thirds": 0,
+                  "native_morale": 1,
+                  "native_slot": 6,
+                  "order_code": 0,
+                  "owner": "player:6",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:7:scout-patrol",
+                  "movement_spent_thirds": 0,
+                  "native_morale": 1,
+                  "native_slot": 7,
+                  "order_code": 0,
+                  "owner": "player:7",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 14,
+                  "y": 60
+                }
+              ]
+            }
+          },
+          {
+            "after_action": "resolved",
+            "id": "resolved",
+            "state": {
+              "ai_psi_attack": {
+                "attacker": "unit:player:2:mind-worms",
+                "committed": false,
+                "defender": "unit:player:1:scout-patrol",
+                "definitions": {
+                  "2": {
+                    "armor": {
+                      "id": 0,
+                      "name": "No Armor",
+                      "value": 1
+                    },
+                    "name": "Scout Patrol",
+                    "prototype_id": 2,
+                    "weapon": {
+                      "id": 0,
+                      "name": "Hand Weapons",
+                      "value": 1
+                    }
+                  },
+                  "8": {
+                    "armor": {
+                      "id": 9,
+                      "name": "Psi Defense",
+                      "value": -1
+                    },
+                    "name": "Mind Worms",
+                    "prototype_id": 8,
+                    "weapon": {
+                      "id": 15,
+                      "name": "Psi Attack",
+                      "value": -1
+                    }
+                  }
+                },
+                "events": [
+                  {
+                    "active": 2,
+                    "base_count": 7,
+                    "faction": 2,
+                    "kind": "enemy-turn",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "attacker": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 8,
+                      "slot": 2,
+                      "x": 1,
+                      "y": 5
+                    },
+                    "base_count": 7,
+                    "kind": "battle-fight",
+                    "offset": 2,
+                    "option": 0,
+                    "table_offset": 0,
+                    "target": [
+                      2,
+                      6
+                    ],
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "attacker": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 8,
+                      "slot": 2,
+                      "x": 1,
+                      "y": 5
+                    },
+                    "base_count": 7,
+                    "combat_type": 0,
+                    "defender": {
+                      "damage": 6,
+                      "morale": 1,
+                      "order": 2,
+                      "owner": 1,
+                      "prototype_id": 2,
+                      "slot": 0,
+                      "x": 2,
+                      "y": 6
+                    },
+                    "kind": "battle-compute",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "attacker": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 8,
+                      "slot": 2,
+                      "x": 1,
+                      "y": 5
+                    },
+                    "base_count": 7,
+                    "combat_type": 0,
+                    "defender": {
+                      "damage": 6,
+                      "morale": 1,
+                      "order": 2,
+                      "owner": 1,
+                      "prototype_id": 2,
+                      "slot": 0,
+                      "x": 2,
+                      "y": 6
+                    },
+                    "defense": 448,
+                    "kind": "battle-compute-return",
+                    "offense": 672,
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "attacker": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 8,
+                      "slot": 2,
+                      "x": 1,
+                      "y": 5
+                    },
+                    "base_count": 7,
+                    "combat_type": 0,
+                    "defender": {
+                      "damage": 6,
+                      "morale": 1,
+                      "order": 2,
+                      "owner": 1,
+                      "prototype_id": 2,
+                      "slot": 0,
+                      "x": 2,
+                      "y": 6
+                    },
+                    "kind": "battle-compute",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "attacker": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 8,
+                      "slot": 2,
+                      "x": 1,
+                      "y": 5
+                    },
+                    "base_count": 7,
+                    "combat_type": 0,
+                    "defender": {
+                      "damage": 6,
+                      "morale": 1,
+                      "order": 2,
+                      "owner": 1,
+                      "prototype_id": 2,
+                      "slot": 0,
+                      "x": 2,
+                      "y": 6
+                    },
+                    "defense": 448,
+                    "kind": "battle-compute-return",
+                    "offense": 672,
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 3,
+                    "base_count": 7,
+                    "faction": 3,
+                    "kind": "enemy-turn",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 4,
+                    "base_count": 7,
+                    "faction": 4,
+                    "kind": "enemy-turn",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 5,
+                    "base_count": 7,
+                    "faction": 5,
+                    "kind": "enemy-turn",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 6,
+                    "base_count": 7,
+                    "faction": 6,
+                    "kind": "enemy-turn",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 7,
+                    "base_count": 7,
+                    "faction": 7,
+                    "kind": "enemy-turn",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 0,
+                    "base_count": 7,
+                    "faction": 0,
+                    "kind": "enemy-turn",
+                    "turn": 2,
+                    "unit_count": 8
+                  }
+                ]
+              },
+              "bases": [
+                {
+                  "id": "base:player:1:19:67:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Gaia's Landing",
+                  "native_slot": 0,
+                  "owner": "player:1",
+                  "population": 1,
+                  "project": {
+                    "id": 1,
+                    "name": "formers"
+                  },
+                  "resources": {
+                    "minerals": 10,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "id": "base:player:2:1:3:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "The Hive",
+                  "native_slot": 1,
+                  "owner": "player:2",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 6,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "id": "base:player:3:12:8:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "University Base",
+                  "native_slot": 2,
+                  "owner": "player:3",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 6,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "id": "base:player:4:37:53:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Morgan Industries",
+                  "native_slot": 3,
+                  "owner": "player:4",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 6,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "id": "base:player:5:32:20:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Sparta Command",
+                  "native_slot": 4,
+                  "owner": "player:5",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 6,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "id": "base:player:6:9:13:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "New Jerusalem",
+                  "native_slot": 5,
+                  "owner": "player:6",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 6,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "id": "base:player:7:14:60:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "U.N. Headquarters",
+                  "native_slot": 6,
+                  "owner": "player:7",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 6,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "encounter": {
+                "relations": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    2,
+                    24
+                  ],
+                  [
+                    1,
+                    3,
+                    0
+                  ],
+                  [
+                    1,
+                    4,
+                    0
+                  ],
+                  [
+                    1,
+                    5,
+                    0
+                  ],
+                  [
+                    1,
+                    6,
+                    0
+                  ],
+                  [
+                    1,
+                    7,
+                    0
+                  ],
+                  [
+                    2,
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    1,
+                    24
+                  ],
+                  [
+                    2,
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    3,
+                    0
+                  ],
+                  [
+                    2,
+                    4,
+                    0
+                  ],
+                  [
+                    2,
+                    5,
+                    2147483648
+                  ],
+                  [
+                    2,
+                    6,
+                    0
+                  ],
+                  [
+                    2,
+                    7,
+                    0
+                  ],
+                  [
+                    3,
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    1,
+                    0
+                  ],
+                  [
+                    3,
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    4,
+                    2147483648
+                  ],
+                  [
+                    3,
+                    5,
+                    0
+                  ],
+                  [
+                    3,
+                    6,
+                    0
+                  ],
+                  [
+                    3,
+                    7,
+                    0
+                  ],
+                  [
+                    4,
+                    0,
+                    0
+                  ],
+                  [
+                    4,
+                    1,
+                    0
+                  ],
+                  [
+                    4,
+                    2,
+                    0
+                  ],
+                  [
+                    4,
+                    3,
+                    2147483648
+                  ],
+                  [
+                    4,
+                    4,
+                    0
+                  ],
+                  [
+                    4,
+                    5,
+                    0
+                  ],
+                  [
+                    4,
+                    6,
+                    0
+                  ],
+                  [
+                    4,
+                    7,
+                    0
+                  ],
+                  [
+                    5,
+                    0,
+                    0
+                  ],
+                  [
+                    5,
+                    1,
+                    0
+                  ],
+                  [
+                    5,
+                    2,
+                    2147483648
+                  ],
+                  [
+                    5,
+                    3,
+                    0
+                  ],
+                  [
+                    5,
+                    4,
+                    0
+                  ],
+                  [
+                    5,
+                    5,
+                    0
+                  ],
+                  [
+                    5,
+                    6,
+                    0
+                  ],
+                  [
+                    5,
+                    7,
+                    0
+                  ],
+                  [
+                    6,
+                    0,
+                    0
+                  ],
+                  [
+                    6,
+                    1,
+                    0
+                  ],
+                  [
+                    6,
+                    2,
+                    0
+                  ],
+                  [
+                    6,
+                    3,
+                    0
+                  ],
+                  [
+                    6,
+                    4,
+                    0
+                  ],
+                  [
+                    6,
+                    5,
+                    0
+                  ],
+                  [
+                    6,
+                    6,
+                    0
+                  ],
+                  [
+                    6,
+                    7,
+                    0
+                  ],
+                  [
+                    7,
+                    0,
+                    0
+                  ],
+                  [
+                    7,
+                    1,
+                    0
+                  ],
+                  [
+                    7,
+                    2,
+                    0
+                  ],
+                  [
+                    7,
+                    3,
+                    0
+                  ],
+                  [
+                    7,
+                    4,
+                    0
+                  ],
+                  [
+                    7,
+                    5,
+                    0
+                  ],
+                  [
+                    7,
+                    6,
+                    0
+                  ],
+                  [
+                    7,
+                    7,
+                    0
+                  ]
+                ],
+                "tiles": [
+                  {
+                    "climate": 96,
+                    "items": 4096,
+                    "occupant": 2,
+                    "role": "attacker_tile",
+                    "territory_owner": 2,
+                    "visible_mask": 4,
+                    "x": 1,
+                    "y": 5
+                  },
+                  {
+                    "climate": 96,
+                    "items": 4098,
+                    "occupant": 1,
+                    "role": "defender_tile",
+                    "territory_owner": 2,
+                    "visible_mask": 4,
+                    "x": 2,
+                    "y": 6
+                  }
+                ]
+              },
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "faction": "GAIANS",
+                  "id": "player:1",
+                  "is_human": true
+                },
+                {
+                  "faction": "HIVE",
+                  "id": "player:2",
+                  "is_human": false
+                },
+                {
+                  "faction": "UNIV",
+                  "id": "player:3",
+                  "is_human": false
+                },
+                {
+                  "faction": "MORGAN",
+                  "id": "player:4",
+                  "is_human": false
+                },
+                {
+                  "faction": "SPARTANS",
+                  "id": "player:5",
+                  "is_human": false
+                },
+                {
+                  "faction": "BELIEVE",
+                  "id": "player:6",
+                  "is_human": false
+                },
+                {
+                  "faction": "PEACE",
+                  "id": "player:7",
+                  "is_human": false
+                }
+              ],
+              "research": {
+                "player:1": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "target_id": -1
+                },
+                "player:2": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "target_id": -1
+                },
+                "player:3": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    2,
+                    3
+                  ],
+                  "target_id": -1
+                },
+                "player:4": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "target_id": -1
+                },
+                "player:5": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "target_id": -1
+                },
+                "player:6": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "target_id": -1
+                },
+                "player:7": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "target_id": -1
+                }
+              },
+              "turn": 2,
+              "units": [
+                {
+                  "damage": 5,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:1:scout-patrol",
+                  "movement_spent_thirds": 0,
+                  "native_morale": 1,
+                  "native_slot": 0,
+                  "order_code": 2,
+                  "owner": "player:1",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 2,
+                  "y": 6
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:2:scout-patrol",
+                  "movement_spent_thirds": 3,
+                  "native_morale": 1,
+                  "native_slot": 1,
+                  "order_code": 2,
+                  "owner": "player:2",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:2:mind-worms",
+                  "movement_spent_thirds": 3,
+                  "native_morale": 1,
+                  "native_slot": 2,
+                  "order_code": 0,
+                  "owner": "player:2",
+                  "prototype": "mind-worms",
+                  "prototype_id": 8,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:3:scout-patrol",
+                  "movement_spent_thirds": 3,
+                  "native_morale": 1,
+                  "native_slot": 3,
+                  "order_code": 0,
+                  "owner": "player:3",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 14,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:4:scout-patrol",
+                  "movement_spent_thirds": 3,
+                  "native_morale": 1,
+                  "native_slot": 4,
+                  "order_code": 0,
+                  "owner": "player:4",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 39,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:5:scout-rover",
+                  "movement_spent_thirds": 6,
+                  "native_morale": 1,
+                  "native_slot": 5,
+                  "order_code": 0,
+                  "owner": "player:5",
+                  "prototype": "scout-rover",
+                  "prototype_id": 320,
+                  "x": 35,
+                  "y": 19
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:6:scout-patrol",
+                  "movement_spent_thirds": 3,
+                  "native_morale": 1,
+                  "native_slot": 6,
+                  "order_code": 0,
+                  "owner": "player:6",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 11,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:7:scout-patrol",
+                  "movement_spent_thirds": 3,
+                  "native_morale": 1,
+                  "native_slot": 7,
+                  "order_code": 0,
+                  "owner": "player:7",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 16,
+                  "y": 60
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case_sha256": "c965e1eecd5c31c5be259ba09ab88bfe32cd280fc4fc741fe0947053832fdc80",
+      "id": "gaian-citizen-hive-mind-worm-scout-damage-9",
+      "output": {
+        "checkpoints": [
+          {
+            "after_action": "held",
+            "id": "held",
+            "state": {
+              "bases": [
+                {
+                  "id": "base:player:1:19:67:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Gaia's Landing",
+                  "native_slot": 0,
+                  "owner": "player:1",
+                  "population": 1,
+                  "project": {
+                    "id": 1,
+                    "name": "formers"
+                  },
+                  "resources": {
+                    "minerals": 9,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "id": "base:player:2:1:3:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "The Hive",
+                  "native_slot": 1,
+                  "owner": "player:2",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "id": "base:player:3:12:8:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "University Base",
+                  "native_slot": 2,
+                  "owner": "player:3",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "id": "base:player:4:37:53:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Morgan Industries",
+                  "native_slot": 3,
+                  "owner": "player:4",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "id": "base:player:5:32:20:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Sparta Command",
+                  "native_slot": 4,
+                  "owner": "player:5",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "id": "base:player:6:9:13:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "New Jerusalem",
+                  "native_slot": 5,
+                  "owner": "player:6",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "id": "base:player:7:14:60:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "U.N. Headquarters",
+                  "native_slot": 6,
+                  "owner": "player:7",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "encounter": {
+                "relations": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    2,
+                    0
+                  ],
+                  [
+                    1,
+                    3,
+                    0
+                  ],
+                  [
+                    1,
+                    4,
+                    0
+                  ],
+                  [
+                    1,
+                    5,
+                    0
+                  ],
+                  [
+                    1,
+                    6,
+                    0
+                  ],
+                  [
+                    1,
+                    7,
+                    0
+                  ],
+                  [
+                    2,
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    3,
+                    0
+                  ],
+                  [
+                    2,
+                    4,
+                    0
+                  ],
+                  [
+                    2,
+                    5,
+                    0
+                  ],
+                  [
+                    2,
+                    6,
+                    0
+                  ],
+                  [
+                    2,
+                    7,
+                    0
+                  ],
+                  [
+                    3,
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    1,
+                    0
+                  ],
+                  [
+                    3,
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    4,
+                    0
+                  ],
+                  [
+                    3,
+                    5,
+                    0
+                  ],
+                  [
+                    3,
+                    6,
+                    0
+                  ],
+                  [
+                    3,
+                    7,
+                    0
+                  ],
+                  [
+                    4,
+                    0,
+                    0
+                  ],
+                  [
+                    4,
+                    1,
+                    0
+                  ],
+                  [
+                    4,
+                    2,
+                    0
+                  ],
+                  [
+                    4,
+                    3,
+                    0
+                  ],
+                  [
+                    4,
+                    4,
+                    0
+                  ],
+                  [
+                    4,
+                    5,
+                    0
+                  ],
+                  [
+                    4,
+                    6,
+                    0
+                  ],
+                  [
+                    4,
+                    7,
+                    0
+                  ],
+                  [
+                    5,
+                    0,
+                    0
+                  ],
+                  [
+                    5,
+                    1,
+                    0
+                  ],
+                  [
+                    5,
+                    2,
+                    0
+                  ],
+                  [
+                    5,
+                    3,
+                    0
+                  ],
+                  [
+                    5,
+                    4,
+                    0
+                  ],
+                  [
+                    5,
+                    5,
+                    0
+                  ],
+                  [
+                    5,
+                    6,
+                    0
+                  ],
+                  [
+                    5,
+                    7,
+                    0
+                  ],
+                  [
+                    6,
+                    0,
+                    0
+                  ],
+                  [
+                    6,
+                    1,
+                    0
+                  ],
+                  [
+                    6,
+                    2,
+                    0
+                  ],
+                  [
+                    6,
+                    3,
+                    0
+                  ],
+                  [
+                    6,
+                    4,
+                    0
+                  ],
+                  [
+                    6,
+                    5,
+                    0
+                  ],
+                  [
+                    6,
+                    6,
+                    0
+                  ],
+                  [
+                    6,
+                    7,
+                    0
+                  ],
+                  [
+                    7,
+                    0,
+                    0
+                  ],
+                  [
+                    7,
+                    1,
+                    0
+                  ],
+                  [
+                    7,
+                    2,
+                    0
+                  ],
+                  [
+                    7,
+                    3,
+                    0
+                  ],
+                  [
+                    7,
+                    4,
+                    0
+                  ],
+                  [
+                    7,
+                    5,
+                    0
+                  ],
+                  [
+                    7,
+                    6,
+                    0
+                  ],
+                  [
+                    7,
+                    7,
+                    0
+                  ]
+                ],
+                "tiles": [
+                  {
+                    "climate": 96,
+                    "items": 4096,
+                    "occupant": 0,
+                    "role": "attacker_tile",
+                    "territory_owner": 2,
+                    "visible_mask": 4,
+                    "x": 1,
+                    "y": 5
+                  },
+                  {
+                    "climate": 96,
+                    "items": 4096,
+                    "occupant": 0,
+                    "role": "defender_tile",
+                    "territory_owner": 2,
+                    "visible_mask": 4,
+                    "x": 2,
+                    "y": 6
+                  }
+                ]
+              },
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "faction": "GAIANS",
+                  "id": "player:1",
+                  "is_human": true
+                },
+                {
+                  "faction": "HIVE",
+                  "id": "player:2",
+                  "is_human": false
+                },
+                {
+                  "faction": "UNIV",
+                  "id": "player:3",
+                  "is_human": false
+                },
+                {
+                  "faction": "MORGAN",
+                  "id": "player:4",
+                  "is_human": false
+                },
+                {
+                  "faction": "SPARTANS",
+                  "id": "player:5",
+                  "is_human": false
+                },
+                {
+                  "faction": "BELIEVE",
+                  "id": "player:6",
+                  "is_human": false
+                },
+                {
+                  "faction": "PEACE",
+                  "id": "player:7",
+                  "is_human": false
+                }
+              ],
+              "research": {
+                "player:1": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "target_id": -1
+                },
+                "player:2": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "target_id": -1
+                },
+                "player:3": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    2
+                  ],
+                  "target_id": -1
+                },
+                "player:4": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "target_id": -1
+                },
+                "player:5": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "target_id": -1
+                },
+                "player:6": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "target_id": -1
+                },
+                "player:7": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "target_id": -1
+                }
+              },
+              "turn": 1,
+              "units": [
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:1:scout-patrol",
+                  "movement_spent_thirds": 0,
+                  "native_morale": 1,
+                  "native_slot": 0,
+                  "order_code": 2,
+                  "owner": "player:1",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:2:scout-patrol",
+                  "movement_spent_thirds": 0,
+                  "native_morale": 1,
+                  "native_slot": 1,
+                  "order_code": 0,
+                  "owner": "player:2",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:2:mind-worms",
+                  "movement_spent_thirds": 0,
+                  "native_morale": 1,
+                  "native_slot": 2,
+                  "order_code": 0,
+                  "owner": "player:2",
+                  "prototype": "mind-worms",
+                  "prototype_id": 8,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:3:scout-patrol",
+                  "movement_spent_thirds": 0,
+                  "native_morale": 1,
+                  "native_slot": 3,
+                  "order_code": 0,
+                  "owner": "player:3",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:4:scout-patrol",
+                  "movement_spent_thirds": 0,
+                  "native_morale": 1,
+                  "native_slot": 4,
+                  "order_code": 0,
+                  "owner": "player:4",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:5:scout-rover",
+                  "movement_spent_thirds": 0,
+                  "native_morale": 1,
+                  "native_slot": 5,
+                  "order_code": 0,
+                  "owner": "player:5",
+                  "prototype": "scout-rover",
+                  "prototype_id": 320,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:6:scout-patrol",
+                  "movement_spent_thirds": 0,
+                  "native_morale": 1,
+                  "native_slot": 6,
+                  "order_code": 0,
+                  "owner": "player:6",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:7:scout-patrol",
+                  "movement_spent_thirds": 0,
+                  "native_morale": 1,
+                  "native_slot": 7,
+                  "order_code": 0,
+                  "owner": "player:7",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 14,
+                  "y": 60
+                }
+              ]
+            }
+          },
+          {
+            "after_action": "prepared",
+            "id": "prepared",
+            "state": {
+              "bases": [
+                {
+                  "id": "base:player:1:19:67:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Gaia's Landing",
+                  "native_slot": 0,
+                  "owner": "player:1",
+                  "population": 1,
+                  "project": {
+                    "id": 1,
+                    "name": "formers"
+                  },
+                  "resources": {
+                    "minerals": 9,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "id": "base:player:2:1:3:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "The Hive",
+                  "native_slot": 1,
+                  "owner": "player:2",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "id": "base:player:3:12:8:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "University Base",
+                  "native_slot": 2,
+                  "owner": "player:3",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "id": "base:player:4:37:53:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Morgan Industries",
+                  "native_slot": 3,
+                  "owner": "player:4",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "id": "base:player:5:32:20:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Sparta Command",
+                  "native_slot": 4,
+                  "owner": "player:5",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "id": "base:player:6:9:13:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "New Jerusalem",
+                  "native_slot": 5,
+                  "owner": "player:6",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "id": "base:player:7:14:60:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "U.N. Headquarters",
+                  "native_slot": 6,
+                  "owner": "player:7",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "encounter": {
+                "relations": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    2,
+                    24
+                  ],
+                  [
+                    1,
+                    3,
+                    0
+                  ],
+                  [
+                    1,
+                    4,
+                    0
+                  ],
+                  [
+                    1,
+                    5,
+                    0
+                  ],
+                  [
+                    1,
+                    6,
+                    0
+                  ],
+                  [
+                    1,
+                    7,
+                    0
+                  ],
+                  [
+                    2,
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    1,
+                    24
+                  ],
+                  [
+                    2,
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    3,
+                    0
+                  ],
+                  [
+                    2,
+                    4,
+                    0
+                  ],
+                  [
+                    2,
+                    5,
+                    0
+                  ],
+                  [
+                    2,
+                    6,
+                    0
+                  ],
+                  [
+                    2,
+                    7,
+                    0
+                  ],
+                  [
+                    3,
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    1,
+                    0
+                  ],
+                  [
+                    3,
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    4,
+                    0
+                  ],
+                  [
+                    3,
+                    5,
+                    0
+                  ],
+                  [
+                    3,
+                    6,
+                    0
+                  ],
+                  [
+                    3,
+                    7,
+                    0
+                  ],
+                  [
+                    4,
+                    0,
+                    0
+                  ],
+                  [
+                    4,
+                    1,
+                    0
+                  ],
+                  [
+                    4,
+                    2,
+                    0
+                  ],
+                  [
+                    4,
+                    3,
+                    0
+                  ],
+                  [
+                    4,
+                    4,
+                    0
+                  ],
+                  [
+                    4,
+                    5,
+                    0
+                  ],
+                  [
+                    4,
+                    6,
+                    0
+                  ],
+                  [
+                    4,
+                    7,
+                    0
+                  ],
+                  [
+                    5,
+                    0,
+                    0
+                  ],
+                  [
+                    5,
+                    1,
+                    0
+                  ],
+                  [
+                    5,
+                    2,
+                    0
+                  ],
+                  [
+                    5,
+                    3,
+                    0
+                  ],
+                  [
+                    5,
+                    4,
+                    0
+                  ],
+                  [
+                    5,
+                    5,
+                    0
+                  ],
+                  [
+                    5,
+                    6,
+                    0
+                  ],
+                  [
+                    5,
+                    7,
+                    0
+                  ],
+                  [
+                    6,
+                    0,
+                    0
+                  ],
+                  [
+                    6,
+                    1,
+                    0
+                  ],
+                  [
+                    6,
+                    2,
+                    0
+                  ],
+                  [
+                    6,
+                    3,
+                    0
+                  ],
+                  [
+                    6,
+                    4,
+                    0
+                  ],
+                  [
+                    6,
+                    5,
+                    0
+                  ],
+                  [
+                    6,
+                    6,
+                    0
+                  ],
+                  [
+                    6,
+                    7,
+                    0
+                  ],
+                  [
+                    7,
+                    0,
+                    0
+                  ],
+                  [
+                    7,
+                    1,
+                    0
+                  ],
+                  [
+                    7,
+                    2,
+                    0
+                  ],
+                  [
+                    7,
+                    3,
+                    0
+                  ],
+                  [
+                    7,
+                    4,
+                    0
+                  ],
+                  [
+                    7,
+                    5,
+                    0
+                  ],
+                  [
+                    7,
+                    6,
+                    0
+                  ],
+                  [
+                    7,
+                    7,
+                    0
+                  ]
+                ],
+                "tiles": [
+                  {
+                    "climate": 96,
+                    "items": 4098,
+                    "occupant": 2,
+                    "role": "attacker_tile",
+                    "territory_owner": 2,
+                    "visible_mask": 4,
+                    "x": 1,
+                    "y": 5
+                  },
+                  {
+                    "climate": 96,
+                    "items": 4098,
+                    "occupant": 1,
+                    "role": "defender_tile",
+                    "territory_owner": 2,
+                    "visible_mask": 4,
+                    "x": 2,
+                    "y": 6
+                  }
+                ]
+              },
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "faction": "GAIANS",
+                  "id": "player:1",
+                  "is_human": true
+                },
+                {
+                  "faction": "HIVE",
+                  "id": "player:2",
+                  "is_human": false
+                },
+                {
+                  "faction": "UNIV",
+                  "id": "player:3",
+                  "is_human": false
+                },
+                {
+                  "faction": "MORGAN",
+                  "id": "player:4",
+                  "is_human": false
+                },
+                {
+                  "faction": "SPARTANS",
+                  "id": "player:5",
+                  "is_human": false
+                },
+                {
+                  "faction": "BELIEVE",
+                  "id": "player:6",
+                  "is_human": false
+                },
+                {
+                  "faction": "PEACE",
+                  "id": "player:7",
+                  "is_human": false
+                }
+              ],
+              "research": {
+                "player:1": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "target_id": -1
+                },
+                "player:2": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "target_id": -1
+                },
+                "player:3": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    2
+                  ],
+                  "target_id": -1
+                },
+                "player:4": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "target_id": -1
+                },
+                "player:5": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "target_id": -1
+                },
+                "player:6": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "target_id": -1
+                },
+                "player:7": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "target_id": -1
+                }
+              },
+              "turn": 1,
+              "units": [
+                {
+                  "damage": 9,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:1:scout-patrol",
+                  "movement_spent_thirds": 0,
+                  "native_morale": 1,
+                  "native_slot": 0,
+                  "order_code": 2,
+                  "owner": "player:1",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 2,
+                  "y": 6
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:2:scout-patrol",
+                  "movement_spent_thirds": 0,
+                  "native_morale": 1,
+                  "native_slot": 1,
+                  "order_code": 0,
+                  "owner": "player:2",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:2:mind-worms",
+                  "movement_spent_thirds": 0,
+                  "native_morale": 1,
+                  "native_slot": 2,
+                  "order_code": 0,
+                  "owner": "player:2",
+                  "prototype": "mind-worms",
+                  "prototype_id": 8,
+                  "x": 1,
+                  "y": 5
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:3:scout-patrol",
+                  "movement_spent_thirds": 0,
+                  "native_morale": 1,
+                  "native_slot": 3,
+                  "order_code": 0,
+                  "owner": "player:3",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:4:scout-patrol",
+                  "movement_spent_thirds": 0,
+                  "native_morale": 1,
+                  "native_slot": 4,
+                  "order_code": 0,
+                  "owner": "player:4",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:5:scout-rover",
+                  "movement_spent_thirds": 0,
+                  "native_morale": 1,
+                  "native_slot": 5,
+                  "order_code": 0,
+                  "owner": "player:5",
+                  "prototype": "scout-rover",
+                  "prototype_id": 320,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:6:scout-patrol",
+                  "movement_spent_thirds": 0,
+                  "native_morale": 1,
+                  "native_slot": 6,
+                  "order_code": 0,
+                  "owner": "player:6",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:7:scout-patrol",
+                  "movement_spent_thirds": 0,
+                  "native_morale": 1,
+                  "native_slot": 7,
+                  "order_code": 0,
+                  "owner": "player:7",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 14,
+                  "y": 60
+                }
+              ]
+            }
+          },
+          {
+            "after_action": "resolved",
+            "id": "resolved",
+            "state": {
+              "ai_psi_attack": {
+                "attacker": "unit:player:2:mind-worms",
+                "committed": true,
+                "defender": "unit:player:1:scout-patrol",
+                "definitions": {
+                  "2": {
+                    "armor": {
+                      "id": 0,
+                      "name": "No Armor",
+                      "value": 1
+                    },
+                    "name": "Scout Patrol",
+                    "prototype_id": 2,
+                    "weapon": {
+                      "id": 0,
+                      "name": "Hand Weapons",
+                      "value": 1
+                    }
+                  },
+                  "8": {
+                    "armor": {
+                      "id": 9,
+                      "name": "Psi Defense",
+                      "value": -1
+                    },
+                    "name": "Mind Worms",
+                    "prototype_id": 8,
+                    "weapon": {
+                      "id": 15,
+                      "name": "Psi Attack",
+                      "value": -1
+                    }
+                  }
+                },
+                "events": [
+                  {
+                    "active": 2,
+                    "base_count": 7,
+                    "faction": 2,
+                    "kind": "enemy-turn",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "attacker": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 8,
+                      "slot": 2,
+                      "x": 1,
+                      "y": 5
+                    },
+                    "base_count": 7,
+                    "kind": "battle-fight",
+                    "offset": 2,
+                    "option": 0,
+                    "table_offset": 0,
+                    "target": [
+                      2,
+                      6
+                    ],
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "attacker": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 8,
+                      "slot": 2,
+                      "x": 1,
+                      "y": 5
+                    },
+                    "base_count": 7,
+                    "combat_type": 0,
+                    "defender": {
+                      "damage": 9,
+                      "morale": 1,
+                      "order": 2,
+                      "owner": 1,
+                      "prototype_id": 2,
+                      "slot": 0,
+                      "x": 2,
+                      "y": 6
+                    },
+                    "kind": "battle-compute",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "attacker": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 8,
+                      "slot": 2,
+                      "x": 1,
+                      "y": 5
+                    },
+                    "base_count": 7,
+                    "combat_type": 0,
+                    "defender": {
+                      "damage": 9,
+                      "morale": 1,
+                      "order": 2,
+                      "owner": 1,
+                      "prototype_id": 2,
+                      "slot": 0,
+                      "x": 2,
+                      "y": 6
+                    },
+                    "defense": 448,
+                    "kind": "battle-compute-return",
+                    "offense": 672,
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "attacker": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 8,
+                      "slot": 2,
+                      "x": 1,
+                      "y": 5
+                    },
+                    "base_count": 7,
+                    "combat_type": 0,
+                    "defender": {
+                      "damage": 9,
+                      "morale": 1,
+                      "order": 2,
+                      "owner": 1,
+                      "prototype_id": 2,
+                      "slot": 0,
+                      "x": 2,
+                      "y": 6
+                    },
+                    "kind": "battle-compute",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "attacker": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 8,
+                      "slot": 2,
+                      "x": 1,
+                      "y": 5
+                    },
+                    "base_count": 7,
+                    "combat_type": 0,
+                    "defender": {
+                      "damage": 9,
+                      "morale": 1,
+                      "order": 2,
+                      "owner": 1,
+                      "prototype_id": 2,
+                      "slot": 0,
+                      "x": 2,
+                      "y": 6
+                    },
+                    "defense": 448,
+                    "kind": "battle-compute-return",
+                    "offense": 672,
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "attacker": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 88,
+                      "owner": 2,
+                      "prototype_id": 8,
+                      "slot": 2,
+                      "x": 1,
+                      "y": 5
+                    },
+                    "base_count": 7,
+                    "kind": "battle-fight",
+                    "offset": 2,
+                    "option": 1,
+                    "table_offset": 0,
+                    "target": [
+                      2,
+                      6
+                    ],
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "attacker": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 88,
+                      "owner": 2,
+                      "prototype_id": 8,
+                      "slot": 2,
+                      "x": 1,
+                      "y": 5
+                    },
+                    "base_count": 7,
+                    "combat_type": 0,
+                    "defender": {
+                      "damage": 9,
+                      "morale": 1,
+                      "order": 2,
+                      "owner": 1,
+                      "prototype_id": 2,
+                      "slot": 0,
+                      "x": 2,
+                      "y": 6
+                    },
+                    "kind": "battle-compute",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "attacker": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 88,
+                      "owner": 2,
+                      "prototype_id": 8,
+                      "slot": 2,
+                      "x": 1,
+                      "y": 5
+                    },
+                    "base_count": 7,
+                    "combat_type": 0,
+                    "defender": {
+                      "damage": 9,
+                      "morale": 1,
+                      "order": 2,
+                      "owner": 1,
+                      "prototype_id": 2,
+                      "slot": 0,
+                      "x": 2,
+                      "y": 6
+                    },
+                    "defense": 448,
+                    "kind": "battle-compute-return",
+                    "offense": 672,
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "attacker": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 88,
+                      "owner": 2,
+                      "prototype_id": 8,
+                      "slot": 2,
+                      "x": 1,
+                      "y": 5
+                    },
+                    "base_count": 7,
+                    "combat_type": 0,
+                    "defender": {
+                      "damage": 9,
+                      "morale": 1,
+                      "order": 2,
+                      "owner": 1,
+                      "prototype_id": 2,
+                      "slot": 0,
+                      "x": 2,
+                      "y": 6
+                    },
+                    "kind": "battle-compute",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "attacker": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 88,
+                      "owner": 2,
+                      "prototype_id": 8,
+                      "slot": 2,
+                      "x": 1,
+                      "y": 5
+                    },
+                    "base_count": 7,
+                    "combat_type": 0,
+                    "defender": {
+                      "damage": 9,
+                      "morale": 1,
+                      "order": 2,
+                      "owner": 1,
+                      "prototype_id": 2,
+                      "slot": 0,
+                      "x": 2,
+                      "y": 6
+                    },
+                    "defense": 448,
+                    "kind": "battle-compute-return",
+                    "offense": 672,
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "base_count": 7,
+                    "kind": "vehicle-remove",
+                    "turn": 1,
+                    "unit": {
+                      "damage": 13,
+                      "morale": 1,
+                      "order": 2,
+                      "owner": 1,
+                      "prototype_id": 2,
+                      "slot": 0,
+                      "x": 2,
+                      "y": 6
+                    },
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 3,
+                    "base_count": 7,
+                    "faction": 3,
+                    "kind": "enemy-turn",
+                    "turn": 1,
+                    "unit_count": 7
+                  },
+                  {
+                    "active": 4,
+                    "base_count": 7,
+                    "faction": 4,
+                    "kind": "enemy-turn",
+                    "turn": 1,
+                    "unit_count": 7
+                  },
+                  {
+                    "active": 5,
+                    "base_count": 7,
+                    "faction": 5,
+                    "kind": "enemy-turn",
+                    "turn": 1,
+                    "unit_count": 7
+                  },
+                  {
+                    "active": 6,
+                    "base_count": 7,
+                    "faction": 6,
+                    "kind": "enemy-turn",
+                    "turn": 1,
+                    "unit_count": 7
+                  },
+                  {
+                    "active": 7,
+                    "base_count": 7,
+                    "faction": 7,
+                    "kind": "enemy-turn",
+                    "turn": 1,
+                    "unit_count": 7
+                  },
+                  {
+                    "active": 0,
+                    "base_count": 7,
+                    "faction": 0,
+                    "kind": "enemy-turn",
+                    "turn": 2,
+                    "unit_count": 7
+                  }
+                ]
+              },
+              "bases": [
+                {
+                  "id": "base:player:1:19:67:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Gaia's Landing",
+                  "native_slot": 0,
+                  "owner": "player:1",
+                  "population": 1,
+                  "project": {
+                    "id": 1,
+                    "name": "formers"
+                  },
+                  "resources": {
+                    "minerals": 10,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "id": "base:player:2:1:3:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "The Hive",
+                  "native_slot": 1,
+                  "owner": "player:2",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 6,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "id": "base:player:3:12:8:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "University Base",
+                  "native_slot": 2,
+                  "owner": "player:3",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 6,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "id": "base:player:4:37:53:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Morgan Industries",
+                  "native_slot": 3,
+                  "owner": "player:4",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 6,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "id": "base:player:5:32:20:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Sparta Command",
+                  "native_slot": 4,
+                  "owner": "player:5",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 6,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "id": "base:player:6:9:13:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "New Jerusalem",
+                  "native_slot": 5,
+                  "owner": "player:6",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 6,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "id": "base:player:7:14:60:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "U.N. Headquarters",
+                  "native_slot": 6,
+                  "owner": "player:7",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 6,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "encounter": {
+                "relations": [
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    2,
+                    2147516440
+                  ],
+                  [
+                    1,
+                    3,
+                    0
+                  ],
+                  [
+                    1,
+                    4,
+                    0
+                  ],
+                  [
+                    1,
+                    5,
+                    0
+                  ],
+                  [
+                    1,
+                    6,
+                    0
+                  ],
+                  [
+                    1,
+                    7,
+                    0
+                  ],
+                  [
+                    2,
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    1,
+                    2147516696
+                  ],
+                  [
+                    2,
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    3,
+                    0
+                  ],
+                  [
+                    2,
+                    4,
+                    0
+                  ],
+                  [
+                    2,
+                    5,
+                    2147483648
+                  ],
+                  [
+                    2,
+                    6,
+                    0
+                  ],
+                  [
+                    2,
+                    7,
+                    0
+                  ],
+                  [
+                    3,
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    1,
+                    0
+                  ],
+                  [
+                    3,
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    4,
+                    2147483648
+                  ],
+                  [
+                    3,
+                    5,
+                    0
+                  ],
+                  [
+                    3,
+                    6,
+                    0
+                  ],
+                  [
+                    3,
+                    7,
+                    0
+                  ],
+                  [
+                    4,
+                    0,
+                    0
+                  ],
+                  [
+                    4,
+                    1,
+                    0
+                  ],
+                  [
+                    4,
+                    2,
+                    0
+                  ],
+                  [
+                    4,
+                    3,
+                    2147483648
+                  ],
+                  [
+                    4,
+                    4,
+                    0
+                  ],
+                  [
+                    4,
+                    5,
+                    0
+                  ],
+                  [
+                    4,
+                    6,
+                    0
+                  ],
+                  [
+                    4,
+                    7,
+                    0
+                  ],
+                  [
+                    5,
+                    0,
+                    0
+                  ],
+                  [
+                    5,
+                    1,
+                    0
+                  ],
+                  [
+                    5,
+                    2,
+                    2147483648
+                  ],
+                  [
+                    5,
+                    3,
+                    0
+                  ],
+                  [
+                    5,
+                    4,
+                    0
+                  ],
+                  [
+                    5,
+                    5,
+                    0
+                  ],
+                  [
+                    5,
+                    6,
+                    0
+                  ],
+                  [
+                    5,
+                    7,
+                    0
+                  ],
+                  [
+                    6,
+                    0,
+                    0
+                  ],
+                  [
+                    6,
+                    1,
+                    0
+                  ],
+                  [
+                    6,
+                    2,
+                    0
+                  ],
+                  [
+                    6,
+                    3,
+                    0
+                  ],
+                  [
+                    6,
+                    4,
+                    0
+                  ],
+                  [
+                    6,
+                    5,
+                    0
+                  ],
+                  [
+                    6,
+                    6,
+                    0
+                  ],
+                  [
+                    6,
+                    7,
+                    0
+                  ],
+                  [
+                    7,
+                    0,
+                    0
+                  ],
+                  [
+                    7,
+                    1,
+                    0
+                  ],
+                  [
+                    7,
+                    2,
+                    0
+                  ],
+                  [
+                    7,
+                    3,
+                    0
+                  ],
+                  [
+                    7,
+                    4,
+                    0
+                  ],
+                  [
+                    7,
+                    5,
+                    0
+                  ],
+                  [
+                    7,
+                    6,
+                    0
+                  ],
+                  [
+                    7,
+                    7,
+                    0
+                  ]
+                ],
+                "tiles": [
+                  {
+                    "climate": 96,
+                    "items": 1052674,
+                    "occupant": 2,
+                    "role": "attacker_tile",
+                    "territory_owner": 2,
+                    "visible_mask": 4,
+                    "x": 1,
+                    "y": 5
+                  },
+                  {
+                    "climate": 96,
+                    "items": 4096,
+                    "occupant": 1,
+                    "role": "defender_tile",
+                    "territory_owner": 2,
+                    "visible_mask": 4,
+                    "x": 2,
+                    "y": 6
+                  }
+                ]
+              },
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "faction": "GAIANS",
+                  "id": "player:1",
+                  "is_human": true
+                },
+                {
+                  "faction": "HIVE",
+                  "id": "player:2",
+                  "is_human": false
+                },
+                {
+                  "faction": "UNIV",
+                  "id": "player:3",
+                  "is_human": false
+                },
+                {
+                  "faction": "MORGAN",
+                  "id": "player:4",
+                  "is_human": false
+                },
+                {
+                  "faction": "SPARTANS",
+                  "id": "player:5",
+                  "is_human": false
+                },
+                {
+                  "faction": "BELIEVE",
+                  "id": "player:6",
+                  "is_human": false
+                },
+                {
+                  "faction": "PEACE",
+                  "id": "player:7",
+                  "is_human": false
+                }
+              ],
+              "research": {
+                "player:1": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "target_id": -1
+                },
+                "player:2": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "target_id": -1
+                },
+                "player:3": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    0,
+                    2
+                  ],
+                  "target_id": -1
+                },
+                "player:4": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "target_id": -1
+                },
+                "player:5": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "target_id": -1
+                },
+                "player:6": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "target_id": -1
+                },
+                "player:7": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "target_id": -1
+                }
+              },
+              "turn": 2,
+              "units": [
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:2:scout-patrol",
+                  "movement_spent_thirds": 3,
+                  "native_morale": 1,
+                  "native_slot": 0,
+                  "order_code": 2,
+                  "owner": "player:2",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "damage": 3,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:2:mind-worms",
+                  "movement_spent_thirds": 3,
+                  "native_morale": 2,
+                  "native_slot": 1,
+                  "order_code": 88,
+                  "owner": "player:2",
+                  "prototype": "mind-worms",
+                  "prototype_id": 8,
+                  "x": 1,
+                  "y": 5
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:3:scout-patrol",
+                  "movement_spent_thirds": 3,
+                  "native_morale": 1,
+                  "native_slot": 2,
+                  "order_code": 0,
+                  "owner": "player:3",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 14,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:4:scout-patrol",
+                  "movement_spent_thirds": 3,
+                  "native_morale": 1,
+                  "native_slot": 3,
+                  "order_code": 0,
+                  "owner": "player:4",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 39,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:5:scout-rover",
+                  "movement_spent_thirds": 6,
+                  "native_morale": 1,
+                  "native_slot": 4,
+                  "order_code": 0,
+                  "owner": "player:5",
+                  "prototype": "scout-rover",
+                  "prototype_id": 320,
+                  "x": 35,
+                  "y": 19
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:6:scout-patrol",
+                  "movement_spent_thirds": 3,
+                  "native_morale": 1,
+                  "native_slot": 5,
+                  "order_code": 0,
+                  "owner": "player:6",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 11,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit:player:7:scout-patrol",
+                  "movement_spent_thirds": 3,
+                  "native_morale": 1,
+                  "native_slot": 6,
+                  "order_code": 0,
+                  "owner": "player:7",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 16,
+                  "y": 60
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "ad9e4756fd34d246d9e43b426e5ccb6240bdd7d39ec706c0959b7eeb38d6a58b",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "game.state_trace.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "hive_source_sha256": "9f8589fb7ded96e7126e9537b71586316655da75a7c70aa2dd651e5ed3f64473",
+    "kind": "original-executable",
+    "map_sha256": "b561f828c7bb1108cb02732d2e9ffcfcc9e920f93e48356dcca7ec85e37c7628",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2",
+    "profile": "ai-hive-psi-attack-v1"
+  },
+  "repeat": 2,
+  "suite_sha256": "ccf24ab45d18d4378b523d04a8a17884f42cba7b6ed78bde33b256db8c1bb083",
+  "version": 1
+}

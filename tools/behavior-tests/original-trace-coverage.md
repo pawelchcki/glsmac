@@ -1327,6 +1327,15 @@ empty queue rows stay fixed at MY2103.
 [Classic Laser retirement contract](ui/classic-workshop-laser-retire.md) ·
 [Original observations](ui/observations/smac-gog-classic-workshop-laser-retire.json)
 
+Two original Hive psi encounters record six all-player checkpoints and
+30 native events. The declared starting worlds differ in the Scout's
+damage. The original evaluates the same `(2,6)` tile with matching
+strength values. At damage 6, the Hive Mind Worms return to base. At
+damage 9, they attack, remove the Scout and survive. The trace keeps all
+56 directed relationship slots. Combat presentation and scoring remain open.
+[Hive psi encounter contract](state_trace/ai-hive-psi-attack-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-psi-attack.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
