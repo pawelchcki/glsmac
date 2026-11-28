@@ -1240,6 +1240,15 @@ native world coordinates. The route is outside Gaian visibility.
 [Pirates sea founding contract](state_trace/ai-pirate-sea-founding-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-pirate-sea-founding.json)
 
+The original classic Laser Squad design trace records 18 checkpoints and
+measures the cards, picker, draft and original city availability. On a
+declared Applied Physics input, Apply creates a 20-mineral Laser Squad.
+The original retains `1. Laser` on reopen and offers Laser Squad in city
+production while Colony Pod stays active. Estimated build times vary
+with generated terrain. Their vertical glyph locations are recorded.
+[Classic Laser Squad contract](ui/classic-workshop-laser.md) ·
+[Original observations](ui/observations/smac-gog-classic-workshop-laser.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

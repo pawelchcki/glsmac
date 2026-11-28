@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "name": "Classic original new Laser Squad draft, roster persistence and production availability",
+  "cases": [
+    {
+      "id": "classic-workshop-create-and-reselect-laser-squad",
+      "algorithm": "ui.classic_workshop_laser.v1",
+      "input": {
+        "executable": "terran.exe",
+        "viewport": [1024, 768],
+        "prefix": "classic-gaian-planetfall-first-base-and-tour-close",
+        "starting_technology": {"file": "gaians.txt", "from": "Ecology", "to": "Physic"},
+        "steps": [
+          {"id": "city-tour", "input": "Enter", "screen": "city-tour"},
+          {"id": "city-before", "input": [472, 735], "target": "tour-close", "screen": "city"},
+          {"id": "production-before", "input": [180, 722], "target": "change-production", "screen": "production", "focus": 1, "options": ["SCOUT PATROL", "COLONY POD", "STOCKPILE ENERGY"]},
+          {"id": "cancel-before", "input": [668, 514], "target": "cancel", "screen": "city"},
+          {"id": "map-before", "input": [649, 523], "target": "ok", "screen": "map"},
+          {"id": "workshop-tour", "input": "u", "screen": "tour"},
+          {"id": "continue-workshop", "input": [479, 733], "target": "tour-continue", "screen": "draft"},
+          {"id": "open-weapon", "input": [296, 307], "target": "weapon", "screen": "weapon"},
+          {"id": "choose-laser", "input": [403, 220], "target": "weapon-0-1", "screen": "draft"},
+          {"id": "apply", "input": [295, 500], "target": "apply", "screen": "applied"},
+          {"id": "done", "input": [289, 523], "target": "done", "screen": "map"},
+          {"id": "reopen", "input": "u", "screen": "reopened"},
+          {"id": "reselect-laser", "input": [347, 734], "target": "roster-4", "screen": "reselected"},
+          {"id": "leave-workshop", "input": [289, 523], "target": "done", "screen": "map"},
+          {"id": "city-after", "input": "Enter", "screen": "city"},
+          {"id": "production-after", "input": [180, 722], "target": "change-production", "screen": "production", "focus": 2, "options": ["LASER SQUAD", "SCOUT PATROL", "COLONY POD", "STOCKPILE ENERGY"]},
+          {"id": "cancel-after", "input": [668, 514], "target": "cancel", "screen": "city"},
+          {"id": "close-city", "input": [649, 523], "target": "ok", "screen": "map"}
+        ]
+      }
+    }
+  ]
+}
