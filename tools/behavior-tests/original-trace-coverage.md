@@ -1125,6 +1125,15 @@ registry and controls reached by Zoom.
 [Base Locator contract](ui/base-locator-locations.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-base-locator-locations.json)
 
+Two original individual Upgrade Unit routes record 14 checkpoints and
+191 measured viewport elements. The 40-credit upgrade offers a single
+acknowledgment at 14 credits. At 114 credits, declining preserves the unit.
+Confirming through Ctrl+U costs 40, upgrades the same unit in place, spends
+its remaining movement and paints Already Moved. The original queued project
+and both unit designs remain available.
+[Individual upgrade contract](ui/design-workshop-individual-upgrade.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-individual-upgrade.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
