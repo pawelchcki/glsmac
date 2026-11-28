@@ -492,6 +492,16 @@ paint order and unregistered elements remain open.
 [Map widget tree contract](ui/map-widget-tree.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-map-widget-tree.json)
 
+The independent lower HUD root has 97 registered entries across three
+checkpoints in two original runs. It retains 92 direct children throughout.
+World Map and Detail Map stay registered with the same native viewport
+bounds. Selecting either view changes which one is visible and its
+registry position. Measurements from the rendered screen agree with six
+native button rectangles and give separate bounds for the World Map frame.
+The observed world, active Scout and modal state stay fixed.
+[Lower HUD widget tree contract](ui/lower-hud-widget-tree.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-lower-hud-widget-tree.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

@@ -1,0 +1,2230 @@
+{
+  "captured_at": "2026-11-28T15:22:57.564931+00:00",
+  "observations": [
+    {
+      "case_sha256": "4aa9a126307ea36d7ed9c1ccc7802a24c70393427d0fb5193de0c20101e495eb",
+      "id": "original-first-city-lower-hud-map-display-registry",
+      "output": {
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "action": "initial-world-map",
+            "locally_visible": [
+              "lower-hud",
+              "world-map",
+              "detail-map-control",
+              "world-map-control",
+              "commlink",
+              "menu",
+              "information-control",
+              "message-control",
+              "lower-hud/child-38/child-0/child-0",
+              "lower-hud/child-38/child-0/child-1"
+            ],
+            "painted_controls": {
+              "commlink": [
+                908,
+                533,
+                1014,
+                547
+              ],
+              "detail-map-control": [
+                960,
+                725,
+                1014,
+                757
+              ],
+              "information-control": [
+                734,
+                654,
+                754,
+                674
+              ],
+              "menu": [
+                11,
+                531,
+                117,
+                545
+              ],
+              "message-control": [
+                734,
+                586,
+                754,
+                606
+              ],
+              "world-map-control": [
+                904,
+                725,
+                958,
+                757
+              ]
+            },
+            "registry_order": [
+              "lower-hud",
+              "world-map",
+              "detail-map-control",
+              "world-map-control",
+              "commlink",
+              "menu",
+              "information-control",
+              "message-control",
+              "lower-hud/child-7",
+              "lower-hud/child-8",
+              "lower-hud/child-9",
+              "lower-hud/child-10",
+              "lower-hud/child-11",
+              "lower-hud/child-12",
+              "lower-hud/child-13",
+              "lower-hud/child-14",
+              "lower-hud/child-15",
+              "lower-hud/child-16",
+              "lower-hud/child-17",
+              "lower-hud/child-18",
+              "lower-hud/child-19",
+              "lower-hud/child-20",
+              "lower-hud/child-21",
+              "lower-hud/child-22",
+              "lower-hud/child-23",
+              "lower-hud/child-24",
+              "lower-hud/child-25",
+              "lower-hud/child-26",
+              "lower-hud/child-27",
+              "lower-hud/child-28",
+              "lower-hud/child-29",
+              "lower-hud/child-30",
+              "lower-hud/child-31",
+              "lower-hud/child-32",
+              "lower-hud/child-33",
+              "lower-hud/child-34",
+              "lower-hud/child-35",
+              "lower-hud/child-36",
+              "lower-hud/child-36/child-0",
+              "detail-map",
+              "lower-hud/child-38",
+              "lower-hud/child-38/child-0",
+              "lower-hud/child-38/child-0/child-0",
+              "lower-hud/child-38/child-0/child-1",
+              "lower-hud/child-39",
+              "lower-hud/child-40",
+              "lower-hud/child-41",
+              "lower-hud/child-42",
+              "lower-hud/child-43",
+              "lower-hud/child-44",
+              "lower-hud/child-45",
+              "lower-hud/child-46",
+              "lower-hud/child-47",
+              "lower-hud/child-48",
+              "lower-hud/child-49",
+              "lower-hud/child-50",
+              "lower-hud/child-51",
+              "lower-hud/child-52",
+              "lower-hud/child-53",
+              "lower-hud/child-54",
+              "lower-hud/child-55",
+              "lower-hud/child-56",
+              "lower-hud/child-57",
+              "lower-hud/child-58",
+              "lower-hud/child-59",
+              "lower-hud/child-60",
+              "lower-hud/child-61",
+              "lower-hud/child-62",
+              "lower-hud/child-63",
+              "lower-hud/child-64",
+              "lower-hud/child-65",
+              "lower-hud/child-66",
+              "lower-hud/child-67",
+              "lower-hud/child-68",
+              "lower-hud/child-69",
+              "lower-hud/child-70",
+              "lower-hud/child-71",
+              "lower-hud/child-72",
+              "lower-hud/child-73",
+              "lower-hud/child-74",
+              "lower-hud/child-75",
+              "lower-hud/child-76",
+              "lower-hud/child-77",
+              "lower-hud/child-78",
+              "lower-hud/child-79",
+              "lower-hud/child-80",
+              "lower-hud/child-81",
+              "lower-hud/child-82",
+              "lower-hud/child-83",
+              "lower-hud/child-84",
+              "lower-hud/child-85",
+              "lower-hud/child-86",
+              "lower-hud/child-87",
+              "lower-hud/child-88",
+              "lower-hud/child-89",
+              "lower-hud/child-90",
+              "lower-hud/child-91"
+            ],
+            "subtree_visible": [
+              "lower-hud",
+              "world-map",
+              "detail-map-control",
+              "world-map-control",
+              "commlink",
+              "menu",
+              "information-control",
+              "message-control"
+            ],
+            "surface_paint": {
+              "bounds": [
+                827,
+                679,
+                965,
+                716
+              ],
+              "id": "world-map",
+              "measurement": "viewport-frame-pixels"
+            },
+            "turn_complete_paint": {
+              "bounds": [
+                783,
+                572,
+                1016,
+                595
+              ],
+              "text": "TURN COMPLETE"
+            }
+          },
+          {
+            "action": "show-detail-map",
+            "locally_visible": [
+              "lower-hud",
+              "detail-map",
+              "detail-map-control",
+              "world-map-control",
+              "commlink",
+              "menu",
+              "information-control",
+              "message-control",
+              "lower-hud/child-38/child-0/child-0",
+              "lower-hud/child-38/child-0/child-1"
+            ],
+            "painted_controls": {
+              "commlink": [
+                908,
+                533,
+                1014,
+                547
+              ],
+              "detail-map-control": [
+                960,
+                725,
+                1014,
+                757
+              ],
+              "information-control": [
+                734,
+                654,
+                754,
+                674
+              ],
+              "menu": [
+                11,
+                531,
+                117,
+                545
+              ],
+              "message-control": [
+                734,
+                586,
+                754,
+                606
+              ],
+              "world-map-control": [
+                904,
+                725,
+                958,
+                757
+              ]
+            },
+            "registry_order": [
+              "lower-hud",
+              "detail-map",
+              "detail-map-control",
+              "world-map",
+              "world-map-control",
+              "commlink",
+              "menu",
+              "information-control",
+              "message-control",
+              "lower-hud/child-7",
+              "lower-hud/child-8",
+              "lower-hud/child-9",
+              "lower-hud/child-10",
+              "lower-hud/child-11",
+              "lower-hud/child-12",
+              "lower-hud/child-13",
+              "lower-hud/child-14",
+              "lower-hud/child-15",
+              "lower-hud/child-16",
+              "lower-hud/child-17",
+              "lower-hud/child-18",
+              "lower-hud/child-19",
+              "lower-hud/child-20",
+              "lower-hud/child-21",
+              "lower-hud/child-22",
+              "lower-hud/child-23",
+              "lower-hud/child-24",
+              "lower-hud/child-25",
+              "lower-hud/child-26",
+              "lower-hud/child-27",
+              "lower-hud/child-28",
+              "lower-hud/child-29",
+              "lower-hud/child-30",
+              "lower-hud/child-31",
+              "lower-hud/child-32",
+              "lower-hud/child-33",
+              "lower-hud/child-34",
+              "lower-hud/child-35",
+              "lower-hud/child-36",
+              "lower-hud/child-36/child-0",
+              "lower-hud/child-38",
+              "lower-hud/child-38/child-0",
+              "lower-hud/child-38/child-0/child-0",
+              "lower-hud/child-38/child-0/child-1",
+              "lower-hud/child-39",
+              "lower-hud/child-40",
+              "lower-hud/child-41",
+              "lower-hud/child-42",
+              "lower-hud/child-43",
+              "lower-hud/child-44",
+              "lower-hud/child-45",
+              "lower-hud/child-46",
+              "lower-hud/child-47",
+              "lower-hud/child-48",
+              "lower-hud/child-49",
+              "lower-hud/child-50",
+              "lower-hud/child-51",
+              "lower-hud/child-52",
+              "lower-hud/child-53",
+              "lower-hud/child-54",
+              "lower-hud/child-55",
+              "lower-hud/child-56",
+              "lower-hud/child-57",
+              "lower-hud/child-58",
+              "lower-hud/child-59",
+              "lower-hud/child-60",
+              "lower-hud/child-61",
+              "lower-hud/child-62",
+              "lower-hud/child-63",
+              "lower-hud/child-64",
+              "lower-hud/child-65",
+              "lower-hud/child-66",
+              "lower-hud/child-67",
+              "lower-hud/child-68",
+              "lower-hud/child-69",
+              "lower-hud/child-70",
+              "lower-hud/child-71",
+              "lower-hud/child-72",
+              "lower-hud/child-73",
+              "lower-hud/child-74",
+              "lower-hud/child-75",
+              "lower-hud/child-76",
+              "lower-hud/child-77",
+              "lower-hud/child-78",
+              "lower-hud/child-79",
+              "lower-hud/child-80",
+              "lower-hud/child-81",
+              "lower-hud/child-82",
+              "lower-hud/child-83",
+              "lower-hud/child-84",
+              "lower-hud/child-85",
+              "lower-hud/child-86",
+              "lower-hud/child-87",
+              "lower-hud/child-88",
+              "lower-hud/child-89",
+              "lower-hud/child-90",
+              "lower-hud/child-91"
+            ],
+            "subtree_visible": [
+              "lower-hud",
+              "detail-map",
+              "detail-map-control",
+              "world-map-control",
+              "commlink",
+              "menu",
+              "information-control",
+              "message-control"
+            ],
+            "surface_paint": {
+              "bounds": [
+                780,
+                599,
+                1019,
+                718
+              ],
+              "id": "detail-map",
+              "measurement": "grid-line-pixels"
+            },
+            "turn_complete_paint": {
+              "bounds": [
+                783,
+                572,
+                1016,
+                595
+              ],
+              "text": "TURN COMPLETE"
+            }
+          },
+          {
+            "action": "show-world-map",
+            "locally_visible": [
+              "lower-hud",
+              "world-map",
+              "world-map-control",
+              "detail-map-control",
+              "commlink",
+              "menu",
+              "information-control",
+              "message-control",
+              "lower-hud/child-38/child-0/child-0",
+              "lower-hud/child-38/child-0/child-1"
+            ],
+            "painted_controls": {
+              "commlink": [
+                908,
+                533,
+                1014,
+                547
+              ],
+              "detail-map-control": [
+                960,
+                725,
+                1014,
+                757
+              ],
+              "information-control": [
+                734,
+                654,
+                754,
+                674
+              ],
+              "menu": [
+                11,
+                531,
+                117,
+                545
+              ],
+              "message-control": [
+                734,
+                586,
+                754,
+                606
+              ],
+              "world-map-control": [
+                904,
+                725,
+                958,
+                757
+              ]
+            },
+            "registry_order": [
+              "lower-hud",
+              "world-map",
+              "world-map-control",
+              "detail-map",
+              "detail-map-control",
+              "commlink",
+              "menu",
+              "information-control",
+              "message-control",
+              "lower-hud/child-7",
+              "lower-hud/child-8",
+              "lower-hud/child-9",
+              "lower-hud/child-10",
+              "lower-hud/child-11",
+              "lower-hud/child-12",
+              "lower-hud/child-13",
+              "lower-hud/child-14",
+              "lower-hud/child-15",
+              "lower-hud/child-16",
+              "lower-hud/child-17",
+              "lower-hud/child-18",
+              "lower-hud/child-19",
+              "lower-hud/child-20",
+              "lower-hud/child-21",
+              "lower-hud/child-22",
+              "lower-hud/child-23",
+              "lower-hud/child-24",
+              "lower-hud/child-25",
+              "lower-hud/child-26",
+              "lower-hud/child-27",
+              "lower-hud/child-28",
+              "lower-hud/child-29",
+              "lower-hud/child-30",
+              "lower-hud/child-31",
+              "lower-hud/child-32",
+              "lower-hud/child-33",
+              "lower-hud/child-34",
+              "lower-hud/child-35",
+              "lower-hud/child-36",
+              "lower-hud/child-36/child-0",
+              "lower-hud/child-38",
+              "lower-hud/child-38/child-0",
+              "lower-hud/child-38/child-0/child-0",
+              "lower-hud/child-38/child-0/child-1",
+              "lower-hud/child-39",
+              "lower-hud/child-40",
+              "lower-hud/child-41",
+              "lower-hud/child-42",
+              "lower-hud/child-43",
+              "lower-hud/child-44",
+              "lower-hud/child-45",
+              "lower-hud/child-46",
+              "lower-hud/child-47",
+              "lower-hud/child-48",
+              "lower-hud/child-49",
+              "lower-hud/child-50",
+              "lower-hud/child-51",
+              "lower-hud/child-52",
+              "lower-hud/child-53",
+              "lower-hud/child-54",
+              "lower-hud/child-55",
+              "lower-hud/child-56",
+              "lower-hud/child-57",
+              "lower-hud/child-58",
+              "lower-hud/child-59",
+              "lower-hud/child-60",
+              "lower-hud/child-61",
+              "lower-hud/child-62",
+              "lower-hud/child-63",
+              "lower-hud/child-64",
+              "lower-hud/child-65",
+              "lower-hud/child-66",
+              "lower-hud/child-67",
+              "lower-hud/child-68",
+              "lower-hud/child-69",
+              "lower-hud/child-70",
+              "lower-hud/child-71",
+              "lower-hud/child-72",
+              "lower-hud/child-73",
+              "lower-hud/child-74",
+              "lower-hud/child-75",
+              "lower-hud/child-76",
+              "lower-hud/child-77",
+              "lower-hud/child-78",
+              "lower-hud/child-79",
+              "lower-hud/child-80",
+              "lower-hud/child-81",
+              "lower-hud/child-82",
+              "lower-hud/child-83",
+              "lower-hud/child-84",
+              "lower-hud/child-85",
+              "lower-hud/child-86",
+              "lower-hud/child-87",
+              "lower-hud/child-88",
+              "lower-hud/child-89",
+              "lower-hud/child-90",
+              "lower-hud/child-91"
+            ],
+            "subtree_visible": [
+              "lower-hud",
+              "world-map",
+              "world-map-control",
+              "detail-map-control",
+              "commlink",
+              "menu",
+              "information-control",
+              "message-control"
+            ],
+            "surface_paint": {
+              "bounds": [
+                827,
+                679,
+                965,
+                716
+              ],
+              "id": "world-map",
+              "measurement": "viewport-frame-pixels"
+            },
+            "turn_complete_paint": {
+              "bounds": [
+                783,
+                572,
+                1016,
+                595
+              ],
+              "text": "TURN COMPLETE"
+            }
+          }
+        ],
+        "widgets": [
+          {
+            "id": "lower-hud",
+            "kind": "main-interface",
+            "local_bounds": [
+              0,
+              511,
+              1024,
+              768
+            ],
+            "parent": null,
+            "viewport_bounds": [
+              0,
+              511,
+              1024,
+              768
+            ]
+          },
+          {
+            "id": "world-map",
+            "kind": "world-window",
+            "local_bounds": [
+              780,
+              88,
+              1019,
+              207
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              780,
+              599,
+              1019,
+              718
+            ]
+          },
+          {
+            "id": "detail-map-control",
+            "kind": "flat-button",
+            "local_bounds": [
+              960,
+              214,
+              1014,
+              246
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              960,
+              725,
+              1014,
+              757
+            ]
+          },
+          {
+            "id": "world-map-control",
+            "kind": "flat-button",
+            "local_bounds": [
+              904,
+              214,
+              958,
+              246
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              904,
+              725,
+              958,
+              757
+            ]
+          },
+          {
+            "id": "commlink",
+            "kind": "flat-button",
+            "local_bounds": [
+              908,
+              22,
+              1014,
+              36
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              908,
+              533,
+              1014,
+              547
+            ]
+          },
+          {
+            "id": "menu",
+            "kind": "flat-button",
+            "local_bounds": [
+              11,
+              20,
+              117,
+              34
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              11,
+              531,
+              117,
+              545
+            ]
+          },
+          {
+            "id": "information-control",
+            "kind": "flat-button",
+            "local_bounds": [
+              734,
+              143,
+              754,
+              163
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              734,
+              654,
+              754,
+              674
+            ]
+          },
+          {
+            "id": "message-control",
+            "kind": "flat-button",
+            "local_bounds": [
+              734,
+              75,
+              754,
+              95
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              734,
+              586,
+              754,
+              606
+            ]
+          },
+          {
+            "id": "lower-hud/child-7",
+            "kind": "native-win",
+            "local_bounds": [
+              516,
+              228,
+              540,
+              242
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              516,
+              739,
+              540,
+              753
+            ]
+          },
+          {
+            "id": "lower-hud/child-8",
+            "kind": "native-win",
+            "local_bounds": [
+              265,
+              228,
+              289,
+              242
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              265,
+              739,
+              289,
+              753
+            ]
+          },
+          {
+            "id": "lower-hud/child-9",
+            "kind": "native-win",
+            "local_bounds": [
+              14,
+              228,
+              38,
+              242
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              14,
+              739,
+              38,
+              753
+            ]
+          },
+          {
+            "id": "lower-hud/child-10",
+            "kind": "flat-button",
+            "local_bounds": [
+              514,
+              207,
+              756,
+              227
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              514,
+              718,
+              756,
+              738
+            ]
+          },
+          {
+            "id": "lower-hud/child-11",
+            "kind": "flat-button",
+            "local_bounds": [
+              785,
+              214,
+              901,
+              246
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              785,
+              725,
+              901,
+              757
+            ]
+          },
+          {
+            "id": "lower-hud/child-12",
+            "kind": "flat-button",
+            "local_bounds": [
+              269,
+              207,
+              511,
+              227
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              269,
+              718,
+              511,
+              738
+            ]
+          },
+          {
+            "id": "lower-hud/child-13",
+            "kind": "flat-button",
+            "local_bounds": [
+              748,
+              199,
+              760,
+              241
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              748,
+              710,
+              760,
+              752
+            ]
+          },
+          {
+            "id": "lower-hud/child-14",
+            "kind": "flat-button",
+            "local_bounds": [
+              12,
+              199,
+              24,
+              241
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              12,
+              710,
+              24,
+              752
+            ]
+          },
+          {
+            "id": "lower-hud/child-15",
+            "kind": "flat-button",
+            "local_bounds": [
+              901,
+              225,
+              1013,
+              246
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              901,
+              736,
+              1013,
+              757
+            ]
+          },
+          {
+            "id": "lower-hud/child-16",
+            "kind": "flat-button",
+            "local_bounds": [
+              901,
+              202,
+              1013,
+              223
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              901,
+              713,
+              1013,
+              734
+            ]
+          },
+          {
+            "id": "lower-hud/child-17",
+            "kind": "flat-button",
+            "local_bounds": [
+              901,
+              179,
+              1013,
+              200
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              901,
+              690,
+              1013,
+              711
+            ]
+          },
+          {
+            "id": "lower-hud/child-18",
+            "kind": "flat-button",
+            "local_bounds": [
+              901,
+              156,
+              1013,
+              177
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              901,
+              667,
+              1013,
+              688
+            ]
+          },
+          {
+            "id": "lower-hud/child-19",
+            "kind": "flat-button",
+            "local_bounds": [
+              901,
+              133,
+              1013,
+              154
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              901,
+              644,
+              1013,
+              665
+            ]
+          },
+          {
+            "id": "lower-hud/child-20",
+            "kind": "flat-button",
+            "local_bounds": [
+              901,
+              110,
+              1013,
+              131
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              901,
+              621,
+              1013,
+              642
+            ]
+          },
+          {
+            "id": "lower-hud/child-21",
+            "kind": "flat-button",
+            "local_bounds": [
+              901,
+              87,
+              1013,
+              108
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              901,
+              598,
+              1013,
+              619
+            ]
+          },
+          {
+            "id": "lower-hud/child-22",
+            "kind": "flat-button",
+            "local_bounds": [
+              786,
+              225,
+              898,
+              246
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              786,
+              736,
+              898,
+              757
+            ]
+          },
+          {
+            "id": "lower-hud/child-23",
+            "kind": "flat-button",
+            "local_bounds": [
+              786,
+              202,
+              898,
+              223
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              786,
+              713,
+              898,
+              734
+            ]
+          },
+          {
+            "id": "lower-hud/child-24",
+            "kind": "flat-button",
+            "local_bounds": [
+              786,
+              179,
+              898,
+              200
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              786,
+              690,
+              898,
+              711
+            ]
+          },
+          {
+            "id": "lower-hud/child-25",
+            "kind": "flat-button",
+            "local_bounds": [
+              786,
+              156,
+              898,
+              177
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              786,
+              667,
+              898,
+              688
+            ]
+          },
+          {
+            "id": "lower-hud/child-26",
+            "kind": "flat-button",
+            "local_bounds": [
+              786,
+              133,
+              898,
+              154
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              786,
+              644,
+              898,
+              665
+            ]
+          },
+          {
+            "id": "lower-hud/child-27",
+            "kind": "flat-button",
+            "local_bounds": [
+              786,
+              110,
+              898,
+              131
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              786,
+              621,
+              898,
+              642
+            ]
+          },
+          {
+            "id": "lower-hud/child-28",
+            "kind": "flat-button",
+            "local_bounds": [
+              786,
+              87,
+              898,
+              108
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              786,
+              598,
+              898,
+              619
+            ]
+          },
+          {
+            "id": "lower-hud/child-29",
+            "kind": "flat-button",
+            "local_bounds": [
+              708,
+              117,
+              756,
+              165
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              708,
+              628,
+              756,
+              676
+            ]
+          },
+          {
+            "id": "lower-hud/child-30",
+            "kind": "flat-button",
+            "local_bounds": [
+              708,
+              117,
+              756,
+              165
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              708,
+              628,
+              756,
+              676
+            ]
+          },
+          {
+            "id": "lower-hud/child-31",
+            "kind": "flat-button",
+            "local_bounds": [
+              139,
+              225,
+              237,
+              245
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              139,
+              736,
+              237,
+              756
+            ]
+          },
+          {
+            "id": "lower-hud/child-32",
+            "kind": "flat-button",
+            "local_bounds": [
+              139,
+              203,
+              237,
+              223
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              139,
+              714,
+              237,
+              734
+            ]
+          },
+          {
+            "id": "lower-hud/child-33",
+            "kind": "flat-button",
+            "local_bounds": [
+              736,
+              73,
+              756,
+              108
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              736,
+              584,
+              756,
+              619
+            ]
+          },
+          {
+            "id": "lower-hud/child-34",
+            "kind": "flat-button",
+            "local_bounds": [
+              269,
+              73,
+              289,
+              108
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              269,
+              584,
+              289,
+              619
+            ]
+          },
+          {
+            "id": "lower-hud/child-35",
+            "kind": "flat-button",
+            "local_bounds": [
+              143,
+              63,
+              238,
+              83
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              143,
+              574,
+              238,
+              594
+            ]
+          },
+          {
+            "id": "lower-hud/child-36",
+            "kind": "native-win",
+            "local_bounds": [
+              886,
+              357,
+              1024,
+              513
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              886,
+              868,
+              1024,
+              1024
+            ]
+          },
+          {
+            "id": "lower-hud/child-36/child-0",
+            "kind": "flat-button",
+            "local_bounds": [
+              10,
+              117,
+              131,
+              135
+            ],
+            "parent": "lower-hud/child-36",
+            "viewport_bounds": [
+              896,
+              985,
+              1017,
+              1003
+            ]
+          },
+          {
+            "id": "detail-map",
+            "kind": "detail-map-window",
+            "local_bounds": [
+              780,
+              88,
+              1019,
+              207
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              780,
+              599,
+              1019,
+              718
+            ]
+          },
+          {
+            "id": "lower-hud/child-38",
+            "kind": "native-win",
+            "local_bounds": [
+              265,
+              69,
+              760,
+              231
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              265,
+              580,
+              760,
+              742
+            ]
+          },
+          {
+            "id": "lower-hud/child-38/child-0",
+            "kind": "native-win",
+            "local_bounds": [
+              475,
+              0,
+              495,
+              162
+            ],
+            "parent": "lower-hud/child-38",
+            "viewport_bounds": [
+              740,
+              580,
+              760,
+              742
+            ]
+          },
+          {
+            "id": "lower-hud/child-38/child-0/child-0",
+            "kind": "flat-button",
+            "local_bounds": [
+              0,
+              142,
+              20,
+              162
+            ],
+            "parent": "lower-hud/child-38/child-0",
+            "viewport_bounds": [
+              740,
+              722,
+              760,
+              742
+            ]
+          },
+          {
+            "id": "lower-hud/child-38/child-0/child-1",
+            "kind": "flat-button",
+            "local_bounds": [
+              0,
+              0,
+              20,
+              20
+            ],
+            "parent": "lower-hud/child-38/child-0",
+            "viewport_bounds": [
+              740,
+              580,
+              760,
+              600
+            ]
+          },
+          {
+            "id": "lower-hud/child-39",
+            "kind": "flat-button",
+            "local_bounds": [
+              783,
+              59,
+              1016,
+              81
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              783,
+              570,
+              1016,
+              592
+            ]
+          },
+          {
+            "id": "lower-hud/child-40",
+            "kind": "flat-button",
+            "local_bounds": [
+              783,
+              83,
+              1016,
+              105
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              783,
+              594,
+              1016,
+              616
+            ]
+          },
+          {
+            "id": "lower-hud/child-41",
+            "kind": "flat-button",
+            "local_bounds": [
+              783,
+              107,
+              1016,
+              129
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              783,
+              618,
+              1016,
+              640
+            ]
+          },
+          {
+            "id": "lower-hud/child-42",
+            "kind": "flat-button",
+            "local_bounds": [
+              783,
+              131,
+              1016,
+              153
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              783,
+              642,
+              1016,
+              664
+            ]
+          },
+          {
+            "id": "lower-hud/child-43",
+            "kind": "flat-button",
+            "local_bounds": [
+              783,
+              155,
+              1016,
+              177
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              783,
+              666,
+              1016,
+              688
+            ]
+          },
+          {
+            "id": "lower-hud/child-44",
+            "kind": "flat-button",
+            "local_bounds": [
+              783,
+              179,
+              1016,
+              201
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              783,
+              690,
+              1016,
+              712
+            ]
+          },
+          {
+            "id": "lower-hud/child-45",
+            "kind": "flat-button",
+            "local_bounds": [
+              783,
+              203,
+              1016,
+              225
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              783,
+              714,
+              1016,
+              736
+            ]
+          },
+          {
+            "id": "lower-hud/child-46",
+            "kind": "flat-button",
+            "local_bounds": [
+              783,
+              227,
+              1016,
+              249
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              783,
+              738,
+              1016,
+              760
+            ]
+          },
+          {
+            "id": "lower-hud/child-47",
+            "kind": "flat-button",
+            "local_bounds": [
+              8,
+              227,
+              241,
+              249
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              8,
+              738,
+              241,
+              760
+            ]
+          },
+          {
+            "id": "lower-hud/child-48",
+            "kind": "flat-button",
+            "local_bounds": [
+              8,
+              203,
+              241,
+              225
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              8,
+              714,
+              241,
+              736
+            ]
+          },
+          {
+            "id": "lower-hud/child-49",
+            "kind": "flat-button",
+            "local_bounds": [
+              8,
+              179,
+              241,
+              201
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              8,
+              690,
+              241,
+              712
+            ]
+          },
+          {
+            "id": "lower-hud/child-50",
+            "kind": "flat-button",
+            "local_bounds": [
+              8,
+              155,
+              241,
+              177
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              8,
+              666,
+              241,
+              688
+            ]
+          },
+          {
+            "id": "lower-hud/child-51",
+            "kind": "flat-button",
+            "local_bounds": [
+              8,
+              131,
+              241,
+              153
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              8,
+              642,
+              241,
+              664
+            ]
+          },
+          {
+            "id": "lower-hud/child-52",
+            "kind": "flat-button",
+            "local_bounds": [
+              8,
+              107,
+              241,
+              129
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              8,
+              618,
+              241,
+              640
+            ]
+          },
+          {
+            "id": "lower-hud/child-53",
+            "kind": "flat-button",
+            "local_bounds": [
+              8,
+              83,
+              241,
+              105
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              8,
+              594,
+              241,
+              616
+            ]
+          },
+          {
+            "id": "lower-hud/child-54",
+            "kind": "flat-button",
+            "local_bounds": [
+              8,
+              59,
+              241,
+              81
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              8,
+              570,
+              241,
+              592
+            ]
+          },
+          {
+            "id": "lower-hud/child-55",
+            "kind": "native-win",
+            "local_bounds": [
+              269,
+              73,
+              724,
+              165
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              269,
+              584,
+              724,
+              676
+            ]
+          },
+          {
+            "id": "lower-hud/child-56",
+            "kind": "native-win",
+            "local_bounds": [
+              0,
+              343,
+              139,
+              511
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              0,
+              854,
+              139,
+              1022
+            ]
+          },
+          {
+            "id": "lower-hud/child-57",
+            "kind": "flat-button",
+            "local_bounds": [
+              522,
+              132,
+              546,
+              156
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              522,
+              643,
+              546,
+              667
+            ]
+          },
+          {
+            "id": "lower-hud/child-58",
+            "kind": "flat-button",
+            "local_bounds": [
+              522,
+              107,
+              546,
+              131
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              522,
+              618,
+              546,
+              642
+            ]
+          },
+          {
+            "id": "lower-hud/child-59",
+            "kind": "flat-button",
+            "local_bounds": [
+              522,
+              82,
+              546,
+              106
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              522,
+              593,
+              546,
+              617
+            ]
+          },
+          {
+            "id": "lower-hud/child-60",
+            "kind": "flat-button",
+            "local_bounds": [
+              497,
+              132,
+              521,
+              156
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              497,
+              643,
+              521,
+              667
+            ]
+          },
+          {
+            "id": "lower-hud/child-61",
+            "kind": "flat-button",
+            "local_bounds": [
+              497,
+              107,
+              521,
+              131
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              497,
+              618,
+              521,
+              642
+            ]
+          },
+          {
+            "id": "lower-hud/child-62",
+            "kind": "flat-button",
+            "local_bounds": [
+              497,
+              82,
+              521,
+              106
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              497,
+              593,
+              521,
+              617
+            ]
+          },
+          {
+            "id": "lower-hud/child-63",
+            "kind": "flat-button",
+            "local_bounds": [
+              445,
+              148,
+              488,
+              166
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              445,
+              659,
+              488,
+              677
+            ]
+          },
+          {
+            "id": "lower-hud/child-64",
+            "kind": "flat-button",
+            "local_bounds": [
+              445,
+              129,
+              488,
+              147
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              445,
+              640,
+              488,
+              658
+            ]
+          },
+          {
+            "id": "lower-hud/child-65",
+            "kind": "flat-button",
+            "local_bounds": [
+              445,
+              110,
+              488,
+              128
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              445,
+              621,
+              488,
+              639
+            ]
+          },
+          {
+            "id": "lower-hud/child-66",
+            "kind": "flat-button",
+            "local_bounds": [
+              445,
+              91,
+              488,
+              109
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              445,
+              602,
+              488,
+              620
+            ]
+          },
+          {
+            "id": "lower-hud/child-67",
+            "kind": "flat-button",
+            "local_bounds": [
+              445,
+              72,
+              488,
+              90
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              445,
+              583,
+              488,
+              601
+            ]
+          },
+          {
+            "id": "lower-hud/child-68",
+            "kind": "flat-button",
+            "local_bounds": [
+              401,
+              148,
+              444,
+              166
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              401,
+              659,
+              444,
+              677
+            ]
+          },
+          {
+            "id": "lower-hud/child-69",
+            "kind": "flat-button",
+            "local_bounds": [
+              401,
+              129,
+              444,
+              147
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              401,
+              640,
+              444,
+              658
+            ]
+          },
+          {
+            "id": "lower-hud/child-70",
+            "kind": "flat-button",
+            "local_bounds": [
+              401,
+              110,
+              444,
+              128
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              401,
+              621,
+              444,
+              639
+            ]
+          },
+          {
+            "id": "lower-hud/child-71",
+            "kind": "flat-button",
+            "local_bounds": [
+              401,
+              91,
+              444,
+              109
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              401,
+              602,
+              444,
+              620
+            ]
+          },
+          {
+            "id": "lower-hud/child-72",
+            "kind": "flat-button",
+            "local_bounds": [
+              401,
+              72,
+              444,
+              90
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              401,
+              583,
+              444,
+              601
+            ]
+          },
+          {
+            "id": "lower-hud/child-73",
+            "kind": "flat-button",
+            "local_bounds": [
+              357,
+              148,
+              400,
+              166
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              357,
+              659,
+              400,
+              677
+            ]
+          },
+          {
+            "id": "lower-hud/child-74",
+            "kind": "flat-button",
+            "local_bounds": [
+              357,
+              129,
+              400,
+              147
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              357,
+              640,
+              400,
+              658
+            ]
+          },
+          {
+            "id": "lower-hud/child-75",
+            "kind": "flat-button",
+            "local_bounds": [
+              357,
+              110,
+              400,
+              128
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              357,
+              621,
+              400,
+              639
+            ]
+          },
+          {
+            "id": "lower-hud/child-76",
+            "kind": "flat-button",
+            "local_bounds": [
+              357,
+              91,
+              400,
+              109
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              357,
+              602,
+              400,
+              620
+            ]
+          },
+          {
+            "id": "lower-hud/child-77",
+            "kind": "flat-button",
+            "local_bounds": [
+              357,
+              72,
+              400,
+              90
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              357,
+              583,
+              400,
+              601
+            ]
+          },
+          {
+            "id": "lower-hud/child-78",
+            "kind": "flat-button",
+            "local_bounds": [
+              313,
+              148,
+              356,
+              166
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              313,
+              659,
+              356,
+              677
+            ]
+          },
+          {
+            "id": "lower-hud/child-79",
+            "kind": "flat-button",
+            "local_bounds": [
+              313,
+              129,
+              356,
+              147
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              313,
+              640,
+              356,
+              658
+            ]
+          },
+          {
+            "id": "lower-hud/child-80",
+            "kind": "flat-button",
+            "local_bounds": [
+              313,
+              110,
+              356,
+              128
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              313,
+              621,
+              356,
+              639
+            ]
+          },
+          {
+            "id": "lower-hud/child-81",
+            "kind": "flat-button",
+            "local_bounds": [
+              313,
+              91,
+              356,
+              109
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              313,
+              602,
+              356,
+              620
+            ]
+          },
+          {
+            "id": "lower-hud/child-82",
+            "kind": "flat-button",
+            "local_bounds": [
+              313,
+              72,
+              356,
+              90
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              313,
+              583,
+              356,
+              601
+            ]
+          },
+          {
+            "id": "lower-hud/child-83",
+            "kind": "flat-button",
+            "local_bounds": [
+              269,
+              148,
+              312,
+              166
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              269,
+              659,
+              312,
+              677
+            ]
+          },
+          {
+            "id": "lower-hud/child-84",
+            "kind": "flat-button",
+            "local_bounds": [
+              269,
+              129,
+              312,
+              147
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              269,
+              640,
+              312,
+              658
+            ]
+          },
+          {
+            "id": "lower-hud/child-85",
+            "kind": "flat-button",
+            "local_bounds": [
+              269,
+              110,
+              312,
+              128
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              269,
+              621,
+              312,
+              639
+            ]
+          },
+          {
+            "id": "lower-hud/child-86",
+            "kind": "flat-button",
+            "local_bounds": [
+              269,
+              91,
+              312,
+              109
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              269,
+              602,
+              312,
+              620
+            ]
+          },
+          {
+            "id": "lower-hud/child-87",
+            "kind": "flat-button",
+            "local_bounds": [
+              269,
+              72,
+              312,
+              90
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              269,
+              583,
+              312,
+              601
+            ]
+          },
+          {
+            "id": "lower-hud/child-88",
+            "kind": "flat-button",
+            "local_bounds": [
+              748,
+              199,
+              760,
+              241
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              748,
+              710,
+              760,
+              752
+            ]
+          },
+          {
+            "id": "lower-hud/child-89",
+            "kind": "flat-button",
+            "local_bounds": [
+              244,
+              199,
+              256,
+              241
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              244,
+              710,
+              256,
+              752
+            ]
+          },
+          {
+            "id": "lower-hud/child-90",
+            "kind": "flat-button",
+            "local_bounds": [
+              143,
+              199,
+              155,
+              241
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              143,
+              710,
+              155,
+              752
+            ]
+          },
+          {
+            "id": "lower-hud/child-91",
+            "kind": "flat-button",
+            "local_bounds": [
+              734,
+              100,
+              754,
+              138
+            ],
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              734,
+              611,
+              754,
+              649
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "92f2bbc94961f80026d92807c05f84306824d3840ff02de7d5de637df9503da1",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.lower_hud_widget_tree.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "map_sha256": "b561f828c7bb1108cb02732d2e9ffcfcc9e920f93e48356dcca7ec85e37c7628",
+    "name": "smacx-original-ui",
+    "observation": "Original lower HUD registrations, native visibility and rendered map views.",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "b523a32bc24086d5597dcd2952d50bf7e1c1ca62f4084add75c0b5d4e7f27495",
+  "version": 1
+}
