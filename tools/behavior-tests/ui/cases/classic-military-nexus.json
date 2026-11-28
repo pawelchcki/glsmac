@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "Classic original Military Command Nexus filters and unit selection",
+  "cases": [
+    {
+      "id": "classic-gaian-security-nexus-filters-and-selection",
+      "algorithm": "ui.classic_military_nexus.v1",
+      "input": {
+        "executable": "terran.exe",
+        "prefix": "classic-gaian-planetfall-first-base-and-tour-close",
+        "steps": [
+          {"id": "headquarters", "view": "hq", "clicks": [[60, 540], [25, 376]]},
+          {"id": "nexus-open", "view": "report", "filter": "all", "rows": ["formers", "scout"], "selected": [], "clicks": [[280, 630]]},
+          {"id": "scout-selected", "view": "report", "filter": "all", "rows": ["formers", "scout"], "selected": ["scout"], "clicks": [[300, 93]]},
+          {"id": "land-filter", "view": "report", "filter": "land", "rows": ["scout"], "selected": ["scout"], "clicks": [[50, 605]]},
+          {"id": "naval-filter", "view": "report", "filter": "naval", "rows": [], "selected": [], "clicks": [[50, 620]]},
+          {"id": "air-filter", "view": "report", "filter": "air", "rows": [], "selected": [], "clicks": [[50, 635]]},
+          {"id": "non-combat-filter", "view": "report", "filter": "non-combat", "rows": ["formers"], "selected": [], "clicks": [[65, 648]]},
+          {"id": "all-restored", "view": "report", "filter": "all", "rows": ["formers", "scout"], "selected": ["scout"], "clicks": [[50, 667]]},
+          {"id": "select-all", "view": "report", "filter": "all", "rows": ["formers", "scout"], "selected": ["formers", "scout"], "clicks": [[900, 610]]},
+          {"id": "cancel-ready-orders", "view": "report", "filter": "all", "rows": ["formers", "scout"], "selected": ["formers", "scout"], "clicks": [[901, 653]]},
+          {"id": "scout-double-click", "view": "report", "filter": "all", "rows": ["formers", "scout"], "selected": ["scout"], "double": [300, 93]},
+          {"id": "map-restored", "view": "map", "clicks": [[632, 519]]}
+        ]
+      }
+    }
+  ]
+}

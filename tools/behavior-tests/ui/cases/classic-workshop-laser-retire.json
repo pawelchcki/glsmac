@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "Classic original retirement of a completed Laser Squad under active production",
+  "cases": [
+    {
+      "id": "classic-retire-built-laser-squad-and-replace-project",
+      "algorithm": "ui.classic_workshop_laser_retire.v1",
+      "input": {
+        "executable": "terran.exe",
+        "viewport": [1024, 768],
+        "production_prefix": "classic-laser-squad-first-prototype-from-gaia-landing",
+        "steps": [
+          {"id": "retire-warning", "input": [728, 498], "target": "retire", "screen": "warning"},
+          {"id": "cancel-retirement", "input": "Enter", "screen": "workshop"},
+          {"id": "reopen-retirement", "input": [728, 498], "target": "retire", "screen": "warning"},
+          {"id": "choose-retire", "input": [510, 459], "target": "confirm", "screen": "confirm"},
+          {"id": "confirm-retire", "input": [510, 490], "target": "ok", "screen": "reclaimed"},
+          {"id": "close-workshop", "input": [289, 523], "target": "done", "screen": "map"},
+          {"id": "city-after-retire", "input": "Enter", "screen": "city"},
+          {"id": "picker-after-retire", "input": [180, 722], "target": "change-production", "screen": "picker"},
+          {"id": "cancel-city-picker", "input": [668, 514], "target": "cancel", "screen": "city"},
+          {"id": "leave-city", "input": [649, 523], "target": "ok", "screen": "map"}
+        ]
+      }
+    }
+  ]
+}

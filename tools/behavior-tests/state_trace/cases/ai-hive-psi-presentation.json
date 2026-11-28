@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-citizen-hive-mind-worm-battle-hud",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "native-life-starting-bonus-with-adjacent-scout-input",
+          "profile": "ai-hive-psi-presentation-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "source_bonus": {
+            "faction": "HIVE",
+            "starting_unit_id": 8
+          },
+          "attacker_tile": [
+            1,
+            5
+          ],
+          "defender_tile": [
+            2,
+            6
+          ],
+          "defender_damage": 9,
+          "added_relationship_flags": 24
+        },
+        "actions": [
+          {
+            "id": "held",
+            "kind": "snapshot"
+          },
+          {
+            "id": "prepared",
+            "kind": "stage-encounter"
+          },
+          {
+            "id": "resolved",
+            "kind": "end-turn",
+            "args": {
+              "click": [
+                890,
+                584
+              ]
+            }
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "held",
+            "after_action": "held"
+          },
+          {
+            "id": "prepared",
+            "after_action": "prepared"
+          },
+          {
+            "id": "commit-entry",
+            "after_action": "resolved"
+          },
+          {
+            "id": "remove-entry",
+            "after_action": "resolved"
+          },
+          {
+            "id": "next-rival-entry",
+            "after_action": "resolved"
+          },
+          {
+            "id": "resolved",
+            "after_action": "resolved"
+          }
+        ]
+      }
+    }
+  ]
+}

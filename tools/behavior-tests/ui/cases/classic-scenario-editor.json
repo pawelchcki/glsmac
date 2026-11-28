@@ -1,0 +1,376 @@
+{
+  "version": 1,
+  "name": "Classic Scenario Editor activation, map brush and topology notices",
+  "cases": [
+    {
+      "id": "classic-scenario-editor-brush-and-map-topology",
+      "algorithm": "ui.classic_scenario_editor.v1",
+      "input": {
+        "landing_prefix": "classic-gaian-planetfall-first-base-and-tour-close",
+        "viewport": [
+          1024,
+          768
+        ],
+        "actions": [
+          {
+            "id": "menu",
+            "control": "menu",
+            "click": [
+              25,
+              538
+            ],
+            "observe": {
+              "view": "root"
+            }
+          },
+          {
+            "id": "scenario",
+            "control": "header:SCENARIO",
+            "click": [
+              25,
+              466
+            ],
+            "observe": {
+              "view": "scenario",
+              "active": false
+            }
+          },
+          {
+            "id": "activate",
+            "control": "command:ACTIVATE SCENARIO EDITOR",
+            "click": [
+              233,
+              11
+            ],
+            "observe": {
+              "view": "warning",
+              "choice": 0
+            }
+          },
+          {
+            "id": "decline",
+            "control": "button:ok",
+            "click": [
+              510,
+              402
+            ],
+            "observe": {
+              "view": "root"
+            }
+          },
+          {
+            "id": "scenario-again",
+            "control": "header:SCENARIO",
+            "click": [
+              25,
+              466
+            ],
+            "observe": {
+              "view": "scenario",
+              "active": false
+            }
+          },
+          {
+            "id": "activate-again",
+            "control": "command:ACTIVATE SCENARIO EDITOR",
+            "click": [
+              233,
+              11
+            ],
+            "observe": {
+              "view": "warning",
+              "choice": 0
+            }
+          },
+          {
+            "id": "yes-selected",
+            "control": "choice:yes",
+            "click": [
+              229,
+              373
+            ],
+            "observe": {
+              "view": "warning",
+              "choice": 1
+            }
+          },
+          {
+            "id": "enable",
+            "control": "button:ok",
+            "click": [
+              510,
+              402
+            ],
+            "observe": {
+              "view": "root",
+              "active": true,
+              "brush": 0,
+              "topology": "ROUND",
+              "notice": "SCENARIO EDITOR ACTIVATED."
+            }
+          },
+          {
+            "id": "scenario-active",
+            "control": "header:SCENARIO",
+            "click": [
+              25,
+              466
+            ],
+            "observe": {
+              "view": "scenario",
+              "active": true
+            }
+          },
+          {
+            "id": "edit-map-active",
+            "control": "header:EDIT MAP",
+            "click": [
+              25,
+              484
+            ],
+            "observe": {
+              "view": "edit-map",
+              "active": true
+            }
+          },
+          {
+            "id": "brush",
+            "control": "command:CHANGE BRUSH SIZE",
+            "click": [
+              258,
+              371
+            ],
+            "observe": {
+              "view": "brush",
+              "active": true,
+              "brush": 0,
+              "topology": "ROUND",
+              "choice": 0
+            }
+          },
+          {
+            "id": "brush-radius-3",
+            "control": "choice:RADIUS 3",
+            "click": [
+              227,
+              371
+            ],
+            "observe": {
+              "view": "brush",
+              "active": true,
+              "brush": 0,
+              "topology": "ROUND",
+              "choice": 4
+            }
+          },
+          {
+            "id": "apply-brush",
+            "control": "button:ok",
+            "click": [
+              345,
+              517
+            ],
+            "observe": {
+              "view": "root",
+              "active": true,
+              "brush": 3,
+              "topology": "ROUND"
+            }
+          },
+          {
+            "id": "brush-reopen-menu",
+            "control": "header:EDIT MAP",
+            "click": [
+              25,
+              484
+            ],
+            "observe": {
+              "view": "edit-map",
+              "active": true
+            }
+          },
+          {
+            "id": "brush-reopen",
+            "control": "command:CHANGE BRUSH SIZE",
+            "click": [
+              258,
+              371
+            ],
+            "observe": {
+              "view": "brush",
+              "active": true,
+              "brush": 3,
+              "topology": "ROUND",
+              "choice": 4
+            }
+          },
+          {
+            "id": "brush-cross-draft",
+            "control": "choice:CROSS",
+            "click": [
+              227,
+              305
+            ],
+            "observe": {
+              "view": "brush",
+              "active": true,
+              "brush": 3,
+              "topology": "ROUND",
+              "choice": 1
+            }
+          },
+          {
+            "id": "cancel-brush",
+            "control": "button:cancel",
+            "click": [
+              674,
+              518
+            ],
+            "observe": {
+              "view": "root",
+              "active": true,
+              "brush": 3,
+              "topology": "ROUND"
+            }
+          },
+          {
+            "id": "edit-map-reopen",
+            "control": "header:EDIT MAP",
+            "click": [
+              25,
+              484
+            ],
+            "observe": {
+              "view": "edit-map",
+              "active": true
+            }
+          },
+          {
+            "id": "toggle-flat",
+            "control": "command:TOGGLE ROUND/FLAT MAP",
+            "click": [
+              238,
+              412
+            ],
+            "observe": {
+              "view": "topology",
+              "active": true,
+              "brush": 3,
+              "topology": "ROUND",
+              "shape": "FLAT"
+            }
+          },
+          {
+            "id": "flat-confirm",
+            "control": "button:ok",
+            "click": [
+              510,
+              332
+            ],
+            "observe": {
+              "view": "root",
+              "active": true,
+              "brush": 3,
+              "topology": "ROUND"
+            }
+          },
+          {
+            "id": "edit-map-flat",
+            "control": "header:EDIT MAP",
+            "click": [
+              25,
+              484
+            ],
+            "observe": {
+              "view": "edit-map",
+              "active": true
+            }
+          },
+          {
+            "id": "toggle-round",
+            "control": "command:TOGGLE ROUND/FLAT MAP",
+            "click": [
+              238,
+              412
+            ],
+            "observe": {
+              "view": "topology",
+              "active": true,
+              "brush": 3,
+              "topology": "ROUND",
+              "shape": "ROUND"
+            }
+          },
+          {
+            "id": "round-confirm",
+            "control": "button:ok",
+            "click": [
+              510,
+              332
+            ],
+            "observe": {
+              "view": "root",
+              "active": true,
+              "brush": 3,
+              "topology": "ROUND"
+            }
+          },
+          {
+            "id": "scenario-disable-open",
+            "control": "header:SCENARIO",
+            "click": [
+              25,
+              466
+            ],
+            "observe": {
+              "view": "scenario",
+              "active": true
+            }
+          },
+          {
+            "id": "disable",
+            "control": "command:ACTIVATE SCENARIO EDITOR",
+            "click": [
+              233,
+              11
+            ],
+            "observe": {
+              "view": "root",
+              "notice": "SCENARIO EDITOR DEACTIVATED."
+            }
+          },
+          {
+            "id": "scenario-disabled",
+            "control": "header:SCENARIO",
+            "click": [
+              25,
+              466
+            ],
+            "observe": {
+              "view": "scenario",
+              "active": false
+            }
+          },
+          {
+            "id": "hide-child",
+            "key": "Escape",
+            "observe": {
+              "view": "root"
+            }
+          },
+          {
+            "id": "attempt-close",
+            "control": "menu",
+            "click": [
+              60,
+              539
+            ],
+            "observe": {
+              "view": "map"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

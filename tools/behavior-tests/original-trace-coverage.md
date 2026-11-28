@@ -1302,6 +1302,111 @@ one active and one in production.
 [Classic Laser production contract](ui/classic-workshop-laser-production.md) ·
 [Original observations](ui/observations/smac-gog-classic-workshop-laser-production.json)
 
+Two original AI maintenance cases record ten all-player checkpoints and
+54 native events. A declared Recreation Commons at the Hive retains its
+fee quote during the first round and debits one credit at the following
+upkeep. The stock control keeps that credit. The faction-granted Hive
+Perimeter Defense and University Network Node charge zero in this route.
+[AI maintenance contract](state_trace/ai-facility-maintenance-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-facility-maintenance.json)
+
+The classic Military Command Nexus trace records 12 checkpoints and
+measures all five filters. Land shows Scout Patrol, Naval and Air show
+empty rows, Non-Combat shows Formers, and All restores both. Select All
+highlights the two rows. Cancel Orders on the ready Scout leaves its
+state fixed. Closing restores the observed Scout HUD at MY2101.
+[Classic Military Nexus contract](ui/classic-military-nexus.md) ·
+[Original observations](ui/observations/smac-gog-classic-military-nexus.json)
+
+The classic built Laser Squad retirement trace records 11 checkpoints.
+The original Chief Engineer warning says one unit will be disbanded.
+Dismissing it preserves the active unit and project. Confirming clears the
+unit and design, frees Slot #1, switches to Stockpile Energy and removes
+Laser Squad from production choices. The measured treasury and eight
+empty queue rows stay fixed at MY2103.
+[Classic Laser retirement contract](ui/classic-workshop-laser-retire.md) ·
+[Original observations](ui/observations/smac-gog-classic-workshop-laser-retire.json)
+
+Two original Hive psi encounters record six all-player checkpoints and
+30 native events. The declared starting worlds differ in the Scout's
+damage. The original evaluates the same `(2,6)` tile with matching
+strength values. At damage 6, the Hive Mind Worms return to base. At
+damage 9, they attack, remove the Scout and survive. The trace keeps all
+56 directed relationship slots.
+[Hive psi encounter contract](state_trace/ai-hive-psi-attack-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-psi-attack.json)
+
+The damage-9 original battle presentation adds six event-aligned location
+checkpoints for all seven factions. The camera reaches `(2,6)` by the Scout
+removal event. At that frame both faction portraits, unit cards and the
+painted DESTROYED notice are visible. Both painted card outlines agree with
+translated native rectangles. The battle HUD stays through the University
+turn entry and clears by MY2102. Individual strikes, scoring and combat audio
+remain open.
+[Hive psi presentation contract](state_trace/ai-hive-psi-presentation-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-psi-presentation.json)
+
+The classic Secret Project and Satellite Survey trace records 20 checkpoints.
+Selecting The Weather Paradigm in the original city adds an Under Construction
+row. Selecting it exposes the description and original locator marker.
+Satellite Summary shows its unmet prerequisite. Orbital Attack opens a globe
+and two empty target panes. Returning preserves the project and clears the
+selected row. Completion and orbital attacks remain open.
+[Classic project and orbital reports contract](ui/classic-project-orbital-reports.md) ·
+[Original observations](ui/observations/smac-gog-classic-project-orbital-reports.json)
+
+The classic Workshop Obsolete trace follows a completed Laser Squad through
+19 checkpoints. Marking the design hides it from production choices and
+preserves the built unit and active project. Reopening Workshop restores the
+normal roster entry. Applying a marked design retains the obsolete status,
+and toggling it again restores the focused picker entry. The trace measures
+roster cards, buttons, visible preview text, the selected unit HUD and all
+20 cells in each measured picker.
+[Classic Workshop Obsolete contract](ui/classic-workshop-laser-obsolete.md) ·
+[Original observations](ui/observations/smac-gog-classic-workshop-laser-obsolete.json)
+
+The classic capital right-click trace records 16 checkpoints, including the
+option change, all 21 simple rows and all 24 detailed rows, Zoom to Base,
+and the restored simple menu. The menu rows use relative bounds because the
+initial capital label height varies. The individual runs retain the original
+absolute pointer and menu positions.
+[Classic capital context-menu contract](ui/classic-context-menu-locations.md) ·
+[Original observations](ui/observations/smac-gog-classic-context-menu-locations.json)
+
+Two classic gameplay menu cases record 15 checkpoints. The detailed sweep
+measures nine catalogs of commands, labels, separators and shortcuts. A
+second case reaches the original Simple Menus announcement and measures its
+controls. The simplified catalogs and command effects have separate gaps.
+[Classic gameplay menu contract](ui/classic-menu-modes.md) ·
+[Original observations](ui/observations/smac-gog-classic-menu-modes.json)
+
+The classic Scenario Editor trace records 28 checkpoints. It follows both
+warning replies, enabled and disabled menu rows, 25 tool cells, six brush
+swatches, ten brush choices and the two topology notices. Radius 3 persists
+through a canceled switch to Cross. The original reports separate Flat and
+Round notices while the painted editor status continues to read Round.
+Native topology, paint/undo and map file round trips remain open.
+[Classic Scenario Editor contract](ui/classic-scenario-editor.md) ·
+[Original observations](ui/observations/smac-gog-classic-scenario-editor.json)
+
+The classic Hotseat trace records 25 new checkpoints after reproducing the
+classic main menu. It measures the full transport chooser, two local players,
+the duplicate-faction warning, two real Hold orders, and the covered handoff
+screens for Gaians MY2101, Hive MY2101 and Gaians MY2102. The black map,
+password entry field and two handoff controls are measured. Online play,
+password behavior and interrupted-session recovery remain open.
+[Classic Hotseat first-round contract](ui/classic-hotseat-first-round.md) ·
+[Original observations](ui/observations/smac-gog-classic-hotseat-first-round.json)
+
+Two classic individual upgrade cases record 27 checkpoints. The 30-credit
+Scout-to-Laser quote offers only acknowledgment when underfunded. With the
+declared starting reserve grant, declining preserves the Scout and treasury.
+Confirming spends exactly 30, creates a second Laser Squad, and opens the
+original upgrade guide. The same city project and empty waiting queue persist.
+The Workshop displays two active units and one in production.
+[Classic individual upgrade contract](ui/classic-workshop-individual-upgrade.md) ·
+[Original observations](ui/observations/smac-gog-classic-workshop-individual-upgrade.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
