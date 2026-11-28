@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "name": "Classic original Social Engineering, energy controls, and save restoration",
+  "cases": [
+    {
+      "id": "classic-social-energy-edit-cancel-commit-and-load",
+      "algorithm": "ui.classic_social_locations.v1",
+      "input": {
+        "executable": "terran.exe",
+        "prefix": "classic-gaian-planetfall-first-base-and-tour-close",
+        "filename": "TRACE.SAV",
+        "steps": [
+          {"id": "intro", "view": "tutorial", "key": "e"},
+          {"id": "opening", "view": "social", "clicks": [[475, 734]], "rates": [50, 0, 50], "labs_lock": false},
+          {"id": "lock-labs", "view": "social", "clicks": [[527, 746]], "rates": [50, 0, 50], "labs_lock": true},
+          {"id": "raise-psych", "view": "social", "clicks": [[496, 719]], "rates": [40, 10, 50], "labs_lock": true},
+          {"id": "reset", "view": "social", "clicks": [[510, 525]], "rates": [50, 0, 50], "labs_lock": true},
+          {"id": "raise-after-reset", "view": "social", "clicks": [[496, 719]], "rates": [30, 20, 50], "labs_lock": true},
+          {"id": "cancel", "view": "map", "clicks": [[670, 525]]},
+          {"id": "reopen-after-cancel", "view": "social", "key": "e", "rates": [50, 0, 50], "labs_lock": true},
+          {"id": "edit-for-ok", "view": "social", "clicks": [[496, 719]], "rates": [40, 10, 50], "labs_lock": true},
+          {"id": "ok", "view": "map", "clicks": [[350, 525]]},
+          {"id": "reopen-after-ok", "view": "social", "key": "e", "rates": [40, 10, 50], "labs_lock": true},
+          {"id": "unlock-labs", "view": "social", "clicks": [[528, 746]], "rates": [40, 10, 50], "labs_lock": false},
+          {"id": "lower-labs", "view": "social", "clicks": [[526, 719]], "rates": [50, 10, 40], "labs_lock": false},
+          {"id": "commit-saved-rates", "view": "map", "clicks": [[350, 525]]},
+          {"id": "preview-saved-rates", "view": "social", "key": "e", "rates": [50, 10, 40], "labs_lock": false},
+          {"id": "close-for-save", "view": "map", "clicks": [[350, 525]]},
+          {"id": "save-open", "view": "save-dialog", "key": "ctrl+s"},
+          {"id": "save-name", "view": "named-save", "type": "TRACE.SAV"},
+          {"id": "saved", "view": "map", "clicks": [[441, 513]]},
+          {"id": "reopen-for-change", "view": "social", "key": "e", "rates": [50, 10, 40], "labs_lock": false},
+          {"id": "lower-psych", "view": "social", "clicks": [[275, 719]], "rates": [50, 0, 50], "labs_lock": false},
+          {"id": "commit-change", "view": "map", "clicks": [[350, 525]]},
+          {"id": "reopen-changed", "view": "social", "key": "e", "rates": [50, 0, 50], "labs_lock": false},
+          {"id": "close-for-load", "view": "map", "clicks": [[670, 525]]},
+          {"id": "load-open", "view": "load-dialog", "key": "ctrl+l"},
+          {"id": "load-summary", "view": "load-summary", "clicks": [[425, 240], [445, 512]]},
+          {"id": "loaded", "view": "map", "clicks": [[356, 470]]},
+          {"id": "allocation-restored", "view": "social", "key": "e", "rates": [50, 10, 40], "labs_lock": false}
+        ]
+      }
+    }
+  ]
+}

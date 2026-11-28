@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "Classic original warning pages and Map Preferences name display",
+  "cases": [
+    {
+      "id": "classic-warning-pages-and-map-base-name-toggle",
+      "algorithm": "ui.classic_map_preferences.v1",
+      "input": {
+        "landing_prefix": "classic-gaian-planetfall-first-base-and-tour-close",
+        "viewport": [1024, 768],
+        "actions": [
+          {"id": "warning-open", "key": "ctrl+w"},
+          {"id": "warning-more", "control": "MORE", "click": [525, 521]},
+          {"id": "warning-back", "control": "BACK", "click": [525, 521]},
+          {"id": "map-options", "control": "MAP PREFERENCES", "click": [305, 279]},
+          {"id": "draft-off", "control": "SHOW BASE NAMES.", "click": [427, 268]},
+          {"id": "cancel", "control": "CANCEL", "click": [302, 520]},
+          {"id": "reopen", "key": "ctrl+m"},
+          {"id": "draft-off-again", "control": "SHOW BASE NAMES.", "click": [427, 268]},
+          {"id": "commit-off", "control": "OK", "click": [302, 497]},
+          {"id": "reopen-off", "key": "ctrl+m"},
+          {"id": "draft-on", "control": "SHOW BASE NAMES.", "click": [427, 268]},
+          {"id": "commit-on", "control": "OK", "click": [302, 497]}
+        ]
+      }
+    }
+  ]
+}
