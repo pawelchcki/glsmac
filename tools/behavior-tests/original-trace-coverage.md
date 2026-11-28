@@ -676,6 +676,17 @@ The blue queue focus and white option-card focus remain separately observable.
 [Production Queue location contract](ui/production-queue-locations.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-production-queue-locations.json)
 
+
+The coastal Workshop trace records 20 checkpoints and 260 measured
+locations in two original runs. A declared native coast and two additional
+starting technologies expose Foil. Hover and Escape preserve the infantry
+choice, and clicking an unlabelled cell beside Foil keeps that design on
+Foil. Applying Troop Transport and Synthmetal creates a new design slot.
+Reselecting it retains chassis, armor, reactor, a 32-mineral quote, and two
+cargo spaces. Building and launching the unit remain open.
+[Coastal Foil Workshop contract](ui/design-workshop-coastal-foil.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-coastal-foil.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
