@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "name": "Original Workshop Obsolete, build eligibility, and return to service",
+  "cases": [
+    {
+      "id": "workshop-obsolete-built-laser-squad",
+      "algorithm": "ui.workshop_obsolete.v1",
+      "input": {
+        "production_case": "workshop-produce-first-laser-squad",
+        "start_checkpoint": "close-gallery",
+        "actions": [
+          "before-base",
+          "before-picker",
+          "close-before-picker",
+          "close-before-base",
+          "open-stock",
+          "select-built",
+          "mark-obsolete",
+          "close-obsolete",
+          "obsolete-base",
+          "obsolete-picker",
+          "close-obsolete-picker",
+          "close-obsolete-base",
+          "reopen-stock",
+          "choose-laser-again",
+          "mark-second",
+          "select-obsolete-current",
+          "apply-obsolete",
+          "toggle-current",
+          "close-restored-workshop",
+          "restored-base",
+          "restored-picker",
+          "cancel-restored-picker",
+          "finish-map"
+        ]
+      }
+    }
+  ]
+}

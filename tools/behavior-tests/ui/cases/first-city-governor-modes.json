@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "name": "Original first-city governor modes, highlights and project changes",
+  "cases": [
+    {
+      "id": "first-city-governor-four-modes",
+      "algorithm": "ui.first_city_governor_modes.v1",
+      "input": {
+        "fixture": "stock seeded first Gaian city",
+        "viewport": [1024, 768],
+        "actions": ["Return", [510, 83], [510, 83], [235, 83], [345, 83], [670, 83], [787, 83], [510, 83], "Escape"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "name": "Original first-city native window and production picker registrations",
+  "cases": [
+    {
+      "id": "original-base-window-picker-open-cancel-close",
+      "algorithm": "ui.base_window_widget_tree.v1",
+      "input": {
+        "fixture": "stock seeded first Gaian city",
+        "viewport": [1024, 768],
+        "actions": ["Return", [189, 722], "Escape", "Escape"]
+      }
+    }
+  ]
+}
