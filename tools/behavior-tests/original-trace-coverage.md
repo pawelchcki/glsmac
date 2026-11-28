@@ -1761,6 +1761,15 @@ waiting queue, offers and treasury stay the same when the city reopens.
 [Original queued upgrade shortfall contract](ui/design-workshop-queued-upgrade-shortfall.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-design-workshop-queued-upgrade-shortfall.json)
 
+The classic owner transfer case records 32 checkpoints with a second Gaian
+unit. Assigning the Scout to Hive repaints its map and city flags blue and
+switches active selection to Formers. View mode makes the foreign Scout
+available in the original unit picker. Restoring Gaian ownership returns its
+green flag and Independent HUD. The support roster and visible minerals are
+preserved throughout this Mission Year 2101 route.
+[Original unit ownership contract](ui/classic-scenario-edit-owner.md) ·
+[Original observations](ui/observations/smac-gog-classic-scenario-edit-owner.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
