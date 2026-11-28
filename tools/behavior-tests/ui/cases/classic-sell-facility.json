@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "name": "Classic original standard city recycling sale with cancel and same-turn denial",
+  "cases": [
+    {
+      "id": "classic-normal-city-recycling-tanks-sale-and-turn-limit",
+      "algorithm": "ui.classic_sell_facility.v1",
+      "input": {
+        "executable": "terran.exe",
+        "installation_prefix": "classic-gaia-recycling-tanks-add-refresh-remove",
+        "steps": [
+          {"id": "city-tour", "view": "city-tour", "actions": ["Enter"]},
+          {"id": "stock-city", "view": "city", "actions": [[472, 735]]},
+          {"id": "stock-map", "view": "map", "actions": [[650, 523]]},
+          {"id": "scenario-disabled", "view": "scenario", "actions": [[25, 538], [25, 466]]},
+          {"id": "editor-warning", "view": "warning", "actions": [[233, 11]], "choice": 0},
+          {"id": "enable-focused", "view": "warning", "actions": [[229, 373]], "choice": 1},
+          {"id": "scenario-enabled", "view": "scenario", "actions": [[510, 402], [25, 466]], "active": true},
+          {"id": "editor-map", "view": "map", "actions": ["Escape", [60, 539]]},
+          {"id": "editor-city", "view": "city", "actions": ["Enter"], "active": true},
+          {"id": "facility-menu", "view": "base-menu", "actions": [[780, 307]]},
+          {"id": "facilities-baseline", "view": "facility-editor", "actions": [[600, 518]], "tooltip": true, "move": [939, 548]},
+          {"id": "recycling-focused", "view": "facility-editor", "actions": [[300, 316]], "focus": 2, "tooltip": true, "move": [939, 548]},
+          {"id": "recycling-toggled-on", "view": "facility-editor", "actions": [[320, 520]], "focus": 2, "installed": true, "move": [939, 548]},
+          {"id": "install-editor-done", "view": "city-facilities", "actions": [[705, 520]], "active": true, "installed": true, "intake_delta": 0},
+          {"id": "installed-map", "view": "map", "actions": [[650, 523]]},
+          {"id": "editor-deactivated", "view": "scenario", "actions": [[25, 538], [25, 466], [233, 11], [25, 466]]},
+          {"id": "ordinary-map-before-sale", "view": "map", "actions": ["Escape", [60, 539]], "balance_delta": 0},
+          {"id": "ordinary-city-installed", "view": "normal-city", "actions": ["Enter"], "installed": true, "intake_delta": 1},
+          {"id": "tank-menu-before-cancel", "view": "facility-menu", "actions": [[766, 145]], "installed": true},
+          {"id": "first-single-scrap-focused", "view": "facility-menu", "actions": [[480, 453]], "installed": true, "focus": 2},
+          {"id": "sale-offer-before-cancel", "view": "scrap-confirm", "actions": [[510, 511]], "installed": true},
+          {"id": "sale-cancelled", "view": "normal-city", "actions": [[510, 489]], "installed": true, "intake_delta": 1},
+          {"id": "tank-menu-before-sale", "view": "facility-menu", "actions": [[766, 145]], "installed": true},
+          {"id": "second-single-scrap-focused", "view": "facility-menu", "actions": [[480, 453]], "installed": true, "focus": 2},
+          {"id": "sale-offer-before-confirm", "view": "scrap-confirm", "actions": [[510, 511]], "installed": true},
+          {"id": "sale-accept-focused", "view": "scrap-confirm", "actions": [[480, 458]], "installed": true, "focus": 1},
+          {"id": "sale-confirmed", "view": "normal-city", "actions": [[510, 489]], "installed": false, "intake_delta": 0, "balance_delta": 20},
+          {"id": "old-tanks-row-clicked", "view": "normal-city", "actions": [[766, 145]], "installed": false, "intake_delta": 0, "balance_delta": 20},
+          {"id": "ordinary-map-after-sale", "view": "map", "actions": [[650, 523]], "balance_delta": 20},
+          {"id": "sold-city-reopened", "view": "normal-city", "actions": ["Enter"], "installed": false, "intake_delta": 0, "balance_delta": 20},
+          {"id": "headquarters-menu", "view": "facility-menu", "actions": [[756, 131]], "installed": false, "facility": "HEADQUARTERS"},
+          {"id": "headquarters-scrap-focused", "view": "facility-menu", "actions": [[480, 453]], "installed": false, "facility": "HEADQUARTERS", "focus": 2},
+          {"id": "same-turn-scrap-denied", "view": "scrap-limit", "actions": [[510, 511]], "installed": false},
+          {"id": "denial-closed", "view": "normal-city", "actions": [[510, 464]], "installed": false, "intake_delta": 0, "balance_delta": 20},
+          {"id": "restored-city-closed", "view": "map", "actions": [[650, 523]], "balance_delta": 20}
+        ]
+      }
+    }
+  ]
+}

@@ -1956,6 +1956,16 @@ viewport bounds. The trace ends during the first Hive turn.
 [Original Hotseat Dogpile contract](ui/classic-hotseat-dogpile.md) ·
 [Original observations](ui/observations/smac-gog-classic-hotseat-dogpile.json)
 
+The classic sale case adds 35 checkpoints, including the verified Recycling
+Tanks setup and the transition back to ordinary city controls. The default
+Never Mind preserves reserves and output. The original confirmation adds 20
+energy, immediately removes the facility and returns all three intake rows
+to their pre-installation values. The new balance persists on the map and
+after reopening the city. An observed same-turn Headquarters attempt shows
+the one-facility-per-turn notice. Each treasury delta uses its own opening.
+[Original facility sale contract](ui/classic-sell-facility.md) ·
+[Original observations](ui/observations/smac-gog-classic-sell-facility.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

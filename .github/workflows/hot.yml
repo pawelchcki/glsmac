@@ -134,7 +134,7 @@ jobs:
           test_workshop_recreated_design_production test_classic_scenario_base_minerals
           test_ai_university_research_variant_reference test_classic_scenario_base_facilities
           test_ai_university_physics_completion_reference test_workshop_police_city_effect
-          test_classic_hotseat_dogpile -v
+          test_classic_hotseat_dogpile test_classic_sell_facility -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v
