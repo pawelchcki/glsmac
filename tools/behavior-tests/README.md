@@ -5,13 +5,14 @@ observed mechanics, recording provenance and the scenario families still open.
 It includes dedicated AI and Design Workshop research inventories.
 
 Use the original location index to find recorded element rectangles and points
-by edition, case, label or coordinate space. Each JSONL line includes the exact observation
+by edition, case, checkpoint, label or coordinate space. Each JSONL line includes the exact observation
 file and JSON Pointer, original executable checksum, repeat count, case,
 checkpoint when present, coordinate space and recorded coordinates. Base and
 unit points identify the two coordinate fields in the referenced actor record.
 
 ```sh
 python3 tools/behavior-tests/original_locations.py --edition classic --match 'Zoom to Base'
+python3 tools/behavior-tests/original_locations.py --checkpoint custom-name-draft --match caret
 python3 tools/behavior-tests/original_locations.py --space viewport-pixels-top-left --summary
 python3 tools/behavior-tests/original_locations.py --kind point --space original-map-tile --match bloom_tile
 ```
