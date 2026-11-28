@@ -1310,6 +1310,14 @@ Perimeter Defense and University Network Node charge zero in this route.
 [AI maintenance contract](state_trace/ai-facility-maintenance-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-facility-maintenance.json)
 
+The classic Military Command Nexus trace records 12 checkpoints and
+measures all five filters. Land shows Scout Patrol, Naval and Air show
+empty rows, Non-Combat shows Formers, and All restores both. Select All
+highlights the two rows. Cancel Orders on the ready Scout leaves its
+state fixed. Closing restores the observed Scout HUD at MY2101.
+[Classic Military Nexus contract](ui/classic-military-nexus.md) ·
+[Original observations](ui/observations/smac-gog-classic-military-nexus.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
