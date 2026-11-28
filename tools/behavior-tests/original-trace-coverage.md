@@ -320,9 +320,17 @@ two independent original runs. When the Scout moves east from (19, 67) to
 (21, 67), its painted left edge moves 96 pixels, matching the observed
 horizontal tile pitch. The painted base label and native camera remain
 fixed. The capture includes all seven players, seven bases and seven units.
-Other map actors, full sprite bounds and camera movement remain open.
+Other map actors, full sprite bounds and camera panning remain open.
 [Painted world anchor contract](state_trace/rendered-world-anchors.md) ·
 [Original spatial observations](state_trace/observations/smacx-gog-2.0-rendered-world-anchors.json)
+
+The map zoom location trace adds four checkpoints in two independent runs.
+Z and two presses of X yield native zoom factors 0, 2, 0 and −2 while all
+observed world state for the seven players stays fixed. The recorder measures
+the base-name glyphs and Scout highlight in the same viewport at each zoom.
+The first X restores both painted rectangles and the original camera fields.
+[Map zoom location contract](state_trace/map-zoom-locations.md) ·
+[Original spatial observations](state_trace/observations/smacx-gog-2.0-map-zoom-locations.json)
 
 The nested Weapon picker location trace measures 92 painted element
 rectangles and 75 glyph bounds across five checkpoints. It covers ten
