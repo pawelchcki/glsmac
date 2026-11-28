@@ -1393,10 +1393,18 @@ The classic Hotseat trace records 25 new checkpoints after reproducing the
 classic main menu. It measures the full transport chooser, two local players,
 the duplicate-faction warning, two real Hold orders, and the covered handoff
 screens for Gaians MY2101, Hive MY2101 and Gaians MY2102. The black map,
-password entry field and two handoff controls are measured. Online play,
-password behavior and interrupted-session recovery remain open.
+password entry field and two handoff controls are measured. Online play remains open.
 [Classic Hotseat first-round contract](ui/classic-hotseat-first-round.md) ·
 [Original observations](ui/observations/smac-gog-classic-hotseat-first-round.json)
+
+The protected classic Hotseat save/resume route adds 27 checkpoints after the
+matched opening. Save and Exit writes a private original save and terminates
+the original process. A fresh load restores Deirdre's covered MY2102 screen.
+Wrong input leaves the cover up and reselects the masked field. Correct input
+reveals Gaia. Both Scouts retain their Hold orders after the reload. The
+cover, selectors and HUD geometry are measured.
+[Classic Hotseat save/resume contract](ui/classic-hotseat-save-resume.md) ·
+[Original observations](ui/observations/smac-gog-classic-hotseat-save-resume.json)
 
 Two classic individual upgrade cases record 27 checkpoints. The 30-credit
 Scout-to-Laser quote offers only acknowledgment when underfunded. With the
