@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "name": "Classic original Scenario Editor reversible first-base population",
+  "cases": [
+    {
+      "id": "classic-gaians-base-population-increase-and-reversal",
+      "algorithm": "ui.classic_scenario_base_population.v1",
+      "input": {
+        "executable": "terran.exe",
+        "city_prefix": "classic-first-city-tour-and-production-cancel",
+        "editor_prefix": "classic-edit-scout-individual-morale",
+        "steps": [
+          {"id": "city-tour", "view": "city-tour", "actions": ["Enter"]},
+          {"id": "stock-city", "view": "city", "actions": [[472, 735]]},
+          {"id": "stock-map", "view": "map", "actions": [[650, 523]]},
+          {"id": "scenario-disabled", "view": "scenario", "actions": [[25, 538], [25, 466]]},
+          {"id": "editor-warning", "view": "warning", "actions": [[233, 11]], "choice": 0},
+          {"id": "enable-focused", "view": "warning", "actions": [[229, 373]], "choice": 1},
+          {"id": "scenario-enabled", "view": "scenario", "actions": [[510, 402], [25, 466]], "active": true},
+          {"id": "editor-map", "view": "map", "actions": ["Escape", [60, 539]]},
+          {"id": "editor-city", "view": "city", "actions": ["Enter"], "active": true},
+          {"id": "menu-before-cancel", "view": "base-menu", "actions": [[780, 307]]},
+          {"id": "menu-cancelled", "view": "city", "actions": ["Escape"], "active": true},
+          {"id": "menu-before-increase", "view": "base-menu", "actions": [[780, 307]]},
+          {"id": "population-increased", "view": "city", "actions": [[600, 318]], "active": true, "population": 2},
+          {"id": "increased-map", "view": "map", "actions": [[650, 523]], "population": 2},
+          {"id": "increased-city-reread", "view": "city", "actions": ["Enter"], "active": true, "population": 2},
+          {"id": "menu-before-decrease", "view": "base-menu", "actions": [[780, 307]], "population": 2},
+          {"id": "population-restored", "view": "city", "actions": [[600, 338]], "active": true},
+          {"id": "restored-map", "view": "map", "actions": [[650, 523]]},
+          {"id": "restored-city-reread", "view": "city", "actions": ["Enter"], "active": true},
+          {"id": "editor-map-restored", "view": "map", "actions": [[650, 523]]}
+        ]
+      }
+    }
+  ]
+}

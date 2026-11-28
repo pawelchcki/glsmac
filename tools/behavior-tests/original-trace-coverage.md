@@ -1876,6 +1876,15 @@ surviving units stay the same.
 [Original design recreation contract](ui/design-workshop-retired-design-recreation.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-design-workshop-retired-design-recreation.json)
 
+The classic base population case records twenty checkpoints. Increase Base
+Population changes Gaia's Landing from one citizen to two. The city, map
+and tile-stack badges agree with the two visible portraits and nutrient
+consumption rises from two to four. Decrease reverses the change. The
+Formers project and waiting queue persist. The trace retains the original
+viewport rectangles and the map badge location relative to its city caption.
+[Original base population contract](ui/classic-scenario-base-population.md) ·
+[Original observations](ui/observations/smac-gog-classic-scenario-base-population.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
