@@ -580,6 +580,15 @@ selected list row and scroll thumb moved. The observed world stays fixed.
 [Datalinks location contract](ui/datalinks-locations.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-datalinks-locations.json)
 
+The Hive diplomacy location trace repeats all nine negotiation checkpoints
+and checks the live faction, relationship and world state against the earlier
+independent record. It measures the Commlink, portrait popup, all 15 visible
+choice rows and HUD controls. Down changes the native list selection and the
+painted treaty highlight while global focus stays on Profile. The refusal
+leaves the original bilateral Truce.
+[Hive diplomacy location contract](ui/hive-diplomacy-locations.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-hive-diplomacy-locations.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
