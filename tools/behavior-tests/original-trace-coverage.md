@@ -1674,6 +1674,15 @@ card persists on reopening.
 [Original chassis eligibility contract](ui/design-workshop-police-chassis-eligibility.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-design-workshop-police-chassis-eligibility.json)
 
+Two original falling-sea cases record nine all-player checkpoints and seven
+native events. At the declared original trigger, sea level drops from zero
+to minus one and three declared shelf tiles emerge. The selected tile changes
+from Ocean Shelf at 38m depth and Endangered to Flat & Arid at 10m elevation.
+The Chief Planetologist alert, OK and resulting tile readout are measured.
+The city records its original labor and nutrient changes after emergence.
+[Original falling-sea contract](state_trace/sea-level-fall-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-sea-level-fall.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
