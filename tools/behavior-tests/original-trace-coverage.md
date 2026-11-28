@@ -1041,6 +1041,14 @@ trace covers all 20 queue cells, all six footer controls and the focused row.
 [Queued retirement contract](ui/design-workshop-queued-retirement.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-design-workshop-queued-retirement.json)
 
+Two original resignation routes record 12 checkpoints. Declining from the
+original default returns to the primary menu on the map. Confirming opens a
+Gaian score of 2 at MY2101 and closing that report opens the Planetary Archives
+with a 0% rating. The trace locates the menu, confirmation, score and Archives
+controls and measures the native modal flag. The guarded world is stable.
+[Resignation and score contract](ui/resign-locations.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-resign-locations.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
