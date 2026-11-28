@@ -68,7 +68,7 @@ jobs:
           test_ai_rival_pods_reference test_workshop_fusion_reactor test_datalinks_locations
           test_hive_diplomacy_locations test_minimap_pick_reference test_choose_production_locations
           test_workshop_fusion_production test_hive_treaty_acceptance test_energy_banks_locations
-          test_first_city_hurry -v
+          test_first_city_hurry test_classic_random_map_setup_locations -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v
