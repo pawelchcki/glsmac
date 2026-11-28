@@ -820,9 +820,21 @@ bonuses expose the aircraft and the three observed ability rows.
 Hovering over Needlejet then escaping keeps Infantry. Selecting
 Needlejet, applying High Morale, and committing adds a new Trained
 Gun Needlejet row. Reselecting the design restores its displayed quote
-and preview. Actual flight and fuel behavior remain open.
+and preview. The following separate trace covers initial flight and the fuel readout.
 [Needlejet Workshop contract](ui/design-workshop-needlejet.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-design-workshop-needlejet.json)
+
+
+The companion Needlejet flight trace records 20 checkpoints and 150
+measured locations in two original runs. A declared near-complete
+mineral stock lets the original produce the Workshop design and show
+the first-air-unit milestone. Flying east and returning home leaves
+the selected aircraft at its birth tile while the visible fuel drops
+20 → 19 → 18 and the movement readout drops 10 → 9 → 8. The other
+observed world fields stay fixed during the flight. Refueling and
+exhaustion remain open.
+[Needlejet flight contract](ui/design-workshop-needlejet-flight.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-needlejet-flight.json)
 
 ## Other gameplay and presentation domains
 
@@ -831,7 +843,7 @@ and preview. Actual flight and fuel behavior remain open.
 | Launch, setup and first-city journey | Menu selection/navigation including separate classic Start Game, map size, difficulty, custom rules, faction identity and Planetfall geometry, custom dimensions, roster/faction identity, first base and one turn, opening backdrop samples, sampled pod landing and tutorial paths. [UI inventory](ui/README.md) · [Opening sequence](ui/opening-sequence-contract.md) · [Setup controls](state_trace/setup-controls/contract-v1.md) | Intro playback and skip, complete menu/option branch transitions, map/scenario/save selectors, min/max and rejected inputs, stock expansion and mixed rosters, preference side effects and launch/return paths. |
 | Map and exploration | Bounded distance routines, selected generated-world dimensions, road and full-movement fungus traces, first-city tile census, rendered anchors, three zoom levels, eastward pan, and viewport and minimap picking. [Helper contracts](contracts.md) · [Road network](ui/road-network-contract.md) · [Fungus entry](ui/reference-drafts/fungus-full-entry-contract.md) | Additional generation, topology, picking and scroll contexts, fog/reveal/shared visibility, altitude and coastlines, landmarks, pods and artifacts, pathfinding and wrapping, map/scenario editor and file round trips. |
 | Terrain, terraforming and ecology | Declared land yields and a subset of Former execution, menus and road interactions. [Economy contracts](economy/README.md) · [Former work](ui/former-work-contract.md) · [Terraform menu](ui/terraform-menu-work-contract.md) | Sea and advanced orders, work cooperation and automation, completion/cancellation, transport and network infrastructure, height and adjacent effects, ecological damage, random phenomena, sea level and native growth/encounters. |
-| Unit orders, travel and support | Selection, Hold/Skip/Wait/Sentry and scoped activation/movement, disbanding and recycling. [UI inventory](ui/README.md) · [Former movement](ui/former-movement-contract.md) · [Unit recycling](ui/unit-recycling-contract.md) | Order/context discovery across unit classes, durable automation, queued routes, stacking and zone restrictions, further naval travel, air travel, transport boarding/unloading, healing, morale, support/home base, and probe operations. |
+| Unit orders, travel and support | Selection, Hold/Skip/Wait/Sentry and scoped activation/movement, disbanding and recycling. [UI inventory](ui/README.md) · [Former movement](ui/former-movement-contract.md) · [Unit recycling](ui/unit-recycling-contract.md) | Order/context discovery across unit classes, durable automation, queued routes, stacking and zone restrictions, further naval and air travel, refueling, transport boarding/unloading, healing, morale, support/home base, and probe operations. |
 | Combat and conquest | Original helper strength and morale outputs plus a player-initiated Scout encounter and a Hive-initiated attack cover odds, cancellation, promotion and casualties. [Candidate combat tests](../../docs/combat-lifecycle-coverage-validation.md) | Additional attack eligibility and odds, a wider range of conventional and psi encounters, bases, artillery, air/naval/stack fights, native life, retreat, capture and ownership transfer. |
 | Bases, citizens and production | Bounded founding, joining, rename, first-city HUD and citizen choice locations, starvation, startup stocks, switch loss, Choose Production focus, waiting-queue insert and delete, confirmed partial and full Hurry payments and actual Workshop unit births. [UI inventory](ui/README.md) · [Economy](economy/README.md) · [Startup production](ui/initial-production-controls-contract.md) | Multi-city navigation, growth and starvation across conditions, drones/talents/specialists, allocation and governors, remaining queue and Hurry branches, facility and Secret Project lifecycles, capture, relocation and loss. |
 | Research, economy, social policies and reports | Technology helpers, early progress and two original AI research completions, Laboratory Summary, Datalinks history, Energy Banks and first-turn reserve change, Base Operations and Politics preview, queueing and first-next-turn activation. [Helper contracts](contracts.md) · [Early science](ui/early-science-variants-contract.md) · [Base Operations](state_trace/base-operations-contract.md) | Additional research and unlock paths, policies and cost variants, policy application in other years and factions, Energy/Labs/Psych edits, commerce and inefficiency, maintenance cases, further Datalinks routes, and other reports. |
