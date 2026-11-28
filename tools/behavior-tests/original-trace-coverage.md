@@ -352,6 +352,15 @@ native camera and both measured rectangles.
 [Camera pan contract](state_trace/map-pan-locations.md) ·
 [Original spatial observations](state_trace/observations/smacx-gog-2.0-map-pan-locations.json)
 
+The empty-tile picking trace maps two actual viewport click positions to
+native targets. Click (624, 312) centers on (21, 67) and moves the base
+label 96 pixels left. Click (576, 289) centers on (20, 66) and moves the
+label 48 pixels left and 24 pixels down. Backspace leaves the camera in
+place and C restores its first-city location. All sampled entities stay
+fixed through seven checkpoints in each of two independent runs.
+[Map picking contract](state_trace/map-pick-locations.md) ·
+[Original spatial observations](state_trace/observations/smacx-gog-2.0-map-pick-locations.json)
+
 The first-city HUD location trace measures 74 painted bounds across two
 checkpoints in two independent runs. It includes unit and tile cards,
 central panes, menu and communications buttons, turn control, minimap,

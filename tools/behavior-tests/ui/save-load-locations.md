@@ -6,7 +6,7 @@ the Load selector, and the loaded game summary before confirmation.
 
 The [recording](observations/smacx-gog-2.0-save-load-locations.json) uses
 unscaled 1024 × 768 viewport pixels with an upper-left origin. Bounds are
-`[left, top, right, bottom]`; the right and bottom edges are exclusive.
+`[left, top, right, bottom]` with exclusive right and bottom edges.
 Each element identifies its measurement and the enclosing parent. The recorder
 uses painted differences against the same viewport before the dialog opens to
 measure the shell. The visible outline follows the contiguous painted outline
