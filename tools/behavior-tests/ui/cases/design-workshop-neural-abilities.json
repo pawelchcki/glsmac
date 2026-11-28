@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "name": "Original Workshop second ability after Neural Grafting",
+  "cases": [
+    {
+      "id": "workshop-neural-grafting-high-morale-and-police",
+      "algorithm": "ui.workshop_neural_abilities.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "reference_rng_seed": 1,
+          "viewport": [1024, 768],
+          "added_starting_technologies": ["Neural", "Integ"]
+        },
+        "actions": [
+          "open",
+          "open-first",
+          "highlight-first",
+          "choose-first",
+          "open-second",
+          "highlight-second",
+          "cancel-second",
+          "reopen-second",
+          "highlight-second-again",
+          "choose-second",
+          "open-second-with-two",
+          "escape-with-two",
+          "apply",
+          "leave",
+          "reopen",
+          "reselect-design",
+          "close"
+        ]
+      }
+    }
+  ]
+}

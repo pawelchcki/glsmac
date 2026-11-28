@@ -1,0 +1,3136 @@
+{
+  "captured_at": "2026-11-28T15:33:44.002902+00:00",
+  "observations": [
+    {
+      "case_sha256": "b12d33368f0ea7b48f619d05fab46a12e09ae754acffa8a2f1d335ae0db0299b",
+      "id": "original-funded-social-engineering-preview-cancel-widget-tree",
+      "output": {
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "action": "initial",
+            "allocation_locks": {
+              "economy": false,
+              "labs": false,
+              "psych": false
+            },
+            "allocation_owner": {
+              "child_count": 92,
+              "id": "lower-hud",
+              "kind": "main-interface",
+              "local_bounds": [
+                0,
+                511,
+                1024,
+                768
+              ],
+              "local_visible": true,
+              "parent": null,
+              "registry_index": null,
+              "subtree_visible": true,
+              "viewport_bounds": [
+                0,
+                511,
+                1024,
+                768
+              ]
+            },
+            "allocation_owner_entry_count": 97,
+            "allocation_widgets": [
+              {
+                "child_count": 0,
+                "id": "labs-lock",
+                "kind": "check-button",
+                "local_bounds": [
+                  516,
+                  228,
+                  540,
+                  242
+                ],
+                "local_visible": false,
+                "parent": "lower-hud",
+                "registry_index": 7,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  516,
+                  739,
+                  540,
+                  753
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "psych-lock",
+                "kind": "check-button",
+                "local_bounds": [
+                  265,
+                  228,
+                  289,
+                  242
+                ],
+                "local_visible": false,
+                "parent": "lower-hud",
+                "registry_index": 8,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  265,
+                  739,
+                  289,
+                  753
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "economy-lock",
+                "kind": "check-button",
+                "local_bounds": [
+                  14,
+                  228,
+                  38,
+                  242
+                ],
+                "local_visible": false,
+                "parent": "lower-hud",
+                "registry_index": 9,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  14,
+                  739,
+                  38,
+                  753
+                ]
+              }
+            ],
+            "draft": null,
+            "map_registry_index": 2,
+            "paint": null,
+            "selected_policies": [],
+            "widgets": [
+              {
+                "child_count": 0,
+                "id": "social-engineering",
+                "kind": "social-window",
+                "local_bounds": [
+                  111,
+                  201,
+                  944,
+                  555
+                ],
+                "local_visible": false,
+                "parent": null,
+                "registry_index": null,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  111,
+                  201,
+                  944,
+                  555
+                ]
+              }
+            ]
+          },
+          {
+            "action": "open",
+            "allocation_locks": {
+              "economy": false,
+              "labs": false,
+              "psych": false
+            },
+            "allocation_owner": {
+              "child_count": 98,
+              "id": "lower-hud",
+              "kind": "main-interface",
+              "local_bounds": [
+                0,
+                511,
+                1024,
+                768
+              ],
+              "local_visible": true,
+              "parent": null,
+              "registry_index": null,
+              "subtree_visible": true,
+              "viewport_bounds": [
+                0,
+                511,
+                1024,
+                768
+              ]
+            },
+            "allocation_owner_entry_count": 103,
+            "allocation_widgets": [
+              {
+                "child_count": 0,
+                "id": "labs-lock",
+                "kind": "check-button",
+                "local_bounds": [
+                  516,
+                  228,
+                  540,
+                  242
+                ],
+                "local_visible": true,
+                "parent": "lower-hud",
+                "registry_index": 0,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  516,
+                  739,
+                  540,
+                  753
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "psych-lock",
+                "kind": "check-button",
+                "local_bounds": [
+                  265,
+                  228,
+                  289,
+                  242
+                ],
+                "local_visible": true,
+                "parent": "lower-hud",
+                "registry_index": 1,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  265,
+                  739,
+                  289,
+                  753
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "economy-lock",
+                "kind": "check-button",
+                "local_bounds": [
+                  14,
+                  228,
+                  38,
+                  242
+                ],
+                "local_visible": true,
+                "parent": "lower-hud",
+                "registry_index": 2,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  14,
+                  739,
+                  38,
+                  753
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "psych-increase",
+                "kind": "flat-button",
+                "local_bounds": [
+                  487,
+                  198,
+                  507,
+                  218
+                ],
+                "local_visible": true,
+                "parent": "lower-hud",
+                "registry_index": 3,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  487,
+                  709,
+                  507,
+                  729
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "psych-decrease",
+                "kind": "flat-button",
+                "local_bounds": [
+                  265,
+                  198,
+                  285,
+                  218
+                ],
+                "local_visible": true,
+                "parent": "lower-hud",
+                "registry_index": 4,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  265,
+                  709,
+                  285,
+                  729
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "labs-increase",
+                "kind": "flat-button",
+                "local_bounds": [
+                  738,
+                  198,
+                  758,
+                  218
+                ],
+                "local_visible": true,
+                "parent": "lower-hud",
+                "registry_index": 5,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  738,
+                  709,
+                  758,
+                  729
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "labs-decrease",
+                "kind": "flat-button",
+                "local_bounds": [
+                  516,
+                  198,
+                  536,
+                  218
+                ],
+                "local_visible": true,
+                "parent": "lower-hud",
+                "registry_index": 6,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  516,
+                  709,
+                  536,
+                  729
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "economy-increase",
+                "kind": "flat-button",
+                "local_bounds": [
+                  236,
+                  198,
+                  256,
+                  218
+                ],
+                "local_visible": true,
+                "parent": "lower-hud",
+                "registry_index": 7,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  236,
+                  709,
+                  256,
+                  729
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "economy-decrease",
+                "kind": "flat-button",
+                "local_bounds": [
+                  14,
+                  198,
+                  34,
+                  218
+                ],
+                "local_visible": true,
+                "parent": "lower-hud",
+                "registry_index": 8,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  14,
+                  709,
+                  34,
+                  729
+                ]
+              }
+            ],
+            "draft": {
+              "models": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "ratings": [
+                0,
+                2,
+                0,
+                0,
+                -1,
+                -1,
+                0,
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            "map_registry_index": 0,
+            "paint": {
+              "allocation": {
+                "economy": {
+                  "bar_fill": [
+                    38,
+                    739,
+                    148,
+                    753
+                  ],
+                  "bar_track": [
+                    38,
+                    739,
+                    256,
+                    753
+                  ],
+                  "caption": {
+                    "bounds": [
+                      84,
+                      714,
+                      187,
+                      724
+                    ],
+                    "text": "ECONOMY 50%"
+                  },
+                  "decrease": [
+                    14,
+                    709,
+                    34,
+                    729
+                  ],
+                  "increase": [
+                    236,
+                    709,
+                    256,
+                    729
+                  ],
+                  "lock": [
+                    14,
+                    739,
+                    38,
+                    753
+                  ]
+                },
+                "labs": {
+                  "bar_fill": [
+                    540,
+                    739,
+                    650,
+                    753
+                  ],
+                  "bar_track": [
+                    540,
+                    739,
+                    758,
+                    753
+                  ],
+                  "caption": {
+                    "bounds": [
+                      603,
+                      714,
+                      668,
+                      724
+                    ],
+                    "text": "LABS 50%"
+                  },
+                  "decrease": [
+                    516,
+                    709,
+                    536,
+                    729
+                  ],
+                  "increase": [
+                    738,
+                    709,
+                    758,
+                    729
+                  ],
+                  "lock": [
+                    516,
+                    739,
+                    540,
+                    753
+                  ]
+                },
+                "psych": {
+                  "bar_fill": null,
+                  "bar_track": [
+                    289,
+                    739,
+                    507,
+                    753
+                  ],
+                  "caption": {
+                    "bounds": [
+                      351,
+                      714,
+                      420,
+                      724
+                    ],
+                    "text": "PSYCH 0%"
+                  },
+                  "decrease": [
+                    265,
+                    709,
+                    285,
+                    729
+                  ],
+                  "increase": [
+                    487,
+                    709,
+                    507,
+                    729
+                  ],
+                  "lock": [
+                    265,
+                    739,
+                    289,
+                    753
+                  ]
+                }
+              },
+              "buttons": {
+                "cancel": {
+                  "bounds": [
+                    595,
+                    515,
+                    757,
+                    535
+                  ],
+                  "label": "CANCEL"
+                },
+                "frontier": {
+                  "bounds": [
+                    140,
+                    230,
+                    286,
+                    250
+                  ],
+                  "highlighted": true,
+                  "label": "FRONTIER"
+                },
+                "none": {
+                  "bounds": [
+                    140,
+                    449,
+                    286,
+                    469
+                  ],
+                  "highlighted": true,
+                  "label": "NONE"
+                },
+                "ok": {
+                  "bounds": [
+                    265,
+                    515,
+                    427,
+                    535
+                  ],
+                  "label": "OK"
+                },
+                "police-state": {
+                  "bounds": [
+                    288,
+                    230,
+                    434,
+                    250
+                  ],
+                  "highlighted": false,
+                  "label": "POLICE STATE"
+                },
+                "rating-economy": {
+                  "bounds": [
+                    739,
+                    230,
+                    882,
+                    250
+                  ],
+                  "label": "ECONOMY"
+                },
+                "rating-effic": {
+                  "bounds": [
+                    739,
+                    252,
+                    882,
+                    272
+                  ],
+                  "label": "EFFIC"
+                },
+                "rating-growth": {
+                  "bounds": [
+                    739,
+                    340,
+                    882,
+                    360
+                  ],
+                  "label": "GROWTH"
+                },
+                "rating-industry": {
+                  "bounds": [
+                    739,
+                    406,
+                    882,
+                    426
+                  ],
+                  "label": "INDUSTRY"
+                },
+                "rating-morale": {
+                  "bounds": [
+                    739,
+                    296,
+                    882,
+                    316
+                  ],
+                  "label": "MORALE"
+                },
+                "rating-planet": {
+                  "bounds": [
+                    739,
+                    362,
+                    882,
+                    382
+                  ],
+                  "label": "PLANET"
+                },
+                "rating-police": {
+                  "bounds": [
+                    739,
+                    318,
+                    882,
+                    338
+                  ],
+                  "label": "POLICE"
+                },
+                "rating-probe": {
+                  "bounds": [
+                    739,
+                    384,
+                    882,
+                    404
+                  ],
+                  "label": "PROBE"
+                },
+                "rating-research": {
+                  "bounds": [
+                    739,
+                    428,
+                    882,
+                    448
+                  ],
+                  "label": "RESEARCH"
+                },
+                "rating-support": {
+                  "bounds": [
+                    739,
+                    274,
+                    882,
+                    294
+                  ],
+                  "label": "SUPPORT"
+                },
+                "reset": {
+                  "bounds": [
+                    430,
+                    515,
+                    592,
+                    535
+                  ],
+                  "label": "RESET"
+                },
+                "simple": {
+                  "bounds": [
+                    140,
+                    303,
+                    286,
+                    323
+                  ],
+                  "highlighted": true,
+                  "label": "SIMPLE"
+                },
+                "survival": {
+                  "bounds": [
+                    140,
+                    376,
+                    286,
+                    396
+                  ],
+                  "highlighted": true,
+                  "label": "SURVIVAL"
+                }
+              },
+              "caption": {
+                "bounds": [
+                  435,
+                  586,
+                  586,
+                  596
+                ],
+                "text": "SOCIAL ENGINEERING"
+              }
+            },
+            "selected_policies": [
+              "frontier",
+              "simple",
+              "survival",
+              "none"
+            ],
+            "widgets": [
+              {
+                "child_count": 18,
+                "id": "social-engineering",
+                "kind": "social-window",
+                "local_bounds": [
+                  111,
+                  201,
+                  944,
+                  555
+                ],
+                "local_visible": true,
+                "parent": null,
+                "registry_index": null,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  111,
+                  201,
+                  944,
+                  555
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "ok",
+                "kind": "flat-button",
+                "local_bounds": [
+                  154,
+                  314,
+                  316,
+                  334
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 0,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  265,
+                  515,
+                  427,
+                  535
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "reset",
+                "kind": "flat-button",
+                "local_bounds": [
+                  319,
+                  314,
+                  481,
+                  334
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 1,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  430,
+                  515,
+                  592,
+                  535
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "rating-research",
+                "kind": "flat-button",
+                "local_bounds": [
+                  628,
+                  227,
+                  771,
+                  247
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 2,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  739,
+                  428,
+                  882,
+                  448
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "rating-industry",
+                "kind": "flat-button",
+                "local_bounds": [
+                  628,
+                  205,
+                  771,
+                  225
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 3,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  739,
+                  406,
+                  882,
+                  426
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "rating-probe",
+                "kind": "flat-button",
+                "local_bounds": [
+                  628,
+                  183,
+                  771,
+                  203
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 4,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  739,
+                  384,
+                  882,
+                  404
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "rating-planet",
+                "kind": "flat-button",
+                "local_bounds": [
+                  628,
+                  161,
+                  771,
+                  181
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 5,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  739,
+                  362,
+                  882,
+                  382
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "rating-growth",
+                "kind": "flat-button",
+                "local_bounds": [
+                  628,
+                  139,
+                  771,
+                  159
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 6,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  739,
+                  340,
+                  882,
+                  360
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "rating-police",
+                "kind": "flat-button",
+                "local_bounds": [
+                  628,
+                  117,
+                  771,
+                  137
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 7,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  739,
+                  318,
+                  882,
+                  338
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "rating-morale",
+                "kind": "flat-button",
+                "local_bounds": [
+                  628,
+                  95,
+                  771,
+                  115
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 8,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  739,
+                  296,
+                  882,
+                  316
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "rating-support",
+                "kind": "flat-button",
+                "local_bounds": [
+                  628,
+                  73,
+                  771,
+                  93
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 9,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  739,
+                  274,
+                  882,
+                  294
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "rating-effic",
+                "kind": "flat-button",
+                "local_bounds": [
+                  628,
+                  51,
+                  771,
+                  71
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 10,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  739,
+                  252,
+                  882,
+                  272
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "rating-economy",
+                "kind": "flat-button",
+                "local_bounds": [
+                  628,
+                  29,
+                  771,
+                  49
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 11,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  739,
+                  230,
+                  882,
+                  250
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "cancel",
+                "kind": "flat-button",
+                "local_bounds": [
+                  484,
+                  314,
+                  646,
+                  334
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 12,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  595,
+                  515,
+                  757,
+                  535
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "none",
+                "kind": "flat-button",
+                "local_bounds": [
+                  29,
+                  248,
+                  175,
+                  268
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 13,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  140,
+                  449,
+                  286,
+                  469
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "survival",
+                "kind": "flat-button",
+                "local_bounds": [
+                  29,
+                  175,
+                  175,
+                  195
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 14,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  140,
+                  376,
+                  286,
+                  396
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "simple",
+                "kind": "flat-button",
+                "local_bounds": [
+                  29,
+                  102,
+                  175,
+                  122
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 15,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  140,
+                  303,
+                  286,
+                  323
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "police-state",
+                "kind": "flat-button",
+                "local_bounds": [
+                  177,
+                  29,
+                  323,
+                  49
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 16,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  288,
+                  230,
+                  434,
+                  250
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "frontier",
+                "kind": "flat-button",
+                "local_bounds": [
+                  29,
+                  29,
+                  175,
+                  49
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 17,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  140,
+                  230,
+                  286,
+                  250
+                ]
+              }
+            ]
+          },
+          {
+            "action": "choose-police-state",
+            "allocation_locks": {
+              "economy": false,
+              "labs": false,
+              "psych": false
+            },
+            "allocation_owner": {
+              "child_count": 98,
+              "id": "lower-hud",
+              "kind": "main-interface",
+              "local_bounds": [
+                0,
+                511,
+                1024,
+                768
+              ],
+              "local_visible": true,
+              "parent": null,
+              "registry_index": null,
+              "subtree_visible": true,
+              "viewport_bounds": [
+                0,
+                511,
+                1024,
+                768
+              ]
+            },
+            "allocation_owner_entry_count": 103,
+            "allocation_widgets": [
+              {
+                "child_count": 0,
+                "id": "labs-lock",
+                "kind": "check-button",
+                "local_bounds": [
+                  516,
+                  228,
+                  540,
+                  242
+                ],
+                "local_visible": true,
+                "parent": "lower-hud",
+                "registry_index": 0,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  516,
+                  739,
+                  540,
+                  753
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "psych-lock",
+                "kind": "check-button",
+                "local_bounds": [
+                  265,
+                  228,
+                  289,
+                  242
+                ],
+                "local_visible": true,
+                "parent": "lower-hud",
+                "registry_index": 1,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  265,
+                  739,
+                  289,
+                  753
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "economy-lock",
+                "kind": "check-button",
+                "local_bounds": [
+                  14,
+                  228,
+                  38,
+                  242
+                ],
+                "local_visible": true,
+                "parent": "lower-hud",
+                "registry_index": 2,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  14,
+                  739,
+                  38,
+                  753
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "psych-increase",
+                "kind": "flat-button",
+                "local_bounds": [
+                  487,
+                  198,
+                  507,
+                  218
+                ],
+                "local_visible": true,
+                "parent": "lower-hud",
+                "registry_index": 3,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  487,
+                  709,
+                  507,
+                  729
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "psych-decrease",
+                "kind": "flat-button",
+                "local_bounds": [
+                  265,
+                  198,
+                  285,
+                  218
+                ],
+                "local_visible": true,
+                "parent": "lower-hud",
+                "registry_index": 4,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  265,
+                  709,
+                  285,
+                  729
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "labs-increase",
+                "kind": "flat-button",
+                "local_bounds": [
+                  738,
+                  198,
+                  758,
+                  218
+                ],
+                "local_visible": true,
+                "parent": "lower-hud",
+                "registry_index": 5,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  738,
+                  709,
+                  758,
+                  729
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "labs-decrease",
+                "kind": "flat-button",
+                "local_bounds": [
+                  516,
+                  198,
+                  536,
+                  218
+                ],
+                "local_visible": true,
+                "parent": "lower-hud",
+                "registry_index": 6,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  516,
+                  709,
+                  536,
+                  729
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "economy-increase",
+                "kind": "flat-button",
+                "local_bounds": [
+                  236,
+                  198,
+                  256,
+                  218
+                ],
+                "local_visible": true,
+                "parent": "lower-hud",
+                "registry_index": 7,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  236,
+                  709,
+                  256,
+                  729
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "economy-decrease",
+                "kind": "flat-button",
+                "local_bounds": [
+                  14,
+                  198,
+                  34,
+                  218
+                ],
+                "local_visible": true,
+                "parent": "lower-hud",
+                "registry_index": 8,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  14,
+                  709,
+                  34,
+                  729
+                ]
+              }
+            ],
+            "draft": {
+              "models": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "ratings": [
+                0,
+                0,
+                2,
+                0,
+                -1,
+                1,
+                0,
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            "map_registry_index": 0,
+            "paint": {
+              "allocation": {
+                "economy": {
+                  "bar_fill": [
+                    38,
+                    739,
+                    148,
+                    753
+                  ],
+                  "bar_track": [
+                    38,
+                    739,
+                    256,
+                    753
+                  ],
+                  "caption": {
+                    "bounds": [
+                      84,
+                      714,
+                      187,
+                      724
+                    ],
+                    "text": "ECONOMY 50%"
+                  },
+                  "decrease": [
+                    14,
+                    709,
+                    34,
+                    729
+                  ],
+                  "increase": [
+                    236,
+                    709,
+                    256,
+                    729
+                  ],
+                  "lock": [
+                    14,
+                    739,
+                    38,
+                    753
+                  ]
+                },
+                "labs": {
+                  "bar_fill": [
+                    540,
+                    739,
+                    650,
+                    753
+                  ],
+                  "bar_track": [
+                    540,
+                    739,
+                    758,
+                    753
+                  ],
+                  "caption": {
+                    "bounds": [
+                      603,
+                      714,
+                      668,
+                      724
+                    ],
+                    "text": "LABS 50%"
+                  },
+                  "decrease": [
+                    516,
+                    709,
+                    536,
+                    729
+                  ],
+                  "increase": [
+                    738,
+                    709,
+                    758,
+                    729
+                  ],
+                  "lock": [
+                    516,
+                    739,
+                    540,
+                    753
+                  ]
+                },
+                "psych": {
+                  "bar_fill": null,
+                  "bar_track": [
+                    289,
+                    739,
+                    507,
+                    753
+                  ],
+                  "caption": {
+                    "bounds": [
+                      351,
+                      714,
+                      420,
+                      724
+                    ],
+                    "text": "PSYCH 0%"
+                  },
+                  "decrease": [
+                    265,
+                    709,
+                    285,
+                    729
+                  ],
+                  "increase": [
+                    487,
+                    709,
+                    507,
+                    729
+                  ],
+                  "lock": [
+                    265,
+                    739,
+                    289,
+                    753
+                  ]
+                }
+              },
+              "buttons": {
+                "cancel": {
+                  "bounds": [
+                    595,
+                    515,
+                    757,
+                    535
+                  ],
+                  "label": "CANCEL"
+                },
+                "frontier": {
+                  "bounds": [
+                    140,
+                    230,
+                    286,
+                    250
+                  ],
+                  "highlighted": false,
+                  "label": "FRONTIER"
+                },
+                "none": {
+                  "bounds": [
+                    140,
+                    449,
+                    286,
+                    469
+                  ],
+                  "highlighted": true,
+                  "label": "NONE"
+                },
+                "ok": {
+                  "bounds": [
+                    265,
+                    515,
+                    427,
+                    535
+                  ],
+                  "label": "OK"
+                },
+                "police-state": {
+                  "bounds": [
+                    288,
+                    230,
+                    434,
+                    250
+                  ],
+                  "highlighted": true,
+                  "label": "POLICE STATE"
+                },
+                "rating-economy": {
+                  "bounds": [
+                    739,
+                    230,
+                    882,
+                    250
+                  ],
+                  "label": "ECONOMY"
+                },
+                "rating-effic": {
+                  "bounds": [
+                    739,
+                    252,
+                    882,
+                    272
+                  ],
+                  "label": "EFFIC"
+                },
+                "rating-growth": {
+                  "bounds": [
+                    739,
+                    340,
+                    882,
+                    360
+                  ],
+                  "label": "GROWTH"
+                },
+                "rating-industry": {
+                  "bounds": [
+                    739,
+                    406,
+                    882,
+                    426
+                  ],
+                  "label": "INDUSTRY"
+                },
+                "rating-morale": {
+                  "bounds": [
+                    739,
+                    296,
+                    882,
+                    316
+                  ],
+                  "label": "MORALE"
+                },
+                "rating-planet": {
+                  "bounds": [
+                    739,
+                    362,
+                    882,
+                    382
+                  ],
+                  "label": "PLANET"
+                },
+                "rating-police": {
+                  "bounds": [
+                    739,
+                    318,
+                    882,
+                    338
+                  ],
+                  "label": "POLICE"
+                },
+                "rating-probe": {
+                  "bounds": [
+                    739,
+                    384,
+                    882,
+                    404
+                  ],
+                  "label": "PROBE"
+                },
+                "rating-research": {
+                  "bounds": [
+                    739,
+                    428,
+                    882,
+                    448
+                  ],
+                  "label": "RESEARCH"
+                },
+                "rating-support": {
+                  "bounds": [
+                    739,
+                    274,
+                    882,
+                    294
+                  ],
+                  "label": "SUPPORT"
+                },
+                "reset": {
+                  "bounds": [
+                    430,
+                    515,
+                    592,
+                    535
+                  ],
+                  "label": "RESET"
+                },
+                "simple": {
+                  "bounds": [
+                    140,
+                    303,
+                    286,
+                    323
+                  ],
+                  "highlighted": true,
+                  "label": "SIMPLE"
+                },
+                "survival": {
+                  "bounds": [
+                    140,
+                    376,
+                    286,
+                    396
+                  ],
+                  "highlighted": true,
+                  "label": "SURVIVAL"
+                }
+              },
+              "caption": {
+                "bounds": [
+                  435,
+                  586,
+                  586,
+                  596
+                ],
+                "text": "SOCIAL ENGINEERING"
+              }
+            },
+            "selected_policies": [
+              "police-state",
+              "simple",
+              "survival",
+              "none"
+            ],
+            "widgets": [
+              {
+                "child_count": 18,
+                "id": "social-engineering",
+                "kind": "social-window",
+                "local_bounds": [
+                  111,
+                  201,
+                  944,
+                  555
+                ],
+                "local_visible": true,
+                "parent": null,
+                "registry_index": null,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  111,
+                  201,
+                  944,
+                  555
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "police-state",
+                "kind": "flat-button",
+                "local_bounds": [
+                  177,
+                  29,
+                  323,
+                  49
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 0,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  288,
+                  230,
+                  434,
+                  250
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "ok",
+                "kind": "flat-button",
+                "local_bounds": [
+                  154,
+                  314,
+                  316,
+                  334
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 1,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  265,
+                  515,
+                  427,
+                  535
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "reset",
+                "kind": "flat-button",
+                "local_bounds": [
+                  319,
+                  314,
+                  481,
+                  334
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 2,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  430,
+                  515,
+                  592,
+                  535
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "rating-research",
+                "kind": "flat-button",
+                "local_bounds": [
+                  628,
+                  227,
+                  771,
+                  247
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 3,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  739,
+                  428,
+                  882,
+                  448
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "rating-industry",
+                "kind": "flat-button",
+                "local_bounds": [
+                  628,
+                  205,
+                  771,
+                  225
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 4,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  739,
+                  406,
+                  882,
+                  426
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "rating-probe",
+                "kind": "flat-button",
+                "local_bounds": [
+                  628,
+                  183,
+                  771,
+                  203
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 5,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  739,
+                  384,
+                  882,
+                  404
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "rating-planet",
+                "kind": "flat-button",
+                "local_bounds": [
+                  628,
+                  161,
+                  771,
+                  181
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 6,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  739,
+                  362,
+                  882,
+                  382
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "rating-growth",
+                "kind": "flat-button",
+                "local_bounds": [
+                  628,
+                  139,
+                  771,
+                  159
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 7,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  739,
+                  340,
+                  882,
+                  360
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "rating-police",
+                "kind": "flat-button",
+                "local_bounds": [
+                  628,
+                  117,
+                  771,
+                  137
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 8,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  739,
+                  318,
+                  882,
+                  338
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "rating-morale",
+                "kind": "flat-button",
+                "local_bounds": [
+                  628,
+                  95,
+                  771,
+                  115
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 9,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  739,
+                  296,
+                  882,
+                  316
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "rating-support",
+                "kind": "flat-button",
+                "local_bounds": [
+                  628,
+                  73,
+                  771,
+                  93
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 10,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  739,
+                  274,
+                  882,
+                  294
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "rating-effic",
+                "kind": "flat-button",
+                "local_bounds": [
+                  628,
+                  51,
+                  771,
+                  71
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 11,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  739,
+                  252,
+                  882,
+                  272
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "rating-economy",
+                "kind": "flat-button",
+                "local_bounds": [
+                  628,
+                  29,
+                  771,
+                  49
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 12,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  739,
+                  230,
+                  882,
+                  250
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "cancel",
+                "kind": "flat-button",
+                "local_bounds": [
+                  484,
+                  314,
+                  646,
+                  334
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 13,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  595,
+                  515,
+                  757,
+                  535
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "none",
+                "kind": "flat-button",
+                "local_bounds": [
+                  29,
+                  248,
+                  175,
+                  268
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 14,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  140,
+                  449,
+                  286,
+                  469
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "survival",
+                "kind": "flat-button",
+                "local_bounds": [
+                  29,
+                  175,
+                  175,
+                  195
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 15,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  140,
+                  376,
+                  286,
+                  396
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "simple",
+                "kind": "flat-button",
+                "local_bounds": [
+                  29,
+                  102,
+                  175,
+                  122
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 16,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  140,
+                  303,
+                  286,
+                  323
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "frontier",
+                "kind": "flat-button",
+                "local_bounds": [
+                  29,
+                  29,
+                  175,
+                  49
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 17,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  140,
+                  230,
+                  286,
+                  250
+                ]
+              }
+            ]
+          },
+          {
+            "action": "cancel",
+            "allocation_locks": {
+              "economy": false,
+              "labs": false,
+              "psych": false
+            },
+            "allocation_owner": {
+              "child_count": 92,
+              "id": "lower-hud",
+              "kind": "main-interface",
+              "local_bounds": [
+                0,
+                511,
+                1024,
+                768
+              ],
+              "local_visible": true,
+              "parent": null,
+              "registry_index": null,
+              "subtree_visible": true,
+              "viewport_bounds": [
+                0,
+                511,
+                1024,
+                768
+              ]
+            },
+            "allocation_owner_entry_count": 97,
+            "allocation_widgets": [
+              {
+                "child_count": 0,
+                "id": "labs-lock",
+                "kind": "check-button",
+                "local_bounds": [
+                  516,
+                  228,
+                  540,
+                  242
+                ],
+                "local_visible": false,
+                "parent": "lower-hud",
+                "registry_index": 7,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  516,
+                  739,
+                  540,
+                  753
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "psych-lock",
+                "kind": "check-button",
+                "local_bounds": [
+                  265,
+                  228,
+                  289,
+                  242
+                ],
+                "local_visible": false,
+                "parent": "lower-hud",
+                "registry_index": 8,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  265,
+                  739,
+                  289,
+                  753
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "economy-lock",
+                "kind": "check-button",
+                "local_bounds": [
+                  14,
+                  228,
+                  38,
+                  242
+                ],
+                "local_visible": false,
+                "parent": "lower-hud",
+                "registry_index": 9,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  14,
+                  739,
+                  38,
+                  753
+                ]
+              }
+            ],
+            "draft": null,
+            "map_registry_index": 1,
+            "paint": null,
+            "selected_policies": [],
+            "widgets": [
+              {
+                "child_count": 0,
+                "id": "social-engineering",
+                "kind": "social-window",
+                "local_bounds": [
+                  111,
+                  201,
+                  944,
+                  555
+                ],
+                "local_visible": false,
+                "parent": null,
+                "registry_index": null,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  111,
+                  201,
+                  944,
+                  555
+                ]
+              }
+            ]
+          },
+          {
+            "action": "reopen",
+            "allocation_locks": {
+              "economy": false,
+              "labs": false,
+              "psych": false
+            },
+            "allocation_owner": {
+              "child_count": 98,
+              "id": "lower-hud",
+              "kind": "main-interface",
+              "local_bounds": [
+                0,
+                511,
+                1024,
+                768
+              ],
+              "local_visible": true,
+              "parent": null,
+              "registry_index": null,
+              "subtree_visible": true,
+              "viewport_bounds": [
+                0,
+                511,
+                1024,
+                768
+              ]
+            },
+            "allocation_owner_entry_count": 103,
+            "allocation_widgets": [
+              {
+                "child_count": 0,
+                "id": "labs-lock",
+                "kind": "check-button",
+                "local_bounds": [
+                  516,
+                  228,
+                  540,
+                  242
+                ],
+                "local_visible": true,
+                "parent": "lower-hud",
+                "registry_index": 0,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  516,
+                  739,
+                  540,
+                  753
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "psych-lock",
+                "kind": "check-button",
+                "local_bounds": [
+                  265,
+                  228,
+                  289,
+                  242
+                ],
+                "local_visible": true,
+                "parent": "lower-hud",
+                "registry_index": 1,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  265,
+                  739,
+                  289,
+                  753
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "economy-lock",
+                "kind": "check-button",
+                "local_bounds": [
+                  14,
+                  228,
+                  38,
+                  242
+                ],
+                "local_visible": true,
+                "parent": "lower-hud",
+                "registry_index": 2,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  14,
+                  739,
+                  38,
+                  753
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "psych-increase",
+                "kind": "flat-button",
+                "local_bounds": [
+                  487,
+                  198,
+                  507,
+                  218
+                ],
+                "local_visible": true,
+                "parent": "lower-hud",
+                "registry_index": 3,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  487,
+                  709,
+                  507,
+                  729
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "psych-decrease",
+                "kind": "flat-button",
+                "local_bounds": [
+                  265,
+                  198,
+                  285,
+                  218
+                ],
+                "local_visible": true,
+                "parent": "lower-hud",
+                "registry_index": 4,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  265,
+                  709,
+                  285,
+                  729
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "labs-increase",
+                "kind": "flat-button",
+                "local_bounds": [
+                  738,
+                  198,
+                  758,
+                  218
+                ],
+                "local_visible": true,
+                "parent": "lower-hud",
+                "registry_index": 5,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  738,
+                  709,
+                  758,
+                  729
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "labs-decrease",
+                "kind": "flat-button",
+                "local_bounds": [
+                  516,
+                  198,
+                  536,
+                  218
+                ],
+                "local_visible": true,
+                "parent": "lower-hud",
+                "registry_index": 6,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  516,
+                  709,
+                  536,
+                  729
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "economy-increase",
+                "kind": "flat-button",
+                "local_bounds": [
+                  236,
+                  198,
+                  256,
+                  218
+                ],
+                "local_visible": true,
+                "parent": "lower-hud",
+                "registry_index": 7,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  236,
+                  709,
+                  256,
+                  729
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "economy-decrease",
+                "kind": "flat-button",
+                "local_bounds": [
+                  14,
+                  198,
+                  34,
+                  218
+                ],
+                "local_visible": true,
+                "parent": "lower-hud",
+                "registry_index": 8,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  14,
+                  709,
+                  34,
+                  729
+                ]
+              }
+            ],
+            "draft": {
+              "models": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "ratings": [
+                0,
+                2,
+                0,
+                0,
+                -1,
+                -1,
+                0,
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            "map_registry_index": 0,
+            "paint": {
+              "allocation": {
+                "economy": {
+                  "bar_fill": [
+                    38,
+                    739,
+                    148,
+                    753
+                  ],
+                  "bar_track": [
+                    38,
+                    739,
+                    256,
+                    753
+                  ],
+                  "caption": {
+                    "bounds": [
+                      84,
+                      714,
+                      187,
+                      724
+                    ],
+                    "text": "ECONOMY 50%"
+                  },
+                  "decrease": [
+                    14,
+                    709,
+                    34,
+                    729
+                  ],
+                  "increase": [
+                    236,
+                    709,
+                    256,
+                    729
+                  ],
+                  "lock": [
+                    14,
+                    739,
+                    38,
+                    753
+                  ]
+                },
+                "labs": {
+                  "bar_fill": [
+                    540,
+                    739,
+                    650,
+                    753
+                  ],
+                  "bar_track": [
+                    540,
+                    739,
+                    758,
+                    753
+                  ],
+                  "caption": {
+                    "bounds": [
+                      603,
+                      714,
+                      668,
+                      724
+                    ],
+                    "text": "LABS 50%"
+                  },
+                  "decrease": [
+                    516,
+                    709,
+                    536,
+                    729
+                  ],
+                  "increase": [
+                    738,
+                    709,
+                    758,
+                    729
+                  ],
+                  "lock": [
+                    516,
+                    739,
+                    540,
+                    753
+                  ]
+                },
+                "psych": {
+                  "bar_fill": null,
+                  "bar_track": [
+                    289,
+                    739,
+                    507,
+                    753
+                  ],
+                  "caption": {
+                    "bounds": [
+                      351,
+                      714,
+                      420,
+                      724
+                    ],
+                    "text": "PSYCH 0%"
+                  },
+                  "decrease": [
+                    265,
+                    709,
+                    285,
+                    729
+                  ],
+                  "increase": [
+                    487,
+                    709,
+                    507,
+                    729
+                  ],
+                  "lock": [
+                    265,
+                    739,
+                    289,
+                    753
+                  ]
+                }
+              },
+              "buttons": {
+                "cancel": {
+                  "bounds": [
+                    595,
+                    515,
+                    757,
+                    535
+                  ],
+                  "label": "CANCEL"
+                },
+                "frontier": {
+                  "bounds": [
+                    140,
+                    230,
+                    286,
+                    250
+                  ],
+                  "highlighted": true,
+                  "label": "FRONTIER"
+                },
+                "none": {
+                  "bounds": [
+                    140,
+                    449,
+                    286,
+                    469
+                  ],
+                  "highlighted": true,
+                  "label": "NONE"
+                },
+                "ok": {
+                  "bounds": [
+                    265,
+                    515,
+                    427,
+                    535
+                  ],
+                  "label": "OK"
+                },
+                "police-state": {
+                  "bounds": [
+                    288,
+                    230,
+                    434,
+                    250
+                  ],
+                  "highlighted": false,
+                  "label": "POLICE STATE"
+                },
+                "rating-economy": {
+                  "bounds": [
+                    739,
+                    230,
+                    882,
+                    250
+                  ],
+                  "label": "ECONOMY"
+                },
+                "rating-effic": {
+                  "bounds": [
+                    739,
+                    252,
+                    882,
+                    272
+                  ],
+                  "label": "EFFIC"
+                },
+                "rating-growth": {
+                  "bounds": [
+                    739,
+                    340,
+                    882,
+                    360
+                  ],
+                  "label": "GROWTH"
+                },
+                "rating-industry": {
+                  "bounds": [
+                    739,
+                    406,
+                    882,
+                    426
+                  ],
+                  "label": "INDUSTRY"
+                },
+                "rating-morale": {
+                  "bounds": [
+                    739,
+                    296,
+                    882,
+                    316
+                  ],
+                  "label": "MORALE"
+                },
+                "rating-planet": {
+                  "bounds": [
+                    739,
+                    362,
+                    882,
+                    382
+                  ],
+                  "label": "PLANET"
+                },
+                "rating-police": {
+                  "bounds": [
+                    739,
+                    318,
+                    882,
+                    338
+                  ],
+                  "label": "POLICE"
+                },
+                "rating-probe": {
+                  "bounds": [
+                    739,
+                    384,
+                    882,
+                    404
+                  ],
+                  "label": "PROBE"
+                },
+                "rating-research": {
+                  "bounds": [
+                    739,
+                    428,
+                    882,
+                    448
+                  ],
+                  "label": "RESEARCH"
+                },
+                "rating-support": {
+                  "bounds": [
+                    739,
+                    274,
+                    882,
+                    294
+                  ],
+                  "label": "SUPPORT"
+                },
+                "reset": {
+                  "bounds": [
+                    430,
+                    515,
+                    592,
+                    535
+                  ],
+                  "label": "RESET"
+                },
+                "simple": {
+                  "bounds": [
+                    140,
+                    303,
+                    286,
+                    323
+                  ],
+                  "highlighted": true,
+                  "label": "SIMPLE"
+                },
+                "survival": {
+                  "bounds": [
+                    140,
+                    376,
+                    286,
+                    396
+                  ],
+                  "highlighted": true,
+                  "label": "SURVIVAL"
+                }
+              },
+              "caption": {
+                "bounds": [
+                  435,
+                  586,
+                  586,
+                  596
+                ],
+                "text": "SOCIAL ENGINEERING"
+              }
+            },
+            "selected_policies": [
+              "frontier",
+              "simple",
+              "survival",
+              "none"
+            ],
+            "widgets": [
+              {
+                "child_count": 18,
+                "id": "social-engineering",
+                "kind": "social-window",
+                "local_bounds": [
+                  111,
+                  201,
+                  944,
+                  555
+                ],
+                "local_visible": true,
+                "parent": null,
+                "registry_index": null,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  111,
+                  201,
+                  944,
+                  555
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "ok",
+                "kind": "flat-button",
+                "local_bounds": [
+                  154,
+                  314,
+                  316,
+                  334
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 0,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  265,
+                  515,
+                  427,
+                  535
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "reset",
+                "kind": "flat-button",
+                "local_bounds": [
+                  319,
+                  314,
+                  481,
+                  334
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 1,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  430,
+                  515,
+                  592,
+                  535
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "rating-research",
+                "kind": "flat-button",
+                "local_bounds": [
+                  628,
+                  227,
+                  771,
+                  247
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 2,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  739,
+                  428,
+                  882,
+                  448
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "rating-industry",
+                "kind": "flat-button",
+                "local_bounds": [
+                  628,
+                  205,
+                  771,
+                  225
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 3,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  739,
+                  406,
+                  882,
+                  426
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "rating-probe",
+                "kind": "flat-button",
+                "local_bounds": [
+                  628,
+                  183,
+                  771,
+                  203
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 4,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  739,
+                  384,
+                  882,
+                  404
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "rating-planet",
+                "kind": "flat-button",
+                "local_bounds": [
+                  628,
+                  161,
+                  771,
+                  181
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 5,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  739,
+                  362,
+                  882,
+                  382
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "rating-growth",
+                "kind": "flat-button",
+                "local_bounds": [
+                  628,
+                  139,
+                  771,
+                  159
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 6,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  739,
+                  340,
+                  882,
+                  360
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "rating-police",
+                "kind": "flat-button",
+                "local_bounds": [
+                  628,
+                  117,
+                  771,
+                  137
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 7,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  739,
+                  318,
+                  882,
+                  338
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "rating-morale",
+                "kind": "flat-button",
+                "local_bounds": [
+                  628,
+                  95,
+                  771,
+                  115
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 8,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  739,
+                  296,
+                  882,
+                  316
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "rating-support",
+                "kind": "flat-button",
+                "local_bounds": [
+                  628,
+                  73,
+                  771,
+                  93
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 9,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  739,
+                  274,
+                  882,
+                  294
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "rating-effic",
+                "kind": "flat-button",
+                "local_bounds": [
+                  628,
+                  51,
+                  771,
+                  71
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 10,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  739,
+                  252,
+                  882,
+                  272
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "rating-economy",
+                "kind": "flat-button",
+                "local_bounds": [
+                  628,
+                  29,
+                  771,
+                  49
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 11,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  739,
+                  230,
+                  882,
+                  250
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "cancel",
+                "kind": "flat-button",
+                "local_bounds": [
+                  484,
+                  314,
+                  646,
+                  334
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 12,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  595,
+                  515,
+                  757,
+                  535
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "none",
+                "kind": "flat-button",
+                "local_bounds": [
+                  29,
+                  248,
+                  175,
+                  268
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 13,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  140,
+                  449,
+                  286,
+                  469
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "survival",
+                "kind": "flat-button",
+                "local_bounds": [
+                  29,
+                  175,
+                  175,
+                  195
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 14,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  140,
+                  376,
+                  286,
+                  396
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "simple",
+                "kind": "flat-button",
+                "local_bounds": [
+                  29,
+                  102,
+                  175,
+                  122
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 15,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  140,
+                  303,
+                  286,
+                  323
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "police-state",
+                "kind": "flat-button",
+                "local_bounds": [
+                  177,
+                  29,
+                  323,
+                  49
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 16,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  288,
+                  230,
+                  434,
+                  250
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "frontier",
+                "kind": "flat-button",
+                "local_bounds": [
+                  29,
+                  29,
+                  175,
+                  49
+                ],
+                "local_visible": true,
+                "parent": "social-engineering",
+                "registry_index": 17,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  140,
+                  230,
+                  286,
+                  250
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "085c1ab0e4a18bae5e8d61c3a11b2e155e996aced5283b604d0a8ebb2747ac2f",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.social_engineering_widget_tree.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "name": "smacx-original-ui",
+    "observation": "Original Social Engineering registry, allocation widgets, paint and temporary choice.",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2",
+    "sources": {
+      "doctrine-loyalty": {
+        "gaian_fixture_sha256": "ebe5d600a7073bebc41d64a78cc23a85477ebe03efd5e9b59a716de06a127d02",
+        "gaian_original_sha256": "6c25fe3492f83a9ac3a8da7c7e2ddc0a62134c46e244f8872e1e9067b2564cf2",
+        "map_sha256": "b561f828c7bb1108cb02732d2e9ffcfcc9e920f93e48356dcca7ec85e37c7628"
+      }
+    }
+  },
+  "repeat": 2,
+  "suite_sha256": "629e462dc716ed63f91785ad15754840ddb250a2ffb90ad1fc230f67dab7f07c",
+  "version": 1
+}

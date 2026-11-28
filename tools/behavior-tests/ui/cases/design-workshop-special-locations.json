@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "name": "Original Workshop Reactor and Special Ability locations",
+  "cases": [
+    {
+      "id": "design-workshop-reactor-and-special-ability-locations",
+      "algorithm": "ui.workshop_special_locations.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "reference_rng_seed": 1,
+          "viewport": [1024, 768]
+        },
+        "actions": [
+          "open",
+          "open-reactor",
+          "hover-reactor-second",
+          "cancel-reactor",
+          "reopen-reactor",
+          "click-reactor-second",
+          "reopen-reactor-for-fission",
+          "select-fission",
+          "open-ability-one",
+          "cancel-ability-one",
+          "reopen-ability-one",
+          "select-no-ability",
+          "open-ability-two",
+          "cancel-ability-two",
+          "reopen-ability-two",
+          "dismiss-ability-warning",
+          "close"
+        ]
+      }
+    }
+  ]
+}

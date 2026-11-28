@@ -118,6 +118,28 @@ decisions and longer campaigns open.
 [Cases](state_trace/cases/ai-opening-turns.json) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-opening-turns.json)
 
+The longer stock AI opening trace records all factions through MY2109,
+with nine matching checkpoints in two original runs. Every AI starting
+unit changes tile at each observed year boundary, including a Spartan
+Scout Rover wrapping across the seam. The University acquires its
+previous research target in MY2107 and Morgan acquires its target in
+MY2108. A Gaian Formers appears in MY2108, and Morgan produces Synthmetal
+Sentinels at (37, 53) in MY2109. Native home assignments, project changes,
+and mineral resets identify both production transitions.
+[Longer AI opening contract](state_trace/ai-later-opening-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-later-opening-turns.json)
+
+The stock arid expansion census exports 17 original checkpoints through
+MY2132. Two runs agree on four later rival unit births and native rosters
+shrinking from 12 to 8 to 7. It retains each vehicle slot and raw home
+base reference through compaction. All seven starting bases remain size
+one. The University and Believers each reach 36 minerals on their Colony
+Pod projects, and the sampled worlds contain one human Pod and zero rival
+Pods at the final checkpoint. The cause of each loss and any rival founding
+remain separate observations.
+[Stock expansion census contract](state_trace/ai-rival-expansion-stock.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-rival-expansion-stock.json)
+
 The first-round execution-order trace records one repeat-2 scenario and two
 all-player checkpoints. It adds 32 original events for faction upkeep, enemy
 turns, global upkeep and one Spartan Scout Rover's position writes. The
@@ -423,6 +445,16 @@ the picker opens and closes.
 [Nested Workshop location contract](ui/design-workshop-nested-locations.md) ·
 [Original spatial observations](ui/observations/smacx-gog-2.0-design-workshop-nested-locations.json)
 
+The Workshop disk persistence trace adds 23 matching checkpoints in two
+original runs. The player creates a Laser Squad, saves, retires the
+prototype, and holds the Scout. Accepting the filename for reload restores
+the saved native world and the committed design while the Load summary
+is still open. The design returns to the same native slot with the same
+components, material quotes, and painted roster location. Other design
+classes, naming edits and fresh-process loading remain open.
+[Workshop persistence contract](ui/design-workshop-persistence.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-persistence.json)
+
 The native Workshop tree trace records the window and all nine registered
 children at five checkpoints in each of two independent runs. It measures
 local and viewport bounds and retains two hidden button slots by ordinal.
@@ -440,6 +472,85 @@ while the draft stays on the first option. Escape and reopen restore
 selection paint and geometry with all committed designs unchanged.
 [Chassis and Armor picker contract](ui/design-workshop-component-locations.md) ·
 [Original spatial observations](ui/observations/smacx-gog-2.0-design-workshop-component-locations.json)
+
+The Workshop Reactor and Special Ability trace adds 18 checkpoints and
+86 measured elements in two original runs. The Reactor picker exposes
+four cells. Selecting its second unlabelled cell closes the picker with
+Fission Plant still installed. The first ability chooser contains one
+selected row. Opening the second slot instead shows the Neural Grafting
+warning. Both confirm and dismiss paths are recorded without changing the
+committed design or the observed world.
+[Reactor and Special Ability contract](ui/design-workshop-special-locations.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-special-locations.json)
+
+A separate Workshop fixture adds the original Neural and Integ starting
+tech tokens in a private Gaian source copy. The 18 repeat-verified
+checkpoints measure 195 locations while selecting High Morale and
+Non-Lethal Methods. The second list omits the first selection. Cancel and
+Escape retain the draft. Apply commits both flags to Trained Infantry.
+The actual reopened cards and 16-mineral quote agree with the earlier view.
+[Neural Grafting Workshop contract](ui/design-workshop-neural-abilities.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-neural-abilities.json)
+
+The Laboratory Summary location trace records five checkpoints and 129
+painted rectangles in two original runs. It measures the research card,
+linked technology buttons, schedule, progress meters and lower panels.
+Switching Technology to Bases replaces the visible list row at stable
+control locations. Switching back restores the original view. The
+rendered lab accumulation agrees with the native faction counter.
+[Laboratory Summary location contract](ui/laboratory-locations.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-laboratory-locations.json)
+
+The first-city map GUI registry trace records the entire observed native
+subtree across seven checkpoints in two independent runs. Its ten direct
+children include Preferences, Workshop and Base Operations. There are 81
+registered nodes before the report, 92 when it opens and 90 after Escape.
+The record preserves each node's parent, location and current registry
+order. Workshop changes native slot as it opens and closes. Separate paint
+measurement validates known Preferences and Workshop buttons. Clipping,
+paint order and unregistered elements remain open.
+[Map widget tree contract](ui/map-widget-tree.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-map-widget-tree.json)
+
+The independent lower HUD root has 97 registered entries across three
+checkpoints in two original runs. It retains 92 direct children throughout.
+World Map and Detail Map stay registered with the same native viewport
+bounds. Selecting either view changes which one is visible and its
+registry position. Measurements from the rendered screen agree with six
+native button rectangles and give separate bounds for the World Map frame.
+The observed world, active Scout and modal state stay fixed.
+[Lower HUD widget tree contract](ui/lower-hud-widget-tree.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-lower-hud-widget-tree.json)
+
+The first-city gameplay menu trace covers all nine visible category
+menus at 13 checkpoints in two original runs. It measures 211 visible
+child slots, including 170 labeled rows and 41 separators, with 134
+separate right-side glyph rectangles. It records Menu reveal, category
+switching, child dismissal and Menu-button dismissal while the observed
+all-player state stays fixed. Command activation and other contexts
+remain separate scenarios.
+[Gameplay menu location contract](ui/ingame-menu-locations.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-ingame-menu-locations.json)
+
+The first-city and citizen chooser trace adds six checkpoints in two
+original runs. It measures 51 painted city elements, including governor
+controls, resource panes, eight queue rows and the citizen portrait, and
+15 painted chooser elements. Up moves focus from Doctor to Worker at the
+same row locations. Cancel restores the observed city and preserves the
+native specialist, project and world state.
+[First-city location contract](ui/first-city-locations.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-first-city-locations.json)
+
+The Social Engineering widget trace records five repeat-verified
+checkpoints across the map and lower HUD registries. The open modal has
+18 direct children, and six allocation arrows plus three locks belong
+to the lower HUD. All 27 native control rectangles agree with independent
+paint measurements. Police State preview changes the draft and registry
+selection. Cancel unregisters the allocation arrows, hides the retained
+locks and restores Frontier on reopening. The observed faction and world
+state stay fixed.
+[Social Engineering widget contract](ui/social-engineering-widget-tree.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-social-engineering-widget-tree.json)
 
 ## Other gameplay and presentation domains
 

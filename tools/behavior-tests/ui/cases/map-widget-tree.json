@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "original-first-city-native-map-widget-tree",
+      "algorithm": "ui.map_widget_tree.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "reference_rng_seed": 1
+        },
+        "actions": ["preferences-open", "preferences-closed", "workshop-open", "workshop-closed",
+                    "base-operations-open", "base-operations-closed"]
+      }
+    }
+  ]
+}
