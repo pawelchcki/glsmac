@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "Original first city and citizen chooser locations",
+  "cases": [
+    {
+      "id": "first-city-doctor-worker-focus-cancel",
+      "algorithm": "ui.first_city_locations.v1",
+      "input": {
+        "seed": 1,
+        "steps": [
+          {"id": "first-city-map", "view": "map"},
+          {"id": "city-open", "view": "city", "input": "Return"},
+          {"id": "job-open", "view": "doctor", "input": [289, 652]},
+          {"id": "worker-focused", "view": "worker", "input": "Up"},
+          {"id": "job-cancelled", "view": "city", "input": [660, 449]},
+          {"id": "city-closed", "view": "map", "input": "Escape"}
+        ]
+      }
+    }
+  ]
+}

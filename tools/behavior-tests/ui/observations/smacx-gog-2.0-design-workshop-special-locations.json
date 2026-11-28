@@ -1,0 +1,2266 @@
+{
+  "captured_at": "2026-11-28T15:21:36.967641+00:00",
+  "observations": [
+    {
+      "case_sha256": "36e5836030920120abebc2d985b5e2485e223f3af46c21ffeb92a83ae30cc502",
+      "id": "design-workshop-reactor-and-special-ability-locations",
+      "output": {
+        "initial_prototypes": [
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 0,
+            "name": "Colony Pod",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 0,
+            "stored_cost": 3,
+            "weapon_id": 17
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 0,
+            "name": "Formers",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 1,
+            "stored_cost": 2,
+            "weapon_id": 18
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 0,
+            "name": "Scout Patrol",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 2,
+            "stored_cost": 1,
+            "weapon_id": 0
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 3,
+            "name": "Transport Foil",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 3,
+            "stored_cost": 3,
+            "weapon_id": 19
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 3,
+            "name": "*Sea Formers",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 4,
+            "stored_cost": 4,
+            "weapon_id": 18
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 0,
+            "name": "Supply Crawler",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 5,
+            "stored_cost": 3,
+            "weapon_id": 20
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 1,
+            "name": "Probe Team",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 6,
+            "stored_cost": 3,
+            "weapon_id": 21
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 0,
+            "name": "Alien Artifact",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 7,
+            "stored_cost": 10,
+            "weapon_id": 22
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 9,
+            "chassis_id": 0,
+            "name": "Mind Worms",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 8,
+            "stored_cost": 5,
+            "weapon_id": 15
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 9,
+            "chassis_id": 3,
+            "name": "Isle of the Deep",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 9,
+            "stored_cost": 8,
+            "weapon_id": 15
+          },
+          {
+            "ability_flags": 32,
+            "armor_id": 9,
+            "chassis_id": 7,
+            "name": "Locusts of Chiron",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 10,
+            "stored_cost": 10,
+            "weapon_id": 15
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 1,
+            "name": "Unity Rover",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 11,
+            "stored_cost": 2,
+            "weapon_id": 0
+          },
+          {
+            "ability_flags": 32,
+            "armor_id": 0,
+            "chassis_id": 6,
+            "name": "Unity Scout Chopper",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 12,
+            "stored_cost": 3,
+            "weapon_id": 0
+          },
+          {
+            "ability_flags": 8388608,
+            "armor_id": 0,
+            "chassis_id": 3,
+            "name": "Unity Foil",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 13,
+            "stored_cost": 3,
+            "weapon_id": 19
+          },
+          {
+            "ability_flags": 64,
+            "armor_id": 9,
+            "chassis_id": 3,
+            "name": "Sealurk",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 14,
+            "stored_cost": 6,
+            "weapon_id": 15
+          },
+          {
+            "ability_flags": 32768,
+            "armor_id": 9,
+            "chassis_id": 0,
+            "name": "Spore Launcher",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 15,
+            "stored_cost": 5,
+            "weapon_id": 15
+          },
+          {
+            "ability_flags": 4194304,
+            "armor_id": 11,
+            "chassis_id": 0,
+            "name": "Battle Ogre MK1",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 16,
+            "stored_cost": 10,
+            "weapon_id": 12
+          },
+          {
+            "ability_flags": 37748736,
+            "armor_id": 13,
+            "chassis_id": 0,
+            "name": "Battle Ogre MK2",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 2,
+            "slot": 17,
+            "stored_cost": 15,
+            "weapon_id": 13
+          },
+          {
+            "ability_flags": 37748736,
+            "armor_id": 8,
+            "chassis_id": 1,
+            "name": "Battle Ogre MK3",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 3,
+            "slot": 18,
+            "stored_cost": 20,
+            "weapon_id": 14
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 9,
+            "chassis_id": 0,
+            "name": "Fungal Tower",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 19,
+            "stored_cost": 11,
+            "weapon_id": 15
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 0,
+            "name": "Unity Mining Laser",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 20,
+            "stored_cost": 2,
+            "weapon_id": 1
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 3,
+            "name": "Sea Escape Pod",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 21,
+            "stored_cost": 7,
+            "weapon_id": 17
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 3,
+            "name": "Unity Gunship",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 22,
+            "stored_cost": 2,
+            "weapon_id": 0
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 1,
+            "chassis_id": 0,
+            "name": "Synthmetal Sentinels",
+            "obsolete_for_player": false,
+            "prototyped": true,
+            "reactor_id": 1,
+            "slot": 256,
+            "stored_cost": 2,
+            "weapon_id": 0
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 1,
+            "name": "Scout Rover",
+            "obsolete_for_player": false,
+            "prototyped": true,
+            "reactor_id": 1,
+            "slot": 320,
+            "stored_cost": 2,
+            "weapon_id": 0
+          }
+        ],
+        "trace": [
+          {
+            "action": "initial",
+            "draft": null,
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 0,
+            "screen": "map",
+            "world_and_prototypes_unchanged": true
+          },
+          {
+            "action": "open",
+            "draft": {
+              "ability_flags": 0,
+              "armor_id": 0,
+              "chassis_id": 0,
+              "custom_name": "",
+              "reactor_id": 1,
+              "slot": 64,
+              "weapon_id": 0
+            },
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 1,
+            "screen": "workshop",
+            "world_and_prototypes_unchanged": true
+          },
+          {
+            "action": "open-reactor",
+            "draft": {
+              "ability_flags": 0,
+              "armor_id": 0,
+              "chassis_id": 0,
+              "custom_name": "",
+              "reactor_id": 1,
+              "slot": 64,
+              "weapon_id": 0
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    239,
+                    168,
+                    784,
+                    546
+                  ],
+                  "id": "picker-frame",
+                  "label": "Reactor picker",
+                  "measurement": "visible-painted-frame",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    348,
+                    263
+                  ],
+                  "column": 0,
+                  "highlighted": true,
+                  "id": "reactor-0",
+                  "label": "FISSION PLANT",
+                  "measurement": "painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    258,
+                    176,
+                    335,
+                    183
+                  ],
+                  "id": "reactor-name",
+                  "label": "FISSION PLANT",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    247,
+                    251,
+                    275,
+                    258
+                  ],
+                  "id": "reactor-power",
+                  "label": "POWER",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    339,
+                    250,
+                    344,
+                    259
+                  ],
+                  "id": "reactor-value",
+                  "label": "1",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    283,
+                    201,
+                    308,
+                    236
+                  ],
+                  "id": "reactor-art-0",
+                  "label": "FISSION PLANT",
+                  "measurement": "painted-illustration-pixels",
+                  "parent": "reactor-0",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    351,
+                    172,
+                    456,
+                    263
+                  ],
+                  "column": 1,
+                  "highlighted": false,
+                  "id": "reactor-1",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    391,
+                    201,
+                    416,
+                    236
+                  ],
+                  "id": "reactor-art-1",
+                  "label": "Reactor silhouette",
+                  "measurement": "painted-illustration-pixels",
+                  "parent": "reactor-1",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    459,
+                    172,
+                    564,
+                    263
+                  ],
+                  "column": 2,
+                  "highlighted": false,
+                  "id": "reactor-2",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    497,
+                    192,
+                    525,
+                    242
+                  ],
+                  "id": "reactor-art-2",
+                  "label": "Reactor silhouette",
+                  "measurement": "painted-illustration-pixels",
+                  "parent": "reactor-2",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    567,
+                    172,
+                    672,
+                    263
+                  ],
+                  "column": 3,
+                  "highlighted": false,
+                  "id": "reactor-3",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    607,
+                    205,
+                    633,
+                    236
+                  ],
+                  "id": "reactor-art-3",
+                  "label": "Reactor silhouette",
+                  "measurement": "painted-illustration-pixels",
+                  "parent": "reactor-3",
+                  "role": "image"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 2,
+            "screen": "reactor-picker",
+            "world_and_prototypes_unchanged": true
+          },
+          {
+            "action": "hover-reactor-second",
+            "draft": {
+              "ability_flags": 0,
+              "armor_id": 0,
+              "chassis_id": 0,
+              "custom_name": "",
+              "reactor_id": 1,
+              "slot": 64,
+              "weapon_id": 0
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    239,
+                    168,
+                    784,
+                    546
+                  ],
+                  "id": "picker-frame",
+                  "label": "Reactor picker",
+                  "measurement": "visible-painted-frame",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    348,
+                    263
+                  ],
+                  "column": 0,
+                  "highlighted": false,
+                  "id": "reactor-0",
+                  "label": "FISSION PLANT",
+                  "measurement": "painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    258,
+                    176,
+                    335,
+                    183
+                  ],
+                  "id": "reactor-name",
+                  "label": "FISSION PLANT",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    247,
+                    251,
+                    275,
+                    258
+                  ],
+                  "id": "reactor-power",
+                  "label": "POWER",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    339,
+                    250,
+                    344,
+                    259
+                  ],
+                  "id": "reactor-value",
+                  "label": "1",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    283,
+                    201,
+                    308,
+                    236
+                  ],
+                  "id": "reactor-art-0",
+                  "label": "FISSION PLANT",
+                  "measurement": "painted-illustration-pixels",
+                  "parent": "reactor-0",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    351,
+                    172,
+                    456,
+                    263
+                  ],
+                  "column": 1,
+                  "highlighted": true,
+                  "id": "reactor-1",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    391,
+                    201,
+                    416,
+                    236
+                  ],
+                  "id": "reactor-art-1",
+                  "label": "Reactor silhouette",
+                  "measurement": "painted-illustration-pixels",
+                  "parent": "reactor-1",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    459,
+                    172,
+                    564,
+                    263
+                  ],
+                  "column": 2,
+                  "highlighted": false,
+                  "id": "reactor-2",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    497,
+                    192,
+                    525,
+                    242
+                  ],
+                  "id": "reactor-art-2",
+                  "label": "Reactor silhouette",
+                  "measurement": "painted-illustration-pixels",
+                  "parent": "reactor-2",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    567,
+                    172,
+                    672,
+                    263
+                  ],
+                  "column": 3,
+                  "highlighted": false,
+                  "id": "reactor-3",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    607,
+                    205,
+                    633,
+                    236
+                  ],
+                  "id": "reactor-art-3",
+                  "label": "Reactor silhouette",
+                  "measurement": "painted-illustration-pixels",
+                  "parent": "reactor-3",
+                  "role": "image"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 2,
+            "screen": "reactor-picker",
+            "world_and_prototypes_unchanged": true
+          },
+          {
+            "action": "cancel-reactor",
+            "draft": {
+              "ability_flags": 0,
+              "armor_id": 0,
+              "chassis_id": 0,
+              "custom_name": "",
+              "reactor_id": 1,
+              "slot": 64,
+              "weapon_id": 0
+            },
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 1,
+            "screen": "workshop",
+            "world_and_prototypes_unchanged": true
+          },
+          {
+            "action": "reopen-reactor",
+            "draft": {
+              "ability_flags": 0,
+              "armor_id": 0,
+              "chassis_id": 0,
+              "custom_name": "",
+              "reactor_id": 1,
+              "slot": 64,
+              "weapon_id": 0
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    239,
+                    168,
+                    784,
+                    546
+                  ],
+                  "id": "picker-frame",
+                  "label": "Reactor picker",
+                  "measurement": "visible-painted-frame",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    348,
+                    263
+                  ],
+                  "column": 0,
+                  "highlighted": true,
+                  "id": "reactor-0",
+                  "label": "FISSION PLANT",
+                  "measurement": "painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    258,
+                    176,
+                    335,
+                    183
+                  ],
+                  "id": "reactor-name",
+                  "label": "FISSION PLANT",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    247,
+                    251,
+                    275,
+                    258
+                  ],
+                  "id": "reactor-power",
+                  "label": "POWER",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    339,
+                    250,
+                    344,
+                    259
+                  ],
+                  "id": "reactor-value",
+                  "label": "1",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    283,
+                    201,
+                    308,
+                    236
+                  ],
+                  "id": "reactor-art-0",
+                  "label": "FISSION PLANT",
+                  "measurement": "painted-illustration-pixels",
+                  "parent": "reactor-0",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    351,
+                    172,
+                    456,
+                    263
+                  ],
+                  "column": 1,
+                  "highlighted": false,
+                  "id": "reactor-1",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    391,
+                    201,
+                    416,
+                    236
+                  ],
+                  "id": "reactor-art-1",
+                  "label": "Reactor silhouette",
+                  "measurement": "painted-illustration-pixels",
+                  "parent": "reactor-1",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    459,
+                    172,
+                    564,
+                    263
+                  ],
+                  "column": 2,
+                  "highlighted": false,
+                  "id": "reactor-2",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    497,
+                    192,
+                    525,
+                    242
+                  ],
+                  "id": "reactor-art-2",
+                  "label": "Reactor silhouette",
+                  "measurement": "painted-illustration-pixels",
+                  "parent": "reactor-2",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    567,
+                    172,
+                    672,
+                    263
+                  ],
+                  "column": 3,
+                  "highlighted": false,
+                  "id": "reactor-3",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    607,
+                    205,
+                    633,
+                    236
+                  ],
+                  "id": "reactor-art-3",
+                  "label": "Reactor silhouette",
+                  "measurement": "painted-illustration-pixels",
+                  "parent": "reactor-3",
+                  "role": "image"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 2,
+            "screen": "reactor-picker",
+            "world_and_prototypes_unchanged": true
+          },
+          {
+            "action": "click-reactor-second",
+            "draft": {
+              "ability_flags": 0,
+              "armor_id": 0,
+              "chassis_id": 0,
+              "custom_name": "",
+              "reactor_id": 1,
+              "slot": 64,
+              "weapon_id": 0
+            },
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 1,
+            "screen": "workshop",
+            "world_and_prototypes_unchanged": true
+          },
+          {
+            "action": "reopen-reactor-for-fission",
+            "draft": {
+              "ability_flags": 0,
+              "armor_id": 0,
+              "chassis_id": 0,
+              "custom_name": "",
+              "reactor_id": 1,
+              "slot": 64,
+              "weapon_id": 0
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    239,
+                    168,
+                    784,
+                    546
+                  ],
+                  "id": "picker-frame",
+                  "label": "Reactor picker",
+                  "measurement": "visible-painted-frame",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    348,
+                    263
+                  ],
+                  "column": 0,
+                  "highlighted": true,
+                  "id": "reactor-0",
+                  "label": "FISSION PLANT",
+                  "measurement": "painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    258,
+                    176,
+                    335,
+                    183
+                  ],
+                  "id": "reactor-name",
+                  "label": "FISSION PLANT",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    247,
+                    251,
+                    275,
+                    258
+                  ],
+                  "id": "reactor-power",
+                  "label": "POWER",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    339,
+                    250,
+                    344,
+                    259
+                  ],
+                  "id": "reactor-value",
+                  "label": "1",
+                  "measurement": "glyph-pixels",
+                  "parent": "reactor-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    283,
+                    201,
+                    308,
+                    236
+                  ],
+                  "id": "reactor-art-0",
+                  "label": "FISSION PLANT",
+                  "measurement": "painted-illustration-pixels",
+                  "parent": "reactor-0",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    351,
+                    172,
+                    456,
+                    263
+                  ],
+                  "column": 1,
+                  "highlighted": false,
+                  "id": "reactor-1",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    391,
+                    201,
+                    416,
+                    236
+                  ],
+                  "id": "reactor-art-1",
+                  "label": "Reactor silhouette",
+                  "measurement": "painted-illustration-pixels",
+                  "parent": "reactor-1",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    459,
+                    172,
+                    564,
+                    263
+                  ],
+                  "column": 2,
+                  "highlighted": false,
+                  "id": "reactor-2",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    497,
+                    192,
+                    525,
+                    242
+                  ],
+                  "id": "reactor-art-2",
+                  "label": "Reactor silhouette",
+                  "measurement": "painted-illustration-pixels",
+                  "parent": "reactor-2",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    567,
+                    172,
+                    672,
+                    263
+                  ],
+                  "column": 3,
+                  "highlighted": false,
+                  "id": "reactor-3",
+                  "label": null,
+                  "measurement": "painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    607,
+                    205,
+                    633,
+                    236
+                  ],
+                  "id": "reactor-art-3",
+                  "label": "Reactor silhouette",
+                  "measurement": "painted-illustration-pixels",
+                  "parent": "reactor-3",
+                  "role": "image"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 2,
+            "screen": "reactor-picker",
+            "world_and_prototypes_unchanged": true
+          },
+          {
+            "action": "select-fission",
+            "draft": {
+              "ability_flags": 0,
+              "armor_id": 0,
+              "chassis_id": 0,
+              "custom_name": "",
+              "reactor_id": 1,
+              "slot": 64,
+              "weapon_id": 0
+            },
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 1,
+            "screen": "workshop",
+            "world_and_prototypes_unchanged": true
+          },
+          {
+            "action": "open-ability-one",
+            "draft": {
+              "ability_flags": 0,
+              "armor_id": 0,
+              "chassis_id": 0,
+              "custom_name": "",
+              "reactor_id": 1,
+              "slot": 64,
+              "weapon_id": 0
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    199,
+                    334,
+                    825,
+                    435
+                  ],
+                  "id": "dialog",
+                  "label": "SELECT SPECIAL ABILITY",
+                  "measurement": "painted-outline",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    205,
+                    340,
+                    819,
+                    364
+                  ],
+                  "id": "title-panel",
+                  "label": "Dialog title panel",
+                  "measurement": "painted-frame",
+                  "parent": "dialog",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    423,
+                    347,
+                    594,
+                    357
+                  ],
+                  "id": "title",
+                  "label": "SELECT SPECIAL ABILITY",
+                  "measurement": "glyph-pixels",
+                  "parent": "title-panel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    208,
+                    371,
+                    814,
+                    393
+                  ],
+                  "id": "ability-row",
+                  "label": "NO SPECIAL ABILITY",
+                  "measurement": "painted-frame",
+                  "parent": "dialog",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    211,
+                    374,
+                    811,
+                    390
+                  ],
+                  "id": "ability-selection",
+                  "label": "NO SPECIAL ABILITY",
+                  "measurement": "painted-highlight",
+                  "parent": "ability-row",
+                  "role": "selection-highlight",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    218,
+                    376,
+                    337,
+                    390
+                  ],
+                  "id": "ability-label",
+                  "label": "NO SPECIAL ABILITY",
+                  "measurement": "glyph-pixels",
+                  "parent": "ability-row",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    211,
+                    405,
+                    508,
+                    425
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "dialog",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    350,
+                    409,
+                    369,
+                    421
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    514,
+                    405,
+                    811,
+                    425
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "dialog",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    634,
+                    409,
+                    691,
+                    421
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 2,
+            "screen": "ability-choice",
+            "world_and_prototypes_unchanged": true
+          },
+          {
+            "action": "cancel-ability-one",
+            "draft": {
+              "ability_flags": 0,
+              "armor_id": 0,
+              "chassis_id": 0,
+              "custom_name": "",
+              "reactor_id": 1,
+              "slot": 64,
+              "weapon_id": 0
+            },
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 1,
+            "screen": "workshop",
+            "world_and_prototypes_unchanged": true
+          },
+          {
+            "action": "reopen-ability-one",
+            "draft": {
+              "ability_flags": 0,
+              "armor_id": 0,
+              "chassis_id": 0,
+              "custom_name": "",
+              "reactor_id": 1,
+              "slot": 64,
+              "weapon_id": 0
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    199,
+                    334,
+                    825,
+                    435
+                  ],
+                  "id": "dialog",
+                  "label": "SELECT SPECIAL ABILITY",
+                  "measurement": "painted-outline",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    205,
+                    340,
+                    819,
+                    364
+                  ],
+                  "id": "title-panel",
+                  "label": "Dialog title panel",
+                  "measurement": "painted-frame",
+                  "parent": "dialog",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    423,
+                    347,
+                    594,
+                    357
+                  ],
+                  "id": "title",
+                  "label": "SELECT SPECIAL ABILITY",
+                  "measurement": "glyph-pixels",
+                  "parent": "title-panel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    208,
+                    371,
+                    814,
+                    393
+                  ],
+                  "id": "ability-row",
+                  "label": "NO SPECIAL ABILITY",
+                  "measurement": "painted-frame",
+                  "parent": "dialog",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    211,
+                    374,
+                    811,
+                    390
+                  ],
+                  "id": "ability-selection",
+                  "label": "NO SPECIAL ABILITY",
+                  "measurement": "painted-highlight",
+                  "parent": "ability-row",
+                  "role": "selection-highlight",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    218,
+                    376,
+                    337,
+                    390
+                  ],
+                  "id": "ability-label",
+                  "label": "NO SPECIAL ABILITY",
+                  "measurement": "glyph-pixels",
+                  "parent": "ability-row",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    211,
+                    405,
+                    508,
+                    425
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "dialog",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    350,
+                    409,
+                    369,
+                    421
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    514,
+                    405,
+                    811,
+                    425
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "dialog",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    634,
+                    409,
+                    691,
+                    421
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 2,
+            "screen": "ability-choice",
+            "world_and_prototypes_unchanged": true
+          },
+          {
+            "action": "select-no-ability",
+            "draft": {
+              "ability_flags": 0,
+              "armor_id": 0,
+              "chassis_id": 0,
+              "custom_name": "",
+              "reactor_id": 1,
+              "slot": 64,
+              "weapon_id": 0
+            },
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 1,
+            "screen": "workshop",
+            "world_and_prototypes_unchanged": true
+          },
+          {
+            "action": "open-ability-two",
+            "draft": {
+              "ability_flags": 0,
+              "armor_id": 0,
+              "chassis_id": 0,
+              "custom_name": "",
+              "reactor_id": 1,
+              "slot": 64,
+              "weapon_id": 0
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    170,
+                    285,
+                    854,
+                    484
+                  ],
+                  "id": "dialog",
+                  "label": "CHIEF ENGINEER",
+                  "measurement": "painted-outline",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    176,
+                    291,
+                    848,
+                    315
+                  ],
+                  "id": "title-panel",
+                  "label": "Dialog title panel",
+                  "measurement": "painted-frame",
+                  "parent": "dialog",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    454,
+                    298,
+                    570,
+                    308
+                  ],
+                  "id": "title",
+                  "label": "CHIEF ENGINEER",
+                  "measurement": "glyph-pixels",
+                  "parent": "title-panel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    177,
+                    319,
+                    377,
+                    439
+                  ],
+                  "id": "portrait",
+                  "label": "Chief Engineer illustration",
+                  "measurement": "painted-frame",
+                  "parent": "dialog",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    382,
+                    319,
+                    848,
+                    368
+                  ],
+                  "id": "body-panel",
+                  "label": "Prerequisite text",
+                  "measurement": "painted-frame",
+                  "parent": "dialog",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    388,
+                    325,
+                    816,
+                    340
+                  ],
+                  "id": "line-1",
+                  "label": "WE CANNOT DESIGN UNITS WITH TWO SPECIAL ABILITIES UNTIL WE HAVE",
+                  "measurement": "glyph-pixels",
+                  "parent": "body-panel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    389,
+                    345,
+                    576,
+                    360
+                  ],
+                  "id": "line-2",
+                  "label": "RESEARCHED NEURAL GRAFTING.",
+                  "measurement": "glyph-pixels",
+                  "parent": "body-panel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    182,
+                    454,
+                    840,
+                    474
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "dialog",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    501,
+                    458,
+                    520,
+                    470
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 2,
+            "screen": "ability-prerequisite",
+            "world_and_prototypes_unchanged": true
+          },
+          {
+            "action": "cancel-ability-two",
+            "draft": {
+              "ability_flags": 0,
+              "armor_id": 0,
+              "chassis_id": 0,
+              "custom_name": "",
+              "reactor_id": 1,
+              "slot": 64,
+              "weapon_id": 0
+            },
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 1,
+            "screen": "workshop",
+            "world_and_prototypes_unchanged": true
+          },
+          {
+            "action": "reopen-ability-two",
+            "draft": {
+              "ability_flags": 0,
+              "armor_id": 0,
+              "chassis_id": 0,
+              "custom_name": "",
+              "reactor_id": 1,
+              "slot": 64,
+              "weapon_id": 0
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    170,
+                    285,
+                    854,
+                    484
+                  ],
+                  "id": "dialog",
+                  "label": "CHIEF ENGINEER",
+                  "measurement": "painted-outline",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    176,
+                    291,
+                    848,
+                    315
+                  ],
+                  "id": "title-panel",
+                  "label": "Dialog title panel",
+                  "measurement": "painted-frame",
+                  "parent": "dialog",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    454,
+                    298,
+                    570,
+                    308
+                  ],
+                  "id": "title",
+                  "label": "CHIEF ENGINEER",
+                  "measurement": "glyph-pixels",
+                  "parent": "title-panel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    177,
+                    319,
+                    377,
+                    439
+                  ],
+                  "id": "portrait",
+                  "label": "Chief Engineer illustration",
+                  "measurement": "painted-frame",
+                  "parent": "dialog",
+                  "role": "image"
+                },
+                {
+                  "bounds": [
+                    382,
+                    319,
+                    848,
+                    368
+                  ],
+                  "id": "body-panel",
+                  "label": "Prerequisite text",
+                  "measurement": "painted-frame",
+                  "parent": "dialog",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    388,
+                    325,
+                    816,
+                    340
+                  ],
+                  "id": "line-1",
+                  "label": "WE CANNOT DESIGN UNITS WITH TWO SPECIAL ABILITIES UNTIL WE HAVE",
+                  "measurement": "glyph-pixels",
+                  "parent": "body-panel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    389,
+                    345,
+                    576,
+                    360
+                  ],
+                  "id": "line-2",
+                  "label": "RESEARCHED NEURAL GRAFTING.",
+                  "measurement": "glyph-pixels",
+                  "parent": "body-panel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    182,
+                    454,
+                    840,
+                    474
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "dialog",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    501,
+                    458,
+                    520,
+                    470
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 2,
+            "screen": "ability-prerequisite",
+            "world_and_prototypes_unchanged": true
+          },
+          {
+            "action": "dismiss-ability-warning",
+            "draft": {
+              "ability_flags": 0,
+              "armor_id": 0,
+              "chassis_id": 0,
+              "custom_name": "",
+              "reactor_id": 1,
+              "slot": 64,
+              "weapon_id": 0
+            },
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 1,
+            "screen": "workshop",
+            "world_and_prototypes_unchanged": true
+          },
+          {
+            "action": "close",
+            "draft": null,
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 0,
+            "screen": "map",
+            "world_and_prototypes_unchanged": true
+          }
+        ],
+        "world": {
+          "bases": [
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 1,
+              "population": 1,
+              "project_id": 1,
+              "raw_minerals": 9,
+              "raw_nutrients": 0,
+              "runtime_id": 0,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 2,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 1,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 3,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 2,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 4,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 3,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 5,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 4,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 6,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 5,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 7,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 6,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 14,
+              "y": 60
+            }
+          ],
+          "map": {
+            "height": 80,
+            "width": 40
+          },
+          "players": [
+            {
+              "alive": true,
+              "faction_filename": "GAIANS",
+              "id": 1,
+              "identity": {
+                "adjective": "Gaian",
+                "formal_name": "Gaia's Stepdaughters",
+                "leader_description": "beautiful",
+                "leader_name": "Deirdre",
+                "leader_title": "Lady",
+                "noun": "Gaians"
+              },
+              "is_human": true,
+              "owned_tech_ids": [
+                6
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "HIVE",
+              "id": 2,
+              "identity": {
+                "adjective": "Hive",
+                "formal_name": "Human Hive",
+                "leader_description": "ruthless",
+                "leader_name": "Yang",
+                "leader_title": "Chairman",
+                "noun": "Hive"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                43
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "UNIV",
+              "id": 3,
+              "identity": {
+                "adjective": "University",
+                "formal_name": "University of Planet",
+                "leader_description": "brilliant",
+                "leader_name": "Zakharov",
+                "leader_title": "Provost",
+                "noun": "University"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                2
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "MORGAN",
+              "id": 4,
+              "identity": {
+                "adjective": "Morganic",
+                "formal_name": "Morgan Industries",
+                "leader_description": "shrewd",
+                "leader_name": "Morgan",
+                "leader_title": "CEO",
+                "noun": "Morganites"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                1
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "SPARTANS",
+              "id": 5,
+              "identity": {
+                "adjective": "Spartan",
+                "formal_name": "Spartan Federation",
+                "leader_description": "vigilant",
+                "leader_name": "Santiago",
+                "leader_title": "Colonel",
+                "noun": "Spartans"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                5
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "BELIEVE",
+              "id": 6,
+              "identity": {
+                "adjective": "Believing",
+                "formal_name": "The Lord's Believers",
+                "leader_description": "pious",
+                "leader_name": "Miriam",
+                "leader_title": "Sister",
+                "noun": "Believers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                4
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "PEACE",
+              "id": 7,
+              "identity": {
+                "adjective": "Peacekeeper",
+                "formal_name": "Peacekeeping Forces",
+                "leader_description": "humane",
+                "leader_name": "Lal",
+                "leader_title": "Brother",
+                "noun": "Peacekeepers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                0
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            }
+          ],
+          "turn": 1,
+          "units": [
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 1,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 0,
+              "work": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 2,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 1,
+              "work": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 3,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 2,
+              "work": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 4,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 3,
+              "work": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 5,
+              "prototype_id": 320,
+              "prototype_name": "Scout Rover",
+              "runtime_id": 4,
+              "work": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 6,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 5,
+              "work": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 7,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 6,
+              "work": 0,
+              "x": 14,
+              "y": 60
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "5037b2c26ddb542217faf3514733517de1b7937bcaebf14f76e8f3e1cfeecd18",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.workshop_special_locations.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "map_sha256": "b561f828c7bb1108cb02732d2e9ffcfcc9e920f93e48356dcca7ec85e37c7628",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "2544f6faf442a9d4466f75d69f30b62a0ae9f550a935a1cda259c7193fdc74ae",
+  "version": 1
+}

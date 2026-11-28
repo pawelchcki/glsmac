@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "Original Laboratory Summary locations and tabs",
+  "cases": [
+    {
+      "id": "first-city-laboratory-technology-bases-and-close",
+      "algorithm": "ui.laboratory_locations.v1",
+      "input": {
+        "seed": 1,
+        "checkpoints": [
+          {"id": "first-city-map", "tab": null, "clicks": []},
+          {"id": "laboratory-open", "tab": "technology", "clicks": [[60, 540], [25, 376], [280, 510]]},
+          {"id": "bases-tab", "tab": "bases", "clicks": [[170, 585]]},
+          {"id": "technology-restored", "tab": "technology", "clicks": [[70, 585]]},
+          {"id": "laboratory-closed", "tab": null, "clicks": [[626, 520]]}
+        ]
+      }
+    }
+  ]
+}

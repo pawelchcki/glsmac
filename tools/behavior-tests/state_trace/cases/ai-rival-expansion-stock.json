@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-citizen-arid-rivals-through-2132",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "natural-startup",
+          "profile": "ai-rival-expansion-stock-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1
+        },
+        "actions": [
+          {
+            "id": "first-city",
+            "kind": "snapshot"
+          },
+          {
+            "id": "year-2102",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2103",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2104",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2105",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2106",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2107",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2108",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2109",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2110",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2111",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2112",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2113",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2114",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2115",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2116",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2117",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2118",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2119",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2120",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2121",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2122",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2123",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2124",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2125",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2126",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2127",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2128",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2129",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2130",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2131",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2132",
+            "kind": "hold-human-and-end-turn"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "year-2109",
+            "after_action": "year-2109"
+          },
+          {
+            "id": "year-2112",
+            "after_action": "year-2112"
+          },
+          {
+            "id": "year-2114",
+            "after_action": "year-2114"
+          },
+          {
+            "id": "year-2115",
+            "after_action": "year-2115"
+          },
+          {
+            "id": "year-2116",
+            "after_action": "year-2116"
+          },
+          {
+            "id": "year-2118",
+            "after_action": "year-2118"
+          },
+          {
+            "id": "year-2119",
+            "after_action": "year-2119"
+          },
+          {
+            "id": "year-2120",
+            "after_action": "year-2120"
+          },
+          {
+            "id": "year-2121",
+            "after_action": "year-2121"
+          },
+          {
+            "id": "year-2122",
+            "after_action": "year-2122"
+          },
+          {
+            "id": "year-2126",
+            "after_action": "year-2126"
+          },
+          {
+            "id": "year-2127",
+            "after_action": "year-2127"
+          },
+          {
+            "id": "year-2128",
+            "after_action": "year-2128"
+          },
+          {
+            "id": "year-2129",
+            "after_action": "year-2129"
+          },
+          {
+            "id": "year-2130",
+            "after_action": "year-2130"
+          },
+          {
+            "id": "year-2131",
+            "after_action": "year-2131"
+          },
+          {
+            "id": "year-2132",
+            "after_action": "year-2132"
+          }
+        ]
+      }
+    }
+  ]
+}
