@@ -1198,6 +1198,14 @@ have measured coordinates.
 [Classic first-turn contract](ui/classic-first-turn-warning.md) ·
 [Original observations](ui/observations/smac-gog-classic-first-turn-warning.json)
 
+The classic Workshop stock Apply trace records 14 checkpoints and
+measures the production picker, Workshop and resulting city views. Apply
+matches the 30-mineral Colony Pod draft to the original `* Colony` design.
+Done returns to the picker with Formers focused. Choosing Colony Pod and
+pressing OK changes the city project. Reopening and canceling preserve it.
+[Classic stock Apply contract](ui/classic-workshop-stock-apply.md) ·
+[Original observations](ui/observations/smac-gog-classic-workshop-stock-apply.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
