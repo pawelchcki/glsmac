@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "Original gameplay menu and nine category locations",
+  "cases": [
+    {
+      "id": "first-city-all-gameplay-menu-categories",
+      "algorithm": "ui.ingame_menu_locations.v1",
+      "input": {
+        "seed": 1,
+        "steps": [
+          {"id": "first-city", "menu": "closed"},
+          {"id": "menu-open", "menu": "menu", "click": [60, 540]},
+          {"id": "game", "menu": 0, "click": [25, 358]},
+          {"id": "hq", "menu": 1, "click": [25, 376]},
+          {"id": "network", "menu": 2, "click": [25, 394]},
+          {"id": "map", "menu": 3, "click": [25, 412]},
+          {"id": "action", "menu": 4, "click": [25, 430]},
+          {"id": "terraform", "menu": 5, "click": [25, 448]},
+          {"id": "scenario", "menu": 6, "click": [25, 466]},
+          {"id": "edit-map", "menu": 7, "click": [25, 484]},
+          {"id": "help", "menu": 8, "click": [25, 502]},
+          {"id": "child-dismissed", "menu": "menu", "click": [700, 687]},
+          {"id": "menu-dismissed", "menu": "closed", "click": [60, 540]}
+        ]
+      }
+    }
+  ]
+}

@@ -502,6 +502,16 @@ The observed world, active Scout and modal state stay fixed.
 [Lower HUD widget tree contract](ui/lower-hud-widget-tree.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-lower-hud-widget-tree.json)
 
+The first-city gameplay menu trace covers all nine visible category
+menus at 13 checkpoints in two original runs. It measures 211 visible
+child slots, including 170 labeled rows and 41 separators, with 134
+separate right-side glyph rectangles. It records Menu reveal, category
+switching, child dismissal and Menu-button dismissal while the observed
+all-player state stays fixed. Command activation and other contexts
+remain separate scenarios.
+[Gameplay menu location contract](ui/ingame-menu-locations.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-ingame-menu-locations.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
