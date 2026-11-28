@@ -1506,6 +1506,15 @@ the uncommitted Laser Squad draft and preserves Formers and the waiting queue.
 [Original Auto Design off contract](ui/design-workshop-research-auto-design-off.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-design-workshop-research-auto-design-off.json)
 
+The classic faction diplomacy editor records 36 checkpoints. It measures
+all seven actor choices, each observed partner row, 13 relationship boxes
+and the Commlink. Setting Commlink and Treaty for the Gaians toward the
+Hive also marks the reverse view and shows Treaty beside Yang. Clear from
+the Hive view removes both marks and the status. The University remains
+separate throughout the measured edit.
+[Classic faction diplomacy contract](ui/classic-scenario-diplomacy.md) ·
+[Original observations](ui/observations/smac-gog-classic-scenario-diplomacy.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
