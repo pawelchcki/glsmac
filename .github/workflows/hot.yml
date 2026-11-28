@@ -70,7 +70,7 @@ jobs:
           test_workshop_fusion_production test_hive_treaty_acceptance test_energy_banks_locations
           test_first_city_hurry test_classic_random_map_setup_locations test_planetary_council_locations
           test_production_queue_locations test_workshop_coastal_foil test_classic_custom_rules_locations
-          test_planetary_governor_vote test_ai_rival_founding_reference -v
+          test_planetary_governor_vote test_ai_rival_founding_reference test_classic_faction_identity_locations -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v
