@@ -1524,6 +1524,15 @@ when Workshop reopens.
 [Original Workshop Done and Cancel contract](ui/design-workshop-done-cancel.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-design-workshop-done-cancel.json)
 
+The classic editor rockiness route records 37 checkpoints and two actual
+original exports of a loaded flat map. Place at Cursor changes the picked
+tile to Rolling & Arid and its exported rockiness field is the sole changed
+one of 3,200. The measured Undo and Redo actions leave that tile's readback
+at Rolling. Remove at Cursor restores Flat & Arid and the sampled fields
+of all tiles. Both reads use the same tile and displayed elevation per run.
+[Classic rockiness contract](ui/classic-map-rockiness.md) ·
+[Original observations](ui/observations/smac-gog-classic-map-rockiness.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
