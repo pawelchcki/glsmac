@@ -1206,6 +1206,14 @@ pressing OK changes the city project. Reopening and canceling preserve it.
 [Classic stock Apply contract](ui/classic-workshop-stock-apply.md) ·
 [Original observations](ui/observations/smac-gog-classic-workshop-stock-apply.json)
 
+The original Pirates Sea Former trace records five all-player checkpoints
+and 33 native events. On the declared coastal map, the source-granted Sea
+Former sails from `(2,76)` to `(2,78)`. The original selects Kelp Farm and
+works through values 2, 4 and 6 before completion. The Kelp Farm bit is the
+only change to the observed tile items. The tile stays outside Gaian visibility.
+[Pirates Kelp Farm contract](state_trace/ai-pirate-kelp-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-pirate-kelp.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
