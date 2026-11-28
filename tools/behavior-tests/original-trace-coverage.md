@@ -194,6 +194,16 @@ all seven factions and the promotion, milestone and gallery controls.
 [Hive attack contract](state_trace/ai-rival-attack.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-rival-attack.json)
 
+
+The University technology trace records five matching all-player snapshots
+and twelve guarded original events. Setup grants Information Networks.
+The year-one free selection chooses and acquires Applied Physics with
+zero labs. The next original research call selects Planetary Networks
+with two labs and keeps ownership fixed. Independent readback confirms
+the two earlier University bit writes across all 89 technology rows.
+[University technology contract](state_trace/ai-technology-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-technology.json)
+
 The opening production trace adds one repeat-2 original scenario and three
 checkpoints. It changes only the Spartan starting mineral store from 5 to 25
 before recording. In the next round one new Spartan Scout Patrol appears at
