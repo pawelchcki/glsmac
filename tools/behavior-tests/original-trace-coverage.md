@@ -462,6 +462,16 @@ selection paint and geometry with all committed designs unchanged.
 [Chassis and Armor picker contract](ui/design-workshop-component-locations.md) ·
 [Original spatial observations](ui/observations/smacx-gog-2.0-design-workshop-component-locations.json)
 
+The Workshop Reactor and Special Ability trace adds 18 checkpoints and
+86 measured elements in two original runs. The Reactor picker exposes
+four cells. Selecting its second unlabelled cell closes the picker with
+Fission Plant still installed. The first ability chooser contains one
+selected row. Opening the second slot instead shows the Neural Grafting
+warning. Both confirm and dismiss paths are recorded without changing the
+committed design or the observed world.
+[Reactor and Special Ability contract](ui/design-workshop-special-locations.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-special-locations.json)
+
 The Laboratory Summary location trace records five checkpoints and 129
 painted rectangles in two original runs. It measures the research card,
 linked technology buttons, schedule, progress meters and lower panels.
