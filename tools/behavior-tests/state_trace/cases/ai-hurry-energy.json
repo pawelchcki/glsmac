@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-citizen-first-rival-hurry-energy-debits",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "natural-startup",
+          "profile": "ai-hurry-energy-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "watch": "second-round-base-hurry-and-credit-collection"
+        },
+        "actions": [
+          {"id": "first-city", "kind": "snapshot"},
+          {"id": "year-2102", "kind": "hold-human-and-end-turn"},
+          {"id": "year-2103", "kind": "hold-human-and-end-turn"}
+        ]
+      }
+    }
+  ]
+}

@@ -214,6 +214,16 @@ The ownership write changes only the University bit for that technology.
 [University research completion contract](state_trace/ai-research-completion-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-research-completion.json)
 
+
+The AI Hurry and collection trace records a stock opening round across
+three checkpoints and 25 hardware events. Morgan spends seven credits
+on Synthmetal Sentinels and raises mineral stock from six to eight.
+Sparta spends one credit on Scout Rover while integer stock stays at six.
+All seven original treasury balances reconcile with the observed
+collection and debit writes.
+[AI Hurry spending contract](state_trace/ai-hurry-energy-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hurry-energy.json)
+
 The opening production trace adds one repeat-2 original scenario and three
 checkpoints. It changes only the Spartan starting mineral store from 5 to 25
 before recording. In the next round one new Spartan Scout Patrol appears at
