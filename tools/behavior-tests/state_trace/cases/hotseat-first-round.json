@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "Original Gaian and Hive Hotseat opening",
+  "cases": [
+    {
+      "id": "hotseat-duplicate-seat-and-first-round",
+      "algorithm": "ui.hotseat_first_round.v1",
+      "input": {
+        "map": {"width": 40, "height": 80, "terrain": "flat-arid"},
+        "difficulty": "Citizen",
+        "rules": "standard",
+        "original_seed": 1,
+        "human_factions": ["GAIANS", "HIVE"],
+        "actions": ["open-new-hotseat-game", "confirm-gaian-seat", "add-seat",
+                    "try-occupied-gaian-seat", "acknowledge-warning", "confirm-hive-seat",
+                    "complete-setup", "open-gaian-turn", "close-opening-message",
+                    "hold-gaian-unit", "complete-gaian-turn", "open-hive-turn",
+                    "hold-hive-unit", "complete-hive-turn"]
+      }
+    }
+  ]
+}

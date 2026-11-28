@@ -225,10 +225,22 @@ Each action queries or changes a declared directed relationship mask. The
 observer reads all 56 initialized slots at each checkpoint, covering 42
 non-self playable pairs plus self and native-slot guards. The records retain
 the query's matched mask or the changes to relationship flags and the
-accompanying native counter. Live contact, negotiation and treaty creation
-remain open. [Relationship helper contract](diplomacy/README.md) ·
+accompanying native counter. The live Hive case below exercises the same
+relationship flags through the actual dialog. [Relationship helper contract](diplomacy/README.md) ·
 [Cases](diplomacy/relationship-flags-cases.json) ·
 [Original observations](diplomacy/smacx-gog-2.0-relationship-flags.json)
+
+The Hive Commlink negotiation trace records one repeat-2 original scenario
+and nine checkpoints. A declared known contact opens Yang's actual dialog.
+The player declines a technology exchange, then an appeal for Centauri
+Ecology, then the Treaty of Friendship. The truce bit appears in both
+directions at the treaty offer and remains after the refusal and return to
+the map. Technology ownership, energy and every other recorded relationship
+field stay unchanged. First contact discovery, positive trade and treaty
+acceptance remain open.
+[Hive Commlink contract](state_trace/hive-commlink-negotiation.md) ·
+[Cases](state_trace/cases/hive-commlink-negotiation.json) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-hive-commlink-negotiation.json)
 
 Six repeat-2 conventional combat helper cases record 24 action checkpoints.
 The original basic offense/defense calls return raw strength values and update
@@ -238,6 +250,27 @@ Soporific Gas with and without Dissociative Wave. Final odds, combat resolution
 and casualties remain open. [Combat helper contract](combat/README.md) ·
 [Cases](combat/basic-strengths-cases.json) ·
 [Original observations](combat/smacx-gog-2.0-basic-strengths.json)
+
+The Transcend opening adds one repeat-2 scenario with three checkpoints across
+all seven factions. The original starts an additional Colony Pod per faction.
+All twelve opponent units move on the first round. Production differs from
+the Citizen run, alongside changes to starting locations and mineral stocks.
+[Difficulty contract](state_trace/ai-difficulty-opening-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-difficulty-opening.json)
+
+The Workshop upgrade adds one repeat-2 scenario and 23 checkpoints. A built
+Laser Infantry is offered a 40-credit upgrade to the eligible Laser Squad.
+Cancel preserves the unit and energy. Confirm spends 40 credits, upgrades the
+same unit in place, changes the base project, and removes the old active design.
+[Upgrade contract](ui/design-workshop-upgrade.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-upgrade.json)
+
+The first two-human Hotseat round adds one repeat-2 scenario with eleven
+checkpoints. The original rejects a duplicate faction, accepts Gaia and the
+Hive, and hands off Gaia → Hive in MY2101 and Hive → Gaia in MY2102.
+All seven factions, bases and units are observed at each in-world checkpoint.
+[Hotseat contract](state_trace/hotseat-first-round-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-hotseat-first-round.json)
 
 ## Other gameplay and presentation domains
 
@@ -250,7 +283,7 @@ and casualties remain open. [Combat helper contract](combat/README.md) ·
 | Combat and conquest | Basic conventional strengths and morale outputs are recorded as original helper evidence above. Native combat resolution and rollback runs are candidate only. [Candidate combat tests](../../docs/combat-lifecycle-coverage-validation.md) | Attack eligibility and odds, conventional and psi combat, bases, artillery, air/naval/stack encounters, native life, damage, casualty, retreat, promotion, capture and ownership transfer. |
 | Bases, citizens and production | Bounded founding, joining, rename, first-city HUD, Worker/Doctor, starvation, startup stocks and basic switch loss. [UI inventory](ui/README.md) · [Economy](economy/README.md) · [Startup production](ui/initial-production-controls-contract.md) | Multi-city navigation, growth and starvation across conditions, drones/talents/specialists, allocation and governors, queues/hurry, facility and Secret Project lifecycles, capture, relocation and loss. |
 | Research, economy, social policies and reports | Technology helpers, bounded research cost and early progress, cost factors, HUD, Base Operations, and Politics availability, queueing and first-next-turn activation. [Helper contracts](contracts.md) · [Early science](ui/early-science-variants-contract.md) · [Base Operations](state_trace/base-operations-contract.md) | Research completion and unlocks, additional policies and cost variants, policy application in other years and factions, Energy/Labs/Psych edits, commerce/inefficiency, maintenance, Datalinks, charts and remaining report tabs and controls. |
-| Diplomacy, probes, council and endings | Identity and opening roster controls establish fixture attributes. The directed relationship helpers observe bitmask and counter behavior. See the new captures above. [All-player identity](state_trace/all-player-identity/contract-v1.md) · [State-trace scope](state_trace/README.md) | Commlink/contact, treaty and pact transitions, trade/map exchange, negotiation, coercion, probe mission/defense, council proposals/votes, conquest/diplomatic/economic/transcendence victories and loss/resignation/score. |
+| Diplomacy, probes, council and endings | The Hive call covers rendered bargaining, refusal and bilateral truce from a known contact. Directed relationship helpers measure authored status and counter behavior. [All-player identity](state_trace/all-player-identity/contract-v1.md) · [State-trace scope](state_trace/README.md) | First-contact discovery, successful treaties and pacts, completed trade and map exchanges, other negotiations and coercion, probe mission/defense, council proposals/votes, conquest/diplomatic/economic/transcendence victories and loss/resignation/score. |
 | Save/load, settings, maps and scenarios | First-city Save, Cancel and same-process Load have their own original scenario above. An earlier original-created save served as fixture transport for a bounded fresh-load check. [Saved-fixture scope](ui/reference-archives/unit-menu-context-saved-v26/README.md) | Ordinary and autosave round trips at multiple phases, overwrite/cancel/invalid saves, setup changes and persistent preferences, scenario rules and editor, map import/export, classic/expansion compatibility. |
 | Multiplayer | Bounded TCP/IP and Hotseat setup menu controls are recorded in the multiplayer scenario above. [Domain register](properties.json) | Same-machine turns, play-by-email and applicable network modes, role/lobby setup beyond those menus, simultaneous and sequential turn orders, cross-client state, chat, reconnect, save/reload and desynchronization recovery. |
 | Presentation and accessibility | Bounded menu text and ordering, selected HUD values, sampled backdrop/landing visuals. Separate original telemetry proves constructor, destructor and focus/modal writes in an intro-disabled prefix. No full semantic presentation case has been accepted. [Opening art](ui/opening-art-contract.md) · [Pod landing](ui/pod-landing-contract.md) · [Presentation capability record](state_trace/presentation-original-capability-v1.json) | Complete window/widget tree and lifetimes, focus/modal stack, pointer and keyboard, resize/scaling, tooltips, typography, animation frame pacing, video, sound/music request and playback/stop, and per-channel timing. Record audio requests and actual playback separately. |
