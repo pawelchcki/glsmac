@@ -1332,9 +1332,19 @@ Two original Hive psi encounters record six all-player checkpoints and
 damage. The original evaluates the same `(2,6)` tile with matching
 strength values. At damage 6, the Hive Mind Worms return to base. At
 damage 9, they attack, remove the Scout and survive. The trace keeps all
-56 directed relationship slots. Combat presentation and scoring remain open.
+56 directed relationship slots.
 [Hive psi encounter contract](state_trace/ai-hive-psi-attack-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-psi-attack.json)
+
+The damage-9 original battle presentation adds six event-aligned location
+checkpoints for all seven factions. The camera reaches `(2,6)` by the Scout
+removal event. At that frame both faction portraits, unit cards and the
+painted DESTROYED notice are visible. Both painted card outlines agree with
+translated native rectangles. The battle HUD stays through the University
+turn entry and clears by MY2102. Individual strikes, scoring and combat audio
+remain open.
+[Hive psi presentation contract](state_trace/ai-hive-psi-presentation-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-psi-presentation.json)
 
 The classic Secret Project and Satellite Survey trace records 20 checkpoints.
 Selecting The Weather Paradigm in the original city adds an Under Construction

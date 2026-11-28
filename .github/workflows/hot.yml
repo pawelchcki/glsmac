@@ -100,7 +100,8 @@ jobs:
           test_ai_facility_maintenance_reference test_classic_military_nexus
           test_classic_workshop_laser_retire test_ai_hive_psi_attack_reference
           test_classic_project_orbital_reports test_classic_workshop_laser_obsolete
-          test_classic_context_menu_locations test_classic_menu_modes -v
+          test_classic_context_menu_locations test_classic_menu_modes
+          test_ai_hive_psi_presentation_reference -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v
