@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-original-university-social-psych-completion",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "original-hive-capital-with-declared-bilateral-relationship",
+          "profile": "ai-university-social-completion-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "gaian_tile": [
+            19,
+            67
+          ],
+          "hive_capital": [
+            1,
+            3
+          ],
+          "bilateral_flags": 24,
+          "next_turn": 3,
+          "guard_first_case": "gaian-original-hive-capital-guard-vendetta",
+          "guard_second_case": "gaian-original-hive-guard-second-round-vendetta",
+          "prior_case": "gaian-original-university-applied-physics-completion",
+          "target": 4,
+          "completion_turn": 12
+        },
+        "actions": [
+          {
+            "id": "held",
+            "kind": "make-original-first-city-and-hold"
+          },
+          {
+            "id": "prepared",
+            "kind": "stage-declared-relationship-words"
+          },
+          {
+            "id": "resolved-2102",
+            "kind": "hold-and-original-end-turn"
+          },
+          {
+            "id": "resolved-2103",
+            "kind": "hold-and-original-end-turn"
+          },
+          {
+            "id": "resolved-2104",
+            "kind": "hold-and-original-end-turn"
+          },
+          {
+            "id": "resolved-2105",
+            "kind": "hold-and-original-end-turn"
+          },
+          {
+            "id": "resolved-2106",
+            "kind": "hold-and-original-end-turn"
+          },
+          {
+            "id": "resolved-2107",
+            "kind": "hold-and-original-end-turn"
+          },
+          {
+            "id": "resolved-2108",
+            "kind": "hold-and-original-end-turn"
+          },
+          {
+            "id": "resolved-2109",
+            "kind": "hold-and-original-end-turn"
+          },
+          {
+            "id": "resolved-2110",
+            "kind": "hold-and-original-end-turn"
+          },
+          {
+            "id": "resolved-2111",
+            "kind": "hold-and-original-end-turn"
+          },
+          {
+            "id": "gaian-breakthrough",
+            "kind": "hold-and-original-end-turn"
+          },
+          {
+            "id": "gaian-research-priorities",
+            "kind": "dismiss-breakthrough"
+          },
+          {
+            "id": "gaian-biogenetics-monument",
+            "kind": "confirm-explore-priority"
+          },
+          {
+            "id": "gaian-monument-gallery",
+            "kind": "return-to-monument-gallery"
+          },
+          {
+            "id": "resolved-2112",
+            "kind": "close-monument-gallery"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "held",
+            "after_action": "held"
+          },
+          {
+            "id": "prepared",
+            "after_action": "prepared"
+          },
+          {
+            "id": "resolved-2102",
+            "after_action": "resolved-2102"
+          },
+          {
+            "id": "resolved-2103",
+            "after_action": "resolved-2103"
+          },
+          {
+            "id": "resolved-2104",
+            "after_action": "resolved-2104"
+          },
+          {
+            "id": "resolved-2105",
+            "after_action": "resolved-2105"
+          },
+          {
+            "id": "resolved-2106",
+            "after_action": "resolved-2106"
+          },
+          {
+            "id": "resolved-2107",
+            "after_action": "resolved-2107"
+          },
+          {
+            "id": "resolved-2108",
+            "after_action": "resolved-2108"
+          },
+          {
+            "id": "resolved-2109",
+            "after_action": "resolved-2109"
+          },
+          {
+            "id": "resolved-2110",
+            "after_action": "resolved-2110"
+          },
+          {
+            "id": "resolved-2111",
+            "after_action": "resolved-2111"
+          },
+          {
+            "id": "gaian-breakthrough",
+            "after_action": "gaian-breakthrough"
+          },
+          {
+            "id": "gaian-research-priorities",
+            "after_action": "gaian-research-priorities"
+          },
+          {
+            "id": "gaian-biogenetics-monument",
+            "after_action": "gaian-biogenetics-monument"
+          },
+          {
+            "id": "gaian-monument-gallery",
+            "after_action": "gaian-monument-gallery"
+          },
+          {
+            "id": "resolved-2112",
+            "after_action": "resolved-2112"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1966,6 +1966,16 @@ the one-facility-per-turn notice. Each treasury delta uses its own opening.
 [Original facility sale contract](ui/classic-sell-facility.md) ·
 [Original observations](ui/observations/smac-gog-classic-sell-facility.json)
 
+The original University completes Social Psych and starts Planetary Networks
+before the human phase in MY2112. The extension holds 17 all-player
+checkpoints and 11 original research events. It also measures the Gaians'
+separate Biogenetics report, research priorities, Monuments screens and
+return to the campaign. The camera moves four map rows and the original city
+caption moves upward 96 viewport pixels on return. Original entity visibility
+and native tile positions remain available for all seven factions.
+[Original Social Psych completion contract](state_trace/ai-university-social-completion-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-university-social-completion.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
