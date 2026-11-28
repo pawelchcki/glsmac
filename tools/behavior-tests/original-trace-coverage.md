@@ -1622,6 +1622,22 @@ locations and the Terrain side control disappears after Load.
 [Classic scenario file contract](ui/classic-scenario-file.md) ·
 [Original observations](ui/observations/smac-gog-classic-scenario-file.json)
 
+The classic Create Unit route records 24 checkpoints, 16 design rows,
+eight faction choices including Aliens and seven morale choices. The
+original Cancel preserves the stack. Confirming adds and selects Formers
+at Gaia's Landing with one move and No Orders. Clicking the two unit
+cards changes selection while the measured tile stays fixed.
+[Classic Create Unit contract](ui/classic-scenario-create-unit.md) ·
+[Original observations](ui/observations/smac-gog-classic-scenario-create-unit.json)
+
+The original Workshop hover route records 48 checkpoints across 40 sampled
+pointer targets. It measures seven action tips, the shared preset advice,
+replacement during direct pointer movement and clearing on leave and close.
+A scoped original audio read records a signal on Cancel hover entry and
+silence before entry and after leaving with Music and Voice disabled.
+[Original Workshop tooltips contract](ui/design-workshop-tooltips.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-tooltips.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
