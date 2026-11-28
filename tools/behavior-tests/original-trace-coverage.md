@@ -1665,6 +1665,15 @@ while the same stack and tile stay selected.
 [Classic Edit Unit contract](ui/classic-scenario-edit-unit.md) ·
 [Original observations](ui/observations/smac-gog-classic-scenario-edit-unit.json)
 
+The original Workshop chassis eligibility trace records 28 checkpoints.
+Infantry offers Non-Lethal Methods for Cost 1 and the Needlejet picker has
+three other rows. Switching the same Infantry draft to Needlejet clears the
+native ability flag. Returning to Infantry exposes the offer again. The
+original Apply commits Police Infantry after the legal selection, and the
+card persists on reopening.
+[Original chassis eligibility contract](ui/design-workshop-police-chassis-eligibility.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-police-chassis-eligibility.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
