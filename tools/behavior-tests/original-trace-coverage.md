@@ -1822,6 +1822,15 @@ line that points to the Pod.
 [Original Colony Pod guide contract](ui/classic-stock-pod-guide.md) ·
 [Original observations](ui/observations/smac-gog-classic-stock-pod-guide.json)
 
+The paired transport slot-reuse cases record ten new all-player checkpoints
+and six native events after the verified fall and Scout movement. The
+funded original production completes a replacement in the old slot seven.
+The Scout still holds raw link seven and the replacement shows zero cargo.
+The original Sentry/Board click changes the Scout order and the display
+to one cargo. The ordinary-stock control produces no replacement.
+[Original transport slot-reuse contract](state_trace/cargo-slot-reuse-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-cargo-slot-reuse.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
