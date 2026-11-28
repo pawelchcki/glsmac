@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "name": "Classic original ordinary-turn production of a new Laser Squad",
+  "cases": [
+    {
+      "id": "classic-laser-squad-first-prototype-from-gaia-landing",
+      "algorithm": "ui.classic_workshop_laser_production.v1",
+      "input": {
+        "executable": "terran.exe",
+        "viewport": [1024, 768],
+        "creation_prefix": "classic-workshop-create-and-reselect-laser-squad",
+        "initial_minerals_per_turn": 2,
+        "start_attempts": 4,
+        "steps": [
+          {"id": "highlight-laser", "input": [240, 118], "target": "laser-squad", "screen": "highlighted", "focus": 0, "options": ["LASER SQUAD", "SCOUT PATROL", "COLONY POD", "STOCKPILE ENERGY"]},
+          {"id": "confirm-project", "input": [561, 514], "target": "ok", "screen": "city", "estimate": 2},
+          {"id": "close-city-2101", "input": [649, 523], "target": "ok", "screen": "map", "year": 2101},
+          {"id": "first-turn-warning", "input": [903, 586], "target": "turn-complete", "screen": "warning"},
+          {"id": "choose-first-end", "input": [506, 372], "target": "yes", "screen": "warning", "affirmative": true},
+          {"id": "my2102", "input": [506, 402], "target": "ok", "screen": "map", "year": 2102},
+          {"id": "project-my2102", "input": "Enter", "screen": "city", "estimate": 1},
+          {"id": "close-city-2102", "input": [649, 523], "target": "ok", "screen": "map", "year": 2102},
+          {"id": "second-turn-warning", "input": [903, 586], "target": "turn-complete", "screen": "warning"},
+          {"id": "choose-second-end", "input": [506, 372], "target": "yes", "screen": "warning", "affirmative": true},
+          {"id": "prototype-milestone", "input": [506, 402], "target": "ok", "screen": "milestone"},
+          {"id": "milestone-gallery", "input": [924, 758], "target": "action", "screen": "gallery"},
+          {"id": "production-notice", "input": [924, 758], "target": "action", "screen": "production-notice"},
+          {"id": "select-laser-unit", "input": [245, 733], "target": "laser-card", "screen": "unit-guide"},
+          {"id": "close-unit-guide", "input": [330, 735], "target": "guide-close", "screen": "laser-unit"},
+          {"id": "reopen-workshop", "input": "u", "screen": "reopened"},
+          {"id": "inspect-completed-design", "input": [347, 734], "target": "roster-4", "screen": "completed-design"}
+        ]
+      }
+    }
+  ]
+}

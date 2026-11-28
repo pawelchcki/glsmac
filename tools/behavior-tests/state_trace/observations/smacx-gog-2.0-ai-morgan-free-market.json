@@ -1,0 +1,3401 @@
+{
+  "captured_at": "2026-11-28T19:15:21.439184+00:00",
+  "observations": [
+    {
+      "case_sha256": "1d94ae4a188f7fa652b808c348123271fba8ec06e5dffdc9929210bd6c99abbd",
+      "id": "gaian-citizen-morgan-free-market-selection-and-upkeep",
+      "output": {
+        "checkpoints": [
+          {
+            "after_action": "year-2101",
+            "id": "year-2101",
+            "state": {
+              "bases": [
+                {
+                  "id": "base:player:1:19:67:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Gaia's Landing",
+                  "native_slot": 0,
+                  "owner": "player:1",
+                  "population": 1,
+                  "project": {
+                    "id": 1,
+                    "name": "formers"
+                  },
+                  "resources": {
+                    "minerals": 9,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "id": "base:player:2:1:3:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "The Hive",
+                  "native_slot": 1,
+                  "owner": "player:2",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "id": "base:player:3:12:8:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "University Base",
+                  "native_slot": 2,
+                  "owner": "player:3",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "id": "base:player:4:37:53:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Morgan Industries",
+                  "native_slot": 3,
+                  "owner": "player:4",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "id": "base:player:5:32:20:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Sparta Command",
+                  "native_slot": 4,
+                  "owner": "player:5",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "id": "base:player:6:9:13:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "New Jerusalem",
+                  "native_slot": 5,
+                  "owner": "player:6",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "id": "base:player:7:14:60:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "U.N. Headquarters",
+                  "native_slot": 6,
+                  "owner": "player:7",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "morgan_capital_tile": {
+                "altitude": 3,
+                "base_present": true,
+                "contour": 64,
+                "region": 1,
+                "territory_owner_slot": 4,
+                "visibility_mask": 16,
+                "xy": [
+                  37,
+                  53
+                ]
+              },
+              "players": [
+                {
+                  "faction": "GAIANS",
+                  "id": "player:1",
+                  "is_human": true
+                },
+                {
+                  "faction": "HIVE",
+                  "id": "player:2",
+                  "is_human": false
+                },
+                {
+                  "faction": "UNIV",
+                  "id": "player:3",
+                  "is_human": false
+                },
+                {
+                  "faction": "MORGAN",
+                  "id": "player:4",
+                  "is_human": false
+                },
+                {
+                  "faction": "SPARTANS",
+                  "id": "player:5",
+                  "is_human": false
+                },
+                {
+                  "faction": "BELIEVE",
+                  "id": "player:6",
+                  "is_human": false
+                },
+                {
+                  "faction": "PEACE",
+                  "id": "player:7",
+                  "is_human": false
+                }
+              ],
+              "research": {
+                "player:1": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "target_id": -1
+                },
+                "player:2": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "target_id": -1
+                },
+                "player:3": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    2
+                  ],
+                  "target_id": -1
+                },
+                "player:4": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "target_id": -1
+                },
+                "player:5": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "target_id": -1
+                },
+                "player:6": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "target_id": -1
+                },
+                "player:7": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "target_id": -1
+                }
+              },
+              "social_engineering": {
+                "player:1": {
+                  "energy": 11,
+                  "models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_ratings": [
+                    0,
+                    2,
+                    0,
+                    0,
+                    -1,
+                    -1,
+                    0,
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "ratings": [
+                    0,
+                    2,
+                    0,
+                    0,
+                    -1,
+                    -1,
+                    0,
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "upheaval_cost_paid": 0
+                },
+                "player:2": {
+                  "energy": 10,
+                  "models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_ratings": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "ratings": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "upheaval_cost_paid": 0
+                },
+                "player:3": {
+                  "energy": 10,
+                  "models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_ratings": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "ratings": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "upheaval_cost_paid": 0
+                },
+                "player:4": {
+                  "energy": 110,
+                  "models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_ratings": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "ratings": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "upheaval_cost_paid": 0
+                },
+                "player:5": {
+                  "energy": 10,
+                  "models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_ratings": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "ratings": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "upheaval_cost_paid": 0
+                },
+                "player:6": {
+                  "energy": 10,
+                  "models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_ratings": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "ratings": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "upheaval_cost_paid": 0
+                },
+                "player:7": {
+                  "energy": 10,
+                  "models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_ratings": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "ratings": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "upheaval_cost_paid": 0
+                }
+              },
+              "turn": 1,
+              "units": [
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:0",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 0,
+                  "order_code": 0,
+                  "owner": "player:1",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:1",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 1,
+                  "order_code": 0,
+                  "owner": "player:2",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:2",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 2,
+                  "order_code": 0,
+                  "owner": "player:3",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:3",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 3,
+                  "order_code": 0,
+                  "owner": "player:4",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:4",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 4,
+                  "order_code": 0,
+                  "owner": "player:5",
+                  "prototype": "scout-rover",
+                  "prototype_id": 320,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:5",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 5,
+                  "order_code": 0,
+                  "owner": "player:6",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:6",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 6,
+                  "order_code": 0,
+                  "owner": "player:7",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 14,
+                  "y": 60
+                }
+              ]
+            }
+          },
+          {
+            "after_action": "year-2107",
+            "id": "year-2107",
+            "state": {
+              "bases": [
+                {
+                  "id": "base:player:1:19:67:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Gaia's Landing",
+                  "native_slot": 0,
+                  "owner": "player:1",
+                  "population": 1,
+                  "project": {
+                    "id": 1,
+                    "name": "formers"
+                  },
+                  "resources": {
+                    "minerals": 15,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "id": "base:player:2:1:3:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "The Hive",
+                  "native_slot": 1,
+                  "owner": "player:2",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 11,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "id": "base:player:3:12:8:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "University Base",
+                  "native_slot": 2,
+                  "owner": "player:3",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 11,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "id": "base:player:4:37:53:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Morgan Industries",
+                  "native_slot": 3,
+                  "owner": "player:4",
+                  "population": 1,
+                  "project": {
+                    "id": 256,
+                    "name": "synthmetal-sentinels"
+                  },
+                  "resources": {
+                    "minerals": 18,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "id": "base:player:5:32:20:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Sparta Command",
+                  "native_slot": 4,
+                  "owner": "player:5",
+                  "population": 1,
+                  "project": {
+                    "id": 320,
+                    "name": "scout-rover"
+                  },
+                  "resources": {
+                    "minerals": 10,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "id": "base:player:6:9:13:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "New Jerusalem",
+                  "native_slot": 5,
+                  "owner": "player:6",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 11,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "id": "base:player:7:14:60:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "U.N. Headquarters",
+                  "native_slot": 6,
+                  "owner": "player:7",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 11,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "morgan_capital_tile": {
+                "altitude": 3,
+                "base_present": true,
+                "contour": 64,
+                "region": 1,
+                "territory_owner_slot": 4,
+                "visibility_mask": 16,
+                "xy": [
+                  37,
+                  53
+                ]
+              },
+              "players": [
+                {
+                  "faction": "GAIANS",
+                  "id": "player:1",
+                  "is_human": true
+                },
+                {
+                  "faction": "HIVE",
+                  "id": "player:2",
+                  "is_human": false
+                },
+                {
+                  "faction": "UNIV",
+                  "id": "player:3",
+                  "is_human": false
+                },
+                {
+                  "faction": "MORGAN",
+                  "id": "player:4",
+                  "is_human": false
+                },
+                {
+                  "faction": "SPARTANS",
+                  "id": "player:5",
+                  "is_human": false
+                },
+                {
+                  "faction": "BELIEVE",
+                  "id": "player:6",
+                  "is_human": false
+                },
+                {
+                  "faction": "PEACE",
+                  "id": "player:7",
+                  "is_human": false
+                }
+              ],
+              "research": {
+                "player:1": {
+                  "accumulated": 3,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "target_id": 0
+                },
+                "player:2": {
+                  "accumulated": 4,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "target_id": 3
+                },
+                "player:3": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    2,
+                    3,
+                    32
+                  ],
+                  "target_id": 0
+                },
+                "player:4": {
+                  "accumulated": 9,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "target_id": 45
+                },
+                "player:5": {
+                  "accumulated": 5,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "target_id": 3
+                },
+                "player:6": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "target_id": -1
+                },
+                "player:7": {
+                  "accumulated": 5,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "target_id": 6
+                }
+              },
+              "social_engineering": {
+                "player:1": {
+                  "energy": 17,
+                  "models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_ratings": [
+                    0,
+                    2,
+                    0,
+                    0,
+                    -1,
+                    -1,
+                    0,
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "ratings": [
+                    0,
+                    2,
+                    0,
+                    0,
+                    -1,
+                    -1,
+                    0,
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "upheaval_cost_paid": 0
+                },
+                "player:2": {
+                  "energy": 11,
+                  "models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_ratings": [
+                    -2,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "ratings": [
+                    -2,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "upheaval_cost_paid": 0
+                },
+                "player:3": {
+                  "energy": 16,
+                  "models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_ratings": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    -2,
+                    0,
+                    2
+                  ],
+                  "ratings": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    -2,
+                    0,
+                    2
+                  ],
+                  "upheaval_cost_paid": 0
+                },
+                "player:4": {
+                  "energy": 94,
+                  "models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_ratings": [
+                    1,
+                    0,
+                    -1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "ratings": [
+                    1,
+                    0,
+                    -1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "upheaval_cost_paid": 0
+                },
+                "player:5": {
+                  "energy": 11,
+                  "models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_ratings": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    2,
+                    1,
+                    0,
+                    0,
+                    0,
+                    -1,
+                    0
+                  ],
+                  "ratings": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    2,
+                    1,
+                    0,
+                    0,
+                    0,
+                    -1,
+                    0
+                  ],
+                  "upheaval_cost_paid": 0
+                },
+                "player:6": {
+                  "energy": 16,
+                  "models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_ratings": [
+                    0,
+                    0,
+                    2,
+                    0,
+                    0,
+                    0,
+                    0,
+                    -1,
+                    1,
+                    0,
+                    -2
+                  ],
+                  "ratings": [
+                    0,
+                    0,
+                    2,
+                    0,
+                    0,
+                    0,
+                    0,
+                    -1,
+                    1,
+                    0,
+                    -2
+                  ],
+                  "upheaval_cost_paid": 0
+                },
+                "player:7": {
+                  "energy": 16,
+                  "models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_ratings": [
+                    0,
+                    -1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "ratings": [
+                    0,
+                    -1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "upheaval_cost_paid": 0
+                }
+              },
+              "turn": 7,
+              "units": [
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:0",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 0,
+                  "order_code": 2,
+                  "owner": "player:1",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:1",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 1,
+                  "order_code": 0,
+                  "owner": "player:2",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 8,
+                  "y": 2
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:2",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 2,
+                  "order_code": 0,
+                  "owner": "player:3",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 19,
+                  "y": 7
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:3",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 3,
+                  "order_code": 0,
+                  "owner": "player:4",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 4,
+                  "y": 52
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:4",
+                  "movement_spent_thirds": 6,
+                  "native_slot": 4,
+                  "order_code": 0,
+                  "owner": "player:5",
+                  "prototype": "scout-rover",
+                  "prototype_id": 320,
+                  "x": 5,
+                  "y": 19
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:5",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 5,
+                  "order_code": 0,
+                  "owner": "player:6",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 16,
+                  "y": 12
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:6",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 6,
+                  "order_code": 0,
+                  "owner": "player:7",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 21,
+                  "y": 59
+                }
+              ]
+            }
+          },
+          {
+            "after_action": "year-2108",
+            "id": "year-2108",
+            "state": {
+              "bases": [
+                {
+                  "id": "base:player:1:19:67:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Gaia's Landing",
+                  "native_slot": 0,
+                  "owner": "player:1",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 0,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "id": "base:player:2:1:3:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "The Hive",
+                  "native_slot": 1,
+                  "owner": "player:2",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 12,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "id": "base:player:3:12:8:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "University Base",
+                  "native_slot": 2,
+                  "owner": "player:3",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 12,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "id": "base:player:4:37:53:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Morgan Industries",
+                  "native_slot": 3,
+                  "owner": "player:4",
+                  "population": 1,
+                  "project": {
+                    "id": 256,
+                    "name": "synthmetal-sentinels"
+                  },
+                  "resources": {
+                    "minerals": 19,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "id": "base:player:5:32:20:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Sparta Command",
+                  "native_slot": 4,
+                  "owner": "player:5",
+                  "population": 1,
+                  "project": {
+                    "id": 320,
+                    "name": "scout-rover"
+                  },
+                  "resources": {
+                    "minerals": 11,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "id": "base:player:6:9:13:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "New Jerusalem",
+                  "native_slot": 5,
+                  "owner": "player:6",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 12,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "id": "base:player:7:14:60:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "U.N. Headquarters",
+                  "native_slot": 6,
+                  "owner": "player:7",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 12,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "morgan_capital_tile": {
+                "altitude": 3,
+                "base_present": true,
+                "contour": 64,
+                "region": 1,
+                "territory_owner_slot": 4,
+                "visibility_mask": 16,
+                "xy": [
+                  37,
+                  53
+                ]
+              },
+              "players": [
+                {
+                  "faction": "GAIANS",
+                  "id": "player:1",
+                  "is_human": true
+                },
+                {
+                  "faction": "HIVE",
+                  "id": "player:2",
+                  "is_human": false
+                },
+                {
+                  "faction": "UNIV",
+                  "id": "player:3",
+                  "is_human": false
+                },
+                {
+                  "faction": "MORGAN",
+                  "id": "player:4",
+                  "is_human": false
+                },
+                {
+                  "faction": "SPARTANS",
+                  "id": "player:5",
+                  "is_human": false
+                },
+                {
+                  "faction": "BELIEVE",
+                  "id": "player:6",
+                  "is_human": false
+                },
+                {
+                  "faction": "PEACE",
+                  "id": "player:7",
+                  "is_human": false
+                }
+              ],
+              "research": {
+                "player:1": {
+                  "accumulated": 4,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "target_id": 0
+                },
+                "player:2": {
+                  "accumulated": 5,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "target_id": 3
+                },
+                "player:3": {
+                  "accumulated": 2,
+                  "owned_tech_ids": [
+                    2,
+                    3,
+                    32
+                  ],
+                  "target_id": 0
+                },
+                "player:4": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    1,
+                    45
+                  ],
+                  "target_id": 0
+                },
+                "player:5": {
+                  "accumulated": 6,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "target_id": 3
+                },
+                "player:6": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "target_id": -1
+                },
+                "player:7": {
+                  "accumulated": 6,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "target_id": 6
+                }
+              },
+              "social_engineering": {
+                "player:1": {
+                  "energy": 18,
+                  "models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_ratings": [
+                    0,
+                    2,
+                    0,
+                    0,
+                    -1,
+                    -1,
+                    0,
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "ratings": [
+                    0,
+                    2,
+                    0,
+                    0,
+                    -1,
+                    -1,
+                    0,
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "upheaval_cost_paid": 0
+                },
+                "player:2": {
+                  "energy": 11,
+                  "models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_ratings": [
+                    -2,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "ratings": [
+                    -2,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "upheaval_cost_paid": 0
+                },
+                "player:3": {
+                  "energy": 17,
+                  "models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_ratings": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    -2,
+                    0,
+                    2
+                  ],
+                  "ratings": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    -2,
+                    0,
+                    2
+                  ],
+                  "upheaval_cost_paid": 0
+                },
+                "player:4": {
+                  "energy": 71,
+                  "models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_models": [
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  "pending_ratings": [
+                    3,
+                    0,
+                    -1,
+                    0,
+                    0,
+                    -5,
+                    0,
+                    -3,
+                    0,
+                    0,
+                    0
+                  ],
+                  "ratings": [
+                    1,
+                    0,
+                    -1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "upheaval_cost_paid": 24
+                },
+                "player:5": {
+                  "energy": 11,
+                  "models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_ratings": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    2,
+                    1,
+                    0,
+                    0,
+                    0,
+                    -1,
+                    0
+                  ],
+                  "ratings": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    2,
+                    1,
+                    0,
+                    0,
+                    0,
+                    -1,
+                    0
+                  ],
+                  "upheaval_cost_paid": 0
+                },
+                "player:6": {
+                  "energy": 17,
+                  "models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_ratings": [
+                    0,
+                    0,
+                    2,
+                    0,
+                    0,
+                    0,
+                    0,
+                    -1,
+                    1,
+                    0,
+                    -2
+                  ],
+                  "ratings": [
+                    0,
+                    0,
+                    2,
+                    0,
+                    0,
+                    0,
+                    0,
+                    -1,
+                    1,
+                    0,
+                    -2
+                  ],
+                  "upheaval_cost_paid": 0
+                },
+                "player:7": {
+                  "energy": 17,
+                  "models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_ratings": [
+                    0,
+                    -1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "ratings": [
+                    0,
+                    -1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "upheaval_cost_paid": 0
+                }
+              },
+              "turn": 8,
+              "units": [
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:0",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 0,
+                  "order_code": 2,
+                  "owner": "player:1",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:1",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 1,
+                  "order_code": 0,
+                  "owner": "player:2",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 9,
+                  "y": 3
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:2",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 2,
+                  "order_code": 0,
+                  "owner": "player:3",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 20,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:3",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 3,
+                  "order_code": 0,
+                  "owner": "player:4",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 5,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:4",
+                  "movement_spent_thirds": 6,
+                  "native_slot": 4,
+                  "order_code": 0,
+                  "owner": "player:5",
+                  "prototype": "scout-rover",
+                  "prototype_id": 320,
+                  "x": 7,
+                  "y": 19
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:5",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 5,
+                  "order_code": 0,
+                  "owner": "player:6",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 17,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:6",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 6,
+                  "order_code": 0,
+                  "owner": "player:7",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 22,
+                  "y": 60
+                },
+                {
+                  "damage": 0,
+                  "home_base": "base:player:1:19:67:0",
+                  "home_native_slot": 0,
+                  "id": "unit-slot:7",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 7,
+                  "order_code": 0,
+                  "owner": "player:1",
+                  "prototype": "formers",
+                  "prototype_id": 1,
+                  "x": 19,
+                  "y": 67
+                }
+              ]
+            }
+          },
+          {
+            "after_action": "year-2109",
+            "id": "year-2109",
+            "state": {
+              "bases": [
+                {
+                  "id": "base:player:1:19:67:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Gaia's Landing",
+                  "native_slot": 0,
+                  "owner": "player:1",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 1,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "id": "base:player:2:1:3:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "The Hive",
+                  "native_slot": 1,
+                  "owner": "player:2",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 13,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "id": "base:player:3:12:8:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "University Base",
+                  "native_slot": 2,
+                  "owner": "player:3",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 13,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "id": "base:player:4:37:53:0",
+                  "jobs": {
+                    "specialist_codes": [],
+                    "workers": 1
+                  },
+                  "name": "Morgan Industries",
+                  "native_slot": 3,
+                  "owner": "player:4",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 0,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 3,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "id": "base:player:5:32:20:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Sparta Command",
+                  "native_slot": 4,
+                  "owner": "player:5",
+                  "population": 1,
+                  "project": {
+                    "id": 320,
+                    "name": "scout-rover"
+                  },
+                  "resources": {
+                    "minerals": 12,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "id": "base:player:6:9:13:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "New Jerusalem",
+                  "native_slot": 5,
+                  "owner": "player:6",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 13,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "id": "base:player:7:14:60:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "U.N. Headquarters",
+                  "native_slot": 6,
+                  "owner": "player:7",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 13,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "morgan_capital_tile": {
+                "altitude": 3,
+                "base_present": true,
+                "contour": 64,
+                "region": 1,
+                "territory_owner_slot": 4,
+                "visibility_mask": 16,
+                "xy": [
+                  37,
+                  53
+                ]
+              },
+              "morgan_policy_trace": {
+                "capital": "base:player:4:37:53:0",
+                "events": [
+                  {
+                    "energy": 94,
+                    "kind": "policy-upkeep-entry",
+                    "models": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "owner": 4,
+                    "pending_models": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "pending_ratings": [
+                      1,
+                      0,
+                      -1,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "prerequisite_owned": false,
+                    "ratings": [
+                      1,
+                      0,
+                      -1,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "turn": 7,
+                    "upheaval_cost_paid": 0
+                  },
+                  {
+                    "energy": 94,
+                    "kind": "policy-upkeep-return",
+                    "models": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "owner": 4,
+                    "pending_models": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "pending_ratings": [
+                      1,
+                      0,
+                      -1,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "prerequisite_owned": false,
+                    "ratings": [
+                      1,
+                      0,
+                      -1,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "turn": 7,
+                    "upheaval_cost_paid": 0
+                  },
+                  {
+                    "energy": 95,
+                    "kind": "policy-selection-entry",
+                    "models": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "owner": 4,
+                    "pending_models": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "pending_ratings": [
+                      1,
+                      0,
+                      -1,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "prerequisite_owned": true,
+                    "ratings": [
+                      1,
+                      0,
+                      -1,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "turn": 7,
+                    "upheaval_cost_paid": 0
+                  },
+                  {
+                    "energy": 95,
+                    "kind": "policy-ratings-entry",
+                    "models": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "owner": 4,
+                    "pending_models": [
+                      0,
+                      1,
+                      0,
+                      0
+                    ],
+                    "pending_ratings": [
+                      1,
+                      0,
+                      -1,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "prerequisite_owned": true,
+                    "ratings": [
+                      1,
+                      0,
+                      -1,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "turn": 7,
+                    "upheaval_cost_paid": 0
+                  },
+                  {
+                    "energy": 95,
+                    "kind": "policy-ratings-return",
+                    "models": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "owner": 4,
+                    "pending_models": [
+                      0,
+                      1,
+                      0,
+                      0
+                    ],
+                    "pending_ratings": [
+                      3,
+                      0,
+                      -1,
+                      0,
+                      0,
+                      -5,
+                      0,
+                      -3,
+                      0,
+                      0,
+                      0
+                    ],
+                    "prerequisite_owned": true,
+                    "ratings": [
+                      1,
+                      0,
+                      -1,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "turn": 7,
+                    "upheaval_cost_paid": 0
+                  },
+                  {
+                    "cost": 24,
+                    "energy": 95,
+                    "kind": "expense-before",
+                    "models": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "owner": 4,
+                    "pending_models": [
+                      0,
+                      1,
+                      0,
+                      0
+                    ],
+                    "pending_ratings": [
+                      3,
+                      0,
+                      -1,
+                      0,
+                      0,
+                      -5,
+                      0,
+                      -3,
+                      0,
+                      0,
+                      0
+                    ],
+                    "prerequisite_owned": true,
+                    "ratings": [
+                      1,
+                      0,
+                      -1,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "turn": 7,
+                    "upheaval_cost_paid": 0
+                  },
+                  {
+                    "cost": 24,
+                    "energy": 71,
+                    "kind": "expense-debit",
+                    "models": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "owner": 4,
+                    "pending_models": [
+                      0,
+                      1,
+                      0,
+                      0
+                    ],
+                    "pending_ratings": [
+                      3,
+                      0,
+                      -1,
+                      0,
+                      0,
+                      -5,
+                      0,
+                      -3,
+                      0,
+                      0,
+                      0
+                    ],
+                    "prerequisite_owned": true,
+                    "ratings": [
+                      1,
+                      0,
+                      -1,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "turn": 7,
+                    "upheaval_cost_paid": 0
+                  },
+                  {
+                    "cost": 24,
+                    "energy": 71,
+                    "kind": "expense-ledger",
+                    "models": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "owner": 4,
+                    "pending_models": [
+                      0,
+                      1,
+                      0,
+                      0
+                    ],
+                    "pending_ratings": [
+                      3,
+                      0,
+                      -1,
+                      0,
+                      0,
+                      -5,
+                      0,
+                      -3,
+                      0,
+                      0,
+                      0
+                    ],
+                    "prerequisite_owned": true,
+                    "ratings": [
+                      1,
+                      0,
+                      -1,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "turn": 7,
+                    "upheaval_cost_paid": 24
+                  },
+                  {
+                    "energy": 71,
+                    "kind": "policy-selection-return",
+                    "models": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "owner": 4,
+                    "pending_models": [
+                      0,
+                      1,
+                      0,
+                      0
+                    ],
+                    "pending_ratings": [
+                      3,
+                      0,
+                      -1,
+                      0,
+                      0,
+                      -5,
+                      0,
+                      -3,
+                      0,
+                      0,
+                      0
+                    ],
+                    "prerequisite_owned": true,
+                    "ratings": [
+                      1,
+                      0,
+                      -1,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "turn": 7,
+                    "upheaval_cost_paid": 24
+                  },
+                  {
+                    "energy": 71,
+                    "kind": "policy-upkeep-entry",
+                    "models": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "owner": 4,
+                    "pending_models": [
+                      0,
+                      1,
+                      0,
+                      0
+                    ],
+                    "pending_ratings": [
+                      3,
+                      0,
+                      -1,
+                      0,
+                      0,
+                      -5,
+                      0,
+                      -3,
+                      0,
+                      0,
+                      0
+                    ],
+                    "prerequisite_owned": true,
+                    "ratings": [
+                      1,
+                      0,
+                      -1,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "turn": 8,
+                    "upheaval_cost_paid": 24
+                  },
+                  {
+                    "energy": 71,
+                    "kind": "policy-upkeep-return",
+                    "models": [
+                      0,
+                      1,
+                      0,
+                      0
+                    ],
+                    "owner": 4,
+                    "pending_models": [
+                      0,
+                      1,
+                      0,
+                      0
+                    ],
+                    "pending_ratings": [
+                      3,
+                      0,
+                      -1,
+                      0,
+                      0,
+                      -5,
+                      0,
+                      -3,
+                      0,
+                      0,
+                      0
+                    ],
+                    "prerequisite_owned": true,
+                    "ratings": [
+                      3,
+                      0,
+                      -1,
+                      0,
+                      0,
+                      -5,
+                      0,
+                      -3,
+                      0,
+                      0,
+                      0
+                    ],
+                    "turn": 8,
+                    "upheaval_cost_paid": 0
+                  },
+                  {
+                    "energy": 74,
+                    "kind": "policy-selection-entry",
+                    "models": [
+                      0,
+                      1,
+                      0,
+                      0
+                    ],
+                    "owner": 4,
+                    "pending_models": [
+                      0,
+                      1,
+                      0,
+                      0
+                    ],
+                    "pending_ratings": [
+                      3,
+                      0,
+                      -1,
+                      0,
+                      0,
+                      -5,
+                      0,
+                      -3,
+                      0,
+                      0,
+                      0
+                    ],
+                    "prerequisite_owned": true,
+                    "ratings": [
+                      3,
+                      0,
+                      -1,
+                      0,
+                      0,
+                      -5,
+                      0,
+                      -3,
+                      0,
+                      0,
+                      0
+                    ],
+                    "turn": 8,
+                    "upheaval_cost_paid": 0
+                  },
+                  {
+                    "energy": 74,
+                    "kind": "policy-selection-return",
+                    "models": [
+                      0,
+                      1,
+                      0,
+                      0
+                    ],
+                    "owner": 4,
+                    "pending_models": [
+                      0,
+                      1,
+                      0,
+                      0
+                    ],
+                    "pending_ratings": [
+                      3,
+                      0,
+                      -1,
+                      0,
+                      0,
+                      -5,
+                      0,
+                      -3,
+                      0,
+                      0,
+                      0
+                    ],
+                    "prerequisite_owned": true,
+                    "ratings": [
+                      3,
+                      0,
+                      -1,
+                      0,
+                      0,
+                      -5,
+                      0,
+                      -3,
+                      0,
+                      0,
+                      0
+                    ],
+                    "turn": 8,
+                    "upheaval_cost_paid": 0
+                  }
+                ],
+                "model": {
+                  "category": "Economics",
+                  "initial_name": "Simple",
+                  "model": 1,
+                  "prerequisite_id": 45,
+                  "prerequisite_name": "Industrial Economics",
+                  "selected_name": "Free Market"
+                },
+                "owner": "player:4"
+              },
+              "players": [
+                {
+                  "faction": "GAIANS",
+                  "id": "player:1",
+                  "is_human": true
+                },
+                {
+                  "faction": "HIVE",
+                  "id": "player:2",
+                  "is_human": false
+                },
+                {
+                  "faction": "UNIV",
+                  "id": "player:3",
+                  "is_human": false
+                },
+                {
+                  "faction": "MORGAN",
+                  "id": "player:4",
+                  "is_human": false
+                },
+                {
+                  "faction": "SPARTANS",
+                  "id": "player:5",
+                  "is_human": false
+                },
+                {
+                  "faction": "BELIEVE",
+                  "id": "player:6",
+                  "is_human": false
+                },
+                {
+                  "faction": "PEACE",
+                  "id": "player:7",
+                  "is_human": false
+                }
+              ],
+              "research": {
+                "player:1": {
+                  "accumulated": 5,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "target_id": 0
+                },
+                "player:2": {
+                  "accumulated": 6,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "target_id": 3
+                },
+                "player:3": {
+                  "accumulated": 4,
+                  "owned_tech_ids": [
+                    2,
+                    3,
+                    32
+                  ],
+                  "target_id": 0
+                },
+                "player:4": {
+                  "accumulated": 3,
+                  "owned_tech_ids": [
+                    1,
+                    45
+                  ],
+                  "target_id": 0
+                },
+                "player:5": {
+                  "accumulated": 7,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "target_id": 3
+                },
+                "player:6": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "target_id": -1
+                },
+                "player:7": {
+                  "accumulated": 7,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "target_id": 6
+                }
+              },
+              "social_engineering": {
+                "player:1": {
+                  "energy": 19,
+                  "models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_ratings": [
+                    0,
+                    2,
+                    0,
+                    0,
+                    -1,
+                    -1,
+                    0,
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "ratings": [
+                    0,
+                    2,
+                    0,
+                    0,
+                    -1,
+                    -1,
+                    0,
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "upheaval_cost_paid": 0
+                },
+                "player:2": {
+                  "energy": 11,
+                  "models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_ratings": [
+                    -2,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "ratings": [
+                    -2,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "upheaval_cost_paid": 0
+                },
+                "player:3": {
+                  "energy": 18,
+                  "models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_ratings": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    -2,
+                    0,
+                    2
+                  ],
+                  "ratings": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    -2,
+                    0,
+                    2
+                  ],
+                  "upheaval_cost_paid": 0
+                },
+                "player:4": {
+                  "energy": 74,
+                  "models": [
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  "pending_models": [
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  "pending_ratings": [
+                    3,
+                    0,
+                    -1,
+                    0,
+                    0,
+                    -5,
+                    0,
+                    -3,
+                    0,
+                    0,
+                    0
+                  ],
+                  "ratings": [
+                    3,
+                    0,
+                    -1,
+                    0,
+                    0,
+                    -5,
+                    0,
+                    -3,
+                    0,
+                    0,
+                    0
+                  ],
+                  "upheaval_cost_paid": 0
+                },
+                "player:5": {
+                  "energy": 11,
+                  "models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_ratings": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    2,
+                    1,
+                    0,
+                    0,
+                    0,
+                    -1,
+                    0
+                  ],
+                  "ratings": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    2,
+                    1,
+                    0,
+                    0,
+                    0,
+                    -1,
+                    0
+                  ],
+                  "upheaval_cost_paid": 0
+                },
+                "player:6": {
+                  "energy": 18,
+                  "models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_ratings": [
+                    0,
+                    0,
+                    2,
+                    0,
+                    0,
+                    0,
+                    0,
+                    -1,
+                    1,
+                    0,
+                    -2
+                  ],
+                  "ratings": [
+                    0,
+                    0,
+                    2,
+                    0,
+                    0,
+                    0,
+                    0,
+                    -1,
+                    1,
+                    0,
+                    -2
+                  ],
+                  "upheaval_cost_paid": 0
+                },
+                "player:7": {
+                  "energy": 18,
+                  "models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_models": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "pending_ratings": [
+                    0,
+                    -1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "ratings": [
+                    0,
+                    -1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "upheaval_cost_paid": 0
+                }
+              },
+              "turn": 9,
+              "units": [
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:0",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 0,
+                  "order_code": 2,
+                  "owner": "player:1",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:1",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 1,
+                  "order_code": 0,
+                  "owner": "player:2",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 10,
+                  "y": 2
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:2",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 2,
+                  "order_code": 0,
+                  "owner": "player:3",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 21,
+                  "y": 7
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:3",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 3,
+                  "order_code": 0,
+                  "owner": "player:4",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 6,
+                  "y": 52
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:4",
+                  "movement_spent_thirds": 6,
+                  "native_slot": 4,
+                  "order_code": 0,
+                  "owner": "player:5",
+                  "prototype": "scout-rover",
+                  "prototype_id": 320,
+                  "x": 9,
+                  "y": 19
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:5",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 5,
+                  "order_code": 0,
+                  "owner": "player:6",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 18,
+                  "y": 12
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:6",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 6,
+                  "order_code": 0,
+                  "owner": "player:7",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 23,
+                  "y": 59
+                },
+                {
+                  "damage": 0,
+                  "home_base": "base:player:1:19:67:0",
+                  "home_native_slot": 0,
+                  "id": "unit-slot:7",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 7,
+                  "order_code": 2,
+                  "owner": "player:1",
+                  "prototype": "formers",
+                  "prototype_id": 1,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "home_base": "base:player:4:37:53:0",
+                  "home_native_slot": 3,
+                  "id": "unit-slot:8",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 8,
+                  "order_code": 2,
+                  "owner": "player:4",
+                  "prototype": "synthmetal-sentinels",
+                  "prototype_id": 256,
+                  "x": 37,
+                  "y": 53
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "a164352ec647e74850b3655edd1cb8b88a4fbcbb6e7c9512afa1cfc5dbe95a7c",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "game.state_trace.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "map_sha256": "b561f828c7bb1108cb02732d2e9ffcfcc9e920f93e48356dcca7ec85e37c7628",
+    "name": "smacx-original-ui",
+    "observation": "Original Morgan policy selection, treasury debit and next faction upkeep activation.",
+    "profile": "ai-morgan-free-market-v1"
+  },
+  "repeat": 2,
+  "suite_sha256": "974db98b632666853ef83829a54c192508e128023199ab0421b5c117237c2806",
+  "version": 1
+}

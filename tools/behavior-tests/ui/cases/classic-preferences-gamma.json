@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "Classic original Preferences tabs, audio controls and Gamma cancellation",
+  "cases": [
+    {
+      "id": "classic-preferences-tabs-and-gamma-cancel",
+      "algorithm": "ui.classic_preferences_gamma.v1",
+      "input": {
+        "landing_prefix": "classic-gaian-planetfall-first-base-and-tour-close",
+        "viewport": [1024, 768],
+        "actions": [
+          {"id": "basic", "key": "ctrl+p"},
+          {"id": "advanced", "control": "ADV. PREFERENCES", "click": [302, 190]},
+          {"id": "automation", "control": "AUTOMATION PREFERENCES", "click": [304, 235]},
+          {"id": "audio-visual", "control": "AUDIO/VISUAL PREFERENCES", "click": [305, 258]},
+          {"id": "gamma-open", "control": "GAMMA CORRECTION", "click": [300, 324]},
+          {"id": "gamma-change", "control": "right-arrow", "click": [617, 419]},
+          {"id": "gamma-cancel", "control": "CANCEL", "click": [571, 444]},
+          {"id": "gamma-reopen", "control": "GAMMA CORRECTION", "click": [300, 324]},
+          {"id": "gamma-recancel", "control": "CANCEL", "click": [571, 444]},
+          {"id": "prefs-cancel", "control": "CANCEL", "click": [302, 520]}
+        ]
+      }
+    }
+  ]
+}
