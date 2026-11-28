@@ -1105,6 +1105,17 @@ native camera and all-player world stay fixed.
 [Grid locations contract](ui/map-grid-locations.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-map-grid-locations.json)
 
+The original Pirates coastal trace has six all-player checkpoints and 50
+native events. A Sea Escape Pod founds a second sea base at `(37,75)`. The
+starting Unity Gunship makes four recorded shelf-water moves. The original
+Pirates AI naturally selects Transport Foil. A separate declared mineral
+increase enables an early build at `(2,76)`. The new Foil spends movement and
+changes orders while remaining at its home base. The affected water route is
+outside Gaian visibility. A longer natural run diverged and is recorded as
+limited evidence in the contract.
+[Pirates naval contract](state_trace/ai-pirate-naval-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-pirate-naval.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
