@@ -390,6 +390,15 @@ order and occlusion remain open.
 [Preferences native widget tree contract](ui/preferences-widget-tree.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-preferences-widget-tree.json)
 
+The Base Operations location trace covers four checkpoints and 21 painted
+rectangles per open report. These include the panes, tabs, footer buttons,
+production row, city and project labels, and two icons. A row click changes
+the original selection code from −1 to 1024 and brightens the row outline
+at fixed bounds. Escape closes the report. The observed world state for all
+seven factions agrees before and after the report in both original runs.
+[Base Operations location contract](state_trace/base-operations-locations.md) ·
+[Original spatial observations](state_trace/observations/smacx-gog-2.0-base-operations-locations.json)
+
 The Save and Load location trace measures 90 painted element rectangles
 across five checkpoints in two independent original runs. It includes the
 file selector shell, visible file rows and selection, filename field,
