@@ -95,7 +95,8 @@ jobs:
           test_classic_map_preferences test_classic_hq_reports
           test_ai_pirate_sea_founding_reference test_classic_workshop_laser
           test_classic_preferences_gamma test_classic_tutorial_preference
-          test_ai_morgan_free_market_reference test_classic_base_operations -v
+          test_ai_morgan_free_market_reference test_classic_base_operations
+          test_classic_base_locator_preference -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v

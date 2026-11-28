@@ -1284,6 +1284,15 @@ Leaving the city restores its selected report state at MY2101.
 [Classic Base Operations contract](ui/classic-base-operations.md) ·
 [Original observations](ui/observations/smac-gog-classic-base-operations.json)
 
+The classic Base Locator preference trace has 16 checkpoints. It pans
+from the measured initial capital label, opens Gaia's Landing through
+Locate Base and restores the original label position on city exit. The
+same visible outcome occurs after confirming and reopening the original
+`Zoom-to-base doesn't recenter map` checkbox. Both measured routes use
+the same within-run minimap target. Other Zoom entry points remain open.
+[Classic Locator preference contract](ui/classic-base-locator-preference.md) ·
+[Original observations](ui/observations/smac-gog-classic-base-locator-preference.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
