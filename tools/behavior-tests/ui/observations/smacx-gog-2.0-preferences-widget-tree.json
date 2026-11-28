@@ -1,0 +1,3915 @@
+{
+  "captured_at": "2026-11-28T14:42:02.785032+00:00",
+  "observations": [
+    {
+      "case_sha256": "ef1f6213f8b60290ffd561011debee2e7bf699ed886851a8d4226779702e01b1",
+      "id": "original-audio-visual-preferences-native-widget-tree",
+      "output": {
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "action": "initial",
+            "modal_state": 0,
+            "painted_button_bounds": {},
+            "widgets": [
+              {
+                "child_count": 26,
+                "id": "preferences",
+                "kind": "preferences-window",
+                "local_bounds": [
+                  162,
+                  150,
+                  940,
+                  540
+                ],
+                "local_visible": false,
+                "parent": null,
+                "registry_index": null,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  162,
+                  150,
+                  940,
+                  540
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "basic-checkbox-list",
+                "kind": "checkbox-list",
+                "local_bounds": [
+                  256,
+                  10,
+                  713,
+                  386
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 0,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  160,
+                  875,
+                  536
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "ok",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  337,
+                  247,
+                  357
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 1,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  195,
+                  487,
+                  409,
+                  507
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "cancel",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  360,
+                  247,
+                  380
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 2,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  195,
+                  510,
+                  409,
+                  530
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "restore-defaults",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  314,
+                  247,
+                  334
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 3,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  195,
+                  464,
+                  409,
+                  484
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "more",
+                "kind": "flat-button",
+                "local_bounds": [
+                  256,
+                  360,
+                  470,
+                  380
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 4,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  510,
+                  632,
+                  530
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "music-toggle",
+                "kind": "flat-button",
+                "local_bounds": [
+                  259,
+                  356,
+                  379,
+                  376
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 5,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  421,
+                  506,
+                  541,
+                  526
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "sfx-toggle",
+                "kind": "flat-button",
+                "local_bounds": [
+                  259,
+                  334,
+                  379,
+                  354
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 6,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  421,
+                  484,
+                  541,
+                  504
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "voice-toggle",
+                "kind": "flat-button",
+                "local_bounds": [
+                  259,
+                  312,
+                  379,
+                  332
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 7,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  421,
+                  462,
+                  541,
+                  482
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "main-toggle",
+                "kind": "flat-button",
+                "local_bounds": [
+                  259,
+                  290,
+                  379,
+                  310
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 8,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  421,
+                  440,
+                  541,
+                  460
+                ]
+              },
+              {
+                "child_count": 2,
+                "id": "music-slider",
+                "kind": "volume-scroll",
+                "local_bounds": [
+                  382,
+                  354,
+                  710,
+                  374
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 9,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  544,
+                  504,
+                  872,
+                  524
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "music-slider-right",
+                "kind": "flat-button",
+                "local_bounds": [
+                  308,
+                  0,
+                  328,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "music-slider",
+                "registry_index": 0,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  852,
+                  504,
+                  872,
+                  524
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "music-slider-left",
+                "kind": "flat-button",
+                "local_bounds": [
+                  0,
+                  0,
+                  20,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "music-slider",
+                "registry_index": 1,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  544,
+                  504,
+                  564,
+                  524
+                ]
+              },
+              {
+                "child_count": 2,
+                "id": "sfx-slider",
+                "kind": "volume-scroll",
+                "local_bounds": [
+                  382,
+                  332,
+                  710,
+                  352
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 10,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  544,
+                  482,
+                  872,
+                  502
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "sfx-slider-right",
+                "kind": "flat-button",
+                "local_bounds": [
+                  308,
+                  0,
+                  328,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "sfx-slider",
+                "registry_index": 0,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  852,
+                  482,
+                  872,
+                  502
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "sfx-slider-left",
+                "kind": "flat-button",
+                "local_bounds": [
+                  0,
+                  0,
+                  20,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "sfx-slider",
+                "registry_index": 1,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  544,
+                  482,
+                  564,
+                  502
+                ]
+              },
+              {
+                "child_count": 2,
+                "id": "voice-slider",
+                "kind": "volume-scroll",
+                "local_bounds": [
+                  382,
+                  310,
+                  710,
+                  330
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 11,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  544,
+                  460,
+                  872,
+                  480
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "voice-slider-right",
+                "kind": "flat-button",
+                "local_bounds": [
+                  308,
+                  0,
+                  328,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "voice-slider",
+                "registry_index": 0,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  852,
+                  460,
+                  872,
+                  480
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "voice-slider-left",
+                "kind": "flat-button",
+                "local_bounds": [
+                  0,
+                  0,
+                  20,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "voice-slider",
+                "registry_index": 1,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  544,
+                  460,
+                  564,
+                  480
+                ]
+              },
+              {
+                "child_count": 2,
+                "id": "main-slider",
+                "kind": "volume-scroll",
+                "local_bounds": [
+                  382,
+                  288,
+                  710,
+                  308
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 12,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  544,
+                  438,
+                  872,
+                  458
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "main-slider-right",
+                "kind": "flat-button",
+                "local_bounds": [
+                  308,
+                  0,
+                  328,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "main-slider",
+                "registry_index": 0,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  852,
+                  438,
+                  872,
+                  458
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "main-slider-left",
+                "kind": "flat-button",
+                "local_bounds": [
+                  0,
+                  0,
+                  20,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "main-slider",
+                "registry_index": 1,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  544,
+                  438,
+                  564,
+                  458
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "map-checkbox-list",
+                "kind": "checkbox-list",
+                "local_bounds": [
+                  256,
+                  10,
+                  713,
+                  386
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 13,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  160,
+                  875,
+                  536
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "warning-continuation-checkbox-list",
+                "kind": "checkbox-list",
+                "local_bounds": [
+                  256,
+                  10,
+                  713,
+                  291
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 14,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  160,
+                  875,
+                  441
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "warning-checkbox-list",
+                "kind": "checkbox-list",
+                "local_bounds": [
+                  256,
+                  10,
+                  713,
+                  331
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 15,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  160,
+                  875,
+                  481
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "audio-visual-checkbox-list",
+                "kind": "checkbox-list",
+                "local_bounds": [
+                  256,
+                  10,
+                  713,
+                  291
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 16,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  160,
+                  875,
+                  441
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "automation-checkbox-list",
+                "kind": "checkbox-list",
+                "local_bounds": [
+                  256,
+                  10,
+                  713,
+                  386
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 17,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  160,
+                  875,
+                  536
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "advanced-checkbox-list",
+                "kind": "checkbox-list",
+                "local_bounds": [
+                  256,
+                  10,
+                  713,
+                  386
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 18,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  160,
+                  875,
+                  536
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "gamma-correction",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  164,
+                  247,
+                  184
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 19,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  195,
+                  314,
+                  409,
+                  334
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "map-tab",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  120,
+                  247,
+                  140
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 20,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  195,
+                  270,
+                  409,
+                  290
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "audio-visual-tab",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  98,
+                  247,
+                  118
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 21,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  195,
+                  248,
+                  409,
+                  268
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "automation-tab",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  76,
+                  247,
+                  96
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 22,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  195,
+                  226,
+                  409,
+                  246
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "warning-tab",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  54,
+                  247,
+                  74
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 23,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  195,
+                  204,
+                  409,
+                  224
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "advanced-tab",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  32,
+                  247,
+                  52
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 24,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  195,
+                  182,
+                  409,
+                  202
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "basic-tab",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  10,
+                  247,
+                  30
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 25,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  195,
+                  160,
+                  409,
+                  180
+                ]
+              }
+            ]
+          },
+          {
+            "action": "open",
+            "modal_state": 1,
+            "painted_button_bounds": {
+              "advanced-tab": [
+                195,
+                182,
+                409,
+                202
+              ],
+              "audio-visual-tab": [
+                195,
+                248,
+                409,
+                268
+              ],
+              "automation-tab": [
+                195,
+                226,
+                409,
+                246
+              ],
+              "basic-tab": [
+                195,
+                160,
+                409,
+                180
+              ],
+              "cancel": [
+                195,
+                510,
+                409,
+                530
+              ],
+              "gamma-correction": [
+                195,
+                314,
+                409,
+                334
+              ],
+              "main-toggle": [
+                421,
+                440,
+                541,
+                460
+              ],
+              "map-tab": [
+                195,
+                270,
+                409,
+                290
+              ],
+              "music-toggle": [
+                421,
+                506,
+                541,
+                526
+              ],
+              "ok": [
+                195,
+                487,
+                409,
+                507
+              ],
+              "restore-defaults": [
+                195,
+                464,
+                409,
+                484
+              ],
+              "sfx-toggle": [
+                421,
+                484,
+                541,
+                504
+              ],
+              "voice-toggle": [
+                421,
+                462,
+                541,
+                482
+              ],
+              "warning-tab": [
+                195,
+                204,
+                409,
+                224
+              ]
+            },
+            "widgets": [
+              {
+                "child_count": 26,
+                "id": "preferences",
+                "kind": "preferences-window",
+                "local_bounds": [
+                  162,
+                  150,
+                  940,
+                  540
+                ],
+                "local_visible": true,
+                "parent": null,
+                "registry_index": null,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  162,
+                  150,
+                  940,
+                  540
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "music-toggle",
+                "kind": "flat-button",
+                "local_bounds": [
+                  259,
+                  356,
+                  379,
+                  376
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 0,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  421,
+                  506,
+                  541,
+                  526
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "sfx-toggle",
+                "kind": "flat-button",
+                "local_bounds": [
+                  259,
+                  334,
+                  379,
+                  354
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 1,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  421,
+                  484,
+                  541,
+                  504
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "voice-toggle",
+                "kind": "flat-button",
+                "local_bounds": [
+                  259,
+                  312,
+                  379,
+                  332
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 2,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  421,
+                  462,
+                  541,
+                  482
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "main-toggle",
+                "kind": "flat-button",
+                "local_bounds": [
+                  259,
+                  290,
+                  379,
+                  310
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 3,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  421,
+                  440,
+                  541,
+                  460
+                ]
+              },
+              {
+                "child_count": 2,
+                "id": "music-slider",
+                "kind": "volume-scroll",
+                "local_bounds": [
+                  382,
+                  354,
+                  710,
+                  374
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 4,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  544,
+                  504,
+                  872,
+                  524
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "music-slider-right",
+                "kind": "flat-button",
+                "local_bounds": [
+                  308,
+                  0,
+                  328,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "music-slider",
+                "registry_index": 0,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  852,
+                  504,
+                  872,
+                  524
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "music-slider-left",
+                "kind": "flat-button",
+                "local_bounds": [
+                  0,
+                  0,
+                  20,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "music-slider",
+                "registry_index": 1,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  544,
+                  504,
+                  564,
+                  524
+                ]
+              },
+              {
+                "child_count": 2,
+                "id": "sfx-slider",
+                "kind": "volume-scroll",
+                "local_bounds": [
+                  382,
+                  332,
+                  710,
+                  352
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 5,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  544,
+                  482,
+                  872,
+                  502
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "sfx-slider-right",
+                "kind": "flat-button",
+                "local_bounds": [
+                  308,
+                  0,
+                  328,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "sfx-slider",
+                "registry_index": 0,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  852,
+                  482,
+                  872,
+                  502
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "sfx-slider-left",
+                "kind": "flat-button",
+                "local_bounds": [
+                  0,
+                  0,
+                  20,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "sfx-slider",
+                "registry_index": 1,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  544,
+                  482,
+                  564,
+                  502
+                ]
+              },
+              {
+                "child_count": 2,
+                "id": "voice-slider",
+                "kind": "volume-scroll",
+                "local_bounds": [
+                  382,
+                  310,
+                  710,
+                  330
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 6,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  544,
+                  460,
+                  872,
+                  480
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "voice-slider-right",
+                "kind": "flat-button",
+                "local_bounds": [
+                  308,
+                  0,
+                  328,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "voice-slider",
+                "registry_index": 0,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  852,
+                  460,
+                  872,
+                  480
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "voice-slider-left",
+                "kind": "flat-button",
+                "local_bounds": [
+                  0,
+                  0,
+                  20,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "voice-slider",
+                "registry_index": 1,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  544,
+                  460,
+                  564,
+                  480
+                ]
+              },
+              {
+                "child_count": 2,
+                "id": "main-slider",
+                "kind": "volume-scroll",
+                "local_bounds": [
+                  382,
+                  288,
+                  710,
+                  308
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 7,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  544,
+                  438,
+                  872,
+                  458
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "main-slider-right",
+                "kind": "flat-button",
+                "local_bounds": [
+                  308,
+                  0,
+                  328,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "main-slider",
+                "registry_index": 0,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  852,
+                  438,
+                  872,
+                  458
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "main-slider-left",
+                "kind": "flat-button",
+                "local_bounds": [
+                  0,
+                  0,
+                  20,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "main-slider",
+                "registry_index": 1,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  544,
+                  438,
+                  564,
+                  458
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "audio-visual-checkbox-list",
+                "kind": "checkbox-list",
+                "local_bounds": [
+                  256,
+                  10,
+                  713,
+                  291
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 8,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  418,
+                  160,
+                  875,
+                  441
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "basic-checkbox-list",
+                "kind": "checkbox-list",
+                "local_bounds": [
+                  256,
+                  10,
+                  713,
+                  386
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 9,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  160,
+                  875,
+                  536
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "ok",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  337,
+                  247,
+                  357
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 10,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  195,
+                  487,
+                  409,
+                  507
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "cancel",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  360,
+                  247,
+                  380
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 11,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  195,
+                  510,
+                  409,
+                  530
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "restore-defaults",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  314,
+                  247,
+                  334
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 12,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  195,
+                  464,
+                  409,
+                  484
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "more",
+                "kind": "flat-button",
+                "local_bounds": [
+                  256,
+                  360,
+                  470,
+                  380
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 13,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  510,
+                  632,
+                  530
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "map-checkbox-list",
+                "kind": "checkbox-list",
+                "local_bounds": [
+                  256,
+                  10,
+                  713,
+                  386
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 14,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  160,
+                  875,
+                  536
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "warning-continuation-checkbox-list",
+                "kind": "checkbox-list",
+                "local_bounds": [
+                  256,
+                  10,
+                  713,
+                  291
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 15,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  160,
+                  875,
+                  441
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "warning-checkbox-list",
+                "kind": "checkbox-list",
+                "local_bounds": [
+                  256,
+                  10,
+                  713,
+                  331
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 16,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  160,
+                  875,
+                  481
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "automation-checkbox-list",
+                "kind": "checkbox-list",
+                "local_bounds": [
+                  256,
+                  10,
+                  713,
+                  386
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 17,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  160,
+                  875,
+                  536
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "advanced-checkbox-list",
+                "kind": "checkbox-list",
+                "local_bounds": [
+                  256,
+                  10,
+                  713,
+                  386
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 18,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  160,
+                  875,
+                  536
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "gamma-correction",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  164,
+                  247,
+                  184
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 19,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  195,
+                  314,
+                  409,
+                  334
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "map-tab",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  120,
+                  247,
+                  140
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 20,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  195,
+                  270,
+                  409,
+                  290
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "audio-visual-tab",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  98,
+                  247,
+                  118
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 21,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  195,
+                  248,
+                  409,
+                  268
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "automation-tab",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  76,
+                  247,
+                  96
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 22,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  195,
+                  226,
+                  409,
+                  246
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "warning-tab",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  54,
+                  247,
+                  74
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 23,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  195,
+                  204,
+                  409,
+                  224
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "advanced-tab",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  32,
+                  247,
+                  52
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 24,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  195,
+                  182,
+                  409,
+                  202
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "basic-tab",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  10,
+                  247,
+                  30
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 25,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  195,
+                  160,
+                  409,
+                  180
+                ]
+              }
+            ]
+          },
+          {
+            "action": "close",
+            "modal_state": 0,
+            "painted_button_bounds": {},
+            "widgets": [
+              {
+                "child_count": 26,
+                "id": "preferences",
+                "kind": "preferences-window",
+                "local_bounds": [
+                  162,
+                  150,
+                  940,
+                  540
+                ],
+                "local_visible": false,
+                "parent": null,
+                "registry_index": null,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  162,
+                  150,
+                  940,
+                  540
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "music-toggle",
+                "kind": "flat-button",
+                "local_bounds": [
+                  259,
+                  356,
+                  379,
+                  376
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 0,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  421,
+                  506,
+                  541,
+                  526
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "sfx-toggle",
+                "kind": "flat-button",
+                "local_bounds": [
+                  259,
+                  334,
+                  379,
+                  354
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 1,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  421,
+                  484,
+                  541,
+                  504
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "voice-toggle",
+                "kind": "flat-button",
+                "local_bounds": [
+                  259,
+                  312,
+                  379,
+                  332
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 2,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  421,
+                  462,
+                  541,
+                  482
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "main-toggle",
+                "kind": "flat-button",
+                "local_bounds": [
+                  259,
+                  290,
+                  379,
+                  310
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 3,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  421,
+                  440,
+                  541,
+                  460
+                ]
+              },
+              {
+                "child_count": 2,
+                "id": "music-slider",
+                "kind": "volume-scroll",
+                "local_bounds": [
+                  382,
+                  354,
+                  710,
+                  374
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 4,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  544,
+                  504,
+                  872,
+                  524
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "music-slider-right",
+                "kind": "flat-button",
+                "local_bounds": [
+                  308,
+                  0,
+                  328,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "music-slider",
+                "registry_index": 0,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  852,
+                  504,
+                  872,
+                  524
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "music-slider-left",
+                "kind": "flat-button",
+                "local_bounds": [
+                  0,
+                  0,
+                  20,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "music-slider",
+                "registry_index": 1,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  544,
+                  504,
+                  564,
+                  524
+                ]
+              },
+              {
+                "child_count": 2,
+                "id": "sfx-slider",
+                "kind": "volume-scroll",
+                "local_bounds": [
+                  382,
+                  332,
+                  710,
+                  352
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 5,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  544,
+                  482,
+                  872,
+                  502
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "sfx-slider-right",
+                "kind": "flat-button",
+                "local_bounds": [
+                  308,
+                  0,
+                  328,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "sfx-slider",
+                "registry_index": 0,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  852,
+                  482,
+                  872,
+                  502
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "sfx-slider-left",
+                "kind": "flat-button",
+                "local_bounds": [
+                  0,
+                  0,
+                  20,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "sfx-slider",
+                "registry_index": 1,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  544,
+                  482,
+                  564,
+                  502
+                ]
+              },
+              {
+                "child_count": 2,
+                "id": "voice-slider",
+                "kind": "volume-scroll",
+                "local_bounds": [
+                  382,
+                  310,
+                  710,
+                  330
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 6,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  544,
+                  460,
+                  872,
+                  480
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "voice-slider-right",
+                "kind": "flat-button",
+                "local_bounds": [
+                  308,
+                  0,
+                  328,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "voice-slider",
+                "registry_index": 0,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  852,
+                  460,
+                  872,
+                  480
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "voice-slider-left",
+                "kind": "flat-button",
+                "local_bounds": [
+                  0,
+                  0,
+                  20,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "voice-slider",
+                "registry_index": 1,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  544,
+                  460,
+                  564,
+                  480
+                ]
+              },
+              {
+                "child_count": 2,
+                "id": "main-slider",
+                "kind": "volume-scroll",
+                "local_bounds": [
+                  382,
+                  288,
+                  710,
+                  308
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 7,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  544,
+                  438,
+                  872,
+                  458
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "main-slider-right",
+                "kind": "flat-button",
+                "local_bounds": [
+                  308,
+                  0,
+                  328,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "main-slider",
+                "registry_index": 0,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  852,
+                  438,
+                  872,
+                  458
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "main-slider-left",
+                "kind": "flat-button",
+                "local_bounds": [
+                  0,
+                  0,
+                  20,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "main-slider",
+                "registry_index": 1,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  544,
+                  438,
+                  564,
+                  458
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "audio-visual-checkbox-list",
+                "kind": "checkbox-list",
+                "local_bounds": [
+                  256,
+                  10,
+                  713,
+                  291
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 8,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  160,
+                  875,
+                  441
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "basic-checkbox-list",
+                "kind": "checkbox-list",
+                "local_bounds": [
+                  256,
+                  10,
+                  713,
+                  386
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 9,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  160,
+                  875,
+                  536
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "ok",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  337,
+                  247,
+                  357
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 10,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  195,
+                  487,
+                  409,
+                  507
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "cancel",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  360,
+                  247,
+                  380
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 11,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  195,
+                  510,
+                  409,
+                  530
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "restore-defaults",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  314,
+                  247,
+                  334
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 12,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  195,
+                  464,
+                  409,
+                  484
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "more",
+                "kind": "flat-button",
+                "local_bounds": [
+                  256,
+                  360,
+                  470,
+                  380
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 13,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  510,
+                  632,
+                  530
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "map-checkbox-list",
+                "kind": "checkbox-list",
+                "local_bounds": [
+                  256,
+                  10,
+                  713,
+                  386
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 14,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  160,
+                  875,
+                  536
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "warning-continuation-checkbox-list",
+                "kind": "checkbox-list",
+                "local_bounds": [
+                  256,
+                  10,
+                  713,
+                  291
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 15,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  160,
+                  875,
+                  441
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "warning-checkbox-list",
+                "kind": "checkbox-list",
+                "local_bounds": [
+                  256,
+                  10,
+                  713,
+                  331
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 16,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  160,
+                  875,
+                  481
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "automation-checkbox-list",
+                "kind": "checkbox-list",
+                "local_bounds": [
+                  256,
+                  10,
+                  713,
+                  386
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 17,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  160,
+                  875,
+                  536
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "advanced-checkbox-list",
+                "kind": "checkbox-list",
+                "local_bounds": [
+                  256,
+                  10,
+                  713,
+                  386
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 18,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  160,
+                  875,
+                  536
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "gamma-correction",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  164,
+                  247,
+                  184
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 19,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  195,
+                  314,
+                  409,
+                  334
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "map-tab",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  120,
+                  247,
+                  140
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 20,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  195,
+                  270,
+                  409,
+                  290
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "audio-visual-tab",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  98,
+                  247,
+                  118
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 21,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  195,
+                  248,
+                  409,
+                  268
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "automation-tab",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  76,
+                  247,
+                  96
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 22,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  195,
+                  226,
+                  409,
+                  246
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "warning-tab",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  54,
+                  247,
+                  74
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 23,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  195,
+                  204,
+                  409,
+                  224
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "advanced-tab",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  32,
+                  247,
+                  52
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 24,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  195,
+                  182,
+                  409,
+                  202
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "basic-tab",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  10,
+                  247,
+                  30
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 25,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  195,
+                  160,
+                  409,
+                  180
+                ]
+              }
+            ]
+          },
+          {
+            "action": "reopen",
+            "modal_state": 1,
+            "painted_button_bounds": {
+              "advanced-tab": [
+                195,
+                182,
+                409,
+                202
+              ],
+              "audio-visual-tab": [
+                195,
+                248,
+                409,
+                268
+              ],
+              "automation-tab": [
+                195,
+                226,
+                409,
+                246
+              ],
+              "basic-tab": [
+                195,
+                160,
+                409,
+                180
+              ],
+              "cancel": [
+                195,
+                510,
+                409,
+                530
+              ],
+              "gamma-correction": [
+                195,
+                314,
+                409,
+                334
+              ],
+              "main-toggle": [
+                421,
+                440,
+                541,
+                460
+              ],
+              "map-tab": [
+                195,
+                270,
+                409,
+                290
+              ],
+              "music-toggle": [
+                421,
+                506,
+                541,
+                526
+              ],
+              "ok": [
+                195,
+                487,
+                409,
+                507
+              ],
+              "restore-defaults": [
+                195,
+                464,
+                409,
+                484
+              ],
+              "sfx-toggle": [
+                421,
+                484,
+                541,
+                504
+              ],
+              "voice-toggle": [
+                421,
+                462,
+                541,
+                482
+              ],
+              "warning-tab": [
+                195,
+                204,
+                409,
+                224
+              ]
+            },
+            "widgets": [
+              {
+                "child_count": 26,
+                "id": "preferences",
+                "kind": "preferences-window",
+                "local_bounds": [
+                  162,
+                  150,
+                  940,
+                  540
+                ],
+                "local_visible": true,
+                "parent": null,
+                "registry_index": null,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  162,
+                  150,
+                  940,
+                  540
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "music-toggle",
+                "kind": "flat-button",
+                "local_bounds": [
+                  259,
+                  356,
+                  379,
+                  376
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 0,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  421,
+                  506,
+                  541,
+                  526
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "sfx-toggle",
+                "kind": "flat-button",
+                "local_bounds": [
+                  259,
+                  334,
+                  379,
+                  354
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 1,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  421,
+                  484,
+                  541,
+                  504
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "voice-toggle",
+                "kind": "flat-button",
+                "local_bounds": [
+                  259,
+                  312,
+                  379,
+                  332
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 2,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  421,
+                  462,
+                  541,
+                  482
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "main-toggle",
+                "kind": "flat-button",
+                "local_bounds": [
+                  259,
+                  290,
+                  379,
+                  310
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 3,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  421,
+                  440,
+                  541,
+                  460
+                ]
+              },
+              {
+                "child_count": 2,
+                "id": "music-slider",
+                "kind": "volume-scroll",
+                "local_bounds": [
+                  382,
+                  354,
+                  710,
+                  374
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 4,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  544,
+                  504,
+                  872,
+                  524
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "music-slider-right",
+                "kind": "flat-button",
+                "local_bounds": [
+                  308,
+                  0,
+                  328,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "music-slider",
+                "registry_index": 0,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  852,
+                  504,
+                  872,
+                  524
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "music-slider-left",
+                "kind": "flat-button",
+                "local_bounds": [
+                  0,
+                  0,
+                  20,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "music-slider",
+                "registry_index": 1,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  544,
+                  504,
+                  564,
+                  524
+                ]
+              },
+              {
+                "child_count": 2,
+                "id": "sfx-slider",
+                "kind": "volume-scroll",
+                "local_bounds": [
+                  382,
+                  332,
+                  710,
+                  352
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 5,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  544,
+                  482,
+                  872,
+                  502
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "sfx-slider-right",
+                "kind": "flat-button",
+                "local_bounds": [
+                  308,
+                  0,
+                  328,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "sfx-slider",
+                "registry_index": 0,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  852,
+                  482,
+                  872,
+                  502
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "sfx-slider-left",
+                "kind": "flat-button",
+                "local_bounds": [
+                  0,
+                  0,
+                  20,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "sfx-slider",
+                "registry_index": 1,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  544,
+                  482,
+                  564,
+                  502
+                ]
+              },
+              {
+                "child_count": 2,
+                "id": "voice-slider",
+                "kind": "volume-scroll",
+                "local_bounds": [
+                  382,
+                  310,
+                  710,
+                  330
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 6,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  544,
+                  460,
+                  872,
+                  480
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "voice-slider-right",
+                "kind": "flat-button",
+                "local_bounds": [
+                  308,
+                  0,
+                  328,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "voice-slider",
+                "registry_index": 0,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  852,
+                  460,
+                  872,
+                  480
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "voice-slider-left",
+                "kind": "flat-button",
+                "local_bounds": [
+                  0,
+                  0,
+                  20,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "voice-slider",
+                "registry_index": 1,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  544,
+                  460,
+                  564,
+                  480
+                ]
+              },
+              {
+                "child_count": 2,
+                "id": "main-slider",
+                "kind": "volume-scroll",
+                "local_bounds": [
+                  382,
+                  288,
+                  710,
+                  308
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 7,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  544,
+                  438,
+                  872,
+                  458
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "main-slider-right",
+                "kind": "flat-button",
+                "local_bounds": [
+                  308,
+                  0,
+                  328,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "main-slider",
+                "registry_index": 0,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  852,
+                  438,
+                  872,
+                  458
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "main-slider-left",
+                "kind": "flat-button",
+                "local_bounds": [
+                  0,
+                  0,
+                  20,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "main-slider",
+                "registry_index": 1,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  544,
+                  438,
+                  564,
+                  458
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "audio-visual-checkbox-list",
+                "kind": "checkbox-list",
+                "local_bounds": [
+                  256,
+                  10,
+                  713,
+                  291
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 8,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  418,
+                  160,
+                  875,
+                  441
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "basic-checkbox-list",
+                "kind": "checkbox-list",
+                "local_bounds": [
+                  256,
+                  10,
+                  713,
+                  386
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 9,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  160,
+                  875,
+                  536
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "ok",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  337,
+                  247,
+                  357
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 10,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  195,
+                  487,
+                  409,
+                  507
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "cancel",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  360,
+                  247,
+                  380
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 11,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  195,
+                  510,
+                  409,
+                  530
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "restore-defaults",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  314,
+                  247,
+                  334
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 12,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  195,
+                  464,
+                  409,
+                  484
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "more",
+                "kind": "flat-button",
+                "local_bounds": [
+                  256,
+                  360,
+                  470,
+                  380
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 13,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  510,
+                  632,
+                  530
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "map-checkbox-list",
+                "kind": "checkbox-list",
+                "local_bounds": [
+                  256,
+                  10,
+                  713,
+                  386
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 14,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  160,
+                  875,
+                  536
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "warning-continuation-checkbox-list",
+                "kind": "checkbox-list",
+                "local_bounds": [
+                  256,
+                  10,
+                  713,
+                  291
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 15,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  160,
+                  875,
+                  441
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "warning-checkbox-list",
+                "kind": "checkbox-list",
+                "local_bounds": [
+                  256,
+                  10,
+                  713,
+                  331
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 16,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  160,
+                  875,
+                  481
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "automation-checkbox-list",
+                "kind": "checkbox-list",
+                "local_bounds": [
+                  256,
+                  10,
+                  713,
+                  386
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 17,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  160,
+                  875,
+                  536
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "advanced-checkbox-list",
+                "kind": "checkbox-list",
+                "local_bounds": [
+                  256,
+                  10,
+                  713,
+                  386
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 18,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  160,
+                  875,
+                  536
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "gamma-correction",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  164,
+                  247,
+                  184
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 19,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  195,
+                  314,
+                  409,
+                  334
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "map-tab",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  120,
+                  247,
+                  140
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 20,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  195,
+                  270,
+                  409,
+                  290
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "audio-visual-tab",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  98,
+                  247,
+                  118
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 21,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  195,
+                  248,
+                  409,
+                  268
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "automation-tab",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  76,
+                  247,
+                  96
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 22,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  195,
+                  226,
+                  409,
+                  246
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "warning-tab",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  54,
+                  247,
+                  74
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 23,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  195,
+                  204,
+                  409,
+                  224
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "advanced-tab",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  32,
+                  247,
+                  52
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 24,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  195,
+                  182,
+                  409,
+                  202
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "basic-tab",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  10,
+                  247,
+                  30
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 25,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  195,
+                  160,
+                  409,
+                  180
+                ]
+              }
+            ]
+          },
+          {
+            "action": "close-again",
+            "modal_state": 0,
+            "painted_button_bounds": {},
+            "widgets": [
+              {
+                "child_count": 26,
+                "id": "preferences",
+                "kind": "preferences-window",
+                "local_bounds": [
+                  162,
+                  150,
+                  940,
+                  540
+                ],
+                "local_visible": false,
+                "parent": null,
+                "registry_index": null,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  162,
+                  150,
+                  940,
+                  540
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "music-toggle",
+                "kind": "flat-button",
+                "local_bounds": [
+                  259,
+                  356,
+                  379,
+                  376
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 0,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  421,
+                  506,
+                  541,
+                  526
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "sfx-toggle",
+                "kind": "flat-button",
+                "local_bounds": [
+                  259,
+                  334,
+                  379,
+                  354
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 1,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  421,
+                  484,
+                  541,
+                  504
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "voice-toggle",
+                "kind": "flat-button",
+                "local_bounds": [
+                  259,
+                  312,
+                  379,
+                  332
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 2,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  421,
+                  462,
+                  541,
+                  482
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "main-toggle",
+                "kind": "flat-button",
+                "local_bounds": [
+                  259,
+                  290,
+                  379,
+                  310
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 3,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  421,
+                  440,
+                  541,
+                  460
+                ]
+              },
+              {
+                "child_count": 2,
+                "id": "music-slider",
+                "kind": "volume-scroll",
+                "local_bounds": [
+                  382,
+                  354,
+                  710,
+                  374
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 4,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  544,
+                  504,
+                  872,
+                  524
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "music-slider-right",
+                "kind": "flat-button",
+                "local_bounds": [
+                  308,
+                  0,
+                  328,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "music-slider",
+                "registry_index": 0,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  852,
+                  504,
+                  872,
+                  524
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "music-slider-left",
+                "kind": "flat-button",
+                "local_bounds": [
+                  0,
+                  0,
+                  20,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "music-slider",
+                "registry_index": 1,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  544,
+                  504,
+                  564,
+                  524
+                ]
+              },
+              {
+                "child_count": 2,
+                "id": "sfx-slider",
+                "kind": "volume-scroll",
+                "local_bounds": [
+                  382,
+                  332,
+                  710,
+                  352
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 5,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  544,
+                  482,
+                  872,
+                  502
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "sfx-slider-right",
+                "kind": "flat-button",
+                "local_bounds": [
+                  308,
+                  0,
+                  328,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "sfx-slider",
+                "registry_index": 0,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  852,
+                  482,
+                  872,
+                  502
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "sfx-slider-left",
+                "kind": "flat-button",
+                "local_bounds": [
+                  0,
+                  0,
+                  20,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "sfx-slider",
+                "registry_index": 1,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  544,
+                  482,
+                  564,
+                  502
+                ]
+              },
+              {
+                "child_count": 2,
+                "id": "voice-slider",
+                "kind": "volume-scroll",
+                "local_bounds": [
+                  382,
+                  310,
+                  710,
+                  330
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 6,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  544,
+                  460,
+                  872,
+                  480
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "voice-slider-right",
+                "kind": "flat-button",
+                "local_bounds": [
+                  308,
+                  0,
+                  328,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "voice-slider",
+                "registry_index": 0,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  852,
+                  460,
+                  872,
+                  480
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "voice-slider-left",
+                "kind": "flat-button",
+                "local_bounds": [
+                  0,
+                  0,
+                  20,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "voice-slider",
+                "registry_index": 1,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  544,
+                  460,
+                  564,
+                  480
+                ]
+              },
+              {
+                "child_count": 2,
+                "id": "main-slider",
+                "kind": "volume-scroll",
+                "local_bounds": [
+                  382,
+                  288,
+                  710,
+                  308
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 7,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  544,
+                  438,
+                  872,
+                  458
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "main-slider-right",
+                "kind": "flat-button",
+                "local_bounds": [
+                  308,
+                  0,
+                  328,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "main-slider",
+                "registry_index": 0,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  852,
+                  438,
+                  872,
+                  458
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "main-slider-left",
+                "kind": "flat-button",
+                "local_bounds": [
+                  0,
+                  0,
+                  20,
+                  20
+                ],
+                "local_visible": true,
+                "parent": "main-slider",
+                "registry_index": 1,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  544,
+                  438,
+                  564,
+                  458
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "audio-visual-checkbox-list",
+                "kind": "checkbox-list",
+                "local_bounds": [
+                  256,
+                  10,
+                  713,
+                  291
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 8,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  160,
+                  875,
+                  441
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "basic-checkbox-list",
+                "kind": "checkbox-list",
+                "local_bounds": [
+                  256,
+                  10,
+                  713,
+                  386
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 9,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  160,
+                  875,
+                  536
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "ok",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  337,
+                  247,
+                  357
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 10,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  195,
+                  487,
+                  409,
+                  507
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "cancel",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  360,
+                  247,
+                  380
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 11,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  195,
+                  510,
+                  409,
+                  530
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "restore-defaults",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  314,
+                  247,
+                  334
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 12,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  195,
+                  464,
+                  409,
+                  484
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "more",
+                "kind": "flat-button",
+                "local_bounds": [
+                  256,
+                  360,
+                  470,
+                  380
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 13,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  510,
+                  632,
+                  530
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "map-checkbox-list",
+                "kind": "checkbox-list",
+                "local_bounds": [
+                  256,
+                  10,
+                  713,
+                  386
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 14,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  160,
+                  875,
+                  536
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "warning-continuation-checkbox-list",
+                "kind": "checkbox-list",
+                "local_bounds": [
+                  256,
+                  10,
+                  713,
+                  291
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 15,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  160,
+                  875,
+                  441
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "warning-checkbox-list",
+                "kind": "checkbox-list",
+                "local_bounds": [
+                  256,
+                  10,
+                  713,
+                  331
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 16,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  160,
+                  875,
+                  481
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "automation-checkbox-list",
+                "kind": "checkbox-list",
+                "local_bounds": [
+                  256,
+                  10,
+                  713,
+                  386
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 17,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  160,
+                  875,
+                  536
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "advanced-checkbox-list",
+                "kind": "checkbox-list",
+                "local_bounds": [
+                  256,
+                  10,
+                  713,
+                  386
+                ],
+                "local_visible": false,
+                "parent": "preferences",
+                "registry_index": 18,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  418,
+                  160,
+                  875,
+                  536
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "gamma-correction",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  164,
+                  247,
+                  184
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 19,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  195,
+                  314,
+                  409,
+                  334
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "map-tab",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  120,
+                  247,
+                  140
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 20,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  195,
+                  270,
+                  409,
+                  290
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "audio-visual-tab",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  98,
+                  247,
+                  118
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 21,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  195,
+                  248,
+                  409,
+                  268
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "automation-tab",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  76,
+                  247,
+                  96
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 22,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  195,
+                  226,
+                  409,
+                  246
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "warning-tab",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  54,
+                  247,
+                  74
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 23,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  195,
+                  204,
+                  409,
+                  224
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "advanced-tab",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  32,
+                  247,
+                  52
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 24,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  195,
+                  182,
+                  409,
+                  202
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "basic-tab",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  10,
+                  247,
+                  30
+                ],
+                "local_visible": true,
+                "parent": "preferences",
+                "registry_index": 25,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  195,
+                  160,
+                  409,
+                  180
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "198baee7aa012c4c449b92cdc623b7468bdab5e4389b804481ec4a70b786a1c8",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.preferences_widget_tree.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "name": "smacx-original-ui",
+    "observation": "Original Preferences child registry, native rectangles and button paint.",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "1c751432ca91665417d5e90982ff1b2dd012a3358f55985faaa755b740e6156c",
+  "version": 1
+}

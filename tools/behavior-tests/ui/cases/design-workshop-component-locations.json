@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "name": "Original Design Workshop Chassis and Armor picker locations",
+  "cases": [
+    {
+      "id": "design-workshop-chassis-armor-location-cancel",
+      "algorithm": "ui.workshop_component_locations.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "reference_rng_seed": 1,
+          "viewport": [1024, 768]
+        },
+        "actions": [
+          "open-workshop",
+          "open-chassis",
+          "hover-chassis-next",
+          "cancel-chassis",
+          "reopen-chassis",
+          "dismiss-chassis",
+          "open-armor",
+          "hover-armor-next",
+          "cancel-armor",
+          "reopen-armor",
+          "dismiss-armor",
+          "close-workshop"
+        ]
+      }
+    }
+  ]
+}

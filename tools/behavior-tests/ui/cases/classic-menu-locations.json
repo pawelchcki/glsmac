@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "name": "Classic original Alpha Centauri menu locations",
+  "cases": [
+    {
+      "id": "classic-main-map-type-and-return",
+      "algorithm": "ui.classic_menu_locations.v1",
+      "input": {
+        "executable": "terran.exe",
+        "viewport": [1024, 768],
+        "keys": ["ArrowDown", "ArrowUp", "Enter", "Escape"]
+      }
+    }
+  ]
+}

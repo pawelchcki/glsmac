@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "Original live Scout Patrol engagement",
+  "cases": [
+    {
+      "id": "gaian-scout-confirmation-cancel-and-execute",
+      "algorithm": "ui.live_scout_combat.v1",
+      "input": {
+        "fixture": {
+          "width": 40,
+          "height": 80,
+          "difficulty": "Citizen",
+          "attacker_tile": [19, 67],
+          "defender_tile": [20, 68],
+          "added_relationship_flags": 24,
+          "seed_before_encounter": 1
+        },
+        "actions": ["spot-defender", "ask-combat-odds", "cancel", "close-incoming-call",
+                    "ask-combat-odds", "select-proceed", "confirm", "acknowledge-promotion",
+                    "leave-first-battle-milestone", "close-milestone-gallery"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "Original map zoom and painted anchor locations",
+  "cases": [
+    {
+      "id": "gaian-first-city-map-zoom",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "natural-startup",
+          "profile": "rendered-map-zoom-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1
+        },
+        "actions": [
+          {"id": "first-city", "kind": "snapshot"},
+          {"id": "zoom-in", "kind": "map-zoom", "args": {"key": "z"}},
+          {"id": "return-to-initial-zoom", "kind": "map-zoom", "args": {"key": "x"}},
+          {"id": "zoom-out", "kind": "map-zoom", "args": {"key": "x"}}
+        ]
+      }
+    }
+  ]
+}

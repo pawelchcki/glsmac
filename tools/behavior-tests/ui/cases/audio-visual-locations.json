@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "original-audio-visual-pending-blinks-locations",
+      "algorithm": "ui.audio_visual_locations.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "reference_rng_seed": 1
+        },
+        "actions": ["open", "toggle-blinks", "cancel", "reopen", "close"]
+      }
+    }
+  ]
+}

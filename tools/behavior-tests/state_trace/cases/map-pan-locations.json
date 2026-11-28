@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "Original map edge pan, recenter, and painted anchor locations",
+  "cases": [
+    {
+      "id": "gaian-first-city-map-pan",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "natural-startup",
+          "profile": "rendered-map-pan-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1
+        },
+        "actions": [
+          {"id": "first-city", "kind": "snapshot"},
+          {"id": "pan-east", "kind": "pointer-edge", "args": {"edge_xy": [1023, 230], "park_xy": [700, 620]}},
+          {"id": "center-selected-cell", "kind": "recenter", "args": {"key": "c"}}
+        ]
+      }
+    }
+  ]
+}
