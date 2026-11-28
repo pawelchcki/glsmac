@@ -1595,6 +1595,15 @@ weapon choices. Both changes survive reopening in the same session.
 [Classic technology editor contract](ui/classic-scenario-technology.md) ·
 [Original observations](ui/observations/smac-gog-classic-scenario-technology.json)
 
+The paired original Auto-prune off route adds 45 checkpoints while leaving
+Auto Design enabled. The setting survives reopening. Both Rover designs
+and the original proposal still appear after Doctrine: Mobility. Unity
+Mining Laser retains its previous status for the Gaians, which is the sole
+prototype-table difference. Both Rover offers, Formers and the empty queue
+agree with the enabled baseline.
+[Original Auto-prune off contract](ui/design-workshop-research-auto-prune-off.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-research-auto-prune-off.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
