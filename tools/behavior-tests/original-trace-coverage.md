@@ -129,6 +129,17 @@ and mineral resets identify both production transitions.
 [Longer AI opening contract](state_trace/ai-later-opening-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-later-opening-turns.json)
 
+The stock arid expansion census exports 17 original checkpoints through
+MY2132. Two runs agree on four later rival unit births and native rosters
+shrinking from 12 to 8 to 7. It retains each vehicle slot and raw home
+base reference through compaction. All seven starting bases remain size
+one. The University and Believers each reach 36 minerals on their Colony
+Pod projects, and the sampled worlds contain one human Pod and zero rival
+Pods at the final checkpoint. The cause of each loss and any rival founding
+remain separate observations.
+[Stock expansion census contract](state_trace/ai-rival-expansion-stock.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-rival-expansion-stock.json)
+
 The first-round execution-order trace records one repeat-2 scenario and two
 all-player checkpoints. It adds 32 original events for faction upkeep, enemy
 turns, global upkeep and one Spartan Scout Rover's position writes. The
