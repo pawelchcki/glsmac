@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-probe-team-procures-hive-research-data",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "live-original-probe-encounter",
+          "profile": "probe-research-data-v1",
+          "reference_case": "gaian-probe-team-infiltrates-the-hive",
+          "mission": "procure-research-data"
+        },
+        "actions": [
+          {"id": "mission-menu", "kind": "replay-probe-encounter-to-mission-menu"},
+          {"id": "select-research-data", "kind": "select-research-mission", "args": {"click": [400, 379], "view": "selected", "selection": 1}},
+          {"id": "files-extracted", "kind": "confirm-research-mission", "args": {"key": "Return", "view": "extraction", "selection": 1}},
+          {"id": "acquired-doctrine-loyalty", "kind": "acknowledge-extraction", "args": {"key": "Return", "view": "acquisition", "selection": 1}},
+          {"id": "mission-success-team-loss", "kind": "acknowledge-acquisition", "args": {"key": "Return", "view": "loss", "selection": -1}},
+          {"id": "resolved", "kind": "acknowledge-loss", "args": {"key": "Return", "view": "map", "selection": 0}}
+        ],
+        "checkpoints": [
+          {"id": "mission-menu", "after_action": "mission-menu"},
+          {"id": "select-research-data", "after_action": "select-research-data"},
+          {"id": "files-extracted", "after_action": "files-extracted"},
+          {"id": "acquired-doctrine-loyalty", "after_action": "acquired-doctrine-loyalty"},
+          {"id": "mission-success-team-loss", "after_action": "mission-success-team-loss"},
+          {"id": "resolved", "after_action": "resolved"}
+        ]
+      }
+    }
+  ]
+}

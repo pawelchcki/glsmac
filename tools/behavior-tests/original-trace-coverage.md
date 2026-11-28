@@ -996,6 +996,16 @@ minerals, waiting queue and other world fields stay fixed.
 [Governor modes contract](ui/first-city-governor-modes.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-first-city-governor-modes.json)
 
+The original Probe Team Procure Research Data trace records six checkpoints
+and three acknowledgment controls. Extraction increments the Hive's theft
+counter for Gaia. Acknowledging the report gives Gaia Doctrine: Loyalty
+and preserves Hive ownership. Acknowledging acquisition removes the Probe
+Team and sets the target base's `0x40` flag. All seven treasuries and the
+directed relationship status fields stay fixed. The case covers one
+successful extraction and resulting team loss.
+[Research data contract](state_trace/probe-research-data.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-probe-research-data.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
