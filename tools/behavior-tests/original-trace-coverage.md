@@ -1179,6 +1179,16 @@ and preserves the Farm and Road. The Mine's rendered bounds are unobserved.
 [AI Mine contract](state_trace/ai-rival-mine-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-rival-mine.json)
 
+The separate classic Social Engineering trace records 28 checkpoints.
+It locates the first-use guide, policy and modifier grid, ratings, faction
+icons and every allocation control in the observed views. Reset and Cancel
+restore the starting rates and retain the Labs lock. OK keeps edited values.
+An actual original save and load restores the 50/10/40 split after the
+player separately commits 50/0/50. The classic evidence is painted and
+verified through the game's save interface.
+[Classic allocation contract](ui/classic-social-locations.md) ·
+[Original observations](ui/observations/smac-gog-classic-social-locations.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
