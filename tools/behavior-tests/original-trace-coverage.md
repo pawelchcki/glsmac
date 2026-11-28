@@ -1515,6 +1515,15 @@ separate throughout the measured edit.
 [Classic faction diplomacy contract](ui/classic-scenario-diplomacy.md) ·
 [Original observations](ui/observations/smac-gog-classic-scenario-diplomacy.json)
 
+The original Workshop Exit trace records 21 checkpoints from matching
+Laser Squad drafts. Cancel leaves the roster and city options unchanged.
+Done commits the unprototyped design in slot 64 and adds a three-turn
+production offer. Opening and canceling that offer preserves Colony Pod,
+13 stored minerals and the empty queue. The committed card is visible again
+when Workshop reopens.
+[Original Workshop Done and Cancel contract](ui/design-workshop-done-cancel.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-done-cancel.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
