@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "name": "Original first-city save and load",
+  "cases": [
+    {
+      "id": "first-city-save-cancel-hold-and-restore",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "natural-startup",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "profile": "save-load-v1",
+          "save_name": "TRACE.SAV"
+        },
+        "actions": [
+          {"id": "first-city", "kind": "snapshot"},
+          {"id": "save-dialog", "kind": "open-save"},
+          {"id": "cancelled-save", "kind": "cancel-save"},
+          {"id": "reopened-save", "kind": "open-save"},
+          {"id": "named-save", "kind": "name-save"},
+          {"id": "saved", "kind": "confirm-save"},
+          {"id": "held-human-unit", "kind": "hold-all-ready-human-units"},
+          {"id": "load-dialog", "kind": "open-load"},
+          {"id": "load-summary", "kind": "select-save"},
+          {"id": "restored", "kind": "confirm-load"}
+        ]
+      }
+    }
+  ]
+}

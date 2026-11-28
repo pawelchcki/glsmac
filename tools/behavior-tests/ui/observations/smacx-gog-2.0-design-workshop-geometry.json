@@ -1,0 +1,888 @@
+{
+  "captured_at": "2026-11-28T14:03:50.421969+00:00",
+  "observations": [
+    {
+      "case_sha256": "cdf08203f4e6f2740f71bf1d3a279e17d23f657e13301c37b9a89b3a79fd0ddf",
+      "id": "design-workshop-client-pixel-geometry",
+      "output": {
+        "space": "client-pixels",
+        "trace": [
+          {
+            "action": "initial",
+            "controls": {},
+            "window": null
+          },
+          {
+            "action": "open",
+            "controls": {
+              "ability-1": {
+                "client_bounds": [
+                  678,
+                  269,
+                  777,
+                  354
+                ],
+                "local_bounds": [
+                  462,
+                  101,
+                  561,
+                  186
+                ],
+                "painted_bounds": [
+                  675,
+                  266,
+                  780,
+                  357
+                ]
+              },
+              "ability-2": {
+                "client_bounds": [
+                  678,
+                  363,
+                  777,
+                  448
+                ],
+                "local_bounds": [
+                  462,
+                  195,
+                  561,
+                  280
+                ],
+                "painted_bounds": [
+                  675,
+                  360,
+                  780,
+                  451
+                ]
+              },
+              "apply": {
+                "client_bounds": [
+                  243,
+                  489,
+                  348,
+                  509
+                ],
+                "local_bounds": [
+                  27,
+                  321,
+                  132,
+                  341
+                ],
+                "painted_bounds": [
+                  243,
+                  489,
+                  348,
+                  509
+                ]
+              },
+              "armor": {
+                "client_bounds": [
+                  246,
+                  363,
+                  345,
+                  448
+                ],
+                "local_bounds": [
+                  30,
+                  195,
+                  129,
+                  280
+                ],
+                "painted_bounds": [
+                  243,
+                  360,
+                  348,
+                  451
+                ]
+              },
+              "cancel": {
+                "client_bounds": [
+                  675,
+                  515,
+                  780,
+                  535
+                ],
+                "local_bounds": [
+                  459,
+                  347,
+                  564,
+                  367
+                ],
+                "painted_bounds": [
+                  675,
+                  515,
+                  780,
+                  535
+                ]
+              },
+              "chassis": {
+                "client_bounds": [
+                  246,
+                  175,
+                  345,
+                  260
+                ],
+                "local_bounds": [
+                  30,
+                  7,
+                  129,
+                  92
+                ],
+                "painted_bounds": [
+                  243,
+                  172,
+                  348,
+                  263
+                ]
+              },
+              "done": {
+                "client_bounds": [
+                  243,
+                  515,
+                  348,
+                  535
+                ],
+                "local_bounds": [
+                  27,
+                  347,
+                  132,
+                  367
+                ],
+                "painted_bounds": [
+                  243,
+                  515,
+                  348,
+                  535
+                ]
+              },
+              "obsolete": {
+                "client_bounds": [
+                  459,
+                  515,
+                  564,
+                  535
+                ],
+                "local_bounds": [
+                  243,
+                  347,
+                  348,
+                  367
+                ],
+                "painted_bounds": [
+                  459,
+                  515,
+                  564,
+                  535
+                ]
+              },
+              "reactor": {
+                "client_bounds": [
+                  678,
+                  175,
+                  777,
+                  260
+                ],
+                "local_bounds": [
+                  462,
+                  7,
+                  561,
+                  92
+                ],
+                "painted_bounds": [
+                  675,
+                  172,
+                  780,
+                  263
+                ]
+              },
+              "rename": {
+                "client_bounds": [
+                  351,
+                  515,
+                  456,
+                  535
+                ],
+                "local_bounds": [
+                  135,
+                  347,
+                  240,
+                  367
+                ],
+                "painted_bounds": [
+                  351,
+                  515,
+                  456,
+                  535
+                ]
+              },
+              "retire": {
+                "client_bounds": [
+                  675,
+                  489,
+                  780,
+                  509
+                ],
+                "local_bounds": [
+                  459,
+                  321,
+                  564,
+                  341
+                ],
+                "painted_bounds": [
+                  675,
+                  489,
+                  780,
+                  509
+                ]
+              },
+              "upgrade": {
+                "client_bounds": [
+                  567,
+                  515,
+                  672,
+                  535
+                ],
+                "local_bounds": [
+                  351,
+                  347,
+                  456,
+                  367
+                ],
+                "painted_bounds": [
+                  567,
+                  515,
+                  672,
+                  535
+                ]
+              },
+              "weapon-slot": {
+                "client_bounds": [
+                  246,
+                  269,
+                  345,
+                  354
+                ],
+                "local_bounds": [
+                  30,
+                  101,
+                  129,
+                  186
+                ],
+                "painted_bounds": [
+                  243,
+                  266,
+                  348,
+                  357
+                ]
+              }
+            },
+            "window": {
+              "client_bounds": [
+                216,
+                168,
+                839,
+                555
+              ],
+              "local_surface": [
+                0,
+                0,
+                623,
+                387
+              ]
+            }
+          },
+          {
+            "action": "select-stock-formers",
+            "controls": {
+              "ability-1": {
+                "client_bounds": [
+                  678,
+                  269,
+                  777,
+                  354
+                ],
+                "local_bounds": [
+                  462,
+                  101,
+                  561,
+                  186
+                ],
+                "painted_bounds": [
+                  675,
+                  266,
+                  780,
+                  357
+                ]
+              },
+              "ability-2": {
+                "client_bounds": [
+                  678,
+                  363,
+                  777,
+                  448
+                ],
+                "local_bounds": [
+                  462,
+                  195,
+                  561,
+                  280
+                ],
+                "painted_bounds": [
+                  675,
+                  360,
+                  780,
+                  451
+                ]
+              },
+              "apply": {
+                "client_bounds": [
+                  243,
+                  489,
+                  348,
+                  509
+                ],
+                "local_bounds": [
+                  27,
+                  321,
+                  132,
+                  341
+                ],
+                "painted_bounds": [
+                  243,
+                  489,
+                  348,
+                  509
+                ]
+              },
+              "armor": {
+                "client_bounds": [
+                  246,
+                  363,
+                  345,
+                  448
+                ],
+                "local_bounds": [
+                  30,
+                  195,
+                  129,
+                  280
+                ],
+                "painted_bounds": [
+                  243,
+                  360,
+                  348,
+                  451
+                ]
+              },
+              "cancel": {
+                "client_bounds": [
+                  675,
+                  515,
+                  780,
+                  535
+                ],
+                "local_bounds": [
+                  459,
+                  347,
+                  564,
+                  367
+                ],
+                "painted_bounds": [
+                  675,
+                  515,
+                  780,
+                  535
+                ]
+              },
+              "chassis": {
+                "client_bounds": [
+                  246,
+                  175,
+                  345,
+                  260
+                ],
+                "local_bounds": [
+                  30,
+                  7,
+                  129,
+                  92
+                ],
+                "painted_bounds": [
+                  243,
+                  172,
+                  348,
+                  263
+                ]
+              },
+              "done": {
+                "client_bounds": [
+                  243,
+                  515,
+                  348,
+                  535
+                ],
+                "local_bounds": [
+                  27,
+                  347,
+                  132,
+                  367
+                ],
+                "painted_bounds": [
+                  243,
+                  515,
+                  348,
+                  535
+                ]
+              },
+              "obsolete": {
+                "client_bounds": [
+                  459,
+                  515,
+                  564,
+                  535
+                ],
+                "local_bounds": [
+                  243,
+                  347,
+                  348,
+                  367
+                ],
+                "painted_bounds": [
+                  459,
+                  515,
+                  564,
+                  535
+                ]
+              },
+              "reactor": {
+                "client_bounds": [
+                  678,
+                  175,
+                  777,
+                  260
+                ],
+                "local_bounds": [
+                  462,
+                  7,
+                  561,
+                  92
+                ],
+                "painted_bounds": [
+                  675,
+                  172,
+                  780,
+                  263
+                ]
+              },
+              "rename": {
+                "client_bounds": [
+                  351,
+                  515,
+                  456,
+                  535
+                ],
+                "local_bounds": [
+                  135,
+                  347,
+                  240,
+                  367
+                ],
+                "painted_bounds": [
+                  351,
+                  515,
+                  456,
+                  535
+                ]
+              },
+              "retire": {
+                "client_bounds": [
+                  675,
+                  489,
+                  780,
+                  509
+                ],
+                "local_bounds": [
+                  459,
+                  321,
+                  564,
+                  341
+                ],
+                "painted_bounds": [
+                  675,
+                  489,
+                  780,
+                  509
+                ]
+              },
+              "upgrade": {
+                "client_bounds": [
+                  567,
+                  515,
+                  672,
+                  535
+                ],
+                "local_bounds": [
+                  351,
+                  347,
+                  456,
+                  367
+                ],
+                "painted_bounds": [
+                  567,
+                  515,
+                  672,
+                  535
+                ]
+              },
+              "weapon-slot": {
+                "client_bounds": [
+                  246,
+                  269,
+                  345,
+                  354
+                ],
+                "local_bounds": [
+                  30,
+                  101,
+                  129,
+                  186
+                ],
+                "painted_bounds": [
+                  243,
+                  266,
+                  348,
+                  357
+                ]
+              }
+            },
+            "window": {
+              "client_bounds": [
+                216,
+                168,
+                839,
+                555
+              ],
+              "local_surface": [
+                0,
+                0,
+                623,
+                387
+              ]
+            }
+          },
+          {
+            "action": "close",
+            "controls": {},
+            "window": null
+          },
+          {
+            "action": "reopen",
+            "controls": {
+              "ability-1": {
+                "client_bounds": [
+                  678,
+                  269,
+                  777,
+                  354
+                ],
+                "local_bounds": [
+                  462,
+                  101,
+                  561,
+                  186
+                ],
+                "painted_bounds": [
+                  675,
+                  266,
+                  780,
+                  357
+                ]
+              },
+              "ability-2": {
+                "client_bounds": [
+                  678,
+                  363,
+                  777,
+                  448
+                ],
+                "local_bounds": [
+                  462,
+                  195,
+                  561,
+                  280
+                ],
+                "painted_bounds": [
+                  675,
+                  360,
+                  780,
+                  451
+                ]
+              },
+              "apply": {
+                "client_bounds": [
+                  243,
+                  489,
+                  348,
+                  509
+                ],
+                "local_bounds": [
+                  27,
+                  321,
+                  132,
+                  341
+                ],
+                "painted_bounds": [
+                  243,
+                  489,
+                  348,
+                  509
+                ]
+              },
+              "armor": {
+                "client_bounds": [
+                  246,
+                  363,
+                  345,
+                  448
+                ],
+                "local_bounds": [
+                  30,
+                  195,
+                  129,
+                  280
+                ],
+                "painted_bounds": [
+                  243,
+                  360,
+                  348,
+                  451
+                ]
+              },
+              "cancel": {
+                "client_bounds": [
+                  675,
+                  515,
+                  780,
+                  535
+                ],
+                "local_bounds": [
+                  459,
+                  347,
+                  564,
+                  367
+                ],
+                "painted_bounds": [
+                  675,
+                  515,
+                  780,
+                  535
+                ]
+              },
+              "chassis": {
+                "client_bounds": [
+                  246,
+                  175,
+                  345,
+                  260
+                ],
+                "local_bounds": [
+                  30,
+                  7,
+                  129,
+                  92
+                ],
+                "painted_bounds": [
+                  243,
+                  172,
+                  348,
+                  263
+                ]
+              },
+              "done": {
+                "client_bounds": [
+                  243,
+                  515,
+                  348,
+                  535
+                ],
+                "local_bounds": [
+                  27,
+                  347,
+                  132,
+                  367
+                ],
+                "painted_bounds": [
+                  243,
+                  515,
+                  348,
+                  535
+                ]
+              },
+              "obsolete": {
+                "client_bounds": [
+                  459,
+                  515,
+                  564,
+                  535
+                ],
+                "local_bounds": [
+                  243,
+                  347,
+                  348,
+                  367
+                ],
+                "painted_bounds": [
+                  459,
+                  515,
+                  564,
+                  535
+                ]
+              },
+              "reactor": {
+                "client_bounds": [
+                  678,
+                  175,
+                  777,
+                  260
+                ],
+                "local_bounds": [
+                  462,
+                  7,
+                  561,
+                  92
+                ],
+                "painted_bounds": [
+                  675,
+                  172,
+                  780,
+                  263
+                ]
+              },
+              "rename": {
+                "client_bounds": [
+                  351,
+                  515,
+                  456,
+                  535
+                ],
+                "local_bounds": [
+                  135,
+                  347,
+                  240,
+                  367
+                ],
+                "painted_bounds": [
+                  351,
+                  515,
+                  456,
+                  535
+                ]
+              },
+              "retire": {
+                "client_bounds": [
+                  675,
+                  489,
+                  780,
+                  509
+                ],
+                "local_bounds": [
+                  459,
+                  321,
+                  564,
+                  341
+                ],
+                "painted_bounds": [
+                  675,
+                  489,
+                  780,
+                  509
+                ]
+              },
+              "upgrade": {
+                "client_bounds": [
+                  567,
+                  515,
+                  672,
+                  535
+                ],
+                "local_bounds": [
+                  351,
+                  347,
+                  456,
+                  367
+                ],
+                "painted_bounds": [
+                  567,
+                  515,
+                  672,
+                  535
+                ]
+              },
+              "weapon-slot": {
+                "client_bounds": [
+                  246,
+                  269,
+                  345,
+                  354
+                ],
+                "local_bounds": [
+                  30,
+                  101,
+                  129,
+                  186
+                ],
+                "painted_bounds": [
+                  243,
+                  266,
+                  348,
+                  357
+                ]
+              }
+            },
+            "window": {
+              "client_bounds": [
+                216,
+                168,
+                839,
+                555
+              ],
+              "local_surface": [
+                0,
+                0,
+                623,
+                387
+              ]
+            }
+          },
+          {
+            "action": "close-again",
+            "controls": {},
+            "window": null
+          }
+        ],
+        "viewport": [
+          1024,
+          768
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "557a0cf959d5511a056897912b023506f218cbd8dcfe3138a3d9f91560cc6667",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.design_workshop_geometry.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "map_sha256": "b561f828c7bb1108cb02732d2e9ffcfcc9e920f93e48356dcca7ec85e37c7628",
+    "name": "smacx-original-ui",
+    "observation": "Native Workshop geometry checked against separately measured Xvfb pixels.",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "bd57543132846f7b2628e4d350f24317ff60c0420dd49f619a60e7cb0274b3c3",
+  "version": 1
+}

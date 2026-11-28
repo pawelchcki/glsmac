@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "name": "Original multiplayer setup rendered locations",
+  "cases": [
+    {
+      "id": "network-role-and-hotseat-locations",
+      "algorithm": "ui.multiplayer_locations.v1",
+      "input": {
+        "actions": [
+          {
+            "choose": "MULTIPLAYER"
+          },
+          {
+            "key": "End"
+          },
+          {
+            "key": "Enter"
+          },
+          {
+            "choose": "JOIN"
+          },
+          {
+            "choose": "CANCEL"
+          },
+          {
+            "choose": "MULTIPLAYER"
+          },
+          {
+            "choose": "HOTSEAT/PLAY-BY-EMAIL"
+          },
+          {
+            "choose": "OK"
+          },
+          {
+            "key": "Escape"
+          }
+        ]
+      }
+    }
+  ]
+}
