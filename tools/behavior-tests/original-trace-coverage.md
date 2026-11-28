@@ -1276,6 +1276,14 @@ outside the observed fields.
 [Morgan Free Market contract](state_trace/ai-morgan-free-market-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-morgan-free-market.json)
 
+The classic Base Operations report adds 13 checkpoints and measures its
+five tabs, seven Governor controls and eight Best Bases rows. Select All
+highlights the city row. Clicking that row separately draws the Base Locator
+outline. A double-click opens Gaia's Landing through its original Tour.
+Leaving the city restores its selected report state at MY2101.
+[Classic Base Operations contract](ui/classic-base-operations.md) ·
+[Original observations](ui/observations/smac-gog-classic-base-operations.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
