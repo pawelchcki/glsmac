@@ -1318,6 +1318,15 @@ state fixed. Closing restores the observed Scout HUD at MY2101.
 [Classic Military Nexus contract](ui/classic-military-nexus.md) ·
 [Original observations](ui/observations/smac-gog-classic-military-nexus.json)
 
+The classic built Laser Squad retirement trace records 11 checkpoints.
+The original Chief Engineer warning says one unit will be disbanded.
+Dismissing it preserves the active unit and project. Confirming clears the
+unit and design, frees Slot #1, switches to Stockpile Energy and removes
+Laser Squad from production choices. The measured treasury and eight
+empty queue rows stay fixed at MY2103.
+[Classic Laser retirement contract](ui/classic-workshop-laser-retire.md) ·
+[Original observations](ui/observations/smac-gog-classic-workshop-laser-retire.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
