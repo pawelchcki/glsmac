@@ -204,6 +204,16 @@ the two earlier University bit writes across all 89 technology rows.
 [University technology contract](state_trace/ai-technology-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-technology.json)
 
+
+The continuation through MY2107 records seven matching all-player
+checkpoints and eleven University research events. University Base adds
+three labs to nine against the original threshold of ten. The original
+awards Planetary Networks, clears the 12 accumulated labs including
+surplus, and selects Biogenetics before returning from the same call.
+The ownership write changes only the University bit for that technology.
+[University research completion contract](state_trace/ai-research-completion-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-research-completion.json)
+
 The opening production trace adds one repeat-2 original scenario and three
 checkpoints. It changes only the Spartan starting mineral store from 5 to 25
 before recording. In the next round one new Spartan Scout Patrol appears at
