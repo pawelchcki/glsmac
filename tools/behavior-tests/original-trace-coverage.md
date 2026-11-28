@@ -1840,6 +1840,14 @@ refreshes the map so both captions show Stockpile Energy.
 [Original two-city retirement contract](ui/design-workshop-two-base-retirement.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-design-workshop-two-base-retirement.json)
 
+The two classic Lurker cases record 59 checkpoints. The original editor
+accepts the displayed draft 2102, rereads 54 after OK and rereads 53 after
+one ordinary turn, with its flag checked. The second case starts at one.
+The next turn reaches zero and clears the flag. The original Scout stays
+selected at the same tile with one move and No Orders in both branches.
+[Original Lurker countdown contract](ui/classic-scenario-lurking.md) ·
+[Original observations](ui/observations/smac-gog-classic-scenario-lurking.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
