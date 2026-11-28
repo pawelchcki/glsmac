@@ -1,0 +1,282 @@
+{
+  "version": 1,
+  "name": "Original Workshop Upgrade of a built unit and its production queue",
+  "cases": [
+    {
+      "id": "workshop-upgrade-built-and-queued-laser-infantry",
+      "algorithm": "ui.workshop_queued_upgrade.v1",
+      "input": {
+        "starting_checkpoint": "advance-turn-2104",
+        "starting_energy_bonus": 100,
+        "steps": [
+          {
+            "id": "built-source",
+            "screen": "map",
+            "turn": 4
+          },
+          {
+            "id": "open-city",
+            "screen": "city",
+            "turn": 4,
+            "control": "Return"
+          },
+          {
+            "id": "open-queue",
+            "screen": "queue",
+            "turn": 4,
+            "control": [
+              188,
+              584
+            ],
+            "park": true
+          },
+          {
+            "id": "select-first-source",
+            "screen": "queue",
+            "turn": 4,
+            "control": [
+              241,
+              120
+            ]
+          },
+          {
+            "id": "insert-first-source",
+            "screen": "queue",
+            "turn": 4,
+            "control": [
+              562,
+              516
+            ],
+            "park": true
+          },
+          {
+            "id": "select-scout",
+            "screen": "queue",
+            "turn": 4,
+            "control": [
+              646,
+              120
+            ]
+          },
+          {
+            "id": "insert-scout",
+            "screen": "queue",
+            "turn": 4,
+            "control": [
+              562,
+              516
+            ],
+            "park": true
+          },
+          {
+            "id": "select-second-source",
+            "screen": "queue",
+            "turn": 4,
+            "control": [
+              241,
+              120
+            ]
+          },
+          {
+            "id": "insert-second-source",
+            "screen": "queue",
+            "turn": 4,
+            "control": [
+              562,
+              516
+            ],
+            "park": true
+          },
+          {
+            "id": "store-queue",
+            "screen": "city",
+            "turn": 4,
+            "control": [
+              356,
+              516
+            ],
+            "park": true
+          },
+          {
+            "id": "return-to-map",
+            "screen": "map",
+            "turn": 4,
+            "control": "Escape"
+          },
+          {
+            "id": "open-workshop",
+            "screen": "workshop",
+            "turn": 4,
+            "control": "u",
+            "park": true
+          },
+          {
+            "id": "select-source-design",
+            "screen": "workshop",
+            "turn": 4,
+            "control": [
+              349,
+              728
+            ],
+            "park": true,
+            "usage": true
+          },
+          {
+            "id": "quote-default",
+            "screen": "quote",
+            "turn": 4,
+            "control": [
+              615,
+              524
+            ],
+            "park": true,
+            "background": "select-source-design",
+            "selected": 0
+          },
+          {
+            "id": "decline-upgrade",
+            "screen": "workshop",
+            "turn": 4,
+            "control": "Return",
+            "park": true,
+            "usage": true
+          },
+          {
+            "id": "reopen-quote",
+            "screen": "quote",
+            "turn": 4,
+            "control": [
+              615,
+              524
+            ],
+            "park": true,
+            "background": "decline-upgrade",
+            "selected": 0
+          },
+          {
+            "id": "highlight-confirm",
+            "screen": "quote",
+            "turn": 4,
+            "control": "Down",
+            "background": "decline-upgrade",
+            "selected": 1
+          },
+          {
+            "id": "confirm-upgrade",
+            "screen": "workshop",
+            "turn": 4,
+            "control": "Return",
+            "park": true,
+            "usage": true
+          },
+          {
+            "id": "done",
+            "screen": "map",
+            "turn": 4,
+            "control": [
+              295,
+              524
+            ],
+            "park": true
+          },
+          {
+            "id": "reopen-city",
+            "screen": "city",
+            "turn": 4,
+            "control": "Return",
+            "park": true
+          },
+          {
+            "id": "inspect-converted-queue",
+            "screen": "queue",
+            "turn": 4,
+            "control": [
+              188,
+              584
+            ],
+            "park": true
+          },
+          {
+            "id": "close-converted-queue",
+            "screen": "city",
+            "turn": 4,
+            "control": [
+              768,
+              516
+            ],
+            "park": true
+          },
+          {
+            "id": "leave-city",
+            "screen": "map",
+            "turn": 4,
+            "control": "Escape"
+          },
+          {
+            "id": "hold-unit",
+            "screen": "map",
+            "turn": 4,
+            "control": "h"
+          },
+          {
+            "id": "advance-one-turn",
+            "screen": "research",
+            "turn": 5,
+            "control": [
+              893,
+              584
+            ],
+            "park": true
+          },
+          {
+            "id": "confirm-research",
+            "screen": "map",
+            "turn": 5,
+            "control": [
+              510,
+              446
+            ],
+            "park": true
+          },
+          {
+            "id": "open-next-turn-city",
+            "screen": "city",
+            "turn": 5,
+            "control": {
+              "double_click": [
+                528,
+                301
+              ]
+            }
+          },
+          {
+            "id": "inspect-next-turn-queue",
+            "screen": "queue",
+            "turn": 5,
+            "control": [
+              188,
+              584
+            ],
+            "park": true
+          },
+          {
+            "id": "close-next-turn-queue",
+            "screen": "city",
+            "turn": 5,
+            "control": [
+              768,
+              516
+            ],
+            "park": true
+          },
+          {
+            "id": "finish-map",
+            "screen": "map",
+            "turn": 5,
+            "control": "Escape"
+          }
+        ]
+      }
+    }
+  ]
+}

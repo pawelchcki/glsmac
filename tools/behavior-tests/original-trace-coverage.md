@@ -1717,6 +1717,15 @@ stationed stack, selected tile and visible mineral strip.
 [Original Scout home contract](ui/classic-scenario-edit-home.md) ·
 [Original observations](ui/observations/smac-gog-classic-scenario-edit-home.json)
 
+The original Workshop queued upgrade case records 30 checkpoints. The
+confirmed 40-energy bulk upgrade converts the same fielded unit, its active
+project and two matching waiting projects. An intervening Scout Patrol stays
+in place. The Workshop immediately reports zero in production while the
+city displays the three upgraded references. The city retains the queue
+through its next turn and the original research-priority dialog.
+[Original queued upgrade contract](ui/design-workshop-queued-upgrade.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-queued-upgrade.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
