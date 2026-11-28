@@ -1417,6 +1417,15 @@ restart-disabled branch remain open.
 [Hive capture and University restart contract](state_trace/ai-base-capture-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-base-capture.json)
 
+The classic Scenario Editor value trace records 35 checkpoints and every
+faction selection and treasury summary rectangle. The Gaians keep their
+startup reserve after Cancel, gain the declared value 42 after OK, and
+retain it while the Hive is independently set to 31. The other five
+readbacks stay fixed. Mission year stays 2101 after Cancel and reads 2117
+in the HUD and reopened editor after OK.
+[Classic Scenario Editor numeric contract](ui/classic-scenario-values.md) ·
+[Original observations](ui/observations/smac-gog-classic-scenario-values.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
