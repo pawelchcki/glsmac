@@ -1267,6 +1267,15 @@ both guide locations, as well as the restored MY2101 map HUD.
 [Classic Tutorial Messages contract](ui/classic-tutorial-preference.md) ·
 [Original observations](ui/observations/smac-gog-classic-tutorial-preference.json)
 
+The stock original Morgan Free Market trace records 13 native events and
+four all-player checkpoints. Original Morgan Industries at `(37,53)`
+acquires Industrial Economics. Morgan queues Free Market, pays 24 credits
+and keeps Simple current through that turn. The next owner upkeep activates
+Free Market and clears the payment ledger. Original selection scoring is
+outside the observed fields.
+[Morgan Free Market contract](state_trace/ai-morgan-free-market-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-morgan-free-market.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
