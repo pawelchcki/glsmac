@@ -1,0 +1,4698 @@
+{
+  "captured_at": "2026-11-28T15:59:39.117189+00:00",
+  "observations": [
+    {
+      "case_sha256": "e2d82d2f1e0b025e16aa34dfccff59fe935103041ccbf1f459df0adb52bc5fc6",
+      "id": "gaian-first-city-stock-production-picker",
+      "output": {
+        "base": {
+          "name": "Gaia's Landing",
+          "project_id": 1,
+          "queue_size": 0
+        },
+        "city_layout": {
+          "base_title": "GAIA'S LANDING",
+          "chooser": null,
+          "elements": {
+            "allocation-economy-cells": {
+              "bounds": [
+                318,
+                439,
+                845,
+                462
+              ],
+              "measurement": "painted-frame"
+            },
+            "allocation-labs-cells": {
+              "bounds": [
+                318,
+                460,
+                845,
+                483
+              ],
+              "measurement": "painted-frame"
+            },
+            "allocation-pane": {
+              "bounds": [
+                315,
+                417,
+                848,
+                506
+              ],
+              "measurement": "painted-frame"
+            },
+            "allocation-psych-cells": {
+              "bounds": [
+                318,
+                481,
+                845,
+                503
+              ],
+              "measurement": "painted-frame"
+            },
+            "base-tiles": {
+              "bounds": [
+                322,
+                103,
+                704,
+                294
+              ],
+              "measurement": "painted-content"
+            },
+            "change-production": {
+              "bounds": [
+                139,
+                714,
+                237,
+                734
+              ],
+              "measurement": "painted-control"
+            },
+            "citizen-portrait": {
+              "bounds": [
+                269,
+                628,
+                307,
+                676
+              ],
+              "measurement": "painted-content"
+            },
+            "city-name": {
+              "bounds": [
+                401,
+                590,
+                623,
+                614
+              ],
+              "measurement": "glyphs"
+            },
+            "city-title-frame": {
+              "bounds": [
+                266,
+                581,
+                759,
+                622
+              ],
+              "measurement": "painted-frame"
+            },
+            "commerce-pane": {
+              "bounds": [
+                176,
+                255,
+                312,
+                449
+              ],
+              "measurement": "painted-frame"
+            },
+            "facilities-pane": {
+              "bounds": [
+                712,
+                98,
+                848,
+                322
+              ],
+              "measurement": "painted-frame"
+            },
+            "forces-supported-pane": {
+              "bounds": [
+                783,
+                571,
+                1016,
+                759
+              ],
+              "measurement": "painted-frame"
+            },
+            "garrison-flag": {
+              "bounds": [
+                252,
+                711,
+                268,
+                734
+              ],
+              "measurement": "painted-content"
+            },
+            "governor": {
+              "bounds": [
+                430,
+                73,
+                594,
+                91
+              ],
+              "measurement": "painted-control"
+            },
+            "governor-build": {
+              "bounds": [
+                620,
+                73,
+                730,
+                91
+              ],
+              "measurement": "painted-control"
+            },
+            "governor-conquer": {
+              "bounds": [
+                734,
+                73,
+                844,
+                91
+              ],
+              "measurement": "painted-control"
+            },
+            "governor-discover": {
+              "bounds": [
+                294,
+                73,
+                404,
+                91
+              ],
+              "measurement": "painted-control"
+            },
+            "governor-explore": {
+              "bounds": [
+                180,
+                73,
+                290,
+                91
+              ],
+              "measurement": "painted-control"
+            },
+            "governor-next": {
+              "bounds": [
+                597,
+                72,
+                617,
+                92
+              ],
+              "measurement": "painted-control"
+            },
+            "governor-portrait": {
+              "bounds": [
+                709,
+                629,
+                755,
+                674
+              ],
+              "measurement": "painted-content"
+            },
+            "governor-previous": {
+              "bounds": [
+                407,
+                72,
+                427,
+                92
+              ],
+              "measurement": "painted-control"
+            },
+            "hurry-production": {
+              "bounds": [
+                139,
+                736,
+                237,
+                756
+              ],
+              "measurement": "painted-control"
+            },
+            "inhabitants-frame": {
+              "bounds": [
+                266,
+                625,
+                759,
+                679
+              ],
+              "measurement": "painted-frame"
+            },
+            "mission-pane": {
+              "bounds": [
+                176,
+                452,
+                312,
+                508
+              ],
+              "measurement": "painted-frame"
+            },
+            "next-base": {
+              "bounds": [
+                737,
+                585,
+                755,
+                618
+              ],
+              "measurement": "painted-control"
+            },
+            "nutrient-grid": {
+              "bounds": [
+                185,
+                126,
+                303,
+                216
+              ],
+              "measurement": "painted-content"
+            },
+            "nutrients-pane": {
+              "bounds": [
+                176,
+                98,
+                312,
+                252
+              ],
+              "measurement": "painted-frame"
+            },
+            "ok": {
+              "bounds": [
+                530,
+                514,
+                768,
+                534
+              ],
+              "measurement": "painted-control"
+            },
+            "previous-base": {
+              "bounds": [
+                270,
+                585,
+                288,
+                618
+              ],
+              "measurement": "painted-control"
+            },
+            "production-grid": {
+              "bounds": [
+                17,
+                659,
+                127,
+                721
+              ],
+              "measurement": "painted-content"
+            },
+            "production-illustration": {
+              "bounds": [
+                49,
+                590,
+                98,
+                624
+              ],
+              "measurement": "painted-content"
+            },
+            "production-pane": {
+              "bounds": [
+                8,
+                571,
+                136,
+                759
+              ],
+              "measurement": "painted-frame"
+            },
+            "psych-tab": {
+              "bounds": [
+                578,
+                299,
+                706,
+                319
+              ],
+              "measurement": "painted-control",
+              "selected": false
+            },
+            "queue": {
+              "bounds": [
+                143,
+                574,
+                238,
+                594
+              ],
+              "measurement": "painted-control"
+            },
+            "queue-pane": {
+              "bounds": [
+                139,
+                571,
+                241,
+                713
+              ],
+              "measurement": "painted-frame"
+            },
+            "queue-row-1": {
+              "bounds": [
+                149,
+                601,
+                219,
+                612
+              ],
+              "measurement": "glyphs"
+            },
+            "queue-row-2": {
+              "bounds": [
+                149,
+                615,
+                219,
+                626
+              ],
+              "measurement": "glyphs"
+            },
+            "queue-row-3": {
+              "bounds": [
+                149,
+                629,
+                219,
+                640
+              ],
+              "measurement": "glyphs"
+            },
+            "queue-row-4": {
+              "bounds": [
+                148,
+                643,
+                219,
+                654
+              ],
+              "measurement": "glyphs"
+            },
+            "queue-row-5": {
+              "bounds": [
+                149,
+                657,
+                219,
+                668
+              ],
+              "measurement": "glyphs"
+            },
+            "queue-row-6": {
+              "bounds": [
+                149,
+                671,
+                219,
+                682
+              ],
+              "measurement": "glyphs"
+            },
+            "queue-row-7": {
+              "bounds": [
+                149,
+                685,
+                219,
+                696
+              ],
+              "measurement": "glyphs"
+            },
+            "queue-row-8": {
+              "bounds": [
+                149,
+                699,
+                219,
+                710
+              ],
+              "measurement": "glyphs"
+            },
+            "rename": {
+              "bounds": [
+                280,
+                514,
+                518,
+                534
+              ],
+              "measurement": "painted-control"
+            },
+            "resource-energy-bar": {
+              "bounds": [
+                514,
+                375,
+                708,
+                385
+              ],
+              "measurement": "painted-bar"
+            },
+            "resource-minerals-bar": {
+              "bounds": [
+                514,
+                354,
+                703,
+                364
+              ],
+              "measurement": "painted-bar"
+            },
+            "resource-nutrients-bar": {
+              "bounds": [
+                514,
+                333,
+                708,
+                343
+              ],
+              "measurement": "painted-bar"
+            },
+            "resource-pane": {
+              "bounds": [
+                315,
+                325,
+                848,
+                414
+              ],
+              "measurement": "painted-frame"
+            },
+            "resource-tab": {
+              "bounds": [
+                318,
+                299,
+                446,
+                319
+              ],
+              "measurement": "painted-control",
+              "selected": true
+            },
+            "support-tab": {
+              "bounds": [
+                448,
+                299,
+                576,
+                319
+              ],
+              "measurement": "painted-control",
+              "selected": false
+            },
+            "unit-stack-frame": {
+              "bounds": [
+                244,
+                703,
+                764,
+                759
+              ],
+              "measurement": "painted-frame"
+            }
+          },
+          "screen": "city"
+        },
+        "prototypes": [
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 0,
+            "name": "Colony Pod",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 0,
+            "stored_cost": 3,
+            "weapon_id": 17
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 0,
+            "name": "Formers",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 1,
+            "stored_cost": 2,
+            "weapon_id": 18
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 0,
+            "name": "Scout Patrol",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 2,
+            "stored_cost": 1,
+            "weapon_id": 0
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 3,
+            "name": "Transport Foil",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 3,
+            "stored_cost": 3,
+            "weapon_id": 19
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 3,
+            "name": "*Sea Formers",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 4,
+            "stored_cost": 4,
+            "weapon_id": 18
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 0,
+            "name": "Supply Crawler",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 5,
+            "stored_cost": 3,
+            "weapon_id": 20
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 1,
+            "name": "Probe Team",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 6,
+            "stored_cost": 3,
+            "weapon_id": 21
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 0,
+            "name": "Alien Artifact",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 7,
+            "stored_cost": 10,
+            "weapon_id": 22
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 9,
+            "chassis_id": 0,
+            "name": "Mind Worms",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 8,
+            "stored_cost": 5,
+            "weapon_id": 15
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 9,
+            "chassis_id": 3,
+            "name": "Isle of the Deep",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 9,
+            "stored_cost": 8,
+            "weapon_id": 15
+          },
+          {
+            "ability_flags": 32,
+            "armor_id": 9,
+            "chassis_id": 7,
+            "name": "Locusts of Chiron",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 10,
+            "stored_cost": 10,
+            "weapon_id": 15
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 1,
+            "name": "Unity Rover",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 11,
+            "stored_cost": 2,
+            "weapon_id": 0
+          },
+          {
+            "ability_flags": 32,
+            "armor_id": 0,
+            "chassis_id": 6,
+            "name": "Unity Scout Chopper",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 12,
+            "stored_cost": 3,
+            "weapon_id": 0
+          },
+          {
+            "ability_flags": 8388608,
+            "armor_id": 0,
+            "chassis_id": 3,
+            "name": "Unity Foil",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 13,
+            "stored_cost": 3,
+            "weapon_id": 19
+          },
+          {
+            "ability_flags": 64,
+            "armor_id": 9,
+            "chassis_id": 3,
+            "name": "Sealurk",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 14,
+            "stored_cost": 6,
+            "weapon_id": 15
+          },
+          {
+            "ability_flags": 32768,
+            "armor_id": 9,
+            "chassis_id": 0,
+            "name": "Spore Launcher",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 15,
+            "stored_cost": 5,
+            "weapon_id": 15
+          },
+          {
+            "ability_flags": 4194304,
+            "armor_id": 11,
+            "chassis_id": 0,
+            "name": "Battle Ogre MK1",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 16,
+            "stored_cost": 10,
+            "weapon_id": 12
+          },
+          {
+            "ability_flags": 37748736,
+            "armor_id": 13,
+            "chassis_id": 0,
+            "name": "Battle Ogre MK2",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 2,
+            "slot": 17,
+            "stored_cost": 15,
+            "weapon_id": 13
+          },
+          {
+            "ability_flags": 37748736,
+            "armor_id": 8,
+            "chassis_id": 1,
+            "name": "Battle Ogre MK3",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 3,
+            "slot": 18,
+            "stored_cost": 20,
+            "weapon_id": 14
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 9,
+            "chassis_id": 0,
+            "name": "Fungal Tower",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 19,
+            "stored_cost": 11,
+            "weapon_id": 15
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 0,
+            "name": "Unity Mining Laser",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 20,
+            "stored_cost": 2,
+            "weapon_id": 1
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 3,
+            "name": "Sea Escape Pod",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 21,
+            "stored_cost": 7,
+            "weapon_id": 17
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 3,
+            "name": "Unity Gunship",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 22,
+            "stored_cost": 2,
+            "weapon_id": 0
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 1,
+            "chassis_id": 0,
+            "name": "Synthmetal Sentinels",
+            "obsolete_for_player": false,
+            "prototyped": true,
+            "reactor_id": 1,
+            "slot": 256,
+            "stored_cost": 2,
+            "weapon_id": 0
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 1,
+            "name": "Scout Rover",
+            "obsolete_for_player": false,
+            "prototyped": true,
+            "reactor_id": 1,
+            "slot": 320,
+            "stored_cost": 2,
+            "weapon_id": 0
+          }
+        ],
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "id": "initial-map",
+            "native": {
+              "modal_state": 0,
+              "selected_index": 0,
+              "visible": false
+            },
+            "paint": null,
+            "view": "map"
+          },
+          {
+            "id": "open-city",
+            "native": {
+              "modal_state": 0,
+              "selected_index": 0,
+              "visible": false
+            },
+            "paint": {
+              "change-production": [
+                139,
+                714,
+                237,
+                734
+              ],
+              "city-name": [
+                401,
+                590,
+                623,
+                614
+              ],
+              "production-pane": [
+                8,
+                571,
+                136,
+                759
+              ]
+            },
+            "view": "city"
+          },
+          {
+            "id": "open-picker",
+            "native": {
+              "button_local_bounds": {
+                "cancel": [
+                  466,
+                  440,
+                  566,
+                  460
+                ],
+                "help": [
+                  157,
+                  440,
+                  257,
+                  460
+                ],
+                "ok": [
+                  363,
+                  440,
+                  463,
+                  460
+                ],
+                "workshop": [
+                  260,
+                  440,
+                  360,
+                  460
+                ]
+              },
+              "capacity": 20,
+              "cell_stride": [
+                135,
+                108
+              ],
+              "columns": 5,
+              "first_item": 0,
+              "item_count": 5,
+              "local_bounds": [
+                0,
+                0,
+                758,
+                490
+              ],
+              "modal_state": 1,
+              "options": [
+                {
+                  "details": [
+                    "0 turns",
+                    "1-1-1"
+                  ],
+                  "label": "Scout Patrol",
+                  "native_id": 2
+                },
+                {
+                  "details": [
+                    "15 turns",
+                    "0-1-1"
+                  ],
+                  "label": "Colony Pod",
+                  "native_id": 0
+                },
+                {
+                  "details": [
+                    "7 turns",
+                    "0-1-1"
+                  ],
+                  "label": "Formers",
+                  "native_id": 1
+                },
+                {
+                  "details": [
+                    "1 Energy per turn",
+                    "Minerals to Energy"
+                  ],
+                  "label": "Stockpile Energy",
+                  "native_id": 69
+                },
+                {
+                  "details": [
+                    "151 turns",
+                    "Terraform Rate +50%"
+                  ],
+                  "label": "The Weather Paradigm",
+                  "native_id": 72
+                }
+              ],
+              "rows": 4,
+              "scrollbar_visible": false,
+              "selected_index": 2,
+              "visible": true
+            },
+            "paint": {
+              "buttons": [
+                {
+                  "bounds": [
+                    306,
+                    505,
+                    406,
+                    525
+                  ],
+                  "id": "help",
+                  "label": {
+                    "bounds": [
+                      338,
+                      510,
+                      373,
+                      520
+                    ],
+                    "text": "HELP"
+                  }
+                },
+                {
+                  "bounds": [
+                    409,
+                    505,
+                    509,
+                    525
+                  ],
+                  "id": "workshop",
+                  "label": {
+                    "bounds": [
+                      417,
+                      510,
+                      500,
+                      520
+                    ],
+                    "text": "WORKSHOP"
+                  }
+                },
+                {
+                  "bounds": [
+                    512,
+                    505,
+                    612,
+                    525
+                  ],
+                  "id": "ok",
+                  "label": {
+                    "bounds": [
+                      552,
+                      510,
+                      571,
+                      520
+                    ],
+                    "text": "OK"
+                  }
+                },
+                {
+                  "bounds": [
+                    615,
+                    505,
+                    715,
+                    525
+                  ],
+                  "id": "cancel",
+                  "label": {
+                    "bounds": [
+                      637,
+                      510,
+                      692,
+                      520
+                    ],
+                    "text": "CANCEL"
+                  }
+                }
+              ],
+              "cards": [
+                {
+                  "bounds": [
+                    176,
+                    69,
+                    308,
+                    174
+                  ],
+                  "focus_outline": null,
+                  "index": 0,
+                  "option": {
+                    "detail_bounds": [
+                      [
+                        226,
+                        153,
+                        257,
+                        160
+                      ],
+                      [
+                        231,
+                        163,
+                        253,
+                        170
+                      ]
+                    ],
+                    "details": [
+                      "0 turns",
+                      "1-1-1"
+                    ],
+                    "icon_bounds": [
+                      240,
+                      98,
+                      249,
+                      124
+                    ],
+                    "label": "Scout Patrol",
+                    "label_bounds": [
+                      207,
+                      76,
+                      276,
+                      85
+                    ],
+                    "native_id": 2
+                  }
+                },
+                {
+                  "bounds": [
+                    311,
+                    69,
+                    443,
+                    174
+                  ],
+                  "focus_outline": null,
+                  "index": 1,
+                  "option": {
+                    "detail_bounds": [
+                      [
+                        359,
+                        153,
+                        395,
+                        160
+                      ],
+                      [
+                        365,
+                        163,
+                        388,
+                        170
+                      ]
+                    ],
+                    "details": [
+                      "15 turns",
+                      "0-1-1"
+                    ],
+                    "icon_bounds": [
+                      350,
+                      91,
+                      403,
+                      140
+                    ],
+                    "label": "Colony Pod",
+                    "label_bounds": [
+                      344,
+                      76,
+                      406,
+                      87
+                    ],
+                    "native_id": 0
+                  }
+                },
+                {
+                  "bounds": [
+                    446,
+                    69,
+                    578,
+                    174
+                  ],
+                  "focus_outline": [
+                    447,
+                    70,
+                    577,
+                    173
+                  ],
+                  "index": 2,
+                  "option": {
+                    "detail_bounds": [
+                      [
+                        497,
+                        153,
+                        527,
+                        160
+                      ],
+                      [
+                        500,
+                        163,
+                        523,
+                        170
+                      ]
+                    ],
+                    "details": [
+                      "7 turns",
+                      "0-1-1"
+                    ],
+                    "icon_bounds": [
+                      485,
+                      94,
+                      539,
+                      144
+                    ],
+                    "label": "Formers",
+                    "label_bounds": [
+                      488,
+                      76,
+                      534,
+                      85
+                    ],
+                    "native_id": 1
+                  }
+                },
+                {
+                  "bounds": [
+                    581,
+                    69,
+                    713,
+                    174
+                  ],
+                  "focus_outline": null,
+                  "index": 3,
+                  "option": {
+                    "detail_bounds": [
+                      [
+                        607,
+                        153,
+                        686,
+                        162
+                      ],
+                      [
+                        605,
+                        163,
+                        692,
+                        172
+                      ]
+                    ],
+                    "details": [
+                      "1 Energy per turn",
+                      "Minerals to Energy"
+                    ],
+                    "icon_bounds": [
+                      625,
+                      100,
+                      670,
+                      142
+                    ],
+                    "label": "Stockpile Energy",
+                    "label_bounds": [
+                      598,
+                      76,
+                      693,
+                      87
+                    ],
+                    "native_id": 69
+                  }
+                },
+                {
+                  "bounds": [
+                    716,
+                    69,
+                    848,
+                    174
+                  ],
+                  "focus_outline": null,
+                  "index": 4,
+                  "option": {
+                    "detail_bounds": [
+                      [
+                        761,
+                        153,
+                        803,
+                        160
+                      ],
+                      [
+                        732,
+                        163,
+                        833,
+                        170
+                      ]
+                    ],
+                    "details": [
+                      "151 turns",
+                      "Terraform Rate +50%"
+                    ],
+                    "icon_bounds": [
+                      760,
+                      99,
+                      805,
+                      144
+                    ],
+                    "label": "The Weather Paradigm",
+                    "label_bounds": [
+                      717,
+                      76,
+                      847,
+                      87
+                    ],
+                    "native_id": 72
+                  }
+                },
+                {
+                  "bounds": [
+                    176,
+                    177,
+                    308,
+                    282
+                  ],
+                  "focus_outline": null,
+                  "index": 5,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    311,
+                    177,
+                    443,
+                    282
+                  ],
+                  "focus_outline": null,
+                  "index": 6,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    446,
+                    177,
+                    578,
+                    282
+                  ],
+                  "focus_outline": null,
+                  "index": 7,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    581,
+                    177,
+                    713,
+                    282
+                  ],
+                  "focus_outline": null,
+                  "index": 8,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    716,
+                    177,
+                    848,
+                    282
+                  ],
+                  "focus_outline": null,
+                  "index": 9,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    176,
+                    285,
+                    308,
+                    390
+                  ],
+                  "focus_outline": null,
+                  "index": 10,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    311,
+                    285,
+                    443,
+                    390
+                  ],
+                  "focus_outline": null,
+                  "index": 11,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    446,
+                    285,
+                    578,
+                    390
+                  ],
+                  "focus_outline": null,
+                  "index": 12,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    581,
+                    285,
+                    713,
+                    390
+                  ],
+                  "focus_outline": null,
+                  "index": 13,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    716,
+                    285,
+                    848,
+                    390
+                  ],
+                  "focus_outline": null,
+                  "index": 14,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    176,
+                    393,
+                    308,
+                    498
+                  ],
+                  "focus_outline": null,
+                  "index": 15,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    311,
+                    393,
+                    443,
+                    498
+                  ],
+                  "focus_outline": null,
+                  "index": 16,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    446,
+                    393,
+                    578,
+                    498
+                  ],
+                  "focus_outline": null,
+                  "index": 17,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    581,
+                    393,
+                    713,
+                    498
+                  ],
+                  "focus_outline": null,
+                  "index": 18,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    716,
+                    393,
+                    848,
+                    498
+                  ],
+                  "focus_outline": null,
+                  "index": 19,
+                  "option": null
+                }
+              ],
+              "footer_bounds": [
+                303,
+                502,
+                718,
+                528
+              ],
+              "grid_bounds": [
+                176,
+                69,
+                848,
+                498
+              ]
+            },
+            "view": "picker"
+          },
+          {
+            "id": "right",
+            "native": {
+              "button_local_bounds": {
+                "cancel": [
+                  466,
+                  440,
+                  566,
+                  460
+                ],
+                "help": [
+                  157,
+                  440,
+                  257,
+                  460
+                ],
+                "ok": [
+                  363,
+                  440,
+                  463,
+                  460
+                ],
+                "workshop": [
+                  260,
+                  440,
+                  360,
+                  460
+                ]
+              },
+              "capacity": 20,
+              "cell_stride": [
+                135,
+                108
+              ],
+              "columns": 5,
+              "first_item": 0,
+              "item_count": 5,
+              "local_bounds": [
+                0,
+                0,
+                758,
+                490
+              ],
+              "modal_state": 1,
+              "options": [
+                {
+                  "details": [
+                    "0 turns",
+                    "1-1-1"
+                  ],
+                  "label": "Scout Patrol",
+                  "native_id": 2
+                },
+                {
+                  "details": [
+                    "15 turns",
+                    "0-1-1"
+                  ],
+                  "label": "Colony Pod",
+                  "native_id": 0
+                },
+                {
+                  "details": [
+                    "7 turns",
+                    "0-1-1"
+                  ],
+                  "label": "Formers",
+                  "native_id": 1
+                },
+                {
+                  "details": [
+                    "1 Energy per turn",
+                    "Minerals to Energy"
+                  ],
+                  "label": "Stockpile Energy",
+                  "native_id": 69
+                },
+                {
+                  "details": [
+                    "151 turns",
+                    "Terraform Rate +50%"
+                  ],
+                  "label": "The Weather Paradigm",
+                  "native_id": 72
+                }
+              ],
+              "rows": 4,
+              "scrollbar_visible": false,
+              "selected_index": 3,
+              "visible": true
+            },
+            "paint": {
+              "buttons": [
+                {
+                  "bounds": [
+                    306,
+                    505,
+                    406,
+                    525
+                  ],
+                  "id": "help",
+                  "label": {
+                    "bounds": [
+                      338,
+                      510,
+                      373,
+                      520
+                    ],
+                    "text": "HELP"
+                  }
+                },
+                {
+                  "bounds": [
+                    409,
+                    505,
+                    509,
+                    525
+                  ],
+                  "id": "workshop",
+                  "label": {
+                    "bounds": [
+                      417,
+                      510,
+                      500,
+                      520
+                    ],
+                    "text": "WORKSHOP"
+                  }
+                },
+                {
+                  "bounds": [
+                    512,
+                    505,
+                    612,
+                    525
+                  ],
+                  "id": "ok",
+                  "label": {
+                    "bounds": [
+                      552,
+                      510,
+                      571,
+                      520
+                    ],
+                    "text": "OK"
+                  }
+                },
+                {
+                  "bounds": [
+                    615,
+                    505,
+                    715,
+                    525
+                  ],
+                  "id": "cancel",
+                  "label": {
+                    "bounds": [
+                      637,
+                      510,
+                      692,
+                      520
+                    ],
+                    "text": "CANCEL"
+                  }
+                }
+              ],
+              "cards": [
+                {
+                  "bounds": [
+                    176,
+                    69,
+                    308,
+                    174
+                  ],
+                  "focus_outline": null,
+                  "index": 0,
+                  "option": {
+                    "detail_bounds": [
+                      [
+                        226,
+                        153,
+                        257,
+                        160
+                      ],
+                      [
+                        231,
+                        163,
+                        253,
+                        170
+                      ]
+                    ],
+                    "details": [
+                      "0 turns",
+                      "1-1-1"
+                    ],
+                    "icon_bounds": [
+                      240,
+                      98,
+                      249,
+                      124
+                    ],
+                    "label": "Scout Patrol",
+                    "label_bounds": [
+                      207,
+                      76,
+                      276,
+                      85
+                    ],
+                    "native_id": 2
+                  }
+                },
+                {
+                  "bounds": [
+                    311,
+                    69,
+                    443,
+                    174
+                  ],
+                  "focus_outline": null,
+                  "index": 1,
+                  "option": {
+                    "detail_bounds": [
+                      [
+                        359,
+                        153,
+                        395,
+                        160
+                      ],
+                      [
+                        365,
+                        163,
+                        388,
+                        170
+                      ]
+                    ],
+                    "details": [
+                      "15 turns",
+                      "0-1-1"
+                    ],
+                    "icon_bounds": [
+                      350,
+                      91,
+                      403,
+                      140
+                    ],
+                    "label": "Colony Pod",
+                    "label_bounds": [
+                      344,
+                      76,
+                      406,
+                      87
+                    ],
+                    "native_id": 0
+                  }
+                },
+                {
+                  "bounds": [
+                    446,
+                    69,
+                    578,
+                    174
+                  ],
+                  "focus_outline": null,
+                  "index": 2,
+                  "option": {
+                    "detail_bounds": [
+                      [
+                        497,
+                        153,
+                        527,
+                        160
+                      ],
+                      [
+                        500,
+                        163,
+                        523,
+                        170
+                      ]
+                    ],
+                    "details": [
+                      "7 turns",
+                      "0-1-1"
+                    ],
+                    "icon_bounds": [
+                      485,
+                      94,
+                      538,
+                      140
+                    ],
+                    "label": "Formers",
+                    "label_bounds": [
+                      488,
+                      76,
+                      534,
+                      85
+                    ],
+                    "native_id": 1
+                  }
+                },
+                {
+                  "bounds": [
+                    581,
+                    69,
+                    713,
+                    174
+                  ],
+                  "focus_outline": [
+                    582,
+                    70,
+                    712,
+                    173
+                  ],
+                  "index": 3,
+                  "option": {
+                    "detail_bounds": [
+                      [
+                        607,
+                        153,
+                        686,
+                        162
+                      ],
+                      [
+                        605,
+                        163,
+                        692,
+                        172
+                      ]
+                    ],
+                    "details": [
+                      "1 Energy per turn",
+                      "Minerals to Energy"
+                    ],
+                    "icon_bounds": [
+                      625,
+                      100,
+                      670,
+                      142
+                    ],
+                    "label": "Stockpile Energy",
+                    "label_bounds": [
+                      598,
+                      76,
+                      693,
+                      87
+                    ],
+                    "native_id": 69
+                  }
+                },
+                {
+                  "bounds": [
+                    716,
+                    69,
+                    848,
+                    174
+                  ],
+                  "focus_outline": null,
+                  "index": 4,
+                  "option": {
+                    "detail_bounds": [
+                      [
+                        761,
+                        153,
+                        803,
+                        160
+                      ],
+                      [
+                        732,
+                        163,
+                        833,
+                        170
+                      ]
+                    ],
+                    "details": [
+                      "151 turns",
+                      "Terraform Rate +50%"
+                    ],
+                    "icon_bounds": [
+                      760,
+                      99,
+                      805,
+                      144
+                    ],
+                    "label": "The Weather Paradigm",
+                    "label_bounds": [
+                      717,
+                      76,
+                      847,
+                      87
+                    ],
+                    "native_id": 72
+                  }
+                },
+                {
+                  "bounds": [
+                    176,
+                    177,
+                    308,
+                    282
+                  ],
+                  "focus_outline": null,
+                  "index": 5,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    311,
+                    177,
+                    443,
+                    282
+                  ],
+                  "focus_outline": null,
+                  "index": 6,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    446,
+                    177,
+                    578,
+                    282
+                  ],
+                  "focus_outline": null,
+                  "index": 7,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    581,
+                    177,
+                    713,
+                    282
+                  ],
+                  "focus_outline": null,
+                  "index": 8,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    716,
+                    177,
+                    848,
+                    282
+                  ],
+                  "focus_outline": null,
+                  "index": 9,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    176,
+                    285,
+                    308,
+                    390
+                  ],
+                  "focus_outline": null,
+                  "index": 10,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    311,
+                    285,
+                    443,
+                    390
+                  ],
+                  "focus_outline": null,
+                  "index": 11,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    446,
+                    285,
+                    578,
+                    390
+                  ],
+                  "focus_outline": null,
+                  "index": 12,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    581,
+                    285,
+                    713,
+                    390
+                  ],
+                  "focus_outline": null,
+                  "index": 13,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    716,
+                    285,
+                    848,
+                    390
+                  ],
+                  "focus_outline": null,
+                  "index": 14,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    176,
+                    393,
+                    308,
+                    498
+                  ],
+                  "focus_outline": null,
+                  "index": 15,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    311,
+                    393,
+                    443,
+                    498
+                  ],
+                  "focus_outline": null,
+                  "index": 16,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    446,
+                    393,
+                    578,
+                    498
+                  ],
+                  "focus_outline": null,
+                  "index": 17,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    581,
+                    393,
+                    713,
+                    498
+                  ],
+                  "focus_outline": null,
+                  "index": 18,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    716,
+                    393,
+                    848,
+                    498
+                  ],
+                  "focus_outline": null,
+                  "index": 19,
+                  "option": null
+                }
+              ],
+              "footer_bounds": [
+                303,
+                502,
+                718,
+                528
+              ],
+              "grid_bounds": [
+                176,
+                69,
+                848,
+                498
+              ]
+            },
+            "view": "picker"
+          },
+          {
+            "id": "tab",
+            "native": {
+              "button_local_bounds": {
+                "cancel": [
+                  466,
+                  440,
+                  566,
+                  460
+                ],
+                "help": [
+                  157,
+                  440,
+                  257,
+                  460
+                ],
+                "ok": [
+                  363,
+                  440,
+                  463,
+                  460
+                ],
+                "workshop": [
+                  260,
+                  440,
+                  360,
+                  460
+                ]
+              },
+              "capacity": 20,
+              "cell_stride": [
+                135,
+                108
+              ],
+              "columns": 5,
+              "first_item": 0,
+              "item_count": 5,
+              "local_bounds": [
+                0,
+                0,
+                758,
+                490
+              ],
+              "modal_state": 1,
+              "options": [
+                {
+                  "details": [
+                    "0 turns",
+                    "1-1-1"
+                  ],
+                  "label": "Scout Patrol",
+                  "native_id": 2
+                },
+                {
+                  "details": [
+                    "15 turns",
+                    "0-1-1"
+                  ],
+                  "label": "Colony Pod",
+                  "native_id": 0
+                },
+                {
+                  "details": [
+                    "7 turns",
+                    "0-1-1"
+                  ],
+                  "label": "Formers",
+                  "native_id": 1
+                },
+                {
+                  "details": [
+                    "1 Energy per turn",
+                    "Minerals to Energy"
+                  ],
+                  "label": "Stockpile Energy",
+                  "native_id": 69
+                },
+                {
+                  "details": [
+                    "151 turns",
+                    "Terraform Rate +50%"
+                  ],
+                  "label": "The Weather Paradigm",
+                  "native_id": 72
+                }
+              ],
+              "rows": 4,
+              "scrollbar_visible": false,
+              "selected_index": 3,
+              "visible": true
+            },
+            "paint": {
+              "buttons": [
+                {
+                  "bounds": [
+                    306,
+                    505,
+                    406,
+                    525
+                  ],
+                  "id": "help",
+                  "label": {
+                    "bounds": [
+                      338,
+                      510,
+                      373,
+                      520
+                    ],
+                    "text": "HELP"
+                  }
+                },
+                {
+                  "bounds": [
+                    409,
+                    505,
+                    509,
+                    525
+                  ],
+                  "id": "workshop",
+                  "label": {
+                    "bounds": [
+                      417,
+                      510,
+                      500,
+                      520
+                    ],
+                    "text": "WORKSHOP"
+                  }
+                },
+                {
+                  "bounds": [
+                    512,
+                    505,
+                    612,
+                    525
+                  ],
+                  "id": "ok",
+                  "label": {
+                    "bounds": [
+                      552,
+                      510,
+                      571,
+                      520
+                    ],
+                    "text": "OK"
+                  }
+                },
+                {
+                  "bounds": [
+                    615,
+                    505,
+                    715,
+                    525
+                  ],
+                  "id": "cancel",
+                  "label": {
+                    "bounds": [
+                      637,
+                      510,
+                      692,
+                      520
+                    ],
+                    "text": "CANCEL"
+                  }
+                }
+              ],
+              "cards": [
+                {
+                  "bounds": [
+                    176,
+                    69,
+                    308,
+                    174
+                  ],
+                  "focus_outline": null,
+                  "index": 0,
+                  "option": {
+                    "detail_bounds": [
+                      [
+                        226,
+                        153,
+                        257,
+                        160
+                      ],
+                      [
+                        231,
+                        163,
+                        253,
+                        170
+                      ]
+                    ],
+                    "details": [
+                      "0 turns",
+                      "1-1-1"
+                    ],
+                    "icon_bounds": [
+                      240,
+                      98,
+                      249,
+                      124
+                    ],
+                    "label": "Scout Patrol",
+                    "label_bounds": [
+                      207,
+                      76,
+                      276,
+                      85
+                    ],
+                    "native_id": 2
+                  }
+                },
+                {
+                  "bounds": [
+                    311,
+                    69,
+                    443,
+                    174
+                  ],
+                  "focus_outline": null,
+                  "index": 1,
+                  "option": {
+                    "detail_bounds": [
+                      [
+                        359,
+                        153,
+                        395,
+                        160
+                      ],
+                      [
+                        365,
+                        163,
+                        388,
+                        170
+                      ]
+                    ],
+                    "details": [
+                      "15 turns",
+                      "0-1-1"
+                    ],
+                    "icon_bounds": [
+                      350,
+                      91,
+                      403,
+                      140
+                    ],
+                    "label": "Colony Pod",
+                    "label_bounds": [
+                      344,
+                      76,
+                      406,
+                      87
+                    ],
+                    "native_id": 0
+                  }
+                },
+                {
+                  "bounds": [
+                    446,
+                    69,
+                    578,
+                    174
+                  ],
+                  "focus_outline": null,
+                  "index": 2,
+                  "option": {
+                    "detail_bounds": [
+                      [
+                        497,
+                        153,
+                        527,
+                        160
+                      ],
+                      [
+                        500,
+                        163,
+                        523,
+                        170
+                      ]
+                    ],
+                    "details": [
+                      "7 turns",
+                      "0-1-1"
+                    ],
+                    "icon_bounds": [
+                      485,
+                      94,
+                      538,
+                      140
+                    ],
+                    "label": "Formers",
+                    "label_bounds": [
+                      488,
+                      76,
+                      534,
+                      85
+                    ],
+                    "native_id": 1
+                  }
+                },
+                {
+                  "bounds": [
+                    581,
+                    69,
+                    713,
+                    174
+                  ],
+                  "focus_outline": [
+                    582,
+                    70,
+                    712,
+                    173
+                  ],
+                  "index": 3,
+                  "option": {
+                    "detail_bounds": [
+                      [
+                        607,
+                        153,
+                        686,
+                        162
+                      ],
+                      [
+                        605,
+                        163,
+                        692,
+                        172
+                      ]
+                    ],
+                    "details": [
+                      "1 Energy per turn",
+                      "Minerals to Energy"
+                    ],
+                    "icon_bounds": [
+                      625,
+                      100,
+                      670,
+                      142
+                    ],
+                    "label": "Stockpile Energy",
+                    "label_bounds": [
+                      598,
+                      76,
+                      693,
+                      87
+                    ],
+                    "native_id": 69
+                  }
+                },
+                {
+                  "bounds": [
+                    716,
+                    69,
+                    848,
+                    174
+                  ],
+                  "focus_outline": null,
+                  "index": 4,
+                  "option": {
+                    "detail_bounds": [
+                      [
+                        761,
+                        153,
+                        803,
+                        160
+                      ],
+                      [
+                        732,
+                        163,
+                        833,
+                        170
+                      ]
+                    ],
+                    "details": [
+                      "151 turns",
+                      "Terraform Rate +50%"
+                    ],
+                    "icon_bounds": [
+                      760,
+                      99,
+                      805,
+                      144
+                    ],
+                    "label": "The Weather Paradigm",
+                    "label_bounds": [
+                      717,
+                      76,
+                      847,
+                      87
+                    ],
+                    "native_id": 72
+                  }
+                },
+                {
+                  "bounds": [
+                    176,
+                    177,
+                    308,
+                    282
+                  ],
+                  "focus_outline": null,
+                  "index": 5,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    311,
+                    177,
+                    443,
+                    282
+                  ],
+                  "focus_outline": null,
+                  "index": 6,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    446,
+                    177,
+                    578,
+                    282
+                  ],
+                  "focus_outline": null,
+                  "index": 7,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    581,
+                    177,
+                    713,
+                    282
+                  ],
+                  "focus_outline": null,
+                  "index": 8,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    716,
+                    177,
+                    848,
+                    282
+                  ],
+                  "focus_outline": null,
+                  "index": 9,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    176,
+                    285,
+                    308,
+                    390
+                  ],
+                  "focus_outline": null,
+                  "index": 10,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    311,
+                    285,
+                    443,
+                    390
+                  ],
+                  "focus_outline": null,
+                  "index": 11,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    446,
+                    285,
+                    578,
+                    390
+                  ],
+                  "focus_outline": null,
+                  "index": 12,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    581,
+                    285,
+                    713,
+                    390
+                  ],
+                  "focus_outline": null,
+                  "index": 13,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    716,
+                    285,
+                    848,
+                    390
+                  ],
+                  "focus_outline": null,
+                  "index": 14,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    176,
+                    393,
+                    308,
+                    498
+                  ],
+                  "focus_outline": null,
+                  "index": 15,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    311,
+                    393,
+                    443,
+                    498
+                  ],
+                  "focus_outline": null,
+                  "index": 16,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    446,
+                    393,
+                    578,
+                    498
+                  ],
+                  "focus_outline": null,
+                  "index": 17,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    581,
+                    393,
+                    713,
+                    498
+                  ],
+                  "focus_outline": null,
+                  "index": 18,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    716,
+                    393,
+                    848,
+                    498
+                  ],
+                  "focus_outline": null,
+                  "index": 19,
+                  "option": null
+                }
+              ],
+              "footer_bounds": [
+                303,
+                502,
+                718,
+                528
+              ],
+              "grid_bounds": [
+                176,
+                69,
+                848,
+                498
+              ]
+            },
+            "view": "picker"
+          },
+          {
+            "id": "page-down",
+            "native": {
+              "button_local_bounds": {
+                "cancel": [
+                  466,
+                  440,
+                  566,
+                  460
+                ],
+                "help": [
+                  157,
+                  440,
+                  257,
+                  460
+                ],
+                "ok": [
+                  363,
+                  440,
+                  463,
+                  460
+                ],
+                "workshop": [
+                  260,
+                  440,
+                  360,
+                  460
+                ]
+              },
+              "capacity": 20,
+              "cell_stride": [
+                135,
+                108
+              ],
+              "columns": 5,
+              "first_item": 0,
+              "item_count": 5,
+              "local_bounds": [
+                0,
+                0,
+                758,
+                490
+              ],
+              "modal_state": 1,
+              "options": [
+                {
+                  "details": [
+                    "0 turns",
+                    "1-1-1"
+                  ],
+                  "label": "Scout Patrol",
+                  "native_id": 2
+                },
+                {
+                  "details": [
+                    "15 turns",
+                    "0-1-1"
+                  ],
+                  "label": "Colony Pod",
+                  "native_id": 0
+                },
+                {
+                  "details": [
+                    "7 turns",
+                    "0-1-1"
+                  ],
+                  "label": "Formers",
+                  "native_id": 1
+                },
+                {
+                  "details": [
+                    "1 Energy per turn",
+                    "Minerals to Energy"
+                  ],
+                  "label": "Stockpile Energy",
+                  "native_id": 69
+                },
+                {
+                  "details": [
+                    "151 turns",
+                    "Terraform Rate +50%"
+                  ],
+                  "label": "The Weather Paradigm",
+                  "native_id": 72
+                }
+              ],
+              "rows": 4,
+              "scrollbar_visible": false,
+              "selected_index": 3,
+              "visible": true
+            },
+            "paint": {
+              "buttons": [
+                {
+                  "bounds": [
+                    306,
+                    505,
+                    406,
+                    525
+                  ],
+                  "id": "help",
+                  "label": {
+                    "bounds": [
+                      338,
+                      510,
+                      373,
+                      520
+                    ],
+                    "text": "HELP"
+                  }
+                },
+                {
+                  "bounds": [
+                    409,
+                    505,
+                    509,
+                    525
+                  ],
+                  "id": "workshop",
+                  "label": {
+                    "bounds": [
+                      417,
+                      510,
+                      500,
+                      520
+                    ],
+                    "text": "WORKSHOP"
+                  }
+                },
+                {
+                  "bounds": [
+                    512,
+                    505,
+                    612,
+                    525
+                  ],
+                  "id": "ok",
+                  "label": {
+                    "bounds": [
+                      552,
+                      510,
+                      571,
+                      520
+                    ],
+                    "text": "OK"
+                  }
+                },
+                {
+                  "bounds": [
+                    615,
+                    505,
+                    715,
+                    525
+                  ],
+                  "id": "cancel",
+                  "label": {
+                    "bounds": [
+                      637,
+                      510,
+                      692,
+                      520
+                    ],
+                    "text": "CANCEL"
+                  }
+                }
+              ],
+              "cards": [
+                {
+                  "bounds": [
+                    176,
+                    69,
+                    308,
+                    174
+                  ],
+                  "focus_outline": null,
+                  "index": 0,
+                  "option": {
+                    "detail_bounds": [
+                      [
+                        226,
+                        153,
+                        257,
+                        160
+                      ],
+                      [
+                        231,
+                        163,
+                        253,
+                        170
+                      ]
+                    ],
+                    "details": [
+                      "0 turns",
+                      "1-1-1"
+                    ],
+                    "icon_bounds": [
+                      240,
+                      98,
+                      249,
+                      124
+                    ],
+                    "label": "Scout Patrol",
+                    "label_bounds": [
+                      207,
+                      76,
+                      276,
+                      85
+                    ],
+                    "native_id": 2
+                  }
+                },
+                {
+                  "bounds": [
+                    311,
+                    69,
+                    443,
+                    174
+                  ],
+                  "focus_outline": null,
+                  "index": 1,
+                  "option": {
+                    "detail_bounds": [
+                      [
+                        359,
+                        153,
+                        395,
+                        160
+                      ],
+                      [
+                        365,
+                        163,
+                        388,
+                        170
+                      ]
+                    ],
+                    "details": [
+                      "15 turns",
+                      "0-1-1"
+                    ],
+                    "icon_bounds": [
+                      350,
+                      91,
+                      403,
+                      140
+                    ],
+                    "label": "Colony Pod",
+                    "label_bounds": [
+                      344,
+                      76,
+                      406,
+                      87
+                    ],
+                    "native_id": 0
+                  }
+                },
+                {
+                  "bounds": [
+                    446,
+                    69,
+                    578,
+                    174
+                  ],
+                  "focus_outline": null,
+                  "index": 2,
+                  "option": {
+                    "detail_bounds": [
+                      [
+                        497,
+                        153,
+                        527,
+                        160
+                      ],
+                      [
+                        500,
+                        163,
+                        523,
+                        170
+                      ]
+                    ],
+                    "details": [
+                      "7 turns",
+                      "0-1-1"
+                    ],
+                    "icon_bounds": [
+                      485,
+                      94,
+                      538,
+                      140
+                    ],
+                    "label": "Formers",
+                    "label_bounds": [
+                      488,
+                      76,
+                      534,
+                      85
+                    ],
+                    "native_id": 1
+                  }
+                },
+                {
+                  "bounds": [
+                    581,
+                    69,
+                    713,
+                    174
+                  ],
+                  "focus_outline": [
+                    582,
+                    70,
+                    712,
+                    173
+                  ],
+                  "index": 3,
+                  "option": {
+                    "detail_bounds": [
+                      [
+                        607,
+                        153,
+                        686,
+                        162
+                      ],
+                      [
+                        605,
+                        163,
+                        692,
+                        172
+                      ]
+                    ],
+                    "details": [
+                      "1 Energy per turn",
+                      "Minerals to Energy"
+                    ],
+                    "icon_bounds": [
+                      625,
+                      100,
+                      670,
+                      142
+                    ],
+                    "label": "Stockpile Energy",
+                    "label_bounds": [
+                      598,
+                      76,
+                      693,
+                      87
+                    ],
+                    "native_id": 69
+                  }
+                },
+                {
+                  "bounds": [
+                    716,
+                    69,
+                    848,
+                    174
+                  ],
+                  "focus_outline": null,
+                  "index": 4,
+                  "option": {
+                    "detail_bounds": [
+                      [
+                        761,
+                        153,
+                        803,
+                        160
+                      ],
+                      [
+                        732,
+                        163,
+                        833,
+                        170
+                      ]
+                    ],
+                    "details": [
+                      "151 turns",
+                      "Terraform Rate +50%"
+                    ],
+                    "icon_bounds": [
+                      760,
+                      99,
+                      805,
+                      144
+                    ],
+                    "label": "The Weather Paradigm",
+                    "label_bounds": [
+                      717,
+                      76,
+                      847,
+                      87
+                    ],
+                    "native_id": 72
+                  }
+                },
+                {
+                  "bounds": [
+                    176,
+                    177,
+                    308,
+                    282
+                  ],
+                  "focus_outline": null,
+                  "index": 5,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    311,
+                    177,
+                    443,
+                    282
+                  ],
+                  "focus_outline": null,
+                  "index": 6,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    446,
+                    177,
+                    578,
+                    282
+                  ],
+                  "focus_outline": null,
+                  "index": 7,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    581,
+                    177,
+                    713,
+                    282
+                  ],
+                  "focus_outline": null,
+                  "index": 8,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    716,
+                    177,
+                    848,
+                    282
+                  ],
+                  "focus_outline": null,
+                  "index": 9,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    176,
+                    285,
+                    308,
+                    390
+                  ],
+                  "focus_outline": null,
+                  "index": 10,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    311,
+                    285,
+                    443,
+                    390
+                  ],
+                  "focus_outline": null,
+                  "index": 11,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    446,
+                    285,
+                    578,
+                    390
+                  ],
+                  "focus_outline": null,
+                  "index": 12,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    581,
+                    285,
+                    713,
+                    390
+                  ],
+                  "focus_outline": null,
+                  "index": 13,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    716,
+                    285,
+                    848,
+                    390
+                  ],
+                  "focus_outline": null,
+                  "index": 14,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    176,
+                    393,
+                    308,
+                    498
+                  ],
+                  "focus_outline": null,
+                  "index": 15,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    311,
+                    393,
+                    443,
+                    498
+                  ],
+                  "focus_outline": null,
+                  "index": 16,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    446,
+                    393,
+                    578,
+                    498
+                  ],
+                  "focus_outline": null,
+                  "index": 17,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    581,
+                    393,
+                    713,
+                    498
+                  ],
+                  "focus_outline": null,
+                  "index": 18,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    716,
+                    393,
+                    848,
+                    498
+                  ],
+                  "focus_outline": null,
+                  "index": 19,
+                  "option": null
+                }
+              ],
+              "footer_bounds": [
+                303,
+                502,
+                718,
+                528
+              ],
+              "grid_bounds": [
+                176,
+                69,
+                848,
+                498
+              ]
+            },
+            "view": "picker"
+          },
+          {
+            "id": "pointer-scout",
+            "native": {
+              "button_local_bounds": {
+                "cancel": [
+                  466,
+                  440,
+                  566,
+                  460
+                ],
+                "help": [
+                  157,
+                  440,
+                  257,
+                  460
+                ],
+                "ok": [
+                  363,
+                  440,
+                  463,
+                  460
+                ],
+                "workshop": [
+                  260,
+                  440,
+                  360,
+                  460
+                ]
+              },
+              "capacity": 20,
+              "cell_stride": [
+                135,
+                108
+              ],
+              "columns": 5,
+              "first_item": 0,
+              "item_count": 5,
+              "local_bounds": [
+                0,
+                0,
+                758,
+                490
+              ],
+              "modal_state": 1,
+              "options": [
+                {
+                  "details": [
+                    "0 turns",
+                    "1-1-1"
+                  ],
+                  "label": "Scout Patrol",
+                  "native_id": 2
+                },
+                {
+                  "details": [
+                    "15 turns",
+                    "0-1-1"
+                  ],
+                  "label": "Colony Pod",
+                  "native_id": 0
+                },
+                {
+                  "details": [
+                    "7 turns",
+                    "0-1-1"
+                  ],
+                  "label": "Formers",
+                  "native_id": 1
+                },
+                {
+                  "details": [
+                    "1 Energy per turn",
+                    "Minerals to Energy"
+                  ],
+                  "label": "Stockpile Energy",
+                  "native_id": 69
+                },
+                {
+                  "details": [
+                    "151 turns",
+                    "Terraform Rate +50%"
+                  ],
+                  "label": "The Weather Paradigm",
+                  "native_id": 72
+                }
+              ],
+              "rows": 4,
+              "scrollbar_visible": false,
+              "selected_index": 0,
+              "visible": true
+            },
+            "paint": {
+              "buttons": [
+                {
+                  "bounds": [
+                    306,
+                    505,
+                    406,
+                    525
+                  ],
+                  "id": "help",
+                  "label": {
+                    "bounds": [
+                      338,
+                      510,
+                      373,
+                      520
+                    ],
+                    "text": "HELP"
+                  }
+                },
+                {
+                  "bounds": [
+                    409,
+                    505,
+                    509,
+                    525
+                  ],
+                  "id": "workshop",
+                  "label": {
+                    "bounds": [
+                      417,
+                      510,
+                      500,
+                      520
+                    ],
+                    "text": "WORKSHOP"
+                  }
+                },
+                {
+                  "bounds": [
+                    512,
+                    505,
+                    612,
+                    525
+                  ],
+                  "id": "ok",
+                  "label": {
+                    "bounds": [
+                      552,
+                      510,
+                      571,
+                      520
+                    ],
+                    "text": "OK"
+                  }
+                },
+                {
+                  "bounds": [
+                    615,
+                    505,
+                    715,
+                    525
+                  ],
+                  "id": "cancel",
+                  "label": {
+                    "bounds": [
+                      637,
+                      510,
+                      692,
+                      520
+                    ],
+                    "text": "CANCEL"
+                  }
+                }
+              ],
+              "cards": [
+                {
+                  "bounds": [
+                    176,
+                    69,
+                    308,
+                    174
+                  ],
+                  "focus_outline": [
+                    177,
+                    70,
+                    307,
+                    173
+                  ],
+                  "index": 0,
+                  "option": {
+                    "detail_bounds": [
+                      [
+                        226,
+                        153,
+                        257,
+                        160
+                      ],
+                      [
+                        231,
+                        163,
+                        253,
+                        170
+                      ]
+                    ],
+                    "details": [
+                      "0 turns",
+                      "1-1-1"
+                    ],
+                    "icon_bounds": [
+                      240,
+                      98,
+                      249,
+                      126
+                    ],
+                    "label": "Scout Patrol",
+                    "label_bounds": [
+                      207,
+                      76,
+                      276,
+                      85
+                    ],
+                    "native_id": 2
+                  }
+                },
+                {
+                  "bounds": [
+                    311,
+                    69,
+                    443,
+                    174
+                  ],
+                  "focus_outline": null,
+                  "index": 1,
+                  "option": {
+                    "detail_bounds": [
+                      [
+                        359,
+                        153,
+                        395,
+                        160
+                      ],
+                      [
+                        365,
+                        163,
+                        388,
+                        170
+                      ]
+                    ],
+                    "details": [
+                      "15 turns",
+                      "0-1-1"
+                    ],
+                    "icon_bounds": [
+                      350,
+                      91,
+                      403,
+                      140
+                    ],
+                    "label": "Colony Pod",
+                    "label_bounds": [
+                      344,
+                      76,
+                      406,
+                      87
+                    ],
+                    "native_id": 0
+                  }
+                },
+                {
+                  "bounds": [
+                    446,
+                    69,
+                    578,
+                    174
+                  ],
+                  "focus_outline": null,
+                  "index": 2,
+                  "option": {
+                    "detail_bounds": [
+                      [
+                        497,
+                        153,
+                        527,
+                        160
+                      ],
+                      [
+                        500,
+                        163,
+                        523,
+                        170
+                      ]
+                    ],
+                    "details": [
+                      "7 turns",
+                      "0-1-1"
+                    ],
+                    "icon_bounds": [
+                      485,
+                      94,
+                      538,
+                      140
+                    ],
+                    "label": "Formers",
+                    "label_bounds": [
+                      488,
+                      76,
+                      534,
+                      85
+                    ],
+                    "native_id": 1
+                  }
+                },
+                {
+                  "bounds": [
+                    581,
+                    69,
+                    713,
+                    174
+                  ],
+                  "focus_outline": null,
+                  "index": 3,
+                  "option": {
+                    "detail_bounds": [
+                      [
+                        607,
+                        153,
+                        686,
+                        162
+                      ],
+                      [
+                        605,
+                        163,
+                        692,
+                        172
+                      ]
+                    ],
+                    "details": [
+                      "1 Energy per turn",
+                      "Minerals to Energy"
+                    ],
+                    "icon_bounds": [
+                      625,
+                      100,
+                      670,
+                      142
+                    ],
+                    "label": "Stockpile Energy",
+                    "label_bounds": [
+                      598,
+                      76,
+                      693,
+                      87
+                    ],
+                    "native_id": 69
+                  }
+                },
+                {
+                  "bounds": [
+                    716,
+                    69,
+                    848,
+                    174
+                  ],
+                  "focus_outline": null,
+                  "index": 4,
+                  "option": {
+                    "detail_bounds": [
+                      [
+                        761,
+                        153,
+                        803,
+                        160
+                      ],
+                      [
+                        732,
+                        163,
+                        833,
+                        170
+                      ]
+                    ],
+                    "details": [
+                      "151 turns",
+                      "Terraform Rate +50%"
+                    ],
+                    "icon_bounds": [
+                      760,
+                      99,
+                      805,
+                      144
+                    ],
+                    "label": "The Weather Paradigm",
+                    "label_bounds": [
+                      717,
+                      76,
+                      847,
+                      87
+                    ],
+                    "native_id": 72
+                  }
+                },
+                {
+                  "bounds": [
+                    176,
+                    177,
+                    308,
+                    282
+                  ],
+                  "focus_outline": null,
+                  "index": 5,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    311,
+                    177,
+                    443,
+                    282
+                  ],
+                  "focus_outline": null,
+                  "index": 6,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    446,
+                    177,
+                    578,
+                    282
+                  ],
+                  "focus_outline": null,
+                  "index": 7,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    581,
+                    177,
+                    713,
+                    282
+                  ],
+                  "focus_outline": null,
+                  "index": 8,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    716,
+                    177,
+                    848,
+                    282
+                  ],
+                  "focus_outline": null,
+                  "index": 9,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    176,
+                    285,
+                    308,
+                    390
+                  ],
+                  "focus_outline": null,
+                  "index": 10,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    311,
+                    285,
+                    443,
+                    390
+                  ],
+                  "focus_outline": null,
+                  "index": 11,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    446,
+                    285,
+                    578,
+                    390
+                  ],
+                  "focus_outline": null,
+                  "index": 12,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    581,
+                    285,
+                    713,
+                    390
+                  ],
+                  "focus_outline": null,
+                  "index": 13,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    716,
+                    285,
+                    848,
+                    390
+                  ],
+                  "focus_outline": null,
+                  "index": 14,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    176,
+                    393,
+                    308,
+                    498
+                  ],
+                  "focus_outline": null,
+                  "index": 15,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    311,
+                    393,
+                    443,
+                    498
+                  ],
+                  "focus_outline": null,
+                  "index": 16,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    446,
+                    393,
+                    578,
+                    498
+                  ],
+                  "focus_outline": null,
+                  "index": 17,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    581,
+                    393,
+                    713,
+                    498
+                  ],
+                  "focus_outline": null,
+                  "index": 18,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    716,
+                    393,
+                    848,
+                    498
+                  ],
+                  "focus_outline": null,
+                  "index": 19,
+                  "option": null
+                }
+              ],
+              "footer_bounds": [
+                303,
+                502,
+                718,
+                528
+              ],
+              "grid_bounds": [
+                176,
+                69,
+                848,
+                498
+              ]
+            },
+            "view": "picker"
+          },
+          {
+            "id": "cancel",
+            "native": {
+              "modal_state": 0,
+              "selected_index": -1,
+              "visible": false
+            },
+            "paint": {
+              "change-production": [
+                139,
+                714,
+                237,
+                734
+              ],
+              "city-name": [
+                401,
+                590,
+                623,
+                614
+              ],
+              "production-pane": [
+                8,
+                571,
+                136,
+                759
+              ]
+            },
+            "view": "city"
+          },
+          {
+            "id": "reopen",
+            "native": {
+              "button_local_bounds": {
+                "cancel": [
+                  466,
+                  440,
+                  566,
+                  460
+                ],
+                "help": [
+                  157,
+                  440,
+                  257,
+                  460
+                ],
+                "ok": [
+                  363,
+                  440,
+                  463,
+                  460
+                ],
+                "workshop": [
+                  260,
+                  440,
+                  360,
+                  460
+                ]
+              },
+              "capacity": 20,
+              "cell_stride": [
+                135,
+                108
+              ],
+              "columns": 5,
+              "first_item": 0,
+              "item_count": 5,
+              "local_bounds": [
+                0,
+                0,
+                758,
+                490
+              ],
+              "modal_state": 1,
+              "options": [
+                {
+                  "details": [
+                    "0 turns",
+                    "1-1-1"
+                  ],
+                  "label": "Scout Patrol",
+                  "native_id": 2
+                },
+                {
+                  "details": [
+                    "15 turns",
+                    "0-1-1"
+                  ],
+                  "label": "Colony Pod",
+                  "native_id": 0
+                },
+                {
+                  "details": [
+                    "7 turns",
+                    "0-1-1"
+                  ],
+                  "label": "Formers",
+                  "native_id": 1
+                },
+                {
+                  "details": [
+                    "1 Energy per turn",
+                    "Minerals to Energy"
+                  ],
+                  "label": "Stockpile Energy",
+                  "native_id": 69
+                },
+                {
+                  "details": [
+                    "151 turns",
+                    "Terraform Rate +50%"
+                  ],
+                  "label": "The Weather Paradigm",
+                  "native_id": 72
+                }
+              ],
+              "rows": 4,
+              "scrollbar_visible": false,
+              "selected_index": 2,
+              "visible": true
+            },
+            "paint": {
+              "buttons": [
+                {
+                  "bounds": [
+                    306,
+                    505,
+                    406,
+                    525
+                  ],
+                  "id": "help",
+                  "label": {
+                    "bounds": [
+                      338,
+                      510,
+                      373,
+                      520
+                    ],
+                    "text": "HELP"
+                  }
+                },
+                {
+                  "bounds": [
+                    409,
+                    505,
+                    509,
+                    525
+                  ],
+                  "id": "workshop",
+                  "label": {
+                    "bounds": [
+                      417,
+                      510,
+                      500,
+                      520
+                    ],
+                    "text": "WORKSHOP"
+                  }
+                },
+                {
+                  "bounds": [
+                    512,
+                    505,
+                    612,
+                    525
+                  ],
+                  "id": "ok",
+                  "label": {
+                    "bounds": [
+                      552,
+                      510,
+                      571,
+                      520
+                    ],
+                    "text": "OK"
+                  }
+                },
+                {
+                  "bounds": [
+                    615,
+                    505,
+                    715,
+                    525
+                  ],
+                  "id": "cancel",
+                  "label": {
+                    "bounds": [
+                      637,
+                      510,
+                      692,
+                      520
+                    ],
+                    "text": "CANCEL"
+                  }
+                }
+              ],
+              "cards": [
+                {
+                  "bounds": [
+                    176,
+                    69,
+                    308,
+                    174
+                  ],
+                  "focus_outline": null,
+                  "index": 0,
+                  "option": {
+                    "detail_bounds": [
+                      [
+                        226,
+                        153,
+                        257,
+                        160
+                      ],
+                      [
+                        231,
+                        163,
+                        253,
+                        170
+                      ]
+                    ],
+                    "details": [
+                      "0 turns",
+                      "1-1-1"
+                    ],
+                    "icon_bounds": [
+                      240,
+                      98,
+                      249,
+                      124
+                    ],
+                    "label": "Scout Patrol",
+                    "label_bounds": [
+                      207,
+                      76,
+                      276,
+                      85
+                    ],
+                    "native_id": 2
+                  }
+                },
+                {
+                  "bounds": [
+                    311,
+                    69,
+                    443,
+                    174
+                  ],
+                  "focus_outline": null,
+                  "index": 1,
+                  "option": {
+                    "detail_bounds": [
+                      [
+                        359,
+                        153,
+                        395,
+                        160
+                      ],
+                      [
+                        365,
+                        163,
+                        388,
+                        170
+                      ]
+                    ],
+                    "details": [
+                      "15 turns",
+                      "0-1-1"
+                    ],
+                    "icon_bounds": [
+                      350,
+                      91,
+                      403,
+                      140
+                    ],
+                    "label": "Colony Pod",
+                    "label_bounds": [
+                      344,
+                      76,
+                      406,
+                      87
+                    ],
+                    "native_id": 0
+                  }
+                },
+                {
+                  "bounds": [
+                    446,
+                    69,
+                    578,
+                    174
+                  ],
+                  "focus_outline": [
+                    447,
+                    70,
+                    577,
+                    173
+                  ],
+                  "index": 2,
+                  "option": {
+                    "detail_bounds": [
+                      [
+                        497,
+                        153,
+                        527,
+                        160
+                      ],
+                      [
+                        500,
+                        163,
+                        523,
+                        170
+                      ]
+                    ],
+                    "details": [
+                      "7 turns",
+                      "0-1-1"
+                    ],
+                    "icon_bounds": [
+                      485,
+                      94,
+                      539,
+                      144
+                    ],
+                    "label": "Formers",
+                    "label_bounds": [
+                      488,
+                      76,
+                      534,
+                      85
+                    ],
+                    "native_id": 1
+                  }
+                },
+                {
+                  "bounds": [
+                    581,
+                    69,
+                    713,
+                    174
+                  ],
+                  "focus_outline": null,
+                  "index": 3,
+                  "option": {
+                    "detail_bounds": [
+                      [
+                        607,
+                        153,
+                        686,
+                        162
+                      ],
+                      [
+                        605,
+                        163,
+                        692,
+                        172
+                      ]
+                    ],
+                    "details": [
+                      "1 Energy per turn",
+                      "Minerals to Energy"
+                    ],
+                    "icon_bounds": [
+                      625,
+                      100,
+                      670,
+                      142
+                    ],
+                    "label": "Stockpile Energy",
+                    "label_bounds": [
+                      598,
+                      76,
+                      693,
+                      87
+                    ],
+                    "native_id": 69
+                  }
+                },
+                {
+                  "bounds": [
+                    716,
+                    69,
+                    848,
+                    174
+                  ],
+                  "focus_outline": null,
+                  "index": 4,
+                  "option": {
+                    "detail_bounds": [
+                      [
+                        761,
+                        153,
+                        803,
+                        160
+                      ],
+                      [
+                        732,
+                        163,
+                        833,
+                        170
+                      ]
+                    ],
+                    "details": [
+                      "151 turns",
+                      "Terraform Rate +50%"
+                    ],
+                    "icon_bounds": [
+                      760,
+                      99,
+                      805,
+                      144
+                    ],
+                    "label": "The Weather Paradigm",
+                    "label_bounds": [
+                      717,
+                      76,
+                      847,
+                      87
+                    ],
+                    "native_id": 72
+                  }
+                },
+                {
+                  "bounds": [
+                    176,
+                    177,
+                    308,
+                    282
+                  ],
+                  "focus_outline": null,
+                  "index": 5,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    311,
+                    177,
+                    443,
+                    282
+                  ],
+                  "focus_outline": null,
+                  "index": 6,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    446,
+                    177,
+                    578,
+                    282
+                  ],
+                  "focus_outline": null,
+                  "index": 7,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    581,
+                    177,
+                    713,
+                    282
+                  ],
+                  "focus_outline": null,
+                  "index": 8,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    716,
+                    177,
+                    848,
+                    282
+                  ],
+                  "focus_outline": null,
+                  "index": 9,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    176,
+                    285,
+                    308,
+                    390
+                  ],
+                  "focus_outline": null,
+                  "index": 10,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    311,
+                    285,
+                    443,
+                    390
+                  ],
+                  "focus_outline": null,
+                  "index": 11,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    446,
+                    285,
+                    578,
+                    390
+                  ],
+                  "focus_outline": null,
+                  "index": 12,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    581,
+                    285,
+                    713,
+                    390
+                  ],
+                  "focus_outline": null,
+                  "index": 13,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    716,
+                    285,
+                    848,
+                    390
+                  ],
+                  "focus_outline": null,
+                  "index": 14,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    176,
+                    393,
+                    308,
+                    498
+                  ],
+                  "focus_outline": null,
+                  "index": 15,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    311,
+                    393,
+                    443,
+                    498
+                  ],
+                  "focus_outline": null,
+                  "index": 16,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    446,
+                    393,
+                    578,
+                    498
+                  ],
+                  "focus_outline": null,
+                  "index": 17,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    581,
+                    393,
+                    713,
+                    498
+                  ],
+                  "focus_outline": null,
+                  "index": 18,
+                  "option": null
+                },
+                {
+                  "bounds": [
+                    716,
+                    393,
+                    848,
+                    498
+                  ],
+                  "focus_outline": null,
+                  "index": 19,
+                  "option": null
+                }
+              ],
+              "footer_bounds": [
+                303,
+                502,
+                718,
+                528
+              ],
+              "grid_bounds": [
+                176,
+                69,
+                848,
+                498
+              ]
+            },
+            "view": "picker"
+          },
+          {
+            "id": "escape-picker",
+            "native": {
+              "modal_state": 0,
+              "selected_index": -1,
+              "visible": false
+            },
+            "paint": {
+              "change-production": [
+                139,
+                714,
+                237,
+                734
+              ],
+              "city-name": [
+                401,
+                590,
+                623,
+                614
+              ],
+              "production-pane": [
+                8,
+                571,
+                136,
+                759
+              ]
+            },
+            "view": "city"
+          },
+          {
+            "id": "escape-city",
+            "native": {
+              "modal_state": 0,
+              "selected_index": -1,
+              "visible": false
+            },
+            "paint": null,
+            "view": "map"
+          }
+        ],
+        "world": {
+          "bases": [
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 1,
+              "population": 1,
+              "project_id": 1,
+              "raw_minerals": 9,
+              "raw_nutrients": 0,
+              "runtime_id": 0,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 2,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 1,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 3,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 2,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 4,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 3,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 5,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 4,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 6,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 5,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 7,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 6,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 14,
+              "y": 60
+            }
+          ],
+          "map": {
+            "height": 80,
+            "width": 40
+          },
+          "players": [
+            {
+              "alive": true,
+              "faction_filename": "GAIANS",
+              "id": 1,
+              "identity": {
+                "adjective": "Gaian",
+                "formal_name": "Gaia's Stepdaughters",
+                "leader_description": "beautiful",
+                "leader_name": "Deirdre",
+                "leader_title": "Lady",
+                "noun": "Gaians"
+              },
+              "is_human": true,
+              "owned_tech_ids": [
+                6
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "HIVE",
+              "id": 2,
+              "identity": {
+                "adjective": "Hive",
+                "formal_name": "Human Hive",
+                "leader_description": "ruthless",
+                "leader_name": "Yang",
+                "leader_title": "Chairman",
+                "noun": "Hive"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                43
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "UNIV",
+              "id": 3,
+              "identity": {
+                "adjective": "University",
+                "formal_name": "University of Planet",
+                "leader_description": "brilliant",
+                "leader_name": "Zakharov",
+                "leader_title": "Provost",
+                "noun": "University"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                2
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "MORGAN",
+              "id": 4,
+              "identity": {
+                "adjective": "Morganic",
+                "formal_name": "Morgan Industries",
+                "leader_description": "shrewd",
+                "leader_name": "Morgan",
+                "leader_title": "CEO",
+                "noun": "Morganites"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                1
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "SPARTANS",
+              "id": 5,
+              "identity": {
+                "adjective": "Spartan",
+                "formal_name": "Spartan Federation",
+                "leader_description": "vigilant",
+                "leader_name": "Santiago",
+                "leader_title": "Colonel",
+                "noun": "Spartans"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                5
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "BELIEVE",
+              "id": 6,
+              "identity": {
+                "adjective": "Believing",
+                "formal_name": "The Lord's Believers",
+                "leader_description": "pious",
+                "leader_name": "Miriam",
+                "leader_title": "Sister",
+                "noun": "Believers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                4
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "PEACE",
+              "id": 7,
+              "identity": {
+                "adjective": "Peacekeeper",
+                "formal_name": "Peacekeeping Forces",
+                "leader_description": "humane",
+                "leader_name": "Lal",
+                "leader_title": "Brother",
+                "noun": "Peacekeepers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                0
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            }
+          ],
+          "turn": 1,
+          "units": [
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 1,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 0,
+              "work": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 2,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 1,
+              "work": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 3,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 2,
+              "work": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 4,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 3,
+              "work": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 5,
+              "prototype_id": 320,
+              "prototype_name": "Scout Rover",
+              "runtime_id": 4,
+              "work": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 6,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 5,
+              "work": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 7,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 6,
+              "work": 0,
+              "x": 14,
+              "y": 60
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "30c8acfb4edea8710142e9026d6f33a8da4f40064b9b41ca6a51c7a7c4658642",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.first_city_production_picker_locations.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "map_sha256": "b561f828c7bb1108cb02732d2e9ffcfcc9e920f93e48356dcca7ec85e37c7628",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "c28ec7fb30858f52b0005767dbdc47055d93b51fad3f667f9066c5613f62d2a4",
+  "version": 1
+}

@@ -598,6 +598,16 @@ The city and the other observed world entities retain their native tiles.
 [Lower map picking contract](state_trace/minimap-pick-locations.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-minimap-pick-locations.json)
 
+The original Choose Production trace records 11 checkpoints in two
+runs. Each open view measures 51 locations, including five option cards,
+15 blank slots and four footer buttons. The painted focus agrees with
+the native selected item after keyboard and pointer inputs. Tab and
+Page Down preserve the single visible page. Cancel restores the city
+layout, Formers project and empty queue. All observed world and prototype
+fields stay fixed.
+[Choose Production location contract](ui/choose-production-locations.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-choose-production-locations.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

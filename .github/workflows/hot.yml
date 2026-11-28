@@ -66,7 +66,7 @@ jobs:
           test_ingame_menu_locations test_first_city_locations test_ai_rival_expansion_stock_reference
           test_workshop_neural_abilities test_social_widget_tree
           test_ai_rival_pods_reference test_workshop_fusion_reactor test_datalinks_locations
-          test_hive_diplomacy_locations test_minimap_pick_reference -v
+          test_hive_diplomacy_locations test_minimap_pick_reference test_choose_production_locations -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v
