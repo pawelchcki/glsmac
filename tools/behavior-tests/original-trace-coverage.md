@@ -1831,6 +1831,15 @@ to one cargo. The ordinary-stock control produces no replacement.
 [Original transport slot-reuse contract](state_trace/cargo-slot-reuse-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-cargo-slot-reuse.json)
 
+The original two-city Workshop retire case records twelve checkpoints.
+Confirming removes both fielded units and three matching waiting orders.
+Both active projects become Stockpile Energy while credits, minerals and
+unrelated orders stay the same. Gaia's Landing still paints its old
+project on the map immediately afterward. Inspecting the two cities
+refreshes the map so both captions show Stockpile Energy.
+[Original two-city retirement contract](ui/design-workshop-two-base-retirement.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-two-base-retirement.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
