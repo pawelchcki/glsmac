@@ -124,7 +124,7 @@ jobs:
           test_workshop_queued_upgrade test_classic_scenario_edit_damage
           test_flooded_shore_reference test_classic_stock_scenario
           test_workshop_queued_upgrade_shortfall test_classic_scenario_edit_owner
-          test_cargo_sea_fall_reference -v
+          test_cargo_sea_fall_reference test_classic_stock_scenario_turn -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v

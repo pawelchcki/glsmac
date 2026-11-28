@@ -1779,6 +1779,15 @@ two contrasting original tile and unit readouts have measured locations.
 [Original cargo sea-fall contract](state_trace/cargo-sea-fall-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-cargo-sea-fall.json)
 
+The stock Explore & Expand turn case adds fifteen checkpoints after its
+independently verified launch. The unspent-moves warning defaults to
+Cancel. Confirmed turns advance to Mission Years 2113 and 2114. Sparta
+Command's Colony Pod completes on the second turn. Its original Resource
+and Support panels show one citizen and two stationed units. The trace
+measures the warning panels, camera shifts and city mineral grid.
+[Original stock turn contract](ui/classic-stock-scenario-turn.md) ·
+[Original observations](ui/observations/smac-gog-classic-stock-scenario-turn.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
