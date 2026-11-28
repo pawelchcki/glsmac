@@ -1788,6 +1788,31 @@ measures the warning panels, camera shifts and city mineral grid.
 [Original stock turn contract](ui/classic-stock-scenario-turn.md) ·
 [Original observations](ui/observations/smac-gog-classic-stock-scenario-turn.json)
 
+The original two-city Workshop upgrade case records 36 checkpoints. An
+ordinary turn completes the second Laser Infantry in the editor-assisted
+fixture. One 80-energy confirmation then upgrades both units and both
+active projects, replacing three matching waiting orders in place. Both
+reopened city queues preserve unrelated slots. The original Workshop
+shows two active units and one in production immediately afterward.
+[Original two-city upgrade contract](ui/design-workshop-two-base-upgrade.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-two-base-upgrade.json)
+
+The classic Scout Objective case records thirty checkpoints. Setting the
+victory target to two exposes the original objectives panel. Confirming
+the Scout's Objective flag raises the achieved count from zero to one.
+Clearing it restores zero. Restoring the target to 9999 also restores
+the opening response to the review key. The route stays in MY2101.
+[Original unit objective contract](ui/classic-scenario-unit-objective.md) ·
+[Original observations](ui/observations/smac-gog-classic-scenario-unit-objective.json)
+
+The paired post-fall cargo cases add four checkpoints beyond the matched
+parent traces. The same west command leaves the control's loaded Scout
+unchanged and moves the formerly boarded Scout onto Gaia's Landing in the
+emerged case. It spends three movement thirds and retains raw link seven.
+The camera stays in place and the mapped shore HUD loses the Scout labels.
+[Original post-fall movement contract](state_trace/cargo-post-sea-fall-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-cargo-post-sea-fall.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

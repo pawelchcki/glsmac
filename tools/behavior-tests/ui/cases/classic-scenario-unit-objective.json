@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "name": "Classic original Scenario Editor Scout Objective flag and achievement count",
+  "cases": [
+    {
+      "id": "classic-scout-objective-count-and-reversal",
+      "algorithm": "ui.classic_scenario_unit_objective.v1",
+      "input": {
+        "executable": "terran.exe",
+        "editor_prefix": "classic-edit-scout-individual-morale",
+        "steps": [
+          {"id": "scenario-disabled", "view": "scenario", "actions": [[25, 538], [25, 466]]},
+          {"id": "editor-warning", "view": "warning", "actions": [[233, 11]], "choice": 0},
+          {"id": "enable-focused", "view": "warning", "actions": [[229, 373]], "choice": 1},
+          {"id": "scenario-enabled", "view": "scenario", "actions": [[510, 402], [25, 466]], "active": true},
+          {"id": "parameters-baseline", "view": "parameters", "actions": [[285, 551]], "target": "9999", "draft": false},
+          {"id": "victory-target-two-draft", "view": "parameters", "actions": [[487, 304], "BackSpace", "BackSpace", "BackSpace", "BackSpace", "2"], "target": "2", "draft": true},
+          {"id": "victory-target-applied", "view": "opened-map", "actions": [[351, 482]]},
+          {"id": "target-set-map", "view": "closed-map", "actions": [[25, 538]]},
+          {"id": "objectives-before-scout", "view": "objectives", "actions": ["equal"], "achieved": 0},
+          {"id": "initial-review-closed", "view": "closed-map", "actions": [[510, 491]]},
+          {"id": "scout-objective-baseline", "view": "edit", "actions": [[25, 538], [25, 466], [285, 91]], "title": "EDITING UNIT (2101)", "objective": false},
+          {"id": "objective-checked-draft", "view": "edit", "actions": [[164, 303]], "title": "EDITING UNIT (2101)", "objective": true},
+          {"id": "objective-checked-ok", "view": "opened-map", "actions": [[691, 471]]},
+          {"id": "marked-objective-map", "view": "closed-map", "actions": [[25, 538]]},
+          {"id": "objectives-with-scout", "view": "objectives", "actions": ["equal"], "achieved": 1},
+          {"id": "marked-review-closed", "view": "closed-map", "actions": [[510, 491]]},
+          {"id": "objective-checked-reread", "view": "edit", "actions": [[25, 538], [25, 466], [285, 91]], "title": "EDITING UNIT (2101)", "objective": true},
+          {"id": "objective-cleared-draft", "view": "edit", "actions": [[164, 303]], "title": "EDITING UNIT (2101)", "objective": false},
+          {"id": "objective-cleared-ok", "view": "opened-map", "actions": [[691, 471]]},
+          {"id": "cleared-objective-map", "view": "closed-map", "actions": [[25, 538]]},
+          {"id": "objectives-without-scout", "view": "objectives", "actions": ["equal"], "achieved": 0},
+          {"id": "cleared-review-closed", "view": "closed-map", "actions": [[510, 491]]},
+          {"id": "victory-target-two-reread", "view": "parameters", "actions": [[25, 538], [25, 466], [285, 551]], "target": "2", "draft": false},
+          {"id": "victory-target-restored-draft", "view": "parameters", "actions": [[461, 304], "BackSpace", "9", "9", "9", "9"], "target": "9999", "draft": true},
+          {"id": "victory-target-restored-ok", "view": "opened-map", "actions": [[350, 482]]},
+          {"id": "restored-starting-target-map", "view": "closed-map", "actions": [[25, 538]]},
+          {"id": "default-target-objectives-key", "view": "closed-map", "actions": ["equal"]},
+          {"id": "parameters-restored-reread", "view": "parameters", "actions": [[25, 538], [25, 466], [285, 551]], "target": "9999", "draft": false},
+          {"id": "parameters-closed", "view": "opened-map", "actions": [[663, 482]]},
+          {"id": "editor-map-restored", "view": "closed-map", "actions": [[25, 538]]}
+        ]
+      }
+    }
+  ]
+}
