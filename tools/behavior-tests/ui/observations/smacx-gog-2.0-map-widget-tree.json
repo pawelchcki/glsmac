@@ -1,0 +1,2752 @@
+{
+  "captured_at": "2026-11-28T14:55:57.066911+00:00",
+  "observations": [
+    {
+      "case_sha256": "ba15c75783a45e7aa8dd0aef95fc118f4794a284512c3565f975e8a22af4aaee",
+      "id": "original-first-city-native-map-widget-tree",
+      "output": {
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "action": "initial",
+            "locally_visible": [
+              "map",
+              "preferences/basic-checkbox-list",
+              "preferences/ok",
+              "preferences/cancel",
+              "preferences/restore-defaults",
+              "preferences/music-slider-right",
+              "preferences/music-slider-left",
+              "preferences/sfx-slider-right",
+              "preferences/sfx-slider-left",
+              "preferences/voice-slider-right",
+              "preferences/voice-slider-left",
+              "preferences/main-slider-right",
+              "preferences/main-slider-left",
+              "preferences/gamma-correction",
+              "preferences/map-tab",
+              "preferences/audio-visual-tab",
+              "preferences/automation-tab",
+              "preferences/warning-tab",
+              "preferences/advanced-tab",
+              "preferences/basic-tab",
+              "map/child-1",
+              "map/child-1/child-0/child-0",
+              "map/child-1/child-0/child-1",
+              "map/child-7/child-0/child-0/child-0",
+              "map/child-7/child-0/child-0/child-1",
+              "map/child-7/child-1/child-0/child-0",
+              "map/child-7/child-1/child-0/child-1"
+            ],
+            "modal_state": 0,
+            "registry_order": [
+              "map",
+              "preferences",
+              "preferences/basic-checkbox-list",
+              "preferences/ok",
+              "preferences/cancel",
+              "preferences/restore-defaults",
+              "preferences/more",
+              "preferences/music-toggle",
+              "preferences/sfx-toggle",
+              "preferences/voice-toggle",
+              "preferences/main-toggle",
+              "preferences/music-slider",
+              "preferences/music-slider-right",
+              "preferences/music-slider-left",
+              "preferences/sfx-slider",
+              "preferences/sfx-slider-right",
+              "preferences/sfx-slider-left",
+              "preferences/voice-slider",
+              "preferences/voice-slider-right",
+              "preferences/voice-slider-left",
+              "preferences/main-slider",
+              "preferences/main-slider-right",
+              "preferences/main-slider-left",
+              "preferences/map-checkbox-list",
+              "preferences/warning-continuation-checkbox-list",
+              "preferences/warning-checkbox-list",
+              "preferences/audio-visual-checkbox-list",
+              "preferences/automation-checkbox-list",
+              "preferences/advanced-checkbox-list",
+              "preferences/gamma-correction",
+              "preferences/map-tab",
+              "preferences/audio-visual-tab",
+              "preferences/automation-tab",
+              "preferences/warning-tab",
+              "preferences/advanced-tab",
+              "preferences/basic-tab",
+              "map/child-1",
+              "map/child-1/child-0",
+              "map/child-1/child-0/child-0",
+              "map/child-1/child-0/child-1",
+              "map/child-2",
+              "base-operations",
+              "map/child-4",
+              "workshop",
+              "workshop/rename",
+              "workshop/done",
+              "workshop/cancel",
+              "workshop/upgrade",
+              "workshop/obsolete",
+              "workshop/child-5",
+              "workshop/retire",
+              "workshop/child-7",
+              "workshop/apply",
+              "map/child-6",
+              "map/child-6/child-0",
+              "map/child-6/child-1",
+              "map/child-6/child-2",
+              "map/child-6/child-3",
+              "map/child-6/child-4",
+              "map/child-6/child-5",
+              "map/child-6/child-6",
+              "map/child-6/child-7",
+              "map/child-6/child-8",
+              "map/child-6/child-9",
+              "map/child-6/child-10",
+              "map/child-6/child-11",
+              "map/child-6/child-12",
+              "map/child-7",
+              "map/child-7/child-0",
+              "map/child-7/child-0/child-0",
+              "map/child-7/child-0/child-0/child-0",
+              "map/child-7/child-0/child-0/child-1",
+              "map/child-7/child-1",
+              "map/child-7/child-1/child-0",
+              "map/child-7/child-1/child-0/child-0",
+              "map/child-7/child-1/child-0/child-1",
+              "map/child-7/child-2",
+              "map/child-7/child-3",
+              "map/child-7/child-4",
+              "map/child-8",
+              "map/child-9"
+            ],
+            "render_checks": {
+              "screen-label": {
+                "bounds": [
+                  839,
+                  579,
+                  957,
+                  589
+                ],
+                "text": "TURN COMPLETE"
+              }
+            },
+            "subtree_visible": [
+              "map",
+              "map/child-1"
+            ]
+          },
+          {
+            "action": "preferences-open",
+            "locally_visible": [
+              "map",
+              "preferences",
+              "preferences/music-toggle",
+              "preferences/sfx-toggle",
+              "preferences/voice-toggle",
+              "preferences/main-toggle",
+              "preferences/music-slider",
+              "preferences/music-slider-right",
+              "preferences/music-slider-left",
+              "preferences/sfx-slider",
+              "preferences/sfx-slider-right",
+              "preferences/sfx-slider-left",
+              "preferences/voice-slider",
+              "preferences/voice-slider-right",
+              "preferences/voice-slider-left",
+              "preferences/main-slider",
+              "preferences/main-slider-right",
+              "preferences/main-slider-left",
+              "preferences/audio-visual-checkbox-list",
+              "preferences/ok",
+              "preferences/cancel",
+              "preferences/restore-defaults",
+              "preferences/gamma-correction",
+              "preferences/map-tab",
+              "preferences/audio-visual-tab",
+              "preferences/automation-tab",
+              "preferences/warning-tab",
+              "preferences/advanced-tab",
+              "preferences/basic-tab",
+              "map/child-1",
+              "map/child-1/child-0/child-0",
+              "map/child-1/child-0/child-1",
+              "map/child-7/child-0/child-0/child-0",
+              "map/child-7/child-0/child-0/child-1",
+              "map/child-7/child-1/child-0/child-0",
+              "map/child-7/child-1/child-0/child-1"
+            ],
+            "modal_state": 1,
+            "registry_order": [
+              "map",
+              "preferences",
+              "preferences/music-toggle",
+              "preferences/sfx-toggle",
+              "preferences/voice-toggle",
+              "preferences/main-toggle",
+              "preferences/music-slider",
+              "preferences/music-slider-right",
+              "preferences/music-slider-left",
+              "preferences/sfx-slider",
+              "preferences/sfx-slider-right",
+              "preferences/sfx-slider-left",
+              "preferences/voice-slider",
+              "preferences/voice-slider-right",
+              "preferences/voice-slider-left",
+              "preferences/main-slider",
+              "preferences/main-slider-right",
+              "preferences/main-slider-left",
+              "preferences/audio-visual-checkbox-list",
+              "preferences/basic-checkbox-list",
+              "preferences/ok",
+              "preferences/cancel",
+              "preferences/restore-defaults",
+              "preferences/more",
+              "preferences/map-checkbox-list",
+              "preferences/warning-continuation-checkbox-list",
+              "preferences/warning-checkbox-list",
+              "preferences/automation-checkbox-list",
+              "preferences/advanced-checkbox-list",
+              "preferences/gamma-correction",
+              "preferences/map-tab",
+              "preferences/audio-visual-tab",
+              "preferences/automation-tab",
+              "preferences/warning-tab",
+              "preferences/advanced-tab",
+              "preferences/basic-tab",
+              "map/child-1",
+              "map/child-1/child-0",
+              "map/child-1/child-0/child-0",
+              "map/child-1/child-0/child-1",
+              "map/child-2",
+              "base-operations",
+              "map/child-4",
+              "workshop",
+              "workshop/rename",
+              "workshop/done",
+              "workshop/cancel",
+              "workshop/upgrade",
+              "workshop/obsolete",
+              "workshop/child-5",
+              "workshop/retire",
+              "workshop/child-7",
+              "workshop/apply",
+              "map/child-6",
+              "map/child-6/child-0",
+              "map/child-6/child-1",
+              "map/child-6/child-2",
+              "map/child-6/child-3",
+              "map/child-6/child-4",
+              "map/child-6/child-5",
+              "map/child-6/child-6",
+              "map/child-6/child-7",
+              "map/child-6/child-8",
+              "map/child-6/child-9",
+              "map/child-6/child-10",
+              "map/child-6/child-11",
+              "map/child-6/child-12",
+              "map/child-7",
+              "map/child-7/child-0",
+              "map/child-7/child-0/child-0",
+              "map/child-7/child-0/child-0/child-0",
+              "map/child-7/child-0/child-0/child-1",
+              "map/child-7/child-1",
+              "map/child-7/child-1/child-0",
+              "map/child-7/child-1/child-0/child-0",
+              "map/child-7/child-1/child-0/child-1",
+              "map/child-7/child-2",
+              "map/child-7/child-3",
+              "map/child-7/child-4",
+              "map/child-8",
+              "map/child-9"
+            ],
+            "render_checks": {
+              "preferences/advanced-tab": [
+                195,
+                182,
+                409,
+                202
+              ],
+              "preferences/audio-visual-tab": [
+                195,
+                248,
+                409,
+                268
+              ],
+              "preferences/automation-tab": [
+                195,
+                226,
+                409,
+                246
+              ],
+              "preferences/basic-tab": [
+                195,
+                160,
+                409,
+                180
+              ],
+              "preferences/cancel": [
+                195,
+                510,
+                409,
+                530
+              ],
+              "preferences/gamma-correction": [
+                195,
+                314,
+                409,
+                334
+              ],
+              "preferences/main-toggle": [
+                421,
+                440,
+                541,
+                460
+              ],
+              "preferences/map-tab": [
+                195,
+                270,
+                409,
+                290
+              ],
+              "preferences/music-toggle": [
+                421,
+                506,
+                541,
+                526
+              ],
+              "preferences/ok": [
+                195,
+                487,
+                409,
+                507
+              ],
+              "preferences/restore-defaults": [
+                195,
+                464,
+                409,
+                484
+              ],
+              "preferences/sfx-toggle": [
+                421,
+                484,
+                541,
+                504
+              ],
+              "preferences/voice-toggle": [
+                421,
+                462,
+                541,
+                482
+              ],
+              "preferences/warning-tab": [
+                195,
+                204,
+                409,
+                224
+              ]
+            },
+            "subtree_visible": [
+              "map",
+              "preferences",
+              "preferences/music-toggle",
+              "preferences/sfx-toggle",
+              "preferences/voice-toggle",
+              "preferences/main-toggle",
+              "preferences/music-slider",
+              "preferences/music-slider-right",
+              "preferences/music-slider-left",
+              "preferences/sfx-slider",
+              "preferences/sfx-slider-right",
+              "preferences/sfx-slider-left",
+              "preferences/voice-slider",
+              "preferences/voice-slider-right",
+              "preferences/voice-slider-left",
+              "preferences/main-slider",
+              "preferences/main-slider-right",
+              "preferences/main-slider-left",
+              "preferences/audio-visual-checkbox-list",
+              "preferences/ok",
+              "preferences/cancel",
+              "preferences/restore-defaults",
+              "preferences/gamma-correction",
+              "preferences/map-tab",
+              "preferences/audio-visual-tab",
+              "preferences/automation-tab",
+              "preferences/warning-tab",
+              "preferences/advanced-tab",
+              "preferences/basic-tab",
+              "map/child-1"
+            ]
+          },
+          {
+            "action": "preferences-closed",
+            "locally_visible": [
+              "map",
+              "preferences/music-toggle",
+              "preferences/sfx-toggle",
+              "preferences/voice-toggle",
+              "preferences/main-toggle",
+              "preferences/music-slider",
+              "preferences/music-slider-right",
+              "preferences/music-slider-left",
+              "preferences/sfx-slider",
+              "preferences/sfx-slider-right",
+              "preferences/sfx-slider-left",
+              "preferences/voice-slider",
+              "preferences/voice-slider-right",
+              "preferences/voice-slider-left",
+              "preferences/main-slider",
+              "preferences/main-slider-right",
+              "preferences/main-slider-left",
+              "preferences/audio-visual-checkbox-list",
+              "preferences/ok",
+              "preferences/cancel",
+              "preferences/restore-defaults",
+              "preferences/gamma-correction",
+              "preferences/map-tab",
+              "preferences/audio-visual-tab",
+              "preferences/automation-tab",
+              "preferences/warning-tab",
+              "preferences/advanced-tab",
+              "preferences/basic-tab",
+              "map/child-1",
+              "map/child-1/child-0/child-0",
+              "map/child-1/child-0/child-1",
+              "map/child-7/child-0/child-0/child-0",
+              "map/child-7/child-0/child-0/child-1",
+              "map/child-7/child-1/child-0/child-0",
+              "map/child-7/child-1/child-0/child-1"
+            ],
+            "modal_state": 0,
+            "registry_order": [
+              "map",
+              "preferences",
+              "preferences/music-toggle",
+              "preferences/sfx-toggle",
+              "preferences/voice-toggle",
+              "preferences/main-toggle",
+              "preferences/music-slider",
+              "preferences/music-slider-right",
+              "preferences/music-slider-left",
+              "preferences/sfx-slider",
+              "preferences/sfx-slider-right",
+              "preferences/sfx-slider-left",
+              "preferences/voice-slider",
+              "preferences/voice-slider-right",
+              "preferences/voice-slider-left",
+              "preferences/main-slider",
+              "preferences/main-slider-right",
+              "preferences/main-slider-left",
+              "preferences/audio-visual-checkbox-list",
+              "preferences/basic-checkbox-list",
+              "preferences/ok",
+              "preferences/cancel",
+              "preferences/restore-defaults",
+              "preferences/more",
+              "preferences/map-checkbox-list",
+              "preferences/warning-continuation-checkbox-list",
+              "preferences/warning-checkbox-list",
+              "preferences/automation-checkbox-list",
+              "preferences/advanced-checkbox-list",
+              "preferences/gamma-correction",
+              "preferences/map-tab",
+              "preferences/audio-visual-tab",
+              "preferences/automation-tab",
+              "preferences/warning-tab",
+              "preferences/advanced-tab",
+              "preferences/basic-tab",
+              "map/child-1",
+              "map/child-1/child-0",
+              "map/child-1/child-0/child-0",
+              "map/child-1/child-0/child-1",
+              "map/child-2",
+              "base-operations",
+              "map/child-4",
+              "workshop",
+              "workshop/rename",
+              "workshop/done",
+              "workshop/cancel",
+              "workshop/upgrade",
+              "workshop/obsolete",
+              "workshop/child-5",
+              "workshop/retire",
+              "workshop/child-7",
+              "workshop/apply",
+              "map/child-6",
+              "map/child-6/child-0",
+              "map/child-6/child-1",
+              "map/child-6/child-2",
+              "map/child-6/child-3",
+              "map/child-6/child-4",
+              "map/child-6/child-5",
+              "map/child-6/child-6",
+              "map/child-6/child-7",
+              "map/child-6/child-8",
+              "map/child-6/child-9",
+              "map/child-6/child-10",
+              "map/child-6/child-11",
+              "map/child-6/child-12",
+              "map/child-7",
+              "map/child-7/child-0",
+              "map/child-7/child-0/child-0",
+              "map/child-7/child-0/child-0/child-0",
+              "map/child-7/child-0/child-0/child-1",
+              "map/child-7/child-1",
+              "map/child-7/child-1/child-0",
+              "map/child-7/child-1/child-0/child-0",
+              "map/child-7/child-1/child-0/child-1",
+              "map/child-7/child-2",
+              "map/child-7/child-3",
+              "map/child-7/child-4",
+              "map/child-8",
+              "map/child-9"
+            ],
+            "render_checks": {
+              "screen-label": {
+                "bounds": [
+                  839,
+                  579,
+                  957,
+                  589
+                ],
+                "text": "TURN COMPLETE"
+              }
+            },
+            "subtree_visible": [
+              "map",
+              "map/child-1"
+            ]
+          },
+          {
+            "action": "workshop-open",
+            "locally_visible": [
+              "map",
+              "workshop",
+              "workshop/rename",
+              "workshop/done",
+              "workshop/cancel",
+              "workshop/upgrade",
+              "workshop/obsolete",
+              "workshop/retire",
+              "workshop/apply",
+              "preferences/music-toggle",
+              "preferences/sfx-toggle",
+              "preferences/voice-toggle",
+              "preferences/main-toggle",
+              "preferences/music-slider",
+              "preferences/music-slider-right",
+              "preferences/music-slider-left",
+              "preferences/sfx-slider",
+              "preferences/sfx-slider-right",
+              "preferences/sfx-slider-left",
+              "preferences/voice-slider",
+              "preferences/voice-slider-right",
+              "preferences/voice-slider-left",
+              "preferences/main-slider",
+              "preferences/main-slider-right",
+              "preferences/main-slider-left",
+              "preferences/audio-visual-checkbox-list",
+              "preferences/ok",
+              "preferences/cancel",
+              "preferences/restore-defaults",
+              "preferences/gamma-correction",
+              "preferences/map-tab",
+              "preferences/audio-visual-tab",
+              "preferences/automation-tab",
+              "preferences/warning-tab",
+              "preferences/advanced-tab",
+              "preferences/basic-tab",
+              "map/child-1/child-0/child-0",
+              "map/child-1/child-0/child-1",
+              "map/child-7/child-0/child-0/child-0",
+              "map/child-7/child-0/child-0/child-1",
+              "map/child-7/child-1/child-0/child-0",
+              "map/child-7/child-1/child-0/child-1"
+            ],
+            "modal_state": 1,
+            "registry_order": [
+              "map",
+              "workshop",
+              "workshop/rename",
+              "workshop/done",
+              "workshop/cancel",
+              "workshop/upgrade",
+              "workshop/obsolete",
+              "workshop/child-5",
+              "workshop/retire",
+              "workshop/child-7",
+              "workshop/apply",
+              "preferences",
+              "preferences/music-toggle",
+              "preferences/sfx-toggle",
+              "preferences/voice-toggle",
+              "preferences/main-toggle",
+              "preferences/music-slider",
+              "preferences/music-slider-right",
+              "preferences/music-slider-left",
+              "preferences/sfx-slider",
+              "preferences/sfx-slider-right",
+              "preferences/sfx-slider-left",
+              "preferences/voice-slider",
+              "preferences/voice-slider-right",
+              "preferences/voice-slider-left",
+              "preferences/main-slider",
+              "preferences/main-slider-right",
+              "preferences/main-slider-left",
+              "preferences/audio-visual-checkbox-list",
+              "preferences/basic-checkbox-list",
+              "preferences/ok",
+              "preferences/cancel",
+              "preferences/restore-defaults",
+              "preferences/more",
+              "preferences/map-checkbox-list",
+              "preferences/warning-continuation-checkbox-list",
+              "preferences/warning-checkbox-list",
+              "preferences/automation-checkbox-list",
+              "preferences/advanced-checkbox-list",
+              "preferences/gamma-correction",
+              "preferences/map-tab",
+              "preferences/audio-visual-tab",
+              "preferences/automation-tab",
+              "preferences/warning-tab",
+              "preferences/advanced-tab",
+              "preferences/basic-tab",
+              "map/child-1",
+              "map/child-1/child-0",
+              "map/child-1/child-0/child-0",
+              "map/child-1/child-0/child-1",
+              "map/child-2",
+              "base-operations",
+              "map/child-4",
+              "map/child-6",
+              "map/child-6/child-0",
+              "map/child-6/child-1",
+              "map/child-6/child-2",
+              "map/child-6/child-3",
+              "map/child-6/child-4",
+              "map/child-6/child-5",
+              "map/child-6/child-6",
+              "map/child-6/child-7",
+              "map/child-6/child-8",
+              "map/child-6/child-9",
+              "map/child-6/child-10",
+              "map/child-6/child-11",
+              "map/child-6/child-12",
+              "map/child-7",
+              "map/child-7/child-0",
+              "map/child-7/child-0/child-0",
+              "map/child-7/child-0/child-0/child-0",
+              "map/child-7/child-0/child-0/child-1",
+              "map/child-7/child-1",
+              "map/child-7/child-1/child-0",
+              "map/child-7/child-1/child-0/child-0",
+              "map/child-7/child-1/child-0/child-1",
+              "map/child-7/child-2",
+              "map/child-7/child-3",
+              "map/child-7/child-4",
+              "map/child-8",
+              "map/child-9"
+            ],
+            "render_checks": {
+              "workshop/apply": [
+                243,
+                489,
+                348,
+                509
+              ],
+              "workshop/cancel": [
+                675,
+                515,
+                780,
+                535
+              ],
+              "workshop/done": [
+                243,
+                515,
+                348,
+                535
+              ],
+              "workshop/obsolete": [
+                459,
+                515,
+                564,
+                535
+              ],
+              "workshop/rename": [
+                351,
+                515,
+                456,
+                535
+              ],
+              "workshop/retire": [
+                675,
+                489,
+                780,
+                509
+              ],
+              "workshop/upgrade": [
+                567,
+                515,
+                672,
+                535
+              ]
+            },
+            "subtree_visible": [
+              "map",
+              "workshop",
+              "workshop/rename",
+              "workshop/done",
+              "workshop/cancel",
+              "workshop/upgrade",
+              "workshop/obsolete",
+              "workshop/retire",
+              "workshop/apply"
+            ]
+          },
+          {
+            "action": "workshop-closed",
+            "locally_visible": [
+              "map",
+              "map/child-1",
+              "map/child-1/child-0/child-0",
+              "map/child-1/child-0/child-1",
+              "preferences/music-toggle",
+              "preferences/sfx-toggle",
+              "preferences/voice-toggle",
+              "preferences/main-toggle",
+              "preferences/music-slider",
+              "preferences/music-slider-right",
+              "preferences/music-slider-left",
+              "preferences/sfx-slider",
+              "preferences/sfx-slider-right",
+              "preferences/sfx-slider-left",
+              "preferences/voice-slider",
+              "preferences/voice-slider-right",
+              "preferences/voice-slider-left",
+              "preferences/main-slider",
+              "preferences/main-slider-right",
+              "preferences/main-slider-left",
+              "preferences/audio-visual-checkbox-list",
+              "preferences/ok",
+              "preferences/cancel",
+              "preferences/restore-defaults",
+              "preferences/gamma-correction",
+              "preferences/map-tab",
+              "preferences/audio-visual-tab",
+              "preferences/automation-tab",
+              "preferences/warning-tab",
+              "preferences/advanced-tab",
+              "preferences/basic-tab",
+              "map/child-7/child-0/child-0/child-0",
+              "map/child-7/child-0/child-0/child-1",
+              "map/child-7/child-1/child-0/child-0",
+              "map/child-7/child-1/child-0/child-1"
+            ],
+            "modal_state": 0,
+            "registry_order": [
+              "map",
+              "map/child-1",
+              "map/child-1/child-0",
+              "map/child-1/child-0/child-0",
+              "map/child-1/child-0/child-1",
+              "workshop",
+              "workshop/rename",
+              "workshop/done",
+              "workshop/cancel",
+              "workshop/upgrade",
+              "workshop/obsolete",
+              "workshop/child-5",
+              "workshop/retire",
+              "workshop/child-7",
+              "workshop/apply",
+              "preferences",
+              "preferences/music-toggle",
+              "preferences/sfx-toggle",
+              "preferences/voice-toggle",
+              "preferences/main-toggle",
+              "preferences/music-slider",
+              "preferences/music-slider-right",
+              "preferences/music-slider-left",
+              "preferences/sfx-slider",
+              "preferences/sfx-slider-right",
+              "preferences/sfx-slider-left",
+              "preferences/voice-slider",
+              "preferences/voice-slider-right",
+              "preferences/voice-slider-left",
+              "preferences/main-slider",
+              "preferences/main-slider-right",
+              "preferences/main-slider-left",
+              "preferences/audio-visual-checkbox-list",
+              "preferences/basic-checkbox-list",
+              "preferences/ok",
+              "preferences/cancel",
+              "preferences/restore-defaults",
+              "preferences/more",
+              "preferences/map-checkbox-list",
+              "preferences/warning-continuation-checkbox-list",
+              "preferences/warning-checkbox-list",
+              "preferences/automation-checkbox-list",
+              "preferences/advanced-checkbox-list",
+              "preferences/gamma-correction",
+              "preferences/map-tab",
+              "preferences/audio-visual-tab",
+              "preferences/automation-tab",
+              "preferences/warning-tab",
+              "preferences/advanced-tab",
+              "preferences/basic-tab",
+              "map/child-2",
+              "base-operations",
+              "map/child-4",
+              "map/child-6",
+              "map/child-6/child-0",
+              "map/child-6/child-1",
+              "map/child-6/child-2",
+              "map/child-6/child-3",
+              "map/child-6/child-4",
+              "map/child-6/child-5",
+              "map/child-6/child-6",
+              "map/child-6/child-7",
+              "map/child-6/child-8",
+              "map/child-6/child-9",
+              "map/child-6/child-10",
+              "map/child-6/child-11",
+              "map/child-6/child-12",
+              "map/child-7",
+              "map/child-7/child-0",
+              "map/child-7/child-0/child-0",
+              "map/child-7/child-0/child-0/child-0",
+              "map/child-7/child-0/child-0/child-1",
+              "map/child-7/child-1",
+              "map/child-7/child-1/child-0",
+              "map/child-7/child-1/child-0/child-0",
+              "map/child-7/child-1/child-0/child-1",
+              "map/child-7/child-2",
+              "map/child-7/child-3",
+              "map/child-7/child-4",
+              "map/child-8",
+              "map/child-9"
+            ],
+            "render_checks": {
+              "screen-label": {
+                "bounds": [
+                  839,
+                  579,
+                  957,
+                  589
+                ],
+                "text": "TURN COMPLETE"
+              }
+            },
+            "subtree_visible": [
+              "map",
+              "map/child-1"
+            ]
+          },
+          {
+            "action": "base-operations-open",
+            "locally_visible": [
+              "map",
+              "base-operations",
+              "base-operations/child-0/child-0",
+              "base-operations/child-0/child-1",
+              "base-operations/child-4",
+              "base-operations/child-5",
+              "base-operations/child-6",
+              "base-operations/child-7",
+              "base-operations/child-8",
+              "map/child-1/child-0/child-0",
+              "map/child-1/child-0/child-1",
+              "preferences/music-toggle",
+              "preferences/sfx-toggle",
+              "preferences/voice-toggle",
+              "preferences/main-toggle",
+              "preferences/music-slider",
+              "preferences/music-slider-right",
+              "preferences/music-slider-left",
+              "preferences/sfx-slider",
+              "preferences/sfx-slider-right",
+              "preferences/sfx-slider-left",
+              "preferences/voice-slider",
+              "preferences/voice-slider-right",
+              "preferences/voice-slider-left",
+              "preferences/main-slider",
+              "preferences/main-slider-right",
+              "preferences/main-slider-left",
+              "preferences/audio-visual-checkbox-list",
+              "preferences/ok",
+              "preferences/cancel",
+              "preferences/restore-defaults",
+              "preferences/gamma-correction",
+              "preferences/map-tab",
+              "preferences/audio-visual-tab",
+              "preferences/automation-tab",
+              "preferences/warning-tab",
+              "preferences/advanced-tab",
+              "preferences/basic-tab",
+              "map/child-7/child-0/child-0/child-0",
+              "map/child-7/child-0/child-0/child-1",
+              "map/child-7/child-1/child-0/child-0",
+              "map/child-7/child-1/child-0/child-1"
+            ],
+            "modal_state": 1,
+            "registry_order": [
+              "map",
+              "base-operations",
+              "base-operations/child-0",
+              "base-operations/child-0/child-0",
+              "base-operations/child-0/child-1",
+              "base-operations/child-1",
+              "base-operations/child-2",
+              "base-operations/child-3",
+              "base-operations/child-4",
+              "base-operations/child-5",
+              "base-operations/child-6",
+              "base-operations/child-7",
+              "base-operations/child-8",
+              "map/child-1",
+              "map/child-1/child-0",
+              "map/child-1/child-0/child-0",
+              "map/child-1/child-0/child-1",
+              "workshop",
+              "workshop/rename",
+              "workshop/done",
+              "workshop/cancel",
+              "workshop/upgrade",
+              "workshop/obsolete",
+              "workshop/child-5",
+              "workshop/retire",
+              "workshop/child-7",
+              "workshop/apply",
+              "preferences",
+              "preferences/music-toggle",
+              "preferences/sfx-toggle",
+              "preferences/voice-toggle",
+              "preferences/main-toggle",
+              "preferences/music-slider",
+              "preferences/music-slider-right",
+              "preferences/music-slider-left",
+              "preferences/sfx-slider",
+              "preferences/sfx-slider-right",
+              "preferences/sfx-slider-left",
+              "preferences/voice-slider",
+              "preferences/voice-slider-right",
+              "preferences/voice-slider-left",
+              "preferences/main-slider",
+              "preferences/main-slider-right",
+              "preferences/main-slider-left",
+              "preferences/audio-visual-checkbox-list",
+              "preferences/basic-checkbox-list",
+              "preferences/ok",
+              "preferences/cancel",
+              "preferences/restore-defaults",
+              "preferences/more",
+              "preferences/map-checkbox-list",
+              "preferences/warning-continuation-checkbox-list",
+              "preferences/warning-checkbox-list",
+              "preferences/automation-checkbox-list",
+              "preferences/advanced-checkbox-list",
+              "preferences/gamma-correction",
+              "preferences/map-tab",
+              "preferences/audio-visual-tab",
+              "preferences/automation-tab",
+              "preferences/warning-tab",
+              "preferences/advanced-tab",
+              "preferences/basic-tab",
+              "map/child-2",
+              "map/child-4",
+              "map/child-6",
+              "map/child-6/child-0",
+              "map/child-6/child-1",
+              "map/child-6/child-2",
+              "map/child-6/child-3",
+              "map/child-6/child-4",
+              "map/child-6/child-5",
+              "map/child-6/child-6",
+              "map/child-6/child-7",
+              "map/child-6/child-8",
+              "map/child-6/child-9",
+              "map/child-6/child-10",
+              "map/child-6/child-11",
+              "map/child-6/child-12",
+              "map/child-7",
+              "map/child-7/child-0",
+              "map/child-7/child-0/child-0",
+              "map/child-7/child-0/child-0/child-0",
+              "map/child-7/child-0/child-0/child-1",
+              "map/child-7/child-1",
+              "map/child-7/child-1/child-0",
+              "map/child-7/child-1/child-0/child-0",
+              "map/child-7/child-1/child-0/child-1",
+              "map/child-7/child-2",
+              "map/child-7/child-3",
+              "map/child-7/child-4",
+              "map/child-8",
+              "map/child-9"
+            ],
+            "render_checks": {
+              "screen-label": {
+                "bounds": [
+                  427,
+                  13,
+                  596,
+                  24
+                ],
+                "text": "GAIAN BASE OPERATIONS"
+              }
+            },
+            "subtree_visible": [
+              "map",
+              "base-operations",
+              "base-operations/child-4",
+              "base-operations/child-5",
+              "base-operations/child-6",
+              "base-operations/child-7",
+              "base-operations/child-8"
+            ]
+          },
+          {
+            "action": "base-operations-closed",
+            "locally_visible": [
+              "map",
+              "map/child-1",
+              "map/child-1/child-0/child-0",
+              "map/child-1/child-0/child-1",
+              "base-operations/child-0/child-0",
+              "base-operations/child-0/child-1",
+              "preferences/music-toggle",
+              "preferences/sfx-toggle",
+              "preferences/voice-toggle",
+              "preferences/main-toggle",
+              "preferences/music-slider",
+              "preferences/music-slider-right",
+              "preferences/music-slider-left",
+              "preferences/sfx-slider",
+              "preferences/sfx-slider-right",
+              "preferences/sfx-slider-left",
+              "preferences/voice-slider",
+              "preferences/voice-slider-right",
+              "preferences/voice-slider-left",
+              "preferences/main-slider",
+              "preferences/main-slider-right",
+              "preferences/main-slider-left",
+              "preferences/audio-visual-checkbox-list",
+              "preferences/ok",
+              "preferences/cancel",
+              "preferences/restore-defaults",
+              "preferences/gamma-correction",
+              "preferences/map-tab",
+              "preferences/audio-visual-tab",
+              "preferences/automation-tab",
+              "preferences/warning-tab",
+              "preferences/advanced-tab",
+              "preferences/basic-tab",
+              "map/child-7/child-0/child-0/child-0",
+              "map/child-7/child-0/child-0/child-1",
+              "map/child-7/child-1/child-0/child-0",
+              "map/child-7/child-1/child-0/child-1"
+            ],
+            "modal_state": 0,
+            "registry_order": [
+              "map",
+              "map/child-1",
+              "map/child-1/child-0",
+              "map/child-1/child-0/child-0",
+              "map/child-1/child-0/child-1",
+              "base-operations",
+              "base-operations/child-0",
+              "base-operations/child-0/child-0",
+              "base-operations/child-0/child-1",
+              "base-operations/child-1",
+              "base-operations/child-2",
+              "base-operations/child-3",
+              "base-operations/child-4",
+              "base-operations/child-5",
+              "base-operations/child-6",
+              "workshop",
+              "workshop/rename",
+              "workshop/done",
+              "workshop/cancel",
+              "workshop/upgrade",
+              "workshop/obsolete",
+              "workshop/child-5",
+              "workshop/retire",
+              "workshop/child-7",
+              "workshop/apply",
+              "preferences",
+              "preferences/music-toggle",
+              "preferences/sfx-toggle",
+              "preferences/voice-toggle",
+              "preferences/main-toggle",
+              "preferences/music-slider",
+              "preferences/music-slider-right",
+              "preferences/music-slider-left",
+              "preferences/sfx-slider",
+              "preferences/sfx-slider-right",
+              "preferences/sfx-slider-left",
+              "preferences/voice-slider",
+              "preferences/voice-slider-right",
+              "preferences/voice-slider-left",
+              "preferences/main-slider",
+              "preferences/main-slider-right",
+              "preferences/main-slider-left",
+              "preferences/audio-visual-checkbox-list",
+              "preferences/basic-checkbox-list",
+              "preferences/ok",
+              "preferences/cancel",
+              "preferences/restore-defaults",
+              "preferences/more",
+              "preferences/map-checkbox-list",
+              "preferences/warning-continuation-checkbox-list",
+              "preferences/warning-checkbox-list",
+              "preferences/automation-checkbox-list",
+              "preferences/advanced-checkbox-list",
+              "preferences/gamma-correction",
+              "preferences/map-tab",
+              "preferences/audio-visual-tab",
+              "preferences/automation-tab",
+              "preferences/warning-tab",
+              "preferences/advanced-tab",
+              "preferences/basic-tab",
+              "map/child-2",
+              "map/child-4",
+              "map/child-6",
+              "map/child-6/child-0",
+              "map/child-6/child-1",
+              "map/child-6/child-2",
+              "map/child-6/child-3",
+              "map/child-6/child-4",
+              "map/child-6/child-5",
+              "map/child-6/child-6",
+              "map/child-6/child-7",
+              "map/child-6/child-8",
+              "map/child-6/child-9",
+              "map/child-6/child-10",
+              "map/child-6/child-11",
+              "map/child-6/child-12",
+              "map/child-7",
+              "map/child-7/child-0",
+              "map/child-7/child-0/child-0",
+              "map/child-7/child-0/child-0/child-0",
+              "map/child-7/child-0/child-0/child-1",
+              "map/child-7/child-1",
+              "map/child-7/child-1/child-0",
+              "map/child-7/child-1/child-0/child-0",
+              "map/child-7/child-1/child-0/child-1",
+              "map/child-7/child-2",
+              "map/child-7/child-3",
+              "map/child-7/child-4",
+              "map/child-8",
+              "map/child-9"
+            ],
+            "render_checks": {
+              "screen-label": {
+                "bounds": [
+                  839,
+                  579,
+                  957,
+                  589
+                ],
+                "text": "TURN COMPLETE"
+              }
+            },
+            "subtree_visible": [
+              "map",
+              "map/child-1"
+            ]
+          }
+        ],
+        "widgets": [
+          {
+            "id": "map",
+            "kind": "map-main-window",
+            "local_bounds": [
+              0,
+              0,
+              1024,
+              555
+            ],
+            "parent": null,
+            "viewport_bounds": [
+              0,
+              0,
+              1024,
+              555
+            ]
+          },
+          {
+            "id": "preferences",
+            "kind": "preferences-window",
+            "local_bounds": [
+              162,
+              150,
+              940,
+              540
+            ],
+            "parent": "map",
+            "viewport_bounds": [
+              162,
+              150,
+              940,
+              540
+            ]
+          },
+          {
+            "id": "preferences/basic-checkbox-list",
+            "kind": "checkbox-list",
+            "local_bounds": [
+              256,
+              10,
+              713,
+              386
+            ],
+            "parent": "preferences",
+            "viewport_bounds": [
+              418,
+              160,
+              875,
+              536
+            ]
+          },
+          {
+            "id": "preferences/ok",
+            "kind": "flat-button",
+            "local_bounds": [
+              33,
+              337,
+              247,
+              357
+            ],
+            "parent": "preferences",
+            "viewport_bounds": [
+              195,
+              487,
+              409,
+              507
+            ]
+          },
+          {
+            "id": "preferences/cancel",
+            "kind": "flat-button",
+            "local_bounds": [
+              33,
+              360,
+              247,
+              380
+            ],
+            "parent": "preferences",
+            "viewport_bounds": [
+              195,
+              510,
+              409,
+              530
+            ]
+          },
+          {
+            "id": "preferences/restore-defaults",
+            "kind": "flat-button",
+            "local_bounds": [
+              33,
+              314,
+              247,
+              334
+            ],
+            "parent": "preferences",
+            "viewport_bounds": [
+              195,
+              464,
+              409,
+              484
+            ]
+          },
+          {
+            "id": "preferences/more",
+            "kind": "flat-button",
+            "local_bounds": [
+              256,
+              360,
+              470,
+              380
+            ],
+            "parent": "preferences",
+            "viewport_bounds": [
+              418,
+              510,
+              632,
+              530
+            ]
+          },
+          {
+            "id": "preferences/music-toggle",
+            "kind": "flat-button",
+            "local_bounds": [
+              259,
+              356,
+              379,
+              376
+            ],
+            "parent": "preferences",
+            "viewport_bounds": [
+              421,
+              506,
+              541,
+              526
+            ]
+          },
+          {
+            "id": "preferences/sfx-toggle",
+            "kind": "flat-button",
+            "local_bounds": [
+              259,
+              334,
+              379,
+              354
+            ],
+            "parent": "preferences",
+            "viewport_bounds": [
+              421,
+              484,
+              541,
+              504
+            ]
+          },
+          {
+            "id": "preferences/voice-toggle",
+            "kind": "flat-button",
+            "local_bounds": [
+              259,
+              312,
+              379,
+              332
+            ],
+            "parent": "preferences",
+            "viewport_bounds": [
+              421,
+              462,
+              541,
+              482
+            ]
+          },
+          {
+            "id": "preferences/main-toggle",
+            "kind": "flat-button",
+            "local_bounds": [
+              259,
+              290,
+              379,
+              310
+            ],
+            "parent": "preferences",
+            "viewport_bounds": [
+              421,
+              440,
+              541,
+              460
+            ]
+          },
+          {
+            "id": "preferences/music-slider",
+            "kind": "volume-scroll",
+            "local_bounds": [
+              382,
+              354,
+              710,
+              374
+            ],
+            "parent": "preferences",
+            "viewport_bounds": [
+              544,
+              504,
+              872,
+              524
+            ]
+          },
+          {
+            "id": "preferences/music-slider-right",
+            "kind": "flat-button",
+            "local_bounds": [
+              308,
+              0,
+              328,
+              20
+            ],
+            "parent": "preferences/music-slider",
+            "viewport_bounds": [
+              852,
+              504,
+              872,
+              524
+            ]
+          },
+          {
+            "id": "preferences/music-slider-left",
+            "kind": "flat-button",
+            "local_bounds": [
+              0,
+              0,
+              20,
+              20
+            ],
+            "parent": "preferences/music-slider",
+            "viewport_bounds": [
+              544,
+              504,
+              564,
+              524
+            ]
+          },
+          {
+            "id": "preferences/sfx-slider",
+            "kind": "volume-scroll",
+            "local_bounds": [
+              382,
+              332,
+              710,
+              352
+            ],
+            "parent": "preferences",
+            "viewport_bounds": [
+              544,
+              482,
+              872,
+              502
+            ]
+          },
+          {
+            "id": "preferences/sfx-slider-right",
+            "kind": "flat-button",
+            "local_bounds": [
+              308,
+              0,
+              328,
+              20
+            ],
+            "parent": "preferences/sfx-slider",
+            "viewport_bounds": [
+              852,
+              482,
+              872,
+              502
+            ]
+          },
+          {
+            "id": "preferences/sfx-slider-left",
+            "kind": "flat-button",
+            "local_bounds": [
+              0,
+              0,
+              20,
+              20
+            ],
+            "parent": "preferences/sfx-slider",
+            "viewport_bounds": [
+              544,
+              482,
+              564,
+              502
+            ]
+          },
+          {
+            "id": "preferences/voice-slider",
+            "kind": "volume-scroll",
+            "local_bounds": [
+              382,
+              310,
+              710,
+              330
+            ],
+            "parent": "preferences",
+            "viewport_bounds": [
+              544,
+              460,
+              872,
+              480
+            ]
+          },
+          {
+            "id": "preferences/voice-slider-right",
+            "kind": "flat-button",
+            "local_bounds": [
+              308,
+              0,
+              328,
+              20
+            ],
+            "parent": "preferences/voice-slider",
+            "viewport_bounds": [
+              852,
+              460,
+              872,
+              480
+            ]
+          },
+          {
+            "id": "preferences/voice-slider-left",
+            "kind": "flat-button",
+            "local_bounds": [
+              0,
+              0,
+              20,
+              20
+            ],
+            "parent": "preferences/voice-slider",
+            "viewport_bounds": [
+              544,
+              460,
+              564,
+              480
+            ]
+          },
+          {
+            "id": "preferences/main-slider",
+            "kind": "volume-scroll",
+            "local_bounds": [
+              382,
+              288,
+              710,
+              308
+            ],
+            "parent": "preferences",
+            "viewport_bounds": [
+              544,
+              438,
+              872,
+              458
+            ]
+          },
+          {
+            "id": "preferences/main-slider-right",
+            "kind": "flat-button",
+            "local_bounds": [
+              308,
+              0,
+              328,
+              20
+            ],
+            "parent": "preferences/main-slider",
+            "viewport_bounds": [
+              852,
+              438,
+              872,
+              458
+            ]
+          },
+          {
+            "id": "preferences/main-slider-left",
+            "kind": "flat-button",
+            "local_bounds": [
+              0,
+              0,
+              20,
+              20
+            ],
+            "parent": "preferences/main-slider",
+            "viewport_bounds": [
+              544,
+              438,
+              564,
+              458
+            ]
+          },
+          {
+            "id": "preferences/map-checkbox-list",
+            "kind": "checkbox-list",
+            "local_bounds": [
+              256,
+              10,
+              713,
+              386
+            ],
+            "parent": "preferences",
+            "viewport_bounds": [
+              418,
+              160,
+              875,
+              536
+            ]
+          },
+          {
+            "id": "preferences/warning-continuation-checkbox-list",
+            "kind": "checkbox-list",
+            "local_bounds": [
+              256,
+              10,
+              713,
+              291
+            ],
+            "parent": "preferences",
+            "viewport_bounds": [
+              418,
+              160,
+              875,
+              441
+            ]
+          },
+          {
+            "id": "preferences/warning-checkbox-list",
+            "kind": "checkbox-list",
+            "local_bounds": [
+              256,
+              10,
+              713,
+              331
+            ],
+            "parent": "preferences",
+            "viewport_bounds": [
+              418,
+              160,
+              875,
+              481
+            ]
+          },
+          {
+            "id": "preferences/audio-visual-checkbox-list",
+            "kind": "checkbox-list",
+            "local_bounds": [
+              256,
+              10,
+              713,
+              291
+            ],
+            "parent": "preferences",
+            "viewport_bounds": [
+              418,
+              160,
+              875,
+              441
+            ]
+          },
+          {
+            "id": "preferences/automation-checkbox-list",
+            "kind": "checkbox-list",
+            "local_bounds": [
+              256,
+              10,
+              713,
+              386
+            ],
+            "parent": "preferences",
+            "viewport_bounds": [
+              418,
+              160,
+              875,
+              536
+            ]
+          },
+          {
+            "id": "preferences/advanced-checkbox-list",
+            "kind": "checkbox-list",
+            "local_bounds": [
+              256,
+              10,
+              713,
+              386
+            ],
+            "parent": "preferences",
+            "viewport_bounds": [
+              418,
+              160,
+              875,
+              536
+            ]
+          },
+          {
+            "id": "preferences/gamma-correction",
+            "kind": "flat-button",
+            "local_bounds": [
+              33,
+              164,
+              247,
+              184
+            ],
+            "parent": "preferences",
+            "viewport_bounds": [
+              195,
+              314,
+              409,
+              334
+            ]
+          },
+          {
+            "id": "preferences/map-tab",
+            "kind": "flat-button",
+            "local_bounds": [
+              33,
+              120,
+              247,
+              140
+            ],
+            "parent": "preferences",
+            "viewport_bounds": [
+              195,
+              270,
+              409,
+              290
+            ]
+          },
+          {
+            "id": "preferences/audio-visual-tab",
+            "kind": "flat-button",
+            "local_bounds": [
+              33,
+              98,
+              247,
+              118
+            ],
+            "parent": "preferences",
+            "viewport_bounds": [
+              195,
+              248,
+              409,
+              268
+            ]
+          },
+          {
+            "id": "preferences/automation-tab",
+            "kind": "flat-button",
+            "local_bounds": [
+              33,
+              76,
+              247,
+              96
+            ],
+            "parent": "preferences",
+            "viewport_bounds": [
+              195,
+              226,
+              409,
+              246
+            ]
+          },
+          {
+            "id": "preferences/warning-tab",
+            "kind": "flat-button",
+            "local_bounds": [
+              33,
+              54,
+              247,
+              74
+            ],
+            "parent": "preferences",
+            "viewport_bounds": [
+              195,
+              204,
+              409,
+              224
+            ]
+          },
+          {
+            "id": "preferences/advanced-tab",
+            "kind": "flat-button",
+            "local_bounds": [
+              33,
+              32,
+              247,
+              52
+            ],
+            "parent": "preferences",
+            "viewport_bounds": [
+              195,
+              182,
+              409,
+              202
+            ]
+          },
+          {
+            "id": "preferences/basic-tab",
+            "kind": "flat-button",
+            "local_bounds": [
+              33,
+              10,
+              247,
+              30
+            ],
+            "parent": "preferences",
+            "viewport_bounds": [
+              195,
+              160,
+              409,
+              180
+            ]
+          },
+          {
+            "id": "map/child-1",
+            "kind": "native-win",
+            "local_bounds": [
+              160,
+              485,
+              864,
+              541
+            ],
+            "parent": "map",
+            "viewport_bounds": [
+              160,
+              485,
+              864,
+              541
+            ]
+          },
+          {
+            "id": "map/child-1/child-0",
+            "kind": "native-win",
+            "local_bounds": [
+              684,
+              0,
+              704,
+              56
+            ],
+            "parent": "map/child-1",
+            "viewport_bounds": [
+              844,
+              485,
+              864,
+              541
+            ]
+          },
+          {
+            "id": "map/child-1/child-0/child-0",
+            "kind": "native-win",
+            "local_bounds": [
+              0,
+              36,
+              20,
+              56
+            ],
+            "parent": "map/child-1/child-0",
+            "viewport_bounds": [
+              844,
+              521,
+              864,
+              541
+            ]
+          },
+          {
+            "id": "map/child-1/child-0/child-1",
+            "kind": "native-win",
+            "local_bounds": [
+              0,
+              0,
+              20,
+              20
+            ],
+            "parent": "map/child-1/child-0",
+            "viewport_bounds": [
+              844,
+              485,
+              864,
+              505
+            ]
+          },
+          {
+            "id": "map/child-2",
+            "kind": "native-win",
+            "local_bounds": [
+              111,
+              201,
+              944,
+              555
+            ],
+            "parent": "map",
+            "viewport_bounds": [
+              111,
+              201,
+              944,
+              555
+            ]
+          },
+          {
+            "id": "base-operations",
+            "kind": "base-operations-window",
+            "local_bounds": [
+              164,
+              3,
+              892,
+              556
+            ],
+            "parent": "map",
+            "viewport_bounds": [
+              164,
+              3,
+              892,
+              556
+            ]
+          },
+          {
+            "id": "map/child-4",
+            "kind": "native-win",
+            "local_bounds": [
+              178,
+              105,
+              878,
+              555
+            ],
+            "parent": "map",
+            "viewport_bounds": [
+              178,
+              105,
+              878,
+              555
+            ]
+          },
+          {
+            "id": "workshop",
+            "kind": "design-window",
+            "local_bounds": [
+              216,
+              168,
+              839,
+              555
+            ],
+            "parent": "map",
+            "viewport_bounds": [
+              216,
+              168,
+              839,
+              555
+            ]
+          },
+          {
+            "id": "workshop/rename",
+            "kind": "flat-button",
+            "local_bounds": [
+              135,
+              347,
+              240,
+              367
+            ],
+            "parent": "workshop",
+            "viewport_bounds": [
+              351,
+              515,
+              456,
+              535
+            ]
+          },
+          {
+            "id": "workshop/done",
+            "kind": "flat-button",
+            "local_bounds": [
+              27,
+              347,
+              132,
+              367
+            ],
+            "parent": "workshop",
+            "viewport_bounds": [
+              243,
+              515,
+              348,
+              535
+            ]
+          },
+          {
+            "id": "workshop/cancel",
+            "kind": "flat-button",
+            "local_bounds": [
+              459,
+              347,
+              564,
+              367
+            ],
+            "parent": "workshop",
+            "viewport_bounds": [
+              675,
+              515,
+              780,
+              535
+            ]
+          },
+          {
+            "id": "workshop/upgrade",
+            "kind": "flat-button",
+            "local_bounds": [
+              351,
+              347,
+              456,
+              367
+            ],
+            "parent": "workshop",
+            "viewport_bounds": [
+              567,
+              515,
+              672,
+              535
+            ]
+          },
+          {
+            "id": "workshop/obsolete",
+            "kind": "flat-button",
+            "local_bounds": [
+              243,
+              347,
+              348,
+              367
+            ],
+            "parent": "workshop",
+            "viewport_bounds": [
+              459,
+              515,
+              564,
+              535
+            ]
+          },
+          {
+            "id": "workshop/child-5",
+            "kind": "flat-button",
+            "local_bounds": [
+              351,
+              321,
+              456,
+              341
+            ],
+            "parent": "workshop",
+            "viewport_bounds": [
+              567,
+              489,
+              672,
+              509
+            ]
+          },
+          {
+            "id": "workshop/retire",
+            "kind": "flat-button",
+            "local_bounds": [
+              459,
+              321,
+              564,
+              341
+            ],
+            "parent": "workshop",
+            "viewport_bounds": [
+              675,
+              489,
+              780,
+              509
+            ]
+          },
+          {
+            "id": "workshop/child-7",
+            "kind": "flat-button",
+            "local_bounds": [
+              135,
+              321,
+              240,
+              341
+            ],
+            "parent": "workshop",
+            "viewport_bounds": [
+              351,
+              489,
+              456,
+              509
+            ]
+          },
+          {
+            "id": "workshop/apply",
+            "kind": "flat-button",
+            "local_bounds": [
+              27,
+              321,
+              132,
+              341
+            ],
+            "parent": "workshop",
+            "viewport_bounds": [
+              243,
+              489,
+              348,
+              509
+            ]
+          },
+          {
+            "id": "map/child-6",
+            "kind": "native-win",
+            "local_bounds": [
+              149,
+              65,
+              907,
+              555
+            ],
+            "parent": "map",
+            "viewport_bounds": [
+              149,
+              65,
+              907,
+              555
+            ]
+          },
+          {
+            "id": "map/child-6/child-0",
+            "kind": "native-win",
+            "local_bounds": [
+              569,
+              231,
+              693,
+              251
+            ],
+            "parent": "map/child-6",
+            "viewport_bounds": [
+              718,
+              296,
+              842,
+              316
+            ]
+          },
+          {
+            "id": "map/child-6/child-1",
+            "kind": "native-win",
+            "local_bounds": [
+              584,
+              7,
+              696,
+              27
+            ],
+            "parent": "map/child-6",
+            "viewport_bounds": [
+              733,
+              72,
+              845,
+              92
+            ]
+          },
+          {
+            "id": "map/child-6/child-2",
+            "kind": "native-win",
+            "local_bounds": [
+              470,
+              7,
+              582,
+              27
+            ],
+            "parent": "map/child-6",
+            "viewport_bounds": [
+              619,
+              72,
+              731,
+              92
+            ]
+          },
+          {
+            "id": "map/child-6/child-3",
+            "kind": "native-win",
+            "local_bounds": [
+              448,
+              7,
+              468,
+              27
+            ],
+            "parent": "map/child-6",
+            "viewport_bounds": [
+              597,
+              72,
+              617,
+              92
+            ]
+          },
+          {
+            "id": "map/child-6/child-4",
+            "kind": "native-win",
+            "local_bounds": [
+              280,
+              7,
+              446,
+              27
+            ],
+            "parent": "map/child-6",
+            "viewport_bounds": [
+              429,
+              72,
+              595,
+              92
+            ]
+          },
+          {
+            "id": "map/child-6/child-5",
+            "kind": "native-win",
+            "local_bounds": [
+              258,
+              7,
+              278,
+              27
+            ],
+            "parent": "map/child-6",
+            "viewport_bounds": [
+              407,
+              72,
+              427,
+              92
+            ]
+          },
+          {
+            "id": "map/child-6/child-6",
+            "kind": "native-win",
+            "local_bounds": [
+              144,
+              7,
+              256,
+              27
+            ],
+            "parent": "map/child-6",
+            "viewport_bounds": [
+              293,
+              72,
+              405,
+              92
+            ]
+          },
+          {
+            "id": "map/child-6/child-7",
+            "kind": "native-win",
+            "local_bounds": [
+              30,
+              7,
+              142,
+              27
+            ],
+            "parent": "map/child-6",
+            "viewport_bounds": [
+              179,
+              72,
+              291,
+              92
+            ]
+          },
+          {
+            "id": "map/child-6/child-8",
+            "kind": "native-win",
+            "local_bounds": [
+              429,
+              234,
+              557,
+              254
+            ],
+            "parent": "map/child-6",
+            "viewport_bounds": [
+              578,
+              299,
+              706,
+              319
+            ]
+          },
+          {
+            "id": "map/child-6/child-9",
+            "kind": "native-win",
+            "local_bounds": [
+              299,
+              234,
+              427,
+              254
+            ],
+            "parent": "map/child-6",
+            "viewport_bounds": [
+              448,
+              299,
+              576,
+              319
+            ]
+          },
+          {
+            "id": "map/child-6/child-10",
+            "kind": "native-win",
+            "local_bounds": [
+              169,
+              234,
+              297,
+              254
+            ],
+            "parent": "map/child-6",
+            "viewport_bounds": [
+              318,
+              299,
+              446,
+              319
+            ]
+          },
+          {
+            "id": "map/child-6/child-11",
+            "kind": "native-win",
+            "local_bounds": [
+              131,
+              449,
+              369,
+              469
+            ],
+            "parent": "map/child-6",
+            "viewport_bounds": [
+              280,
+              514,
+              518,
+              534
+            ]
+          },
+          {
+            "id": "map/child-6/child-12",
+            "kind": "native-win",
+            "local_bounds": [
+              381,
+              449,
+              619,
+              469
+            ],
+            "parent": "map/child-6",
+            "viewport_bounds": [
+              530,
+              514,
+              768,
+              534
+            ]
+          },
+          {
+            "id": "map/child-7",
+            "kind": "native-win",
+            "local_bounds": [
+              112,
+              30,
+              944,
+              555
+            ],
+            "parent": "map",
+            "viewport_bounds": [
+              112,
+              30,
+              944,
+              555
+            ]
+          },
+          {
+            "id": "map/child-7/child-0",
+            "kind": "native-win",
+            "local_bounds": [
+              245,
+              257,
+              764,
+              455
+            ],
+            "parent": "map/child-7",
+            "viewport_bounds": [
+              357,
+              287,
+              876,
+              485
+            ]
+          },
+          {
+            "id": "map/child-7/child-0/child-0",
+            "kind": "native-win",
+            "local_bounds": [
+              499,
+              0,
+              519,
+              198
+            ],
+            "parent": "map/child-7/child-0",
+            "viewport_bounds": [
+              856,
+              287,
+              876,
+              485
+            ]
+          },
+          {
+            "id": "map/child-7/child-0/child-0/child-0",
+            "kind": "native-win",
+            "local_bounds": [
+              0,
+              178,
+              20,
+              198
+            ],
+            "parent": "map/child-7/child-0/child-0",
+            "viewport_bounds": [
+              856,
+              465,
+              876,
+              485
+            ]
+          },
+          {
+            "id": "map/child-7/child-0/child-0/child-1",
+            "kind": "native-win",
+            "local_bounds": [
+              0,
+              0,
+              20,
+              20
+            ],
+            "parent": "map/child-7/child-0/child-0",
+            "viewport_bounds": [
+              856,
+              287,
+              876,
+              307
+            ]
+          },
+          {
+            "id": "map/child-7/child-1",
+            "kind": "native-win",
+            "local_bounds": [
+              242,
+              39,
+              767,
+              458
+            ],
+            "parent": "map/child-7",
+            "viewport_bounds": [
+              354,
+              69,
+              879,
+              488
+            ]
+          },
+          {
+            "id": "map/child-7/child-1/child-0",
+            "kind": "native-win",
+            "local_bounds": [
+              505,
+              0,
+              525,
+              419
+            ],
+            "parent": "map/child-7/child-1",
+            "viewport_bounds": [
+              859,
+              69,
+              879,
+              488
+            ]
+          },
+          {
+            "id": "map/child-7/child-1/child-0/child-0",
+            "kind": "native-win",
+            "local_bounds": [
+              0,
+              399,
+              20,
+              419
+            ],
+            "parent": "map/child-7/child-1/child-0",
+            "viewport_bounds": [
+              859,
+              468,
+              879,
+              488
+            ]
+          },
+          {
+            "id": "map/child-7/child-1/child-0/child-1",
+            "kind": "native-win",
+            "local_bounds": [
+              0,
+              0,
+              20,
+              20
+            ],
+            "parent": "map/child-7/child-1/child-0",
+            "viewport_bounds": [
+              859,
+              69,
+              879,
+              89
+            ]
+          },
+          {
+            "id": "map/child-7/child-2",
+            "kind": "native-win",
+            "local_bounds": [
+              152,
+              472,
+              398,
+              492
+            ],
+            "parent": "map/child-7",
+            "viewport_bounds": [
+              264,
+              502,
+              510,
+              522
+            ]
+          },
+          {
+            "id": "map/child-7/child-3",
+            "kind": "native-win",
+            "local_bounds": [
+              402,
+              472,
+              648,
+              492
+            ],
+            "parent": "map/child-7",
+            "viewport_bounds": [
+              514,
+              502,
+              760,
+              522
+            ]
+          },
+          {
+            "id": "map/child-7/child-4",
+            "kind": "native-win",
+            "local_bounds": [
+              33,
+              32,
+              227,
+              458
+            ],
+            "parent": "map/child-7",
+            "viewport_bounds": [
+              145,
+              62,
+              339,
+              488
+            ]
+          },
+          {
+            "id": "map/child-8",
+            "kind": "native-win",
+            "local_bounds": [
+              0,
+              0,
+              150,
+              300
+            ],
+            "parent": "map",
+            "viewport_bounds": [
+              0,
+              0,
+              150,
+              300
+            ]
+          },
+          {
+            "id": "map/child-9",
+            "kind": "native-win",
+            "local_bounds": [
+              0,
+              0,
+              1024,
+              555
+            ],
+            "parent": "map",
+            "viewport_bounds": [
+              0,
+              0,
+              1024,
+              555
+            ]
+          },
+          {
+            "id": "base-operations/child-0",
+            "kind": "native-win",
+            "local_bounds": [
+              0,
+              0,
+              32,
+              300
+            ],
+            "parent": "base-operations",
+            "viewport_bounds": [
+              164,
+              3,
+              196,
+              303
+            ]
+          },
+          {
+            "id": "base-operations/child-0/child-0",
+            "kind": "native-win",
+            "local_bounds": [
+              0,
+              268,
+              32,
+              300
+            ],
+            "parent": "base-operations/child-0",
+            "viewport_bounds": [
+              164,
+              271,
+              196,
+              303
+            ]
+          },
+          {
+            "id": "base-operations/child-0/child-1",
+            "kind": "native-win",
+            "local_bounds": [
+              0,
+              0,
+              32,
+              32
+            ],
+            "parent": "base-operations/child-0",
+            "viewport_bounds": [
+              164,
+              3,
+              196,
+              35
+            ]
+          },
+          {
+            "id": "base-operations/child-1",
+            "kind": "native-win",
+            "local_bounds": [
+              101,
+              474,
+              595,
+              494
+            ],
+            "parent": "base-operations",
+            "viewport_bounds": [
+              265,
+              477,
+              759,
+              497
+            ]
+          },
+          {
+            "id": "base-operations/child-2",
+            "kind": "native-win",
+            "local_bounds": [
+              349,
+              28,
+              667,
+              48
+            ],
+            "parent": "base-operations",
+            "viewport_bounds": [
+              513,
+              31,
+              831,
+              51
+            ]
+          },
+          {
+            "id": "base-operations/child-3",
+            "kind": "native-win",
+            "local_bounds": [
+              29,
+              28,
+              347,
+              48
+            ],
+            "parent": "base-operations",
+            "viewport_bounds": [
+              193,
+              31,
+              511,
+              51
+            ]
+          },
+          {
+            "id": "base-operations/child-4",
+            "kind": "native-win",
+            "local_bounds": [
+              455,
+              28,
+              667,
+              48
+            ],
+            "parent": "base-operations",
+            "viewport_bounds": [
+              619,
+              31,
+              831,
+              51
+            ]
+          },
+          {
+            "id": "base-operations/child-5",
+            "kind": "native-win",
+            "local_bounds": [
+              241,
+              28,
+              453,
+              48
+            ],
+            "parent": "base-operations",
+            "viewport_bounds": [
+              405,
+              31,
+              617,
+              51
+            ]
+          },
+          {
+            "id": "base-operations/child-6",
+            "kind": "native-win",
+            "local_bounds": [
+              29,
+              28,
+              239,
+              48
+            ],
+            "parent": "base-operations",
+            "viewport_bounds": [
+              193,
+              31,
+              403,
+              51
+            ]
+          },
+          {
+            "id": "base-operations/child-7",
+            "kind": "native-win",
+            "local_bounds": [
+              349,
+              507,
+              595,
+              527
+            ],
+            "parent": "base-operations",
+            "viewport_bounds": [
+              513,
+              510,
+              759,
+              530
+            ]
+          },
+          {
+            "id": "base-operations/child-8",
+            "kind": "native-win",
+            "local_bounds": [
+              101,
+              507,
+              347,
+              527
+            ],
+            "parent": "base-operations",
+            "viewport_bounds": [
+              265,
+              510,
+              511,
+              530
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "621d03f23575c2c5e470d51a2f44ee58dca8d8bf8de051f6a678d87ac110a4a8",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.map_widget_tree.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "map_sha256": "b561f828c7bb1108cb02732d2e9ffcfcc9e920f93e48356dcca7ec85e37c7628",
+    "name": "smacx-original-ui",
+    "observation": "Original map widget registration, native visibility, logical bounds and spot paint.",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "d34ce536f7af1b4d60d21e4ad67a26fddbe19365208c5770d388cc31062d3a41",
+  "version": 1
+}

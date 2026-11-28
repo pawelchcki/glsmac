@@ -441,6 +441,17 @@ selection paint and geometry with all committed designs unchanged.
 [Chassis and Armor picker contract](ui/design-workshop-component-locations.md) ·
 [Original spatial observations](ui/observations/smacx-gog-2.0-design-workshop-component-locations.json)
 
+The first-city map GUI registry trace records the entire observed native
+subtree across seven checkpoints in two independent runs. Its ten direct
+children include Preferences, Workshop and Base Operations. There are 81
+registered nodes before the report, 92 when it opens and 90 after Escape.
+The record preserves each node's parent, location and current registry
+order. Workshop changes native slot as it opens and closes. Separate paint
+measurement validates known Preferences and Workshop buttons. Clipping,
+paint order and unregistered elements remain open.
+[Map widget tree contract](ui/map-widget-tree.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-map-widget-tree.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
