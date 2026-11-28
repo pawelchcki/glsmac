@@ -246,10 +246,22 @@ Six repeat-2 conventional combat helper cases record 24 action checkpoints.
 The original basic offense/defense calls return raw strength values and update
 the native morale output slots. Fixtures cover paired units on open land with
 different components and morale settings, a paired damage control, and
-Soporific Gas with and without Dissociative Wave. Final odds, combat resolution
-and casualties remain open. [Combat helper contract](combat/README.md) ·
+Soporific Gas with and without Dissociative Wave. The live Scout case below
+records final odds and resolution for one fixed encounter.
+[Combat helper contract](combat/README.md) ·
 [Cases](combat/basic-strengths-cases.json) ·
 [Original observations](combat/smacx-gog-2.0-basic-strengths.json)
+
+The live Scout Patrol encounter adds 12 checkpoints and 42 measured
+viewport rectangles. The Gaian Scout spots a staged Hive Scout at (20, 68),
+opens a 12-to-7 quote, and cancels before closing the incoming call.
+Proceeding the second time produces a promotion and the original First
+Planetary Battle notice. The Hive Scout's row disappears by the milestone.
+The observer retains native positions and state for all seven factions,
+their bases and surviving units. Other combatants, seeds, and animations
+remain open.
+[Scout encounter contract](ui/live-scout-combat.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-live-scout-combat.json)
 
 The Transcend opening adds one repeat-2 scenario with three checkpoints across
 all seven factions. The original starts an additional Colony Pod per faction.
