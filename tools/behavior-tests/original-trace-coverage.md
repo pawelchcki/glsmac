@@ -483,6 +483,15 @@ committed design or the observed world.
 [Reactor and Special Ability contract](ui/design-workshop-special-locations.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-design-workshop-special-locations.json)
 
+A separate Workshop fixture adds the original Neural and Integ starting
+tech tokens in a private Gaian source copy. The 18 repeat-verified
+checkpoints measure 195 locations while selecting High Morale and
+Non-Lethal Methods. The second list omits the first selection. Cancel and
+Escape retain the draft. Apply commits both flags to Trained Infantry.
+The actual reopened cards and 16-mineral quote agree with the earlier view.
+[Neural Grafting Workshop contract](ui/design-workshop-neural-abilities.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-neural-abilities.json)
+
 The Laboratory Summary location trace records five checkpoints and 129
 painted rectangles in two original runs. It measures the research card,
 linked technology buttons, schedule, progress meters and lower panels.
