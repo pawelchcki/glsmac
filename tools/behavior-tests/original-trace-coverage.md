@@ -118,6 +118,17 @@ decisions and longer campaigns open.
 [Cases](state_trace/cases/ai-opening-turns.json) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-opening-turns.json)
 
+The longer stock AI opening trace records all factions through MY2109,
+with nine matching checkpoints in two original runs. Every AI starting
+unit changes tile at each observed year boundary, including a Spartan
+Scout Rover wrapping across the seam. The University acquires its
+previous research target in MY2107 and Morgan acquires its target in
+MY2108. A Gaian Formers appears in MY2108, and Morgan produces Synthmetal
+Sentinels at (37, 53) in MY2109. Native home assignments, project changes,
+and mineral resets identify both production transitions.
+[Longer AI opening contract](state_trace/ai-later-opening-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-later-opening-turns.json)
+
 The first-round execution-order trace records one repeat-2 scenario and two
 all-player checkpoints. It adds 32 original events for faction upkeep, enemy
 turns, global upkeep and one Spartan Scout Rover's position writes. The
