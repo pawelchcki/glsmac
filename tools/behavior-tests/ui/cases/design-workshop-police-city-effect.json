@@ -1,0 +1,516 @@
+{
+  "version": 1,
+  "name": "Original Non-Lethal Methods effect on city Psych with a one-unit garrison",
+  "cases": [
+    {
+      "id": "workshop-nonlethal-methods-actual-city-policing",
+      "algorithm": "ui.workshop_police_city_effect.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "reference_rng_seed": 1,
+          "viewport": [
+            1024,
+            768
+          ],
+          "added_starting_technologies": [
+            "DocAir",
+            "Integ"
+          ]
+        },
+        "source_actions": [
+          "initial",
+          "open-aircraft",
+          "aircraft-chassis",
+          "choose-infantry",
+          "infantry-abilities",
+          "focus-nonlethal-methods",
+          "choose-nonlethal-methods",
+          "apply-police-infantry",
+          "close-workshop"
+        ],
+        "steps": [
+          {
+            "id": "authored-map",
+            "screen": "map",
+            "controls": [],
+            "editor": false,
+            "garrison": [
+              0
+            ],
+            "population_workers": [
+              1,
+              0
+            ],
+            "selected_unit": 0
+          },
+          {
+            "id": "editor-warning",
+            "screen": "editor-warning",
+            "controls": [
+              "ctrl+k"
+            ],
+            "editor": false,
+            "garrison": [
+              0
+            ],
+            "population_workers": [
+              1,
+              0
+            ],
+            "marker": {
+              "label": "SCENARIO EDITOR",
+              "bounds": [
+                410,
+                259,
+                614,
+                281
+              ],
+              "ink": [
+                92,
+                124,
+                188
+              ]
+            },
+            "buttons": [
+              [
+                "editor-ok",
+                "OK",
+                [
+                  211,
+                  392,
+                  810,
+                  411
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "enable-editor",
+            "screen": "map",
+            "controls": [
+              [
+                229,
+                373
+              ],
+              [
+                510,
+                402
+              ]
+            ],
+            "editor": true,
+            "garrison": [
+              0
+            ],
+            "population_workers": [
+              1,
+              0
+            ],
+            "selected_unit": 0
+          },
+          {
+            "id": "open-population-menu",
+            "screen": "population-menu",
+            "controls": [
+              "Return",
+              [
+                777,
+                306
+              ]
+            ],
+            "editor": true,
+            "garrison": [
+              0
+            ],
+            "population_workers": [
+              1,
+              0
+            ]
+          },
+          {
+            "id": "prepare-eight-inhabitants",
+            "screen": "resource",
+            "controls": [
+              [
+                553,
+                319
+              ],
+              [
+                777,
+                306
+              ],
+              [
+                553,
+                319
+              ],
+              [
+                777,
+                306
+              ],
+              [
+                553,
+                319
+              ],
+              [
+                777,
+                306
+              ],
+              [
+                553,
+                319
+              ],
+              [
+                777,
+                306
+              ],
+              [
+                553,
+                319
+              ],
+              [
+                777,
+                306
+              ],
+              [
+                553,
+                319
+              ],
+              [
+                777,
+                306
+              ],
+              [
+                553,
+                319
+              ]
+            ],
+            "editor": true,
+            "garrison": [
+              0
+            ],
+            "population_workers": [
+              8,
+              0
+            ]
+          },
+          {
+            "id": "work-eight-tiles",
+            "screen": "resource",
+            "controls": [
+              [
+                464,
+                174
+              ],
+              [
+                560,
+                174
+              ],
+              [
+                416,
+                198
+              ],
+              [
+                608,
+                198
+              ],
+              [
+                464,
+                222
+              ],
+              [
+                560,
+                222
+              ],
+              [
+                512,
+                150
+              ],
+              [
+                512,
+                246
+              ]
+            ],
+            "editor": true,
+            "garrison": [
+              0
+            ],
+            "population_workers": [
+              8,
+              8
+            ],
+            "worked_symbols": true
+          },
+          {
+            "id": "choose-east-tile",
+            "screen": "map",
+            "controls": [
+              "Escape",
+              "v",
+              [
+                623,
+                311
+              ]
+            ],
+            "editor": true,
+            "garrison": [
+              0
+            ],
+            "population_workers": [
+              8,
+              8
+            ],
+            "camera": [
+              21,
+              67
+            ]
+          },
+          {
+            "id": "open-placement-list",
+            "screen": "create",
+            "controls": [
+              [
+                24,
+                538
+              ],
+              [
+                26,
+                466
+              ],
+              [
+                192,
+                70
+              ],
+              [
+                839,
+                465
+              ],
+              [
+                839,
+                465
+              ]
+            ],
+            "editor": true,
+            "garrison": [
+              0
+            ],
+            "population_workers": [
+              8,
+              8
+            ],
+            "focus": []
+          },
+          {
+            "id": "focus-police-infantry",
+            "screen": "create",
+            "controls": [
+              [
+                300,
+                316
+              ]
+            ],
+            "editor": true,
+            "garrison": [
+              0
+            ],
+            "population_workers": [
+              8,
+              8
+            ],
+            "focus": [
+              2
+            ]
+          },
+          {
+            "id": "place-police-outside",
+            "screen": "map",
+            "controls": [
+              [
+                654,
+                520
+              ]
+            ],
+            "editor": true,
+            "garrison": [
+              0
+            ],
+            "population_workers": [
+              8,
+              8
+            ],
+            "camera": [
+              21,
+              67
+            ]
+          },
+          {
+            "id": "disable-editor",
+            "screen": "map",
+            "controls": [
+              "ctrl+k"
+            ],
+            "editor": false,
+            "garrison": [
+              0
+            ],
+            "population_workers": [
+              8,
+              8
+            ],
+            "camera": [
+              21,
+              67
+            ]
+          },
+          {
+            "id": "scout-alone",
+            "screen": "psych",
+            "controls": [
+              [
+                432,
+                302
+              ],
+              [
+                638,
+                309
+              ]
+            ],
+            "editor": false,
+            "garrison": [
+              0
+            ],
+            "population_workers": [
+              8,
+              8
+            ]
+          },
+          {
+            "id": "select-scout",
+            "screen": "map",
+            "controls": [
+              "Escape",
+              [
+                241,
+                727
+              ]
+            ],
+            "editor": false,
+            "garrison": [
+              0
+            ],
+            "population_workers": [
+              8,
+              8
+            ],
+            "selected_unit": 0
+          },
+          {
+            "id": "move-scout-west",
+            "screen": "map",
+            "controls": [
+              "KP_Left"
+            ],
+            "editor": false,
+            "garrison": [],
+            "population_workers": [
+              8,
+              8
+            ],
+            "selected_unit": 7
+          },
+          {
+            "id": "empty-garrison",
+            "screen": "psych",
+            "controls": [
+              "v",
+              [
+                528,
+                302
+              ],
+              [
+                638,
+                309
+              ]
+            ],
+            "editor": false,
+            "garrison": [],
+            "population_workers": [
+              8,
+              8
+            ]
+          },
+          {
+            "id": "select-police-infantry",
+            "screen": "map",
+            "controls": [
+              "Escape",
+              "v"
+            ],
+            "editor": false,
+            "garrison": [],
+            "population_workers": [
+              8,
+              8
+            ],
+            "selected_unit": 7
+          },
+          {
+            "id": "move-police-home",
+            "screen": "map",
+            "controls": [
+              "KP_Left"
+            ],
+            "editor": false,
+            "garrison": [
+              7
+            ],
+            "population_workers": [
+              8,
+              8
+            ]
+          },
+          {
+            "id": "police-infantry-alone",
+            "screen": "psych",
+            "controls": [
+              [
+                528,
+                302
+              ],
+              [
+                638,
+                309
+              ]
+            ],
+            "editor": false,
+            "garrison": [
+              7
+            ],
+            "population_workers": [
+              8,
+              8
+            ]
+          },
+          {
+            "id": "finish-map",
+            "screen": "map",
+            "controls": [
+              "Escape"
+            ],
+            "editor": false,
+            "garrison": [
+              7
+            ],
+            "population_workers": [
+              8,
+              8
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

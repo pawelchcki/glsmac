@@ -1928,6 +1928,24 @@ Reopening again restores the original intake values.
 [Original facility editor contract](ui/classic-scenario-base-facilities.md) ·
 [Original observations](ui/observations/smac-gog-classic-scenario-base-facilities.json)
 
+The original University completes Applied Physics in four additional normal
+rounds. Eight all-player checkpoints and eleven native events record University
+Base adding three labs to nine, crossing a threshold of ten, acquiring Applied
+Physics, resetting the lab counter and choosing Social Psych within the same
+original research call. The local Turn Complete control and year glyphs are
+measured. The University is outside the player's view in these checkpoints.
+[Original Applied Physics completion contract](state_trace/ai-university-physics-completion-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-university-physics-completion.json)
+
+The Workshop Non-Lethal Methods case adds nineteen checkpoints at one paused
+year. Gaia's Landing has two unmodified drones with a constant Police rating
+of −1. A single Scout lowers the final count to one. Moving it out restores both
+drones, and moving an original Workshop-designed Police Infantry into the city
+removes both. Native actor positions and home IDs accompany the measured
+Workshop controls, citizen portraits, Psych rows and worked-tile markers.
+[Original city policing contract](ui/design-workshop-police-city-effect.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-police-city-effect.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
