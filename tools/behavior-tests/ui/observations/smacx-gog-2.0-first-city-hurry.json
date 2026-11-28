@@ -1,0 +1,2031 @@
+{
+  "captured_at": "2026-11-28T16:13:47.152933+00:00",
+  "observations": [
+    {
+      "case_sha256": "231977fd21c194b264c120f8fcae874c7233317f293df1ca3ad93226dcc873eb",
+      "id": "first-city-hurry-pay-ten-for-formers",
+      "output": {
+        "initial_world": {
+          "bases": [
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 1,
+              "population": 1,
+              "project_id": 1,
+              "raw_minerals": 9,
+              "raw_nutrients": 0,
+              "runtime_id": 0,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 2,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 1,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 3,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 2,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 4,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 3,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 5,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 4,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 6,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 5,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 7,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 6,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 14,
+              "y": 60
+            }
+          ],
+          "map": {
+            "height": 80,
+            "width": 40
+          },
+          "players": [
+            {
+              "alive": true,
+              "faction_filename": "GAIANS",
+              "id": 1,
+              "identity": {
+                "adjective": "Gaian",
+                "formal_name": "Gaia's Stepdaughters",
+                "leader_description": "beautiful",
+                "leader_name": "Deirdre",
+                "leader_title": "Lady",
+                "noun": "Gaians"
+              },
+              "is_human": true,
+              "owned_tech_ids": [
+                6
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "HIVE",
+              "id": 2,
+              "identity": {
+                "adjective": "Hive",
+                "formal_name": "Human Hive",
+                "leader_description": "ruthless",
+                "leader_name": "Yang",
+                "leader_title": "Chairman",
+                "noun": "Hive"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                43
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "UNIV",
+              "id": 3,
+              "identity": {
+                "adjective": "University",
+                "formal_name": "University of Planet",
+                "leader_description": "brilliant",
+                "leader_name": "Zakharov",
+                "leader_title": "Provost",
+                "noun": "University"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                2
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "MORGAN",
+              "id": 4,
+              "identity": {
+                "adjective": "Morganic",
+                "formal_name": "Morgan Industries",
+                "leader_description": "shrewd",
+                "leader_name": "Morgan",
+                "leader_title": "CEO",
+                "noun": "Morganites"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                1
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "SPARTANS",
+              "id": 5,
+              "identity": {
+                "adjective": "Spartan",
+                "formal_name": "Spartan Federation",
+                "leader_description": "vigilant",
+                "leader_name": "Santiago",
+                "leader_title": "Colonel",
+                "noun": "Spartans"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                5
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "BELIEVE",
+              "id": 6,
+              "identity": {
+                "adjective": "Believing",
+                "formal_name": "The Lord's Believers",
+                "leader_description": "pious",
+                "leader_name": "Miriam",
+                "leader_title": "Sister",
+                "noun": "Believers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                4
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "PEACE",
+              "id": 7,
+              "identity": {
+                "adjective": "Peacekeeper",
+                "formal_name": "Peacekeeping Forces",
+                "leader_description": "humane",
+                "leader_name": "Lal",
+                "leader_title": "Brother",
+                "noun": "Peacekeepers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                0
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            }
+          ],
+          "turn": 1,
+          "units": [
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 1,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 0,
+              "work": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 2,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 1,
+              "work": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 3,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 2,
+              "work": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 4,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 3,
+              "work": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 5,
+              "prototype_id": 320,
+              "prototype_name": "Scout Rover",
+              "runtime_id": 4,
+              "work": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 6,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 5,
+              "work": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 7,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 6,
+              "work": 0,
+              "x": 14,
+              "y": 60
+            }
+          ]
+        },
+        "paid_world": {
+          "bases": [
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 1,
+              "population": 1,
+              "project_id": 1,
+              "raw_minerals": 11,
+              "raw_nutrients": 0,
+              "runtime_id": 0,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 2,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 1,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 3,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 2,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 4,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 3,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 5,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 4,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 6,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 5,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 7,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 6,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 14,
+              "y": 60
+            }
+          ],
+          "map": {
+            "height": 80,
+            "width": 40
+          },
+          "players": [
+            {
+              "alive": true,
+              "faction_filename": "GAIANS",
+              "id": 1,
+              "identity": {
+                "adjective": "Gaian",
+                "formal_name": "Gaia's Stepdaughters",
+                "leader_description": "beautiful",
+                "leader_name": "Deirdre",
+                "leader_title": "Lady",
+                "noun": "Gaians"
+              },
+              "is_human": true,
+              "owned_tech_ids": [
+                6
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "HIVE",
+              "id": 2,
+              "identity": {
+                "adjective": "Hive",
+                "formal_name": "Human Hive",
+                "leader_description": "ruthless",
+                "leader_name": "Yang",
+                "leader_title": "Chairman",
+                "noun": "Hive"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                43
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "UNIV",
+              "id": 3,
+              "identity": {
+                "adjective": "University",
+                "formal_name": "University of Planet",
+                "leader_description": "brilliant",
+                "leader_name": "Zakharov",
+                "leader_title": "Provost",
+                "noun": "University"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                2
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "MORGAN",
+              "id": 4,
+              "identity": {
+                "adjective": "Morganic",
+                "formal_name": "Morgan Industries",
+                "leader_description": "shrewd",
+                "leader_name": "Morgan",
+                "leader_title": "CEO",
+                "noun": "Morganites"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                1
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "SPARTANS",
+              "id": 5,
+              "identity": {
+                "adjective": "Spartan",
+                "formal_name": "Spartan Federation",
+                "leader_description": "vigilant",
+                "leader_name": "Santiago",
+                "leader_title": "Colonel",
+                "noun": "Spartans"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                5
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "BELIEVE",
+              "id": 6,
+              "identity": {
+                "adjective": "Believing",
+                "formal_name": "The Lord's Believers",
+                "leader_description": "pious",
+                "leader_name": "Miriam",
+                "leader_title": "Sister",
+                "noun": "Believers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                4
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "PEACE",
+              "id": 7,
+              "identity": {
+                "adjective": "Peacekeeper",
+                "formal_name": "Peacekeeping Forces",
+                "leader_description": "humane",
+                "leader_name": "Lal",
+                "leader_title": "Brother",
+                "noun": "Peacekeepers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                0
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            }
+          ],
+          "turn": 1,
+          "units": [
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 1,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 0,
+              "work": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 2,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 1,
+              "work": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 3,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 2,
+              "work": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 4,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 3,
+              "work": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 5,
+              "prototype_id": 320,
+              "prototype_name": "Scout Rover",
+              "runtime_id": 4,
+              "work": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 6,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 5,
+              "work": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 7,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 6,
+              "work": 0,
+              "x": 14,
+              "y": 60
+            }
+          ]
+        },
+        "trace": [
+          {
+            "action": "initial",
+            "energy": {
+              "1": 11,
+              "2": 10,
+              "3": 10,
+              "4": 110,
+              "5": 10,
+              "6": 10,
+              "7": 10
+            },
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 0,
+            "project_id": 1,
+            "raw_minerals": 9,
+            "render": null,
+            "screen": "map"
+          },
+          {
+            "action": "open-base",
+            "energy": {
+              "1": 11,
+              "2": 10,
+              "3": 10,
+              "4": 110,
+              "5": 10,
+              "6": 10,
+              "7": 10
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    43,
+                    474,
+                    623,
+                    756
+                  ],
+                  "id": "base",
+                  "label": "Measured Hurry production readout",
+                  "measurement": "visible-element-union",
+                  "parent": null,
+                  "role": "group"
+                },
+                {
+                  "bounds": [
+                    401,
+                    590,
+                    623,
+                    614
+                  ],
+                  "id": "base-name",
+                  "label": "GAIA'S LANDING",
+                  "measurement": "glyph-pixels",
+                  "parent": "base",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    43,
+                    643,
+                    98,
+                    652
+                  ],
+                  "id": "current-project",
+                  "label": "FORMERS",
+                  "measurement": "glyph-pixels",
+                  "parent": "base",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    43,
+                    729,
+                    100,
+                    738
+                  ],
+                  "id": "turn-estimate",
+                  "label": "TURNS: 7",
+                  "measurement": "glyph-pixels",
+                  "parent": "base",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    228,
+                    474,
+                    240,
+                    483
+                  ],
+                  "id": "credits",
+                  "label": "11",
+                  "measurement": "glyph-pixels",
+                  "parent": "base",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    139,
+                    736,
+                    237,
+                    756
+                  ],
+                  "id": "hurry",
+                  "label": "HURRY",
+                  "measurement": "painted-control",
+                  "parent": "base",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    164,
+                    741,
+                    212,
+                    751
+                  ],
+                  "id": "hurry-label",
+                  "label": "HURRY",
+                  "measurement": "glyph-pixels",
+                  "parent": "hurry",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 0,
+            "project_id": 1,
+            "raw_minerals": 9,
+            "render": {
+              "base_name": "GAIA'S LANDING",
+              "credits": 11,
+              "production": "FORMERS",
+              "screen": "base",
+              "turns": 7
+            },
+            "screen": "base"
+          },
+          {
+            "action": "open-hurry",
+            "energy": {
+              "1": 11,
+              "2": 10,
+              "3": 10,
+              "4": 110,
+              "5": 10,
+              "6": 10,
+              "7": 10
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    200,
+                    300,
+                    823,
+                    469
+                  ],
+                  "id": "dialog",
+                  "label": "OPERATIONS DIRECTOR",
+                  "measurement": "painted-outline",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    206,
+                    306,
+                    817,
+                    330
+                  ],
+                  "id": "title-panel",
+                  "label": "Title panel",
+                  "measurement": "painted-frame",
+                  "parent": "dialog",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    428,
+                    313,
+                    592,
+                    323
+                  ],
+                  "id": "title",
+                  "label": "OPERATIONS DIRECTOR",
+                  "measurement": "glyph-pixels",
+                  "parent": "title-panel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    206,
+                    334,
+                    817,
+                    383
+                  ],
+                  "id": "quote-body",
+                  "label": "Quote text",
+                  "measurement": "painted-frame",
+                  "parent": "dialog",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    213,
+                    340,
+                    778,
+                    355
+                  ],
+                  "id": "line-1",
+                  "label": "GAIA'S LANDING CAN COMPLETE FORMERS RAPIDLY AT AN ENERGY COST OF 32. WE HAVE 11",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-body",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    213,
+                    360,
+                    390,
+                    375
+                  ],
+                  "id": "line-2",
+                  "label": "ENERGY CREDITS IN RESERVE.",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-body",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    212,
+                    387,
+                    809,
+                    407
+                  ],
+                  "id": "choice-0",
+                  "label": "NEVER MIND.",
+                  "measurement": "painted-control",
+                  "parent": "dialog",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    216,
+                    391,
+                    297,
+                    403
+                  ],
+                  "id": "choice-0-label",
+                  "label": "NEVER MIND.",
+                  "measurement": "glyph-pixels",
+                  "parent": "choice-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    212,
+                    409,
+                    809,
+                    429
+                  ],
+                  "id": "choice-1",
+                  "label": "MAKE PARTIAL PAYMENT.",
+                  "measurement": "painted-control",
+                  "parent": "dialog",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    216,
+                    413,
+                    365,
+                    427
+                  ],
+                  "id": "choice-1-label",
+                  "label": "MAKE PARTIAL PAYMENT.",
+                  "measurement": "glyph-pixels",
+                  "parent": "choice-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    212,
+                    439,
+                    809,
+                    459
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "dialog",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    501,
+                    443,
+                    520,
+                    455
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 1,
+            "project_id": 1,
+            "raw_minerals": 9,
+            "render": {
+              "available_energy": 11,
+              "full_cost_energy": 32,
+              "selected": 0
+            },
+            "screen": "quote"
+          },
+          {
+            "action": "cancel-hurry",
+            "energy": {
+              "1": 11,
+              "2": 10,
+              "3": 10,
+              "4": 110,
+              "5": 10,
+              "6": 10,
+              "7": 10
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    43,
+                    474,
+                    623,
+                    756
+                  ],
+                  "id": "base",
+                  "label": "Measured Hurry production readout",
+                  "measurement": "visible-element-union",
+                  "parent": null,
+                  "role": "group"
+                },
+                {
+                  "bounds": [
+                    401,
+                    590,
+                    623,
+                    614
+                  ],
+                  "id": "base-name",
+                  "label": "GAIA'S LANDING",
+                  "measurement": "glyph-pixels",
+                  "parent": "base",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    43,
+                    643,
+                    98,
+                    652
+                  ],
+                  "id": "current-project",
+                  "label": "FORMERS",
+                  "measurement": "glyph-pixels",
+                  "parent": "base",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    43,
+                    729,
+                    100,
+                    738
+                  ],
+                  "id": "turn-estimate",
+                  "label": "TURNS: 7",
+                  "measurement": "glyph-pixels",
+                  "parent": "base",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    228,
+                    474,
+                    240,
+                    483
+                  ],
+                  "id": "credits",
+                  "label": "11",
+                  "measurement": "glyph-pixels",
+                  "parent": "base",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    139,
+                    736,
+                    237,
+                    756
+                  ],
+                  "id": "hurry",
+                  "label": "HURRY",
+                  "measurement": "painted-control",
+                  "parent": "base",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    164,
+                    741,
+                    212,
+                    751
+                  ],
+                  "id": "hurry-label",
+                  "label": "HURRY",
+                  "measurement": "glyph-pixels",
+                  "parent": "hurry",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 0,
+            "project_id": 1,
+            "raw_minerals": 9,
+            "render": {
+              "base_name": "GAIA'S LANDING",
+              "credits": 11,
+              "production": "FORMERS",
+              "screen": "base",
+              "turns": 7
+            },
+            "screen": "base"
+          },
+          {
+            "action": "reopen-hurry",
+            "energy": {
+              "1": 11,
+              "2": 10,
+              "3": 10,
+              "4": 110,
+              "5": 10,
+              "6": 10,
+              "7": 10
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    200,
+                    300,
+                    823,
+                    469
+                  ],
+                  "id": "dialog",
+                  "label": "OPERATIONS DIRECTOR",
+                  "measurement": "painted-outline",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    206,
+                    306,
+                    817,
+                    330
+                  ],
+                  "id": "title-panel",
+                  "label": "Title panel",
+                  "measurement": "painted-frame",
+                  "parent": "dialog",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    428,
+                    313,
+                    592,
+                    323
+                  ],
+                  "id": "title",
+                  "label": "OPERATIONS DIRECTOR",
+                  "measurement": "glyph-pixels",
+                  "parent": "title-panel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    206,
+                    334,
+                    817,
+                    383
+                  ],
+                  "id": "quote-body",
+                  "label": "Quote text",
+                  "measurement": "painted-frame",
+                  "parent": "dialog",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    213,
+                    340,
+                    778,
+                    355
+                  ],
+                  "id": "line-1",
+                  "label": "GAIA'S LANDING CAN COMPLETE FORMERS RAPIDLY AT AN ENERGY COST OF 32. WE HAVE 11",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-body",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    213,
+                    360,
+                    390,
+                    375
+                  ],
+                  "id": "line-2",
+                  "label": "ENERGY CREDITS IN RESERVE.",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-body",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    212,
+                    387,
+                    809,
+                    407
+                  ],
+                  "id": "choice-0",
+                  "label": "NEVER MIND.",
+                  "measurement": "painted-control",
+                  "parent": "dialog",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    216,
+                    391,
+                    297,
+                    403
+                  ],
+                  "id": "choice-0-label",
+                  "label": "NEVER MIND.",
+                  "measurement": "glyph-pixels",
+                  "parent": "choice-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    212,
+                    409,
+                    809,
+                    429
+                  ],
+                  "id": "choice-1",
+                  "label": "MAKE PARTIAL PAYMENT.",
+                  "measurement": "painted-control",
+                  "parent": "dialog",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    216,
+                    413,
+                    365,
+                    427
+                  ],
+                  "id": "choice-1-label",
+                  "label": "MAKE PARTIAL PAYMENT.",
+                  "measurement": "glyph-pixels",
+                  "parent": "choice-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    212,
+                    439,
+                    809,
+                    459
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "dialog",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    501,
+                    443,
+                    520,
+                    455
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 1,
+            "project_id": 1,
+            "raw_minerals": 9,
+            "render": {
+              "available_energy": 11,
+              "full_cost_energy": 32,
+              "selected": 0
+            },
+            "screen": "quote"
+          },
+          {
+            "action": "highlight-partial",
+            "energy": {
+              "1": 11,
+              "2": 10,
+              "3": 10,
+              "4": 110,
+              "5": 10,
+              "6": 10,
+              "7": 10
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    200,
+                    300,
+                    823,
+                    469
+                  ],
+                  "id": "dialog",
+                  "label": "OPERATIONS DIRECTOR",
+                  "measurement": "painted-outline",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    206,
+                    306,
+                    817,
+                    330
+                  ],
+                  "id": "title-panel",
+                  "label": "Title panel",
+                  "measurement": "painted-frame",
+                  "parent": "dialog",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    428,
+                    313,
+                    592,
+                    323
+                  ],
+                  "id": "title",
+                  "label": "OPERATIONS DIRECTOR",
+                  "measurement": "glyph-pixels",
+                  "parent": "title-panel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    206,
+                    334,
+                    817,
+                    383
+                  ],
+                  "id": "quote-body",
+                  "label": "Quote text",
+                  "measurement": "painted-frame",
+                  "parent": "dialog",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    213,
+                    340,
+                    778,
+                    355
+                  ],
+                  "id": "line-1",
+                  "label": "GAIA'S LANDING CAN COMPLETE FORMERS RAPIDLY AT AN ENERGY COST OF 32. WE HAVE 11",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-body",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    213,
+                    360,
+                    390,
+                    375
+                  ],
+                  "id": "line-2",
+                  "label": "ENERGY CREDITS IN RESERVE.",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-body",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    212,
+                    387,
+                    809,
+                    407
+                  ],
+                  "id": "choice-0",
+                  "label": "NEVER MIND.",
+                  "measurement": "painted-control",
+                  "parent": "dialog",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    216,
+                    391,
+                    297,
+                    403
+                  ],
+                  "id": "choice-0-label",
+                  "label": "NEVER MIND.",
+                  "measurement": "glyph-pixels",
+                  "parent": "choice-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    212,
+                    409,
+                    809,
+                    429
+                  ],
+                  "id": "choice-1",
+                  "label": "MAKE PARTIAL PAYMENT.",
+                  "measurement": "painted-control",
+                  "parent": "dialog",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    216,
+                    413,
+                    365,
+                    427
+                  ],
+                  "id": "choice-1-label",
+                  "label": "MAKE PARTIAL PAYMENT.",
+                  "measurement": "glyph-pixels",
+                  "parent": "choice-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    212,
+                    439,
+                    809,
+                    459
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "dialog",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    501,
+                    443,
+                    520,
+                    455
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 1,
+            "project_id": 1,
+            "raw_minerals": 9,
+            "render": {
+              "available_energy": 11,
+              "full_cost_energy": 32,
+              "selected": 1
+            },
+            "screen": "quote"
+          },
+          {
+            "action": "open-payment",
+            "energy": {
+              "1": 11,
+              "2": 10,
+              "3": 10,
+              "4": 110,
+              "5": 10,
+              "6": 10,
+              "7": 10
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    199,
+                    329,
+                    825,
+                    440
+                  ],
+                  "id": "dialog",
+                  "label": "ENTER PAYMENT AMOUNT (0-11)",
+                  "measurement": "painted-outline",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    205,
+                    335,
+                    819,
+                    359
+                  ],
+                  "id": "title-panel",
+                  "label": "Title panel",
+                  "measurement": "painted-frame",
+                  "parent": "dialog",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    399,
+                    342,
+                    623,
+                    355
+                  ],
+                  "id": "title",
+                  "label": "ENTER PAYMENT AMOUNT (0-11)",
+                  "measurement": "glyph-pixels",
+                  "parent": "title-panel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    208,
+                    366,
+                    814,
+                    398
+                  ],
+                  "id": "payment-panel",
+                  "label": "Payment field panel",
+                  "measurement": "painted-frame",
+                  "parent": "dialog",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    215,
+                    374,
+                    276,
+                    389
+                  ],
+                  "id": "payment-label",
+                  "label": "PAYMENT:",
+                  "measurement": "glyph-pixels",
+                  "parent": "payment-panel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    284,
+                    370,
+                    300,
+                    390
+                  ],
+                  "id": "input-selection",
+                  "label": "Selected payment value",
+                  "measurement": "painted-highlight",
+                  "parent": "payment-panel",
+                  "role": "text-selection",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    285,
+                    374,
+                    297,
+                    386
+                  ],
+                  "id": "payment-value",
+                  "label": "11",
+                  "measurement": "glyph-pixels",
+                  "parent": "input-selection",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    211,
+                    410,
+                    508,
+                    430
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "dialog",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    350,
+                    414,
+                    369,
+                    426
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    514,
+                    410,
+                    811,
+                    430
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "dialog",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    634,
+                    414,
+                    691,
+                    426
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 1,
+            "project_id": 1,
+            "raw_minerals": 9,
+            "render": {
+              "maximum": 11,
+              "minimum": 0,
+              "value": 11
+            },
+            "screen": "payment"
+          },
+          {
+            "action": "type-payment",
+            "energy": {
+              "1": 11,
+              "2": 10,
+              "3": 10,
+              "4": 110,
+              "5": 10,
+              "6": 10,
+              "7": 10
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    199,
+                    329,
+                    825,
+                    440
+                  ],
+                  "id": "dialog",
+                  "label": "ENTER PAYMENT AMOUNT (0-11)",
+                  "measurement": "painted-outline",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    205,
+                    335,
+                    819,
+                    359
+                  ],
+                  "id": "title-panel",
+                  "label": "Title panel",
+                  "measurement": "painted-frame",
+                  "parent": "dialog",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    399,
+                    342,
+                    623,
+                    355
+                  ],
+                  "id": "title",
+                  "label": "ENTER PAYMENT AMOUNT (0-11)",
+                  "measurement": "glyph-pixels",
+                  "parent": "title-panel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    208,
+                    366,
+                    814,
+                    398
+                  ],
+                  "id": "payment-panel",
+                  "label": "Payment field panel",
+                  "measurement": "painted-frame",
+                  "parent": "dialog",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    215,
+                    374,
+                    276,
+                    389
+                  ],
+                  "id": "payment-label",
+                  "label": "PAYMENT:",
+                  "measurement": "glyph-pixels",
+                  "parent": "payment-panel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    285,
+                    374,
+                    299,
+                    386
+                  ],
+                  "id": "payment-value",
+                  "label": "10",
+                  "measurement": "glyph-pixels",
+                  "parent": "payment-panel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    211,
+                    410,
+                    508,
+                    430
+                  ],
+                  "id": "ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "dialog",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    350,
+                    414,
+                    369,
+                    426
+                  ],
+                  "id": "ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    514,
+                    410,
+                    811,
+                    430
+                  ],
+                  "id": "cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "dialog",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    634,
+                    414,
+                    691,
+                    426
+                  ],
+                  "id": "cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cancel",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 1,
+            "project_id": 1,
+            "raw_minerals": 9,
+            "render": {
+              "maximum": 11,
+              "minimum": 0,
+              "value": 10
+            },
+            "screen": "payment"
+          },
+          {
+            "action": "confirm-payment",
+            "energy": {
+              "1": 1,
+              "2": 10,
+              "3": 10,
+              "4": 110,
+              "5": 10,
+              "6": 10,
+              "7": 10
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    43,
+                    474,
+                    623,
+                    756
+                  ],
+                  "id": "base",
+                  "label": "Measured Hurry production readout",
+                  "measurement": "visible-element-union",
+                  "parent": null,
+                  "role": "group"
+                },
+                {
+                  "bounds": [
+                    401,
+                    590,
+                    623,
+                    614
+                  ],
+                  "id": "base-name",
+                  "label": "GAIA'S LANDING",
+                  "measurement": "glyph-pixels",
+                  "parent": "base",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    43,
+                    643,
+                    98,
+                    652
+                  ],
+                  "id": "current-project",
+                  "label": "FORMERS",
+                  "measurement": "glyph-pixels",
+                  "parent": "base",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    43,
+                    729,
+                    100,
+                    738
+                  ],
+                  "id": "turn-estimate",
+                  "label": "TURNS: 5",
+                  "measurement": "glyph-pixels",
+                  "parent": "base",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    228,
+                    474,
+                    233,
+                    483
+                  ],
+                  "id": "credits",
+                  "label": "1",
+                  "measurement": "glyph-pixels",
+                  "parent": "base",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    139,
+                    736,
+                    237,
+                    756
+                  ],
+                  "id": "hurry",
+                  "label": "HURRY",
+                  "measurement": "painted-control",
+                  "parent": "base",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    164,
+                    741,
+                    212,
+                    751
+                  ],
+                  "id": "hurry-label",
+                  "label": "HURRY",
+                  "measurement": "glyph-pixels",
+                  "parent": "hurry",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 0,
+            "project_id": 1,
+            "raw_minerals": 11,
+            "render": {
+              "base_name": "GAIA'S LANDING",
+              "credits": 1,
+              "production": "FORMERS",
+              "screen": "base",
+              "turns": 5
+            },
+            "screen": "base"
+          },
+          {
+            "action": "close-base",
+            "energy": {
+              "1": 1,
+              "2": 10,
+              "3": 10,
+              "4": 110,
+              "5": 10,
+              "6": 10,
+              "7": 10
+            },
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 0,
+            "project_id": 1,
+            "raw_minerals": 11,
+            "render": null,
+            "screen": "map"
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "a9a3ebe323d14457fcbb5157f7c66142888ddb969b787e7e0c9e6b5b9ee45e60",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.first_city_hurry.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "map_sha256": "b561f828c7bb1108cb02732d2e9ffcfcc9e920f93e48356dcca7ec85e37c7628",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "a6a17eeb2d701a63f4220885b334521d0a9ed2e943f12cfe1f9fc3aa13b56a92",
+  "version": 1
+}

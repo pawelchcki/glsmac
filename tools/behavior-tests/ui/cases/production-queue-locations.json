@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-first-city-stock-production-queue",
+      "algorithm": "ui.first_city_production_queue_locations.v1",
+      "input": {
+        "seed": 1,
+        "map": "flat-arid",
+        "faction": "GAIANS",
+        "difficulty": "Citizen",
+        "steps": [
+          {"id": "initial-map", "view": "map"},
+          {"id": "open-city", "view": "city", "input": "Return"},
+          {"id": "open-queue", "view": "queue", "input": [188, 584]},
+          {"id": "select-scout", "view": "queue", "input": [241, 120]},
+          {"id": "insert-scout", "view": "queue", "input": [562, 516]},
+          {"id": "select-pod", "view": "queue", "input": [376, 120]},
+          {"id": "insert-pod", "view": "queue", "input": [562, 516]},
+          {"id": "accept-insertions", "view": "city", "input": [356, 516]},
+          {"id": "reopen-first-row", "view": "queue", "input": [180, 605]},
+          {"id": "delete-first-row", "view": "queue", "input": [665, 516]},
+          {"id": "accept-deletion", "view": "city", "input": [356, 516]},
+          {"id": "exit-city", "view": "map", "input": "Escape"}
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "original-council-hive-contact-availability",
+      "algorithm": "ui.planetary_council_locations.v1",
+      "input": {
+        "opening_reference": "gaian-hail-hive-decline-proposals",
+        "gaian_known_contacts": [2],
+        "actions": ["open-commlink", "open-council", "acknowledge-notice"]
+      }
+    },
+    {
+      "id": "original-council-all-gaian-contacts-agenda",
+      "algorithm": "ui.planetary_council_locations.v1",
+      "input": {
+        "opening_reference": "gaian-hail-hive-decline-proposals",
+        "gaian_known_contacts": [2, 3, 4, 5, 6, 7],
+        "actions": ["open-commlink", "open-council", "open-ballot"]
+      }
+    }
+  ]
+}

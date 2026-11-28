@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-first-city-stock-production-picker",
+      "algorithm": "ui.first_city_production_picker_locations.v1",
+      "input": {
+        "seed": 1,
+        "map": "flat-arid",
+        "faction": "GAIANS",
+        "difficulty": "Citizen",
+        "steps": [
+          {
+            "id": "initial-map",
+            "view": "map"
+          },
+          {
+            "id": "open-city",
+            "view": "city",
+            "input": "Return"
+          },
+          {
+            "id": "open-picker",
+            "view": "picker",
+            "input": [
+              187,
+              724
+            ],
+            "focus_index": 2
+          },
+          {
+            "id": "right",
+            "view": "picker",
+            "input": "Right",
+            "focus_index": 3
+          },
+          {
+            "id": "tab",
+            "view": "picker",
+            "input": "Tab",
+            "focus_index": 3
+          },
+          {
+            "id": "page-down",
+            "view": "picker",
+            "input": "Next",
+            "focus_index": 3
+          },
+          {
+            "id": "pointer-scout",
+            "view": "picker",
+            "input": [
+              241,
+              120
+            ],
+            "focus_index": 0
+          },
+          {
+            "id": "cancel",
+            "view": "city",
+            "input": [
+              665,
+              516
+            ],
+            "focus_index": -1
+          },
+          {
+            "id": "reopen",
+            "view": "picker",
+            "input": [
+              187,
+              724
+            ],
+            "focus_index": 2
+          },
+          {
+            "id": "escape-picker",
+            "view": "city",
+            "input": "Escape",
+            "focus_index": -1
+          },
+          {
+            "id": "escape-city",
+            "view": "map",
+            "input": "Escape",
+            "focus_index": -1
+          }
+        ]
+      }
+    }
+  ]
+}

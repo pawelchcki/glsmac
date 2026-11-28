@@ -140,6 +140,16 @@ remain separate observations.
 [Stock expansion census contract](state_trace/ai-rival-expansion-stock.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-rival-expansion-stock.json)
 
+The separate farm and resource fixture records eight original checkpoints
+and the production and early movement of three rival Colony Pods. The
+production checkpoints show the Hive Pod in MY2109 and the University and
+Peacekeeper Pods in MY2110. Native home references, mineral transitions,
+population dropping from two to one, and original tile routes agree in
+two runs through MY2114. The loaded terrain census confirms the declared
+resource and improvement inputs. Rival founding remains open.
+[Rival Colony Pod contract](state_trace/ai-rival-pods.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-rival-pods.json)
+
 The first-round execution-order trace records one repeat-2 scenario and two
 all-player checkpoints. It adds 32 original events for faction upkeep, enemy
 turns, global upkeep and one Spartan Scout Rover's position writes. The
@@ -437,6 +447,15 @@ returns selection to Start Game. Escape restores the original menu.
 [Classic menu location contract](ui/classic-menu-locations.md) ·
 [Original spatial observations](ui/observations/smac-gog-classic-menu-locations.json)
 
+
+A separate classic random-map setup trace follows Start Game to planet size
+and difficulty. Eight checkpoints measure 48 button plates and 48 glyphs.
+All six sizes and six difficulties have fixed locations as Large and
+Specialist receive focus, then Standard and Citizen regain it. The trace
+ends before difficulty acceptance.
+[Classic random-map setup contract](ui/classic-random-map-setup-locations.md) ·
+[Original observations](ui/observations/smac-gog-classic-random-map-setup-locations.json)
+
 The nested Weapon picker location trace measures 92 painted element
 rectangles and 75 glyph bounds across five checkpoints. It covers ten
 visible roster cells, fourteen preset buttons, and twenty picker cells,
@@ -491,6 +510,25 @@ Escape retain the draft. Apply commits both flags to Trained Infantry.
 The actual reopened cards and 16-mineral quote agree with the earlier view.
 [Neural Grafting Workshop contract](ui/design-workshop-neural-abilities.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-design-workshop-neural-abilities.json)
+
+A separate Workshop Fusion fixture adds the original Fusion starting-tech
+token. Two matching runs record 16 checkpoints and 155 measured elements.
+The same Scout Infantry draft shows an 8-mineral quote with Fission and a
+24-mineral quote with Fusion. Hover and Escape preserve Fission. A real
+Fusion selection changes the native reactor to ID 2. Apply commits it to
+slot 64, and the reopened design reproduces its card and quote.
+[Fusion Reactor contract](ui/design-workshop-fusion-reactor.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-fusion-reactor.json)
+
+The Fusion production trace follows the committed Scout Infantry design
+through 16 repeat-verified checkpoints and 98 painted measurements. The
+original base switches the project from Formers to slot 64 with its
+natural nine minerals. The separately declared stock fixture changes 9
+to 23 after Hold. One real Turn Complete produces runtime unit 7 at its
+native home tile (19, 67), leaves slot 64 selected and resets the stock.
+The map shows both the build notice and Fusion multiplier.
+[Fusion production contract](ui/design-workshop-fusion-production.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-fusion-production.json)
 
 The Laboratory Summary location trace records five checkpoints and 129
 painted rectangles in two original runs. It measures the research card,
@@ -552,21 +590,107 @@ state stay fixed.
 [Social Engineering widget contract](ui/social-engineering-widget-tree.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-social-engineering-widget-tree.json)
 
+The original Datalinks trace records seven checkpoints across two runs.
+It measures all 16 category controls, list highlights and scrollbar
+positions, two technology diagrams, and the text-line locations in Zone
+of Control. History Back restores Adaptive Doctrine, then restores the
+initial Zone of Control body in the Basic Concepts category with the
+selected list row and scroll thumb moved. The observed world stays fixed.
+[Datalinks location contract](ui/datalinks-locations.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-datalinks-locations.json)
+
+The Hive diplomacy location trace repeats all nine negotiation checkpoints
+and checks the live faction, relationship and world state against the earlier
+independent record. It measures the Commlink, portrait popup, all 15 visible
+choice rows and HUD controls. Down changes the native list selection and the
+painted treaty highlight while global focus stays on Profile. The refusal
+leaves the original bilateral Truce.
+[Hive diplomacy location contract](ui/hive-diplomacy-locations.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-hive-diplomacy-locations.json)
+
+The lower-map picking trace records eight checkpoints in two original
+runs. A World Map click at (895, 650) centers the native camera on
+(19, 35). The same point in Detail Map leaves the camera fixed. A second
+World Map point produces target (25, 65) and shifts the painted base
+label and white frame. C restores the camera after each World Map click.
+The city and the other observed world entities retain their native tiles.
+[Lower map picking contract](state_trace/minimap-pick-locations.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-minimap-pick-locations.json)
+
+The original Choose Production trace records 11 checkpoints in two
+runs. Each open view measures 51 locations, including five option cards,
+15 blank slots and four footer buttons. The painted focus agrees with
+the native selected item after keyboard and pointer inputs. Tab and
+Page Down preserve the single visible page. Cancel restores the city
+layout, Formers project and empty queue. All observed world and prototype
+fields stay fixed.
+[Choose Production location contract](ui/choose-production-locations.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-choose-production-locations.json)
+
+The paired Hive acceptance trace records ten checkpoints in two original
+runs. Its six shared checkpoints also match the independent refusal trace.
+Accepting the Treaty opens the acknowledgment, Commerce notice and further
+business choices. Both directed Treaty bits persist on return to the map.
+The Gaian last-spoke field for the Hive changes from −1 to 1. All other
+observed relationship and world fields stay fixed. Painted choice,
+portrait, notice and focus locations are recorded.
+[Hive treaty acceptance contract](ui/hive-treaty-acceptance.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-hive-treaty-acceptance.json)
+
+The Energy Banks trace follows one actual turn in seven checkpoints
+across two original runs. It measures 46 painted elements in each open
+report, including the budget panes, five Summary rows, lower reports,
+and the navigation controls. Gaian reserves increase from 11 to 12 at
+the same glyph location, agreeing with the independently read native
+counter. The trace retains all seven native balances and world states.
+[Energy Banks location contract](ui/energy-banks-locations.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-energy-banks-locations.json)
+
+
+The first-city Hurry trace records ten checkpoints and 78 painted locations
+in two original runs. The full price is 32 credits against the Gaian stock
+of 11. Opening the quote and canceling leaves the observed state fixed.
+Entering and confirming a partial payment of 10 leaves one credit, adds two
+minerals to Formers, and changes its displayed estimate from seven turns to
+five. All rival balances stay fixed.
+[First-city Hurry contract](ui/first-city-hurry.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-first-city-hurry.json)
+
+
+Two Council traces use declared Gaian contact fixtures and record four
+checkpoints each. Hive-only contact opens the all-active-players notice.
+Full contact opens the Governor agenda and seven-seat ballot. Both cases
+record painted and native prompt locations. Opening the ballot establishes
+30 directed contacts among the six rival factions and preserves the other
+observed relationship and world fields. The trace ends before a vote.
+[Planetary Council location contract](ui/planetary-council-locations.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-planetary-council-locations.json)
+
+
+The first-city Production Queue trace records twelve checkpoints in two
+original runs. It measures all eight visible queue rows and six native and
+painted footer controls. Insert adds Scout Patrol, then Colony Pod. Delete
+removes Scout Patrol and shifts Colony Pod to the first row. The accepted
+waiting queue persists on the map while Formers and its stock stay fixed.
+The blue queue focus and white option-card focus remain separately observable.
+[Production Queue location contract](ui/production-queue-locations.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-production-queue-locations.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
 | --- | --- | --- |
-| Launch, setup and first-city journey | Menu selection/navigation including separate classic Start Game geometry, custom dimensions, roster/faction identity, first base and one turn, opening backdrop samples, sampled pod landing and tutorial paths. [UI inventory](ui/README.md) · [Opening sequence](ui/opening-sequence-contract.md) · [Setup controls](state_trace/setup-controls/contract-v1.md) | Intro playback and skip, complete menu/option branch transitions, map/scenario/save selectors, min/max and rejected inputs, stock expansion and mixed rosters, preference side effects and launch/return paths. |
-| Map and exploration | Bounded distance routines, selected generated-world dimensions, road and full-movement fungus traces, first-city tile census, rendered anchors, three zoom levels, and an eastward pan with recenter. [Helper contracts](contracts.md) · [Road network](ui/road-network-contract.md) · [Fungus entry](ui/reference-drafts/fungus-full-entry-contract.md) | Seeded generation and topology, picking and scrolling, fog/reveal/shared visibility, altitude and coastlines, landmarks, pods and artifacts, pathfinding and wrapping, map/scenario editor and file round trips. |
+| Launch, setup and first-city journey | Menu selection/navigation including separate classic Start Game, map size and difficulty geometry, custom dimensions, roster/faction identity, first base and one turn, opening backdrop samples, sampled pod landing and tutorial paths. [UI inventory](ui/README.md) · [Opening sequence](ui/opening-sequence-contract.md) · [Setup controls](state_trace/setup-controls/contract-v1.md) | Intro playback and skip, complete menu/option branch transitions, map/scenario/save selectors, min/max and rejected inputs, stock expansion and mixed rosters, preference side effects and launch/return paths. |
+| Map and exploration | Bounded distance routines, selected generated-world dimensions, road and full-movement fungus traces, first-city tile census, rendered anchors, three zoom levels, eastward pan, and viewport and minimap picking. [Helper contracts](contracts.md) · [Road network](ui/road-network-contract.md) · [Fungus entry](ui/reference-drafts/fungus-full-entry-contract.md) | Additional generation, topology, picking and scroll contexts, fog/reveal/shared visibility, altitude and coastlines, landmarks, pods and artifacts, pathfinding and wrapping, map/scenario editor and file round trips. |
 | Terrain, terraforming and ecology | Declared land yields and a subset of Former execution, menus and road interactions. [Economy contracts](economy/README.md) · [Former work](ui/former-work-contract.md) · [Terraform menu](ui/terraform-menu-work-contract.md) | Sea and advanced orders, work cooperation and automation, completion/cancellation, transport and network infrastructure, height and adjacent effects, ecological damage, random phenomena, sea level and native growth/encounters. |
 | Unit orders, travel and support | Selection, Hold/Skip/Wait/Sentry and scoped activation/movement, disbanding and recycling. [UI inventory](ui/README.md) · [Former movement](ui/former-movement-contract.md) · [Unit recycling](ui/unit-recycling-contract.md) | Order/context discovery across unit classes, durable automation, queued routes, stacking and zone restrictions, naval/air travel, transport boarding/unloading, healing, morale, support/home base, and probe operations. |
 | Combat and conquest | Original helper strength and morale outputs plus one live Scout encounter cover odds, cancellation, promotion and casualty. [Candidate combat tests](../../docs/combat-lifecycle-coverage-validation.md) | Additional attack eligibility and odds, a wider range of conventional and psi encounters, bases, artillery, air/naval/stack fights, native life, retreat, capture and ownership transfer. |
-| Bases, citizens and production | Bounded founding, joining, rename, first-city HUD, Worker/Doctor, starvation, startup stocks and basic switch loss. [UI inventory](ui/README.md) · [Economy](economy/README.md) · [Startup production](ui/initial-production-controls-contract.md) | Multi-city navigation, growth and starvation across conditions, drones/talents/specialists, allocation and governors, queues/hurry, facility and Secret Project lifecycles, capture, relocation and loss. |
-| Research, economy, social policies and reports | Technology helpers, bounded research cost and early progress, cost factors, HUD, Base Operations, and Politics availability, queueing and first-next-turn activation. [Helper contracts](contracts.md) · [Early science](ui/early-science-variants-contract.md) · [Base Operations](state_trace/base-operations-contract.md) | Research completion and unlocks, additional policies and cost variants, policy application in other years and factions, Energy/Labs/Psych edits, commerce/inefficiency, maintenance, Datalinks, charts and remaining report tabs and controls. |
-| Diplomacy, probes, council and endings | The Hive call covers rendered bargaining, refusal and bilateral truce from a known contact. Directed relationship helpers measure authored status and counter behavior. [All-player identity](state_trace/all-player-identity/contract-v1.md) · [State-trace scope](state_trace/README.md) | First-contact discovery, successful treaties and pacts, completed trade and map exchanges, other negotiations and coercion, probe mission/defense, council proposals/votes, conquest/diplomatic/economic/transcendence victories and loss/resignation/score. |
-| Save/load, settings, maps and scenarios | First-city Save, Cancel and same-process Load and painted selector geometry are recorded. One Audio/Visual preference edit covers Cancel and reopening. An earlier original-created save served as fixture transport for a bounded fresh-load check. [Saved-fixture scope](ui/reference-archives/unit-menu-context-saved-v26/README.md) | Ordinary and autosave round trips at multiple phases, overwrite and invalid saves, setup changes and persistent preferences, scenario rules and editor, map import/export, classic/expansion compatibility. |
-| Multiplayer | Bounded TCP/IP and Hotseat setup menu controls are recorded in the multiplayer scenario above. [Domain register](properties.json) | Same-machine turns, play-by-email and applicable network modes, role/lobby setup beyond those menus, simultaneous and sequential turn orders, cross-client state, chat, reconnect, save/reload and desynchronization recovery. |
-| Presentation and accessibility | Bounded menu text and ordering, selected HUD values, sampled backdrop/landing visuals. Separate original telemetry proves constructor, destructor and focus/modal writes in an intro-disabled prefix. A Preferences capture enumerates the local and viewport location of every registered native child under one root. [Opening art](ui/opening-art-contract.md) · [Pod landing](ui/pod-landing-contract.md) · [Presentation capability record](state_trace/presentation-original-capability-v1.json) | Complete window/widget tree and lifetimes, focus/modal stack, pointer and keyboard, resize/scaling, tooltips, typography, animation frame pacing, video, sound/music request and playback/stop, and per-channel timing. Record audio requests and actual playback separately. |
+| Bases, citizens and production | Bounded founding, joining, rename, first-city HUD and citizen choice locations, starvation, startup stocks, switch loss, Choose Production focus, waiting-queue insert and delete, a confirmed partial Hurry payment and actual Workshop unit births. [UI inventory](ui/README.md) · [Economy](economy/README.md) · [Startup production](ui/initial-production-controls-contract.md) | Multi-city navigation, growth and starvation across conditions, drones/talents/specialists, allocation and governors, remaining queue and Hurry branches, facility and Secret Project lifecycles, capture, relocation and loss. |
+| Research, economy, social policies and reports | Technology helpers, early progress and two original AI research completions, Laboratory Summary, Datalinks history, Energy Banks and first-turn reserve change, Base Operations and Politics preview, queueing and first-next-turn activation. [Helper contracts](contracts.md) · [Early science](ui/early-science-variants-contract.md) · [Base Operations](state_trace/base-operations-contract.md) | Additional research and unlock paths, policies and cost variants, policy application in other years and factions, Energy/Labs/Psych edits, commerce and inefficiency, maintenance cases, further Datalinks routes, and other reports. |
+| Diplomacy, probes, council and endings | The paired Hive calls cover rendered bargaining, bilateral truce and the distinct refusal or accepted Treaty outcomes from a known contact. The contact-gated Council pair reaches the Governor ballot. Directed relationship helpers measure authored status and counter behavior. [All-player identity](state_trace/all-player-identity/contract-v1.md) · [State-trace scope](state_trace/README.md) | First-contact discovery, other treaties and pacts, completed trade and map exchanges, other negotiations and coercion, probe mission/defense, additional council proposals, votes and outcomes, conquest/diplomatic/economic/transcendence victories and loss/resignation/score. |
+| Save/load, settings, maps and scenarios | First-city Save, Cancel and same-process Load, painted selector geometry, and restoration of a retired Workshop design are recorded. One Audio/Visual preference edit covers Cancel and reopening. An earlier original-created save served as fixture transport for a bounded fresh-load check. [Saved-fixture scope](ui/reference-archives/unit-menu-context-saved-v26/README.md) | Ordinary and autosave round trips at multiple phases, overwrite and invalid saves, setup changes and persistent preferences, scenario rules and editor, map import/export, classic/expansion compatibility. |
+| Multiplayer | Bounded TCP/IP and Hotseat setup controls are recorded. The original two-player Hotseat trace follows the first full round and both human handoffs. [Domain register](properties.json) | Additional Hotseat rounds, play-by-email and applicable network modes, role/lobby setup beyond those menus, simultaneous and sequential turn orders, cross-client state, chat, reconnect, save/reload and desynchronization recovery. |
+| Presentation and accessibility | Bounded menu text and ordering, selected HUD values, sampled backdrop/landing visuals. Separate original telemetry proves constructor, destructor and focus/modal writes in an intro-disabled prefix. Repeat-backed captures enumerate the upper map and lower HUD registries, including Preferences, Workshop and Social Engineering transitions. Additional captures measure gameplay menus, Datalinks, reports, prompts and world anchors. [Opening art](ui/opening-art-contract.md) · [Pod landing](ui/pod-landing-contract.md) · [Presentation capability record](state_trace/presentation-original-capability-v1.json) | Other native roots, unregistered paint, intermediate lifecycle and focus timing, resize and scaling, tooltips, typography, animation frame pacing, video, sound and music requests, playback, and timing. Record audio requests and actual playback separately. |
 | Installed data and customization | Declared edits to source labels, faction data, rules and production inputs, with corresponding observed changes. [Installed-data and UI scope](README.md) | Broader rule tables, alternate language/encoding, data precedence and invalid inputs, user scenarios/custom factions, prerequisites, and source-dependent presentation or side effects. |
 
 ## Capturing the remaining scenarios

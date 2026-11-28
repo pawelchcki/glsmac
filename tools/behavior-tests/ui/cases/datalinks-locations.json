@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "Original Datalinks category, article and history locations",
+  "cases": [
+    {
+      "id": "first-city-datalinks-and-technology-history",
+      "algorithm": "ui.datalinks_locations.v1",
+      "input": {
+        "seed": 1,
+        "steps": [
+          {"id": "first-city-map"},
+          {"id": "datalinks-open", "category": "ALL CATEGORIES", "article": "ZONE OF CONTROL", "clicks": [[60, 540], [25, 376], [280, 490]]},
+          {"id": "technologies", "category": "TECH ADVANCES", "article": "ADAPTIVE DOCTRINE", "clicks": [[886, 605]]},
+          {"id": "adaptive-economics", "category": "TECH ADVANCES", "article": "ADAPTIVE ECONOMICS", "clicks": [[226, 87]]},
+          {"id": "back-to-doctrine", "category": "TECH ADVANCES", "article": "ADAPTIVE DOCTRINE", "clicks": [[385, 513]]},
+          {"id": "back-to-zone", "category": "BASIC CONCEPTS", "article": "ZONE OF CONTROL", "clicks": [[385, 513]]},
+          {"id": "datalinks-closed", "clicks": [[634, 511]]}
+        ]
+      }
+    }
+  ]
+}

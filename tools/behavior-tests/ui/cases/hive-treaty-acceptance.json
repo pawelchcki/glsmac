@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "original-hive-treaty-acceptance-locations",
+      "algorithm": "ui.hive_treaty_acceptance.v1",
+      "input": {
+        "shared_reference_case": "gaian-hail-hive-decline-proposals",
+        "through": "treaty-offer",
+        "actions": ["accept-treaty", "acknowledge-treaty", "acknowledge-commerce", "end-conversation"]
+      }
+    }
+  ]
+}

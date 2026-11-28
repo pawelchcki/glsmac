@@ -1,0 +1,4227 @@
+{
+  "captured_at": "2026-11-28T16:04:48.899839+00:00",
+  "observations": [
+    {
+      "case_sha256": "58d4f56f5d9ee3742ea83d2b9617f8e2c0d4e03c2aac17ba8143d22340663fb6",
+      "id": "original-hive-treaty-acceptance-locations",
+      "output": {
+        "offer": {
+          "commlink_widgets": [],
+          "focused_widget": {
+            "id": "profile",
+            "parent": "lower-hud",
+            "viewport_bounds": [
+              514,
+              718,
+              756,
+              738
+            ]
+          },
+          "hud_controls": {
+            "datalinks": [
+              269,
+              718,
+              511,
+              738
+            ],
+            "detail-map-control": [
+              960,
+              725,
+              1014,
+              757
+            ],
+            "hqinfo": [
+              785,
+              725,
+              901,
+              757
+            ],
+            "profile": [
+              514,
+              718,
+              756,
+              738
+            ],
+            "world-map-control": [
+              904,
+              725,
+              958,
+              757
+            ]
+          },
+          "id": "treaty-offer",
+          "native_commlink_button": [
+            908,
+            533,
+            1014,
+            547
+          ],
+          "native_list": {
+            "count": 2,
+            "selected": 0
+          },
+          "paint": {
+            "choices": [
+              {
+                "bounds": [
+                  211,
+                  305,
+                  808,
+                  325
+                ],
+                "glyph_bounds": [
+                  215,
+                  309,
+                  555,
+                  323
+                ],
+                "highlighted": true,
+                "id": "accept-treaty",
+                "index": 0
+              },
+              {
+                "bounds": [
+                  211,
+                  327,
+                  808,
+                  347
+                ],
+                "glyph_bounds": [
+                  215,
+                  331,
+                  663,
+                  345
+                ],
+                "highlighted": false,
+                "id": "refuse-treaty",
+                "index": 1
+              }
+            ],
+            "frames": {
+              "header-frame": [
+                205,
+                109,
+                819,
+                133
+              ],
+              "message-frame": [
+                340,
+                137,
+                819,
+                206
+              ],
+              "portrait-frame": [
+                206,
+                137,
+                337,
+                294
+              ],
+              "top-frame-stroke": [
+                202,
+                105,
+                822,
+                106
+              ]
+            },
+            "hud_controls": {
+              "datalinks": [
+                269,
+                718,
+                511,
+                738
+              ],
+              "detail-map-control": [
+                960,
+                725,
+                1014,
+                757
+              ],
+              "hqinfo": [
+                785,
+                725,
+                901,
+                757
+              ],
+              "profile": [
+                514,
+                718,
+                756,
+                738
+              ],
+              "world-map-control": [
+                904,
+                725,
+                958,
+                757
+              ]
+            },
+            "ok": [
+              211,
+              505,
+              811,
+              525
+            ],
+            "status": null
+          },
+          "pair_status": [
+            65548,
+            65548
+          ],
+          "popup_widgets": [
+            {
+              "child_count": 2,
+              "id": "diplomacy-popup",
+              "kind": "portrait-popup",
+              "local_bounds": [
+                178,
+                105,
+                878,
+                555
+              ],
+              "local_visible": true,
+              "parent": null,
+              "registry_index": null,
+              "subtree_visible": true,
+              "viewport_bounds": [
+                178,
+                105,
+                878,
+                555
+              ]
+            },
+            {
+              "child_count": 2,
+              "id": "dialog-0",
+              "kind": "modal-dialog",
+              "local_bounds": [
+                0,
+                0,
+                700,
+                450
+              ],
+              "local_visible": true,
+              "parent": "diplomacy-popup",
+              "registry_index": 0,
+              "subtree_visible": true,
+              "viewport_bounds": [
+                178,
+                105,
+                878,
+                555
+              ]
+            },
+            {
+              "child_count": 0,
+              "id": "dialog-0/ok",
+              "kind": "flat-button",
+              "local_bounds": [
+                33,
+                400,
+                633,
+                420
+              ],
+              "local_visible": true,
+              "parent": "dialog-0",
+              "registry_index": 0,
+              "subtree_visible": true,
+              "viewport_bounds": [
+                211,
+                505,
+                811,
+                525
+              ]
+            },
+            {
+              "child_count": 0,
+              "id": "dialog-0/choice-list",
+              "kind": "choice-list",
+              "local_bounds": [
+                33,
+                199,
+                633,
+                384
+              ],
+              "local_visible": true,
+              "parent": "dialog-0",
+              "registry_index": 1,
+              "subtree_visible": true,
+              "viewport_bounds": [
+                211,
+                304,
+                811,
+                489
+              ]
+            },
+            {
+              "child_count": 2,
+              "id": "dialog-1",
+              "kind": "modal-dialog",
+              "local_bounds": [
+                0,
+                0,
+                700,
+                450
+              ],
+              "local_visible": false,
+              "parent": "diplomacy-popup",
+              "registry_index": 1,
+              "subtree_visible": false,
+              "viewport_bounds": [
+                178,
+                105,
+                878,
+                555
+              ]
+            },
+            {
+              "child_count": 0,
+              "id": "dialog-1/ok",
+              "kind": "flat-button",
+              "local_bounds": [
+                33,
+                400,
+                633,
+                420
+              ],
+              "local_visible": true,
+              "parent": "dialog-1",
+              "registry_index": 0,
+              "subtree_visible": false,
+              "viewport_bounds": [
+                211,
+                505,
+                811,
+                525
+              ]
+            },
+            {
+              "child_count": 0,
+              "id": "dialog-1/choice-list",
+              "kind": "choice-list",
+              "local_bounds": [
+                33,
+                199,
+                633,
+                384
+              ],
+              "local_visible": true,
+              "parent": "dialog-1",
+              "registry_index": 1,
+              "subtree_visible": false,
+              "viewport_bounds": [
+                211,
+                304,
+                811,
+                489
+              ]
+            }
+          ],
+          "selected_row": 0,
+          "session": 1,
+          "state_sha256": "fe064d75cd72b6753573e0baab51491eb3715850e888f70a1c5afd562d17750e"
+        },
+        "shared_prefix": [
+          {
+            "geometry_sha256": "92ef519380a47965d8809ce82b148173f6735bd495aef2b78c24c64f4a3cae12",
+            "id": "initial-known-contact",
+            "state_sha256": "6bdc5b6655f8144406065f06879faa5fd3ee36a17cb918be8112e62c5d04c6a7"
+          },
+          {
+            "geometry_sha256": "4cda4f11157430eccd7afc98c12323dbff7a3ee8b9a3f35f515bc71283f76d05",
+            "id": "commlink-open",
+            "state_sha256": "4957b658cd8e88dd21a83ddbf86ccbcf5f6be27b2742a283e725e28555f29916"
+          },
+          {
+            "geometry_sha256": "20214bcdc143914696ab138a7a34a9610f991b7cfe43556abc04532ce20dd3ee",
+            "id": "hive-greeting",
+            "state_sha256": "9eecac807be40a4c3ecbba2f92470f963506f3fe62be718d04f992272fdcb230"
+          },
+          {
+            "geometry_sha256": "d71014ef7b47d5e8592f7b94ec3f50af5ce76c0c11779282ab7d01e3f5ca263d",
+            "id": "tech-barter",
+            "state_sha256": "33c62eed752c2cf0d1b1ef7ee13b44a92f24509a0d0ad71325ad3d6e6055228a"
+          },
+          {
+            "geometry_sha256": "37cceea5c40e44a38b3b890fc694430c13549954f9960a45124c68690f190918",
+            "id": "tech-appeal",
+            "state_sha256": "ef784e6a11c745f273f1dfe680c916fbe8a9deb255117d35ce276666ec5038b1"
+          },
+          {
+            "geometry_sha256": "5af1e93de181213e1b3da73354284fe3bca37d61e72ceb69f67af4d71d3c6a30",
+            "id": "treaty-offer",
+            "state_sha256": "fe064d75cd72b6753573e0baab51491eb3715850e888f70a1c5afd562d17750e"
+          }
+        ],
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "id": "treaty-acknowledgment",
+            "native_geometry": {
+              "commlink_widgets": [],
+              "focused_widget": {
+                "id": "profile",
+                "parent": "lower-hud",
+                "viewport_bounds": [
+                  514,
+                  718,
+                  756,
+                  738
+                ]
+              },
+              "hud_controls": {
+                "datalinks": [
+                  269,
+                  718,
+                  511,
+                  738
+                ],
+                "detail-map-control": [
+                  960,
+                  725,
+                  1014,
+                  757
+                ],
+                "hqinfo": [
+                  785,
+                  725,
+                  901,
+                  757
+                ],
+                "profile": [
+                  514,
+                  718,
+                  756,
+                  738
+                ],
+                "world-map-control": [
+                  904,
+                  725,
+                  958,
+                  757
+                ]
+              },
+              "native_commlink_button": [
+                908,
+                533,
+                1014,
+                547
+              ],
+              "native_list": null,
+              "popup_widgets": [
+                {
+                  "child_count": 2,
+                  "id": "diplomacy-popup",
+                  "kind": "portrait-popup",
+                  "local_bounds": [
+                    178,
+                    105,
+                    878,
+                    555
+                  ],
+                  "local_visible": true,
+                  "parent": null,
+                  "registry_index": null,
+                  "subtree_visible": true,
+                  "viewport_bounds": [
+                    178,
+                    105,
+                    878,
+                    555
+                  ]
+                },
+                {
+                  "child_count": 1,
+                  "id": "dialog-0",
+                  "kind": "modal-dialog",
+                  "local_bounds": [
+                    0,
+                    0,
+                    700,
+                    450
+                  ],
+                  "local_visible": true,
+                  "parent": "diplomacy-popup",
+                  "registry_index": 0,
+                  "subtree_visible": true,
+                  "viewport_bounds": [
+                    178,
+                    105,
+                    878,
+                    555
+                  ]
+                },
+                {
+                  "child_count": 0,
+                  "id": "dialog-0/ok",
+                  "kind": "flat-button",
+                  "local_bounds": [
+                    33,
+                    400,
+                    633,
+                    420
+                  ],
+                  "local_visible": true,
+                  "parent": "dialog-0",
+                  "registry_index": 0,
+                  "subtree_visible": true,
+                  "viewport_bounds": [
+                    211,
+                    505,
+                    811,
+                    525
+                  ]
+                },
+                {
+                  "child_count": 2,
+                  "id": "dialog-1",
+                  "kind": "modal-dialog",
+                  "local_bounds": [
+                    0,
+                    0,
+                    700,
+                    450
+                  ],
+                  "local_visible": false,
+                  "parent": "diplomacy-popup",
+                  "registry_index": 1,
+                  "subtree_visible": false,
+                  "viewport_bounds": [
+                    178,
+                    105,
+                    878,
+                    555
+                  ]
+                },
+                {
+                  "child_count": 0,
+                  "id": "dialog-1/ok",
+                  "kind": "flat-button",
+                  "local_bounds": [
+                    33,
+                    400,
+                    633,
+                    420
+                  ],
+                  "local_visible": true,
+                  "parent": "dialog-1",
+                  "registry_index": 0,
+                  "subtree_visible": false,
+                  "viewport_bounds": [
+                    211,
+                    505,
+                    811,
+                    525
+                  ]
+                },
+                {
+                  "child_count": 0,
+                  "id": "dialog-1/choice-list",
+                  "kind": "choice-list",
+                  "local_bounds": [
+                    33,
+                    199,
+                    633,
+                    384
+                  ],
+                  "local_visible": true,
+                  "parent": "dialog-1",
+                  "registry_index": 1,
+                  "subtree_visible": false,
+                  "viewport_bounds": [
+                    211,
+                    304,
+                    811,
+                    489
+                  ]
+                }
+              ]
+            },
+            "paint": {
+              "choices": [],
+              "frames": {
+                "header-frame": [
+                  205,
+                  109,
+                  819,
+                  133
+                ],
+                "message-frame": [
+                  340,
+                  137,
+                  819,
+                  226
+                ],
+                "portrait-frame": [
+                  206,
+                  137,
+                  337,
+                  294
+                ],
+                "top-frame-stroke": [
+                  202,
+                  105,
+                  822,
+                  106
+                ]
+              },
+              "hud_controls": {
+                "datalinks": [
+                  269,
+                  718,
+                  511,
+                  738
+                ],
+                "detail-map-control": [
+                  960,
+                  725,
+                  1014,
+                  757
+                ],
+                "hqinfo": [
+                  785,
+                  725,
+                  901,
+                  757
+                ],
+                "profile": [
+                  514,
+                  718,
+                  756,
+                  738
+                ],
+                "world-map-control": [
+                  904,
+                  725,
+                  958,
+                  757
+                ]
+              },
+              "ok": [
+                211,
+                505,
+                811,
+                525
+              ],
+              "status": {
+                "bounds": [
+                  347,
+                  623,
+                  391,
+                  632
+                ],
+                "text": "TREATY"
+              }
+            },
+            "state": {
+              "bases": [
+                {
+                  "id": "base:player:1:19:67:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:1",
+                  "population": 1,
+                  "project": {
+                    "id": 1,
+                    "name": "formers"
+                  },
+                  "resources": {
+                    "minerals": 9
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "id": "base:player:2:1:3:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:2",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "id": "base:player:3:12:8:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:3",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "id": "base:player:4:37:53:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:4",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "id": "base:player:5:32:20:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:5",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "id": "base:player:6:9:13:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:6",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "id": "base:player:7:14:60:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:7",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "diplomacy": {
+                "commlink": 0,
+                "modal": 1,
+                "peer_slot": 2,
+                "relationships": {
+                  "player:1": {
+                    "agenda": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      512,
+                      0,
+                      0,
+                      0
+                    ],
+                    "energy": 11,
+                    "friction": [
+                      6,
+                      4,
+                      1,
+                      4,
+                      6,
+                      6,
+                      2,
+                      1
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      16777742,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:2": {
+                    "agenda": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      512,
+                      0
+                    ],
+                    "energy": 10,
+                    "friction": [
+                      4,
+                      7,
+                      5,
+                      1,
+                      6,
+                      4,
+                      1,
+                      7
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      16777742,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:3": {
+                    "agenda": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      512,
+                      0
+                    ],
+                    "energy": 10,
+                    "friction": [
+                      1,
+                      7,
+                      1,
+                      4,
+                      2,
+                      7,
+                      3,
+                      5
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:4": {
+                    "agenda": [
+                      0,
+                      512,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "energy": 110,
+                    "friction": [
+                      4,
+                      1,
+                      1,
+                      6,
+                      2,
+                      1,
+                      7,
+                      4
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:5": {
+                    "agenda": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      512
+                    ],
+                    "energy": 10,
+                    "friction": [
+                      1,
+                      1,
+                      4,
+                      1,
+                      3,
+                      7,
+                      2,
+                      7
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:6": {
+                    "agenda": [
+                      0,
+                      0,
+                      512,
+                      512,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "energy": 10,
+                    "friction": [
+                      3,
+                      2,
+                      1,
+                      5,
+                      1,
+                      1,
+                      3,
+                      1
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:7": {
+                    "agenda": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      512,
+                      0,
+                      0
+                    ],
+                    "energy": 10,
+                    "friction": [
+                      2,
+                      1,
+                      5,
+                      5,
+                      7,
+                      7,
+                      2,
+                      2
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                },
+                "session": 1
+              },
+              "diplomacy_ui": {
+                "choices": 0,
+                "heading": "SOCIAL EXPERIMENTS",
+                "selected": null,
+                "stage": "treaty-acknowledgment",
+                "status": "TREATY"
+              },
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "faction": "GAIANS",
+                  "id": "player:1",
+                  "is_human": true
+                },
+                {
+                  "faction": "HIVE",
+                  "id": "player:2",
+                  "is_human": false
+                },
+                {
+                  "faction": "UNIV",
+                  "id": "player:3",
+                  "is_human": false
+                },
+                {
+                  "faction": "MORGAN",
+                  "id": "player:4",
+                  "is_human": false
+                },
+                {
+                  "faction": "SPARTANS",
+                  "id": "player:5",
+                  "is_human": false
+                },
+                {
+                  "faction": "BELIEVE",
+                  "id": "player:6",
+                  "is_human": false
+                },
+                {
+                  "faction": "PEACE",
+                  "id": "player:7",
+                  "is_human": false
+                }
+              ],
+              "research": {
+                "player:1": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "target_id": -1
+                },
+                "player:2": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "target_id": -1
+                },
+                "player:3": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    2
+                  ],
+                  "target_id": -1
+                },
+                "player:4": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "target_id": -1
+                },
+                "player:5": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "target_id": -1
+                },
+                "player:6": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "target_id": -1
+                },
+                "player:7": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "target_id": -1
+                }
+              },
+              "turn": 1,
+              "units": [
+                {
+                  "damage": 0,
+                  "id": "unit:player:1:scout-patrol:19:67:0",
+                  "movement_spent_thirds": 0,
+                  "order_code": 0,
+                  "owner": "player:1",
+                  "prototype": "scout-patrol",
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:2:scout-patrol:1:3:0",
+                  "movement_spent_thirds": 0,
+                  "order_code": 0,
+                  "owner": "player:2",
+                  "prototype": "scout-patrol",
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:3:scout-patrol:12:8:0",
+                  "movement_spent_thirds": 0,
+                  "order_code": 0,
+                  "owner": "player:3",
+                  "prototype": "scout-patrol",
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:4:scout-patrol:37:53:0",
+                  "movement_spent_thirds": 0,
+                  "order_code": 0,
+                  "owner": "player:4",
+                  "prototype": "scout-patrol",
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:5:scout-rover:32:20:0",
+                  "movement_spent_thirds": 0,
+                  "order_code": 0,
+                  "owner": "player:5",
+                  "prototype": "scout-rover",
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:6:scout-patrol:9:13:0",
+                  "movement_spent_thirds": 0,
+                  "order_code": 0,
+                  "owner": "player:6",
+                  "prototype": "scout-patrol",
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:7:scout-patrol:14:60:0",
+                  "movement_spent_thirds": 0,
+                  "order_code": 0,
+                  "owner": "player:7",
+                  "prototype": "scout-patrol",
+                  "x": 14,
+                  "y": 60
+                }
+              ]
+            }
+          },
+          {
+            "id": "commerce-notice",
+            "native_geometry": {
+              "commlink_widgets": [],
+              "focused_widget": {
+                "id": "world-map-control",
+                "parent": "lower-hud",
+                "viewport_bounds": [
+                  904,
+                  725,
+                  958,
+                  757
+                ]
+              },
+              "hud_controls": {
+                "datalinks": [
+                  269,
+                  718,
+                  511,
+                  738
+                ],
+                "detail-map-control": [
+                  960,
+                  725,
+                  1014,
+                  757
+                ],
+                "hqinfo": [
+                  785,
+                  725,
+                  901,
+                  757
+                ],
+                "profile": [
+                  514,
+                  718,
+                  756,
+                  738
+                ],
+                "world-map-control": [
+                  904,
+                  725,
+                  958,
+                  757
+                ]
+              },
+              "native_commlink_button": [
+                908,
+                533,
+                1014,
+                547
+              ],
+              "native_list": null,
+              "popup_widgets": [
+                {
+                  "child_count": 1,
+                  "id": "diplomacy-popup",
+                  "kind": "portrait-popup",
+                  "local_bounds": [
+                    178,
+                    105,
+                    878,
+                    555
+                  ],
+                  "local_visible": true,
+                  "parent": null,
+                  "registry_index": null,
+                  "subtree_visible": true,
+                  "viewport_bounds": [
+                    178,
+                    105,
+                    878,
+                    555
+                  ]
+                },
+                {
+                  "child_count": 2,
+                  "id": "dialog-0",
+                  "kind": "modal-dialog",
+                  "local_bounds": [
+                    0,
+                    0,
+                    700,
+                    450
+                  ],
+                  "local_visible": false,
+                  "parent": "diplomacy-popup",
+                  "registry_index": 0,
+                  "subtree_visible": false,
+                  "viewport_bounds": [
+                    178,
+                    105,
+                    878,
+                    555
+                  ]
+                },
+                {
+                  "child_count": 0,
+                  "id": "dialog-0/ok",
+                  "kind": "flat-button",
+                  "local_bounds": [
+                    33,
+                    400,
+                    633,
+                    420
+                  ],
+                  "local_visible": true,
+                  "parent": "dialog-0",
+                  "registry_index": 0,
+                  "subtree_visible": false,
+                  "viewport_bounds": [
+                    211,
+                    505,
+                    811,
+                    525
+                  ]
+                },
+                {
+                  "child_count": 0,
+                  "id": "dialog-0/choice-list",
+                  "kind": "choice-list",
+                  "local_bounds": [
+                    33,
+                    199,
+                    633,
+                    384
+                  ],
+                  "local_visible": true,
+                  "parent": "dialog-0",
+                  "registry_index": 1,
+                  "subtree_visible": false,
+                  "viewport_bounds": [
+                    211,
+                    304,
+                    811,
+                    489
+                  ]
+                }
+              ]
+            },
+            "paint": {
+              "choices": [],
+              "message_frame": [
+                205,
+                299,
+                819,
+                448
+              ],
+              "ok": [
+                211,
+                454,
+                811,
+                474
+              ],
+              "status": {
+                "bounds": [
+                  347,
+                  623,
+                  391,
+                  632
+                ],
+                "text": "TREATY"
+              }
+            },
+            "state": {
+              "bases": [
+                {
+                  "id": "base:player:1:19:67:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:1",
+                  "population": 1,
+                  "project": {
+                    "id": 1,
+                    "name": "formers"
+                  },
+                  "resources": {
+                    "minerals": 9
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "id": "base:player:2:1:3:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:2",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "id": "base:player:3:12:8:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:3",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "id": "base:player:4:37:53:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:4",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "id": "base:player:5:32:20:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:5",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "id": "base:player:6:9:13:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:6",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "id": "base:player:7:14:60:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:7",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "diplomacy": {
+                "commlink": 0,
+                "modal": 1,
+                "peer_slot": 2,
+                "relationships": {
+                  "player:1": {
+                    "agenda": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      512,
+                      0,
+                      0,
+                      0
+                    ],
+                    "energy": 11,
+                    "friction": [
+                      6,
+                      4,
+                      1,
+                      4,
+                      6,
+                      6,
+                      2,
+                      1
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      16777742,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:2": {
+                    "agenda": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      512,
+                      0
+                    ],
+                    "energy": 10,
+                    "friction": [
+                      4,
+                      7,
+                      5,
+                      1,
+                      6,
+                      4,
+                      1,
+                      7
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      16777742,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:3": {
+                    "agenda": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      512,
+                      0
+                    ],
+                    "energy": 10,
+                    "friction": [
+                      1,
+                      7,
+                      1,
+                      4,
+                      2,
+                      7,
+                      3,
+                      5
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:4": {
+                    "agenda": [
+                      0,
+                      512,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "energy": 110,
+                    "friction": [
+                      4,
+                      1,
+                      1,
+                      6,
+                      2,
+                      1,
+                      7,
+                      4
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:5": {
+                    "agenda": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      512
+                    ],
+                    "energy": 10,
+                    "friction": [
+                      1,
+                      1,
+                      4,
+                      1,
+                      3,
+                      7,
+                      2,
+                      7
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:6": {
+                    "agenda": [
+                      0,
+                      0,
+                      512,
+                      512,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "energy": 10,
+                    "friction": [
+                      3,
+                      2,
+                      1,
+                      5,
+                      1,
+                      1,
+                      3,
+                      1
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:7": {
+                    "agenda": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      512,
+                      0,
+                      0
+                    ],
+                    "energy": 10,
+                    "friction": [
+                      2,
+                      1,
+                      5,
+                      5,
+                      7,
+                      7,
+                      2,
+                      2
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                },
+                "session": 1
+              },
+              "diplomacy_ui": {
+                "choices": 0,
+                "selected": null,
+                "stage": "commerce-notice",
+                "status": "TREATY"
+              },
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "faction": "GAIANS",
+                  "id": "player:1",
+                  "is_human": true
+                },
+                {
+                  "faction": "HIVE",
+                  "id": "player:2",
+                  "is_human": false
+                },
+                {
+                  "faction": "UNIV",
+                  "id": "player:3",
+                  "is_human": false
+                },
+                {
+                  "faction": "MORGAN",
+                  "id": "player:4",
+                  "is_human": false
+                },
+                {
+                  "faction": "SPARTANS",
+                  "id": "player:5",
+                  "is_human": false
+                },
+                {
+                  "faction": "BELIEVE",
+                  "id": "player:6",
+                  "is_human": false
+                },
+                {
+                  "faction": "PEACE",
+                  "id": "player:7",
+                  "is_human": false
+                }
+              ],
+              "research": {
+                "player:1": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "target_id": -1
+                },
+                "player:2": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "target_id": -1
+                },
+                "player:3": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    2
+                  ],
+                  "target_id": -1
+                },
+                "player:4": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "target_id": -1
+                },
+                "player:5": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "target_id": -1
+                },
+                "player:6": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "target_id": -1
+                },
+                "player:7": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "target_id": -1
+                }
+              },
+              "turn": 1,
+              "units": [
+                {
+                  "damage": 0,
+                  "id": "unit:player:1:scout-patrol:19:67:0",
+                  "movement_spent_thirds": 0,
+                  "order_code": 0,
+                  "owner": "player:1",
+                  "prototype": "scout-patrol",
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:2:scout-patrol:1:3:0",
+                  "movement_spent_thirds": 0,
+                  "order_code": 0,
+                  "owner": "player:2",
+                  "prototype": "scout-patrol",
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:3:scout-patrol:12:8:0",
+                  "movement_spent_thirds": 0,
+                  "order_code": 0,
+                  "owner": "player:3",
+                  "prototype": "scout-patrol",
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:4:scout-patrol:37:53:0",
+                  "movement_spent_thirds": 0,
+                  "order_code": 0,
+                  "owner": "player:4",
+                  "prototype": "scout-patrol",
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:5:scout-rover:32:20:0",
+                  "movement_spent_thirds": 0,
+                  "order_code": 0,
+                  "owner": "player:5",
+                  "prototype": "scout-rover",
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:6:scout-patrol:9:13:0",
+                  "movement_spent_thirds": 0,
+                  "order_code": 0,
+                  "owner": "player:6",
+                  "prototype": "scout-patrol",
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:7:scout-patrol:14:60:0",
+                  "movement_spent_thirds": 0,
+                  "order_code": 0,
+                  "owner": "player:7",
+                  "prototype": "scout-patrol",
+                  "x": 14,
+                  "y": 60
+                }
+              ]
+            }
+          },
+          {
+            "id": "treaty-further-business",
+            "native_geometry": {
+              "commlink_widgets": [],
+              "focused_widget": {
+                "id": "profile",
+                "parent": "lower-hud",
+                "viewport_bounds": [
+                  514,
+                  718,
+                  756,
+                  738
+                ]
+              },
+              "hud_controls": {
+                "datalinks": [
+                  269,
+                  718,
+                  511,
+                  738
+                ],
+                "detail-map-control": [
+                  960,
+                  725,
+                  1014,
+                  757
+                ],
+                "hqinfo": [
+                  785,
+                  725,
+                  901,
+                  757
+                ],
+                "profile": [
+                  514,
+                  718,
+                  756,
+                  738
+                ],
+                "world-map-control": [
+                  904,
+                  725,
+                  958,
+                  757
+                ]
+              },
+              "native_commlink_button": [
+                908,
+                533,
+                1014,
+                547
+              ],
+              "native_list": {
+                "count": 3,
+                "selected": 0
+              },
+              "popup_widgets": [
+                {
+                  "child_count": 2,
+                  "id": "diplomacy-popup",
+                  "kind": "portrait-popup",
+                  "local_bounds": [
+                    178,
+                    105,
+                    878,
+                    555
+                  ],
+                  "local_visible": true,
+                  "parent": null,
+                  "registry_index": null,
+                  "subtree_visible": true,
+                  "viewport_bounds": [
+                    178,
+                    105,
+                    878,
+                    555
+                  ]
+                },
+                {
+                  "child_count": 2,
+                  "id": "dialog-0",
+                  "kind": "modal-dialog",
+                  "local_bounds": [
+                    0,
+                    0,
+                    700,
+                    450
+                  ],
+                  "local_visible": true,
+                  "parent": "diplomacy-popup",
+                  "registry_index": 0,
+                  "subtree_visible": true,
+                  "viewport_bounds": [
+                    178,
+                    105,
+                    878,
+                    555
+                  ]
+                },
+                {
+                  "child_count": 0,
+                  "id": "dialog-0/ok",
+                  "kind": "flat-button",
+                  "local_bounds": [
+                    33,
+                    400,
+                    633,
+                    420
+                  ],
+                  "local_visible": true,
+                  "parent": "dialog-0",
+                  "registry_index": 0,
+                  "subtree_visible": true,
+                  "viewport_bounds": [
+                    211,
+                    505,
+                    811,
+                    525
+                  ]
+                },
+                {
+                  "child_count": 0,
+                  "id": "dialog-0/choice-list",
+                  "kind": "choice-list",
+                  "local_bounds": [
+                    33,
+                    199,
+                    633,
+                    384
+                  ],
+                  "local_visible": true,
+                  "parent": "dialog-0",
+                  "registry_index": 1,
+                  "subtree_visible": true,
+                  "viewport_bounds": [
+                    211,
+                    304,
+                    811,
+                    489
+                  ]
+                },
+                {
+                  "child_count": 2,
+                  "id": "dialog-1",
+                  "kind": "modal-dialog",
+                  "local_bounds": [
+                    0,
+                    0,
+                    700,
+                    450
+                  ],
+                  "local_visible": false,
+                  "parent": "diplomacy-popup",
+                  "registry_index": 1,
+                  "subtree_visible": false,
+                  "viewport_bounds": [
+                    178,
+                    105,
+                    878,
+                    555
+                  ]
+                },
+                {
+                  "child_count": 0,
+                  "id": "dialog-1/ok",
+                  "kind": "flat-button",
+                  "local_bounds": [
+                    33,
+                    400,
+                    633,
+                    420
+                  ],
+                  "local_visible": true,
+                  "parent": "dialog-1",
+                  "registry_index": 0,
+                  "subtree_visible": false,
+                  "viewport_bounds": [
+                    211,
+                    505,
+                    811,
+                    525
+                  ]
+                },
+                {
+                  "child_count": 0,
+                  "id": "dialog-1/choice-list",
+                  "kind": "choice-list",
+                  "local_bounds": [
+                    33,
+                    199,
+                    633,
+                    384
+                  ],
+                  "local_visible": true,
+                  "parent": "dialog-1",
+                  "registry_index": 1,
+                  "subtree_visible": false,
+                  "viewport_bounds": [
+                    211,
+                    304,
+                    811,
+                    489
+                  ]
+                }
+              ]
+            },
+            "paint": {
+              "choices": [
+                {
+                  "bounds": [
+                    211,
+                    305,
+                    808,
+                    325
+                  ],
+                  "glyph_bounds": [
+                    215,
+                    309,
+                    524,
+                    321
+                  ],
+                  "highlighted": true,
+                  "id": "end-call",
+                  "index": 0
+                },
+                {
+                  "bounds": [
+                    211,
+                    327,
+                    808,
+                    347
+                  ],
+                  "glyph_bounds": [
+                    215,
+                    331,
+                    411,
+                    345
+                  ],
+                  "highlighted": false,
+                  "id": "make-proposal",
+                  "index": 1
+                },
+                {
+                  "bounds": [
+                    211,
+                    349,
+                    808,
+                    369
+                  ],
+                  "glyph_bounds": [
+                    215,
+                    353,
+                    545,
+                    367
+                  ],
+                  "highlighted": false,
+                  "id": "protest-territory",
+                  "index": 2
+                }
+              ],
+              "frames": {
+                "header-frame": [
+                  205,
+                  109,
+                  819,
+                  133
+                ],
+                "message-frame": [
+                  340,
+                  137,
+                  819,
+                  166
+                ],
+                "portrait-frame": [
+                  206,
+                  137,
+                  337,
+                  294
+                ],
+                "top-frame-stroke": [
+                  202,
+                  105,
+                  822,
+                  106
+                ]
+              },
+              "hud_controls": {
+                "datalinks": [
+                  269,
+                  718,
+                  511,
+                  738
+                ],
+                "detail-map-control": [
+                  960,
+                  725,
+                  1014,
+                  757
+                ],
+                "hqinfo": [
+                  785,
+                  725,
+                  901,
+                  757
+                ],
+                "profile": [
+                  514,
+                  718,
+                  756,
+                  738
+                ],
+                "world-map-control": [
+                  904,
+                  725,
+                  958,
+                  757
+                ]
+              },
+              "ok": [
+                211,
+                505,
+                811,
+                525
+              ],
+              "status": {
+                "bounds": [
+                  347,
+                  623,
+                  391,
+                  632
+                ],
+                "text": "TREATY"
+              }
+            },
+            "state": {
+              "bases": [
+                {
+                  "id": "base:player:1:19:67:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:1",
+                  "population": 1,
+                  "project": {
+                    "id": 1,
+                    "name": "formers"
+                  },
+                  "resources": {
+                    "minerals": 9
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "id": "base:player:2:1:3:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:2",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "id": "base:player:3:12:8:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:3",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "id": "base:player:4:37:53:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:4",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "id": "base:player:5:32:20:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:5",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "id": "base:player:6:9:13:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:6",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "id": "base:player:7:14:60:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:7",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "diplomacy": {
+                "commlink": 0,
+                "modal": 1,
+                "peer_slot": 2,
+                "relationships": {
+                  "player:1": {
+                    "agenda": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      512,
+                      0,
+                      0,
+                      0
+                    ],
+                    "energy": 11,
+                    "friction": [
+                      6,
+                      4,
+                      1,
+                      4,
+                      6,
+                      6,
+                      2,
+                      1
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      16777742,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:2": {
+                    "agenda": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      512,
+                      0
+                    ],
+                    "energy": 10,
+                    "friction": [
+                      4,
+                      7,
+                      5,
+                      1,
+                      6,
+                      4,
+                      1,
+                      7
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      16777742,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:3": {
+                    "agenda": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      512,
+                      0
+                    ],
+                    "energy": 10,
+                    "friction": [
+                      1,
+                      7,
+                      1,
+                      4,
+                      2,
+                      7,
+                      3,
+                      5
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:4": {
+                    "agenda": [
+                      0,
+                      512,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "energy": 110,
+                    "friction": [
+                      4,
+                      1,
+                      1,
+                      6,
+                      2,
+                      1,
+                      7,
+                      4
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:5": {
+                    "agenda": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      512
+                    ],
+                    "energy": 10,
+                    "friction": [
+                      1,
+                      1,
+                      4,
+                      1,
+                      3,
+                      7,
+                      2,
+                      7
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:6": {
+                    "agenda": [
+                      0,
+                      0,
+                      512,
+                      512,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "energy": 10,
+                    "friction": [
+                      3,
+                      2,
+                      1,
+                      5,
+                      1,
+                      1,
+                      3,
+                      1
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:7": {
+                    "agenda": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      512,
+                      0,
+                      0
+                    ],
+                    "energy": 10,
+                    "friction": [
+                      2,
+                      1,
+                      5,
+                      5,
+                      7,
+                      7,
+                      2,
+                      2
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                },
+                "session": 1
+              },
+              "diplomacy_ui": {
+                "choices": 3,
+                "heading": "HIVE - NONCOMMITTAL",
+                "selected": 0,
+                "stage": "treaty-further-business",
+                "status": "TREATY"
+              },
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "faction": "GAIANS",
+                  "id": "player:1",
+                  "is_human": true
+                },
+                {
+                  "faction": "HIVE",
+                  "id": "player:2",
+                  "is_human": false
+                },
+                {
+                  "faction": "UNIV",
+                  "id": "player:3",
+                  "is_human": false
+                },
+                {
+                  "faction": "MORGAN",
+                  "id": "player:4",
+                  "is_human": false
+                },
+                {
+                  "faction": "SPARTANS",
+                  "id": "player:5",
+                  "is_human": false
+                },
+                {
+                  "faction": "BELIEVE",
+                  "id": "player:6",
+                  "is_human": false
+                },
+                {
+                  "faction": "PEACE",
+                  "id": "player:7",
+                  "is_human": false
+                }
+              ],
+              "research": {
+                "player:1": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "target_id": -1
+                },
+                "player:2": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "target_id": -1
+                },
+                "player:3": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    2
+                  ],
+                  "target_id": -1
+                },
+                "player:4": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "target_id": -1
+                },
+                "player:5": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "target_id": -1
+                },
+                "player:6": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "target_id": -1
+                },
+                "player:7": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "target_id": -1
+                }
+              },
+              "turn": 1,
+              "units": [
+                {
+                  "damage": 0,
+                  "id": "unit:player:1:scout-patrol:19:67:0",
+                  "movement_spent_thirds": 0,
+                  "order_code": 0,
+                  "owner": "player:1",
+                  "prototype": "scout-patrol",
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:2:scout-patrol:1:3:0",
+                  "movement_spent_thirds": 0,
+                  "order_code": 0,
+                  "owner": "player:2",
+                  "prototype": "scout-patrol",
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:3:scout-patrol:12:8:0",
+                  "movement_spent_thirds": 0,
+                  "order_code": 0,
+                  "owner": "player:3",
+                  "prototype": "scout-patrol",
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:4:scout-patrol:37:53:0",
+                  "movement_spent_thirds": 0,
+                  "order_code": 0,
+                  "owner": "player:4",
+                  "prototype": "scout-patrol",
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:5:scout-rover:32:20:0",
+                  "movement_spent_thirds": 0,
+                  "order_code": 0,
+                  "owner": "player:5",
+                  "prototype": "scout-rover",
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:6:scout-patrol:9:13:0",
+                  "movement_spent_thirds": 0,
+                  "order_code": 0,
+                  "owner": "player:6",
+                  "prototype": "scout-patrol",
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:7:scout-patrol:14:60:0",
+                  "movement_spent_thirds": 0,
+                  "order_code": 0,
+                  "owner": "player:7",
+                  "prototype": "scout-patrol",
+                  "x": 14,
+                  "y": 60
+                }
+              ]
+            }
+          },
+          {
+            "id": "returned-to-map",
+            "native_geometry": {
+              "commlink_widgets": [],
+              "focused_widget": {
+                "id": "commlink",
+                "parent": "lower-hud",
+                "viewport_bounds": [
+                  908,
+                  533,
+                  1014,
+                  547
+                ]
+              },
+              "hud_controls": {},
+              "native_commlink_button": [
+                908,
+                533,
+                1014,
+                547
+              ],
+              "native_list": null,
+              "popup_widgets": [
+                {
+                  "child_count": 0,
+                  "id": "diplomacy-popup",
+                  "kind": "portrait-popup",
+                  "local_bounds": [
+                    178,
+                    105,
+                    878,
+                    555
+                  ],
+                  "local_visible": false,
+                  "parent": null,
+                  "registry_index": null,
+                  "subtree_visible": false,
+                  "viewport_bounds": [
+                    178,
+                    105,
+                    878,
+                    555
+                  ]
+                }
+              ]
+            },
+            "paint": {
+              "commlink_button": [
+                908,
+                533,
+                1014,
+                547
+              ]
+            },
+            "state": {
+              "bases": [
+                {
+                  "id": "base:player:1:19:67:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:1",
+                  "population": 1,
+                  "project": {
+                    "id": 1,
+                    "name": "formers"
+                  },
+                  "resources": {
+                    "minerals": 9
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "id": "base:player:2:1:3:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:2",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "id": "base:player:3:12:8:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:3",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "id": "base:player:4:37:53:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:4",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "id": "base:player:5:32:20:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:5",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "id": "base:player:6:9:13:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:6",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "id": "base:player:7:14:60:0",
+                  "jobs": {
+                    "doctors": 1,
+                    "workers": 0
+                  },
+                  "owner": "player:7",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "diplomacy": {
+                "commlink": 0,
+                "modal": 0,
+                "peer_slot": 2,
+                "relationships": {
+                  "player:1": {
+                    "agenda": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      512,
+                      0,
+                      0,
+                      0
+                    ],
+                    "energy": 11,
+                    "friction": [
+                      6,
+                      4,
+                      1,
+                      4,
+                      6,
+                      6,
+                      2,
+                      1
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      2298479118,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:2": {
+                    "agenda": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      512,
+                      0
+                    ],
+                    "energy": 10,
+                    "friction": [
+                      4,
+                      7,
+                      5,
+                      1,
+                      6,
+                      4,
+                      1,
+                      7
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      2298479118,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:3": {
+                    "agenda": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      512,
+                      0
+                    ],
+                    "energy": 10,
+                    "friction": [
+                      1,
+                      7,
+                      1,
+                      4,
+                      2,
+                      7,
+                      3,
+                      5
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:4": {
+                    "agenda": [
+                      0,
+                      512,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "energy": 110,
+                    "friction": [
+                      4,
+                      1,
+                      1,
+                      6,
+                      2,
+                      1,
+                      7,
+                      4
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:5": {
+                    "agenda": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      512
+                    ],
+                    "energy": 10,
+                    "friction": [
+                      1,
+                      1,
+                      4,
+                      1,
+                      3,
+                      7,
+                      2,
+                      7
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:6": {
+                    "agenda": [
+                      0,
+                      0,
+                      512,
+                      512,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "energy": 10,
+                    "friction": [
+                      3,
+                      2,
+                      1,
+                      5,
+                      1,
+                      1,
+                      3,
+                      1
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:7": {
+                    "agenda": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      512,
+                      0,
+                      0
+                    ],
+                    "energy": 10,
+                    "friction": [
+                      2,
+                      1,
+                      5,
+                      5,
+                      7,
+                      7,
+                      2,
+                      2
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                },
+                "session": 0
+              },
+              "diplomacy_ui": {
+                "button": "COMMLINK",
+                "stage": "map"
+              },
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "faction": "GAIANS",
+                  "id": "player:1",
+                  "is_human": true
+                },
+                {
+                  "faction": "HIVE",
+                  "id": "player:2",
+                  "is_human": false
+                },
+                {
+                  "faction": "UNIV",
+                  "id": "player:3",
+                  "is_human": false
+                },
+                {
+                  "faction": "MORGAN",
+                  "id": "player:4",
+                  "is_human": false
+                },
+                {
+                  "faction": "SPARTANS",
+                  "id": "player:5",
+                  "is_human": false
+                },
+                {
+                  "faction": "BELIEVE",
+                  "id": "player:6",
+                  "is_human": false
+                },
+                {
+                  "faction": "PEACE",
+                  "id": "player:7",
+                  "is_human": false
+                }
+              ],
+              "research": {
+                "player:1": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "target_id": -1
+                },
+                "player:2": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "target_id": -1
+                },
+                "player:3": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    2
+                  ],
+                  "target_id": -1
+                },
+                "player:4": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "target_id": -1
+                },
+                "player:5": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "target_id": -1
+                },
+                "player:6": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "target_id": -1
+                },
+                "player:7": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "target_id": -1
+                }
+              },
+              "turn": 1,
+              "units": [
+                {
+                  "damage": 0,
+                  "id": "unit:player:1:scout-patrol:19:67:0",
+                  "movement_spent_thirds": 0,
+                  "order_code": 0,
+                  "owner": "player:1",
+                  "prototype": "scout-patrol",
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:2:scout-patrol:1:3:0",
+                  "movement_spent_thirds": 0,
+                  "order_code": 0,
+                  "owner": "player:2",
+                  "prototype": "scout-patrol",
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:3:scout-patrol:12:8:0",
+                  "movement_spent_thirds": 0,
+                  "order_code": 0,
+                  "owner": "player:3",
+                  "prototype": "scout-patrol",
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:4:scout-patrol:37:53:0",
+                  "movement_spent_thirds": 0,
+                  "order_code": 0,
+                  "owner": "player:4",
+                  "prototype": "scout-patrol",
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:5:scout-rover:32:20:0",
+                  "movement_spent_thirds": 0,
+                  "order_code": 0,
+                  "owner": "player:5",
+                  "prototype": "scout-rover",
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:6:scout-patrol:9:13:0",
+                  "movement_spent_thirds": 0,
+                  "order_code": 0,
+                  "owner": "player:6",
+                  "prototype": "scout-patrol",
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "id": "unit:player:7:scout-patrol:14:60:0",
+                  "movement_spent_thirds": 0,
+                  "order_code": 0,
+                  "owner": "player:7",
+                  "prototype": "scout-patrol",
+                  "x": 14,
+                  "y": 60
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "ff464a0a981855f7d8656abbffab860dbc8391eb3c130d4183db5356f0c6b31e",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.hive_treaty_acceptance.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "map_sha256": "b561f828c7bb1108cb02732d2e9ffcfcc9e920f93e48356dcca7ec85e37c7628",
+    "name": "smacx-original-ui",
+    "observation": "Original Hive treaty acceptance and complete faction state through return to map.",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2",
+    "refusal_geometry_sha256": "eec16b4fe157437512ab1eeda25cf11b9967964785f545f49ccabe3c8e175edc",
+    "refusal_state_sha256": "dbcc9e651cdf63b68d38fcb138e74843379568bc7546e0e9d4aa1ffa817116e1"
+  },
+  "repeat": 2,
+  "suite_sha256": "2e12f4cfe6438f1e26e855604fa63760857231cefc7ecf1e37bfb084abb69df6",
+  "version": 1
+}
