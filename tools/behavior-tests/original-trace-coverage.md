@@ -834,6 +834,16 @@ seven treasury balances preserved.
 [Probe infiltration contract](state_trace/probe-infiltration.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-probe-infiltration.json)
 
+
+The companion Probe Drain Energy Reserves trace matches the original
+infiltration setup and records five branch checkpoints. Choosing the
+fourth mission moves five credits from Hive to Gaians. The trace measures
+the result and loss notices and verifies actual debit, credit and removal
+order. Both directed status words stay clear and all five uninvolved
+faction balances remain fixed.
+[Probe energy drain contract](state_trace/probe-drain-energy.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-probe-drain-energy.json)
+
 The Governor election trace re-observes the full-contact Council opening
 and adds four vote and result checkpoints in two original runs. It
 measures Abstain and all seven leaders, both selection states, the
