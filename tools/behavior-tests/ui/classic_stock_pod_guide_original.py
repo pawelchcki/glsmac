@@ -62,12 +62,18 @@ def open_guide(image, ocr):
             'campaign': turns.campaign(image, ocr, 2114, 122)}
 
 
+def pod_name(image, ocr):
+    label = turns.caption(image, ocr, (30, 638, 105, 659), 'COLONY POD')
+    label['bounds'] = paint.bounds(image, (30, 638, 105, 655), {hud.GREEN_TEXT})
+    return label
+
+
 def visible_pod(image, ocr):
     if connector_pixels(image):
         raise VisionError('the original Colony Pod guide remains visible')
     caption = turns.caption
     return {'view': 'colony-pod-on-map', 'campaign': turns.campaign(image, ocr, 2114, 122),
-            'name': caption(image, ocr, (30, 638, 105, 659), 'COLONY POD'),
+            'name': pod_name(image, ocr),
             'strength': caption(image, ocr, (37, 653, 114, 665), '(0-1-1)'),
             'home': caption(image, ocr, (12, 667, 132, 680), 'SPARTA COMMAND'),
             'moves': caption(image, ocr, (13, 683, 82, 696), 'MOVES: 1'),

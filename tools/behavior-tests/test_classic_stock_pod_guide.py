@@ -49,6 +49,7 @@ class ClassicStockPodGuideTests(unittest.TestCase):
         self.assertEqual(self.points['disabled-guide'], selected)
         self.assertEqual(self.points['pod-reselected-guide-suppressed'], selected)
         self.assertEqual(selected['name']['label'], 'COLONY POD')
+        self.assertLessEqual(selected['name']['bounds'][3], selected['strength']['bounds'][1])
         self.assertEqual(selected['home']['label'], 'SPARTA COMMAND')
         self.assertEqual(selected['tile']['label'], '(22,26)')
         self.assertEqual(selected['moves']['label'], 'MOVES: 1')
