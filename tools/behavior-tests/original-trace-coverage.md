@@ -549,6 +549,17 @@ The unseeded world and landing animation remain outside its geometry.
 [Classic landing contract](ui/classic-landing-locations.md) ·
 [Original observations](ui/observations/smac-gog-classic-landing-locations.json)
 
+
+The seeded original Alien Crossfire landing trace verifies five frame
+locations with lossless viewport sampling and matching installed pixels
+in two fresh runs. It records each absolute frame origin, asset rectangle,
+and the envelope of verified opaque pixels. The original first-base name
+prompt occurs after all samples. The final native city remains at (19,67)
+with all seven factions accounted for. Full timing and compositing remain
+open.
+[Seeded pod location contract](ui/seeded-pod-landing-locations.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-seeded-pod-landing-locations.json)
+
 The nested Weapon picker location trace measures 92 painted element
 rectangles and 75 glyph bounds across five checkpoints. It covers ten
 visible roster cells, fourteen preset buttons, and twenty picker cells,
