@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "original-design-workshop-native-widget-tree",
+      "algorithm": "ui.design_workshop_widget_tree.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "reference_rng_seed": 1
+        },
+        "actions": ["open", "close", "reopen", "close-again"]
+      }
+    }
+  ]
+}

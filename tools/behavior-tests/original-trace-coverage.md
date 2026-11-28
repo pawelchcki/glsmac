@@ -423,6 +423,15 @@ the picker opens and closes.
 [Nested Workshop location contract](ui/design-workshop-nested-locations.md) ·
 [Original spatial observations](ui/observations/smacx-gog-2.0-design-workshop-nested-locations.json)
 
+The native Workshop tree trace records the window and all nine registered
+children at five checkpoints in each of two independent runs. It measures
+local and viewport bounds and retains two hidden button slots by ordinal.
+The translated native rectangles of seven visible action buttons agree
+with independent painted bounds each time the Workshop opens. Closing
+hides the subtree while retaining its registrations and locations.
+[Workshop native widget tree contract](ui/design-workshop-widget-tree.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-widget-tree.json)
+
 The Chassis and Armor picker trace adds 13 checkpoints and 132 measured
 rectangles in two independent runs. It covers the shared painted frame,
 all nine exposed Chassis cells, fourteen Armor cells, labeled initial
