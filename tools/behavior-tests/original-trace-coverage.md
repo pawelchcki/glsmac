@@ -1231,6 +1231,15 @@ forecast through navigation. The native classic state remains unobserved.
 [Classic HQ reports contract](ui/classic-hq-reports.md) ·
 [Original observations](ui/observations/smac-gog-classic-hq-reports.json)
 
+The original Pirates founding trace adds 38 native events and independently
+repeats the first two all-player naval checkpoints. A Sea Escape Pod travels
+through `(1,75)`, wraps to `(39,75)`, and reaches `(37,75)`. The original appends
+Port Svensgaard before consuming its Pod. It immediately compacts the existing
+Unity Gunship into the vacated slot. The exposed movement is measured in
+native world coordinates. The route is outside Gaian visibility.
+[Pirates sea founding contract](state_trace/ai-pirate-sea-founding-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-pirate-sea-founding.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
