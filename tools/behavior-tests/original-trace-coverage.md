@@ -167,7 +167,7 @@ all-player checkpoints. It adds 32 original events for faction upkeep, enemy
 turns, global upkeep and one Spartan Scout Rover's position writes. The
 rover's completed positions run (32,20) → (34,20) → (35,19). Playable slots 2
 through 7 each enter upkeep and their enemy turn before global turn upkeep.
-Other units' substeps, scoring, timing and later rounds remain open.
+The later all-rival trace covers first-round substeps. Scoring, timing and later rounds remain open.
 [AI execution-order contract](state_trace/ai-first-round-order-contract.md) ·
 [Cases](state_trace/cases/ai-first-round-order.json) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-first-round-order.json)
@@ -223,6 +223,16 @@ All seven original treasury balances reconcile with the observed
 collection and debit writes.
 [AI Hurry spending contract](state_trace/ai-hurry-energy-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-hurry-energy.json)
+
+
+The all-rival movement trace records 85 original events and two matching
+all-player endpoints. Five Scouts each complete one step. The Spartan
+Rover completes two steps at (34,20) and (35,19). Each action preserves
+the independently read order and spent movement as well as eight native
+coordinate writes, including the temporary lift values. The original
+Spartan subtrace matches the earlier focused recording.
+[All-rival movement contract](state_trace/ai-rival-movement-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-rival-movement.json)
 
 The opening production trace adds one repeat-2 original scenario and three
 checkpoints. It changes only the Spartan starting mineral store from 5 to 25

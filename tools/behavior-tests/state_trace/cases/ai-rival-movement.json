@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-citizen-first-round-all-rival-movement",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "natural-startup",
+          "profile": "ai-rival-movement-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "watch": "each-rival-starting-unit"
+        },
+        "actions": [
+          {"id": "held-year-2101", "kind": "hold-all-ready-human-units"},
+          {"id": "year-2102", "kind": "end-turn"}
+        ]
+      }
+    }
+  ]
+}
