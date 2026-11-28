@@ -1559,6 +1559,15 @@ city retains both two-turn offers and its Formers project after the route.
 [Original affirmative proposal contract](ui/design-workshop-auto-design-proposal-yes.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-design-workshop-auto-design-proposal-yes.json)
 
+The classic Scenario Victory route records 38 checkpoints and measures all
+13 original conditions and seven parameter fields. Separate Cancel, OK and
+restore paths verify the selected flags. The victory objective count follows
+9,999, canceled 123, committed 234 and restored 9,999. Reopening each dialog
+verifies the visible state and the original campaign stays at MY2101.
+Actual victory evaluation remains open.
+[Classic scenario victory contract](ui/classic-scenario-victory.md) ·
+[Original observations](ui/observations/smac-gog-classic-scenario-victory.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
