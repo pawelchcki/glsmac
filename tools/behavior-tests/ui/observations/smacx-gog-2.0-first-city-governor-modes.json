@@ -1,0 +1,1446 @@
+{
+  "captured_at": "2026-11-28T17:44:08.524764+00:00",
+  "observations": [
+    {
+      "case_sha256": "13e5528a09ea3bf747f971400392e1b039572eaf271917d3c69452c7c3b4897f",
+      "id": "first-city-governor-four-modes",
+      "output": {
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "action": null,
+            "id": "start-map",
+            "native_city": {
+              "governor_byte": 192,
+              "minerals": 9,
+              "modal_state": 0,
+              "project_id": 1,
+              "queue_size": 0
+            },
+            "paint": null
+          },
+          {
+            "action": "Return",
+            "id": "city-open",
+            "native_city": {
+              "governor_byte": 192,
+              "minerals": 9,
+              "modal_state": 0,
+              "project_id": 1,
+              "queue_size": 0
+            },
+            "paint": {
+              "controls": {
+                "governor": {
+                  "native_bounds": [
+                    429,
+                    72,
+                    595,
+                    92
+                  ],
+                  "painted_bounds": [
+                    430,
+                    73,
+                    594,
+                    91
+                  ]
+                },
+                "governor-build": {
+                  "native_bounds": [
+                    619,
+                    72,
+                    731,
+                    92
+                  ],
+                  "painted_bounds": [
+                    620,
+                    73,
+                    730,
+                    91
+                  ]
+                },
+                "governor-conquer": {
+                  "native_bounds": [
+                    733,
+                    72,
+                    845,
+                    92
+                  ],
+                  "painted_bounds": [
+                    734,
+                    73,
+                    844,
+                    91
+                  ]
+                },
+                "governor-discover": {
+                  "native_bounds": [
+                    293,
+                    72,
+                    405,
+                    92
+                  ],
+                  "painted_bounds": [
+                    294,
+                    73,
+                    404,
+                    91
+                  ]
+                },
+                "governor-explore": {
+                  "native_bounds": [
+                    179,
+                    72,
+                    291,
+                    92
+                  ],
+                  "painted_bounds": [
+                    180,
+                    73,
+                    290,
+                    91
+                  ]
+                },
+                "governor-next": {
+                  "native_bounds": [
+                    597,
+                    72,
+                    617,
+                    92
+                  ],
+                  "painted_bounds": [
+                    597,
+                    72,
+                    617,
+                    92
+                  ]
+                },
+                "governor-previous": {
+                  "native_bounds": [
+                    407,
+                    72,
+                    427,
+                    92
+                  ],
+                  "painted_bounds": [
+                    407,
+                    72,
+                    427,
+                    92
+                  ]
+                }
+              },
+              "highlighted_mode": null,
+              "production": "FORMERS",
+              "project_glyph_bounds": [
+                43,
+                643,
+                98,
+                652
+              ],
+              "turn_glyph_bounds": [
+                43,
+                729,
+                100,
+                738
+              ],
+              "turns": 7
+            }
+          },
+          {
+            "action": [
+              510,
+              83
+            ],
+            "id": "main-off",
+            "native_city": {
+              "governor_byte": 64,
+              "minerals": 9,
+              "modal_state": 0,
+              "project_id": 1,
+              "queue_size": 0
+            },
+            "paint": {
+              "controls": {
+                "governor": {
+                  "native_bounds": [
+                    429,
+                    72,
+                    595,
+                    92
+                  ],
+                  "painted_bounds": [
+                    430,
+                    73,
+                    594,
+                    91
+                  ]
+                },
+                "governor-build": {
+                  "native_bounds": [
+                    619,
+                    72,
+                    731,
+                    92
+                  ],
+                  "painted_bounds": [
+                    620,
+                    73,
+                    730,
+                    91
+                  ]
+                },
+                "governor-conquer": {
+                  "native_bounds": [
+                    733,
+                    72,
+                    845,
+                    92
+                  ],
+                  "painted_bounds": [
+                    734,
+                    73,
+                    844,
+                    91
+                  ]
+                },
+                "governor-discover": {
+                  "native_bounds": [
+                    293,
+                    72,
+                    405,
+                    92
+                  ],
+                  "painted_bounds": [
+                    294,
+                    73,
+                    404,
+                    91
+                  ]
+                },
+                "governor-explore": {
+                  "native_bounds": [
+                    179,
+                    72,
+                    291,
+                    92
+                  ],
+                  "painted_bounds": [
+                    180,
+                    73,
+                    290,
+                    91
+                  ]
+                },
+                "governor-next": {
+                  "native_bounds": [
+                    597,
+                    72,
+                    617,
+                    92
+                  ],
+                  "painted_bounds": [
+                    597,
+                    72,
+                    617,
+                    92
+                  ]
+                },
+                "governor-previous": {
+                  "native_bounds": [
+                    407,
+                    72,
+                    427,
+                    92
+                  ],
+                  "painted_bounds": [
+                    407,
+                    72,
+                    427,
+                    92
+                  ]
+                }
+              },
+              "highlighted_mode": null,
+              "production": "FORMERS",
+              "project_glyph_bounds": [
+                43,
+                643,
+                98,
+                652
+              ],
+              "turn_glyph_bounds": [
+                43,
+                729,
+                100,
+                738
+              ],
+              "turns": 7
+            }
+          },
+          {
+            "action": [
+              510,
+              83
+            ],
+            "id": "main-on",
+            "native_city": {
+              "governor_byte": 128,
+              "minerals": 9,
+              "modal_state": 0,
+              "project_id": 1,
+              "queue_size": 0
+            },
+            "paint": {
+              "controls": {
+                "governor": {
+                  "native_bounds": [
+                    429,
+                    72,
+                    595,
+                    92
+                  ],
+                  "painted_bounds": [
+                    430,
+                    73,
+                    594,
+                    91
+                  ]
+                },
+                "governor-build": {
+                  "native_bounds": [
+                    619,
+                    72,
+                    731,
+                    92
+                  ],
+                  "painted_bounds": [
+                    620,
+                    73,
+                    730,
+                    91
+                  ]
+                },
+                "governor-conquer": {
+                  "native_bounds": [
+                    733,
+                    72,
+                    845,
+                    92
+                  ],
+                  "painted_bounds": [
+                    734,
+                    73,
+                    844,
+                    91
+                  ]
+                },
+                "governor-discover": {
+                  "native_bounds": [
+                    293,
+                    72,
+                    405,
+                    92
+                  ],
+                  "painted_bounds": [
+                    294,
+                    73,
+                    404,
+                    91
+                  ]
+                },
+                "governor-explore": {
+                  "native_bounds": [
+                    179,
+                    72,
+                    291,
+                    92
+                  ],
+                  "painted_bounds": [
+                    180,
+                    73,
+                    290,
+                    91
+                  ]
+                },
+                "governor-next": {
+                  "native_bounds": [
+                    597,
+                    72,
+                    617,
+                    92
+                  ],
+                  "painted_bounds": [
+                    597,
+                    72,
+                    617,
+                    92
+                  ]
+                },
+                "governor-previous": {
+                  "native_bounds": [
+                    407,
+                    72,
+                    427,
+                    92
+                  ],
+                  "painted_bounds": [
+                    407,
+                    72,
+                    427,
+                    92
+                  ]
+                }
+              },
+              "highlighted_mode": null,
+              "production": "FORMERS",
+              "project_glyph_bounds": [
+                43,
+                643,
+                98,
+                652
+              ],
+              "turn_glyph_bounds": [
+                43,
+                729,
+                100,
+                738
+              ],
+              "turns": 7
+            }
+          },
+          {
+            "action": [
+              235,
+              83
+            ],
+            "id": "select-explore",
+            "native_city": {
+              "governor_byte": 129,
+              "minerals": 9,
+              "modal_state": 0,
+              "project_id": 0,
+              "queue_size": 0
+            },
+            "paint": {
+              "controls": {
+                "governor": {
+                  "native_bounds": [
+                    429,
+                    72,
+                    595,
+                    92
+                  ],
+                  "painted_bounds": [
+                    430,
+                    73,
+                    594,
+                    91
+                  ]
+                },
+                "governor-build": {
+                  "native_bounds": [
+                    619,
+                    72,
+                    731,
+                    92
+                  ],
+                  "painted_bounds": [
+                    620,
+                    73,
+                    730,
+                    91
+                  ]
+                },
+                "governor-conquer": {
+                  "native_bounds": [
+                    733,
+                    72,
+                    845,
+                    92
+                  ],
+                  "painted_bounds": [
+                    734,
+                    73,
+                    844,
+                    91
+                  ]
+                },
+                "governor-discover": {
+                  "native_bounds": [
+                    293,
+                    72,
+                    405,
+                    92
+                  ],
+                  "painted_bounds": [
+                    294,
+                    73,
+                    404,
+                    91
+                  ]
+                },
+                "governor-explore": {
+                  "native_bounds": [
+                    179,
+                    72,
+                    291,
+                    92
+                  ],
+                  "painted_bounds": [
+                    180,
+                    73,
+                    290,
+                    91
+                  ]
+                },
+                "governor-next": {
+                  "native_bounds": [
+                    597,
+                    72,
+                    617,
+                    92
+                  ],
+                  "painted_bounds": [
+                    597,
+                    72,
+                    617,
+                    92
+                  ]
+                },
+                "governor-previous": {
+                  "native_bounds": [
+                    407,
+                    72,
+                    427,
+                    92
+                  ],
+                  "painted_bounds": [
+                    407,
+                    72,
+                    427,
+                    92
+                  ]
+                }
+              },
+              "highlighted_mode": "explore",
+              "production": "COLONY POD",
+              "project_glyph_bounds": [
+                32,
+                643,
+                108,
+                652
+              ],
+              "turn_glyph_bounds": [
+                39,
+                729,
+                103,
+                738
+              ],
+              "turns": 15
+            }
+          },
+          {
+            "action": [
+              345,
+              83
+            ],
+            "id": "select-discover",
+            "native_city": {
+              "governor_byte": 130,
+              "minerals": 9,
+              "modal_state": 0,
+              "project_id": 1,
+              "queue_size": 0
+            },
+            "paint": {
+              "controls": {
+                "governor": {
+                  "native_bounds": [
+                    429,
+                    72,
+                    595,
+                    92
+                  ],
+                  "painted_bounds": [
+                    430,
+                    73,
+                    594,
+                    91
+                  ]
+                },
+                "governor-build": {
+                  "native_bounds": [
+                    619,
+                    72,
+                    731,
+                    92
+                  ],
+                  "painted_bounds": [
+                    620,
+                    73,
+                    730,
+                    91
+                  ]
+                },
+                "governor-conquer": {
+                  "native_bounds": [
+                    733,
+                    72,
+                    845,
+                    92
+                  ],
+                  "painted_bounds": [
+                    734,
+                    73,
+                    844,
+                    91
+                  ]
+                },
+                "governor-discover": {
+                  "native_bounds": [
+                    293,
+                    72,
+                    405,
+                    92
+                  ],
+                  "painted_bounds": [
+                    294,
+                    73,
+                    404,
+                    91
+                  ]
+                },
+                "governor-explore": {
+                  "native_bounds": [
+                    179,
+                    72,
+                    291,
+                    92
+                  ],
+                  "painted_bounds": [
+                    180,
+                    73,
+                    290,
+                    91
+                  ]
+                },
+                "governor-next": {
+                  "native_bounds": [
+                    597,
+                    72,
+                    617,
+                    92
+                  ],
+                  "painted_bounds": [
+                    597,
+                    72,
+                    617,
+                    92
+                  ]
+                },
+                "governor-previous": {
+                  "native_bounds": [
+                    407,
+                    72,
+                    427,
+                    92
+                  ],
+                  "painted_bounds": [
+                    407,
+                    72,
+                    427,
+                    92
+                  ]
+                }
+              },
+              "highlighted_mode": "discover",
+              "production": "FORMERS",
+              "project_glyph_bounds": [
+                43,
+                643,
+                98,
+                652
+              ],
+              "turn_glyph_bounds": [
+                43,
+                729,
+                100,
+                738
+              ],
+              "turns": 7
+            }
+          },
+          {
+            "action": [
+              670,
+              83
+            ],
+            "id": "select-build",
+            "native_city": {
+              "governor_byte": 132,
+              "minerals": 9,
+              "modal_state": 0,
+              "project_id": 1,
+              "queue_size": 0
+            },
+            "paint": {
+              "controls": {
+                "governor": {
+                  "native_bounds": [
+                    429,
+                    72,
+                    595,
+                    92
+                  ],
+                  "painted_bounds": [
+                    430,
+                    73,
+                    594,
+                    91
+                  ]
+                },
+                "governor-build": {
+                  "native_bounds": [
+                    619,
+                    72,
+                    731,
+                    92
+                  ],
+                  "painted_bounds": [
+                    620,
+                    73,
+                    730,
+                    91
+                  ]
+                },
+                "governor-conquer": {
+                  "native_bounds": [
+                    733,
+                    72,
+                    845,
+                    92
+                  ],
+                  "painted_bounds": [
+                    734,
+                    73,
+                    844,
+                    91
+                  ]
+                },
+                "governor-discover": {
+                  "native_bounds": [
+                    293,
+                    72,
+                    405,
+                    92
+                  ],
+                  "painted_bounds": [
+                    294,
+                    73,
+                    404,
+                    91
+                  ]
+                },
+                "governor-explore": {
+                  "native_bounds": [
+                    179,
+                    72,
+                    291,
+                    92
+                  ],
+                  "painted_bounds": [
+                    180,
+                    73,
+                    290,
+                    91
+                  ]
+                },
+                "governor-next": {
+                  "native_bounds": [
+                    597,
+                    72,
+                    617,
+                    92
+                  ],
+                  "painted_bounds": [
+                    597,
+                    72,
+                    617,
+                    92
+                  ]
+                },
+                "governor-previous": {
+                  "native_bounds": [
+                    407,
+                    72,
+                    427,
+                    92
+                  ],
+                  "painted_bounds": [
+                    407,
+                    72,
+                    427,
+                    92
+                  ]
+                }
+              },
+              "highlighted_mode": "build",
+              "production": "FORMERS",
+              "project_glyph_bounds": [
+                43,
+                643,
+                98,
+                652
+              ],
+              "turn_glyph_bounds": [
+                43,
+                729,
+                100,
+                738
+              ],
+              "turns": 7
+            }
+          },
+          {
+            "action": [
+              787,
+              83
+            ],
+            "id": "select-conquer",
+            "native_city": {
+              "governor_byte": 136,
+              "minerals": 9,
+              "modal_state": 0,
+              "project_id": 2,
+              "queue_size": 0
+            },
+            "paint": {
+              "controls": {
+                "governor": {
+                  "native_bounds": [
+                    429,
+                    72,
+                    595,
+                    92
+                  ],
+                  "painted_bounds": [
+                    430,
+                    73,
+                    594,
+                    91
+                  ]
+                },
+                "governor-build": {
+                  "native_bounds": [
+                    619,
+                    72,
+                    731,
+                    92
+                  ],
+                  "painted_bounds": [
+                    620,
+                    73,
+                    730,
+                    91
+                  ]
+                },
+                "governor-conquer": {
+                  "native_bounds": [
+                    733,
+                    72,
+                    845,
+                    92
+                  ],
+                  "painted_bounds": [
+                    734,
+                    73,
+                    844,
+                    91
+                  ]
+                },
+                "governor-discover": {
+                  "native_bounds": [
+                    293,
+                    72,
+                    405,
+                    92
+                  ],
+                  "painted_bounds": [
+                    294,
+                    73,
+                    404,
+                    91
+                  ]
+                },
+                "governor-explore": {
+                  "native_bounds": [
+                    179,
+                    72,
+                    291,
+                    92
+                  ],
+                  "painted_bounds": [
+                    180,
+                    73,
+                    290,
+                    91
+                  ]
+                },
+                "governor-next": {
+                  "native_bounds": [
+                    597,
+                    72,
+                    617,
+                    92
+                  ],
+                  "painted_bounds": [
+                    597,
+                    72,
+                    617,
+                    92
+                  ]
+                },
+                "governor-previous": {
+                  "native_bounds": [
+                    407,
+                    72,
+                    427,
+                    92
+                  ],
+                  "painted_bounds": [
+                    407,
+                    72,
+                    427,
+                    92
+                  ]
+                }
+              },
+              "highlighted_mode": "conquer",
+              "production": "SCOUT PATROL",
+              "project_glyph_bounds": [
+                25,
+                643,
+                115,
+                652
+              ],
+              "turn_glyph_bounds": [
+                43,
+                729,
+                101,
+                738
+              ],
+              "turns": 0
+            }
+          },
+          {
+            "action": [
+              510,
+              83
+            ],
+            "id": "disable-conquer",
+            "native_city": {
+              "governor_byte": 8,
+              "minerals": 9,
+              "modal_state": 0,
+              "project_id": 2,
+              "queue_size": 0
+            },
+            "paint": {
+              "controls": {
+                "governor": {
+                  "native_bounds": [
+                    429,
+                    72,
+                    595,
+                    92
+                  ],
+                  "painted_bounds": [
+                    430,
+                    73,
+                    594,
+                    91
+                  ]
+                },
+                "governor-build": {
+                  "native_bounds": [
+                    619,
+                    72,
+                    731,
+                    92
+                  ],
+                  "painted_bounds": [
+                    620,
+                    73,
+                    730,
+                    91
+                  ]
+                },
+                "governor-conquer": {
+                  "native_bounds": [
+                    733,
+                    72,
+                    845,
+                    92
+                  ],
+                  "painted_bounds": [
+                    734,
+                    73,
+                    844,
+                    91
+                  ]
+                },
+                "governor-discover": {
+                  "native_bounds": [
+                    293,
+                    72,
+                    405,
+                    92
+                  ],
+                  "painted_bounds": [
+                    294,
+                    73,
+                    404,
+                    91
+                  ]
+                },
+                "governor-explore": {
+                  "native_bounds": [
+                    179,
+                    72,
+                    291,
+                    92
+                  ],
+                  "painted_bounds": [
+                    180,
+                    73,
+                    290,
+                    91
+                  ]
+                },
+                "governor-next": {
+                  "native_bounds": [
+                    597,
+                    72,
+                    617,
+                    92
+                  ],
+                  "painted_bounds": [
+                    597,
+                    72,
+                    617,
+                    92
+                  ]
+                },
+                "governor-previous": {
+                  "native_bounds": [
+                    407,
+                    72,
+                    427,
+                    92
+                  ],
+                  "painted_bounds": [
+                    407,
+                    72,
+                    427,
+                    92
+                  ]
+                }
+              },
+              "highlighted_mode": null,
+              "production": "SCOUT PATROL",
+              "project_glyph_bounds": [
+                25,
+                643,
+                115,
+                652
+              ],
+              "turn_glyph_bounds": [
+                43,
+                729,
+                101,
+                738
+              ],
+              "turns": 0
+            }
+          },
+          {
+            "action": "Escape",
+            "id": "return-map",
+            "native_city": {
+              "governor_byte": 8,
+              "minerals": 9,
+              "modal_state": 0,
+              "project_id": 2,
+              "queue_size": 0
+            },
+            "paint": null
+          }
+        ],
+        "world": {
+          "bases": [
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 1,
+              "population": 1,
+              "project_id": 1,
+              "raw_minerals": 9,
+              "raw_nutrients": 0,
+              "runtime_id": 0,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 2,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 1,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 3,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 2,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 4,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 3,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 5,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 4,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 6,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 5,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 7,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 6,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 14,
+              "y": 60
+            }
+          ],
+          "map": {
+            "height": 80,
+            "width": 40
+          },
+          "players": [
+            {
+              "alive": true,
+              "faction_filename": "GAIANS",
+              "id": 1,
+              "identity": {
+                "adjective": "Gaian",
+                "formal_name": "Gaia's Stepdaughters",
+                "leader_description": "beautiful",
+                "leader_name": "Deirdre",
+                "leader_title": "Lady",
+                "noun": "Gaians"
+              },
+              "is_human": true,
+              "owned_tech_ids": [
+                6
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "HIVE",
+              "id": 2,
+              "identity": {
+                "adjective": "Hive",
+                "formal_name": "Human Hive",
+                "leader_description": "ruthless",
+                "leader_name": "Yang",
+                "leader_title": "Chairman",
+                "noun": "Hive"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                43
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "UNIV",
+              "id": 3,
+              "identity": {
+                "adjective": "University",
+                "formal_name": "University of Planet",
+                "leader_description": "brilliant",
+                "leader_name": "Zakharov",
+                "leader_title": "Provost",
+                "noun": "University"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                2
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "MORGAN",
+              "id": 4,
+              "identity": {
+                "adjective": "Morganic",
+                "formal_name": "Morgan Industries",
+                "leader_description": "shrewd",
+                "leader_name": "Morgan",
+                "leader_title": "CEO",
+                "noun": "Morganites"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                1
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "SPARTANS",
+              "id": 5,
+              "identity": {
+                "adjective": "Spartan",
+                "formal_name": "Spartan Federation",
+                "leader_description": "vigilant",
+                "leader_name": "Santiago",
+                "leader_title": "Colonel",
+                "noun": "Spartans"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                5
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "BELIEVE",
+              "id": 6,
+              "identity": {
+                "adjective": "Believing",
+                "formal_name": "The Lord's Believers",
+                "leader_description": "pious",
+                "leader_name": "Miriam",
+                "leader_title": "Sister",
+                "noun": "Believers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                4
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "PEACE",
+              "id": 7,
+              "identity": {
+                "adjective": "Peacekeeper",
+                "formal_name": "Peacekeeping Forces",
+                "leader_description": "humane",
+                "leader_name": "Lal",
+                "leader_title": "Brother",
+                "noun": "Peacekeepers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                0
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            }
+          ],
+          "turn": 1,
+          "units": [
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 1,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 0,
+              "work": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 2,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 1,
+              "work": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 3,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 2,
+              "work": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 4,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 3,
+              "work": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 5,
+              "prototype_id": 320,
+              "prototype_name": "Scout Rover",
+              "runtime_id": 4,
+              "work": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 6,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 5,
+              "work": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 7,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 6,
+              "work": 0,
+              "x": 14,
+              "y": 60
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "1728829fbf3a66dac54744a8edb8fff99f6f80a726384690bd5e157e13c2a98f",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.first_city_governor_modes.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "map_sha256": "b561f828c7bb1108cb02732d2e9ffcfcc9e920f93e48356dcca7ec85e37c7628",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "d0db1d29b15806c5e59bcaabd3a657ee28bd84ffcb1df7169c1963599d849f76",
+  "version": 1
+}
