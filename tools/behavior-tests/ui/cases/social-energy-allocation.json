@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "Original Social Engineering energy allocation controls and effects",
+  "cases": [
+    {
+      "id": "allocation-lock-edit-reset-cancel-commit",
+      "algorithm": "ui.social_energy_allocation.v1",
+      "input": {
+        "profile": "doctrine-loyalty",
+        "seed": 1,
+        "viewport": [1024, 768],
+        "actions": [
+          {"id": "open", "key": "e"},
+          {"id": "lock-labs", "control": "labs-lock", "click": [528, 746]},
+          {"id": "raise-psych", "control": "psych-increase", "click": [496, 719]},
+          {"id": "reset", "control": "reset", "click": [510, 525]},
+          {"id": "raise-psych-after-reset", "control": "psych-increase", "click": [496, 719]},
+          {"id": "cancel", "control": "cancel", "click": [670, 525]},
+          {"id": "reopen-after-cancel", "key": "e"},
+          {"id": "raise-psych-for-commit", "control": "psych-increase", "click": [496, 719]},
+          {"id": "ok", "control": "ok", "click": [350, 525]},
+          {"id": "reopen-after-ok", "key": "e"},
+          {"id": "unlock-labs", "control": "labs-lock", "click": [528, 746]},
+          {"id": "lower-labs", "control": "labs-decrease", "click": [526, 719]}
+        ]
+      }
+    }
+  ]
+}

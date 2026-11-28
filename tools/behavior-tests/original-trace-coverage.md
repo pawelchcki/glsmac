@@ -1069,6 +1069,15 @@ remain open.
 [Targeted sabotage contract](state_trace/probe-sabotage.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-probe-sabotage.json)
 
+The original Social Engineering allocation trace records 13 checkpoints
+and measures all six arrows, three locks, bars, captions and 18 policy and
+footer controls. The Labs lock holds Labs at 50% while Psych draws from
+Economy. Reset and Cancel restore native rates and preserve the lock. One
+Psych click immediately after Reset reaches 20% in both repeats. OK keeps the
+40/10/50 split on reopening. All six opponents' rates stay fixed.
+[Energy allocation contract](ui/social-energy-allocation.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-social-energy-allocation.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
