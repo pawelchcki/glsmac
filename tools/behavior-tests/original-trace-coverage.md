@@ -1910,6 +1910,15 @@ report values in MY2101.
 [Original base mineral contract](ui/classic-scenario-base-minerals.md) ·
 [Original observations](ui/observations/smac-gog-classic-scenario-base-minerals.json)
 
+The University research pair adds eight all-player checkpoints and 24
+native events. Both routes start with Information Networks. The original
+free-choice call grants Applied Physics or Biogenetics. The later ordinary
+selector starts with two labs and chooses Planetary Networks or Applied
+Physics while holdings stay the same. The outer contexts match the two
+Hive traces. The cause of the University divergence remains unresolved.
+[Original University research contract](state_trace/ai-university-research-variant-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-university-research-variant.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
