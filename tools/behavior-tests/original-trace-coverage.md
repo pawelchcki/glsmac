@@ -1189,6 +1189,15 @@ verified through the game's save interface.
 [Classic allocation contract](ui/classic-social-locations.md) ·
 [Original observations](ui/observations/smac-gog-classic-social-locations.json)
 
+The separate classic first-turn trace adds six checkpoints after the
+independently repeated landing. Turn Complete shows the Operations Director
+warning, with Cancel selected. Accepting that default keeps MY2101. Choosing
+Yes and pressing OK advances the original displayed year to MY2102. Both
+choices, the warning frame and the painted campaign and Scout readouts
+have measured coordinates.
+[Classic first-turn contract](ui/classic-first-turn-warning.md) ·
+[Original observations](ui/observations/smac-gog-classic-first-turn-warning.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
