@@ -1488,6 +1488,15 @@ the city's Formers project and empty waiting queue persist.
 [Original research and Auto Design contract](ui/design-workshop-research-auto-design.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-design-workshop-research-auto-design.json)
 
+The paired Auto Design off route adds 42 checkpoints. The committed setting
+survives reopening and Auto-prune stays enabled. Both research completions
+and component availability agree with the enabled route. After Doctrine:
+Mobility, the original goes directly to the research chooser. Neither rover
+appears, and Unity Mining Laser retains its original status. Cancel discards
+the uncommitted Laser Squad draft and preserves Formers and the waiting queue.
+[Original Auto Design off contract](ui/design-workshop-research-auto-design-off.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-research-auto-design-off.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
