@@ -1023,6 +1023,16 @@ changes. Four checkpoints match the independent rival Pod route.
 [AI facility production contract](state_trace/ai-facility-production-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-facility-production.json)
 
+The original Datalinks diagram trace records ten checkpoints and measures
+all 16 category controls, list rows, card links, connectors, scrollbar
+arrows and highlights in the exercised article view. Adaptive Doctrine's
+links open Advanced Military Algorithms and Polymorphic Software. Back
+restores Adaptive Doctrine from both links. The Polymorphic Software link
+scrolls to its entry and retains a highlighted branch. Manual scrolling
+leaves the current article and history fixed.
+[Datalinks cross-reference contract](ui/datalinks-crossrefs.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-datalinks-crossrefs.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
