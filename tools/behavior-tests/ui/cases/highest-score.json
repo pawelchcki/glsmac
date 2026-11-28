@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "name": "Original Highest Score category and faction locations and Replay exit",
+  "cases": [
+    {
+      "id": "retire-from-archives-through-highest-score-and-replay",
+      "algorithm": "ui.highest_score.v1",
+      "input": {
+        "prefix": "resign-confirm-and-archives",
+        "steps": [
+          {"id": "highest-score", "view": "board", "click": [824, 658]},
+          {"id": "total-score", "view": "category", "click": [249, 160], "index": 0, "tooltip": "HIGHEST SCORE"},
+          {"id": "tech-score", "view": "category", "click": [355, 160], "index": 1, "tooltip": "HIGHEST TECH LEVEL SCORE"},
+          {"id": "energy-score", "view": "category", "click": [465, 160], "index": 2, "tooltip": "HIGHEST ENERGY RESERVES SCORE"},
+          {"id": "population-score", "view": "category", "click": [573, 160], "index": 3, "tooltip": "HIGHEST POPULATION SCORE"},
+          {"id": "conquest-score", "view": "category", "click": [681, 160], "index": 4, "tooltip": "FASTEST CONQUEST SCORE"},
+          {"id": "transcendence-score", "view": "category", "click": [789, 160], "index": 5, "tooltip": "FASTEST TRANSCENDENCE SCORE"},
+          {"id": "hive-score", "view": "faction", "click": [301, 258], "index": 1, "filled": false, "tooltip": "CHAIRMAN YANG OF THE HIVE"},
+          {"id": "university-score", "view": "faction", "click": [407, 258], "index": 2, "filled": false, "tooltip": "PROVOST ZAKHAROV OF THE UNIVERSITY"},
+          {"id": "morgan-score", "view": "faction", "click": [514, 258], "index": 3, "filled": false, "tooltip": "CEO MORGAN OF THE MORGANITES"},
+          {"id": "spartan-score", "view": "faction", "click": [621, 258], "index": 4, "filled": false, "tooltip": "COLONEL SANTIAGO OF THE SPARTANS"},
+          {"id": "believer-score", "view": "faction", "click": [728, 258], "index": 5, "filled": false, "tooltip": "SISTER MIRIAM OF THE BELIEVERS"},
+          {"id": "peacekeeper-score", "view": "faction", "click": [835, 258], "index": 6, "filled": false, "tooltip": "BROTHER LAL OF THE PEACEKEEPERS"},
+          {"id": "restore-gaian-score", "view": "faction", "click": [194, 258], "index": 0, "filled": true, "tooltip": "LADY DEIRDRE OF THE GAIANS"},
+          {"id": "replay-open", "view": "replay", "click": [775, 649]},
+          {"id": "replay-resample", "view": "replay"},
+          {"id": "replay-close", "view": "exit", "click": [510, 673]}
+        ]
+      }
+    }
+  ]
+}

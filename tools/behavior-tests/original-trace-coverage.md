@@ -1087,6 +1087,15 @@ original pair of abilities and reselected controls.
 [Dual-ability Needlejet contract](ui/design-workshop-needlejet-dual-ability.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-design-workshop-needlejet-dual-ability.json)
 
+The original Highest Score and Replay case repeats the affirmative resignation
+prefix independently and adds 17 checkpoints. It measures six score category
+and seven faction tooltips, all five ranked cells and the score panes. The
+six other faction filters clear their boards. Gaians restores the populated
+board. Replay 2100 has two matching painted samples. Close returns to the
+main menu and clears the observed world counts.
+[Highest Score and Replay contract](ui/highest-score.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-highest-score.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
