@@ -1813,6 +1813,15 @@ The camera stays in place and the mapped shore HUD loses the Scout labels.
 [Original post-fall movement contract](state_trace/cargo-post-sea-fall-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-cargo-post-sea-fall.json)
 
+The stock Colony Pod guide case adds eight checkpoints beyond the original
+production route. Wait selects the Pod and opens the guide. Close reveals
+the same original unit readout, and reselection opens the guide again.
+Don't Show Again keeps it hidden on the next reselection. The viewport
+trace measures both buttons, the three text lines and both ends of the
+line that points to the Pod.
+[Original Colony Pod guide contract](ui/classic-stock-pod-guide.md) ·
+[Original observations](ui/observations/smac-gog-classic-stock-pod-guide.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
