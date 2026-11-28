@@ -1478,6 +1478,16 @@ reached a Wine error window. Video playback, frames, skip and audio remain open.
 [Classic movie selector contract](ui/classic-movie-selector.md) ·
 [Original observations](ui/observations/smac-gog-classic-movie-selector.json)
 
+The original Workshop research trace records 47 checkpoints with both
+unit-design automation settings enabled. Applied Physics makes Laser
+available and changes the uncommitted draft. The roster gains no design
+until Doctrine: Mobility completes. Recon Rover and Scout Rover then appear
+in the original roster and production picker, and Unity Mining Laser is
+marked obsolete. Declining the proposal keeps both rovers available while
+the city's Formers project and empty waiting queue persist.
+[Original research and Auto Design contract](ui/design-workshop-research-auto-design.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-research-auto-design.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
