@@ -1059,6 +1059,16 @@ are measured separately.
 [AI facility completion contract](state_trace/ai-facility-completion-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-facility-completion.json)
 
+The original Probe Team targeted sabotage trace locates ten checkpoints
+including the target picker, fortified HQ warning and loss report. Selecting
+Scout Patrol production at Hive headquarters exposes a 0% chance and a -50%
+modifier. Proceeding produces a compromised team report. Acknowledging it
+removes the Probe Team. The Hive's two mineral fields remain at five, and its
+project and facilities stay fixed. Successful sabotage and the other replies
+remain open.
+[Targeted sabotage contract](state_trace/probe-sabotage.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-probe-sabotage.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
