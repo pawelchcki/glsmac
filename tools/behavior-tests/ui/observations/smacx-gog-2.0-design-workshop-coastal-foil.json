@@ -1,0 +1,5120 @@
+{
+  "captured_at": "2026-11-28T16:27:24.073109+00:00",
+  "observations": [
+    {
+      "case_sha256": "396023c3c0c5de1c42f702cd17087d35cf09ffcbddefb71b30b1b7cc8c9c229f",
+      "id": "workshop-coastal-foil-armored-transport",
+      "output": {
+        "coast": {
+          "adjacent_shallows": [
+            {
+              "contour": 50,
+              "region": 65,
+              "xy": [
+                20,
+                66
+              ]
+            },
+            {
+              "contour": 50,
+              "region": 65,
+              "xy": [
+                20,
+                68
+              ]
+            },
+            {
+              "contour": 50,
+              "region": 65,
+              "xy": [
+                21,
+                67
+              ]
+            }
+          ],
+          "base_id": 0,
+          "land_tile": {
+            "contour": 64,
+            "region": 1,
+            "xy": [
+              19,
+              67
+            ]
+          },
+          "shallow_tile_count": 31
+        },
+        "initial_prototypes": [
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 0,
+            "name": "Colony Pod",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 0,
+            "stored_cost": 3,
+            "weapon_id": 17
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 0,
+            "name": "Formers",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 1,
+            "stored_cost": 2,
+            "weapon_id": 18
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 0,
+            "name": "Scout Patrol",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 2,
+            "stored_cost": 1,
+            "weapon_id": 0
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 3,
+            "name": "Transport Foil",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 3,
+            "stored_cost": 3,
+            "weapon_id": 19
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 3,
+            "name": "*Sea Formers",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 4,
+            "stored_cost": 4,
+            "weapon_id": 18
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 0,
+            "name": "Supply Crawler",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 5,
+            "stored_cost": 3,
+            "weapon_id": 20
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 1,
+            "name": "Probe Team",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 6,
+            "stored_cost": 3,
+            "weapon_id": 21
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 0,
+            "name": "Alien Artifact",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 7,
+            "stored_cost": 10,
+            "weapon_id": 22
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 9,
+            "chassis_id": 0,
+            "name": "Mind Worms",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 8,
+            "stored_cost": 5,
+            "weapon_id": 15
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 9,
+            "chassis_id": 3,
+            "name": "Isle of the Deep",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 9,
+            "stored_cost": 8,
+            "weapon_id": 15
+          },
+          {
+            "ability_flags": 32,
+            "armor_id": 9,
+            "chassis_id": 7,
+            "name": "Locusts of Chiron",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 10,
+            "stored_cost": 10,
+            "weapon_id": 15
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 1,
+            "name": "Unity Rover",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 11,
+            "stored_cost": 2,
+            "weapon_id": 0
+          },
+          {
+            "ability_flags": 32,
+            "armor_id": 0,
+            "chassis_id": 6,
+            "name": "Unity Scout Chopper",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 12,
+            "stored_cost": 3,
+            "weapon_id": 0
+          },
+          {
+            "ability_flags": 8388608,
+            "armor_id": 0,
+            "chassis_id": 3,
+            "name": "Unity Foil",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 13,
+            "stored_cost": 3,
+            "weapon_id": 19
+          },
+          {
+            "ability_flags": 64,
+            "armor_id": 9,
+            "chassis_id": 3,
+            "name": "Sealurk",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 14,
+            "stored_cost": 6,
+            "weapon_id": 15
+          },
+          {
+            "ability_flags": 32768,
+            "armor_id": 9,
+            "chassis_id": 0,
+            "name": "Spore Launcher",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 15,
+            "stored_cost": 5,
+            "weapon_id": 15
+          },
+          {
+            "ability_flags": 4194304,
+            "armor_id": 11,
+            "chassis_id": 0,
+            "name": "Battle Ogre MK1",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 16,
+            "stored_cost": 10,
+            "weapon_id": 12
+          },
+          {
+            "ability_flags": 37748736,
+            "armor_id": 13,
+            "chassis_id": 0,
+            "name": "Battle Ogre MK2",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 2,
+            "slot": 17,
+            "stored_cost": 15,
+            "weapon_id": 13
+          },
+          {
+            "ability_flags": 37748736,
+            "armor_id": 8,
+            "chassis_id": 1,
+            "name": "Battle Ogre MK3",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 3,
+            "slot": 18,
+            "stored_cost": 20,
+            "weapon_id": 14
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 9,
+            "chassis_id": 0,
+            "name": "Fungal Tower",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 19,
+            "stored_cost": 11,
+            "weapon_id": 15
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 0,
+            "name": "Unity Mining Laser",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 20,
+            "stored_cost": 2,
+            "weapon_id": 1
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 3,
+            "name": "Sea Escape Pod",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 21,
+            "stored_cost": 7,
+            "weapon_id": 17
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 3,
+            "name": "Unity Gunship",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 22,
+            "stored_cost": 2,
+            "weapon_id": 0
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 1,
+            "chassis_id": 0,
+            "name": "Synthmetal Garrison",
+            "obsolete_for_player": false,
+            "prototyped": true,
+            "reactor_id": 1,
+            "slot": 64,
+            "stored_cost": 2,
+            "weapon_id": 0
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 1,
+            "chassis_id": 3,
+            "name": "Synthmetal Coastal",
+            "obsolete_for_player": false,
+            "prototyped": true,
+            "reactor_id": 1,
+            "slot": 65,
+            "stored_cost": 2,
+            "weapon_id": 0
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 3,
+            "name": "Sea Formers",
+            "obsolete_for_player": false,
+            "prototyped": true,
+            "reactor_id": 1,
+            "slot": 66,
+            "stored_cost": 4,
+            "weapon_id": 18
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 3,
+            "name": "Sea Colony Pod",
+            "obsolete_for_player": false,
+            "prototyped": true,
+            "reactor_id": 1,
+            "slot": 67,
+            "stored_cost": 7,
+            "weapon_id": 17
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 1,
+            "chassis_id": 0,
+            "name": "Synthmetal Sentinels",
+            "obsolete_for_player": false,
+            "prototyped": true,
+            "reactor_id": 1,
+            "slot": 256,
+            "stored_cost": 2,
+            "weapon_id": 0
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 1,
+            "name": "Scout Rover",
+            "obsolete_for_player": false,
+            "prototyped": true,
+            "reactor_id": 1,
+            "slot": 320,
+            "stored_cost": 2,
+            "weapon_id": 0
+          }
+        ],
+        "trace": [
+          {
+            "action": "initial",
+            "design": null,
+            "draft": null,
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 0,
+            "render": null,
+            "screen": "map"
+          },
+          {
+            "action": "open-workshop",
+            "design": null,
+            "draft": {
+              "ability_flags": 0,
+              "armor_id": 0,
+              "chassis_id": 3,
+              "custom_name": "",
+              "reactor_id": 1,
+              "slot": 68,
+              "weapon_id": 17
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    581,
+                    451
+                  ],
+                  "id": "workshop",
+                  "label": "Measured coastal Workshop draft",
+                  "measurement": "visible-element-union",
+                  "parent": null,
+                  "role": "group"
+                },
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    348,
+                    263
+                  ],
+                  "id": "chassis",
+                  "label": "Chassis",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    268,
+                    178,
+                    319,
+                    187
+                  ],
+                  "id": "chassis-heading",
+                  "label": "CHASSIS",
+                  "measurement": "glyph-pixels",
+                  "parent": "chassis",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    266,
+                    348,
+                    357
+                  ],
+                  "id": "equipment",
+                  "label": "Equipment",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    261,
+                    272,
+                    327,
+                    283
+                  ],
+                  "id": "equipment-heading",
+                  "label": "EQUIPMENT",
+                  "measurement": "glyph-pixels",
+                  "parent": "equipment",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    360,
+                    348,
+                    451
+                  ],
+                  "id": "armor",
+                  "label": "Shielding",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    263,
+                    366,
+                    322,
+                    375
+                  ],
+                  "id": "armor-heading",
+                  "label": "SHIELDING",
+                  "measurement": "glyph-pixels",
+                  "parent": "armor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    285,
+                    240,
+                    307,
+                    247
+                  ],
+                  "id": "chassis-name",
+                  "label": "FOIL",
+                  "measurement": "glyph-pixels",
+                  "parent": "chassis",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    264,
+                    345,
+                    330,
+                    354
+                  ],
+                  "id": "equipment-metric",
+                  "label": "EQUIPMENT 10",
+                  "measurement": "glyph-pixels",
+                  "parent": "equipment",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    279,
+                    439,
+                    312,
+                    446
+                  ],
+                  "id": "armor-metric",
+                  "label": "LEVEL 1",
+                  "measurement": "glyph-pixels",
+                  "parent": "armor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    439,
+                    209,
+                    581,
+                    221
+                  ],
+                  "id": "preview-name",
+                  "label": "SEA COLONY POD",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    483,
+                    229,
+                    540,
+                    238
+                  ],
+                  "id": "material-quote",
+                  "label": "COST: 56",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    492,
+                    426,
+                    528,
+                    438
+                  ],
+                  "id": "design-stats",
+                  "label": "0-1-4",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 1,
+            "render": {
+              "cost_minerals": 56,
+              "preview_name": "SEA COLONY POD",
+              "status": "DESIGNING NEW UNIT (SLOT #5)"
+            },
+            "screen": "workshop"
+          },
+          {
+            "action": "open-chassis",
+            "design": null,
+            "draft": {
+              "ability_flags": 0,
+              "armor_id": 0,
+              "chassis_id": 3,
+              "custom_name": "",
+              "reactor_id": 1,
+              "slot": 68,
+              "weapon_id": 17
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    239,
+                    168,
+                    784,
+                    546
+                  ],
+                  "id": "picker-frame",
+                  "label": "Chassis picker",
+                  "measurement": "visible-painted-frame",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    348,
+                    263
+                  ],
+                  "column": 0,
+                  "highlighted": false,
+                  "id": "cell-0-0",
+                  "label": "INFANTRY",
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    271,
+                    176,
+                    320,
+                    183
+                  ],
+                  "id": "cell-0-0-name",
+                  "label": "INFANTRY",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-0-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    247,
+                    251,
+                    269,
+                    258
+                  ],
+                  "id": "cell-0-0-category",
+                  "label": "LAND",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-0-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    339,
+                    250,
+                    344,
+                    259
+                  ],
+                  "id": "cell-0-0-value",
+                  "label": "1",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-0-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    351,
+                    172,
+                    456,
+                    263
+                  ],
+                  "column": 1,
+                  "highlighted": false,
+                  "id": "cell-0-1",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    459,
+                    172,
+                    564,
+                    263
+                  ],
+                  "column": 2,
+                  "highlighted": false,
+                  "id": "cell-0-2",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    567,
+                    172,
+                    672,
+                    263
+                  ],
+                  "column": 3,
+                  "highlighted": true,
+                  "id": "cell-0-3",
+                  "label": "FOIL",
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    609,
+                    176,
+                    631,
+                    183
+                  ],
+                  "id": "cell-0-3-name",
+                  "label": "FOIL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-0-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    571,
+                    251,
+                    589,
+                    258
+                  ],
+                  "id": "cell-0-3-category",
+                  "label": "SEA",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-0-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    662,
+                    250,
+                    669,
+                    259
+                  ],
+                  "id": "cell-0-3-value",
+                  "label": "4",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-0-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    675,
+                    172,
+                    780,
+                    263
+                  ],
+                  "column": 4,
+                  "highlighted": false,
+                  "id": "cell-0-4",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    243,
+                    266,
+                    348,
+                    357
+                  ],
+                  "column": 0,
+                  "highlighted": false,
+                  "id": "cell-1-0",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    351,
+                    266,
+                    456,
+                    357
+                  ],
+                  "column": 1,
+                  "highlighted": false,
+                  "id": "cell-1-1",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    459,
+                    266,
+                    564,
+                    357
+                  ],
+                  "column": 2,
+                  "highlighted": false,
+                  "id": "cell-1-2",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    567,
+                    266,
+                    672,
+                    357
+                  ],
+                  "column": 3,
+                  "highlighted": false,
+                  "id": "cell-1-3",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 1,
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 2,
+            "render": {
+              "labelled_picker_cells": [
+                {
+                  "column": 0,
+                  "row": 0
+                },
+                {
+                  "column": 3,
+                  "row": 0
+                }
+              ],
+              "status": "DESIGNING NEW UNIT (SLOT #5)"
+            },
+            "screen": "chassis"
+          },
+          {
+            "action": "choose-infantry",
+            "design": null,
+            "draft": {
+              "ability_flags": 0,
+              "armor_id": 0,
+              "chassis_id": 0,
+              "custom_name": "",
+              "reactor_id": 1,
+              "slot": 68,
+              "weapon_id": 17
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    563,
+                    451
+                  ],
+                  "id": "workshop",
+                  "label": "Measured coastal Workshop draft",
+                  "measurement": "visible-element-union",
+                  "parent": null,
+                  "role": "group"
+                },
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    348,
+                    263
+                  ],
+                  "id": "chassis",
+                  "label": "Chassis",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    268,
+                    178,
+                    319,
+                    187
+                  ],
+                  "id": "chassis-heading",
+                  "label": "CHASSIS",
+                  "measurement": "glyph-pixels",
+                  "parent": "chassis",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    266,
+                    348,
+                    357
+                  ],
+                  "id": "equipment",
+                  "label": "Equipment",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    261,
+                    272,
+                    327,
+                    283
+                  ],
+                  "id": "equipment-heading",
+                  "label": "EQUIPMENT",
+                  "measurement": "glyph-pixels",
+                  "parent": "equipment",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    360,
+                    348,
+                    451
+                  ],
+                  "id": "armor",
+                  "label": "Shielding",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    263,
+                    366,
+                    322,
+                    375
+                  ],
+                  "id": "armor-heading",
+                  "label": "SHIELDING",
+                  "measurement": "glyph-pixels",
+                  "parent": "armor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    271,
+                    240,
+                    320,
+                    247
+                  ],
+                  "id": "chassis-name",
+                  "label": "INFANTRY",
+                  "measurement": "glyph-pixels",
+                  "parent": "chassis",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    264,
+                    345,
+                    330,
+                    354
+                  ],
+                  "id": "equipment-metric",
+                  "label": "EQUIPMENT 10",
+                  "measurement": "glyph-pixels",
+                  "parent": "equipment",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    279,
+                    439,
+                    312,
+                    446
+                  ],
+                  "id": "armor-metric",
+                  "label": "LEVEL 1",
+                  "measurement": "glyph-pixels",
+                  "parent": "armor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    458,
+                    209,
+                    563,
+                    221
+                  ],
+                  "id": "preview-name",
+                  "label": "COLONY POD",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    483,
+                    229,
+                    540,
+                    238
+                  ],
+                  "id": "material-quote",
+                  "label": "COST: 24",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    492,
+                    426,
+                    528,
+                    438
+                  ],
+                  "id": "design-stats",
+                  "label": "0-1-1",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 1,
+            "render": {
+              "cost_minerals": 24,
+              "preview_name": "COLONY POD",
+              "status": "DESIGNING NEW UNIT (SLOT #5)"
+            },
+            "screen": "workshop"
+          },
+          {
+            "action": "reopen-on-infantry",
+            "design": null,
+            "draft": {
+              "ability_flags": 0,
+              "armor_id": 0,
+              "chassis_id": 0,
+              "custom_name": "",
+              "reactor_id": 1,
+              "slot": 68,
+              "weapon_id": 17
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    239,
+                    168,
+                    784,
+                    546
+                  ],
+                  "id": "picker-frame",
+                  "label": "Chassis picker",
+                  "measurement": "visible-painted-frame",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    348,
+                    263
+                  ],
+                  "column": 0,
+                  "highlighted": true,
+                  "id": "cell-0-0",
+                  "label": "INFANTRY",
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    271,
+                    176,
+                    320,
+                    183
+                  ],
+                  "id": "cell-0-0-name",
+                  "label": "INFANTRY",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-0-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    247,
+                    251,
+                    269,
+                    258
+                  ],
+                  "id": "cell-0-0-category",
+                  "label": "LAND",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-0-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    339,
+                    250,
+                    344,
+                    259
+                  ],
+                  "id": "cell-0-0-value",
+                  "label": "1",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-0-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    351,
+                    172,
+                    456,
+                    263
+                  ],
+                  "column": 1,
+                  "highlighted": false,
+                  "id": "cell-0-1",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    459,
+                    172,
+                    564,
+                    263
+                  ],
+                  "column": 2,
+                  "highlighted": false,
+                  "id": "cell-0-2",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    567,
+                    172,
+                    672,
+                    263
+                  ],
+                  "column": 3,
+                  "highlighted": false,
+                  "id": "cell-0-3",
+                  "label": "FOIL",
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    609,
+                    176,
+                    631,
+                    183
+                  ],
+                  "id": "cell-0-3-name",
+                  "label": "FOIL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-0-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    571,
+                    251,
+                    589,
+                    258
+                  ],
+                  "id": "cell-0-3-category",
+                  "label": "SEA",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-0-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    662,
+                    250,
+                    669,
+                    259
+                  ],
+                  "id": "cell-0-3-value",
+                  "label": "4",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-0-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    675,
+                    172,
+                    780,
+                    263
+                  ],
+                  "column": 4,
+                  "highlighted": false,
+                  "id": "cell-0-4",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    243,
+                    266,
+                    348,
+                    357
+                  ],
+                  "column": 0,
+                  "highlighted": false,
+                  "id": "cell-1-0",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    351,
+                    266,
+                    456,
+                    357
+                  ],
+                  "column": 1,
+                  "highlighted": false,
+                  "id": "cell-1-1",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    459,
+                    266,
+                    564,
+                    357
+                  ],
+                  "column": 2,
+                  "highlighted": false,
+                  "id": "cell-1-2",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    567,
+                    266,
+                    672,
+                    357
+                  ],
+                  "column": 3,
+                  "highlighted": false,
+                  "id": "cell-1-3",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 1,
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 2,
+            "render": {
+              "labelled_picker_cells": [
+                {
+                  "column": 0,
+                  "row": 0
+                },
+                {
+                  "column": 3,
+                  "row": 0
+                }
+              ],
+              "status": "DESIGNING NEW UNIT (SLOT #5)"
+            },
+            "screen": "chassis"
+          },
+          {
+            "action": "hover-foil",
+            "design": null,
+            "draft": {
+              "ability_flags": 0,
+              "armor_id": 0,
+              "chassis_id": 0,
+              "custom_name": "",
+              "reactor_id": 1,
+              "slot": 68,
+              "weapon_id": 17
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    239,
+                    168,
+                    784,
+                    546
+                  ],
+                  "id": "picker-frame",
+                  "label": "Chassis picker",
+                  "measurement": "visible-painted-frame",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    348,
+                    263
+                  ],
+                  "column": 0,
+                  "highlighted": false,
+                  "id": "cell-0-0",
+                  "label": "INFANTRY",
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    271,
+                    176,
+                    320,
+                    183
+                  ],
+                  "id": "cell-0-0-name",
+                  "label": "INFANTRY",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-0-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    247,
+                    251,
+                    269,
+                    258
+                  ],
+                  "id": "cell-0-0-category",
+                  "label": "LAND",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-0-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    339,
+                    250,
+                    344,
+                    259
+                  ],
+                  "id": "cell-0-0-value",
+                  "label": "1",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-0-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    351,
+                    172,
+                    456,
+                    263
+                  ],
+                  "column": 1,
+                  "highlighted": false,
+                  "id": "cell-0-1",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    459,
+                    172,
+                    564,
+                    263
+                  ],
+                  "column": 2,
+                  "highlighted": false,
+                  "id": "cell-0-2",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    567,
+                    172,
+                    672,
+                    263
+                  ],
+                  "column": 3,
+                  "highlighted": true,
+                  "id": "cell-0-3",
+                  "label": "FOIL",
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    609,
+                    176,
+                    631,
+                    183
+                  ],
+                  "id": "cell-0-3-name",
+                  "label": "FOIL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-0-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    571,
+                    251,
+                    589,
+                    258
+                  ],
+                  "id": "cell-0-3-category",
+                  "label": "SEA",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-0-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    662,
+                    250,
+                    669,
+                    259
+                  ],
+                  "id": "cell-0-3-value",
+                  "label": "4",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-0-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    675,
+                    172,
+                    780,
+                    263
+                  ],
+                  "column": 4,
+                  "highlighted": false,
+                  "id": "cell-0-4",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    243,
+                    266,
+                    348,
+                    357
+                  ],
+                  "column": 0,
+                  "highlighted": false,
+                  "id": "cell-1-0",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    351,
+                    266,
+                    456,
+                    357
+                  ],
+                  "column": 1,
+                  "highlighted": false,
+                  "id": "cell-1-1",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    459,
+                    266,
+                    564,
+                    357
+                  ],
+                  "column": 2,
+                  "highlighted": false,
+                  "id": "cell-1-2",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    567,
+                    266,
+                    672,
+                    357
+                  ],
+                  "column": 3,
+                  "highlighted": false,
+                  "id": "cell-1-3",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 1,
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 2,
+            "render": {
+              "labelled_picker_cells": [
+                {
+                  "column": 0,
+                  "row": 0
+                },
+                {
+                  "column": 3,
+                  "row": 0
+                }
+              ],
+              "status": "DESIGNING NEW UNIT (SLOT #5)"
+            },
+            "screen": "chassis"
+          },
+          {
+            "action": "cancel-hover",
+            "design": null,
+            "draft": {
+              "ability_flags": 0,
+              "armor_id": 0,
+              "chassis_id": 0,
+              "custom_name": "",
+              "reactor_id": 1,
+              "slot": 68,
+              "weapon_id": 17
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    563,
+                    451
+                  ],
+                  "id": "workshop",
+                  "label": "Measured coastal Workshop draft",
+                  "measurement": "visible-element-union",
+                  "parent": null,
+                  "role": "group"
+                },
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    348,
+                    263
+                  ],
+                  "id": "chassis",
+                  "label": "Chassis",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    268,
+                    178,
+                    319,
+                    187
+                  ],
+                  "id": "chassis-heading",
+                  "label": "CHASSIS",
+                  "measurement": "glyph-pixels",
+                  "parent": "chassis",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    266,
+                    348,
+                    357
+                  ],
+                  "id": "equipment",
+                  "label": "Equipment",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    261,
+                    272,
+                    327,
+                    283
+                  ],
+                  "id": "equipment-heading",
+                  "label": "EQUIPMENT",
+                  "measurement": "glyph-pixels",
+                  "parent": "equipment",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    360,
+                    348,
+                    451
+                  ],
+                  "id": "armor",
+                  "label": "Shielding",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    263,
+                    366,
+                    322,
+                    375
+                  ],
+                  "id": "armor-heading",
+                  "label": "SHIELDING",
+                  "measurement": "glyph-pixels",
+                  "parent": "armor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    271,
+                    240,
+                    320,
+                    247
+                  ],
+                  "id": "chassis-name",
+                  "label": "INFANTRY",
+                  "measurement": "glyph-pixels",
+                  "parent": "chassis",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    264,
+                    345,
+                    330,
+                    354
+                  ],
+                  "id": "equipment-metric",
+                  "label": "EQUIPMENT 10",
+                  "measurement": "glyph-pixels",
+                  "parent": "equipment",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    279,
+                    439,
+                    312,
+                    446
+                  ],
+                  "id": "armor-metric",
+                  "label": "LEVEL 1",
+                  "measurement": "glyph-pixels",
+                  "parent": "armor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    458,
+                    209,
+                    563,
+                    221
+                  ],
+                  "id": "preview-name",
+                  "label": "COLONY POD",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    483,
+                    229,
+                    540,
+                    238
+                  ],
+                  "id": "material-quote",
+                  "label": "COST: 24",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    492,
+                    426,
+                    528,
+                    438
+                  ],
+                  "id": "design-stats",
+                  "label": "0-1-1",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 1,
+            "render": {
+              "cost_minerals": 24,
+              "preview_name": "COLONY POD",
+              "status": "DESIGNING NEW UNIT (SLOT #5)"
+            },
+            "screen": "workshop"
+          },
+          {
+            "action": "reopen-before-foil",
+            "design": null,
+            "draft": {
+              "ability_flags": 0,
+              "armor_id": 0,
+              "chassis_id": 0,
+              "custom_name": "",
+              "reactor_id": 1,
+              "slot": 68,
+              "weapon_id": 17
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    239,
+                    168,
+                    784,
+                    546
+                  ],
+                  "id": "picker-frame",
+                  "label": "Chassis picker",
+                  "measurement": "visible-painted-frame",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    348,
+                    263
+                  ],
+                  "column": 0,
+                  "highlighted": true,
+                  "id": "cell-0-0",
+                  "label": "INFANTRY",
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    271,
+                    176,
+                    320,
+                    183
+                  ],
+                  "id": "cell-0-0-name",
+                  "label": "INFANTRY",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-0-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    247,
+                    251,
+                    269,
+                    258
+                  ],
+                  "id": "cell-0-0-category",
+                  "label": "LAND",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-0-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    339,
+                    250,
+                    344,
+                    259
+                  ],
+                  "id": "cell-0-0-value",
+                  "label": "1",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-0-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    351,
+                    172,
+                    456,
+                    263
+                  ],
+                  "column": 1,
+                  "highlighted": false,
+                  "id": "cell-0-1",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    459,
+                    172,
+                    564,
+                    263
+                  ],
+                  "column": 2,
+                  "highlighted": false,
+                  "id": "cell-0-2",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    567,
+                    172,
+                    672,
+                    263
+                  ],
+                  "column": 3,
+                  "highlighted": false,
+                  "id": "cell-0-3",
+                  "label": "FOIL",
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    609,
+                    176,
+                    631,
+                    183
+                  ],
+                  "id": "cell-0-3-name",
+                  "label": "FOIL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-0-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    571,
+                    251,
+                    589,
+                    258
+                  ],
+                  "id": "cell-0-3-category",
+                  "label": "SEA",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-0-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    662,
+                    250,
+                    669,
+                    259
+                  ],
+                  "id": "cell-0-3-value",
+                  "label": "4",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-0-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    675,
+                    172,
+                    780,
+                    263
+                  ],
+                  "column": 4,
+                  "highlighted": false,
+                  "id": "cell-0-4",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    243,
+                    266,
+                    348,
+                    357
+                  ],
+                  "column": 0,
+                  "highlighted": false,
+                  "id": "cell-1-0",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    351,
+                    266,
+                    456,
+                    357
+                  ],
+                  "column": 1,
+                  "highlighted": false,
+                  "id": "cell-1-1",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    459,
+                    266,
+                    564,
+                    357
+                  ],
+                  "column": 2,
+                  "highlighted": false,
+                  "id": "cell-1-2",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    567,
+                    266,
+                    672,
+                    357
+                  ],
+                  "column": 3,
+                  "highlighted": false,
+                  "id": "cell-1-3",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 1,
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 2,
+            "render": {
+              "labelled_picker_cells": [
+                {
+                  "column": 0,
+                  "row": 0
+                },
+                {
+                  "column": 3,
+                  "row": 0
+                }
+              ],
+              "status": "DESIGNING NEW UNIT (SLOT #5)"
+            },
+            "screen": "chassis"
+          },
+          {
+            "action": "choose-foil",
+            "design": null,
+            "draft": {
+              "ability_flags": 0,
+              "armor_id": 0,
+              "chassis_id": 3,
+              "custom_name": "",
+              "reactor_id": 1,
+              "slot": 68,
+              "weapon_id": 17
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    581,
+                    451
+                  ],
+                  "id": "workshop",
+                  "label": "Measured coastal Workshop draft",
+                  "measurement": "visible-element-union",
+                  "parent": null,
+                  "role": "group"
+                },
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    348,
+                    263
+                  ],
+                  "id": "chassis",
+                  "label": "Chassis",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    268,
+                    178,
+                    319,
+                    187
+                  ],
+                  "id": "chassis-heading",
+                  "label": "CHASSIS",
+                  "measurement": "glyph-pixels",
+                  "parent": "chassis",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    266,
+                    348,
+                    357
+                  ],
+                  "id": "equipment",
+                  "label": "Equipment",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    261,
+                    272,
+                    327,
+                    283
+                  ],
+                  "id": "equipment-heading",
+                  "label": "EQUIPMENT",
+                  "measurement": "glyph-pixels",
+                  "parent": "equipment",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    360,
+                    348,
+                    451
+                  ],
+                  "id": "armor",
+                  "label": "Shielding",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    263,
+                    366,
+                    322,
+                    375
+                  ],
+                  "id": "armor-heading",
+                  "label": "SHIELDING",
+                  "measurement": "glyph-pixels",
+                  "parent": "armor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    285,
+                    240,
+                    307,
+                    247
+                  ],
+                  "id": "chassis-name",
+                  "label": "FOIL",
+                  "measurement": "glyph-pixels",
+                  "parent": "chassis",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    264,
+                    345,
+                    330,
+                    354
+                  ],
+                  "id": "equipment-metric",
+                  "label": "EQUIPMENT 10",
+                  "measurement": "glyph-pixels",
+                  "parent": "equipment",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    279,
+                    439,
+                    312,
+                    446
+                  ],
+                  "id": "armor-metric",
+                  "label": "LEVEL 1",
+                  "measurement": "glyph-pixels",
+                  "parent": "armor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    439,
+                    209,
+                    581,
+                    221
+                  ],
+                  "id": "preview-name",
+                  "label": "SEA COLONY POD",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    483,
+                    229,
+                    540,
+                    238
+                  ],
+                  "id": "material-quote",
+                  "label": "COST: 56",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    492,
+                    426,
+                    528,
+                    438
+                  ],
+                  "id": "design-stats",
+                  "label": "0-1-4",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 1,
+            "render": {
+              "cost_minerals": 56,
+              "preview_name": "SEA COLONY POD",
+              "status": "DESIGNING NEW UNIT (SLOT #5)"
+            },
+            "screen": "workshop"
+          },
+          {
+            "action": "reopen-on-foil",
+            "design": null,
+            "draft": {
+              "ability_flags": 0,
+              "armor_id": 0,
+              "chassis_id": 3,
+              "custom_name": "",
+              "reactor_id": 1,
+              "slot": 68,
+              "weapon_id": 17
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    239,
+                    168,
+                    784,
+                    546
+                  ],
+                  "id": "picker-frame",
+                  "label": "Chassis picker",
+                  "measurement": "visible-painted-frame",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    348,
+                    263
+                  ],
+                  "column": 0,
+                  "highlighted": false,
+                  "id": "cell-0-0",
+                  "label": "INFANTRY",
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    271,
+                    176,
+                    320,
+                    183
+                  ],
+                  "id": "cell-0-0-name",
+                  "label": "INFANTRY",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-0-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    247,
+                    251,
+                    269,
+                    258
+                  ],
+                  "id": "cell-0-0-category",
+                  "label": "LAND",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-0-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    339,
+                    250,
+                    344,
+                    259
+                  ],
+                  "id": "cell-0-0-value",
+                  "label": "1",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-0-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    351,
+                    172,
+                    456,
+                    263
+                  ],
+                  "column": 1,
+                  "highlighted": false,
+                  "id": "cell-0-1",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    459,
+                    172,
+                    564,
+                    263
+                  ],
+                  "column": 2,
+                  "highlighted": false,
+                  "id": "cell-0-2",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    567,
+                    172,
+                    672,
+                    263
+                  ],
+                  "column": 3,
+                  "highlighted": true,
+                  "id": "cell-0-3",
+                  "label": "FOIL",
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    609,
+                    176,
+                    631,
+                    183
+                  ],
+                  "id": "cell-0-3-name",
+                  "label": "FOIL",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-0-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    571,
+                    251,
+                    589,
+                    258
+                  ],
+                  "id": "cell-0-3-category",
+                  "label": "SEA",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-0-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    662,
+                    250,
+                    669,
+                    259
+                  ],
+                  "id": "cell-0-3-value",
+                  "label": "4",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-0-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    675,
+                    172,
+                    780,
+                    263
+                  ],
+                  "column": 4,
+                  "highlighted": false,
+                  "id": "cell-0-4",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    243,
+                    266,
+                    348,
+                    357
+                  ],
+                  "column": 0,
+                  "highlighted": false,
+                  "id": "cell-1-0",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    351,
+                    266,
+                    456,
+                    357
+                  ],
+                  "column": 1,
+                  "highlighted": false,
+                  "id": "cell-1-1",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    459,
+                    266,
+                    564,
+                    357
+                  ],
+                  "column": 2,
+                  "highlighted": false,
+                  "id": "cell-1-2",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    567,
+                    266,
+                    672,
+                    357
+                  ],
+                  "column": 3,
+                  "highlighted": false,
+                  "id": "cell-1-3",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 1,
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 2,
+            "render": {
+              "labelled_picker_cells": [
+                {
+                  "column": 0,
+                  "row": 0
+                },
+                {
+                  "column": 3,
+                  "row": 0
+                }
+              ],
+              "status": "DESIGNING NEW UNIT (SLOT #5)"
+            },
+            "screen": "chassis"
+          },
+          {
+            "action": "click-unlabelled",
+            "design": null,
+            "draft": {
+              "ability_flags": 0,
+              "armor_id": 0,
+              "chassis_id": 3,
+              "custom_name": "",
+              "reactor_id": 1,
+              "slot": 68,
+              "weapon_id": 17
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    581,
+                    451
+                  ],
+                  "id": "workshop",
+                  "label": "Measured coastal Workshop draft",
+                  "measurement": "visible-element-union",
+                  "parent": null,
+                  "role": "group"
+                },
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    348,
+                    263
+                  ],
+                  "id": "chassis",
+                  "label": "Chassis",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    268,
+                    178,
+                    319,
+                    187
+                  ],
+                  "id": "chassis-heading",
+                  "label": "CHASSIS",
+                  "measurement": "glyph-pixels",
+                  "parent": "chassis",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    266,
+                    348,
+                    357
+                  ],
+                  "id": "equipment",
+                  "label": "Equipment",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    261,
+                    272,
+                    327,
+                    283
+                  ],
+                  "id": "equipment-heading",
+                  "label": "EQUIPMENT",
+                  "measurement": "glyph-pixels",
+                  "parent": "equipment",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    360,
+                    348,
+                    451
+                  ],
+                  "id": "armor",
+                  "label": "Shielding",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    263,
+                    366,
+                    322,
+                    375
+                  ],
+                  "id": "armor-heading",
+                  "label": "SHIELDING",
+                  "measurement": "glyph-pixels",
+                  "parent": "armor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    285,
+                    240,
+                    307,
+                    247
+                  ],
+                  "id": "chassis-name",
+                  "label": "FOIL",
+                  "measurement": "glyph-pixels",
+                  "parent": "chassis",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    264,
+                    345,
+                    330,
+                    354
+                  ],
+                  "id": "equipment-metric",
+                  "label": "EQUIPMENT 10",
+                  "measurement": "glyph-pixels",
+                  "parent": "equipment",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    279,
+                    439,
+                    312,
+                    446
+                  ],
+                  "id": "armor-metric",
+                  "label": "LEVEL 1",
+                  "measurement": "glyph-pixels",
+                  "parent": "armor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    439,
+                    209,
+                    581,
+                    221
+                  ],
+                  "id": "preview-name",
+                  "label": "SEA COLONY POD",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    483,
+                    229,
+                    540,
+                    238
+                  ],
+                  "id": "material-quote",
+                  "label": "COST: 56",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    492,
+                    426,
+                    528,
+                    438
+                  ],
+                  "id": "design-stats",
+                  "label": "0-1-4",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 1,
+            "render": {
+              "cost_minerals": 56,
+              "preview_name": "SEA COLONY POD",
+              "status": "DESIGNING NEW UNIT (SLOT #5)"
+            },
+            "screen": "workshop"
+          },
+          {
+            "action": "open-weapon",
+            "design": null,
+            "draft": {
+              "ability_flags": 0,
+              "armor_id": 0,
+              "chassis_id": 3,
+              "custom_name": "",
+              "reactor_id": 1,
+              "slot": 68,
+              "weapon_id": 17
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    239,
+                    168,
+                    784,
+                    546
+                  ],
+                  "id": "picker-frame",
+                  "label": "Weapon picker",
+                  "measurement": "visible-painted-frame",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    348,
+                    263
+                  ],
+                  "column": 0,
+                  "highlighted": false,
+                  "id": "cell-0-0",
+                  "label": "HAND WEAPONS",
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    255,
+                    176,
+                    336,
+                    183
+                  ],
+                  "id": "cell-0-0-name",
+                  "label": "HAND WEAPONS",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-0-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    351,
+                    172,
+                    456,
+                    263
+                  ],
+                  "column": 1,
+                  "highlighted": false,
+                  "id": "cell-0-1",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    459,
+                    172,
+                    564,
+                    263
+                  ],
+                  "column": 2,
+                  "highlighted": false,
+                  "id": "cell-0-2",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    567,
+                    172,
+                    672,
+                    263
+                  ],
+                  "column": 3,
+                  "highlighted": false,
+                  "id": "cell-0-3",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    675,
+                    172,
+                    780,
+                    263
+                  ],
+                  "column": 4,
+                  "highlighted": false,
+                  "id": "cell-0-4",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    243,
+                    266,
+                    348,
+                    357
+                  ],
+                  "column": 0,
+                  "highlighted": false,
+                  "id": "cell-1-0",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    351,
+                    266,
+                    456,
+                    357
+                  ],
+                  "column": 1,
+                  "highlighted": false,
+                  "id": "cell-1-1",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    459,
+                    266,
+                    564,
+                    357
+                  ],
+                  "column": 2,
+                  "highlighted": false,
+                  "id": "cell-1-2",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    567,
+                    266,
+                    672,
+                    357
+                  ],
+                  "column": 3,
+                  "highlighted": false,
+                  "id": "cell-1-3",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    675,
+                    266,
+                    780,
+                    357
+                  ],
+                  "column": 4,
+                  "highlighted": false,
+                  "id": "cell-1-4",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    243,
+                    360,
+                    348,
+                    451
+                  ],
+                  "column": 0,
+                  "highlighted": false,
+                  "id": "cell-2-0",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 2,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    351,
+                    360,
+                    456,
+                    451
+                  ],
+                  "column": 1,
+                  "highlighted": false,
+                  "id": "cell-2-1",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 2,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    459,
+                    360,
+                    564,
+                    451
+                  ],
+                  "column": 2,
+                  "highlighted": false,
+                  "id": "cell-2-2",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 2,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    567,
+                    360,
+                    672,
+                    451
+                  ],
+                  "column": 3,
+                  "highlighted": false,
+                  "id": "cell-2-3",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 2,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    675,
+                    360,
+                    780,
+                    451
+                  ],
+                  "column": 4,
+                  "highlighted": false,
+                  "id": "cell-2-4",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 2,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    243,
+                    454,
+                    348,
+                    545
+                  ],
+                  "column": 0,
+                  "highlighted": false,
+                  "id": "cell-3-0",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 3,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    351,
+                    454,
+                    456,
+                    544
+                  ],
+                  "column": 1,
+                  "highlighted": false,
+                  "id": "cell-3-1",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 3,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    459,
+                    454,
+                    564,
+                    544
+                  ],
+                  "column": 2,
+                  "highlighted": true,
+                  "id": "cell-3-2",
+                  "label": "COLONY MODULE",
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 3,
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    467,
+                    458,
+                    557,
+                    465
+                  ],
+                  "id": "cell-3-2-name",
+                  "label": "COLONY MODULE",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-3-2",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    567,
+                    454,
+                    672,
+                    544
+                  ],
+                  "column": 3,
+                  "highlighted": false,
+                  "id": "cell-3-3",
+                  "label": "TERRAFORMING UNIT",
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 3,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    577,
+                    458,
+                    659,
+                    476
+                  ],
+                  "id": "cell-3-3-name",
+                  "label": "TERRAFORMING UNIT",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-3-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    675,
+                    454,
+                    780,
+                    545
+                  ],
+                  "column": 4,
+                  "highlighted": false,
+                  "id": "cell-3-4",
+                  "label": "TROOP TRANSPORT",
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 3,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    696,
+                    458,
+                    760,
+                    476
+                  ],
+                  "id": "cell-3-4-name",
+                  "label": "TROOP TRANSPORT",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-3-4",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 2,
+            "render": {
+              "labelled_picker_cells": [
+                {
+                  "column": 0,
+                  "row": 0
+                },
+                {
+                  "column": 2,
+                  "row": 3
+                },
+                {
+                  "column": 3,
+                  "row": 3
+                },
+                {
+                  "column": 4,
+                  "row": 3
+                }
+              ],
+              "status": "DESIGNING NEW UNIT (SLOT #5)"
+            },
+            "screen": "weapon"
+          },
+          {
+            "action": "choose-transport",
+            "design": null,
+            "draft": {
+              "ability_flags": 0,
+              "armor_id": 0,
+              "chassis_id": 3,
+              "custom_name": "",
+              "reactor_id": 1,
+              "slot": 68,
+              "weapon_id": 19
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    561,
+                    463
+                  ],
+                  "id": "workshop",
+                  "label": "Measured coastal Workshop draft",
+                  "measurement": "visible-element-union",
+                  "parent": null,
+                  "role": "group"
+                },
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    348,
+                    263
+                  ],
+                  "id": "chassis",
+                  "label": "Chassis",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    268,
+                    178,
+                    319,
+                    187
+                  ],
+                  "id": "chassis-heading",
+                  "label": "CHASSIS",
+                  "measurement": "glyph-pixels",
+                  "parent": "chassis",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    266,
+                    348,
+                    357
+                  ],
+                  "id": "equipment",
+                  "label": "Equipment",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    261,
+                    272,
+                    327,
+                    283
+                  ],
+                  "id": "equipment-heading",
+                  "label": "EQUIPMENT",
+                  "measurement": "glyph-pixels",
+                  "parent": "equipment",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    360,
+                    348,
+                    451
+                  ],
+                  "id": "armor",
+                  "label": "Shielding",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    263,
+                    366,
+                    322,
+                    375
+                  ],
+                  "id": "armor-heading",
+                  "label": "SHIELDING",
+                  "measurement": "glyph-pixels",
+                  "parent": "armor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    285,
+                    240,
+                    307,
+                    247
+                  ],
+                  "id": "chassis-name",
+                  "label": "FOIL",
+                  "measurement": "glyph-pixels",
+                  "parent": "chassis",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    267,
+                    345,
+                    327,
+                    354
+                  ],
+                  "id": "equipment-metric",
+                  "label": "EQUIPMENT 4",
+                  "measurement": "glyph-pixels",
+                  "parent": "equipment",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    279,
+                    439,
+                    312,
+                    446
+                  ],
+                  "id": "armor-metric",
+                  "label": "LEVEL 1",
+                  "measurement": "glyph-pixels",
+                  "parent": "armor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    460,
+                    209,
+                    561,
+                    221
+                  ],
+                  "id": "preview-name",
+                  "label": "TRANSPORT",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    483,
+                    229,
+                    540,
+                    238
+                  ],
+                  "id": "material-quote",
+                  "label": "COST: 24",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    492,
+                    426,
+                    527,
+                    438
+                  ],
+                  "id": "design-stats",
+                  "label": "0-1-3",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    487,
+                    452,
+                    534,
+                    463
+                  ],
+                  "id": "cargo",
+                  "label": "CARGO: 2",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 1,
+            "render": {
+              "cost_minerals": 24,
+              "preview_name": "TRANSPORT",
+              "status": "DESIGNING NEW UNIT (SLOT #5)"
+            },
+            "screen": "workshop"
+          },
+          {
+            "action": "open-armor",
+            "design": null,
+            "draft": {
+              "ability_flags": 0,
+              "armor_id": 0,
+              "chassis_id": 3,
+              "custom_name": "",
+              "reactor_id": 1,
+              "slot": 68,
+              "weapon_id": 19
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    239,
+                    168,
+                    784,
+                    546
+                  ],
+                  "id": "picker-frame",
+                  "label": "Armor picker",
+                  "measurement": "visible-painted-frame",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    348,
+                    263
+                  ],
+                  "column": 0,
+                  "highlighted": true,
+                  "id": "cell-0-0",
+                  "label": "NO ARMOR",
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    269,
+                    176,
+                    323,
+                    183
+                  ],
+                  "id": "cell-0-0-name",
+                  "label": "NO ARMOR",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-0-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    247,
+                    251,
+                    291,
+                    260
+                  ],
+                  "id": "cell-0-0-category",
+                  "label": "SHIELDING",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-0-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    339,
+                    250,
+                    344,
+                    259
+                  ],
+                  "id": "cell-0-0-value",
+                  "label": "1",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-0-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    351,
+                    172,
+                    456,
+                    263
+                  ],
+                  "column": 1,
+                  "highlighted": false,
+                  "id": "cell-0-1",
+                  "label": "SYNTHMETAL ARMOR",
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    369,
+                    176,
+                    439,
+                    194
+                  ],
+                  "id": "cell-0-1-name",
+                  "label": "SYNTHMETAL ARMOR",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-0-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    355,
+                    251,
+                    399,
+                    260
+                  ],
+                  "id": "cell-0-1-category",
+                  "label": "SHIELDING",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-0-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    446,
+                    250,
+                    453,
+                    259
+                  ],
+                  "id": "cell-0-1-value",
+                  "label": "2",
+                  "measurement": "glyph-pixels",
+                  "parent": "cell-0-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    459,
+                    172,
+                    564,
+                    263
+                  ],
+                  "column": 2,
+                  "highlighted": false,
+                  "id": "cell-0-2",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    567,
+                    172,
+                    672,
+                    263
+                  ],
+                  "column": 3,
+                  "highlighted": false,
+                  "id": "cell-0-3",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    675,
+                    172,
+                    780,
+                    263
+                  ],
+                  "column": 4,
+                  "highlighted": false,
+                  "id": "cell-0-4",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    243,
+                    266,
+                    348,
+                    357
+                  ],
+                  "column": 0,
+                  "highlighted": false,
+                  "id": "cell-1-0",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    351,
+                    266,
+                    456,
+                    357
+                  ],
+                  "column": 1,
+                  "highlighted": false,
+                  "id": "cell-1-1",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    459,
+                    266,
+                    564,
+                    357
+                  ],
+                  "column": 2,
+                  "highlighted": false,
+                  "id": "cell-1-2",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    567,
+                    266,
+                    672,
+                    357
+                  ],
+                  "column": 3,
+                  "highlighted": false,
+                  "id": "cell-1-3",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    675,
+                    266,
+                    780,
+                    357
+                  ],
+                  "column": 4,
+                  "highlighted": false,
+                  "id": "cell-1-4",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    243,
+                    360,
+                    348,
+                    451
+                  ],
+                  "column": 0,
+                  "highlighted": false,
+                  "id": "cell-2-0",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 2,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    351,
+                    360,
+                    456,
+                    451
+                  ],
+                  "column": 1,
+                  "highlighted": false,
+                  "id": "cell-2-1",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 2,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    459,
+                    360,
+                    564,
+                    451
+                  ],
+                  "column": 2,
+                  "highlighted": false,
+                  "id": "cell-2-2",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 2,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    567,
+                    360,
+                    672,
+                    451
+                  ],
+                  "column": 3,
+                  "highlighted": false,
+                  "id": "cell-2-3",
+                  "label": null,
+                  "measurement": "visible-painted-frame",
+                  "parent": "picker-frame",
+                  "role": "option",
+                  "row": 2,
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 2,
+            "render": {
+              "labelled_picker_cells": [
+                {
+                  "column": 0,
+                  "row": 0
+                },
+                {
+                  "column": 1,
+                  "row": 0
+                }
+              ],
+              "status": "DESIGNING NEW UNIT (SLOT #5)"
+            },
+            "screen": "armor"
+          },
+          {
+            "action": "choose-synthmetal",
+            "design": null,
+            "draft": {
+              "ability_flags": 0,
+              "armor_id": 1,
+              "chassis_id": 3,
+              "custom_name": "",
+              "reactor_id": 1,
+              "slot": 68,
+              "weapon_id": 19
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    561,
+                    463
+                  ],
+                  "id": "workshop",
+                  "label": "Measured coastal Workshop draft",
+                  "measurement": "visible-element-union",
+                  "parent": null,
+                  "role": "group"
+                },
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    348,
+                    263
+                  ],
+                  "id": "chassis",
+                  "label": "Chassis",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    268,
+                    178,
+                    319,
+                    187
+                  ],
+                  "id": "chassis-heading",
+                  "label": "CHASSIS",
+                  "measurement": "glyph-pixels",
+                  "parent": "chassis",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    266,
+                    348,
+                    357
+                  ],
+                  "id": "equipment",
+                  "label": "Equipment",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    261,
+                    272,
+                    327,
+                    283
+                  ],
+                  "id": "equipment-heading",
+                  "label": "EQUIPMENT",
+                  "measurement": "glyph-pixels",
+                  "parent": "equipment",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    360,
+                    348,
+                    451
+                  ],
+                  "id": "armor",
+                  "label": "Shielding",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    263,
+                    366,
+                    322,
+                    375
+                  ],
+                  "id": "armor-heading",
+                  "label": "SHIELDING",
+                  "measurement": "glyph-pixels",
+                  "parent": "armor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    285,
+                    240,
+                    307,
+                    247
+                  ],
+                  "id": "chassis-name",
+                  "label": "FOIL",
+                  "measurement": "glyph-pixels",
+                  "parent": "chassis",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    267,
+                    345,
+                    327,
+                    354
+                  ],
+                  "id": "equipment-metric",
+                  "label": "EQUIPMENT 4",
+                  "measurement": "glyph-pixels",
+                  "parent": "equipment",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    279,
+                    439,
+                    312,
+                    446
+                  ],
+                  "id": "armor-metric",
+                  "label": "LEVEL 2",
+                  "measurement": "glyph-pixels",
+                  "parent": "armor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    460,
+                    209,
+                    561,
+                    221
+                  ],
+                  "id": "preview-name",
+                  "label": "TRANSPORT",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    483,
+                    229,
+                    540,
+                    238
+                  ],
+                  "id": "material-quote",
+                  "label": "COST: 32",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    492,
+                    426,
+                    527,
+                    438
+                  ],
+                  "id": "design-stats",
+                  "label": "0-2-3",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    487,
+                    452,
+                    534,
+                    463
+                  ],
+                  "id": "cargo",
+                  "label": "CARGO: 2",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 1,
+            "render": {
+              "cost_minerals": 32,
+              "preview_name": "TRANSPORT",
+              "status": "DESIGNING NEW UNIT (SLOT #5)"
+            },
+            "screen": "workshop"
+          },
+          {
+            "action": "apply-design",
+            "design": {
+              "ability_flags": 0,
+              "armor_id": 1,
+              "chassis_id": 3,
+              "name": "Transport",
+              "obsolete_for_player": false,
+              "prototyped": true,
+              "reactor_id": 1,
+              "slot": 68,
+              "stored_cost": 4,
+              "weapon_id": 19
+            },
+            "draft": {
+              "ability_flags": 0,
+              "armor_id": 1,
+              "chassis_id": 3,
+              "custom_name": "",
+              "reactor_id": 1,
+              "slot": 68,
+              "weapon_id": 19
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    561,
+                    463
+                  ],
+                  "id": "workshop",
+                  "label": "Measured coastal Workshop draft",
+                  "measurement": "visible-element-union",
+                  "parent": null,
+                  "role": "group"
+                },
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    348,
+                    263
+                  ],
+                  "id": "chassis",
+                  "label": "Chassis",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    268,
+                    178,
+                    319,
+                    187
+                  ],
+                  "id": "chassis-heading",
+                  "label": "CHASSIS",
+                  "measurement": "glyph-pixels",
+                  "parent": "chassis",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    266,
+                    348,
+                    357
+                  ],
+                  "id": "equipment",
+                  "label": "Equipment",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    261,
+                    272,
+                    327,
+                    283
+                  ],
+                  "id": "equipment-heading",
+                  "label": "EQUIPMENT",
+                  "measurement": "glyph-pixels",
+                  "parent": "equipment",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    360,
+                    348,
+                    451
+                  ],
+                  "id": "armor",
+                  "label": "Shielding",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    263,
+                    366,
+                    322,
+                    375
+                  ],
+                  "id": "armor-heading",
+                  "label": "SHIELDING",
+                  "measurement": "glyph-pixels",
+                  "parent": "armor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    285,
+                    240,
+                    307,
+                    247
+                  ],
+                  "id": "chassis-name",
+                  "label": "FOIL",
+                  "measurement": "glyph-pixels",
+                  "parent": "chassis",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    267,
+                    345,
+                    327,
+                    354
+                  ],
+                  "id": "equipment-metric",
+                  "label": "EQUIPMENT 4",
+                  "measurement": "glyph-pixels",
+                  "parent": "equipment",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    279,
+                    439,
+                    312,
+                    446
+                  ],
+                  "id": "armor-metric",
+                  "label": "LEVEL 2",
+                  "measurement": "glyph-pixels",
+                  "parent": "armor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    460,
+                    209,
+                    561,
+                    221
+                  ],
+                  "id": "preview-name",
+                  "label": "TRANSPORT",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    483,
+                    229,
+                    540,
+                    238
+                  ],
+                  "id": "material-quote",
+                  "label": "COST: 32",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    492,
+                    426,
+                    527,
+                    438
+                  ],
+                  "id": "design-stats",
+                  "label": "0-2-3",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    487,
+                    452,
+                    534,
+                    463
+                  ],
+                  "id": "cargo",
+                  "label": "CARGO: 2",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 1,
+            "render": {
+              "cost_minerals": 32,
+              "preview_name": "TRANSPORT",
+              "status": "EXAMINING PREVIOUS DESIGN"
+            },
+            "screen": "workshop"
+          },
+          {
+            "action": "leave",
+            "design": {
+              "ability_flags": 0,
+              "armor_id": 1,
+              "chassis_id": 3,
+              "name": "Transport",
+              "obsolete_for_player": false,
+              "prototyped": true,
+              "reactor_id": 1,
+              "slot": 68,
+              "stored_cost": 4,
+              "weapon_id": 19
+            },
+            "draft": null,
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 0,
+            "render": null,
+            "screen": "map"
+          },
+          {
+            "action": "reopen-workshop",
+            "design": {
+              "ability_flags": 0,
+              "armor_id": 1,
+              "chassis_id": 3,
+              "name": "Transport",
+              "obsolete_for_player": false,
+              "prototyped": true,
+              "reactor_id": 1,
+              "slot": 68,
+              "stored_cost": 4,
+              "weapon_id": 19
+            },
+            "draft": {
+              "ability_flags": 0,
+              "armor_id": 0,
+              "chassis_id": 3,
+              "custom_name": "",
+              "reactor_id": 1,
+              "slot": 69,
+              "weapon_id": 17
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    581,
+                    451
+                  ],
+                  "id": "workshop",
+                  "label": "Measured coastal Workshop draft",
+                  "measurement": "visible-element-union",
+                  "parent": null,
+                  "role": "group"
+                },
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    348,
+                    263
+                  ],
+                  "id": "chassis",
+                  "label": "Chassis",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    268,
+                    178,
+                    319,
+                    187
+                  ],
+                  "id": "chassis-heading",
+                  "label": "CHASSIS",
+                  "measurement": "glyph-pixels",
+                  "parent": "chassis",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    266,
+                    348,
+                    357
+                  ],
+                  "id": "equipment",
+                  "label": "Equipment",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    261,
+                    272,
+                    327,
+                    283
+                  ],
+                  "id": "equipment-heading",
+                  "label": "EQUIPMENT",
+                  "measurement": "glyph-pixels",
+                  "parent": "equipment",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    360,
+                    348,
+                    451
+                  ],
+                  "id": "armor",
+                  "label": "Shielding",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    263,
+                    366,
+                    322,
+                    375
+                  ],
+                  "id": "armor-heading",
+                  "label": "SHIELDING",
+                  "measurement": "glyph-pixels",
+                  "parent": "armor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    285,
+                    240,
+                    307,
+                    247
+                  ],
+                  "id": "chassis-name",
+                  "label": "FOIL",
+                  "measurement": "glyph-pixels",
+                  "parent": "chassis",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    264,
+                    345,
+                    330,
+                    354
+                  ],
+                  "id": "equipment-metric",
+                  "label": "EQUIPMENT 10",
+                  "measurement": "glyph-pixels",
+                  "parent": "equipment",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    279,
+                    439,
+                    312,
+                    446
+                  ],
+                  "id": "armor-metric",
+                  "label": "LEVEL 1",
+                  "measurement": "glyph-pixels",
+                  "parent": "armor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    439,
+                    209,
+                    581,
+                    221
+                  ],
+                  "id": "preview-name",
+                  "label": "SEA COLONY POD",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    483,
+                    229,
+                    540,
+                    238
+                  ],
+                  "id": "material-quote",
+                  "label": "COST: 56",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    492,
+                    426,
+                    528,
+                    438
+                  ],
+                  "id": "design-stats",
+                  "label": "0-1-4",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 1,
+            "render": {
+              "cost_minerals": 56,
+              "preview_name": "SEA COLONY POD",
+              "status": "DESIGNING NEW UNIT (SLOT #6)"
+            },
+            "screen": "workshop"
+          },
+          {
+            "action": "reselect-design",
+            "design": {
+              "ability_flags": 0,
+              "armor_id": 1,
+              "chassis_id": 3,
+              "name": "Transport",
+              "obsolete_for_player": false,
+              "prototyped": true,
+              "reactor_id": 1,
+              "slot": 68,
+              "stored_cost": 4,
+              "weapon_id": 19
+            },
+            "draft": {
+              "ability_flags": 0,
+              "armor_id": 1,
+              "chassis_id": 3,
+              "custom_name": "",
+              "reactor_id": 1,
+              "slot": 68,
+              "weapon_id": 19
+            },
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    561,
+                    463
+                  ],
+                  "id": "workshop",
+                  "label": "Measured coastal Workshop draft",
+                  "measurement": "visible-element-union",
+                  "parent": null,
+                  "role": "group"
+                },
+                {
+                  "bounds": [
+                    243,
+                    172,
+                    348,
+                    263
+                  ],
+                  "id": "chassis",
+                  "label": "Chassis",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    268,
+                    178,
+                    319,
+                    187
+                  ],
+                  "id": "chassis-heading",
+                  "label": "CHASSIS",
+                  "measurement": "glyph-pixels",
+                  "parent": "chassis",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    266,
+                    348,
+                    357
+                  ],
+                  "id": "equipment",
+                  "label": "Equipment",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    261,
+                    272,
+                    327,
+                    283
+                  ],
+                  "id": "equipment-heading",
+                  "label": "EQUIPMENT",
+                  "measurement": "glyph-pixels",
+                  "parent": "equipment",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    360,
+                    348,
+                    451
+                  ],
+                  "id": "armor",
+                  "label": "Shielding",
+                  "measurement": "painted-frame",
+                  "parent": "workshop",
+                  "role": "card"
+                },
+                {
+                  "bounds": [
+                    263,
+                    366,
+                    322,
+                    375
+                  ],
+                  "id": "armor-heading",
+                  "label": "SHIELDING",
+                  "measurement": "glyph-pixels",
+                  "parent": "armor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    285,
+                    240,
+                    307,
+                    247
+                  ],
+                  "id": "chassis-name",
+                  "label": "FOIL",
+                  "measurement": "glyph-pixels",
+                  "parent": "chassis",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    267,
+                    345,
+                    327,
+                    354
+                  ],
+                  "id": "equipment-metric",
+                  "label": "EQUIPMENT 4",
+                  "measurement": "glyph-pixels",
+                  "parent": "equipment",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    279,
+                    439,
+                    312,
+                    446
+                  ],
+                  "id": "armor-metric",
+                  "label": "LEVEL 2",
+                  "measurement": "glyph-pixels",
+                  "parent": "armor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    460,
+                    209,
+                    561,
+                    221
+                  ],
+                  "id": "preview-name",
+                  "label": "TRANSPORT",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    483,
+                    229,
+                    540,
+                    238
+                  ],
+                  "id": "material-quote",
+                  "label": "COST: 32",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    492,
+                    426,
+                    527,
+                    438
+                  ],
+                  "id": "design-stats",
+                  "label": "0-2-3",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    487,
+                    452,
+                    534,
+                    463
+                  ],
+                  "id": "cargo",
+                  "label": "CARGO: 2",
+                  "measurement": "glyph-pixels",
+                  "parent": "workshop",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 1,
+            "render": {
+              "cost_minerals": 32,
+              "preview_name": "TRANSPORT",
+              "status": "EXAMINING PREVIOUS DESIGN"
+            },
+            "screen": "workshop"
+          },
+          {
+            "action": "close",
+            "design": {
+              "ability_flags": 0,
+              "armor_id": 1,
+              "chassis_id": 3,
+              "name": "Transport",
+              "obsolete_for_player": false,
+              "prototyped": true,
+              "reactor_id": 1,
+              "slot": 68,
+              "stored_cost": 4,
+              "weapon_id": 19
+            },
+            "draft": null,
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "modal_state": 0,
+            "render": null,
+            "screen": "map"
+          }
+        ],
+        "world": {
+          "bases": [
+            {
+              "doctor_codes": [],
+              "owner": 1,
+              "population": 1,
+              "project_id": 1,
+              "raw_minerals": 9,
+              "raw_nutrients": 1,
+              "runtime_id": 0,
+              "specialists": 0,
+              "worked_mask": 3,
+              "workers": 1,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 2,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 1,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 3,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 2,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 4,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 3,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 5,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 4,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 6,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 5,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 7,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 6,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 14,
+              "y": 60
+            }
+          ],
+          "map": {
+            "height": 80,
+            "width": 40
+          },
+          "players": [
+            {
+              "alive": true,
+              "faction_filename": "GAIANS",
+              "id": 1,
+              "identity": {
+                "adjective": "Gaian",
+                "formal_name": "Gaia's Stepdaughters",
+                "leader_description": "beautiful",
+                "leader_name": "Deirdre",
+                "leader_title": "Lady",
+                "noun": "Gaians"
+              },
+              "is_human": true,
+              "owned_tech_ids": [
+                1,
+                6,
+                36
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "HIVE",
+              "id": 2,
+              "identity": {
+                "adjective": "Hive",
+                "formal_name": "Human Hive",
+                "leader_description": "ruthless",
+                "leader_name": "Yang",
+                "leader_title": "Chairman",
+                "noun": "Hive"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                43
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "UNIV",
+              "id": 3,
+              "identity": {
+                "adjective": "University",
+                "formal_name": "University of Planet",
+                "leader_description": "brilliant",
+                "leader_name": "Zakharov",
+                "leader_title": "Provost",
+                "noun": "University"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                2
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "MORGAN",
+              "id": 4,
+              "identity": {
+                "adjective": "Morganic",
+                "formal_name": "Morgan Industries",
+                "leader_description": "shrewd",
+                "leader_name": "Morgan",
+                "leader_title": "CEO",
+                "noun": "Morganites"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                1
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "SPARTANS",
+              "id": 5,
+              "identity": {
+                "adjective": "Spartan",
+                "formal_name": "Spartan Federation",
+                "leader_description": "vigilant",
+                "leader_name": "Santiago",
+                "leader_title": "Colonel",
+                "noun": "Spartans"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                5
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "BELIEVE",
+              "id": 6,
+              "identity": {
+                "adjective": "Believing",
+                "formal_name": "The Lord's Believers",
+                "leader_description": "pious",
+                "leader_name": "Miriam",
+                "leader_title": "Sister",
+                "noun": "Believers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                4
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "PEACE",
+              "id": 7,
+              "identity": {
+                "adjective": "Peacekeeper",
+                "formal_name": "Peacekeeping Forces",
+                "leader_description": "humane",
+                "leader_name": "Lal",
+                "leader_title": "Brother",
+                "noun": "Peacekeepers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                0
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            }
+          ],
+          "turn": 1,
+          "units": [
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 1,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 0,
+              "work": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 2,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 1,
+              "work": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 3,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 2,
+              "work": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 4,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 3,
+              "work": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 5,
+              "prototype_id": 320,
+              "prototype_name": "Scout Rover",
+              "runtime_id": 4,
+              "work": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 6,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 5,
+              "work": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 7,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 6,
+              "work": 0,
+              "x": 14,
+              "y": 60
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "225bdbc0c9a7faecd457f765d917b59e38bc14be5d7e1429f299fc8a2f4bf643",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.workshop_coastal_foil.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "gaian_source": {
+      "original_sha256": "6c25fe3492f83a9ac3a8da7c7e2ddc0a62134c46e244f8872e1e9067b2564cf2",
+      "overridden_sha256": "c8e380ce58e9fe353100e2ccf475137f9fc60ac62a54336872b07ef58c669f49"
+    },
+    "kind": "original-executable",
+    "map_sha256": "5d65f2340473c37369dcb9dbaad7c6ffe51fe8e48b450f594a7dd6c7fd61341c",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "12805c27420c08bae53e56e6915b67f1e8bf7820a9f40edccd4cfffcb7398aa2",
+  "version": 1
+}

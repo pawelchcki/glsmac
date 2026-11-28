@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "name": "Original Workshop Needlejet production, first-air milestone, and first out-and-back flight",
+  "cases": [
+    {
+      "id": "workshop-trained-gun-needlejet-first-flight",
+      "algorithm": "ui.workshop_needlejet_flight.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "reference_rng_seed": 1,
+          "viewport": [1024, 768],
+          "added_starting_technologies": ["DocAir", "Integ"],
+          "confirmed_project_mineral_input": {"natural": 9, "staged": 23, "project_id": 65},
+          "year_limit": 2102
+        },
+        "actions": [
+          "open-workshop",
+          "open-ability",
+          "highlight-air-superiority",
+          "highlight-high-morale",
+          "choose-high-morale",
+          "apply-design",
+          "leave-workshop",
+          "open-base",
+          "open-production-picker",
+          "highlight-needlejet",
+          "confirm-production",
+          "close-base",
+          "hold-scout",
+          "stage-minerals",
+          "complete-production",
+          "back-to-gallery",
+          "close-gallery",
+          "fly-east",
+          "return-west"
+        ]
+      }
+    }
+  ]
+}

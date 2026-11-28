@@ -1,0 +1,3126 @@
+{
+  "captured_at": "2026-11-28T16:28:15.003471+00:00",
+  "observations": [
+    {
+      "case_sha256": "05a2c5d7d27a7c56a7b969c96d5056eab071f8b71c56e52ca59c33f926cbb7eb",
+      "id": "classic-custom-rules-cancel-and-standard-reset",
+      "output": {
+        "route": [
+          {
+            "id": "main",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    777,
+                    282,
+                    894,
+                    294
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "START GAME",
+                  "plate_bounds": [
+                    684,
+                    269,
+                    971,
+                    303
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": true
+                },
+                {
+                  "glyph_bounds": [
+                    775,
+                    357,
+                    897,
+                    372
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "QUICK START",
+                  "plate_bounds": [
+                    684,
+                    344,
+                    971,
+                    378
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    789,
+                    432,
+                    882,
+                    444
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "SCENARIO",
+                  "plate_bounds": [
+                    684,
+                    419,
+                    971,
+                    453
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    781,
+                    507,
+                    889,
+                    519
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "LOAD GAME",
+                  "plate_bounds": [
+                    684,
+                    494,
+                    971,
+                    528
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    772,
+                    582,
+                    899,
+                    594
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "MULTIPLAYER",
+                  "plate_bounds": [
+                    684,
+                    569,
+                    971,
+                    603
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    770,
+                    657,
+                    900,
+                    669
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "VIEW CREDITS",
+                  "plate_bounds": [
+                    684,
+                    644,
+                    971,
+                    678
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    787,
+                    732,
+                    884,
+                    744
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "EXIT GAME",
+                  "plate_bounds": [
+                    684,
+                    719,
+                    971,
+                    753
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            }
+          },
+          {
+            "id": "map-type",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    744,
+                    432,
+                    926,
+                    444
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "MAKE RANDOM MAP",
+                  "plate_bounds": [
+                    684,
+                    419,
+                    971,
+                    453
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": true
+                },
+                {
+                  "glyph_bounds": [
+                    718,
+                    507,
+                    952,
+                    519
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "CUSTOMIZE RANDOM MAP",
+                  "plate_bounds": [
+                    684,
+                    494,
+                    971,
+                    528
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    741,
+                    582,
+                    929,
+                    594
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "THE MAP OF PLANET",
+                  "plate_bounds": [
+                    684,
+                    569,
+                    971,
+                    603
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    734,
+                    657,
+                    937,
+                    669
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "HUGE MAP OF PLANET",
+                  "plate_bounds": [
+                    684,
+                    644,
+                    971,
+                    678
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    766,
+                    732,
+                    904,
+                    744
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "LOAD MAP FILE",
+                  "plate_bounds": [
+                    684,
+                    719,
+                    971,
+                    753
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            }
+          },
+          {
+            "id": "planet-size",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    776,
+                    357,
+                    895,
+                    369
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "TINY PLANET",
+                  "plate_bounds": [
+                    684,
+                    344,
+                    971,
+                    378
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    767,
+                    432,
+                    905,
+                    444
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "SMALL PLANET",
+                  "plate_bounds": [
+                    684,
+                    419,
+                    971,
+                    453
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    747,
+                    507,
+                    924,
+                    519
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "STANDARD PLANET",
+                  "plate_bounds": [
+                    684,
+                    494,
+                    971,
+                    528
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": true
+                },
+                {
+                  "glyph_bounds": [
+                    766,
+                    582,
+                    905,
+                    594
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "LARGE PLANET",
+                  "plate_bounds": [
+                    684,
+                    569,
+                    971,
+                    603
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    772,
+                    657,
+                    900,
+                    669
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "HUGE PLANET",
+                  "plate_bounds": [
+                    684,
+                    644,
+                    971,
+                    678
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    775,
+                    732,
+                    895,
+                    744
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "CUSTOM SIZE",
+                  "plate_bounds": [
+                    684,
+                    719,
+                    971,
+                    753
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            }
+          },
+          {
+            "id": "difficulty",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    801,
+                    357,
+                    868,
+                    369
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "CITIZEN",
+                  "plate_bounds": [
+                    684,
+                    344,
+                    971,
+                    378
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": true
+                },
+                {
+                  "glyph_bounds": [
+                    783,
+                    432,
+                    888,
+                    444
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "SPECIALIST",
+                  "plate_bounds": [
+                    684,
+                    419,
+                    971,
+                    453
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    800,
+                    507,
+                    871,
+                    519
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "TALENT",
+                  "plate_bounds": [
+                    684,
+                    494,
+                    971,
+                    528
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    787,
+                    582,
+                    884,
+                    594
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "LIBRARIAN",
+                  "plate_bounds": [
+                    684,
+                    569,
+                    971,
+                    603
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    795,
+                    657,
+                    874,
+                    669
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "THINKER",
+                  "plate_bounds": [
+                    684,
+                    644,
+                    971,
+                    678
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    779,
+                    732,
+                    891,
+                    744
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "TRANSCEND",
+                  "plate_bounds": [
+                    684,
+                    719,
+                    971,
+                    753
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            }
+          }
+        ],
+        "trace": [
+          {
+            "action": "Enter",
+            "id": "rules-standard-focused",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    701,
+                    582,
+                    970,
+                    594
+                  ],
+                  "label": "PLAY WITH STANDARD RULES",
+                  "plate_bounds": [
+                    684,
+                    569,
+                    971,
+                    603
+                  ],
+                  "selected": true
+                },
+                {
+                  "glyph_bounds": [
+                    707,
+                    657,
+                    964,
+                    669
+                  ],
+                  "label": "PLAY WITH CURRENT RULES",
+                  "plate_bounds": [
+                    684,
+                    644,
+                    971,
+                    678
+                  ],
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    750,
+                    732,
+                    919,
+                    744
+                  ],
+                  "label": "CUSTOMIZE RULES",
+                  "plate_bounds": [
+                    684,
+                    719,
+                    971,
+                    753
+                  ],
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "view": "menu"
+          },
+          {
+            "action": "ArrowDown",
+            "id": "rules-current-focused",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    701,
+                    582,
+                    970,
+                    594
+                  ],
+                  "label": "PLAY WITH STANDARD RULES",
+                  "plate_bounds": [
+                    684,
+                    569,
+                    971,
+                    603
+                  ],
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    707,
+                    657,
+                    964,
+                    669
+                  ],
+                  "label": "PLAY WITH CURRENT RULES",
+                  "plate_bounds": [
+                    684,
+                    644,
+                    971,
+                    678
+                  ],
+                  "selected": true
+                },
+                {
+                  "glyph_bounds": [
+                    750,
+                    732,
+                    919,
+                    744
+                  ],
+                  "label": "CUSTOMIZE RULES",
+                  "plate_bounds": [
+                    684,
+                    719,
+                    971,
+                    753
+                  ],
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "view": "menu"
+          },
+          {
+            "action": "ArrowDown",
+            "id": "rules-custom-focused",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    701,
+                    582,
+                    970,
+                    594
+                  ],
+                  "label": "PLAY WITH STANDARD RULES",
+                  "plate_bounds": [
+                    684,
+                    569,
+                    971,
+                    603
+                  ],
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    707,
+                    657,
+                    964,
+                    669
+                  ],
+                  "label": "PLAY WITH CURRENT RULES",
+                  "plate_bounds": [
+                    684,
+                    644,
+                    971,
+                    678
+                  ],
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    750,
+                    732,
+                    919,
+                    744
+                  ],
+                  "label": "CUSTOMIZE RULES",
+                  "plate_bounds": [
+                    684,
+                    719,
+                    971,
+                    753
+                  ],
+                  "selected": true
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "view": "menu"
+          },
+          {
+            "action": "Enter",
+            "id": "custom-rules-open",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    407,
+                    732,
+                    510,
+                    744
+                  ],
+                  "label": "STANDARD RULES",
+                  "plate_bounds": [
+                    350,
+                    728,
+                    565,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    669,
+                    732,
+                    688,
+                    744
+                  ],
+                  "label": "OK",
+                  "plate_bounds": [
+                    571,
+                    728,
+                    786,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    871,
+                    732,
+                    928,
+                    744
+                  ],
+                  "label": "CANCEL",
+                  "plate_bounds": [
+                    792,
+                    728,
+                    1007,
+                    748
+                  ]
+                }
+              ],
+              "list_frame": [
+                344,
+                283,
+                1015,
+                716
+              ],
+              "rows": [
+                {
+                  "checkbox_bounds": [
+                    353,
+                    318,
+                    371,
+                    336
+                  ],
+                  "checked": true,
+                  "glyph_bounds": [
+                    378,
+                    322,
+                    694,
+                    336
+                  ],
+                  "index": 0,
+                  "row_bounds": [
+                    374,
+                    318,
+                    1007,
+                    337
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    340,
+                    371,
+                    358
+                  ],
+                  "checked": true,
+                  "glyph_bounds": [
+                    377,
+                    344,
+                    636,
+                    358
+                  ],
+                  "index": 1,
+                  "row_bounds": [
+                    374,
+                    340,
+                    1007,
+                    359
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    362,
+                    371,
+                    380
+                  ],
+                  "checked": true,
+                  "glyph_bounds": [
+                    378,
+                    366,
+                    685,
+                    380
+                  ],
+                  "index": 2,
+                  "row_bounds": [
+                    374,
+                    362,
+                    1007,
+                    381
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    384,
+                    371,
+                    402
+                  ],
+                  "checked": true,
+                  "glyph_bounds": [
+                    378,
+                    388,
+                    652,
+                    402
+                  ],
+                  "index": 3,
+                  "row_bounds": [
+                    374,
+                    384,
+                    1007,
+                    403
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    406,
+                    371,
+                    424
+                  ],
+                  "checked": true,
+                  "glyph_bounds": [
+                    378,
+                    410,
+                    643,
+                    424
+                  ],
+                  "index": 4,
+                  "row_bounds": [
+                    374,
+                    406,
+                    1007,
+                    425
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    428,
+                    371,
+                    446
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    432,
+                    671,
+                    446
+                  ],
+                  "index": 5,
+                  "row_bounds": [
+                    374,
+                    428,
+                    1007,
+                    447
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    450,
+                    371,
+                    468
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    454,
+                    637,
+                    468
+                  ],
+                  "index": 6,
+                  "row_bounds": [
+                    374,
+                    450,
+                    1007,
+                    469
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    472,
+                    371,
+                    490
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    377,
+                    476,
+                    747,
+                    490
+                  ],
+                  "index": 7,
+                  "row_bounds": [
+                    374,
+                    472,
+                    1007,
+                    491
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    494,
+                    371,
+                    512
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    498,
+                    692,
+                    512
+                  ],
+                  "index": 8,
+                  "row_bounds": [
+                    374,
+                    494,
+                    1007,
+                    513
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    516,
+                    371,
+                    534
+                  ],
+                  "checked": true,
+                  "glyph_bounds": [
+                    378,
+                    520,
+                    733,
+                    534
+                  ],
+                  "index": 9,
+                  "row_bounds": [
+                    374,
+                    516,
+                    1007,
+                    535
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    538,
+                    371,
+                    556
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    542,
+                    689,
+                    556
+                  ],
+                  "index": 10,
+                  "row_bounds": [
+                    374,
+                    538,
+                    1007,
+                    557
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    560,
+                    371,
+                    578
+                  ],
+                  "checked": true,
+                  "glyph_bounds": [
+                    378,
+                    564,
+                    652,
+                    578
+                  ],
+                  "index": 11,
+                  "row_bounds": [
+                    374,
+                    560,
+                    1007,
+                    579
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    582,
+                    371,
+                    600
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    586,
+                    755,
+                    600
+                  ],
+                  "index": 12,
+                  "row_bounds": [
+                    374,
+                    582,
+                    1007,
+                    601
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    604,
+                    371,
+                    622
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    608,
+                    594,
+                    620
+                  ],
+                  "index": 13,
+                  "row_bounds": [
+                    374,
+                    604,
+                    1007,
+                    623
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    626,
+                    371,
+                    644
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    377,
+                    630,
+                    582,
+                    644
+                  ],
+                  "index": 14,
+                  "row_bounds": [
+                    374,
+                    626,
+                    1007,
+                    645
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    648,
+                    371,
+                    666
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    652,
+                    661,
+                    664
+                  ],
+                  "index": 15,
+                  "row_bounds": [
+                    374,
+                    648,
+                    1007,
+                    667
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    670,
+                    371,
+                    688
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    674,
+                    650,
+                    688
+                  ],
+                  "index": 16,
+                  "row_bounds": [
+                    374,
+                    670,
+                    1007,
+                    689
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    692,
+                    371,
+                    710
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    696,
+                    666,
+                    710
+                  ],
+                  "index": 17,
+                  "row_bounds": [
+                    374,
+                    692,
+                    1007,
+                    711
+                  ]
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "survey_label": "NO UNITY SURVEY",
+              "title": "CUSTOMIZE GAME RULES",
+              "title_glyph_bounds": [
+                590,
+                290,
+                766,
+                300
+              ]
+            },
+            "view": "panel"
+          },
+          {
+            "action": [
+              361,
+              569
+            ],
+            "id": "survey-unchecked",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    407,
+                    732,
+                    510,
+                    744
+                  ],
+                  "label": "STANDARD RULES",
+                  "plate_bounds": [
+                    350,
+                    728,
+                    565,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    669,
+                    732,
+                    688,
+                    744
+                  ],
+                  "label": "OK",
+                  "plate_bounds": [
+                    571,
+                    728,
+                    786,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    871,
+                    732,
+                    928,
+                    744
+                  ],
+                  "label": "CANCEL",
+                  "plate_bounds": [
+                    792,
+                    728,
+                    1007,
+                    748
+                  ]
+                }
+              ],
+              "list_frame": [
+                344,
+                283,
+                1015,
+                716
+              ],
+              "rows": [
+                {
+                  "checkbox_bounds": [
+                    353,
+                    318,
+                    371,
+                    336
+                  ],
+                  "checked": true,
+                  "glyph_bounds": [
+                    378,
+                    322,
+                    694,
+                    336
+                  ],
+                  "index": 0,
+                  "row_bounds": [
+                    374,
+                    318,
+                    1007,
+                    337
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    340,
+                    371,
+                    358
+                  ],
+                  "checked": true,
+                  "glyph_bounds": [
+                    377,
+                    344,
+                    636,
+                    358
+                  ],
+                  "index": 1,
+                  "row_bounds": [
+                    374,
+                    340,
+                    1007,
+                    359
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    362,
+                    371,
+                    380
+                  ],
+                  "checked": true,
+                  "glyph_bounds": [
+                    378,
+                    366,
+                    685,
+                    380
+                  ],
+                  "index": 2,
+                  "row_bounds": [
+                    374,
+                    362,
+                    1007,
+                    381
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    384,
+                    371,
+                    402
+                  ],
+                  "checked": true,
+                  "glyph_bounds": [
+                    378,
+                    388,
+                    652,
+                    402
+                  ],
+                  "index": 3,
+                  "row_bounds": [
+                    374,
+                    384,
+                    1007,
+                    403
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    406,
+                    371,
+                    424
+                  ],
+                  "checked": true,
+                  "glyph_bounds": [
+                    378,
+                    410,
+                    643,
+                    424
+                  ],
+                  "index": 4,
+                  "row_bounds": [
+                    374,
+                    406,
+                    1007,
+                    425
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    428,
+                    371,
+                    446
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    432,
+                    671,
+                    446
+                  ],
+                  "index": 5,
+                  "row_bounds": [
+                    374,
+                    428,
+                    1007,
+                    447
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    450,
+                    371,
+                    468
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    454,
+                    637,
+                    468
+                  ],
+                  "index": 6,
+                  "row_bounds": [
+                    374,
+                    450,
+                    1007,
+                    469
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    472,
+                    371,
+                    490
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    377,
+                    476,
+                    747,
+                    490
+                  ],
+                  "index": 7,
+                  "row_bounds": [
+                    374,
+                    472,
+                    1007,
+                    491
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    494,
+                    371,
+                    512
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    498,
+                    692,
+                    512
+                  ],
+                  "index": 8,
+                  "row_bounds": [
+                    374,
+                    494,
+                    1007,
+                    513
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    516,
+                    371,
+                    534
+                  ],
+                  "checked": true,
+                  "glyph_bounds": [
+                    378,
+                    520,
+                    733,
+                    534
+                  ],
+                  "index": 9,
+                  "row_bounds": [
+                    374,
+                    516,
+                    1007,
+                    535
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    538,
+                    371,
+                    556
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    542,
+                    689,
+                    556
+                  ],
+                  "index": 10,
+                  "row_bounds": [
+                    374,
+                    538,
+                    1007,
+                    557
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    560,
+                    371,
+                    578
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    564,
+                    652,
+                    578
+                  ],
+                  "index": 11,
+                  "row_bounds": [
+                    374,
+                    560,
+                    1007,
+                    579
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    582,
+                    371,
+                    600
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    586,
+                    755,
+                    600
+                  ],
+                  "index": 12,
+                  "row_bounds": [
+                    374,
+                    582,
+                    1007,
+                    601
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    604,
+                    371,
+                    622
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    608,
+                    594,
+                    620
+                  ],
+                  "index": 13,
+                  "row_bounds": [
+                    374,
+                    604,
+                    1007,
+                    623
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    626,
+                    371,
+                    644
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    377,
+                    630,
+                    582,
+                    644
+                  ],
+                  "index": 14,
+                  "row_bounds": [
+                    374,
+                    626,
+                    1007,
+                    645
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    648,
+                    371,
+                    666
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    652,
+                    661,
+                    664
+                  ],
+                  "index": 15,
+                  "row_bounds": [
+                    374,
+                    648,
+                    1007,
+                    667
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    670,
+                    371,
+                    688
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    674,
+                    650,
+                    688
+                  ],
+                  "index": 16,
+                  "row_bounds": [
+                    374,
+                    670,
+                    1007,
+                    689
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    692,
+                    371,
+                    710
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    696,
+                    666,
+                    710
+                  ],
+                  "index": 17,
+                  "row_bounds": [
+                    374,
+                    692,
+                    1007,
+                    711
+                  ]
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "survey_label": "NO UNITY SURVEY",
+              "title": "CUSTOMIZE GAME RULES",
+              "title_glyph_bounds": [
+                590,
+                290,
+                766,
+                300
+              ]
+            },
+            "view": "panel"
+          },
+          {
+            "action": [
+              899,
+              739
+            ],
+            "id": "rules-canceled",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    701,
+                    582,
+                    970,
+                    594
+                  ],
+                  "label": "PLAY WITH STANDARD RULES",
+                  "plate_bounds": [
+                    684,
+                    569,
+                    971,
+                    603
+                  ],
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    707,
+                    657,
+                    964,
+                    669
+                  ],
+                  "label": "PLAY WITH CURRENT RULES",
+                  "plate_bounds": [
+                    684,
+                    644,
+                    971,
+                    678
+                  ],
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    750,
+                    732,
+                    919,
+                    744
+                  ],
+                  "label": "CUSTOMIZE RULES",
+                  "plate_bounds": [
+                    684,
+                    719,
+                    971,
+                    753
+                  ],
+                  "selected": true
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "view": "menu"
+          },
+          {
+            "action": "Enter",
+            "id": "custom-rules-reopened",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    407,
+                    732,
+                    510,
+                    744
+                  ],
+                  "label": "STANDARD RULES",
+                  "plate_bounds": [
+                    350,
+                    728,
+                    565,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    669,
+                    732,
+                    688,
+                    744
+                  ],
+                  "label": "OK",
+                  "plate_bounds": [
+                    571,
+                    728,
+                    786,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    871,
+                    732,
+                    928,
+                    744
+                  ],
+                  "label": "CANCEL",
+                  "plate_bounds": [
+                    792,
+                    728,
+                    1007,
+                    748
+                  ]
+                }
+              ],
+              "list_frame": [
+                344,
+                283,
+                1015,
+                716
+              ],
+              "rows": [
+                {
+                  "checkbox_bounds": [
+                    353,
+                    318,
+                    371,
+                    336
+                  ],
+                  "checked": true,
+                  "glyph_bounds": [
+                    378,
+                    322,
+                    694,
+                    336
+                  ],
+                  "index": 0,
+                  "row_bounds": [
+                    374,
+                    318,
+                    1007,
+                    337
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    340,
+                    371,
+                    358
+                  ],
+                  "checked": true,
+                  "glyph_bounds": [
+                    377,
+                    344,
+                    636,
+                    358
+                  ],
+                  "index": 1,
+                  "row_bounds": [
+                    374,
+                    340,
+                    1007,
+                    359
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    362,
+                    371,
+                    380
+                  ],
+                  "checked": true,
+                  "glyph_bounds": [
+                    378,
+                    366,
+                    685,
+                    380
+                  ],
+                  "index": 2,
+                  "row_bounds": [
+                    374,
+                    362,
+                    1007,
+                    381
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    384,
+                    371,
+                    402
+                  ],
+                  "checked": true,
+                  "glyph_bounds": [
+                    378,
+                    388,
+                    652,
+                    402
+                  ],
+                  "index": 3,
+                  "row_bounds": [
+                    374,
+                    384,
+                    1007,
+                    403
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    406,
+                    371,
+                    424
+                  ],
+                  "checked": true,
+                  "glyph_bounds": [
+                    378,
+                    410,
+                    643,
+                    424
+                  ],
+                  "index": 4,
+                  "row_bounds": [
+                    374,
+                    406,
+                    1007,
+                    425
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    428,
+                    371,
+                    446
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    432,
+                    671,
+                    446
+                  ],
+                  "index": 5,
+                  "row_bounds": [
+                    374,
+                    428,
+                    1007,
+                    447
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    450,
+                    371,
+                    468
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    454,
+                    637,
+                    468
+                  ],
+                  "index": 6,
+                  "row_bounds": [
+                    374,
+                    450,
+                    1007,
+                    469
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    472,
+                    371,
+                    490
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    377,
+                    476,
+                    747,
+                    490
+                  ],
+                  "index": 7,
+                  "row_bounds": [
+                    374,
+                    472,
+                    1007,
+                    491
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    494,
+                    371,
+                    512
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    498,
+                    692,
+                    512
+                  ],
+                  "index": 8,
+                  "row_bounds": [
+                    374,
+                    494,
+                    1007,
+                    513
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    516,
+                    371,
+                    534
+                  ],
+                  "checked": true,
+                  "glyph_bounds": [
+                    378,
+                    520,
+                    733,
+                    534
+                  ],
+                  "index": 9,
+                  "row_bounds": [
+                    374,
+                    516,
+                    1007,
+                    535
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    538,
+                    371,
+                    556
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    542,
+                    689,
+                    556
+                  ],
+                  "index": 10,
+                  "row_bounds": [
+                    374,
+                    538,
+                    1007,
+                    557
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    560,
+                    371,
+                    578
+                  ],
+                  "checked": true,
+                  "glyph_bounds": [
+                    378,
+                    564,
+                    652,
+                    578
+                  ],
+                  "index": 11,
+                  "row_bounds": [
+                    374,
+                    560,
+                    1007,
+                    579
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    582,
+                    371,
+                    600
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    586,
+                    755,
+                    600
+                  ],
+                  "index": 12,
+                  "row_bounds": [
+                    374,
+                    582,
+                    1007,
+                    601
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    604,
+                    371,
+                    622
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    608,
+                    594,
+                    620
+                  ],
+                  "index": 13,
+                  "row_bounds": [
+                    374,
+                    604,
+                    1007,
+                    623
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    626,
+                    371,
+                    644
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    377,
+                    630,
+                    582,
+                    644
+                  ],
+                  "index": 14,
+                  "row_bounds": [
+                    374,
+                    626,
+                    1007,
+                    645
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    648,
+                    371,
+                    666
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    652,
+                    661,
+                    664
+                  ],
+                  "index": 15,
+                  "row_bounds": [
+                    374,
+                    648,
+                    1007,
+                    667
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    670,
+                    371,
+                    688
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    674,
+                    650,
+                    688
+                  ],
+                  "index": 16,
+                  "row_bounds": [
+                    374,
+                    670,
+                    1007,
+                    689
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    692,
+                    371,
+                    710
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    696,
+                    666,
+                    710
+                  ],
+                  "index": 17,
+                  "row_bounds": [
+                    374,
+                    692,
+                    1007,
+                    711
+                  ]
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "survey_label": "NO UNITY SURVEY",
+              "title": "CUSTOMIZE GAME RULES",
+              "title_glyph_bounds": [
+                590,
+                290,
+                766,
+                300
+              ]
+            },
+            "view": "panel"
+          },
+          {
+            "action": [
+              361,
+              569
+            ],
+            "id": "survey-unchecked-again",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    407,
+                    732,
+                    510,
+                    744
+                  ],
+                  "label": "STANDARD RULES",
+                  "plate_bounds": [
+                    350,
+                    728,
+                    565,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    669,
+                    732,
+                    688,
+                    744
+                  ],
+                  "label": "OK",
+                  "plate_bounds": [
+                    571,
+                    728,
+                    786,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    871,
+                    732,
+                    928,
+                    744
+                  ],
+                  "label": "CANCEL",
+                  "plate_bounds": [
+                    792,
+                    728,
+                    1007,
+                    748
+                  ]
+                }
+              ],
+              "list_frame": [
+                344,
+                283,
+                1015,
+                716
+              ],
+              "rows": [
+                {
+                  "checkbox_bounds": [
+                    353,
+                    318,
+                    371,
+                    336
+                  ],
+                  "checked": true,
+                  "glyph_bounds": [
+                    378,
+                    322,
+                    694,
+                    336
+                  ],
+                  "index": 0,
+                  "row_bounds": [
+                    374,
+                    318,
+                    1007,
+                    337
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    340,
+                    371,
+                    358
+                  ],
+                  "checked": true,
+                  "glyph_bounds": [
+                    377,
+                    344,
+                    636,
+                    358
+                  ],
+                  "index": 1,
+                  "row_bounds": [
+                    374,
+                    340,
+                    1007,
+                    359
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    362,
+                    371,
+                    380
+                  ],
+                  "checked": true,
+                  "glyph_bounds": [
+                    378,
+                    366,
+                    685,
+                    380
+                  ],
+                  "index": 2,
+                  "row_bounds": [
+                    374,
+                    362,
+                    1007,
+                    381
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    384,
+                    371,
+                    402
+                  ],
+                  "checked": true,
+                  "glyph_bounds": [
+                    378,
+                    388,
+                    652,
+                    402
+                  ],
+                  "index": 3,
+                  "row_bounds": [
+                    374,
+                    384,
+                    1007,
+                    403
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    406,
+                    371,
+                    424
+                  ],
+                  "checked": true,
+                  "glyph_bounds": [
+                    378,
+                    410,
+                    643,
+                    424
+                  ],
+                  "index": 4,
+                  "row_bounds": [
+                    374,
+                    406,
+                    1007,
+                    425
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    428,
+                    371,
+                    446
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    432,
+                    671,
+                    446
+                  ],
+                  "index": 5,
+                  "row_bounds": [
+                    374,
+                    428,
+                    1007,
+                    447
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    450,
+                    371,
+                    468
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    454,
+                    637,
+                    468
+                  ],
+                  "index": 6,
+                  "row_bounds": [
+                    374,
+                    450,
+                    1007,
+                    469
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    472,
+                    371,
+                    490
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    377,
+                    476,
+                    747,
+                    490
+                  ],
+                  "index": 7,
+                  "row_bounds": [
+                    374,
+                    472,
+                    1007,
+                    491
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    494,
+                    371,
+                    512
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    498,
+                    692,
+                    512
+                  ],
+                  "index": 8,
+                  "row_bounds": [
+                    374,
+                    494,
+                    1007,
+                    513
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    516,
+                    371,
+                    534
+                  ],
+                  "checked": true,
+                  "glyph_bounds": [
+                    378,
+                    520,
+                    733,
+                    534
+                  ],
+                  "index": 9,
+                  "row_bounds": [
+                    374,
+                    516,
+                    1007,
+                    535
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    538,
+                    371,
+                    556
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    542,
+                    689,
+                    556
+                  ],
+                  "index": 10,
+                  "row_bounds": [
+                    374,
+                    538,
+                    1007,
+                    557
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    560,
+                    371,
+                    578
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    564,
+                    652,
+                    578
+                  ],
+                  "index": 11,
+                  "row_bounds": [
+                    374,
+                    560,
+                    1007,
+                    579
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    582,
+                    371,
+                    600
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    586,
+                    755,
+                    600
+                  ],
+                  "index": 12,
+                  "row_bounds": [
+                    374,
+                    582,
+                    1007,
+                    601
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    604,
+                    371,
+                    622
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    608,
+                    594,
+                    620
+                  ],
+                  "index": 13,
+                  "row_bounds": [
+                    374,
+                    604,
+                    1007,
+                    623
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    626,
+                    371,
+                    644
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    377,
+                    630,
+                    582,
+                    644
+                  ],
+                  "index": 14,
+                  "row_bounds": [
+                    374,
+                    626,
+                    1007,
+                    645
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    648,
+                    371,
+                    666
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    652,
+                    661,
+                    664
+                  ],
+                  "index": 15,
+                  "row_bounds": [
+                    374,
+                    648,
+                    1007,
+                    667
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    670,
+                    371,
+                    688
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    674,
+                    650,
+                    688
+                  ],
+                  "index": 16,
+                  "row_bounds": [
+                    374,
+                    670,
+                    1007,
+                    689
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    692,
+                    371,
+                    710
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    696,
+                    666,
+                    710
+                  ],
+                  "index": 17,
+                  "row_bounds": [
+                    374,
+                    692,
+                    1007,
+                    711
+                  ]
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "survey_label": "NO UNITY SURVEY",
+              "title": "CUSTOMIZE GAME RULES",
+              "title_glyph_bounds": [
+                590,
+                290,
+                766,
+                300
+              ]
+            },
+            "view": "panel"
+          },
+          {
+            "action": [
+              443,
+              739
+            ],
+            "id": "standard-rules-restored",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    407,
+                    732,
+                    510,
+                    744
+                  ],
+                  "label": "STANDARD RULES",
+                  "plate_bounds": [
+                    350,
+                    728,
+                    565,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    669,
+                    732,
+                    688,
+                    744
+                  ],
+                  "label": "OK",
+                  "plate_bounds": [
+                    571,
+                    728,
+                    786,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    871,
+                    732,
+                    928,
+                    744
+                  ],
+                  "label": "CANCEL",
+                  "plate_bounds": [
+                    792,
+                    728,
+                    1007,
+                    748
+                  ]
+                }
+              ],
+              "list_frame": [
+                344,
+                283,
+                1015,
+                716
+              ],
+              "rows": [
+                {
+                  "checkbox_bounds": [
+                    353,
+                    318,
+                    371,
+                    336
+                  ],
+                  "checked": true,
+                  "glyph_bounds": [
+                    378,
+                    322,
+                    694,
+                    336
+                  ],
+                  "index": 0,
+                  "row_bounds": [
+                    374,
+                    318,
+                    1007,
+                    337
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    340,
+                    371,
+                    358
+                  ],
+                  "checked": true,
+                  "glyph_bounds": [
+                    377,
+                    344,
+                    636,
+                    358
+                  ],
+                  "index": 1,
+                  "row_bounds": [
+                    374,
+                    340,
+                    1007,
+                    359
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    362,
+                    371,
+                    380
+                  ],
+                  "checked": true,
+                  "glyph_bounds": [
+                    378,
+                    366,
+                    685,
+                    380
+                  ],
+                  "index": 2,
+                  "row_bounds": [
+                    374,
+                    362,
+                    1007,
+                    381
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    384,
+                    371,
+                    402
+                  ],
+                  "checked": true,
+                  "glyph_bounds": [
+                    378,
+                    388,
+                    652,
+                    402
+                  ],
+                  "index": 3,
+                  "row_bounds": [
+                    374,
+                    384,
+                    1007,
+                    403
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    406,
+                    371,
+                    424
+                  ],
+                  "checked": true,
+                  "glyph_bounds": [
+                    378,
+                    410,
+                    643,
+                    424
+                  ],
+                  "index": 4,
+                  "row_bounds": [
+                    374,
+                    406,
+                    1007,
+                    425
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    428,
+                    371,
+                    446
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    432,
+                    671,
+                    446
+                  ],
+                  "index": 5,
+                  "row_bounds": [
+                    374,
+                    428,
+                    1007,
+                    447
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    450,
+                    371,
+                    468
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    454,
+                    637,
+                    468
+                  ],
+                  "index": 6,
+                  "row_bounds": [
+                    374,
+                    450,
+                    1007,
+                    469
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    472,
+                    371,
+                    490
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    377,
+                    476,
+                    747,
+                    490
+                  ],
+                  "index": 7,
+                  "row_bounds": [
+                    374,
+                    472,
+                    1007,
+                    491
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    494,
+                    371,
+                    512
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    498,
+                    692,
+                    512
+                  ],
+                  "index": 8,
+                  "row_bounds": [
+                    374,
+                    494,
+                    1007,
+                    513
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    516,
+                    371,
+                    534
+                  ],
+                  "checked": true,
+                  "glyph_bounds": [
+                    378,
+                    520,
+                    733,
+                    534
+                  ],
+                  "index": 9,
+                  "row_bounds": [
+                    374,
+                    516,
+                    1007,
+                    535
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    538,
+                    371,
+                    556
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    542,
+                    689,
+                    556
+                  ],
+                  "index": 10,
+                  "row_bounds": [
+                    374,
+                    538,
+                    1007,
+                    557
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    560,
+                    371,
+                    578
+                  ],
+                  "checked": true,
+                  "glyph_bounds": [
+                    378,
+                    564,
+                    652,
+                    578
+                  ],
+                  "index": 11,
+                  "row_bounds": [
+                    374,
+                    560,
+                    1007,
+                    579
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    582,
+                    371,
+                    600
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    586,
+                    755,
+                    600
+                  ],
+                  "index": 12,
+                  "row_bounds": [
+                    374,
+                    582,
+                    1007,
+                    601
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    604,
+                    371,
+                    622
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    608,
+                    594,
+                    620
+                  ],
+                  "index": 13,
+                  "row_bounds": [
+                    374,
+                    604,
+                    1007,
+                    623
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    626,
+                    371,
+                    644
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    377,
+                    630,
+                    582,
+                    644
+                  ],
+                  "index": 14,
+                  "row_bounds": [
+                    374,
+                    626,
+                    1007,
+                    645
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    648,
+                    371,
+                    666
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    652,
+                    661,
+                    664
+                  ],
+                  "index": 15,
+                  "row_bounds": [
+                    374,
+                    648,
+                    1007,
+                    667
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    670,
+                    371,
+                    688
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    674,
+                    650,
+                    688
+                  ],
+                  "index": 16,
+                  "row_bounds": [
+                    374,
+                    670,
+                    1007,
+                    689
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    353,
+                    692,
+                    371,
+                    710
+                  ],
+                  "checked": false,
+                  "glyph_bounds": [
+                    378,
+                    696,
+                    666,
+                    710
+                  ],
+                  "index": 17,
+                  "row_bounds": [
+                    374,
+                    692,
+                    1007,
+                    711
+                  ]
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "survey_label": "NO UNITY SURVEY",
+              "title": "CUSTOMIZE GAME RULES",
+              "title_glyph_bounds": [
+                590,
+                290,
+                766,
+                300
+              ]
+            },
+            "view": "panel"
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "2da06fea79cbf9e109c6342ecb29b701e76d5b1f71852e8e4f64561088d48fee",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.classic_custom_rules_locations.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "0a61eb3642df750c0d5e516c3e3efeb4ad5ae7e1ce3163617759449327952a01",
+    "kind": "original-executable",
+    "name": "smac-classic-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "80e5e132b5efebf2d34101b1d189c550ea980a7750dba040d5db9f6a5c69b21b",
+  "version": 1
+}

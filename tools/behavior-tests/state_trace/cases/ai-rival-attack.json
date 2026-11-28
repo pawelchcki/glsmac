@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-citizen-hive-scout-attack",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "natural-startup-with-adjacent-scout-input",
+          "profile": "ai-rival-attack-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "attacker_tile": [1, 5],
+          "defender_tile": [2, 6],
+          "defender_damage": 6,
+          "added_relationship_flags": 24
+        },
+        "actions": [
+          {"id": "human-held", "kind": "snapshot"},
+          {"id": "prepared", "kind": "stage-encounter"},
+          {"id": "promotion", "kind": "end-turn", "args": {"click": [890, 584], "phase": "promotion"}},
+          {"id": "milestone", "kind": "acknowledge-promotion", "args": {"click": [510, 431], "phase": "milestone"}},
+          {"id": "gallery", "kind": "return-to-gallery", "args": {"click": [925, 759], "phase": "gallery"}},
+          {"id": "resolved", "kind": "close-gallery", "args": {"click": [925, 759], "phase": "map"}}
+        ],
+        "checkpoints": [
+          {"id": "human-held", "after_action": "human-held"},
+          {"id": "prepared", "after_action": "prepared"},
+          {"id": "promotion", "after_action": "promotion"},
+          {"id": "milestone", "after_action": "milestone"},
+          {"id": "gallery", "after_action": "gallery"},
+          {"id": "resolved", "after_action": "resolved"}
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1987 @@
+{
+  "captured_at": "2026-11-28T16:30:12.797658+00:00",
+  "observations": [
+    {
+      "case_sha256": "0152335f23a04dbdf39951d5e63f3b72a34d5def3a4fa21a4e48eea53123afa8",
+      "id": "original-gaian-planetary-governor-vote",
+      "output": {
+        "ballot": {
+          "commlink_paint": null,
+          "commlink_widgets": [],
+          "council_fields": {
+            "governor": -1,
+            "pending": 0,
+            "proposals": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "votes": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "council_window": {
+            "child_count": 0,
+            "id": "council-window",
+            "kind": "council-window",
+            "local_bounds": [
+              122,
+              160,
+              934,
+              555
+            ],
+            "local_visible": true,
+            "parent": null,
+            "registry_index": null,
+            "subtree_visible": true,
+            "viewport_bounds": [
+              122,
+              160,
+              934,
+              555
+            ]
+          },
+          "id": "open-ballot",
+          "main_paint": {
+            "proposal": "ELECT PLANETARY GOVERNOR",
+            "proposal_glyphs": [
+              412,
+              606,
+              612,
+              617
+            ],
+            "seats": [
+              {
+                "bounds": [
+                  154,
+                  189,
+                  252,
+                  471
+                ],
+                "id": "deirdre",
+                "portrait": [
+                  155,
+                  190,
+                  251,
+                  305
+                ],
+                "vote_glyphs": [
+                  182,
+                  430,
+                  222,
+                  441
+                ],
+                "votes": 1
+              },
+              {
+                "bounds": [
+                  257,
+                  189,
+                  355,
+                  471
+                ],
+                "id": "yang",
+                "portrait": [
+                  258,
+                  190,
+                  354,
+                  305
+                ],
+                "vote_glyphs": [
+                  285,
+                  430,
+                  325,
+                  441
+                ],
+                "votes": 1
+              },
+              {
+                "bounds": [
+                  360,
+                  189,
+                  458,
+                  471
+                ],
+                "id": "zakharov",
+                "portrait": [
+                  361,
+                  190,
+                  457,
+                  305
+                ],
+                "vote_glyphs": [
+                  388,
+                  430,
+                  428,
+                  441
+                ],
+                "votes": 1
+              },
+              {
+                "bounds": [
+                  463,
+                  189,
+                  561,
+                  471
+                ],
+                "id": "morgan",
+                "portrait": [
+                  464,
+                  190,
+                  560,
+                  305
+                ],
+                "vote_glyphs": [
+                  491,
+                  430,
+                  531,
+                  441
+                ],
+                "votes": 1
+              },
+              {
+                "bounds": [
+                  566,
+                  189,
+                  664,
+                  471
+                ],
+                "id": "santiago",
+                "portrait": [
+                  567,
+                  190,
+                  663,
+                  305
+                ],
+                "vote_glyphs": [
+                  594,
+                  430,
+                  634,
+                  441
+                ],
+                "votes": 1
+              },
+              {
+                "bounds": [
+                  669,
+                  189,
+                  767,
+                  471
+                ],
+                "id": "miriam",
+                "portrait": [
+                  670,
+                  190,
+                  766,
+                  305
+                ],
+                "vote_glyphs": [
+                  697,
+                  430,
+                  737,
+                  441
+                ],
+                "votes": 1
+              },
+              {
+                "bounds": [
+                  772,
+                  189,
+                  870,
+                  471
+                ],
+                "id": "lal",
+                "portrait": [
+                  773,
+                  190,
+                  869,
+                  305
+                ],
+                "vote_glyphs": [
+                  796,
+                  430,
+                  843,
+                  441
+                ],
+                "votes": 2
+              }
+            ],
+            "vote": [
+              269,
+              656,
+              756,
+              676
+            ]
+          },
+          "native_focus": null,
+          "native_list": null,
+          "popup_widgets": [],
+          "state_sha256": "e02f9bd05d63dae226420a40b65183349c90a959a735e55249170632075223f5",
+          "vote_widget": {
+            "child_count": 0,
+            "id": "vote",
+            "kind": "flat-button",
+            "local_bounds": [
+              269,
+              145,
+              756,
+              165
+            ],
+            "local_visible": true,
+            "parent": "lower-hud",
+            "registry_index": 0,
+            "subtree_visible": true,
+            "viewport_bounds": [
+              269,
+              656,
+              756,
+              676
+            ]
+          }
+        },
+        "ballot_election": {
+          "candidate_slot": 1,
+          "faction_votes": [
+            0,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "governor": -1,
+          "outcome_code": 0,
+          "pending": 0,
+          "previous_governor": -1,
+          "proposal_code": 0,
+          "proposal_slots": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "vote_slots": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "vote_weights": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2
+          ]
+        },
+        "returned_state": {
+          "bases": [
+            {
+              "id": "base:player:1:19:67:0",
+              "jobs": {
+                "doctors": 1,
+                "workers": 0
+              },
+              "owner": "player:1",
+              "population": 1,
+              "project": {
+                "id": 1,
+                "name": "formers"
+              },
+              "resources": {
+                "minerals": 9
+              },
+              "worked_tile_mask": 1,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "id": "base:player:2:1:3:0",
+              "jobs": {
+                "doctors": 1,
+                "workers": 0
+              },
+              "owner": "player:2",
+              "population": 1,
+              "project": {
+                "id": 2,
+                "name": "scout-patrol"
+              },
+              "resources": {
+                "minerals": 5
+              },
+              "worked_tile_mask": 1,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "id": "base:player:3:12:8:0",
+              "jobs": {
+                "doctors": 1,
+                "workers": 0
+              },
+              "owner": "player:3",
+              "population": 1,
+              "project": {
+                "id": 2,
+                "name": "scout-patrol"
+              },
+              "resources": {
+                "minerals": 5
+              },
+              "worked_tile_mask": 1,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "id": "base:player:4:37:53:0",
+              "jobs": {
+                "doctors": 1,
+                "workers": 0
+              },
+              "owner": "player:4",
+              "population": 1,
+              "project": {
+                "id": 2,
+                "name": "scout-patrol"
+              },
+              "resources": {
+                "minerals": 5
+              },
+              "worked_tile_mask": 1,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "id": "base:player:5:32:20:0",
+              "jobs": {
+                "doctors": 1,
+                "workers": 0
+              },
+              "owner": "player:5",
+              "population": 1,
+              "project": {
+                "id": 2,
+                "name": "scout-patrol"
+              },
+              "resources": {
+                "minerals": 5
+              },
+              "worked_tile_mask": 1,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "id": "base:player:6:9:13:0",
+              "jobs": {
+                "doctors": 1,
+                "workers": 0
+              },
+              "owner": "player:6",
+              "population": 1,
+              "project": {
+                "id": 2,
+                "name": "scout-patrol"
+              },
+              "resources": {
+                "minerals": 5
+              },
+              "worked_tile_mask": 1,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "id": "base:player:7:14:60:0",
+              "jobs": {
+                "doctors": 1,
+                "workers": 0
+              },
+              "owner": "player:7",
+              "population": 1,
+              "project": {
+                "id": 2,
+                "name": "scout-patrol"
+              },
+              "resources": {
+                "minerals": 5
+              },
+              "worked_tile_mask": 1,
+              "x": 14,
+              "y": 60
+            }
+          ],
+          "diplomacy": {
+            "commlink": 0,
+            "modal": 0,
+            "peer_slot": 0,
+            "relationships": {
+              "player:1": {
+                "agenda": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  512,
+                  0,
+                  0,
+                  0
+                ],
+                "energy": 11,
+                "friction": [
+                  6,
+                  4,
+                  1,
+                  4,
+                  6,
+                  6,
+                  2,
+                  1
+                ],
+                "last_spoke": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "native_counter": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "patience": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "status": [
+                  0,
+                  0,
+                  8,
+                  8,
+                  8,
+                  8,
+                  8,
+                  8
+                ]
+              },
+              "player:2": {
+                "agenda": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  512,
+                  0
+                ],
+                "energy": 10,
+                "friction": [
+                  4,
+                  7,
+                  5,
+                  1,
+                  6,
+                  4,
+                  1,
+                  7
+                ],
+                "last_spoke": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "native_counter": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "patience": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "status": [
+                  0,
+                  8,
+                  0,
+                  8,
+                  8,
+                  8,
+                  8,
+                  8
+                ]
+              },
+              "player:3": {
+                "agenda": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  512,
+                  0
+                ],
+                "energy": 10,
+                "friction": [
+                  1,
+                  7,
+                  1,
+                  4,
+                  2,
+                  7,
+                  3,
+                  5
+                ],
+                "last_spoke": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "native_counter": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "patience": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "status": [
+                  0,
+                  8,
+                  8,
+                  0,
+                  8,
+                  8,
+                  8,
+                  8
+                ]
+              },
+              "player:4": {
+                "agenda": [
+                  0,
+                  512,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "energy": 110,
+                "friction": [
+                  4,
+                  1,
+                  1,
+                  6,
+                  2,
+                  1,
+                  7,
+                  4
+                ],
+                "last_spoke": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "native_counter": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "patience": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "status": [
+                  0,
+                  8,
+                  8,
+                  8,
+                  0,
+                  8,
+                  8,
+                  8
+                ]
+              },
+              "player:5": {
+                "agenda": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  512
+                ],
+                "energy": 10,
+                "friction": [
+                  1,
+                  1,
+                  4,
+                  1,
+                  3,
+                  7,
+                  2,
+                  7
+                ],
+                "last_spoke": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "native_counter": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "patience": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "status": [
+                  0,
+                  8,
+                  8,
+                  8,
+                  8,
+                  0,
+                  8,
+                  8
+                ]
+              },
+              "player:6": {
+                "agenda": [
+                  0,
+                  0,
+                  512,
+                  512,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "energy": 10,
+                "friction": [
+                  3,
+                  2,
+                  1,
+                  5,
+                  1,
+                  1,
+                  3,
+                  1
+                ],
+                "last_spoke": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "native_counter": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "patience": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "status": [
+                  0,
+                  8,
+                  8,
+                  8,
+                  8,
+                  8,
+                  0,
+                  8
+                ]
+              },
+              "player:7": {
+                "agenda": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  512,
+                  0,
+                  0
+                ],
+                "energy": 10,
+                "friction": [
+                  2,
+                  1,
+                  5,
+                  5,
+                  7,
+                  7,
+                  2,
+                  2
+                ],
+                "last_spoke": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "native_counter": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "patience": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "status": [
+                  0,
+                  8,
+                  8,
+                  8,
+                  8,
+                  8,
+                  8,
+                  0
+                ]
+              }
+            },
+            "session": 0
+          },
+          "map": {
+            "height": 80,
+            "width": 40
+          },
+          "players": [
+            {
+              "faction": "GAIANS",
+              "id": "player:1",
+              "is_human": true
+            },
+            {
+              "faction": "HIVE",
+              "id": "player:2",
+              "is_human": false
+            },
+            {
+              "faction": "UNIV",
+              "id": "player:3",
+              "is_human": false
+            },
+            {
+              "faction": "MORGAN",
+              "id": "player:4",
+              "is_human": false
+            },
+            {
+              "faction": "SPARTANS",
+              "id": "player:5",
+              "is_human": false
+            },
+            {
+              "faction": "BELIEVE",
+              "id": "player:6",
+              "is_human": false
+            },
+            {
+              "faction": "PEACE",
+              "id": "player:7",
+              "is_human": false
+            }
+          ],
+          "research": {
+            "player:1": {
+              "accumulated": 0,
+              "owned_tech_ids": [
+                6
+              ],
+              "target_id": -1
+            },
+            "player:2": {
+              "accumulated": 0,
+              "owned_tech_ids": [
+                43
+              ],
+              "target_id": -1
+            },
+            "player:3": {
+              "accumulated": 0,
+              "owned_tech_ids": [
+                2
+              ],
+              "target_id": -1
+            },
+            "player:4": {
+              "accumulated": 0,
+              "owned_tech_ids": [
+                1
+              ],
+              "target_id": -1
+            },
+            "player:5": {
+              "accumulated": 0,
+              "owned_tech_ids": [
+                5
+              ],
+              "target_id": -1
+            },
+            "player:6": {
+              "accumulated": 0,
+              "owned_tech_ids": [
+                4
+              ],
+              "target_id": -1
+            },
+            "player:7": {
+              "accumulated": 0,
+              "owned_tech_ids": [
+                0
+              ],
+              "target_id": -1
+            }
+          },
+          "turn": 1,
+          "units": [
+            {
+              "damage": 0,
+              "id": "unit:player:1:scout-patrol:19:67:0",
+              "movement_spent_thirds": 0,
+              "order_code": 0,
+              "owner": "player:1",
+              "prototype": "scout-patrol",
+              "x": 19,
+              "y": 67
+            },
+            {
+              "damage": 0,
+              "id": "unit:player:2:scout-patrol:1:3:0",
+              "movement_spent_thirds": 0,
+              "order_code": 0,
+              "owner": "player:2",
+              "prototype": "scout-patrol",
+              "x": 1,
+              "y": 3
+            },
+            {
+              "damage": 0,
+              "id": "unit:player:3:scout-patrol:12:8:0",
+              "movement_spent_thirds": 0,
+              "order_code": 0,
+              "owner": "player:3",
+              "prototype": "scout-patrol",
+              "x": 12,
+              "y": 8
+            },
+            {
+              "damage": 0,
+              "id": "unit:player:4:scout-patrol:37:53:0",
+              "movement_spent_thirds": 0,
+              "order_code": 0,
+              "owner": "player:4",
+              "prototype": "scout-patrol",
+              "x": 37,
+              "y": 53
+            },
+            {
+              "damage": 0,
+              "id": "unit:player:5:scout-rover:32:20:0",
+              "movement_spent_thirds": 0,
+              "order_code": 0,
+              "owner": "player:5",
+              "prototype": "scout-rover",
+              "x": 32,
+              "y": 20
+            },
+            {
+              "damage": 0,
+              "id": "unit:player:6:scout-patrol:9:13:0",
+              "movement_spent_thirds": 0,
+              "order_code": 0,
+              "owner": "player:6",
+              "prototype": "scout-patrol",
+              "x": 9,
+              "y": 13
+            },
+            {
+              "damage": 0,
+              "id": "unit:player:7:scout-patrol:14:60:0",
+              "movement_spent_thirds": 0,
+              "order_code": 0,
+              "owner": "player:7",
+              "prototype": "scout-patrol",
+              "x": 14,
+              "y": 60
+            }
+          ]
+        },
+        "shared_prefix": [
+          {
+            "id": "initial",
+            "sha256": "32bca1ba42360a9e365d098e4f338da0fcf53138a6152f080060f7008718bdef"
+          },
+          {
+            "id": "open-commlink",
+            "sha256": "d3484e2f1d43211bd33ec75f84156d5f69d8f57b4ac8c9a78318a778cd8abba6"
+          },
+          {
+            "id": "open-council",
+            "sha256": "00795f256499a5f43a1bbe65ef4235fdb3e5a6c5b4529a45259f89d0a01c39b9"
+          },
+          {
+            "id": "open-ballot",
+            "sha256": "f27405dae716887f9b01b7a0416ab2a1442632257529716dca16632e324226d8"
+          }
+        ],
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "council_window": {
+              "child_count": 0,
+              "id": "council-window",
+              "kind": "council-window",
+              "local_bounds": [
+                122,
+                160,
+                934,
+                555
+              ],
+              "local_visible": true,
+              "parent": null,
+              "registry_index": null,
+              "subtree_visible": true,
+              "viewport_bounds": [
+                122,
+                160,
+                934,
+                555
+              ]
+            },
+            "election": {
+              "candidate_slot": 1,
+              "faction_votes": [
+                0,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "governor": -1,
+              "outcome_code": 0,
+              "pending": 0,
+              "previous_governor": -1,
+              "proposal_code": 0,
+              "proposal_slots": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "vote_slots": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "vote_weights": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                2
+              ]
+            },
+            "id": "open-vote",
+            "paint": {
+              "buttons": {
+                "cancel": [
+                  514,
+                  545,
+                  838,
+                  565
+                ],
+                "ok": [
+                  184,
+                  545,
+                  508,
+                  565
+                ]
+              },
+              "caption": "ELIGIBLE CANDIDATES",
+              "choices": [
+                {
+                  "bounds": [
+                    183,
+                    355,
+                    838,
+                    375
+                  ],
+                  "glyph_bounds": [
+                    186,
+                    359,
+                    247,
+                    371
+                  ],
+                  "highlighted": true,
+                  "id": "abstain",
+                  "index": 0
+                },
+                {
+                  "bounds": [
+                    183,
+                    377,
+                    838,
+                    397
+                  ],
+                  "glyph_bounds": [
+                    187,
+                    381,
+                    236,
+                    393
+                  ],
+                  "highlighted": false,
+                  "id": "deirdre",
+                  "index": 1
+                },
+                {
+                  "bounds": [
+                    183,
+                    399,
+                    838,
+                    419
+                  ],
+                  "glyph_bounds": [
+                    186,
+                    403,
+                    220,
+                    417
+                  ],
+                  "highlighted": false,
+                  "id": "yang",
+                  "index": 2
+                },
+                {
+                  "bounds": [
+                    183,
+                    421,
+                    838,
+                    441
+                  ],
+                  "glyph_bounds": [
+                    186,
+                    425,
+                    248,
+                    437
+                  ],
+                  "highlighted": false,
+                  "id": "zakharov",
+                  "index": 3
+                },
+                {
+                  "bounds": [
+                    183,
+                    443,
+                    838,
+                    463
+                  ],
+                  "glyph_bounds": [
+                    187,
+                    447,
+                    236,
+                    461
+                  ],
+                  "highlighted": false,
+                  "id": "morgan",
+                  "index": 4
+                },
+                {
+                  "bounds": [
+                    183,
+                    465,
+                    838,
+                    485
+                  ],
+                  "glyph_bounds": [
+                    187,
+                    469,
+                    245,
+                    483
+                  ],
+                  "highlighted": false,
+                  "id": "santiago",
+                  "index": 5
+                },
+                {
+                  "bounds": [
+                    183,
+                    487,
+                    838,
+                    507
+                  ],
+                  "glyph_bounds": [
+                    187,
+                    491,
+                    230,
+                    503
+                  ],
+                  "highlighted": false,
+                  "id": "miriam",
+                  "index": 6
+                },
+                {
+                  "bounds": [
+                    183,
+                    509,
+                    838,
+                    529
+                  ],
+                  "glyph_bounds": [
+                    187,
+                    513,
+                    205,
+                    525
+                  ],
+                  "highlighted": false,
+                  "id": "lal",
+                  "index": 7
+                }
+              ],
+              "frames": {
+                "caption": [
+                  171,
+                  198,
+                  846,
+                  224
+                ],
+                "emblem": [
+                  178,
+                  228,
+                  378,
+                  348
+                ],
+                "message": [
+                  380,
+                  226,
+                  852,
+                  353
+                ]
+              }
+            },
+            "result_button": null,
+            "returned_commlink": null,
+            "state_sha256": "6f9f66f734fc0b637e8de20182ebad6a542fe2c753da095f62f9581d30e25441"
+          },
+          {
+            "council_window": {
+              "child_count": 0,
+              "id": "council-window",
+              "kind": "council-window",
+              "local_bounds": [
+                122,
+                160,
+                934,
+                555
+              ],
+              "local_visible": true,
+              "parent": null,
+              "registry_index": null,
+              "subtree_visible": true,
+              "viewport_bounds": [
+                122,
+                160,
+                934,
+                555
+              ]
+            },
+            "election": {
+              "candidate_slot": 1,
+              "faction_votes": [
+                0,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "governor": -1,
+              "outcome_code": 0,
+              "pending": 0,
+              "previous_governor": -1,
+              "proposal_code": 0,
+              "proposal_slots": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "vote_slots": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "vote_weights": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                2
+              ]
+            },
+            "id": "select-deirdre",
+            "paint": {
+              "buttons": {
+                "cancel": [
+                  514,
+                  545,
+                  838,
+                  565
+                ],
+                "ok": [
+                  184,
+                  545,
+                  508,
+                  565
+                ]
+              },
+              "caption": "ELIGIBLE CANDIDATES",
+              "choices": [
+                {
+                  "bounds": [
+                    183,
+                    355,
+                    838,
+                    375
+                  ],
+                  "glyph_bounds": [
+                    186,
+                    359,
+                    247,
+                    371
+                  ],
+                  "highlighted": false,
+                  "id": "abstain",
+                  "index": 0
+                },
+                {
+                  "bounds": [
+                    183,
+                    377,
+                    838,
+                    397
+                  ],
+                  "glyph_bounds": [
+                    187,
+                    381,
+                    236,
+                    393
+                  ],
+                  "highlighted": true,
+                  "id": "deirdre",
+                  "index": 1
+                },
+                {
+                  "bounds": [
+                    183,
+                    399,
+                    838,
+                    419
+                  ],
+                  "glyph_bounds": [
+                    186,
+                    403,
+                    220,
+                    417
+                  ],
+                  "highlighted": false,
+                  "id": "yang",
+                  "index": 2
+                },
+                {
+                  "bounds": [
+                    183,
+                    421,
+                    838,
+                    441
+                  ],
+                  "glyph_bounds": [
+                    186,
+                    425,
+                    248,
+                    437
+                  ],
+                  "highlighted": false,
+                  "id": "zakharov",
+                  "index": 3
+                },
+                {
+                  "bounds": [
+                    183,
+                    443,
+                    838,
+                    463
+                  ],
+                  "glyph_bounds": [
+                    187,
+                    447,
+                    236,
+                    461
+                  ],
+                  "highlighted": false,
+                  "id": "morgan",
+                  "index": 4
+                },
+                {
+                  "bounds": [
+                    183,
+                    465,
+                    838,
+                    485
+                  ],
+                  "glyph_bounds": [
+                    187,
+                    469,
+                    245,
+                    483
+                  ],
+                  "highlighted": false,
+                  "id": "santiago",
+                  "index": 5
+                },
+                {
+                  "bounds": [
+                    183,
+                    487,
+                    838,
+                    507
+                  ],
+                  "glyph_bounds": [
+                    187,
+                    491,
+                    230,
+                    503
+                  ],
+                  "highlighted": false,
+                  "id": "miriam",
+                  "index": 6
+                },
+                {
+                  "bounds": [
+                    183,
+                    509,
+                    838,
+                    529
+                  ],
+                  "glyph_bounds": [
+                    187,
+                    513,
+                    205,
+                    525
+                  ],
+                  "highlighted": false,
+                  "id": "lal",
+                  "index": 7
+                }
+              ],
+              "frames": {
+                "caption": [
+                  171,
+                  198,
+                  846,
+                  224
+                ],
+                "emblem": [
+                  178,
+                  228,
+                  378,
+                  348
+                ],
+                "message": [
+                  380,
+                  226,
+                  852,
+                  353
+                ]
+              }
+            },
+            "result_button": null,
+            "returned_commlink": null,
+            "state_sha256": "6f9f66f734fc0b637e8de20182ebad6a542fe2c753da095f62f9581d30e25441"
+          },
+          {
+            "council_window": {
+              "child_count": 0,
+              "id": "council-window",
+              "kind": "council-window",
+              "local_bounds": [
+                122,
+                160,
+                934,
+                555
+              ],
+              "local_visible": true,
+              "parent": null,
+              "registry_index": null,
+              "subtree_visible": true,
+              "viewport_bounds": [
+                122,
+                160,
+                934,
+                555
+              ]
+            },
+            "election": {
+              "candidate_slot": 7,
+              "faction_votes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "governor": 7,
+              "outcome_code": 1,
+              "pending": 0,
+              "previous_governor": -1,
+              "proposal_code": 0,
+              "proposal_slots": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "vote_slots": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "vote_weights": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                2
+              ]
+            },
+            "id": "cast-vote",
+            "paint": {
+              "ok": [
+                269,
+                656,
+                756,
+                676
+              ],
+              "outcome": {
+                "frame": [
+                  367,
+                  515,
+                  660,
+                  538
+                ],
+                "glyph_bounds": [
+                  454,
+                  519,
+                  573,
+                  534
+                ],
+                "text": "LAL ELECTED"
+              },
+              "seats": [
+                {
+                  "bounds": [
+                    152,
+                    213,
+                    250,
+                    495
+                  ],
+                  "id": "deirdre"
+                },
+                {
+                  "bounds": [
+                    252,
+                    205,
+                    350,
+                    487
+                  ],
+                  "id": "yang"
+                },
+                {
+                  "bounds": [
+                    352,
+                    197,
+                    450,
+                    479
+                  ],
+                  "id": "zakharov"
+                },
+                {
+                  "bounds": [
+                    452,
+                    189,
+                    572,
+                    511
+                  ],
+                  "id": "lal"
+                },
+                {
+                  "bounds": [
+                    574,
+                    197,
+                    672,
+                    479
+                  ],
+                  "id": "santiago"
+                },
+                {
+                  "bounds": [
+                    674,
+                    205,
+                    772,
+                    487
+                  ],
+                  "id": "miriam"
+                },
+                {
+                  "bounds": [
+                    774,
+                    213,
+                    872,
+                    495
+                  ],
+                  "id": "morgan"
+                }
+              ]
+            },
+            "result_button": {
+              "child_count": 0,
+              "id": "ok",
+              "kind": "flat-button",
+              "local_bounds": [
+                269,
+                145,
+                756,
+                165
+              ],
+              "local_visible": true,
+              "parent": "lower-hud",
+              "registry_index": 0,
+              "subtree_visible": true,
+              "viewport_bounds": [
+                269,
+                656,
+                756,
+                676
+              ]
+            },
+            "returned_commlink": null,
+            "state_sha256": "e02f9bd05d63dae226420a40b65183349c90a959a735e55249170632075223f5"
+          },
+          {
+            "council_window": {
+              "child_count": 0,
+              "id": "council-window",
+              "kind": "council-window",
+              "local_bounds": [
+                122,
+                160,
+                934,
+                555
+              ],
+              "local_visible": false,
+              "parent": null,
+              "registry_index": null,
+              "subtree_visible": false,
+              "viewport_bounds": [
+                122,
+                160,
+                934,
+                555
+              ]
+            },
+            "election": {
+              "candidate_slot": 7,
+              "faction_votes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "governor": 7,
+              "outcome_code": 1,
+              "pending": 0,
+              "previous_governor": -1,
+              "proposal_code": 0,
+              "proposal_slots": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "vote_slots": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "vote_weights": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                2
+              ]
+            },
+            "id": "close-result",
+            "paint": {
+              "commlink_button": [
+                908,
+                533,
+                1014,
+                547
+              ]
+            },
+            "result_button": null,
+            "returned_commlink": {
+              "commlink_paint": {
+                "contacts": [
+                  {
+                    "glyph_bounds": [
+                      897,
+                      369,
+                      932,
+                      378
+                    ],
+                    "id": "yang"
+                  },
+                  {
+                    "glyph_bounds": [
+                      897,
+                      387,
+                      950,
+                      394
+                    ],
+                    "id": "zakharov"
+                  },
+                  {
+                    "glyph_bounds": [
+                      896,
+                      405,
+                      943,
+                      414
+                    ],
+                    "id": "morgan"
+                  },
+                  {
+                    "glyph_bounds": [
+                      896,
+                      423,
+                      951,
+                      432
+                    ],
+                    "id": "santiago"
+                  },
+                  {
+                    "glyph_bounds": [
+                      897,
+                      441,
+                      940,
+                      448
+                    ],
+                    "id": "miriam"
+                  },
+                  {
+                    "glyph_bounds": [
+                      897,
+                      459,
+                      922,
+                      466
+                    ],
+                    "id": "lal"
+                  }
+                ],
+                "council": [
+                  896,
+                  474,
+                  1017,
+                  492
+                ],
+                "list_frame": [
+                  891,
+                  363,
+                  1020,
+                  513
+                ],
+                "votes_glyphs": [
+                  930,
+                  500,
+                  980,
+                  507
+                ]
+              },
+              "commlink_widgets": [
+                {
+                  "child_count": 1,
+                  "id": "commlink-list",
+                  "kind": "contacts-window",
+                  "local_bounds": [
+                    886,
+                    357,
+                    1024,
+                    513
+                  ],
+                  "local_visible": true,
+                  "parent": null,
+                  "registry_index": null,
+                  "subtree_visible": true,
+                  "viewport_bounds": [
+                    886,
+                    357,
+                    1024,
+                    513
+                  ]
+                },
+                {
+                  "child_count": 0,
+                  "id": "council",
+                  "kind": "flat-button",
+                  "local_bounds": [
+                    10,
+                    117,
+                    131,
+                    135
+                  ],
+                  "local_visible": true,
+                  "parent": "commlink-list",
+                  "registry_index": 0,
+                  "subtree_visible": true,
+                  "viewport_bounds": [
+                    896,
+                    474,
+                    1017,
+                    492
+                  ]
+                }
+              ],
+              "focused_widget": {
+                "id": "detail-map-control",
+                "parent": "lower-hud",
+                "viewport_bounds": [
+                  960,
+                  725,
+                  1014,
+                  757
+                ]
+              }
+            },
+            "state_sha256": "bd2a8a4665dfeae5bae09b68dd54fbb51e6c9ececfc1de4e870ec5a8dbc6508d"
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "486567f26a1bb1cddcf1b99ca83a697e49b55e9768c8f876b4f210aeedfbca72",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.planetary_governor_vote.v1",
+    "council_reference_sha256": "77abb45d0cdff172d2d6de39c1dd5771cd0421695589929bdb71beb5e4210e8a",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "map_sha256": "b561f828c7bb1108cb02732d2e9ffcfcc9e920f93e48356dcca7ec85e37c7628",
+    "name": "smacx-original-ui",
+    "observation": "Original Governor candidate selection, tally, and return to map.",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "ae344c8f62e376da4453cbb0d60d22dceb25b9e816f3c01d92ec854e2b89b6f5",
+  "version": 1
+}

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-citizen-university-planetary-networks-completion",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "natural-startup",
+          "profile": "ai-research-completion-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "watch": {"faction": "UNIV", "technology_id": 32, "from_turn": 6}
+        },
+        "actions": [
+          {"id": "first-city", "kind": "snapshot"},
+          {"id": "year-2102", "kind": "hold-human-and-end-turn"},
+          {"id": "year-2103", "kind": "hold-human-and-end-turn"},
+          {"id": "year-2104", "kind": "hold-human-and-end-turn"},
+          {"id": "year-2105", "kind": "hold-human-and-end-turn"},
+          {"id": "year-2106", "kind": "hold-human-and-end-turn"},
+          {"id": "year-2107", "kind": "hold-human-and-end-turn"}
+        ]
+      }
+    }
+  ]
+}

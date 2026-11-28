@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "name": "Original Workshop coastal Foil picker and armored Transport design",
+  "cases": [
+    {
+      "id": "workshop-coastal-foil-armored-transport",
+      "algorithm": "ui.workshop_coastal_foil.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid-with-shallow-coast",
+          "reference_rng_seed": 1,
+          "viewport": [1024, 768],
+          "shallow_patch": {"bounds": [20, 63, 27, 72], "contour": 50},
+          "added_starting_technologies": ["DocFlex", "Indust"]
+        },
+        "actions": [
+          "open-workshop",
+          "open-chassis",
+          "choose-infantry",
+          "reopen-on-infantry",
+          "hover-foil",
+          "cancel-hover",
+          "reopen-before-foil",
+          "choose-foil",
+          "reopen-on-foil",
+          "click-unlabelled",
+          "open-weapon",
+          "choose-transport",
+          "open-armor",
+          "choose-synthmetal",
+          "apply-design",
+          "leave",
+          "reopen-workshop",
+          "reselect-design",
+          "close"
+        ]
+      }
+    }
+  ]
+}

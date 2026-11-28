@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "name": "Original first-city production tooltip locations",
+  "cases": [
+    {
+      "id": "first-city-change-and-hurry-tooltip-hover-leave",
+      "algorithm": "ui.first_city_tooltips.v1",
+      "input": {
+        "viewport": [1024, 768],
+        "fixture": "stock seeded first Gaian city",
+        "positions": [[300, 630], [189, 743], [300, 630], [189, 720], [300, 630]]
+      }
+    }
+  ]
+}
