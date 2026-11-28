@@ -1885,6 +1885,31 @@ viewport rectangles and the map badge location relative to its city caption.
 [Original base population contract](ui/classic-scenario-base-population.md) ·
 [Original observations](ui/observations/smac-gog-classic-scenario-base-population.json)
 
+The second Hive guard pair adds four all-player checkpoints and twenty
+native events. Vendetta retains the Scout's order through the next turn
+and its movement reset, with the Scout still at `(1,3)` and Scout Patrol
+production showing seven minerals. With Commlink alone, the original
+nests selection and commit inside the production call, switches back to
+Scout Patrol, and moves the Scout from `(3,3)` to `(4,2)`.
+[Original second Hive guard contract](state_trace/ai-hive-guard-second-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-guard-second.json)
+
+The recreated-design production case adds sixteen checkpoints. The
+original Hurry accepts 82 credits and raises the city store from one
+mineral to sixteen. The next normal turn creates the original slot-66
+Laser Infantry and starts Scout Patrol. The resulting production notice
+and empty native waiting list are both recorded.
+[Original recreated-design production contract](ui/design-workshop-recreated-design-production.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-recreated-design-production.json)
+
+The classic mineral editor case adds thirty checkpoints. Cancel preserves
+twelve accumulated minerals. Confirming nineteen changes the city grid
+and the independent Base Operations report, which shows nineteen of twenty
+and one turn remaining. Restoring twelve returns the original city and
+report values in MY2101.
+[Original base mineral contract](ui/classic-scenario-base-minerals.md) ·
+[Original observations](ui/observations/smac-gog-classic-scenario-base-minerals.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

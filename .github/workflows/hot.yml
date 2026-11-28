@@ -130,7 +130,8 @@ jobs:
           test_cargo_slot_reuse_reference test_workshop_two_base_retirement
           test_classic_scenario_lurking test_classic_stock_pod_west
           test_ai_hive_capital_guard_reference test_workshop_retired_design_recreation
-          test_classic_scenario_base_population -v
+          test_classic_scenario_base_population test_ai_hive_guard_second_reference
+          test_workshop_recreated_design_production test_classic_scenario_base_minerals -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v
