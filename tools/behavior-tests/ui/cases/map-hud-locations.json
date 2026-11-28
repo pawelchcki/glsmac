@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "Original first-city map HUD locations and Scout Hold",
+  "cases": [
+    {
+      "id": "first-city-scout-map-hud",
+      "algorithm": "ui.map_hud_locations.v1",
+      "input": {
+        "fixture": {
+          "kind": "natural-startup",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "viewport": [
+            1024,
+            768
+          ]
+        },
+        "actions": [
+          "ready-scout",
+          "hold-scout"
+        ]
+      }
+    }
+  ]
+}

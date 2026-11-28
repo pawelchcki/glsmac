@@ -352,6 +352,15 @@ native camera and both measured rectangles.
 [Camera pan contract](state_trace/map-pan-locations.md) ·
 [Original spatial observations](state_trace/observations/smacx-gog-2.0-map-pan-locations.json)
 
+The first-city HUD location trace measures 74 painted bounds across two
+checkpoints in two independent runs. It includes unit and tile cards,
+central panes, menu and communications buttons, turn control, minimap,
+world display buttons, and campaign fields. Hold clears the active native
+unit selection while the painted Scout card stays in place and gains
+visible Hold text and two H flag glyphs.
+[Map HUD location contract](ui/map-hud-locations.md) ·
+[Original spatial observations](ui/observations/smacx-gog-2.0-map-hud-locations.json)
+
 The Audio/Visual Preferences trace adds six checkpoints in two independent
 runs. It measures 14 visible buttons, 8 checkbox rows, and 4 volume sliders
 with separate native and painted bounds. Whole Unit Blinks changes when
