@@ -140,6 +140,16 @@ remain separate observations.
 [Stock expansion census contract](state_trace/ai-rival-expansion-stock.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-rival-expansion-stock.json)
 
+The separate farm and resource fixture records eight original checkpoints
+and the production and early movement of three rival Colony Pods. The
+production checkpoints show the Hive Pod in MY2109 and the University and
+Peacekeeper Pods in MY2110. Native home references, mineral transitions,
+population dropping from two to one, and original tile routes agree in
+two runs through MY2114. The loaded terrain census confirms the declared
+resource and improvement inputs. Rival founding remains open.
+[Rival Colony Pod contract](state_trace/ai-rival-pods.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-rival-pods.json)
+
 The first-round execution-order trace records one repeat-2 scenario and two
 all-player checkpoints. It adds 32 original events for faction upkeep, enemy
 turns, global upkeep and one Spartan Scout Rover's position writes. The

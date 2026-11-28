@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-citizen-farm-resource-rival-pods",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "natural-startup-with-map-resource-input",
+          "profile": "ai-rival-pods-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-farm-resource",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "mineral_resource_sites": [
+            [
+              1,
+              3
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              12,
+              8
+            ],
+            [
+              14,
+              60
+            ],
+            [
+              19,
+              67
+            ],
+            [
+              32,
+              20
+            ],
+            [
+              37,
+              53
+            ]
+          ]
+        },
+        "actions": [
+          {
+            "id": "first-city",
+            "kind": "snapshot"
+          },
+          {
+            "id": "year-2102",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2103",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2104",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2105",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2106",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2107",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2108",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2109",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2110",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2111",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2112",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2113",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2114",
+            "kind": "hold-human-and-end-turn"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "first-city",
+            "after_action": "first-city"
+          },
+          {
+            "id": "year-2108",
+            "after_action": "year-2108"
+          },
+          {
+            "id": "year-2109",
+            "after_action": "year-2109"
+          },
+          {
+            "id": "year-2110",
+            "after_action": "year-2110"
+          },
+          {
+            "id": "year-2111",
+            "after_action": "year-2111"
+          },
+          {
+            "id": "year-2112",
+            "after_action": "year-2112"
+          },
+          {
+            "id": "year-2113",
+            "after_action": "year-2113"
+          },
+          {
+            "id": "year-2114",
+            "after_action": "year-2114"
+          }
+        ]
+      }
+    }
+  ]
+}

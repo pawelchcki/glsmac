@@ -64,7 +64,8 @@ jobs:
           test_map_widget_tree test_ai_later_opening_reference test_workshop_persistence
           test_laboratory_locations test_workshop_special_locations test_lower_hud_widget_tree
           test_ingame_menu_locations test_first_city_locations test_ai_rival_expansion_stock_reference
-          test_workshop_neural_abilities test_social_widget_tree -v
+          test_workshop_neural_abilities test_social_widget_tree
+          test_ai_rival_pods_reference -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v
