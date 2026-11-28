@@ -1857,6 +1857,25 @@ the two map positions, art, guide and refusal in the same Mission Year.
 [Original western Pod contract](ui/classic-stock-pod-west.md) ·
 [Original observations](ui/observations/smac-gog-classic-stock-pod-west.json)
 
+The paired original Hive capital cases add six all-player checkpoints and
+twelve native events. Both begin with the same original units and bilateral
+Commlink. With Vendetta added, the Hive retains Scout Patrol production and
+holds its Scout at the capital. The Commlink branch selects and commits
+Colony Pod and moves the Scout from `(1,3)` to `(3,3)`. The viewport and
+native visibility checks retain the distinction between the visible Gaian
+map and the original offscreen Hive decisions.
+[Original Hive capital guard contract](state_trace/ai-hive-capital-guard-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-capital-guard.json)
+
+The Workshop recreation case records fifteen checkpoints beyond the
+two-city retirement. The original Apply restores Laser Infantry to its
+former slot 66 with the same native recipe, stored cost and prototyped
+flag. The displayed price remains sixteen minerals and both cities offer
+the design again. Active projects, waiting orders, the treasury and
+surviving units stay the same.
+[Original design recreation contract](ui/design-workshop-retired-design-recreation.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-retired-design-recreation.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
