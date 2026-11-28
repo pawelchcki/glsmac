@@ -122,7 +122,7 @@ jobs:
           test_classic_scenario_edit_moves test_workshop_second_ability_eligibility
           test_flooded_city_reference test_classic_scenario_edit_home
           test_workshop_queued_upgrade test_classic_scenario_edit_damage
-          test_flooded_shore_reference -v
+          test_flooded_shore_reference test_classic_stock_scenario -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v

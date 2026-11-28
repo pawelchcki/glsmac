@@ -1744,6 +1744,15 @@ remain. The case measures the warning and both original tile readouts.
 [Original flooded-shore contract](state_trace/flooded-shore-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-flooded-shore.json)
 
+The classic stock Explore & Expand case records seventeen checkpoints.
+It measures the four title Scenario choices, load cancellation, ten stock
+folders, both filename paint phases, the original briefing and the playable
+map. The keyboard and HQ show the same four victory, four sudden-death and
+one achieved objectives. Keyboard dismissal returns straight to the map.
+The HQ route restores the root gameplay menu before Menu returns to the map.
+[Original stock Scenario contract](ui/classic-stock-scenario.md) ·
+[Original observations](ui/observations/smac-gog-classic-stock-scenario.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
