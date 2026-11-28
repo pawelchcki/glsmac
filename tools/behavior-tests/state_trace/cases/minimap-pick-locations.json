@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "name": "Original World Map and Detail Map pointer locations",
+  "cases": [
+    {
+      "id": "first-city-minimap-picking-and-recenter",
+      "algorithm": "map.minimap_pick_locations.v1",
+      "input": {
+        "seed": 1,
+        "steps": [
+          {"id": "first-city", "surface": "world-map", "base_label_visible": true, "camera_moves": false},
+          {"id": "world-north", "surface": "world-map", "base_label_visible": false, "camera_moves": true, "input": [895, 650]},
+          {"id": "north-centered", "surface": "world-map", "base_label_visible": true, "camera_moves": false, "input": "c"},
+          {"id": "world-east", "surface": "world-map", "base_label_visible": true, "camera_moves": true, "input": [935, 696]},
+          {"id": "east-centered", "surface": "world-map", "base_label_visible": true, "camera_moves": false, "input": "c"},
+          {"id": "detail-map", "surface": "detail-map", "base_label_visible": true, "camera_moves": false, "input": [984, 742]},
+          {"id": "detail-north-point", "surface": "detail-map", "base_label_visible": true, "camera_moves": false, "input": [895, 650]},
+          {"id": "world-map-restored", "surface": "world-map", "base_label_visible": true, "camera_moves": false, "input": [922, 742]}
+        ]
+      }
+    }
+  ]
+}

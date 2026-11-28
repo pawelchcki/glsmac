@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "Original Energy Banks locations before and after the first turn",
+  "cases": [
+    {
+      "id": "first-city-energy-banks-first-turn",
+      "algorithm": "ui.energy_banks_locations.v1",
+      "input": {
+        "seed": 1,
+        "steps": [
+          {"id": "first-city", "turn": 1, "visible": false},
+          {"id": "first-budget", "turn": 1, "visible": true, "clicks": [[60, 540], [25, 376], [280, 531]]},
+          {"id": "first-budget-closed", "turn": 1, "visible": false, "clicks": [[635, 520]]},
+          {"id": "scout-held", "turn": 1, "visible": false, "action": "hold"},
+          {"id": "second-year", "turn": 2, "visible": false, "action": "advance"},
+          {"id": "second-budget", "turn": 2, "visible": true, "clicks": [[60, 540], [25, 376], [280, 531]]},
+          {"id": "second-budget-closed", "turn": 2, "visible": false, "clicks": [[635, 520]]}
+        ]
+      }
+    }
+  ]
+}

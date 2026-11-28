@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "original-hive-diplomacy-refusal-locations",
+      "algorithm": "ui.hive_diplomacy_locations.v1",
+      "input": {
+        "reference_case": "gaian-hail-hive-decline-proposals"
+      }
+    }
+  ]
+}

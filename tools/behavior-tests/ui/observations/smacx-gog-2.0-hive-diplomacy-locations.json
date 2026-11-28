@@ -1,0 +1,2019 @@
+{
+  "captured_at": "2026-11-28T15:52:03.153027+00:00",
+  "observations": [
+    {
+      "case_sha256": "6e49c90b279f46bef80a2f5dea522232a6b3d4f8d0fd6f445c06b55407c4baff",
+      "id": "original-hive-diplomacy-refusal-locations",
+      "output": {
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "commlink_widgets": [],
+            "focused_widget": {
+              "id": "commlink",
+              "parent": "lower-hud",
+              "viewport_bounds": [
+                908,
+                533,
+                1014,
+                547
+              ]
+            },
+            "hud_controls": {},
+            "id": "initial-known-contact",
+            "native_commlink_button": [
+              908,
+              533,
+              1014,
+              547
+            ],
+            "native_list": null,
+            "paint": {
+              "commlink_button": [
+                908,
+                533,
+                1014,
+                547
+              ]
+            },
+            "pair_status": [
+              8,
+              8
+            ],
+            "popup_widgets": [
+              {
+                "child_count": 0,
+                "id": "diplomacy-popup",
+                "kind": "portrait-popup",
+                "local_bounds": [
+                  178,
+                  105,
+                  878,
+                  555
+                ],
+                "local_visible": false,
+                "parent": null,
+                "registry_index": null,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  178,
+                  105,
+                  878,
+                  555
+                ]
+              }
+            ],
+            "selected_row": null,
+            "session": 0,
+            "state_sha256": "6bdc5b6655f8144406065f06879faa5fd3ee36a17cb918be8112e62c5d04c6a7"
+          },
+          {
+            "commlink_widgets": [
+              {
+                "child_count": 1,
+                "id": "commlink-list",
+                "kind": "contacts-window",
+                "local_bounds": [
+                  886,
+                  357,
+                  1024,
+                  513
+                ],
+                "local_visible": true,
+                "parent": null,
+                "registry_index": null,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  886,
+                  357,
+                  1024,
+                  513
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "council",
+                "kind": "flat-button",
+                "local_bounds": [
+                  10,
+                  117,
+                  131,
+                  135
+                ],
+                "local_visible": true,
+                "parent": "commlink-list",
+                "registry_index": 0,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  896,
+                  474,
+                  1017,
+                  492
+                ]
+              }
+            ],
+            "focused_widget": {
+              "id": "world-map",
+              "parent": "lower-hud",
+              "viewport_bounds": [
+                780,
+                599,
+                1019,
+                718
+              ]
+            },
+            "hud_controls": {},
+            "id": "commlink-open",
+            "native_commlink_button": [
+              908,
+              533,
+              1014,
+              547
+            ],
+            "native_list": null,
+            "paint": {
+              "commlink_button": [
+                908,
+                533,
+                1014,
+                547
+              ],
+              "contact_glyphs": [
+                897,
+                369,
+                932,
+                378
+              ],
+              "council": [
+                896,
+                474,
+                1017,
+                492
+              ],
+              "list_frame": [
+                891,
+                363,
+                1020,
+                513
+              ],
+              "votes_glyphs": [
+                930,
+                500,
+                980,
+                507
+              ]
+            },
+            "pair_status": [
+              8,
+              8
+            ],
+            "popup_widgets": [
+              {
+                "child_count": 0,
+                "id": "diplomacy-popup",
+                "kind": "portrait-popup",
+                "local_bounds": [
+                  178,
+                  105,
+                  878,
+                  555
+                ],
+                "local_visible": false,
+                "parent": null,
+                "registry_index": null,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  178,
+                  105,
+                  878,
+                  555
+                ]
+              }
+            ],
+            "selected_row": null,
+            "session": 0,
+            "state_sha256": "4957b658cd8e88dd21a83ddbf86ccbcf5f6be27b2742a283e725e28555f29916"
+          },
+          {
+            "commlink_widgets": [],
+            "focused_widget": {
+              "id": "profile",
+              "parent": "lower-hud",
+              "viewport_bounds": [
+                514,
+                718,
+                756,
+                738
+              ]
+            },
+            "hud_controls": {
+              "datalinks": [
+                269,
+                718,
+                511,
+                738
+              ],
+              "detail-map-control": [
+                960,
+                725,
+                1014,
+                757
+              ],
+              "hqinfo": [
+                785,
+                725,
+                901,
+                757
+              ],
+              "profile": [
+                514,
+                718,
+                756,
+                738
+              ],
+              "world-map-control": [
+                904,
+                725,
+                958,
+                757
+              ]
+            },
+            "id": "hive-greeting",
+            "native_commlink_button": [
+              908,
+              533,
+              1014,
+              547
+            ],
+            "native_list": null,
+            "paint": {
+              "choices": [],
+              "frames": {
+                "header-frame": [
+                  205,
+                  109,
+                  819,
+                  133
+                ],
+                "message-frame": [
+                  340,
+                  137,
+                  819,
+                  246
+                ],
+                "portrait-frame": [
+                  206,
+                  137,
+                  337,
+                  294
+                ],
+                "top-frame-stroke": [
+                  202,
+                  105,
+                  822,
+                  106
+                ]
+              },
+              "hud_controls": {
+                "datalinks": [
+                  269,
+                  718,
+                  511,
+                  738
+                ],
+                "detail-map-control": [
+                  960,
+                  725,
+                  1014,
+                  757
+                ],
+                "hqinfo": [
+                  785,
+                  725,
+                  901,
+                  757
+                ],
+                "profile": [
+                  514,
+                  718,
+                  756,
+                  738
+                ],
+                "world-map-control": [
+                  904,
+                  725,
+                  958,
+                  757
+                ]
+              },
+              "ok": [
+                211,
+                505,
+                811,
+                525
+              ],
+              "status": null
+            },
+            "pair_status": [
+              8,
+              8
+            ],
+            "popup_widgets": [
+              {
+                "child_count": 1,
+                "id": "diplomacy-popup",
+                "kind": "portrait-popup",
+                "local_bounds": [
+                  178,
+                  105,
+                  878,
+                  555
+                ],
+                "local_visible": true,
+                "parent": null,
+                "registry_index": null,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  178,
+                  105,
+                  878,
+                  555
+                ]
+              },
+              {
+                "child_count": 1,
+                "id": "dialog-0",
+                "kind": "modal-dialog",
+                "local_bounds": [
+                  0,
+                  0,
+                  700,
+                  450
+                ],
+                "local_visible": true,
+                "parent": "diplomacy-popup",
+                "registry_index": 0,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  178,
+                  105,
+                  878,
+                  555
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "dialog-0/ok",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  400,
+                  633,
+                  420
+                ],
+                "local_visible": true,
+                "parent": "dialog-0",
+                "registry_index": 0,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  211,
+                  505,
+                  811,
+                  525
+                ]
+              }
+            ],
+            "selected_row": null,
+            "session": 1,
+            "state_sha256": "9eecac807be40a4c3ecbba2f92470f963506f3fe62be718d04f992272fdcb230"
+          },
+          {
+            "commlink_widgets": [],
+            "focused_widget": {
+              "id": "profile",
+              "parent": "lower-hud",
+              "viewport_bounds": [
+                514,
+                718,
+                756,
+                738
+              ]
+            },
+            "hud_controls": {
+              "datalinks": [
+                269,
+                718,
+                511,
+                738
+              ],
+              "detail-map-control": [
+                960,
+                725,
+                1014,
+                757
+              ],
+              "hqinfo": [
+                785,
+                725,
+                901,
+                757
+              ],
+              "profile": [
+                514,
+                718,
+                756,
+                738
+              ],
+              "world-map-control": [
+                904,
+                725,
+                958,
+                757
+              ]
+            },
+            "id": "tech-barter",
+            "native_commlink_button": [
+              908,
+              533,
+              1014,
+              547
+            ],
+            "native_list": {
+              "count": 3,
+              "selected": 0
+            },
+            "paint": {
+              "choices": [
+                {
+                  "bounds": [
+                    211,
+                    305,
+                    808,
+                    325
+                  ],
+                  "glyph_bounds": [
+                    215,
+                    309,
+                    249,
+                    321
+                  ],
+                  "highlighted": true,
+                  "id": "decline-exchange",
+                  "index": 0
+                },
+                {
+                  "bounds": [
+                    211,
+                    327,
+                    808,
+                    347
+                  ],
+                  "glyph_bounds": [
+                    215,
+                    331,
+                    298,
+                    343
+                  ],
+                  "highlighted": false,
+                  "id": "accept-exchange",
+                  "index": 1
+                },
+                {
+                  "bounds": [
+                    211,
+                    349,
+                    808,
+                    369
+                  ],
+                  "glyph_bounds": [
+                    215,
+                    353,
+                    477,
+                    367
+                  ],
+                  "highlighted": false,
+                  "id": "consult-datalinks",
+                  "index": 2
+                }
+              ],
+              "frames": {
+                "header-frame": [
+                  205,
+                  109,
+                  819,
+                  133
+                ],
+                "message-frame": [
+                  340,
+                  137,
+                  819,
+                  226
+                ],
+                "portrait-frame": [
+                  206,
+                  137,
+                  337,
+                  294
+                ],
+                "top-frame-stroke": [
+                  202,
+                  105,
+                  822,
+                  106
+                ]
+              },
+              "hud_controls": {
+                "datalinks": [
+                  269,
+                  718,
+                  511,
+                  738
+                ],
+                "detail-map-control": [
+                  960,
+                  725,
+                  1014,
+                  757
+                ],
+                "hqinfo": [
+                  785,
+                  725,
+                  901,
+                  757
+                ],
+                "profile": [
+                  514,
+                  718,
+                  756,
+                  738
+                ],
+                "world-map-control": [
+                  904,
+                  725,
+                  958,
+                  757
+                ]
+              },
+              "ok": [
+                211,
+                505,
+                811,
+                525
+              ],
+              "status": null
+            },
+            "pair_status": [
+              8,
+              8
+            ],
+            "popup_widgets": [
+              {
+                "child_count": 1,
+                "id": "diplomacy-popup",
+                "kind": "portrait-popup",
+                "local_bounds": [
+                  178,
+                  105,
+                  878,
+                  555
+                ],
+                "local_visible": true,
+                "parent": null,
+                "registry_index": null,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  178,
+                  105,
+                  878,
+                  555
+                ]
+              },
+              {
+                "child_count": 2,
+                "id": "dialog-0",
+                "kind": "modal-dialog",
+                "local_bounds": [
+                  0,
+                  0,
+                  700,
+                  450
+                ],
+                "local_visible": true,
+                "parent": "diplomacy-popup",
+                "registry_index": 0,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  178,
+                  105,
+                  878,
+                  555
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "dialog-0/ok",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  400,
+                  633,
+                  420
+                ],
+                "local_visible": true,
+                "parent": "dialog-0",
+                "registry_index": 0,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  211,
+                  505,
+                  811,
+                  525
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "dialog-0/choice-list",
+                "kind": "choice-list",
+                "local_bounds": [
+                  33,
+                  199,
+                  633,
+                  384
+                ],
+                "local_visible": true,
+                "parent": "dialog-0",
+                "registry_index": 1,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  211,
+                  304,
+                  811,
+                  489
+                ]
+              }
+            ],
+            "selected_row": 0,
+            "session": 1,
+            "state_sha256": "33c62eed752c2cf0d1b1ef7ee13b44a92f24509a0d0ad71325ad3d6e6055228a"
+          },
+          {
+            "commlink_widgets": [],
+            "focused_widget": {
+              "id": "profile",
+              "parent": "lower-hud",
+              "viewport_bounds": [
+                514,
+                718,
+                756,
+                738
+              ]
+            },
+            "hud_controls": {
+              "datalinks": [
+                269,
+                718,
+                511,
+                738
+              ],
+              "detail-map-control": [
+                960,
+                725,
+                1014,
+                757
+              ],
+              "hqinfo": [
+                785,
+                725,
+                901,
+                757
+              ],
+              "profile": [
+                514,
+                718,
+                756,
+                738
+              ],
+              "world-map-control": [
+                904,
+                725,
+                958,
+                757
+              ]
+            },
+            "id": "tech-appeal",
+            "native_commlink_button": [
+              908,
+              533,
+              1014,
+              547
+            ],
+            "native_list": {
+              "count": 5,
+              "selected": 0
+            },
+            "paint": {
+              "choices": [
+                {
+                  "bounds": [
+                    211,
+                    305,
+                    808,
+                    325
+                  ],
+                  "glyph_bounds": [
+                    215,
+                    309,
+                    633,
+                    323
+                  ],
+                  "highlighted": true,
+                  "id": "decline-request",
+                  "index": 0
+                },
+                {
+                  "bounds": [
+                    211,
+                    327,
+                    808,
+                    347
+                  ],
+                  "glyph_bounds": [
+                    215,
+                    331,
+                    694,
+                    345
+                  ],
+                  "highlighted": false,
+                  "id": "gift-technology",
+                  "index": 1
+                },
+                {
+                  "bounds": [
+                    211,
+                    349,
+                    808,
+                    369
+                  ],
+                  "glyph_bounds": [
+                    215,
+                    353,
+                    645,
+                    367
+                  ],
+                  "highlighted": false,
+                  "id": "request-payment",
+                  "index": 2
+                },
+                {
+                  "bounds": [
+                    211,
+                    371,
+                    808,
+                    391
+                  ],
+                  "glyph_bounds": [
+                    215,
+                    375,
+                    683,
+                    389
+                  ],
+                  "highlighted": false,
+                  "id": "request-exchange",
+                  "index": 3
+                },
+                {
+                  "bounds": [
+                    211,
+                    393,
+                    808,
+                    413
+                  ],
+                  "glyph_bounds": [
+                    215,
+                    397,
+                    335,
+                    409
+                  ],
+                  "highlighted": false,
+                  "id": "consult-datalinks",
+                  "index": 4
+                }
+              ],
+              "frames": {
+                "header-frame": [
+                  205,
+                  109,
+                  819,
+                  133
+                ],
+                "message-frame": [
+                  340,
+                  137,
+                  819,
+                  206
+                ],
+                "portrait-frame": [
+                  206,
+                  137,
+                  337,
+                  294
+                ],
+                "top-frame-stroke": [
+                  202,
+                  105,
+                  822,
+                  106
+                ]
+              },
+              "hud_controls": {
+                "datalinks": [
+                  269,
+                  718,
+                  511,
+                  738
+                ],
+                "detail-map-control": [
+                  960,
+                  725,
+                  1014,
+                  757
+                ],
+                "hqinfo": [
+                  785,
+                  725,
+                  901,
+                  757
+                ],
+                "profile": [
+                  514,
+                  718,
+                  756,
+                  738
+                ],
+                "world-map-control": [
+                  904,
+                  725,
+                  958,
+                  757
+                ]
+              },
+              "ok": [
+                211,
+                505,
+                811,
+                525
+              ],
+              "status": null
+            },
+            "pair_status": [
+              8,
+              8
+            ],
+            "popup_widgets": [
+              {
+                "child_count": 1,
+                "id": "diplomacy-popup",
+                "kind": "portrait-popup",
+                "local_bounds": [
+                  178,
+                  105,
+                  878,
+                  555
+                ],
+                "local_visible": true,
+                "parent": null,
+                "registry_index": null,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  178,
+                  105,
+                  878,
+                  555
+                ]
+              },
+              {
+                "child_count": 2,
+                "id": "dialog-0",
+                "kind": "modal-dialog",
+                "local_bounds": [
+                  0,
+                  0,
+                  700,
+                  450
+                ],
+                "local_visible": true,
+                "parent": "diplomacy-popup",
+                "registry_index": 0,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  178,
+                  105,
+                  878,
+                  555
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "dialog-0/ok",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  400,
+                  633,
+                  420
+                ],
+                "local_visible": true,
+                "parent": "dialog-0",
+                "registry_index": 0,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  211,
+                  505,
+                  811,
+                  525
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "dialog-0/choice-list",
+                "kind": "choice-list",
+                "local_bounds": [
+                  33,
+                  199,
+                  633,
+                  384
+                ],
+                "local_visible": true,
+                "parent": "dialog-0",
+                "registry_index": 1,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  211,
+                  304,
+                  811,
+                  489
+                ]
+              }
+            ],
+            "selected_row": 0,
+            "session": 1,
+            "state_sha256": "ef784e6a11c745f273f1dfe680c916fbe8a9deb255117d35ce276666ec5038b1"
+          },
+          {
+            "commlink_widgets": [],
+            "focused_widget": {
+              "id": "profile",
+              "parent": "lower-hud",
+              "viewport_bounds": [
+                514,
+                718,
+                756,
+                738
+              ]
+            },
+            "hud_controls": {
+              "datalinks": [
+                269,
+                718,
+                511,
+                738
+              ],
+              "detail-map-control": [
+                960,
+                725,
+                1014,
+                757
+              ],
+              "hqinfo": [
+                785,
+                725,
+                901,
+                757
+              ],
+              "profile": [
+                514,
+                718,
+                756,
+                738
+              ],
+              "world-map-control": [
+                904,
+                725,
+                958,
+                757
+              ]
+            },
+            "id": "treaty-offer",
+            "native_commlink_button": [
+              908,
+              533,
+              1014,
+              547
+            ],
+            "native_list": {
+              "count": 2,
+              "selected": 0
+            },
+            "paint": {
+              "choices": [
+                {
+                  "bounds": [
+                    211,
+                    305,
+                    808,
+                    325
+                  ],
+                  "glyph_bounds": [
+                    215,
+                    309,
+                    555,
+                    323
+                  ],
+                  "highlighted": true,
+                  "id": "accept-treaty",
+                  "index": 0
+                },
+                {
+                  "bounds": [
+                    211,
+                    327,
+                    808,
+                    347
+                  ],
+                  "glyph_bounds": [
+                    215,
+                    331,
+                    663,
+                    345
+                  ],
+                  "highlighted": false,
+                  "id": "refuse-treaty",
+                  "index": 1
+                }
+              ],
+              "frames": {
+                "header-frame": [
+                  205,
+                  109,
+                  819,
+                  133
+                ],
+                "message-frame": [
+                  340,
+                  137,
+                  819,
+                  206
+                ],
+                "portrait-frame": [
+                  206,
+                  137,
+                  337,
+                  294
+                ],
+                "top-frame-stroke": [
+                  202,
+                  105,
+                  822,
+                  106
+                ]
+              },
+              "hud_controls": {
+                "datalinks": [
+                  269,
+                  718,
+                  511,
+                  738
+                ],
+                "detail-map-control": [
+                  960,
+                  725,
+                  1014,
+                  757
+                ],
+                "hqinfo": [
+                  785,
+                  725,
+                  901,
+                  757
+                ],
+                "profile": [
+                  514,
+                  718,
+                  756,
+                  738
+                ],
+                "world-map-control": [
+                  904,
+                  725,
+                  958,
+                  757
+                ]
+              },
+              "ok": [
+                211,
+                505,
+                811,
+                525
+              ],
+              "status": null
+            },
+            "pair_status": [
+              65548,
+              65548
+            ],
+            "popup_widgets": [
+              {
+                "child_count": 2,
+                "id": "diplomacy-popup",
+                "kind": "portrait-popup",
+                "local_bounds": [
+                  178,
+                  105,
+                  878,
+                  555
+                ],
+                "local_visible": true,
+                "parent": null,
+                "registry_index": null,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  178,
+                  105,
+                  878,
+                  555
+                ]
+              },
+              {
+                "child_count": 2,
+                "id": "dialog-0",
+                "kind": "modal-dialog",
+                "local_bounds": [
+                  0,
+                  0,
+                  700,
+                  450
+                ],
+                "local_visible": true,
+                "parent": "diplomacy-popup",
+                "registry_index": 0,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  178,
+                  105,
+                  878,
+                  555
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "dialog-0/ok",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  400,
+                  633,
+                  420
+                ],
+                "local_visible": true,
+                "parent": "dialog-0",
+                "registry_index": 0,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  211,
+                  505,
+                  811,
+                  525
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "dialog-0/choice-list",
+                "kind": "choice-list",
+                "local_bounds": [
+                  33,
+                  199,
+                  633,
+                  384
+                ],
+                "local_visible": true,
+                "parent": "dialog-0",
+                "registry_index": 1,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  211,
+                  304,
+                  811,
+                  489
+                ]
+              },
+              {
+                "child_count": 2,
+                "id": "dialog-1",
+                "kind": "modal-dialog",
+                "local_bounds": [
+                  0,
+                  0,
+                  700,
+                  450
+                ],
+                "local_visible": false,
+                "parent": "diplomacy-popup",
+                "registry_index": 1,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  178,
+                  105,
+                  878,
+                  555
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "dialog-1/ok",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  400,
+                  633,
+                  420
+                ],
+                "local_visible": true,
+                "parent": "dialog-1",
+                "registry_index": 0,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  211,
+                  505,
+                  811,
+                  525
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "dialog-1/choice-list",
+                "kind": "choice-list",
+                "local_bounds": [
+                  33,
+                  199,
+                  633,
+                  384
+                ],
+                "local_visible": true,
+                "parent": "dialog-1",
+                "registry_index": 1,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  211,
+                  304,
+                  811,
+                  489
+                ]
+              }
+            ],
+            "selected_row": 0,
+            "session": 1,
+            "state_sha256": "fe064d75cd72b6753573e0baab51491eb3715850e888f70a1c5afd562d17750e"
+          },
+          {
+            "commlink_widgets": [],
+            "focused_widget": {
+              "id": "profile",
+              "parent": "lower-hud",
+              "viewport_bounds": [
+                514,
+                718,
+                756,
+                738
+              ]
+            },
+            "hud_controls": {
+              "datalinks": [
+                269,
+                718,
+                511,
+                738
+              ],
+              "detail-map-control": [
+                960,
+                725,
+                1014,
+                757
+              ],
+              "hqinfo": [
+                785,
+                725,
+                901,
+                757
+              ],
+              "profile": [
+                514,
+                718,
+                756,
+                738
+              ],
+              "world-map-control": [
+                904,
+                725,
+                958,
+                757
+              ]
+            },
+            "id": "treaty-refusal-highlight",
+            "native_commlink_button": [
+              908,
+              533,
+              1014,
+              547
+            ],
+            "native_list": {
+              "count": 2,
+              "selected": 1
+            },
+            "paint": {
+              "choices": [
+                {
+                  "bounds": [
+                    211,
+                    305,
+                    808,
+                    325
+                  ],
+                  "glyph_bounds": [
+                    215,
+                    309,
+                    555,
+                    323
+                  ],
+                  "highlighted": false,
+                  "id": "accept-treaty",
+                  "index": 0
+                },
+                {
+                  "bounds": [
+                    211,
+                    327,
+                    808,
+                    347
+                  ],
+                  "glyph_bounds": [
+                    215,
+                    331,
+                    663,
+                    345
+                  ],
+                  "highlighted": true,
+                  "id": "refuse-treaty",
+                  "index": 1
+                }
+              ],
+              "frames": {
+                "header-frame": [
+                  205,
+                  109,
+                  819,
+                  133
+                ],
+                "message-frame": [
+                  340,
+                  137,
+                  819,
+                  206
+                ],
+                "portrait-frame": [
+                  206,
+                  137,
+                  337,
+                  294
+                ],
+                "top-frame-stroke": [
+                  202,
+                  105,
+                  822,
+                  106
+                ]
+              },
+              "hud_controls": {
+                "datalinks": [
+                  269,
+                  718,
+                  511,
+                  738
+                ],
+                "detail-map-control": [
+                  960,
+                  725,
+                  1014,
+                  757
+                ],
+                "hqinfo": [
+                  785,
+                  725,
+                  901,
+                  757
+                ],
+                "profile": [
+                  514,
+                  718,
+                  756,
+                  738
+                ],
+                "world-map-control": [
+                  904,
+                  725,
+                  958,
+                  757
+                ]
+              },
+              "ok": [
+                211,
+                505,
+                811,
+                525
+              ],
+              "status": null
+            },
+            "pair_status": [
+              65548,
+              65548
+            ],
+            "popup_widgets": [
+              {
+                "child_count": 2,
+                "id": "diplomacy-popup",
+                "kind": "portrait-popup",
+                "local_bounds": [
+                  178,
+                  105,
+                  878,
+                  555
+                ],
+                "local_visible": true,
+                "parent": null,
+                "registry_index": null,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  178,
+                  105,
+                  878,
+                  555
+                ]
+              },
+              {
+                "child_count": 2,
+                "id": "dialog-0",
+                "kind": "modal-dialog",
+                "local_bounds": [
+                  0,
+                  0,
+                  700,
+                  450
+                ],
+                "local_visible": true,
+                "parent": "diplomacy-popup",
+                "registry_index": 0,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  178,
+                  105,
+                  878,
+                  555
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "dialog-0/ok",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  400,
+                  633,
+                  420
+                ],
+                "local_visible": true,
+                "parent": "dialog-0",
+                "registry_index": 0,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  211,
+                  505,
+                  811,
+                  525
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "dialog-0/choice-list",
+                "kind": "choice-list",
+                "local_bounds": [
+                  33,
+                  199,
+                  633,
+                  384
+                ],
+                "local_visible": true,
+                "parent": "dialog-0",
+                "registry_index": 1,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  211,
+                  304,
+                  811,
+                  489
+                ]
+              },
+              {
+                "child_count": 2,
+                "id": "dialog-1",
+                "kind": "modal-dialog",
+                "local_bounds": [
+                  0,
+                  0,
+                  700,
+                  450
+                ],
+                "local_visible": false,
+                "parent": "diplomacy-popup",
+                "registry_index": 1,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  178,
+                  105,
+                  878,
+                  555
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "dialog-1/ok",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  400,
+                  633,
+                  420
+                ],
+                "local_visible": true,
+                "parent": "dialog-1",
+                "registry_index": 0,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  211,
+                  505,
+                  811,
+                  525
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "dialog-1/choice-list",
+                "kind": "choice-list",
+                "local_bounds": [
+                  33,
+                  199,
+                  633,
+                  384
+                ],
+                "local_visible": true,
+                "parent": "dialog-1",
+                "registry_index": 1,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  211,
+                  304,
+                  811,
+                  489
+                ]
+              }
+            ],
+            "selected_row": 1,
+            "session": 1,
+            "state_sha256": "d259a3c9de669679b7716be1074638c091f305524151a83ae331244213db5b97"
+          },
+          {
+            "commlink_widgets": [],
+            "focused_widget": {
+              "id": "profile",
+              "parent": "lower-hud",
+              "viewport_bounds": [
+                514,
+                718,
+                756,
+                738
+              ]
+            },
+            "hud_controls": {
+              "datalinks": [
+                269,
+                718,
+                511,
+                738
+              ],
+              "detail-map-control": [
+                960,
+                725,
+                1014,
+                757
+              ],
+              "hqinfo": [
+                785,
+                725,
+                901,
+                757
+              ],
+              "profile": [
+                514,
+                718,
+                756,
+                738
+              ],
+              "world-map-control": [
+                904,
+                725,
+                958,
+                757
+              ]
+            },
+            "id": "truce-further-business",
+            "native_commlink_button": [
+              908,
+              533,
+              1014,
+              547
+            ],
+            "native_list": {
+              "count": 3,
+              "selected": 0
+            },
+            "paint": {
+              "choices": [
+                {
+                  "bounds": [
+                    211,
+                    305,
+                    808,
+                    325
+                  ],
+                  "glyph_bounds": [
+                    215,
+                    309,
+                    524,
+                    321
+                  ],
+                  "highlighted": true,
+                  "id": "end-call",
+                  "index": 0
+                },
+                {
+                  "bounds": [
+                    211,
+                    327,
+                    808,
+                    347
+                  ],
+                  "glyph_bounds": [
+                    215,
+                    331,
+                    411,
+                    345
+                  ],
+                  "highlighted": false,
+                  "id": "make-proposal",
+                  "index": 1
+                },
+                {
+                  "bounds": [
+                    211,
+                    349,
+                    808,
+                    369
+                  ],
+                  "glyph_bounds": [
+                    215,
+                    353,
+                    545,
+                    367
+                  ],
+                  "highlighted": false,
+                  "id": "protest-territory",
+                  "index": 2
+                }
+              ],
+              "frames": {
+                "header-frame": [
+                  205,
+                  109,
+                  819,
+                  133
+                ],
+                "message-frame": [
+                  340,
+                  137,
+                  819,
+                  166
+                ],
+                "portrait-frame": [
+                  206,
+                  137,
+                  337,
+                  294
+                ],
+                "top-frame-stroke": [
+                  202,
+                  105,
+                  822,
+                  106
+                ]
+              },
+              "hud_controls": {
+                "datalinks": [
+                  269,
+                  718,
+                  511,
+                  738
+                ],
+                "detail-map-control": [
+                  960,
+                  725,
+                  1014,
+                  757
+                ],
+                "hqinfo": [
+                  785,
+                  725,
+                  901,
+                  757
+                ],
+                "profile": [
+                  514,
+                  718,
+                  756,
+                  738
+                ],
+                "world-map-control": [
+                  904,
+                  725,
+                  958,
+                  757
+                ]
+              },
+              "ok": [
+                211,
+                505,
+                811,
+                525
+              ],
+              "status": {
+                "bounds": [
+                  347,
+                  623,
+                  388,
+                  632
+                ],
+                "text": "TRUCE"
+              }
+            },
+            "pair_status": [
+              65548,
+              65548
+            ],
+            "popup_widgets": [
+              {
+                "child_count": 2,
+                "id": "diplomacy-popup",
+                "kind": "portrait-popup",
+                "local_bounds": [
+                  178,
+                  105,
+                  878,
+                  555
+                ],
+                "local_visible": true,
+                "parent": null,
+                "registry_index": null,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  178,
+                  105,
+                  878,
+                  555
+                ]
+              },
+              {
+                "child_count": 2,
+                "id": "dialog-0",
+                "kind": "modal-dialog",
+                "local_bounds": [
+                  0,
+                  0,
+                  700,
+                  450
+                ],
+                "local_visible": true,
+                "parent": "diplomacy-popup",
+                "registry_index": 0,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  178,
+                  105,
+                  878,
+                  555
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "dialog-0/ok",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  400,
+                  633,
+                  420
+                ],
+                "local_visible": true,
+                "parent": "dialog-0",
+                "registry_index": 0,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  211,
+                  505,
+                  811,
+                  525
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "dialog-0/choice-list",
+                "kind": "choice-list",
+                "local_bounds": [
+                  33,
+                  199,
+                  633,
+                  384
+                ],
+                "local_visible": true,
+                "parent": "dialog-0",
+                "registry_index": 1,
+                "subtree_visible": true,
+                "viewport_bounds": [
+                  211,
+                  304,
+                  811,
+                  489
+                ]
+              },
+              {
+                "child_count": 2,
+                "id": "dialog-1",
+                "kind": "modal-dialog",
+                "local_bounds": [
+                  0,
+                  0,
+                  700,
+                  450
+                ],
+                "local_visible": false,
+                "parent": "diplomacy-popup",
+                "registry_index": 1,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  178,
+                  105,
+                  878,
+                  555
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "dialog-1/ok",
+                "kind": "flat-button",
+                "local_bounds": [
+                  33,
+                  400,
+                  633,
+                  420
+                ],
+                "local_visible": true,
+                "parent": "dialog-1",
+                "registry_index": 0,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  211,
+                  505,
+                  811,
+                  525
+                ]
+              },
+              {
+                "child_count": 0,
+                "id": "dialog-1/choice-list",
+                "kind": "choice-list",
+                "local_bounds": [
+                  33,
+                  199,
+                  633,
+                  384
+                ],
+                "local_visible": true,
+                "parent": "dialog-1",
+                "registry_index": 1,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  211,
+                  304,
+                  811,
+                  489
+                ]
+              }
+            ],
+            "selected_row": 0,
+            "session": 1,
+            "state_sha256": "99c18d10c6cd668fd7a17d50eabf20c5972b6e3cd391d4293ad54821e071bceb"
+          },
+          {
+            "commlink_widgets": [],
+            "focused_widget": {
+              "id": "commlink",
+              "parent": "lower-hud",
+              "viewport_bounds": [
+                908,
+                533,
+                1014,
+                547
+              ]
+            },
+            "hud_controls": {},
+            "id": "returned-to-map",
+            "native_commlink_button": [
+              908,
+              533,
+              1014,
+              547
+            ],
+            "native_list": null,
+            "paint": {
+              "commlink_button": [
+                908,
+                533,
+                1014,
+                547
+              ]
+            },
+            "pair_status": [
+              2281766924,
+              2281766924
+            ],
+            "popup_widgets": [
+              {
+                "child_count": 0,
+                "id": "diplomacy-popup",
+                "kind": "portrait-popup",
+                "local_bounds": [
+                  178,
+                  105,
+                  878,
+                  555
+                ],
+                "local_visible": false,
+                "parent": null,
+                "registry_index": null,
+                "subtree_visible": false,
+                "viewport_bounds": [
+                  178,
+                  105,
+                  878,
+                  555
+                ]
+              }
+            ],
+            "selected_row": null,
+            "session": 0,
+            "state_sha256": "b3714a45c840fd0ec30fd867dfbc5c090f8dde3abd4f390d90b801268e6f71ca"
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "50038cf1f211fa223a8e971fedfb6fde1811464a650ee5db42d3c85b77940c2e",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.hive_diplomacy_locations.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "map_sha256": "b561f828c7bb1108cb02732d2e9ffcfcc9e920f93e48356dcca7ec85e37c7628",
+    "name": "smacx-original-ui",
+    "observation": "Original Hive popup, portrait frames, choice rows, and focus through refusal.",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2",
+    "state_baseline_sha256": "dbcc9e651cdf63b68d38fcb138e74843379568bc7546e0e9d4aa1ffa817116e1"
+  },
+  "repeat": 2,
+  "suite_sha256": "ba28b8dfb154a0e79bc983db9a5b596d779b76f3b1dbce6c229249617086f866",
+  "version": 1
+}

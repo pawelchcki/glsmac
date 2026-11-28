@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "name": "Original first-city Formers Hurry partial payment",
+  "cases": [
+    {
+      "id": "first-city-hurry-pay-ten-for-formers",
+      "algorithm": "ui.first_city_hurry.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "reference_rng_seed": 1,
+          "viewport": [1024, 768],
+          "energy_input": "stock",
+          "payment": 10
+        },
+        "actions": [
+          "open-base",
+          "open-hurry",
+          "cancel-hurry",
+          "reopen-hurry",
+          "highlight-partial",
+          "open-payment",
+          "type-payment",
+          "confirm-payment",
+          "close-base"
+        ]
+      }
+    }
+  ]
+}

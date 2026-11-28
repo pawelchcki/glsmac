@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "name": "Classic original random-map size and difficulty locations",
+  "cases": [
+    {
+      "id": "classic-random-map-size-difficulty",
+      "algorithm": "ui.classic_random_map_setup_locations.v1",
+      "input": {
+        "executable": "terran.exe",
+        "viewport": [1024, 768],
+        "keys": ["Enter", "Enter", "ArrowDown", "ArrowUp", "Enter", "ArrowDown", "ArrowUp"]
+      }
+    }
+  ]
+}

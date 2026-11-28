@@ -1,0 +1,3679 @@
+{
+  "captured_at": "2026-11-28T15:50:21.586105+00:00",
+  "observations": [
+    {
+      "case_sha256": "ac1998dce50eadeb7e7635f85d65cf9fafb30fc25f48c1b8dc9a958022b40668",
+      "id": "first-city-datalinks-and-technology-history",
+      "output": {
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "id": "first-city-map",
+            "panel": null
+          },
+          {
+            "id": "datalinks-open",
+            "panel": {
+              "article": {
+                "bounds": [
+                  348,
+                  34,
+                  885,
+                  494
+                ],
+                "graph": null,
+                "quote_lines": [],
+                "text_lines": [
+                  [
+                    355,
+                    70,
+                    872,
+                    83
+                  ],
+                  [
+                    355,
+                    86,
+                    879,
+                    99
+                  ],
+                  [
+                    355,
+                    118,
+                    871,
+                    131
+                  ],
+                  [
+                    355,
+                    134,
+                    639,
+                    147
+                  ],
+                  [
+                    354,
+                    150,
+                    672,
+                    163
+                  ],
+                  [
+                    354,
+                    166,
+                    646,
+                    179
+                  ],
+                  [
+                    354,
+                    182,
+                    809,
+                    195
+                  ],
+                  [
+                    354,
+                    198,
+                    833,
+                    211
+                  ],
+                  [
+                    354,
+                    230,
+                    840,
+                    243
+                  ]
+                ],
+                "title": "ZONE OF CONTROL",
+                "title_bounds": [
+                  529,
+                  45,
+                  701,
+                  57
+                ]
+              },
+              "category_controls": [
+                {
+                  "bounds": [
+                    8,
+                    570,
+                    241,
+                    592
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    63,
+                    576,
+                    183,
+                    586
+                  ],
+                  "label": "BASIC CONCEPTS",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    594,
+                    241,
+                    616
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    45,
+                    600,
+                    200,
+                    610
+                  ],
+                  "label": "ADVANCED CONCEPTS",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    618,
+                    241,
+                    640
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    62,
+                    624,
+                    180,
+                    634
+                  ],
+                  "label": "ALL CATEGORIES",
+                  "row": 2,
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    8,
+                    642,
+                    241,
+                    664
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    61,
+                    648,
+                    186,
+                    658
+                  ],
+                  "label": "BASIC UNIT TYPES",
+                  "row": 3,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    666,
+                    241,
+                    688
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    70,
+                    672,
+                    177,
+                    682
+                  ],
+                  "label": "CHASSIS TYPES",
+                  "row": 4,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    690,
+                    241,
+                    712
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    66,
+                    696,
+                    180,
+                    706
+                  ],
+                  "label": "REACTOR TYPES",
+                  "row": 5,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    714,
+                    241,
+                    736
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    35,
+                    720,
+                    211,
+                    730
+                  ],
+                  "label": "WEAPONS AND MODULES",
+                  "row": 6,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    738,
+                    241,
+                    760
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    73,
+                    744,
+                    174,
+                    754
+                  ],
+                  "label": "ARMOR TYPES",
+                  "row": 7,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    783,
+                    570,
+                    1016,
+                    592
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    832,
+                    576,
+                    964,
+                    586
+                  ],
+                  "label": "FACTION PROFILES",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    783,
+                    594,
+                    1016,
+                    616
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    840,
+                    600,
+                    955,
+                    610
+                  ],
+                  "label": "TECH ADVANCES",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    783,
+                    618,
+                    1016,
+                    640
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    835,
+                    624,
+                    962,
+                    634
+                  ],
+                  "label": "SOCIETY EFFECTS",
+                  "row": 2,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    783,
+                    642,
+                    1016,
+                    664
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    837,
+                    648,
+                    961,
+                    658
+                  ],
+                  "label": "SOCIETY MODELS",
+                  "row": 3,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    783,
+                    666,
+                    1016,
+                    688
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    832,
+                    672,
+                    964,
+                    682
+                  ],
+                  "label": "SECRET PROJECTS",
+                  "row": 4,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    783,
+                    690,
+                    1016,
+                    712
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    841,
+                    696,
+                    954,
+                    706
+                  ],
+                  "label": "BASE FACILITIES",
+                  "row": 5,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    783,
+                    714,
+                    1016,
+                    736
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    842,
+                    720,
+                    955,
+                    730
+                  ],
+                  "label": "TERRAFORMING",
+                  "row": 6,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    783,
+                    738,
+                    1016,
+                    760
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    833,
+                    744,
+                    959,
+                    754
+                  ],
+                  "label": "SPECIAL ABILITIES",
+                  "row": 7,
+                  "selected": false
+                }
+              ],
+              "footer": {
+                "back": {
+                  "bounds": [
+                    264,
+                    502,
+                    510,
+                    522
+                  ],
+                  "glyph_bounds": [
+                    368,
+                    507,
+                    405,
+                    517
+                  ],
+                  "label": "BACK"
+                },
+                "exit": {
+                  "bounds": [
+                    514,
+                    502,
+                    760,
+                    522
+                  ],
+                  "glyph_bounds": [
+                    622,
+                    507,
+                    651,
+                    517
+                  ],
+                  "label": "EXIT"
+                }
+              },
+              "library": {
+                "bounds": [
+                  139,
+                  34,
+                  345,
+                  494
+                ],
+                "scroll_down": [
+                  321,
+                  470,
+                  337,
+                  483
+                ],
+                "scroll_thumb": [
+                  320,
+                  84,
+                  338,
+                  102
+                ],
+                "scroll_up": [
+                  321,
+                  66,
+                  337,
+                  80
+                ],
+                "selected_glyphs": [],
+                "selected_rows": [],
+                "title": "ALL CATEGORIES",
+                "title_bounds": [
+                  180,
+                  42,
+                  298,
+                  52
+                ],
+                "unselected_glyph_lines": [
+                  [
+                    146,
+                    65,
+                    231,
+                    78
+                  ],
+                  [
+                    146,
+                    81,
+                    257,
+                    94
+                  ],
+                  [
+                    146,
+                    97,
+                    272,
+                    124
+                  ],
+                  [
+                    147,
+                    127,
+                    221,
+                    140
+                  ],
+                  [
+                    146,
+                    143,
+                    257,
+                    156
+                  ],
+                  [
+                    146,
+                    159,
+                    211,
+                    172
+                  ],
+                  [
+                    146,
+                    177,
+                    283,
+                    201
+                  ],
+                  [
+                    146,
+                    207,
+                    191,
+                    220
+                  ],
+                  [
+                    146,
+                    225,
+                    272,
+                    238
+                  ],
+                  [
+                    146,
+                    241,
+                    235,
+                    254
+                  ],
+                  [
+                    146,
+                    257,
+                    306,
+                    270
+                  ],
+                  [
+                    146,
+                    273,
+                    225,
+                    283
+                  ],
+                  [
+                    146,
+                    289,
+                    192,
+                    299
+                  ],
+                  [
+                    146,
+                    305,
+                    254,
+                    318
+                  ],
+                  [
+                    146,
+                    321,
+                    238,
+                    334
+                  ],
+                  [
+                    146,
+                    337,
+                    245,
+                    347
+                  ],
+                  [
+                    146,
+                    353,
+                    267,
+                    366
+                  ],
+                  [
+                    146,
+                    369,
+                    244,
+                    382
+                  ],
+                  [
+                    146,
+                    385,
+                    254,
+                    398
+                  ],
+                  [
+                    146,
+                    401,
+                    206,
+                    414
+                  ],
+                  [
+                    146,
+                    417,
+                    196,
+                    427
+                  ],
+                  [
+                    146,
+                    433,
+                    307,
+                    443
+                  ],
+                  [
+                    146,
+                    449,
+                    238,
+                    459
+                  ],
+                  [
+                    146,
+                    465,
+                    203,
+                    475
+                  ],
+                  [
+                    147,
+                    481,
+                    247,
+                    488
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "id": "technologies",
+            "panel": {
+              "article": {
+                "bounds": [
+                  348,
+                  34,
+                  885,
+                  494
+                ],
+                "graph": {
+                  "card": [
+                    528,
+                    130,
+                    704,
+                    304
+                  ],
+                  "card_paint_lines": [
+                    [
+                      539,
+                      139,
+                      688,
+                      151
+                    ],
+                    [
+                      579,
+                      159,
+                      653,
+                      171
+                    ],
+                    [
+                      595,
+                      181,
+                      643,
+                      229
+                    ],
+                    [
+                      535,
+                      235,
+                      692,
+                      246
+                    ],
+                    [
+                      549,
+                      251,
+                      565,
+                      264
+                    ],
+                    [
+                      534,
+                      267,
+                      638,
+                      278
+                    ],
+                    [
+                      544,
+                      283,
+                      621,
+                      294
+                    ]
+                  ],
+                  "left_connector": [
+                    513,
+                    181,
+                    528,
+                    237
+                  ],
+                  "left_controls": [
+                    [
+                      359,
+                      161,
+                      509,
+                      201
+                    ],
+                    [
+                      359,
+                      217,
+                      509,
+                      257
+                    ]
+                  ],
+                  "left_glyphs": [
+                    [
+                      [
+                        381,
+                        168,
+                        484,
+                        178
+                      ],
+                      [
+                        394,
+                        184,
+                        471,
+                        194
+                      ]
+                    ],
+                    [
+                      [
+                        394,
+                        224,
+                        468,
+                        234
+                      ],
+                      [
+                        392,
+                        240,
+                        473,
+                        250
+                      ]
+                    ]
+                  ],
+                  "right_connector": [
+                    704,
+                    203,
+                    721,
+                    216
+                  ],
+                  "right_controls": [
+                    [
+                      724,
+                      189,
+                      874,
+                      229
+                    ]
+                  ],
+                  "right_glyphs": [
+                    [
+                      [
+                        727,
+                        204,
+                        870,
+                        214
+                      ]
+                    ]
+                  ]
+                },
+                "quote_lines": [
+                  [
+                    265,
+                    581,
+                    759,
+                    592
+                  ],
+                  [
+                    266,
+                    595,
+                    752,
+                    606
+                  ],
+                  [
+                    266,
+                    609,
+                    558,
+                    620
+                  ],
+                  [
+                    290,
+                    637,
+                    418,
+                    646
+                  ],
+                  [
+                    299,
+                    651,
+                    404,
+                    660
+                  ]
+                ],
+                "text_lines": [],
+                "title": "ADAPTIVE DOCTRINE",
+                "title_bounds": [
+                  522,
+                  45,
+                  711,
+                  57
+                ]
+              },
+              "category_controls": [
+                {
+                  "bounds": [
+                    8,
+                    570,
+                    241,
+                    592
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    63,
+                    576,
+                    183,
+                    586
+                  ],
+                  "label": "BASIC CONCEPTS",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    594,
+                    241,
+                    616
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    45,
+                    600,
+                    200,
+                    610
+                  ],
+                  "label": "ADVANCED CONCEPTS",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    618,
+                    241,
+                    640
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    62,
+                    624,
+                    180,
+                    634
+                  ],
+                  "label": "ALL CATEGORIES",
+                  "row": 2,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    642,
+                    241,
+                    664
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    61,
+                    648,
+                    186,
+                    658
+                  ],
+                  "label": "BASIC UNIT TYPES",
+                  "row": 3,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    666,
+                    241,
+                    688
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    70,
+                    672,
+                    177,
+                    682
+                  ],
+                  "label": "CHASSIS TYPES",
+                  "row": 4,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    690,
+                    241,
+                    712
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    66,
+                    696,
+                    180,
+                    706
+                  ],
+                  "label": "REACTOR TYPES",
+                  "row": 5,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    714,
+                    241,
+                    736
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    35,
+                    720,
+                    211,
+                    730
+                  ],
+                  "label": "WEAPONS AND MODULES",
+                  "row": 6,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    738,
+                    241,
+                    760
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    73,
+                    744,
+                    174,
+                    754
+                  ],
+                  "label": "ARMOR TYPES",
+                  "row": 7,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    783,
+                    570,
+                    1016,
+                    592
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    832,
+                    576,
+                    964,
+                    586
+                  ],
+                  "label": "FACTION PROFILES",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    783,
+                    594,
+                    1016,
+                    616
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    840,
+                    600,
+                    955,
+                    610
+                  ],
+                  "label": "TECH ADVANCES",
+                  "row": 1,
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    783,
+                    618,
+                    1016,
+                    640
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    835,
+                    624,
+                    962,
+                    634
+                  ],
+                  "label": "SOCIETY EFFECTS",
+                  "row": 2,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    783,
+                    642,
+                    1016,
+                    664
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    837,
+                    648,
+                    961,
+                    658
+                  ],
+                  "label": "SOCIETY MODELS",
+                  "row": 3,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    783,
+                    666,
+                    1016,
+                    688
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    832,
+                    672,
+                    964,
+                    682
+                  ],
+                  "label": "SECRET PROJECTS",
+                  "row": 4,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    783,
+                    690,
+                    1016,
+                    712
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    841,
+                    696,
+                    954,
+                    706
+                  ],
+                  "label": "BASE FACILITIES",
+                  "row": 5,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    783,
+                    714,
+                    1016,
+                    736
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    842,
+                    720,
+                    955,
+                    730
+                  ],
+                  "label": "TERRAFORMING",
+                  "row": 6,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    783,
+                    738,
+                    1016,
+                    760
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    833,
+                    744,
+                    959,
+                    754
+                  ],
+                  "label": "SPECIAL ABILITIES",
+                  "row": 7,
+                  "selected": false
+                }
+              ],
+              "footer": {
+                "back": {
+                  "bounds": [
+                    264,
+                    502,
+                    510,
+                    522
+                  ],
+                  "glyph_bounds": [
+                    368,
+                    507,
+                    405,
+                    517
+                  ],
+                  "label": "BACK"
+                },
+                "exit": {
+                  "bounds": [
+                    514,
+                    502,
+                    760,
+                    522
+                  ],
+                  "glyph_bounds": [
+                    622,
+                    507,
+                    651,
+                    517
+                  ],
+                  "label": "EXIT"
+                }
+              },
+              "library": {
+                "bounds": [
+                  139,
+                  34,
+                  345,
+                  494
+                ],
+                "scroll_down": [
+                  321,
+                  470,
+                  337,
+                  483
+                ],
+                "scroll_thumb": [
+                  320,
+                  84,
+                  338,
+                  102
+                ],
+                "scroll_up": [
+                  321,
+                  66,
+                  337,
+                  80
+                ],
+                "selected_glyphs": [
+                  [
+                    146,
+                    65,
+                    257,
+                    77
+                  ]
+                ],
+                "selected_rows": [
+                  [
+                    145,
+                    63,
+                    319,
+                    78
+                  ]
+                ],
+                "title": "TECH ADVANCES",
+                "title_bounds": [
+                  182,
+                  42,
+                  297,
+                  52
+                ],
+                "unselected_glyph_lines": [
+                  [
+                    146,
+                    81,
+                    272,
+                    108
+                  ],
+                  [
+                    147,
+                    111,
+                    221,
+                    124
+                  ],
+                  [
+                    146,
+                    127,
+                    257,
+                    140
+                  ],
+                  [
+                    146,
+                    143,
+                    211,
+                    156
+                  ],
+                  [
+                    146,
+                    161,
+                    283,
+                    185
+                  ],
+                  [
+                    146,
+                    191,
+                    191,
+                    204
+                  ],
+                  [
+                    146,
+                    209,
+                    267,
+                    222
+                  ],
+                  [
+                    146,
+                    225,
+                    244,
+                    238
+                  ],
+                  [
+                    146,
+                    241,
+                    254,
+                    254
+                  ],
+                  [
+                    147,
+                    257,
+                    246,
+                    270
+                  ],
+                  [
+                    147,
+                    273,
+                    295,
+                    286
+                  ],
+                  [
+                    147,
+                    289,
+                    218,
+                    302
+                  ],
+                  [
+                    147,
+                    305,
+                    231,
+                    318
+                  ],
+                  [
+                    147,
+                    321,
+                    254,
+                    334
+                  ],
+                  [
+                    147,
+                    337,
+                    259,
+                    350
+                  ],
+                  [
+                    147,
+                    353,
+                    259,
+                    363
+                  ],
+                  [
+                    147,
+                    369,
+                    268,
+                    379
+                  ],
+                  [
+                    147,
+                    385,
+                    222,
+                    395
+                  ],
+                  [
+                    147,
+                    401,
+                    281,
+                    414
+                  ],
+                  [
+                    147,
+                    417,
+                    220,
+                    430
+                  ],
+                  [
+                    147,
+                    433,
+                    251,
+                    446
+                  ],
+                  [
+                    147,
+                    449,
+                    267,
+                    459
+                  ],
+                  [
+                    147,
+                    465,
+                    264,
+                    478
+                  ],
+                  [
+                    147,
+                    481,
+                    257,
+                    488
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "id": "adaptive-economics",
+            "panel": {
+              "article": {
+                "bounds": [
+                  348,
+                  34,
+                  885,
+                  494
+                ],
+                "graph": {
+                  "card": [
+                    528,
+                    120,
+                    704,
+                    314
+                  ],
+                  "card_paint_lines": [
+                    [
+                      576,
+                      129,
+                      647,
+                      141
+                    ],
+                    [
+                      572,
+                      149,
+                      658,
+                      161
+                    ],
+                    [
+                      592,
+                      169,
+                      639,
+                      180
+                    ],
+                    [
+                      596,
+                      192,
+                      640,
+                      236
+                    ],
+                    [
+                      535,
+                      245,
+                      628,
+                      255
+                    ],
+                    [
+                      544,
+                      261,
+                      627,
+                      272
+                    ],
+                    [
+                      544,
+                      277,
+                      654,
+                      289
+                    ],
+                    [
+                      544,
+                      293,
+                      684,
+                      306
+                    ]
+                  ],
+                  "left_connector": [
+                    513,
+                    181,
+                    528,
+                    237
+                  ],
+                  "left_controls": [
+                    [
+                      359,
+                      161,
+                      509,
+                      201
+                    ],
+                    [
+                      359,
+                      217,
+                      509,
+                      257
+                    ]
+                  ],
+                  "left_glyphs": [
+                    [
+                      [
+                        386,
+                        168,
+                        477,
+                        178
+                      ],
+                      [
+                        411,
+                        184,
+                        457,
+                        194
+                      ]
+                    ],
+                    [
+                      [
+                        390,
+                        224,
+                        471,
+                        234
+                      ],
+                      [
+                        392,
+                        240,
+                        477,
+                        250
+                      ]
+                    ]
+                  ],
+                  "right_connector": [
+                    704,
+                    203,
+                    721,
+                    216
+                  ],
+                  "right_controls": [
+                    [
+                      724,
+                      189,
+                      874,
+                      229
+                    ]
+                  ],
+                  "right_glyphs": [
+                    [
+                      [
+                        755,
+                        196,
+                        835,
+                        206
+                      ],
+                      [
+                        757,
+                        212,
+                        842,
+                        222
+                      ]
+                    ]
+                  ]
+                },
+                "quote_lines": [
+                  [
+                    266,
+                    581,
+                    758,
+                    592
+                  ],
+                  [
+                    265,
+                    595,
+                    758,
+                    606
+                  ],
+                  [
+                    266,
+                    609,
+                    727,
+                    620
+                  ],
+                  [
+                    290,
+                    637,
+                    409,
+                    648
+                  ],
+                  [
+                    299,
+                    651,
+                    393,
+                    660
+                  ]
+                ],
+                "text_lines": [],
+                "title": "ADAPTIVE ECONOMICS",
+                "title_bounds": [
+                  514,
+                  45,
+                  720,
+                  57
+                ]
+              },
+              "category_controls": [
+                {
+                  "bounds": [
+                    8,
+                    570,
+                    241,
+                    592
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    63,
+                    576,
+                    183,
+                    586
+                  ],
+                  "label": "BASIC CONCEPTS",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    594,
+                    241,
+                    616
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    45,
+                    600,
+                    200,
+                    610
+                  ],
+                  "label": "ADVANCED CONCEPTS",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    618,
+                    241,
+                    640
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    62,
+                    624,
+                    180,
+                    634
+                  ],
+                  "label": "ALL CATEGORIES",
+                  "row": 2,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    642,
+                    241,
+                    664
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    61,
+                    648,
+                    186,
+                    658
+                  ],
+                  "label": "BASIC UNIT TYPES",
+                  "row": 3,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    666,
+                    241,
+                    688
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    70,
+                    672,
+                    177,
+                    682
+                  ],
+                  "label": "CHASSIS TYPES",
+                  "row": 4,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    690,
+                    241,
+                    712
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    66,
+                    696,
+                    180,
+                    706
+                  ],
+                  "label": "REACTOR TYPES",
+                  "row": 5,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    714,
+                    241,
+                    736
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    35,
+                    720,
+                    211,
+                    730
+                  ],
+                  "label": "WEAPONS AND MODULES",
+                  "row": 6,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    738,
+                    241,
+                    760
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    73,
+                    744,
+                    174,
+                    754
+                  ],
+                  "label": "ARMOR TYPES",
+                  "row": 7,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    783,
+                    570,
+                    1016,
+                    592
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    832,
+                    576,
+                    964,
+                    586
+                  ],
+                  "label": "FACTION PROFILES",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    783,
+                    594,
+                    1016,
+                    616
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    840,
+                    600,
+                    955,
+                    610
+                  ],
+                  "label": "TECH ADVANCES",
+                  "row": 1,
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    783,
+                    618,
+                    1016,
+                    640
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    835,
+                    624,
+                    962,
+                    634
+                  ],
+                  "label": "SOCIETY EFFECTS",
+                  "row": 2,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    783,
+                    642,
+                    1016,
+                    664
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    837,
+                    648,
+                    961,
+                    658
+                  ],
+                  "label": "SOCIETY MODELS",
+                  "row": 3,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    783,
+                    666,
+                    1016,
+                    688
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    832,
+                    672,
+                    964,
+                    682
+                  ],
+                  "label": "SECRET PROJECTS",
+                  "row": 4,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    783,
+                    690,
+                    1016,
+                    712
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    841,
+                    696,
+                    954,
+                    706
+                  ],
+                  "label": "BASE FACILITIES",
+                  "row": 5,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    783,
+                    714,
+                    1016,
+                    736
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    842,
+                    720,
+                    955,
+                    730
+                  ],
+                  "label": "TERRAFORMING",
+                  "row": 6,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    783,
+                    738,
+                    1016,
+                    760
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    833,
+                    744,
+                    959,
+                    754
+                  ],
+                  "label": "SPECIAL ABILITIES",
+                  "row": 7,
+                  "selected": false
+                }
+              ],
+              "footer": {
+                "back": {
+                  "bounds": [
+                    264,
+                    502,
+                    510,
+                    522
+                  ],
+                  "glyph_bounds": [
+                    368,
+                    507,
+                    405,
+                    517
+                  ],
+                  "label": "BACK"
+                },
+                "exit": {
+                  "bounds": [
+                    514,
+                    502,
+                    760,
+                    522
+                  ],
+                  "glyph_bounds": [
+                    622,
+                    507,
+                    651,
+                    517
+                  ],
+                  "label": "EXIT"
+                }
+              },
+              "library": {
+                "bounds": [
+                  139,
+                  34,
+                  345,
+                  494
+                ],
+                "scroll_down": [
+                  321,
+                  470,
+                  337,
+                  483
+                ],
+                "scroll_thumb": [
+                  320,
+                  84,
+                  338,
+                  102
+                ],
+                "scroll_up": [
+                  321,
+                  66,
+                  337,
+                  80
+                ],
+                "selected_glyphs": [
+                  [
+                    146,
+                    81,
+                    272,
+                    93
+                  ]
+                ],
+                "selected_rows": [
+                  [
+                    145,
+                    78,
+                    319,
+                    94
+                  ]
+                ],
+                "title": "TECH ADVANCES",
+                "title_bounds": [
+                  182,
+                  42,
+                  297,
+                  52
+                ],
+                "unselected_glyph_lines": [
+                  [
+                    146,
+                    65,
+                    257,
+                    78
+                  ],
+                  [
+                    146,
+                    95,
+                    241,
+                    108
+                  ],
+                  [
+                    147,
+                    111,
+                    221,
+                    124
+                  ],
+                  [
+                    146,
+                    127,
+                    257,
+                    140
+                  ],
+                  [
+                    146,
+                    143,
+                    211,
+                    156
+                  ],
+                  [
+                    146,
+                    161,
+                    283,
+                    185
+                  ],
+                  [
+                    146,
+                    191,
+                    191,
+                    204
+                  ],
+                  [
+                    146,
+                    209,
+                    267,
+                    222
+                  ],
+                  [
+                    146,
+                    225,
+                    244,
+                    238
+                  ],
+                  [
+                    146,
+                    241,
+                    254,
+                    254
+                  ],
+                  [
+                    147,
+                    257,
+                    246,
+                    270
+                  ],
+                  [
+                    147,
+                    273,
+                    295,
+                    286
+                  ],
+                  [
+                    147,
+                    289,
+                    218,
+                    302
+                  ],
+                  [
+                    147,
+                    305,
+                    231,
+                    318
+                  ],
+                  [
+                    147,
+                    321,
+                    254,
+                    334
+                  ],
+                  [
+                    147,
+                    337,
+                    259,
+                    350
+                  ],
+                  [
+                    147,
+                    353,
+                    259,
+                    363
+                  ],
+                  [
+                    147,
+                    369,
+                    268,
+                    379
+                  ],
+                  [
+                    147,
+                    385,
+                    222,
+                    395
+                  ],
+                  [
+                    147,
+                    401,
+                    281,
+                    414
+                  ],
+                  [
+                    147,
+                    417,
+                    220,
+                    430
+                  ],
+                  [
+                    147,
+                    433,
+                    251,
+                    446
+                  ],
+                  [
+                    147,
+                    449,
+                    267,
+                    459
+                  ],
+                  [
+                    147,
+                    465,
+                    264,
+                    478
+                  ],
+                  [
+                    147,
+                    481,
+                    257,
+                    488
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "id": "back-to-doctrine",
+            "panel": {
+              "article": {
+                "bounds": [
+                  348,
+                  34,
+                  885,
+                  494
+                ],
+                "graph": {
+                  "card": [
+                    528,
+                    130,
+                    704,
+                    304
+                  ],
+                  "card_paint_lines": [
+                    [
+                      539,
+                      139,
+                      688,
+                      151
+                    ],
+                    [
+                      579,
+                      159,
+                      653,
+                      171
+                    ],
+                    [
+                      595,
+                      181,
+                      643,
+                      229
+                    ],
+                    [
+                      535,
+                      235,
+                      692,
+                      246
+                    ],
+                    [
+                      549,
+                      251,
+                      565,
+                      264
+                    ],
+                    [
+                      534,
+                      267,
+                      638,
+                      278
+                    ],
+                    [
+                      544,
+                      283,
+                      621,
+                      294
+                    ]
+                  ],
+                  "left_connector": [
+                    513,
+                    181,
+                    528,
+                    237
+                  ],
+                  "left_controls": [
+                    [
+                      359,
+                      161,
+                      509,
+                      201
+                    ],
+                    [
+                      359,
+                      217,
+                      509,
+                      257
+                    ]
+                  ],
+                  "left_glyphs": [
+                    [
+                      [
+                        381,
+                        168,
+                        484,
+                        178
+                      ],
+                      [
+                        394,
+                        184,
+                        471,
+                        194
+                      ]
+                    ],
+                    [
+                      [
+                        394,
+                        224,
+                        468,
+                        234
+                      ],
+                      [
+                        392,
+                        240,
+                        473,
+                        250
+                      ]
+                    ]
+                  ],
+                  "right_connector": [
+                    704,
+                    203,
+                    721,
+                    216
+                  ],
+                  "right_controls": [
+                    [
+                      724,
+                      189,
+                      874,
+                      229
+                    ]
+                  ],
+                  "right_glyphs": [
+                    [
+                      [
+                        727,
+                        204,
+                        870,
+                        214
+                      ]
+                    ]
+                  ]
+                },
+                "quote_lines": [
+                  [
+                    265,
+                    581,
+                    759,
+                    592
+                  ],
+                  [
+                    266,
+                    595,
+                    752,
+                    606
+                  ],
+                  [
+                    266,
+                    609,
+                    558,
+                    620
+                  ],
+                  [
+                    290,
+                    637,
+                    418,
+                    646
+                  ],
+                  [
+                    299,
+                    651,
+                    404,
+                    660
+                  ]
+                ],
+                "text_lines": [],
+                "title": "ADAPTIVE DOCTRINE",
+                "title_bounds": [
+                  522,
+                  45,
+                  711,
+                  57
+                ]
+              },
+              "category_controls": [
+                {
+                  "bounds": [
+                    8,
+                    570,
+                    241,
+                    592
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    63,
+                    576,
+                    183,
+                    586
+                  ],
+                  "label": "BASIC CONCEPTS",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    594,
+                    241,
+                    616
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    45,
+                    600,
+                    200,
+                    610
+                  ],
+                  "label": "ADVANCED CONCEPTS",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    618,
+                    241,
+                    640
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    62,
+                    624,
+                    180,
+                    634
+                  ],
+                  "label": "ALL CATEGORIES",
+                  "row": 2,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    642,
+                    241,
+                    664
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    61,
+                    648,
+                    186,
+                    658
+                  ],
+                  "label": "BASIC UNIT TYPES",
+                  "row": 3,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    666,
+                    241,
+                    688
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    70,
+                    672,
+                    177,
+                    682
+                  ],
+                  "label": "CHASSIS TYPES",
+                  "row": 4,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    690,
+                    241,
+                    712
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    66,
+                    696,
+                    180,
+                    706
+                  ],
+                  "label": "REACTOR TYPES",
+                  "row": 5,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    714,
+                    241,
+                    736
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    35,
+                    720,
+                    211,
+                    730
+                  ],
+                  "label": "WEAPONS AND MODULES",
+                  "row": 6,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    738,
+                    241,
+                    760
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    73,
+                    744,
+                    174,
+                    754
+                  ],
+                  "label": "ARMOR TYPES",
+                  "row": 7,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    783,
+                    570,
+                    1016,
+                    592
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    832,
+                    576,
+                    964,
+                    586
+                  ],
+                  "label": "FACTION PROFILES",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    783,
+                    594,
+                    1016,
+                    616
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    840,
+                    600,
+                    955,
+                    610
+                  ],
+                  "label": "TECH ADVANCES",
+                  "row": 1,
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    783,
+                    618,
+                    1016,
+                    640
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    835,
+                    624,
+                    962,
+                    634
+                  ],
+                  "label": "SOCIETY EFFECTS",
+                  "row": 2,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    783,
+                    642,
+                    1016,
+                    664
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    837,
+                    648,
+                    961,
+                    658
+                  ],
+                  "label": "SOCIETY MODELS",
+                  "row": 3,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    783,
+                    666,
+                    1016,
+                    688
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    832,
+                    672,
+                    964,
+                    682
+                  ],
+                  "label": "SECRET PROJECTS",
+                  "row": 4,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    783,
+                    690,
+                    1016,
+                    712
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    841,
+                    696,
+                    954,
+                    706
+                  ],
+                  "label": "BASE FACILITIES",
+                  "row": 5,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    783,
+                    714,
+                    1016,
+                    736
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    842,
+                    720,
+                    955,
+                    730
+                  ],
+                  "label": "TERRAFORMING",
+                  "row": 6,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    783,
+                    738,
+                    1016,
+                    760
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    833,
+                    744,
+                    959,
+                    754
+                  ],
+                  "label": "SPECIAL ABILITIES",
+                  "row": 7,
+                  "selected": false
+                }
+              ],
+              "footer": {
+                "back": {
+                  "bounds": [
+                    264,
+                    502,
+                    510,
+                    522
+                  ],
+                  "glyph_bounds": [
+                    368,
+                    507,
+                    405,
+                    517
+                  ],
+                  "label": "BACK"
+                },
+                "exit": {
+                  "bounds": [
+                    514,
+                    502,
+                    760,
+                    522
+                  ],
+                  "glyph_bounds": [
+                    622,
+                    507,
+                    651,
+                    517
+                  ],
+                  "label": "EXIT"
+                }
+              },
+              "library": {
+                "bounds": [
+                  139,
+                  34,
+                  345,
+                  494
+                ],
+                "scroll_down": [
+                  321,
+                  470,
+                  337,
+                  483
+                ],
+                "scroll_thumb": [
+                  320,
+                  84,
+                  338,
+                  102
+                ],
+                "scroll_up": [
+                  321,
+                  66,
+                  337,
+                  80
+                ],
+                "selected_glyphs": [
+                  [
+                    146,
+                    65,
+                    257,
+                    77
+                  ]
+                ],
+                "selected_rows": [
+                  [
+                    145,
+                    63,
+                    319,
+                    78
+                  ]
+                ],
+                "title": "TECH ADVANCES",
+                "title_bounds": [
+                  182,
+                  42,
+                  297,
+                  52
+                ],
+                "unselected_glyph_lines": [
+                  [
+                    146,
+                    81,
+                    272,
+                    108
+                  ],
+                  [
+                    147,
+                    111,
+                    221,
+                    124
+                  ],
+                  [
+                    146,
+                    127,
+                    257,
+                    140
+                  ],
+                  [
+                    146,
+                    143,
+                    211,
+                    156
+                  ],
+                  [
+                    146,
+                    161,
+                    283,
+                    185
+                  ],
+                  [
+                    146,
+                    191,
+                    191,
+                    204
+                  ],
+                  [
+                    146,
+                    209,
+                    267,
+                    222
+                  ],
+                  [
+                    146,
+                    225,
+                    244,
+                    238
+                  ],
+                  [
+                    146,
+                    241,
+                    254,
+                    254
+                  ],
+                  [
+                    147,
+                    257,
+                    246,
+                    270
+                  ],
+                  [
+                    147,
+                    273,
+                    295,
+                    286
+                  ],
+                  [
+                    147,
+                    289,
+                    218,
+                    302
+                  ],
+                  [
+                    147,
+                    305,
+                    231,
+                    318
+                  ],
+                  [
+                    147,
+                    321,
+                    254,
+                    334
+                  ],
+                  [
+                    147,
+                    337,
+                    259,
+                    350
+                  ],
+                  [
+                    147,
+                    353,
+                    259,
+                    363
+                  ],
+                  [
+                    147,
+                    369,
+                    268,
+                    379
+                  ],
+                  [
+                    147,
+                    385,
+                    222,
+                    395
+                  ],
+                  [
+                    147,
+                    401,
+                    281,
+                    414
+                  ],
+                  [
+                    147,
+                    417,
+                    220,
+                    430
+                  ],
+                  [
+                    147,
+                    433,
+                    251,
+                    446
+                  ],
+                  [
+                    147,
+                    449,
+                    267,
+                    459
+                  ],
+                  [
+                    147,
+                    465,
+                    264,
+                    478
+                  ],
+                  [
+                    147,
+                    481,
+                    257,
+                    488
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "id": "back-to-zone",
+            "panel": {
+              "article": {
+                "bounds": [
+                  348,
+                  34,
+                  885,
+                  494
+                ],
+                "graph": null,
+                "quote_lines": [],
+                "text_lines": [
+                  [
+                    355,
+                    70,
+                    872,
+                    83
+                  ],
+                  [
+                    355,
+                    86,
+                    879,
+                    99
+                  ],
+                  [
+                    355,
+                    118,
+                    871,
+                    131
+                  ],
+                  [
+                    355,
+                    134,
+                    639,
+                    147
+                  ],
+                  [
+                    354,
+                    150,
+                    672,
+                    163
+                  ],
+                  [
+                    354,
+                    166,
+                    646,
+                    179
+                  ],
+                  [
+                    354,
+                    182,
+                    809,
+                    195
+                  ],
+                  [
+                    354,
+                    198,
+                    833,
+                    211
+                  ],
+                  [
+                    354,
+                    230,
+                    840,
+                    243
+                  ]
+                ],
+                "title": "ZONE OF CONTROL",
+                "title_bounds": [
+                  529,
+                  45,
+                  701,
+                  57
+                ]
+              },
+              "category_controls": [
+                {
+                  "bounds": [
+                    8,
+                    570,
+                    241,
+                    592
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    63,
+                    576,
+                    183,
+                    586
+                  ],
+                  "label": "BASIC CONCEPTS",
+                  "row": 0,
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    8,
+                    594,
+                    241,
+                    616
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    45,
+                    600,
+                    200,
+                    610
+                  ],
+                  "label": "ADVANCED CONCEPTS",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    618,
+                    241,
+                    640
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    62,
+                    624,
+                    180,
+                    634
+                  ],
+                  "label": "ALL CATEGORIES",
+                  "row": 2,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    642,
+                    241,
+                    664
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    61,
+                    648,
+                    186,
+                    658
+                  ],
+                  "label": "BASIC UNIT TYPES",
+                  "row": 3,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    666,
+                    241,
+                    688
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    70,
+                    672,
+                    177,
+                    682
+                  ],
+                  "label": "CHASSIS TYPES",
+                  "row": 4,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    690,
+                    241,
+                    712
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    66,
+                    696,
+                    180,
+                    706
+                  ],
+                  "label": "REACTOR TYPES",
+                  "row": 5,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    714,
+                    241,
+                    736
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    35,
+                    720,
+                    211,
+                    730
+                  ],
+                  "label": "WEAPONS AND MODULES",
+                  "row": 6,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    738,
+                    241,
+                    760
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    73,
+                    744,
+                    174,
+                    754
+                  ],
+                  "label": "ARMOR TYPES",
+                  "row": 7,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    783,
+                    570,
+                    1016,
+                    592
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    832,
+                    576,
+                    964,
+                    586
+                  ],
+                  "label": "FACTION PROFILES",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    783,
+                    594,
+                    1016,
+                    616
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    840,
+                    600,
+                    955,
+                    610
+                  ],
+                  "label": "TECH ADVANCES",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    783,
+                    618,
+                    1016,
+                    640
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    835,
+                    624,
+                    962,
+                    634
+                  ],
+                  "label": "SOCIETY EFFECTS",
+                  "row": 2,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    783,
+                    642,
+                    1016,
+                    664
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    837,
+                    648,
+                    961,
+                    658
+                  ],
+                  "label": "SOCIETY MODELS",
+                  "row": 3,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    783,
+                    666,
+                    1016,
+                    688
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    832,
+                    672,
+                    964,
+                    682
+                  ],
+                  "label": "SECRET PROJECTS",
+                  "row": 4,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    783,
+                    690,
+                    1016,
+                    712
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    841,
+                    696,
+                    954,
+                    706
+                  ],
+                  "label": "BASE FACILITIES",
+                  "row": 5,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    783,
+                    714,
+                    1016,
+                    736
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    842,
+                    720,
+                    955,
+                    730
+                  ],
+                  "label": "TERRAFORMING",
+                  "row": 6,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    783,
+                    738,
+                    1016,
+                    760
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    833,
+                    744,
+                    959,
+                    754
+                  ],
+                  "label": "SPECIAL ABILITIES",
+                  "row": 7,
+                  "selected": false
+                }
+              ],
+              "footer": {
+                "back": {
+                  "bounds": [
+                    264,
+                    502,
+                    510,
+                    522
+                  ],
+                  "glyph_bounds": [
+                    368,
+                    507,
+                    405,
+                    517
+                  ],
+                  "label": "BACK"
+                },
+                "exit": {
+                  "bounds": [
+                    514,
+                    502,
+                    760,
+                    522
+                  ],
+                  "glyph_bounds": [
+                    622,
+                    507,
+                    651,
+                    517
+                  ],
+                  "label": "EXIT"
+                }
+              },
+              "library": {
+                "bounds": [
+                  139,
+                  34,
+                  345,
+                  494
+                ],
+                "scroll_down": [
+                  321,
+                  470,
+                  337,
+                  483
+                ],
+                "scroll_thumb": [
+                  320,
+                  266,
+                  338,
+                  284
+                ],
+                "scroll_up": [
+                  321,
+                  66,
+                  337,
+                  80
+                ],
+                "selected_glyphs": [
+                  [
+                    146,
+                    465,
+                    243,
+                    475
+                  ]
+                ],
+                "selected_rows": [
+                  [
+                    145,
+                    462,
+                    319,
+                    478
+                  ]
+                ],
+                "title": "BASIC CONCEPTS",
+                "title_bounds": [
+                  181,
+                  42,
+                  301,
+                  52
+                ],
+                "unselected_glyph_lines": [
+                  [
+                    147,
+                    65,
+                    312,
+                    77
+                  ],
+                  [
+                    147,
+                    81,
+                    205,
+                    91
+                  ],
+                  [
+                    147,
+                    97,
+                    180,
+                    110
+                  ],
+                  [
+                    147,
+                    113,
+                    198,
+                    123
+                  ],
+                  [
+                    147,
+                    129,
+                    205,
+                    139
+                  ],
+                  [
+                    147,
+                    145,
+                    188,
+                    155
+                  ],
+                  [
+                    147,
+                    161,
+                    201,
+                    171
+                  ],
+                  [
+                    147,
+                    177,
+                    272,
+                    187
+                  ],
+                  [
+                    147,
+                    193,
+                    182,
+                    203
+                  ],
+                  [
+                    147,
+                    209,
+                    256,
+                    222
+                  ],
+                  [
+                    147,
+                    225,
+                    270,
+                    238
+                  ],
+                  [
+                    147,
+                    241,
+                    218,
+                    254
+                  ],
+                  [
+                    147,
+                    257,
+                    213,
+                    270
+                  ],
+                  [
+                    147,
+                    273,
+                    218,
+                    283
+                  ],
+                  [
+                    147,
+                    289,
+                    183,
+                    302
+                  ],
+                  [
+                    147,
+                    305,
+                    192,
+                    315
+                  ],
+                  [
+                    147,
+                    321,
+                    217,
+                    331
+                  ],
+                  [
+                    147,
+                    337,
+                    210,
+                    347
+                  ],
+                  [
+                    146,
+                    353,
+                    192,
+                    363
+                  ],
+                  [
+                    146,
+                    369,
+                    253,
+                    382
+                  ],
+                  [
+                    146,
+                    385,
+                    273,
+                    398
+                  ],
+                  [
+                    147,
+                    401,
+                    250,
+                    414
+                  ],
+                  [
+                    146,
+                    417,
+                    203,
+                    427
+                  ],
+                  [
+                    146,
+                    433,
+                    263,
+                    446
+                  ],
+                  [
+                    146,
+                    449,
+                    211,
+                    462
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "id": "datalinks-closed",
+            "panel": null
+          }
+        ],
+        "world": {
+          "bases": [
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 1,
+              "population": 1,
+              "project_id": 1,
+              "raw_minerals": 9,
+              "raw_nutrients": 0,
+              "runtime_id": 0,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 2,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 1,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 3,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 2,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 4,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 3,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 5,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 4,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 6,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 5,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 7,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 6,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 14,
+              "y": 60
+            }
+          ],
+          "map": {
+            "height": 80,
+            "width": 40
+          },
+          "players": [
+            {
+              "alive": true,
+              "faction_filename": "GAIANS",
+              "id": 1,
+              "identity": {
+                "adjective": "Gaian",
+                "formal_name": "Gaia's Stepdaughters",
+                "leader_description": "beautiful",
+                "leader_name": "Deirdre",
+                "leader_title": "Lady",
+                "noun": "Gaians"
+              },
+              "is_human": true,
+              "owned_tech_ids": [
+                6
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "HIVE",
+              "id": 2,
+              "identity": {
+                "adjective": "Hive",
+                "formal_name": "Human Hive",
+                "leader_description": "ruthless",
+                "leader_name": "Yang",
+                "leader_title": "Chairman",
+                "noun": "Hive"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                43
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "UNIV",
+              "id": 3,
+              "identity": {
+                "adjective": "University",
+                "formal_name": "University of Planet",
+                "leader_description": "brilliant",
+                "leader_name": "Zakharov",
+                "leader_title": "Provost",
+                "noun": "University"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                2
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "MORGAN",
+              "id": 4,
+              "identity": {
+                "adjective": "Morganic",
+                "formal_name": "Morgan Industries",
+                "leader_description": "shrewd",
+                "leader_name": "Morgan",
+                "leader_title": "CEO",
+                "noun": "Morganites"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                1
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "SPARTANS",
+              "id": 5,
+              "identity": {
+                "adjective": "Spartan",
+                "formal_name": "Spartan Federation",
+                "leader_description": "vigilant",
+                "leader_name": "Santiago",
+                "leader_title": "Colonel",
+                "noun": "Spartans"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                5
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "BELIEVE",
+              "id": 6,
+              "identity": {
+                "adjective": "Believing",
+                "formal_name": "The Lord's Believers",
+                "leader_description": "pious",
+                "leader_name": "Miriam",
+                "leader_title": "Sister",
+                "noun": "Believers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                4
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "PEACE",
+              "id": 7,
+              "identity": {
+                "adjective": "Peacekeeper",
+                "formal_name": "Peacekeeping Forces",
+                "leader_description": "humane",
+                "leader_name": "Lal",
+                "leader_title": "Brother",
+                "noun": "Peacekeepers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                0
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            }
+          ],
+          "turn": 1,
+          "units": [
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 1,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 0,
+              "work": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 2,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 1,
+              "work": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 3,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 2,
+              "work": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 4,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 3,
+              "work": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 5,
+              "prototype_id": 320,
+              "prototype_name": "Scout Rover",
+              "runtime_id": 4,
+              "work": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 6,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 5,
+              "work": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 7,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 6,
+              "work": 0,
+              "x": 14,
+              "y": 60
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "77fd357caffc1428a0280c0c7bf2c0140acdbcfc5e8b254f903fcb2034ba8cf3",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.datalinks_locations.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "map_sha256": "b561f828c7bb1108cb02732d2e9ffcfcc9e920f93e48356dcca7ec85e37c7628",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "f0339bf9c87f520cd2a5fb900420da2f458fa0892b8a652d879d79077cc2edc3",
+  "version": 1
+}
