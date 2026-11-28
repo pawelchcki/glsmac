@@ -1976,6 +1976,25 @@ and native tile positions remain available for all seven factions.
 [Original Social Psych completion contract](state_trace/ai-university-social-completion-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-university-social-completion.json)
 
+A fourteen-checkpoint Dogpile extension measures objective review,
+the remaining-unit warning, Cancel, both covered handoffs and the Believer
+call at MY2252. Objective review shows eleven controlled bases for the Hive
+and zero for the Spartans. Cancel preserves the original first Hive map,
+while confirming passes control. Three early captures show call channel
+variation and an extra text line for channel 10. The recorder measures
+the variable layout privately and verifies the stable invitation geometry.
+[Original Dogpile round contract](ui/classic-hotseat-dogpile-round.md) ·
+[Original observations](ui/observations/smac-gog-classic-hotseat-dogpile-round.json)
+
+The classic city Governor case adds sixteen original checkpoints. Explore
+selects Colony Pod, Discover keeps it, Build selects Formers and Conquer
+selects Scout Patrol in the first city. Turning off the Governor preserves
+the project. Base Operations independently shows Governor Off and zero
+turns remaining. The trace measures all seven strip controls, project
+captions, the original map badge and the independent report.
+[Original city Governor contract](ui/classic-city-governor.md) ·
+[Original observations](ui/observations/smac-gog-classic-city-governor.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
