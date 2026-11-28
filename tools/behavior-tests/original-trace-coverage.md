@@ -1460,6 +1460,16 @@ first four bytes of each of the 3,200 recorded tile records.
 [Classic map file contract](ui/classic-map-file.md) ·
 [Original observations](ui/observations/smac-gog-classic-map-file.json)
 
+The paired original ecology trace records 13 all-player checkpoints and
+20 native events. Both cases share the same revealed tile. A declared
+high-damage input to the original MY2102 ecology step grows fungus on one
+of 1,600 cells at `(20,62)`. The zero-damage control grows none. The original
+Book of Planet cover and story, Operations Director warning, map banner and
+Xenofungus tile label have measured locations. Natural damage calculation,
+wildlife spawning and audio remain open.
+[Original ecology bloom contract](state_trace/ecology-bloom-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ecology-bloom.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
