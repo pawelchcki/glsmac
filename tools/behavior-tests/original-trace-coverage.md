@@ -1,0 +1,191 @@
+# Original-game trace coverage
+
+This ledger tracks original-game observations and the scenario families still
+needed to study *Sid Meier’s Alpha Centauri* and *Alien Crossfire*. The baseline
+is repository commit `d1e3eb51`. Its executable-backed records use the supported
+GOG *Alien Crossfire* 2.0 `terranx.exe`, including cases in which that executable
+uses the base-game faction roster. Evidence for the separate `terran.exe`,
+other releases and other localizations requires its own verification. [Original
+executable and capture protocol](README.md#capture-or-compare-with-the-original)
+
+The locally installed Alpha Centauri manual (`Manual.pdf`, printed pages 6–145
+and 152–207) and Alien Crossfire readme (`readme_ac.txt`) supply the feature
+inventory. The evidence links below supply observed behavior. The manual and
+readme identify features to exercise, including expansion changes to native
+life, diplomacy, sea borders, and multiplayer. Keep base-game and expansion
+controls explicit wherever both are in scope.
+
+## Evidence and counting
+
+| Status | Evidence required |
+| --- | --- |
+| Repeated original scenario | At least two independent runs of the pinned original from fresh declared input. Every required checkpoint and observed field agrees. |
+| Repeated original helper | The same repeat requirement, with observations limited to the called original function and its declared fixture. |
+| Diagnostic or rejected | A partial channel, unverified field, failed action, incomplete run, or differing repeats. Keep the reason and evidence with the attempt. |
+| Candidate only | Native or browser runs of the reimplementation, including those driven by synthetic state or input. |
+| Unobserved | A scenario or field with no verified original-game result in this ledger. |
+
+Count unique scenario inputs, their checkpoints, and the fields or event channels
+observed at each checkpoint. Record each evidence package once even when several
+rows refer to it. An all-player snapshot can have partial field coverage. An
+input receipt can confirm delivery while the game response remains unknown.
+The [UI](ui/catalog.json), [pending UI](ui/pending-catalog.json),
+[economy](economy/catalog.json), and [helper](catalog.json) catalogs
+track their supported execution sets. This ledger tracks the research boundary.
+
+## AI and opponent turns
+
+The two seeded natural-startup profiles freeze the same Gaian/Citizen
+flat-arid 40×80 setup through the first real end turn. They each record three
+checkpoints, with seven factions, seven units and seven bases at every point.
+All six opponent units move while the held human unit stays. In the expanded
+profile, all six opponent bases switch Scout Patrol to Colony Pod and their
+mineral stores move from five to six. The University gains technology row 3.
+Both profiles use repeat 2 and overlap on the shared core state. [Natural-startup
+profiles](state_trace/reference-profile-contract.md) · [Repeat
+manifest](state_trace/reference-manifest.json) · [Expanded original
+observations](state_trace/observations/smacx-gog-2.0-natural-startup-economy-research.json)
+
+The explicit seven-player fixture has three repeat-2 scenarios and seven total
+checkpoints. The single end-turn scenario starts each base on Colony Pod with
+three minerals and each faction owning technology row 6. After the turn the six
+opponent bases have Formers, the human keeps Colony Pod, and every base has four
+minerals. The six opponent units stay on their initial tiles and the University
+gains row 3. The move and Hold cases are human-action controls with opponent
+state preserved. [Declared fixture](state_trace/explicit-world-contract-v2.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-explicit-seven-world-v2-native-defaults.json)
+· [Repeat manifest](state_trace/explicit-world-reference-manifest.json)
+
+These snapshots establish selected outcomes at turn boundaries. Decision order,
+causes, candidate evaluations and random draws remain unobserved. The
+[candidate opening controller](state_trace/computer-production-contract.md) is
+GLSMAC application coverage. The older [unseeded original
+runs](state_trace/rejected/natural-unseeded-v1/README.md) are rejected because
+starting and post-turn positions differed.
+
+| Scenario family | Declared controls and observations to add |
+| --- | --- |
+| Turn scheduler | Run multiple rounds with paused turns. Vary map, seed, difficulty, stock base/expansion roster and the human slot. Mark per-owner turn start, upkeep, movement, end, and any interruptions. Preserve all-player stable snapshots before and after each phase plus the event order between them. |
+| Research, spending and policy | Pair directed and blind settings, alternate faction agendas and distinct science inputs. Observe actual target IDs, progress, completions, acquisition source, allocation, energy spending and social-policy changes. Separate faction initialization grants from completed research and trades. |
+| City decisions | Vary population, tile candidates, specialists, urgency, facilities, support, and access to land or sea designs. Observe worked tiles, citizen roles, queue/project transitions, mineral accounting, purchases, construction, unit birth and founding. |
+| Unit design | Observe when the AI creates a design, fields and abilities it chooses, and when its cities select, prototype or stop using that design. Track the faction's actual design catalog, tech ownership, production queues, upgrades, and resulting units. |
+| Movement and exploration | Provide alternative routes under fog, obstacles, faction borders, transports, pods and native-life encounters. Observe selected unit, path steps, order transitions, spent movement, visibility changes and stop reason. Extend identity through births, deaths and array compaction. |
+| Combat and defense | Vary odds, range, transport, defended tiles and stacked units. Observe attack selection, target, movement/damage/casualties, retreat or disengagement, and subsequent AI orders. Record random inputs and event order where the observer verifies them. |
+| Diplomacy and long-horizon decisions | Control first contact, prior relations, competing demands, council eligibility and victory threats. Track offers, replies and treaty effects for human–opponent and opponent–opponent pairs. Include turn checkpoints before and after events, faction elimination and final score. |
+
+## Design Workshop
+
+Four repeat-2 original helper suites contain 5,528 recorded cases covering
+5,514 unique fixture inputs across the basic cost matrix, chassis sweep,
+held-out sweep and sea weapon-mode-11 cases. They call the original base-cost routine with declared
+chassis, weapon, armor and reactor fields and no abilities. Three separate
+repeat-2 starting-component cases probe initial stock unit recipes. Workshop
+actions, actual prototype surcharges and production changes are outside the
+helper scope. [Helper contract](contracts.md) · [Base-cost
+matrix](observations/smacx-gog-2.0-prototype-base-cost.json) · [Chassis
+sweep](observations/smacx-gog-2.0-prototype-cost-chassis-sweep.json) ·
+[Held-out sweep](observations/smacx-gog-2.0-prototype-cost-held-out.json) ·
+[Sea mode](observations/smacx-gog-2.0-prototype-cost-sea-mode11.json) ·
+[Starting components](observations/smacx-gog-2.0-starting-unit-components.json)
+
+The in-game menu traces cover the HQ control structure through the declared
+menu interactions. Main's existing-design Workshop proofs exercise the
+candidate's production draft, existing-design browsing and previews. The first direct original Workshop capture appears in this batch below.
+[Original menu scope](ui/ingame-menus-contract.md) · [Candidate Workshop
+contract](ui/unit-workshop.md) · [Candidate browser
+proof](ui/unit-workshop-browser-proof-v1.md)
+
+| Scenario family | Declared controls and observations to add |
+| --- | --- |
+| Open, browse and exit | Extend the recorded U and pointer flow to HQ and the production pane. Record return targets, focus, existing and preset rows, navigation, confirmations and canceled actions through pointer and keyboard. |
+| Components and choices | Use early- and later-tech fixtures. Enumerate available, disabled and selected chassis, weapons, armor, reactors and both abilities across land, sea and air. Record rejected or reset combinations and effects on stats, name, price and preview. |
+| Authoring and persistence | Compare working names, manual rename, duplicates and cancel/apply/done. Check design identity, saved values and production-list changes after reopen and original Save/Load. Capture ownership and every base queue before and after. |
+| First prototype and production | Compare untried, already prototyped and faction-specific components, multiple bases, and facility prerequisites. Record displayed normal/prototype prices, actual production deductions, completion, and resulting design access, morale and unit stats. |
+| Obsolete, upgrade and retire | Exercise manual and technology-driven obsolescence, individual and bulk upgrade, inadequate energy, cancellation and retirement. Track energy, eligible targets, units and queue changes, and unaffected opponents. |
+| Presentation | Record open/replace/close and nested picker lifecycles, visible text and disabled controls, input focus, and preview asset selection, frames and sound. Use independent observation channels for time-sensitive output. |
+
+## New original captures in this batch
+
+The AI opening trace records one repeat-2 original scenario and five
+checkpoints across Mission Years 2101–2103. It retains all seven factions
+and their units and bases, including movement, orders, damage, worked tiles, actual
+production and research. All six AI units move in both rounds. In the second
+round, Morgan wraps from x=39 to x=0 and selects Synthmetal Sentinels while the
+Spartans select Scout Rover. Four opponent factions start accumulating research
+by 2103. The scenario records stable turn outcomes and leaves within-turn
+decisions and longer campaigns open.
+[AI opening contract](state_trace/ai-opening-contract.md) ·
+[Cases](state_trace/cases/ai-opening-turns.json) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-opening-turns.json)
+
+The Design Workshop trace records one repeat-2 original scenario and nine
+checkpoints. The player opens with U, selects stock Formers, opens the weapon
+picker, changes the draft to Hand Weapons, and applies it. Apply selects the
+existing Scout Patrol, leaving the active prototype inventory unchanged.
+Cancel, reopen and Escape exercise the return and draft reset. At each
+checkpoint the observer checks the captured world projection for all seven
+factions and reads the 512 prototype slots. Recording a distinct new design,
+other component controls and preview timing remains open.
+[Workshop contract](ui/design-workshop-trace.md) · [Cases](ui/cases/design-workshop.json) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop.json)
+
+Four repeat-2 diplomacy helper scenarios record 24 action checkpoints.
+Each action queries or changes a declared directed relationship mask. The
+observer reads all 56 initialized slots at each checkpoint, covering 42
+non-self playable pairs plus self and native-slot guards. The records retain
+the query's matched mask or the changes to relationship flags and the
+accompanying native counter. Live contact, negotiation and treaty creation
+remain open. [Relationship helper contract](diplomacy/README.md) ·
+[Cases](diplomacy/relationship-flags-cases.json) ·
+[Original observations](diplomacy/smacx-gog-2.0-relationship-flags.json)
+
+Six repeat-2 conventional combat helper cases record 24 action checkpoints.
+The original basic offense/defense calls return raw strength values and update
+the native morale output slots. Fixtures cover paired units on open land with
+different components and morale settings, a paired damage control, and
+Soporific Gas with and without Dissociative Wave. Final odds, combat resolution
+and casualties remain open. [Combat helper contract](combat/README.md) ·
+[Cases](combat/basic-strengths-cases.json) ·
+[Original observations](combat/smacx-gog-2.0-basic-strengths.json)
+
+## Other gameplay and presentation domains
+
+| Domain | Existing original observations | Scenario families still needed |
+| --- | --- | --- |
+| Launch, setup and first-city journey | Menu selection/navigation, custom dimensions, roster/faction identity, first base and one turn, opening backdrop samples, sampled pod landing and tutorial paths. [UI inventory](ui/README.md) · [Opening sequence](ui/opening-sequence-contract.md) · [Setup controls](state_trace/setup-controls/contract-v1.md) | Intro playback and skip, complete menu/option branch transitions, map/scenario/save selectors, min/max and rejected inputs, stock expansion and mixed rosters, preference side effects and launch/return paths. |
+| Map and exploration | Bounded distance routines, selected generated-world dimensions, road and full-movement fungus traces. [Helper contracts](contracts.md) · [Road network](ui/road-network-contract.md) · [Fungus entry](ui/reference-drafts/fungus-full-entry-contract.md) | Seeded generation and topology, picking and scrolling, fog/reveal/shared visibility, altitude and coastlines, landmarks, pods and artifacts, pathfinding and wrapping, map/scenario editor and file round trips. |
+| Terrain, terraforming and ecology | Declared land yields and a subset of Former execution, menus and road interactions. [Economy contracts](economy/README.md) · [Former work](ui/former-work-contract.md) · [Terraform menu](ui/terraform-menu-work-contract.md) | Sea and advanced orders, work cooperation and automation, completion/cancellation, transport and network infrastructure, height and adjacent effects, ecological damage, random phenomena, sea level and native growth/encounters. |
+| Unit orders, travel and support | Selection, Hold/Skip/Wait/Sentry and scoped activation/movement, disbanding and recycling. [UI inventory](ui/README.md) · [Former movement](ui/former-movement-contract.md) · [Unit recycling](ui/unit-recycling-contract.md) | Order/context discovery across unit classes, durable automation, queued routes, stacking and zone restrictions, naval/air travel, transport boarding/unloading, healing, morale, support/home base, and probe operations. |
+| Combat and conquest | Basic conventional strengths and morale outputs are recorded as original helper evidence above. Native combat resolution and rollback runs are candidate only. [Candidate combat tests](../../docs/combat-lifecycle-coverage-validation.md) | Attack eligibility and odds, conventional and psi combat, bases, artillery, air/naval/stack encounters, native life, damage, casualty, retreat, promotion, capture and ownership transfer. |
+| Bases, citizens and production | Bounded founding, joining, rename, first-city HUD, Worker/Doctor, starvation, startup stocks and basic switch loss. [UI inventory](ui/README.md) · [Economy](economy/README.md) · [Startup production](ui/initial-production-controls-contract.md) | Multi-city navigation, growth and starvation across conditions, drones/talents/specialists, allocation and governors, queues/hurry, facility and Secret Project lifecycles, capture, relocation and loss. |
+| Research, economy, social policies and reports | Technology helpers, bounded research cost/early choices and progress, cost factors, HUD and Base Operations. [Helper contracts](contracts.md) · [Early science](ui/early-science-variants-contract.md) · [Base Operations](state_trace/base-operations-contract.md) | Research completion and unlocks, cost and policy variants, Energy/Labs/Psych edits, commerce/inefficiency, maintenance, policy confirm/cancel, Datalinks, charts and remaining report tabs and controls. |
+| Diplomacy, probes, council and endings | Identity and opening roster controls establish fixture attributes. The directed relationship helpers observe bitmask and counter behavior. See the new captures above. [All-player identity](state_trace/all-player-identity/contract-v1.md) · [State-trace scope](state_trace/README.md) | Commlink/contact, treaty and pact transitions, trade/map exchange, negotiation, coercion, probe mission/defense, council proposals/votes, conquest/diplomatic/economic/transcendence victories and loss/resignation/score. |
+| Save/load, settings, maps and scenarios | One original-created save is used as fixture transport, with save-preservation and fresh-load checks on the declared native projection. [Saved-fixture scope](ui/reference-archives/unit-menu-context-saved-v26/README.md) | Ordinary and autosave round trips at multiple phases, overwrite/cancel/invalid saves, setup changes and persistent preferences, scenario rules and editor, map import/export, classic/expansion compatibility. |
+| Multiplayer | No original multiplayer scenario in this inventory. [Domain register](properties.json) | Same-machine turns, play-by-email and applicable network modes, role/lobby setup, simultaneous and sequential turn orders, cross-client state, chat, reconnect, save/reload and desynchronization recovery. |
+| Presentation and accessibility | Bounded menu text and ordering, selected HUD values, sampled backdrop/landing visuals. Separate original telemetry proves constructor, destructor and focus/modal writes in an intro-disabled prefix. No full semantic presentation case has been accepted. [Opening art](ui/opening-art-contract.md) · [Pod landing](ui/pod-landing-contract.md) · [Presentation capability record](state_trace/presentation-original-capability-v1.json) | Complete window/widget tree and lifetimes, focus/modal stack, pointer and keyboard, resize/scaling, tooltips, typography, animation frame pacing, video, sound/music request and playback/stop, and per-channel timing. Record audio requests and actual playback separately. |
+| Installed data and customization | Declared edits to source labels, faction data, rules and production inputs, with corresponding observed changes. [Installed-data and UI scope](README.md) | Broader rule tables, alternate language/encoding, data precedence and invalid inputs, user scenarios/custom factions, prerequisites, and source-dependent presentation or side effects. |
+
+## Capturing the remaining scenarios
+
+1. Freeze the scenario input with the edition, executable and installed-data
+   identities, fixture mutations, random controls, input sequence and expected
+   checkpoint plan. Use the same original build only where it runs the
+   feature under study.
+2. At each action checkpoint capture every player's declared state, every
+   native unit and base on the map, the acted-on controls and any intervening
+   events. Include entities outside the active player's visibility. A world
+   snapshot and a presentation event stream have their own completeness checks.
+   Distinguish a verified no-change checkpoint from a missing observer.
+3. Record through the existing runner with at least two fresh independent
+   executions. Bind the accepted output to inputs and the recorder version.
+   Preserve partial, divergent and rejected evidence with its cause. Keep raw
+   game files and assets in private capture storage.
+4. Update the scenario row and list the observed fields, controls, event
+   channels, boundaries and exclusions. Add separate cases for positive,
+   rejected and canceled transitions, alternate actors and late-game branches
+   where applicable. A completion count requires each in-scope scenario family
+   and channel to have an explicit verified result or an outstanding entry.
+
+[Reference isolation](AGENTS.md) · [Reference recorder](compare.py) ·
+[All-player recorder and replay](state_trace/run.py) ·
+[Checkpoint and field contract](state_trace/schema-contract.md)

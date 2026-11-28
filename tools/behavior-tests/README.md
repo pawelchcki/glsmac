@@ -1,5 +1,9 @@
 # Original-game behavior comparisons
 
+The [original-game trace coverage ledger](original-trace-coverage.md) tracks
+observed mechanics, recording provenance and the scenario families still open.
+It includes dedicated AI and Design Workshop research inventories.
+
 Eight recorded Load Map source-control profiles now match the bounded
 [first-city native production projection](ui/startup-production-transfer.md):
 project, actual native mineral stock, source-derived recipe price, population and
