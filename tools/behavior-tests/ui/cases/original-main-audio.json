@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "Original Main audio control and actual virtual output",
+  "cases": [
+    {
+      "id": "original-main-audio-on-off-apply-and-restore",
+      "algorithm": "ui.original_main_audio.v1",
+      "input": {
+        "fixture": "stock seeded first Gaian city",
+        "viewport": [1024, 768],
+        "audio": {"rate": 44100, "channels": 2, "format": "s16le"},
+        "actions": ["open-preferences", "main-off", "apply-off", "reopen-off", "main-on", "apply-on"]
+      }
+    }
+  ]
+}
