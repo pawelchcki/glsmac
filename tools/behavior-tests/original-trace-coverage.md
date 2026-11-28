@@ -1770,6 +1770,15 @@ preserved throughout this Mission Year 2101 route.
 [Original unit ownership contract](ui/classic-scenario-edit-owner.md) ·
 [Original observations](ui/observations/smac-gog-classic-scenario-edit-owner.json)
 
+The paired loaded-Transport sea-fall cases record eleven all-player
+checkpoints and nine native events. The original removes the Transport
+before the occupied shelf becomes land. The surviving Scout clears its
+boarding order while its raw transport link still reads seven. The control
+keeps both actors and the original Sentry/Board readout. A warning and the
+two contrasting original tile and unit readouts have measured locations.
+[Original cargo sea-fall contract](state_trace/cargo-sea-fall-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-cargo-sea-fall.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
