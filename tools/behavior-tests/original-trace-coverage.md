@@ -1542,6 +1542,15 @@ of all tiles. Both reads use the same tile and displayed elevation per run.
 [Classic rockiness contract](ui/classic-map-rockiness.md) ·
 [Original observations](ui/observations/smac-gog-classic-map-rockiness.json)
 
+The classic Faction Personality and Strategy route records 33 checkpoints.
+Both original choosers expose seven factions. The trace measures all 11
+Personality and 13 Strategy controls. For the Hive, Explore and Lots of
+Terraformers follow distinct Cancel, OK, reopen and restore actions.
+The repeated readback verifies same-session persistence. Save durability
+and effects on AI decisions remain open.
+[Classic faction personality and strategy contract](ui/classic-faction-personality-strategy.md) ·
+[Original observations](ui/observations/smac-gog-classic-faction-personality-strategy.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

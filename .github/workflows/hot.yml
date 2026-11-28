@@ -110,7 +110,8 @@ jobs:
           test_classic_movie_selector test_workshop_research_auto_design
           test_workshop_research_auto_design_off test_ecology_outbreak_reference
           test_classic_scenario_diplomacy test_workshop_done_cancel
-          test_classic_map_rockiness test_ecology_neutral_turn_reference -v
+          test_classic_map_rockiness test_ecology_neutral_turn_reference
+          test_classic_faction_personality_strategy -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v
