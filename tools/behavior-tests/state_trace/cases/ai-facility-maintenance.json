@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-citizen-stock-facility-maintenance-control",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "natural-startup",
+          "profile": "ai-facility-maintenance-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "hive_facility_input": {
+            "owner": 2,
+            "base": [
+              1,
+              3
+            ],
+            "facility_id": 6,
+            "installed": false
+          }
+        },
+        "actions": [
+          {
+            "id": "first-city",
+            "kind": "snapshot"
+          },
+          {
+            "id": "held",
+            "kind": "hold-human-units"
+          },
+          {
+            "id": "facility-context",
+            "kind": "read-declared-installation"
+          },
+          {
+            "id": "year-2102",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2103",
+            "kind": "hold-human-and-end-turn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gaian-citizen-hive-recreation-commons-maintenance",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "natural-startup-with-declared-installed-facility",
+          "profile": "ai-facility-maintenance-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "hive_facility_input": {
+            "owner": 2,
+            "base": [
+              1,
+              3
+            ],
+            "facility_id": 6,
+            "installed": true
+          }
+        },
+        "actions": [
+          {
+            "id": "first-city",
+            "kind": "snapshot"
+          },
+          {
+            "id": "held",
+            "kind": "hold-human-units"
+          },
+          {
+            "id": "facility-context",
+            "kind": "read-declared-installation"
+          },
+          {
+            "id": "year-2102",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2103",
+            "kind": "hold-human-and-end-turn"
+          }
+        ]
+      }
+    }
+  ]
+}

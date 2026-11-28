@@ -1,0 +1,5045 @@
+{
+  "captured_at": "2026-11-28T19:24:27.414037+00:00",
+  "observations": [
+    {
+      "case_sha256": "f377a49b3002c9df7228412745c09496289082ddb84a60b1a1397c4dc57eb02a",
+      "id": "gaian-citizen-stock-facility-maintenance-control",
+      "output": {
+        "checkpoints": [
+          {
+            "after_action": "first-city",
+            "id": "first-city",
+            "state": {
+              "bases": [
+                {
+                  "id": "base:player:1:19:67:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Gaia's Landing",
+                  "native_slot": 0,
+                  "owner": "player:1",
+                  "population": 1,
+                  "project": {
+                    "id": 1,
+                    "name": "formers"
+                  },
+                  "resources": {
+                    "minerals": 9,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "id": "base:player:2:1:3:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "The Hive",
+                  "native_slot": 1,
+                  "owner": "player:2",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "id": "base:player:3:12:8:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "University Base",
+                  "native_slot": 2,
+                  "owner": "player:3",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "id": "base:player:4:37:53:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Morgan Industries",
+                  "native_slot": 3,
+                  "owner": "player:4",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "id": "base:player:5:32:20:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Sparta Command",
+                  "native_slot": 4,
+                  "owner": "player:5",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "id": "base:player:6:9:13:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "New Jerusalem",
+                  "native_slot": 5,
+                  "owner": "player:6",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "id": "base:player:7:14:60:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "U.N. Headquarters",
+                  "native_slot": 6,
+                  "owner": "player:7",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "maintenance_state": {
+                "installed_facilities": {
+                  "base:player:1:19:67:0": [
+                    1
+                  ],
+                  "base:player:2:1:3:0": [
+                    1,
+                    4
+                  ],
+                  "base:player:3:12:8:0": [
+                    1,
+                    8
+                  ],
+                  "base:player:4:37:53:0": [
+                    1
+                  ],
+                  "base:player:5:32:20:0": [
+                    1
+                  ],
+                  "base:player:6:9:13:0": [
+                    1
+                  ],
+                  "base:player:7:14:60:0": [
+                    1
+                  ]
+                },
+                "treasuries": {
+                  "player:1": {
+                    "credits": 11,
+                    "facility_maintenance": 0
+                  },
+                  "player:2": {
+                    "credits": 10,
+                    "facility_maintenance": 0
+                  },
+                  "player:3": {
+                    "credits": 10,
+                    "facility_maintenance": 0
+                  },
+                  "player:4": {
+                    "credits": 110,
+                    "facility_maintenance": 0
+                  },
+                  "player:5": {
+                    "credits": 10,
+                    "facility_maintenance": 0
+                  },
+                  "player:6": {
+                    "credits": 10,
+                    "facility_maintenance": 0
+                  },
+                  "player:7": {
+                    "credits": 10,
+                    "facility_maintenance": 0
+                  }
+                }
+              },
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "faction": "GAIANS",
+                  "id": "player:1",
+                  "is_human": true
+                },
+                {
+                  "faction": "HIVE",
+                  "id": "player:2",
+                  "is_human": false
+                },
+                {
+                  "faction": "UNIV",
+                  "id": "player:3",
+                  "is_human": false
+                },
+                {
+                  "faction": "MORGAN",
+                  "id": "player:4",
+                  "is_human": false
+                },
+                {
+                  "faction": "SPARTANS",
+                  "id": "player:5",
+                  "is_human": false
+                },
+                {
+                  "faction": "BELIEVE",
+                  "id": "player:6",
+                  "is_human": false
+                },
+                {
+                  "faction": "PEACE",
+                  "id": "player:7",
+                  "is_human": false
+                }
+              ],
+              "research": {
+                "player:1": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "target_id": -1
+                },
+                "player:2": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "target_id": -1
+                },
+                "player:3": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    2
+                  ],
+                  "target_id": -1
+                },
+                "player:4": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "target_id": -1
+                },
+                "player:5": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "target_id": -1
+                },
+                "player:6": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "target_id": -1
+                },
+                "player:7": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "target_id": -1
+                }
+              },
+              "turn": 1,
+              "units": [
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:0",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 0,
+                  "order_code": 0,
+                  "owner": "player:1",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:1",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 1,
+                  "order_code": 0,
+                  "owner": "player:2",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:2",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 2,
+                  "order_code": 0,
+                  "owner": "player:3",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:3",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 3,
+                  "order_code": 0,
+                  "owner": "player:4",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:4",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 4,
+                  "order_code": 0,
+                  "owner": "player:5",
+                  "prototype": "scout-rover",
+                  "prototype_id": 320,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:5",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 5,
+                  "order_code": 0,
+                  "owner": "player:6",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:6",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 6,
+                  "order_code": 0,
+                  "owner": "player:7",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 14,
+                  "y": 60
+                }
+              ]
+            }
+          },
+          {
+            "after_action": "held",
+            "id": "held",
+            "state": {
+              "bases": [
+                {
+                  "id": "base:player:1:19:67:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Gaia's Landing",
+                  "native_slot": 0,
+                  "owner": "player:1",
+                  "population": 1,
+                  "project": {
+                    "id": 1,
+                    "name": "formers"
+                  },
+                  "resources": {
+                    "minerals": 9,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "id": "base:player:2:1:3:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "The Hive",
+                  "native_slot": 1,
+                  "owner": "player:2",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "id": "base:player:3:12:8:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "University Base",
+                  "native_slot": 2,
+                  "owner": "player:3",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "id": "base:player:4:37:53:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Morgan Industries",
+                  "native_slot": 3,
+                  "owner": "player:4",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "id": "base:player:5:32:20:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Sparta Command",
+                  "native_slot": 4,
+                  "owner": "player:5",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "id": "base:player:6:9:13:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "New Jerusalem",
+                  "native_slot": 5,
+                  "owner": "player:6",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "id": "base:player:7:14:60:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "U.N. Headquarters",
+                  "native_slot": 6,
+                  "owner": "player:7",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "maintenance_state": {
+                "installed_facilities": {
+                  "base:player:1:19:67:0": [
+                    1
+                  ],
+                  "base:player:2:1:3:0": [
+                    1,
+                    4
+                  ],
+                  "base:player:3:12:8:0": [
+                    1,
+                    8
+                  ],
+                  "base:player:4:37:53:0": [
+                    1
+                  ],
+                  "base:player:5:32:20:0": [
+                    1
+                  ],
+                  "base:player:6:9:13:0": [
+                    1
+                  ],
+                  "base:player:7:14:60:0": [
+                    1
+                  ]
+                },
+                "treasuries": {
+                  "player:1": {
+                    "credits": 11,
+                    "facility_maintenance": 0
+                  },
+                  "player:2": {
+                    "credits": 10,
+                    "facility_maintenance": 0
+                  },
+                  "player:3": {
+                    "credits": 10,
+                    "facility_maintenance": 0
+                  },
+                  "player:4": {
+                    "credits": 110,
+                    "facility_maintenance": 0
+                  },
+                  "player:5": {
+                    "credits": 10,
+                    "facility_maintenance": 0
+                  },
+                  "player:6": {
+                    "credits": 10,
+                    "facility_maintenance": 0
+                  },
+                  "player:7": {
+                    "credits": 10,
+                    "facility_maintenance": 0
+                  }
+                }
+              },
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "faction": "GAIANS",
+                  "id": "player:1",
+                  "is_human": true
+                },
+                {
+                  "faction": "HIVE",
+                  "id": "player:2",
+                  "is_human": false
+                },
+                {
+                  "faction": "UNIV",
+                  "id": "player:3",
+                  "is_human": false
+                },
+                {
+                  "faction": "MORGAN",
+                  "id": "player:4",
+                  "is_human": false
+                },
+                {
+                  "faction": "SPARTANS",
+                  "id": "player:5",
+                  "is_human": false
+                },
+                {
+                  "faction": "BELIEVE",
+                  "id": "player:6",
+                  "is_human": false
+                },
+                {
+                  "faction": "PEACE",
+                  "id": "player:7",
+                  "is_human": false
+                }
+              ],
+              "research": {
+                "player:1": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "target_id": -1
+                },
+                "player:2": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "target_id": -1
+                },
+                "player:3": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    2
+                  ],
+                  "target_id": -1
+                },
+                "player:4": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "target_id": -1
+                },
+                "player:5": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "target_id": -1
+                },
+                "player:6": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "target_id": -1
+                },
+                "player:7": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "target_id": -1
+                }
+              },
+              "turn": 1,
+              "units": [
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:0",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 0,
+                  "order_code": 2,
+                  "owner": "player:1",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:1",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 1,
+                  "order_code": 0,
+                  "owner": "player:2",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:2",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 2,
+                  "order_code": 0,
+                  "owner": "player:3",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:3",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 3,
+                  "order_code": 0,
+                  "owner": "player:4",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:4",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 4,
+                  "order_code": 0,
+                  "owner": "player:5",
+                  "prototype": "scout-rover",
+                  "prototype_id": 320,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:5",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 5,
+                  "order_code": 0,
+                  "owner": "player:6",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:6",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 6,
+                  "order_code": 0,
+                  "owner": "player:7",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 14,
+                  "y": 60
+                }
+              ]
+            }
+          },
+          {
+            "after_action": "facility-context",
+            "id": "facility-context",
+            "state": {
+              "bases": [
+                {
+                  "id": "base:player:1:19:67:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Gaia's Landing",
+                  "native_slot": 0,
+                  "owner": "player:1",
+                  "population": 1,
+                  "project": {
+                    "id": 1,
+                    "name": "formers"
+                  },
+                  "resources": {
+                    "minerals": 9,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "id": "base:player:2:1:3:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "The Hive",
+                  "native_slot": 1,
+                  "owner": "player:2",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "id": "base:player:3:12:8:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "University Base",
+                  "native_slot": 2,
+                  "owner": "player:3",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "id": "base:player:4:37:53:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Morgan Industries",
+                  "native_slot": 3,
+                  "owner": "player:4",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "id": "base:player:5:32:20:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Sparta Command",
+                  "native_slot": 4,
+                  "owner": "player:5",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "id": "base:player:6:9:13:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "New Jerusalem",
+                  "native_slot": 5,
+                  "owner": "player:6",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "id": "base:player:7:14:60:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "U.N. Headquarters",
+                  "native_slot": 6,
+                  "owner": "player:7",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "maintenance_state": {
+                "installed_facilities": {
+                  "base:player:1:19:67:0": [
+                    1
+                  ],
+                  "base:player:2:1:3:0": [
+                    1,
+                    4
+                  ],
+                  "base:player:3:12:8:0": [
+                    1,
+                    8
+                  ],
+                  "base:player:4:37:53:0": [
+                    1
+                  ],
+                  "base:player:5:32:20:0": [
+                    1
+                  ],
+                  "base:player:6:9:13:0": [
+                    1
+                  ],
+                  "base:player:7:14:60:0": [
+                    1
+                  ]
+                },
+                "treasuries": {
+                  "player:1": {
+                    "credits": 11,
+                    "facility_maintenance": 0
+                  },
+                  "player:2": {
+                    "credits": 10,
+                    "facility_maintenance": 0
+                  },
+                  "player:3": {
+                    "credits": 10,
+                    "facility_maintenance": 0
+                  },
+                  "player:4": {
+                    "credits": 110,
+                    "facility_maintenance": 0
+                  },
+                  "player:5": {
+                    "credits": 10,
+                    "facility_maintenance": 0
+                  },
+                  "player:6": {
+                    "credits": 10,
+                    "facility_maintenance": 0
+                  },
+                  "player:7": {
+                    "credits": 10,
+                    "facility_maintenance": 0
+                  }
+                }
+              },
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "faction": "GAIANS",
+                  "id": "player:1",
+                  "is_human": true
+                },
+                {
+                  "faction": "HIVE",
+                  "id": "player:2",
+                  "is_human": false
+                },
+                {
+                  "faction": "UNIV",
+                  "id": "player:3",
+                  "is_human": false
+                },
+                {
+                  "faction": "MORGAN",
+                  "id": "player:4",
+                  "is_human": false
+                },
+                {
+                  "faction": "SPARTANS",
+                  "id": "player:5",
+                  "is_human": false
+                },
+                {
+                  "faction": "BELIEVE",
+                  "id": "player:6",
+                  "is_human": false
+                },
+                {
+                  "faction": "PEACE",
+                  "id": "player:7",
+                  "is_human": false
+                }
+              ],
+              "research": {
+                "player:1": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "target_id": -1
+                },
+                "player:2": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "target_id": -1
+                },
+                "player:3": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    2
+                  ],
+                  "target_id": -1
+                },
+                "player:4": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "target_id": -1
+                },
+                "player:5": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "target_id": -1
+                },
+                "player:6": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "target_id": -1
+                },
+                "player:7": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "target_id": -1
+                }
+              },
+              "turn": 1,
+              "units": [
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:0",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 0,
+                  "order_code": 2,
+                  "owner": "player:1",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:1",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 1,
+                  "order_code": 0,
+                  "owner": "player:2",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:2",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 2,
+                  "order_code": 0,
+                  "owner": "player:3",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:3",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 3,
+                  "order_code": 0,
+                  "owner": "player:4",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:4",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 4,
+                  "order_code": 0,
+                  "owner": "player:5",
+                  "prototype": "scout-rover",
+                  "prototype_id": 320,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:5",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 5,
+                  "order_code": 0,
+                  "owner": "player:6",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:6",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 6,
+                  "order_code": 0,
+                  "owner": "player:7",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 14,
+                  "y": 60
+                }
+              ]
+            }
+          },
+          {
+            "after_action": "year-2102",
+            "id": "year-2102",
+            "state": {
+              "bases": [
+                {
+                  "id": "base:player:1:19:67:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Gaia's Landing",
+                  "native_slot": 0,
+                  "owner": "player:1",
+                  "population": 1,
+                  "project": {
+                    "id": 1,
+                    "name": "formers"
+                  },
+                  "resources": {
+                    "minerals": 10,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "id": "base:player:2:1:3:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "The Hive",
+                  "native_slot": 1,
+                  "owner": "player:2",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 6,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "id": "base:player:3:12:8:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "University Base",
+                  "native_slot": 2,
+                  "owner": "player:3",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 6,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "id": "base:player:4:37:53:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Morgan Industries",
+                  "native_slot": 3,
+                  "owner": "player:4",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 6,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "id": "base:player:5:32:20:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Sparta Command",
+                  "native_slot": 4,
+                  "owner": "player:5",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 6,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "id": "base:player:6:9:13:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "New Jerusalem",
+                  "native_slot": 5,
+                  "owner": "player:6",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 6,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "id": "base:player:7:14:60:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "U.N. Headquarters",
+                  "native_slot": 6,
+                  "owner": "player:7",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 6,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "maintenance_state": {
+                "installed_facilities": {
+                  "base:player:1:19:67:0": [
+                    1
+                  ],
+                  "base:player:2:1:3:0": [
+                    1,
+                    4
+                  ],
+                  "base:player:3:12:8:0": [
+                    1,
+                    8
+                  ],
+                  "base:player:4:37:53:0": [
+                    1
+                  ],
+                  "base:player:5:32:20:0": [
+                    1
+                  ],
+                  "base:player:6:9:13:0": [
+                    1
+                  ],
+                  "base:player:7:14:60:0": [
+                    1
+                  ]
+                },
+                "treasuries": {
+                  "player:1": {
+                    "credits": 12,
+                    "facility_maintenance": 0
+                  },
+                  "player:2": {
+                    "credits": 10,
+                    "facility_maintenance": 0
+                  },
+                  "player:3": {
+                    "credits": 11,
+                    "facility_maintenance": 0
+                  },
+                  "player:4": {
+                    "credits": 111,
+                    "facility_maintenance": 0
+                  },
+                  "player:5": {
+                    "credits": 11,
+                    "facility_maintenance": 0
+                  },
+                  "player:6": {
+                    "credits": 11,
+                    "facility_maintenance": 0
+                  },
+                  "player:7": {
+                    "credits": 11,
+                    "facility_maintenance": 0
+                  }
+                }
+              },
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "faction": "GAIANS",
+                  "id": "player:1",
+                  "is_human": true
+                },
+                {
+                  "faction": "HIVE",
+                  "id": "player:2",
+                  "is_human": false
+                },
+                {
+                  "faction": "UNIV",
+                  "id": "player:3",
+                  "is_human": false
+                },
+                {
+                  "faction": "MORGAN",
+                  "id": "player:4",
+                  "is_human": false
+                },
+                {
+                  "faction": "SPARTANS",
+                  "id": "player:5",
+                  "is_human": false
+                },
+                {
+                  "faction": "BELIEVE",
+                  "id": "player:6",
+                  "is_human": false
+                },
+                {
+                  "faction": "PEACE",
+                  "id": "player:7",
+                  "is_human": false
+                }
+              ],
+              "research": {
+                "player:1": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "target_id": -1
+                },
+                "player:2": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "target_id": -1
+                },
+                "player:3": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    2,
+                    3
+                  ],
+                  "target_id": -1
+                },
+                "player:4": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "target_id": -1
+                },
+                "player:5": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "target_id": -1
+                },
+                "player:6": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "target_id": -1
+                },
+                "player:7": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "target_id": -1
+                }
+              },
+              "turn": 2,
+              "units": [
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:0",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 0,
+                  "order_code": 2,
+                  "owner": "player:1",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:1",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 1,
+                  "order_code": 0,
+                  "owner": "player:2",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 3,
+                  "y": 3
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:2",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 2,
+                  "order_code": 0,
+                  "owner": "player:3",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 14,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:3",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 3,
+                  "order_code": 0,
+                  "owner": "player:4",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 39,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:4",
+                  "movement_spent_thirds": 6,
+                  "native_slot": 4,
+                  "order_code": 0,
+                  "owner": "player:5",
+                  "prototype": "scout-rover",
+                  "prototype_id": 320,
+                  "x": 35,
+                  "y": 19
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:5",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 5,
+                  "order_code": 0,
+                  "owner": "player:6",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 11,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:6",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 6,
+                  "order_code": 0,
+                  "owner": "player:7",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 16,
+                  "y": 60
+                }
+              ]
+            }
+          },
+          {
+            "after_action": "year-2103",
+            "id": "year-2103",
+            "state": {
+              "bases": [
+                {
+                  "id": "base:player:1:19:67:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Gaia's Landing",
+                  "native_slot": 0,
+                  "owner": "player:1",
+                  "population": 1,
+                  "project": {
+                    "id": 1,
+                    "name": "formers"
+                  },
+                  "resources": {
+                    "minerals": 11,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "id": "base:player:2:1:3:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "The Hive",
+                  "native_slot": 1,
+                  "owner": "player:2",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 7,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "id": "base:player:3:12:8:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "University Base",
+                  "native_slot": 2,
+                  "owner": "player:3",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 7,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "id": "base:player:4:37:53:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Morgan Industries",
+                  "native_slot": 3,
+                  "owner": "player:4",
+                  "population": 1,
+                  "project": {
+                    "id": 256,
+                    "name": "synthmetal-sentinels"
+                  },
+                  "resources": {
+                    "minerals": 8,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "id": "base:player:5:32:20:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Sparta Command",
+                  "native_slot": 4,
+                  "owner": "player:5",
+                  "population": 1,
+                  "project": {
+                    "id": 320,
+                    "name": "scout-rover"
+                  },
+                  "resources": {
+                    "minerals": 6,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "id": "base:player:6:9:13:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "New Jerusalem",
+                  "native_slot": 5,
+                  "owner": "player:6",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 7,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "id": "base:player:7:14:60:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "U.N. Headquarters",
+                  "native_slot": 6,
+                  "owner": "player:7",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 7,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "facility_maintenance_trace": {
+                "definitions": {
+                  "facility_definitions": {
+                    "1": {
+                      "name": "Headquarters",
+                      "nominal_maintenance": 0
+                    },
+                    "4": {
+                      "name": "Perimeter Defense",
+                      "nominal_maintenance": 0
+                    },
+                    "6": {
+                      "name": "Recreation Commons",
+                      "nominal_maintenance": 1
+                    },
+                    "8": {
+                      "name": "Network Node",
+                      "nominal_maintenance": 1
+                    }
+                  },
+                  "faction_granted_facilities": {
+                    "player:2": [
+                      4
+                    ],
+                    "player:3": [
+                      8
+                    ]
+                  }
+                },
+                "events": [
+                  {
+                    "credits": 10,
+                    "facility": 1,
+                    "facility_bits": 18,
+                    "kind": "budget-cost-entry",
+                    "ledger": 0,
+                    "owner": 2,
+                    "slot": 1,
+                    "turn": 1,
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "cost": 0,
+                    "credits": 10,
+                    "facility": 1,
+                    "facility_bits": 18,
+                    "kind": "budget-cost-return",
+                    "ledger": 0,
+                    "owner": 2,
+                    "slot": 1,
+                    "turn": 1,
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "credits": 10,
+                    "facility": 4,
+                    "facility_bits": 18,
+                    "kind": "budget-cost-entry",
+                    "ledger": 0,
+                    "owner": 2,
+                    "slot": 1,
+                    "turn": 1,
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "cost": 0,
+                    "credits": 10,
+                    "facility": 4,
+                    "facility_bits": 18,
+                    "kind": "budget-cost-return",
+                    "ledger": 0,
+                    "owner": 2,
+                    "slot": 1,
+                    "turn": 1,
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "credits": 11,
+                    "facility_bits": 18,
+                    "kind": "maintenance-entry",
+                    "ledger": 0,
+                    "owner": 2,
+                    "slot": 1,
+                    "turn": 2,
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "credits": 11,
+                    "facility": 1,
+                    "facility_bits": 18,
+                    "kind": "facility-cost-entry",
+                    "ledger": 0,
+                    "owner": 2,
+                    "slot": 1,
+                    "turn": 2,
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "cost": 0,
+                    "credits": 11,
+                    "facility": 1,
+                    "facility_bits": 18,
+                    "kind": "facility-cost-return",
+                    "ledger": 0,
+                    "owner": 2,
+                    "slot": 1,
+                    "turn": 2,
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "cost": 0,
+                    "credits": 11,
+                    "facility": 1,
+                    "facility_bits": 18,
+                    "kind": "facility-debit",
+                    "ledger": 0,
+                    "owner": 2,
+                    "slot": 1,
+                    "turn": 2,
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "cost": 0,
+                    "credits": 11,
+                    "facility": 1,
+                    "facility_bits": 18,
+                    "kind": "facility-ledger",
+                    "ledger": 0,
+                    "owner": 2,
+                    "slot": 1,
+                    "turn": 2,
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "credits": 11,
+                    "facility": 4,
+                    "facility_bits": 18,
+                    "kind": "facility-cost-entry",
+                    "ledger": 0,
+                    "owner": 2,
+                    "slot": 1,
+                    "turn": 2,
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "cost": 0,
+                    "credits": 11,
+                    "facility": 4,
+                    "facility_bits": 18,
+                    "kind": "facility-cost-return",
+                    "ledger": 0,
+                    "owner": 2,
+                    "slot": 1,
+                    "turn": 2,
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "cost": 0,
+                    "credits": 11,
+                    "facility": 4,
+                    "facility_bits": 18,
+                    "kind": "facility-debit",
+                    "ledger": 0,
+                    "owner": 2,
+                    "slot": 1,
+                    "turn": 2,
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "cost": 0,
+                    "credits": 11,
+                    "facility": 4,
+                    "facility_bits": 18,
+                    "kind": "facility-ledger",
+                    "ledger": 0,
+                    "owner": 2,
+                    "slot": 1,
+                    "turn": 2,
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "credits": 11,
+                    "facility_bits": 18,
+                    "kind": "maintenance-return",
+                    "ledger": 0,
+                    "owner": 2,
+                    "slot": 1,
+                    "turn": 2,
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "credits": 12,
+                    "facility_bits": 258,
+                    "kind": "maintenance-entry",
+                    "ledger": 0,
+                    "owner": 3,
+                    "slot": 2,
+                    "turn": 2,
+                    "x": 12,
+                    "y": 8
+                  },
+                  {
+                    "credits": 12,
+                    "facility": 1,
+                    "facility_bits": 258,
+                    "kind": "facility-cost-entry",
+                    "ledger": 0,
+                    "owner": 3,
+                    "slot": 2,
+                    "turn": 2,
+                    "x": 12,
+                    "y": 8
+                  },
+                  {
+                    "cost": 0,
+                    "credits": 12,
+                    "facility": 1,
+                    "facility_bits": 258,
+                    "kind": "facility-cost-return",
+                    "ledger": 0,
+                    "owner": 3,
+                    "slot": 2,
+                    "turn": 2,
+                    "x": 12,
+                    "y": 8
+                  },
+                  {
+                    "cost": 0,
+                    "credits": 12,
+                    "facility": 1,
+                    "facility_bits": 258,
+                    "kind": "facility-debit",
+                    "ledger": 0,
+                    "owner": 3,
+                    "slot": 2,
+                    "turn": 2,
+                    "x": 12,
+                    "y": 8
+                  },
+                  {
+                    "cost": 0,
+                    "credits": 12,
+                    "facility": 1,
+                    "facility_bits": 258,
+                    "kind": "facility-ledger",
+                    "ledger": 0,
+                    "owner": 3,
+                    "slot": 2,
+                    "turn": 2,
+                    "x": 12,
+                    "y": 8
+                  },
+                  {
+                    "credits": 12,
+                    "facility": 8,
+                    "facility_bits": 258,
+                    "kind": "facility-cost-entry",
+                    "ledger": 0,
+                    "owner": 3,
+                    "slot": 2,
+                    "turn": 2,
+                    "x": 12,
+                    "y": 8
+                  },
+                  {
+                    "cost": 0,
+                    "credits": 12,
+                    "facility": 8,
+                    "facility_bits": 258,
+                    "kind": "facility-cost-return",
+                    "ledger": 0,
+                    "owner": 3,
+                    "slot": 2,
+                    "turn": 2,
+                    "x": 12,
+                    "y": 8
+                  },
+                  {
+                    "cost": 0,
+                    "credits": 12,
+                    "facility": 8,
+                    "facility_bits": 258,
+                    "kind": "facility-debit",
+                    "ledger": 0,
+                    "owner": 3,
+                    "slot": 2,
+                    "turn": 2,
+                    "x": 12,
+                    "y": 8
+                  },
+                  {
+                    "cost": 0,
+                    "credits": 12,
+                    "facility": 8,
+                    "facility_bits": 258,
+                    "kind": "facility-ledger",
+                    "ledger": 0,
+                    "owner": 3,
+                    "slot": 2,
+                    "turn": 2,
+                    "x": 12,
+                    "y": 8
+                  },
+                  {
+                    "credits": 12,
+                    "facility_bits": 258,
+                    "kind": "maintenance-return",
+                    "ledger": 0,
+                    "owner": 3,
+                    "slot": 2,
+                    "turn": 2,
+                    "x": 12,
+                    "y": 8
+                  }
+                ],
+                "hive_base": "base:player:2:1:3:0",
+                "university_base": "base:player:3:12:8:0"
+              },
+              "maintenance_state": {
+                "installed_facilities": {
+                  "base:player:1:19:67:0": [
+                    1
+                  ],
+                  "base:player:2:1:3:0": [
+                    1,
+                    4
+                  ],
+                  "base:player:3:12:8:0": [
+                    1,
+                    8
+                  ],
+                  "base:player:4:37:53:0": [
+                    1
+                  ],
+                  "base:player:5:32:20:0": [
+                    1
+                  ],
+                  "base:player:6:9:13:0": [
+                    1
+                  ],
+                  "base:player:7:14:60:0": [
+                    1
+                  ]
+                },
+                "treasuries": {
+                  "player:1": {
+                    "credits": 13,
+                    "facility_maintenance": 0
+                  },
+                  "player:2": {
+                    "credits": 11,
+                    "facility_maintenance": 0
+                  },
+                  "player:3": {
+                    "credits": 12,
+                    "facility_maintenance": 0
+                  },
+                  "player:4": {
+                    "credits": 106,
+                    "facility_maintenance": 0
+                  },
+                  "player:5": {
+                    "credits": 11,
+                    "facility_maintenance": 0
+                  },
+                  "player:6": {
+                    "credits": 12,
+                    "facility_maintenance": 0
+                  },
+                  "player:7": {
+                    "credits": 12,
+                    "facility_maintenance": 0
+                  }
+                }
+              },
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "faction": "GAIANS",
+                  "id": "player:1",
+                  "is_human": true
+                },
+                {
+                  "faction": "HIVE",
+                  "id": "player:2",
+                  "is_human": false
+                },
+                {
+                  "faction": "UNIV",
+                  "id": "player:3",
+                  "is_human": false
+                },
+                {
+                  "faction": "MORGAN",
+                  "id": "player:4",
+                  "is_human": false
+                },
+                {
+                  "faction": "SPARTANS",
+                  "id": "player:5",
+                  "is_human": false
+                },
+                {
+                  "faction": "BELIEVE",
+                  "id": "player:6",
+                  "is_human": false
+                },
+                {
+                  "faction": "PEACE",
+                  "id": "player:7",
+                  "is_human": false
+                }
+              ],
+              "research": {
+                "player:1": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "target_id": -1
+                },
+                "player:2": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "target_id": -1
+                },
+                "player:3": {
+                  "accumulated": 2,
+                  "owned_tech_ids": [
+                    2,
+                    3
+                  ],
+                  "target_id": 32
+                },
+                "player:4": {
+                  "accumulated": 1,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "target_id": 45
+                },
+                "player:5": {
+                  "accumulated": 1,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "target_id": 3
+                },
+                "player:6": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "target_id": -1
+                },
+                "player:7": {
+                  "accumulated": 1,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "target_id": 6
+                }
+              },
+              "turn": 3,
+              "units": [
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:0",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 0,
+                  "order_code": 2,
+                  "owner": "player:1",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:1",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 1,
+                  "order_code": 0,
+                  "owner": "player:2",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 4,
+                  "y": 2
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:2",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 2,
+                  "order_code": 0,
+                  "owner": "player:3",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 15,
+                  "y": 7
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:3",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 3,
+                  "order_code": 0,
+                  "owner": "player:4",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 0,
+                  "y": 52
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:4",
+                  "movement_spent_thirds": 6,
+                  "native_slot": 4,
+                  "order_code": 0,
+                  "owner": "player:5",
+                  "prototype": "scout-rover",
+                  "prototype_id": 320,
+                  "x": 37,
+                  "y": 19
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:5",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 5,
+                  "order_code": 0,
+                  "owner": "player:6",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 12,
+                  "y": 12
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:6",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 6,
+                  "order_code": 0,
+                  "owner": "player:7",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 17,
+                  "y": 59
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case_sha256": "3863d4a69961f8d7b38019a4c6014d83010000194bdb37ca235f372e5c2b8398",
+      "id": "gaian-citizen-hive-recreation-commons-maintenance",
+      "output": {
+        "checkpoints": [
+          {
+            "after_action": "first-city",
+            "id": "first-city",
+            "state": {
+              "bases": [
+                {
+                  "id": "base:player:1:19:67:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Gaia's Landing",
+                  "native_slot": 0,
+                  "owner": "player:1",
+                  "population": 1,
+                  "project": {
+                    "id": 1,
+                    "name": "formers"
+                  },
+                  "resources": {
+                    "minerals": 9,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "id": "base:player:2:1:3:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "The Hive",
+                  "native_slot": 1,
+                  "owner": "player:2",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "id": "base:player:3:12:8:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "University Base",
+                  "native_slot": 2,
+                  "owner": "player:3",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "id": "base:player:4:37:53:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Morgan Industries",
+                  "native_slot": 3,
+                  "owner": "player:4",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "id": "base:player:5:32:20:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Sparta Command",
+                  "native_slot": 4,
+                  "owner": "player:5",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "id": "base:player:6:9:13:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "New Jerusalem",
+                  "native_slot": 5,
+                  "owner": "player:6",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "id": "base:player:7:14:60:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "U.N. Headquarters",
+                  "native_slot": 6,
+                  "owner": "player:7",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "maintenance_state": {
+                "installed_facilities": {
+                  "base:player:1:19:67:0": [
+                    1
+                  ],
+                  "base:player:2:1:3:0": [
+                    1,
+                    4
+                  ],
+                  "base:player:3:12:8:0": [
+                    1,
+                    8
+                  ],
+                  "base:player:4:37:53:0": [
+                    1
+                  ],
+                  "base:player:5:32:20:0": [
+                    1
+                  ],
+                  "base:player:6:9:13:0": [
+                    1
+                  ],
+                  "base:player:7:14:60:0": [
+                    1
+                  ]
+                },
+                "treasuries": {
+                  "player:1": {
+                    "credits": 11,
+                    "facility_maintenance": 0
+                  },
+                  "player:2": {
+                    "credits": 10,
+                    "facility_maintenance": 0
+                  },
+                  "player:3": {
+                    "credits": 10,
+                    "facility_maintenance": 0
+                  },
+                  "player:4": {
+                    "credits": 110,
+                    "facility_maintenance": 0
+                  },
+                  "player:5": {
+                    "credits": 10,
+                    "facility_maintenance": 0
+                  },
+                  "player:6": {
+                    "credits": 10,
+                    "facility_maintenance": 0
+                  },
+                  "player:7": {
+                    "credits": 10,
+                    "facility_maintenance": 0
+                  }
+                }
+              },
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "faction": "GAIANS",
+                  "id": "player:1",
+                  "is_human": true
+                },
+                {
+                  "faction": "HIVE",
+                  "id": "player:2",
+                  "is_human": false
+                },
+                {
+                  "faction": "UNIV",
+                  "id": "player:3",
+                  "is_human": false
+                },
+                {
+                  "faction": "MORGAN",
+                  "id": "player:4",
+                  "is_human": false
+                },
+                {
+                  "faction": "SPARTANS",
+                  "id": "player:5",
+                  "is_human": false
+                },
+                {
+                  "faction": "BELIEVE",
+                  "id": "player:6",
+                  "is_human": false
+                },
+                {
+                  "faction": "PEACE",
+                  "id": "player:7",
+                  "is_human": false
+                }
+              ],
+              "research": {
+                "player:1": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "target_id": -1
+                },
+                "player:2": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "target_id": -1
+                },
+                "player:3": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    2
+                  ],
+                  "target_id": -1
+                },
+                "player:4": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "target_id": -1
+                },
+                "player:5": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "target_id": -1
+                },
+                "player:6": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "target_id": -1
+                },
+                "player:7": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "target_id": -1
+                }
+              },
+              "turn": 1,
+              "units": [
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:0",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 0,
+                  "order_code": 0,
+                  "owner": "player:1",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:1",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 1,
+                  "order_code": 0,
+                  "owner": "player:2",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:2",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 2,
+                  "order_code": 0,
+                  "owner": "player:3",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:3",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 3,
+                  "order_code": 0,
+                  "owner": "player:4",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:4",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 4,
+                  "order_code": 0,
+                  "owner": "player:5",
+                  "prototype": "scout-rover",
+                  "prototype_id": 320,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:5",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 5,
+                  "order_code": 0,
+                  "owner": "player:6",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:6",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 6,
+                  "order_code": 0,
+                  "owner": "player:7",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 14,
+                  "y": 60
+                }
+              ]
+            }
+          },
+          {
+            "after_action": "held",
+            "id": "held",
+            "state": {
+              "bases": [
+                {
+                  "id": "base:player:1:19:67:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Gaia's Landing",
+                  "native_slot": 0,
+                  "owner": "player:1",
+                  "population": 1,
+                  "project": {
+                    "id": 1,
+                    "name": "formers"
+                  },
+                  "resources": {
+                    "minerals": 9,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "id": "base:player:2:1:3:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "The Hive",
+                  "native_slot": 1,
+                  "owner": "player:2",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "id": "base:player:3:12:8:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "University Base",
+                  "native_slot": 2,
+                  "owner": "player:3",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "id": "base:player:4:37:53:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Morgan Industries",
+                  "native_slot": 3,
+                  "owner": "player:4",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "id": "base:player:5:32:20:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Sparta Command",
+                  "native_slot": 4,
+                  "owner": "player:5",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "id": "base:player:6:9:13:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "New Jerusalem",
+                  "native_slot": 5,
+                  "owner": "player:6",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "id": "base:player:7:14:60:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "U.N. Headquarters",
+                  "native_slot": 6,
+                  "owner": "player:7",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "maintenance_state": {
+                "installed_facilities": {
+                  "base:player:1:19:67:0": [
+                    1
+                  ],
+                  "base:player:2:1:3:0": [
+                    1,
+                    4
+                  ],
+                  "base:player:3:12:8:0": [
+                    1,
+                    8
+                  ],
+                  "base:player:4:37:53:0": [
+                    1
+                  ],
+                  "base:player:5:32:20:0": [
+                    1
+                  ],
+                  "base:player:6:9:13:0": [
+                    1
+                  ],
+                  "base:player:7:14:60:0": [
+                    1
+                  ]
+                },
+                "treasuries": {
+                  "player:1": {
+                    "credits": 11,
+                    "facility_maintenance": 0
+                  },
+                  "player:2": {
+                    "credits": 10,
+                    "facility_maintenance": 0
+                  },
+                  "player:3": {
+                    "credits": 10,
+                    "facility_maintenance": 0
+                  },
+                  "player:4": {
+                    "credits": 110,
+                    "facility_maintenance": 0
+                  },
+                  "player:5": {
+                    "credits": 10,
+                    "facility_maintenance": 0
+                  },
+                  "player:6": {
+                    "credits": 10,
+                    "facility_maintenance": 0
+                  },
+                  "player:7": {
+                    "credits": 10,
+                    "facility_maintenance": 0
+                  }
+                }
+              },
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "faction": "GAIANS",
+                  "id": "player:1",
+                  "is_human": true
+                },
+                {
+                  "faction": "HIVE",
+                  "id": "player:2",
+                  "is_human": false
+                },
+                {
+                  "faction": "UNIV",
+                  "id": "player:3",
+                  "is_human": false
+                },
+                {
+                  "faction": "MORGAN",
+                  "id": "player:4",
+                  "is_human": false
+                },
+                {
+                  "faction": "SPARTANS",
+                  "id": "player:5",
+                  "is_human": false
+                },
+                {
+                  "faction": "BELIEVE",
+                  "id": "player:6",
+                  "is_human": false
+                },
+                {
+                  "faction": "PEACE",
+                  "id": "player:7",
+                  "is_human": false
+                }
+              ],
+              "research": {
+                "player:1": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "target_id": -1
+                },
+                "player:2": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "target_id": -1
+                },
+                "player:3": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    2
+                  ],
+                  "target_id": -1
+                },
+                "player:4": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "target_id": -1
+                },
+                "player:5": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "target_id": -1
+                },
+                "player:6": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "target_id": -1
+                },
+                "player:7": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "target_id": -1
+                }
+              },
+              "turn": 1,
+              "units": [
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:0",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 0,
+                  "order_code": 2,
+                  "owner": "player:1",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:1",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 1,
+                  "order_code": 0,
+                  "owner": "player:2",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:2",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 2,
+                  "order_code": 0,
+                  "owner": "player:3",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:3",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 3,
+                  "order_code": 0,
+                  "owner": "player:4",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:4",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 4,
+                  "order_code": 0,
+                  "owner": "player:5",
+                  "prototype": "scout-rover",
+                  "prototype_id": 320,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:5",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 5,
+                  "order_code": 0,
+                  "owner": "player:6",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:6",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 6,
+                  "order_code": 0,
+                  "owner": "player:7",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 14,
+                  "y": 60
+                }
+              ]
+            }
+          },
+          {
+            "after_action": "facility-context",
+            "id": "facility-context",
+            "state": {
+              "bases": [
+                {
+                  "id": "base:player:1:19:67:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Gaia's Landing",
+                  "native_slot": 0,
+                  "owner": "player:1",
+                  "population": 1,
+                  "project": {
+                    "id": 1,
+                    "name": "formers"
+                  },
+                  "resources": {
+                    "minerals": 9,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "id": "base:player:2:1:3:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "The Hive",
+                  "native_slot": 1,
+                  "owner": "player:2",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "id": "base:player:3:12:8:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "University Base",
+                  "native_slot": 2,
+                  "owner": "player:3",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "id": "base:player:4:37:53:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Morgan Industries",
+                  "native_slot": 3,
+                  "owner": "player:4",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "id": "base:player:5:32:20:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Sparta Command",
+                  "native_slot": 4,
+                  "owner": "player:5",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "id": "base:player:6:9:13:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "New Jerusalem",
+                  "native_slot": 5,
+                  "owner": "player:6",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "id": "base:player:7:14:60:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "U.N. Headquarters",
+                  "native_slot": 6,
+                  "owner": "player:7",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "maintenance_state": {
+                "installed_facilities": {
+                  "base:player:1:19:67:0": [
+                    1
+                  ],
+                  "base:player:2:1:3:0": [
+                    1,
+                    4,
+                    6
+                  ],
+                  "base:player:3:12:8:0": [
+                    1,
+                    8
+                  ],
+                  "base:player:4:37:53:0": [
+                    1
+                  ],
+                  "base:player:5:32:20:0": [
+                    1
+                  ],
+                  "base:player:6:9:13:0": [
+                    1
+                  ],
+                  "base:player:7:14:60:0": [
+                    1
+                  ]
+                },
+                "treasuries": {
+                  "player:1": {
+                    "credits": 11,
+                    "facility_maintenance": 0
+                  },
+                  "player:2": {
+                    "credits": 10,
+                    "facility_maintenance": 0
+                  },
+                  "player:3": {
+                    "credits": 10,
+                    "facility_maintenance": 0
+                  },
+                  "player:4": {
+                    "credits": 110,
+                    "facility_maintenance": 0
+                  },
+                  "player:5": {
+                    "credits": 10,
+                    "facility_maintenance": 0
+                  },
+                  "player:6": {
+                    "credits": 10,
+                    "facility_maintenance": 0
+                  },
+                  "player:7": {
+                    "credits": 10,
+                    "facility_maintenance": 0
+                  }
+                }
+              },
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "faction": "GAIANS",
+                  "id": "player:1",
+                  "is_human": true
+                },
+                {
+                  "faction": "HIVE",
+                  "id": "player:2",
+                  "is_human": false
+                },
+                {
+                  "faction": "UNIV",
+                  "id": "player:3",
+                  "is_human": false
+                },
+                {
+                  "faction": "MORGAN",
+                  "id": "player:4",
+                  "is_human": false
+                },
+                {
+                  "faction": "SPARTANS",
+                  "id": "player:5",
+                  "is_human": false
+                },
+                {
+                  "faction": "BELIEVE",
+                  "id": "player:6",
+                  "is_human": false
+                },
+                {
+                  "faction": "PEACE",
+                  "id": "player:7",
+                  "is_human": false
+                }
+              ],
+              "research": {
+                "player:1": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "target_id": -1
+                },
+                "player:2": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "target_id": -1
+                },
+                "player:3": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    2
+                  ],
+                  "target_id": -1
+                },
+                "player:4": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "target_id": -1
+                },
+                "player:5": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "target_id": -1
+                },
+                "player:6": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "target_id": -1
+                },
+                "player:7": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "target_id": -1
+                }
+              },
+              "turn": 1,
+              "units": [
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:0",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 0,
+                  "order_code": 2,
+                  "owner": "player:1",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:1",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 1,
+                  "order_code": 0,
+                  "owner": "player:2",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:2",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 2,
+                  "order_code": 0,
+                  "owner": "player:3",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:3",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 3,
+                  "order_code": 0,
+                  "owner": "player:4",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:4",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 4,
+                  "order_code": 0,
+                  "owner": "player:5",
+                  "prototype": "scout-rover",
+                  "prototype_id": 320,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:5",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 5,
+                  "order_code": 0,
+                  "owner": "player:6",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:6",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 6,
+                  "order_code": 0,
+                  "owner": "player:7",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 14,
+                  "y": 60
+                }
+              ]
+            }
+          },
+          {
+            "after_action": "year-2102",
+            "id": "year-2102",
+            "state": {
+              "bases": [
+                {
+                  "id": "base:player:1:19:67:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Gaia's Landing",
+                  "native_slot": 0,
+                  "owner": "player:1",
+                  "population": 1,
+                  "project": {
+                    "id": 1,
+                    "name": "formers"
+                  },
+                  "resources": {
+                    "minerals": 10,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "id": "base:player:2:1:3:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "The Hive",
+                  "native_slot": 1,
+                  "owner": "player:2",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 6,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "id": "base:player:3:12:8:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "University Base",
+                  "native_slot": 2,
+                  "owner": "player:3",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 6,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "id": "base:player:4:37:53:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Morgan Industries",
+                  "native_slot": 3,
+                  "owner": "player:4",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 6,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "id": "base:player:5:32:20:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Sparta Command",
+                  "native_slot": 4,
+                  "owner": "player:5",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 6,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "id": "base:player:6:9:13:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "New Jerusalem",
+                  "native_slot": 5,
+                  "owner": "player:6",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 6,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "id": "base:player:7:14:60:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "U.N. Headquarters",
+                  "native_slot": 6,
+                  "owner": "player:7",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 6,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "maintenance_state": {
+                "installed_facilities": {
+                  "base:player:1:19:67:0": [
+                    1
+                  ],
+                  "base:player:2:1:3:0": [
+                    1,
+                    4,
+                    6
+                  ],
+                  "base:player:3:12:8:0": [
+                    1,
+                    8
+                  ],
+                  "base:player:4:37:53:0": [
+                    1
+                  ],
+                  "base:player:5:32:20:0": [
+                    1
+                  ],
+                  "base:player:6:9:13:0": [
+                    1
+                  ],
+                  "base:player:7:14:60:0": [
+                    1
+                  ]
+                },
+                "treasuries": {
+                  "player:1": {
+                    "credits": 12,
+                    "facility_maintenance": 0
+                  },
+                  "player:2": {
+                    "credits": 10,
+                    "facility_maintenance": 0
+                  },
+                  "player:3": {
+                    "credits": 11,
+                    "facility_maintenance": 0
+                  },
+                  "player:4": {
+                    "credits": 111,
+                    "facility_maintenance": 0
+                  },
+                  "player:5": {
+                    "credits": 11,
+                    "facility_maintenance": 0
+                  },
+                  "player:6": {
+                    "credits": 11,
+                    "facility_maintenance": 0
+                  },
+                  "player:7": {
+                    "credits": 11,
+                    "facility_maintenance": 0
+                  }
+                }
+              },
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "faction": "GAIANS",
+                  "id": "player:1",
+                  "is_human": true
+                },
+                {
+                  "faction": "HIVE",
+                  "id": "player:2",
+                  "is_human": false
+                },
+                {
+                  "faction": "UNIV",
+                  "id": "player:3",
+                  "is_human": false
+                },
+                {
+                  "faction": "MORGAN",
+                  "id": "player:4",
+                  "is_human": false
+                },
+                {
+                  "faction": "SPARTANS",
+                  "id": "player:5",
+                  "is_human": false
+                },
+                {
+                  "faction": "BELIEVE",
+                  "id": "player:6",
+                  "is_human": false
+                },
+                {
+                  "faction": "PEACE",
+                  "id": "player:7",
+                  "is_human": false
+                }
+              ],
+              "research": {
+                "player:1": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "target_id": -1
+                },
+                "player:2": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "target_id": -1
+                },
+                "player:3": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    2,
+                    3
+                  ],
+                  "target_id": -1
+                },
+                "player:4": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "target_id": -1
+                },
+                "player:5": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "target_id": -1
+                },
+                "player:6": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "target_id": -1
+                },
+                "player:7": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "target_id": -1
+                }
+              },
+              "turn": 2,
+              "units": [
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:0",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 0,
+                  "order_code": 2,
+                  "owner": "player:1",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:1",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 1,
+                  "order_code": 0,
+                  "owner": "player:2",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 3,
+                  "y": 3
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:2",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 2,
+                  "order_code": 0,
+                  "owner": "player:3",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 14,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:3",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 3,
+                  "order_code": 0,
+                  "owner": "player:4",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 39,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:4",
+                  "movement_spent_thirds": 6,
+                  "native_slot": 4,
+                  "order_code": 0,
+                  "owner": "player:5",
+                  "prototype": "scout-rover",
+                  "prototype_id": 320,
+                  "x": 35,
+                  "y": 19
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:5",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 5,
+                  "order_code": 0,
+                  "owner": "player:6",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 11,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:6",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 6,
+                  "order_code": 0,
+                  "owner": "player:7",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 16,
+                  "y": 60
+                }
+              ]
+            }
+          },
+          {
+            "after_action": "year-2103",
+            "id": "year-2103",
+            "state": {
+              "bases": [
+                {
+                  "id": "base:player:1:19:67:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Gaia's Landing",
+                  "native_slot": 0,
+                  "owner": "player:1",
+                  "population": 1,
+                  "project": {
+                    "id": 1,
+                    "name": "formers"
+                  },
+                  "resources": {
+                    "minerals": 11,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "id": "base:player:2:1:3:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "The Hive",
+                  "native_slot": 1,
+                  "owner": "player:2",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 7,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "id": "base:player:3:12:8:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "University Base",
+                  "native_slot": 2,
+                  "owner": "player:3",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 7,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "id": "base:player:4:37:53:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Morgan Industries",
+                  "native_slot": 3,
+                  "owner": "player:4",
+                  "population": 1,
+                  "project": {
+                    "id": 256,
+                    "name": "synthmetal-sentinels"
+                  },
+                  "resources": {
+                    "minerals": 8,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "id": "base:player:5:32:20:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Sparta Command",
+                  "native_slot": 4,
+                  "owner": "player:5",
+                  "population": 1,
+                  "project": {
+                    "id": 320,
+                    "name": "scout-rover"
+                  },
+                  "resources": {
+                    "minerals": 6,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "id": "base:player:6:9:13:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "New Jerusalem",
+                  "native_slot": 5,
+                  "owner": "player:6",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 7,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "id": "base:player:7:14:60:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "U.N. Headquarters",
+                  "native_slot": 6,
+                  "owner": "player:7",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 7,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "facility_maintenance_trace": {
+                "definitions": {
+                  "facility_definitions": {
+                    "1": {
+                      "name": "Headquarters",
+                      "nominal_maintenance": 0
+                    },
+                    "4": {
+                      "name": "Perimeter Defense",
+                      "nominal_maintenance": 0
+                    },
+                    "6": {
+                      "name": "Recreation Commons",
+                      "nominal_maintenance": 1
+                    },
+                    "8": {
+                      "name": "Network Node",
+                      "nominal_maintenance": 1
+                    }
+                  },
+                  "faction_granted_facilities": {
+                    "player:2": [
+                      4
+                    ],
+                    "player:3": [
+                      8
+                    ]
+                  }
+                },
+                "events": [
+                  {
+                    "credits": 10,
+                    "facility": 1,
+                    "facility_bits": 82,
+                    "kind": "budget-cost-entry",
+                    "ledger": 0,
+                    "owner": 2,
+                    "slot": 1,
+                    "turn": 1,
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "cost": 0,
+                    "credits": 10,
+                    "facility": 1,
+                    "facility_bits": 82,
+                    "kind": "budget-cost-return",
+                    "ledger": 0,
+                    "owner": 2,
+                    "slot": 1,
+                    "turn": 1,
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "credits": 10,
+                    "facility": 4,
+                    "facility_bits": 82,
+                    "kind": "budget-cost-entry",
+                    "ledger": 0,
+                    "owner": 2,
+                    "slot": 1,
+                    "turn": 1,
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "cost": 0,
+                    "credits": 10,
+                    "facility": 4,
+                    "facility_bits": 82,
+                    "kind": "budget-cost-return",
+                    "ledger": 0,
+                    "owner": 2,
+                    "slot": 1,
+                    "turn": 1,
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "credits": 10,
+                    "facility": 6,
+                    "facility_bits": 82,
+                    "kind": "budget-cost-entry",
+                    "ledger": 0,
+                    "owner": 2,
+                    "slot": 1,
+                    "turn": 1,
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "cost": 1,
+                    "credits": 10,
+                    "facility": 6,
+                    "facility_bits": 82,
+                    "kind": "budget-cost-return",
+                    "ledger": 0,
+                    "owner": 2,
+                    "slot": 1,
+                    "turn": 1,
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "credits": 11,
+                    "facility_bits": 82,
+                    "kind": "maintenance-entry",
+                    "ledger": 0,
+                    "owner": 2,
+                    "slot": 1,
+                    "turn": 2,
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "credits": 11,
+                    "facility": 1,
+                    "facility_bits": 82,
+                    "kind": "facility-cost-entry",
+                    "ledger": 0,
+                    "owner": 2,
+                    "slot": 1,
+                    "turn": 2,
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "cost": 0,
+                    "credits": 11,
+                    "facility": 1,
+                    "facility_bits": 82,
+                    "kind": "facility-cost-return",
+                    "ledger": 0,
+                    "owner": 2,
+                    "slot": 1,
+                    "turn": 2,
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "cost": 0,
+                    "credits": 11,
+                    "facility": 1,
+                    "facility_bits": 82,
+                    "kind": "facility-debit",
+                    "ledger": 0,
+                    "owner": 2,
+                    "slot": 1,
+                    "turn": 2,
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "cost": 0,
+                    "credits": 11,
+                    "facility": 1,
+                    "facility_bits": 82,
+                    "kind": "facility-ledger",
+                    "ledger": 0,
+                    "owner": 2,
+                    "slot": 1,
+                    "turn": 2,
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "credits": 11,
+                    "facility": 4,
+                    "facility_bits": 82,
+                    "kind": "facility-cost-entry",
+                    "ledger": 0,
+                    "owner": 2,
+                    "slot": 1,
+                    "turn": 2,
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "cost": 0,
+                    "credits": 11,
+                    "facility": 4,
+                    "facility_bits": 82,
+                    "kind": "facility-cost-return",
+                    "ledger": 0,
+                    "owner": 2,
+                    "slot": 1,
+                    "turn": 2,
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "cost": 0,
+                    "credits": 11,
+                    "facility": 4,
+                    "facility_bits": 82,
+                    "kind": "facility-debit",
+                    "ledger": 0,
+                    "owner": 2,
+                    "slot": 1,
+                    "turn": 2,
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "cost": 0,
+                    "credits": 11,
+                    "facility": 4,
+                    "facility_bits": 82,
+                    "kind": "facility-ledger",
+                    "ledger": 0,
+                    "owner": 2,
+                    "slot": 1,
+                    "turn": 2,
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "credits": 11,
+                    "facility": 6,
+                    "facility_bits": 82,
+                    "kind": "facility-cost-entry",
+                    "ledger": 0,
+                    "owner": 2,
+                    "slot": 1,
+                    "turn": 2,
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "cost": 1,
+                    "credits": 11,
+                    "facility": 6,
+                    "facility_bits": 82,
+                    "kind": "facility-cost-return",
+                    "ledger": 0,
+                    "owner": 2,
+                    "slot": 1,
+                    "turn": 2,
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "cost": 1,
+                    "credits": 10,
+                    "facility": 6,
+                    "facility_bits": 82,
+                    "kind": "facility-debit",
+                    "ledger": 0,
+                    "owner": 2,
+                    "slot": 1,
+                    "turn": 2,
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "cost": 1,
+                    "credits": 10,
+                    "facility": 6,
+                    "facility_bits": 82,
+                    "kind": "facility-ledger",
+                    "ledger": 1,
+                    "owner": 2,
+                    "slot": 1,
+                    "turn": 2,
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "credits": 10,
+                    "facility_bits": 82,
+                    "kind": "maintenance-return",
+                    "ledger": 1,
+                    "owner": 2,
+                    "slot": 1,
+                    "turn": 2,
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "credits": 12,
+                    "facility_bits": 258,
+                    "kind": "maintenance-entry",
+                    "ledger": 0,
+                    "owner": 3,
+                    "slot": 2,
+                    "turn": 2,
+                    "x": 12,
+                    "y": 8
+                  },
+                  {
+                    "credits": 12,
+                    "facility": 1,
+                    "facility_bits": 258,
+                    "kind": "facility-cost-entry",
+                    "ledger": 0,
+                    "owner": 3,
+                    "slot": 2,
+                    "turn": 2,
+                    "x": 12,
+                    "y": 8
+                  },
+                  {
+                    "cost": 0,
+                    "credits": 12,
+                    "facility": 1,
+                    "facility_bits": 258,
+                    "kind": "facility-cost-return",
+                    "ledger": 0,
+                    "owner": 3,
+                    "slot": 2,
+                    "turn": 2,
+                    "x": 12,
+                    "y": 8
+                  },
+                  {
+                    "cost": 0,
+                    "credits": 12,
+                    "facility": 1,
+                    "facility_bits": 258,
+                    "kind": "facility-debit",
+                    "ledger": 0,
+                    "owner": 3,
+                    "slot": 2,
+                    "turn": 2,
+                    "x": 12,
+                    "y": 8
+                  },
+                  {
+                    "cost": 0,
+                    "credits": 12,
+                    "facility": 1,
+                    "facility_bits": 258,
+                    "kind": "facility-ledger",
+                    "ledger": 0,
+                    "owner": 3,
+                    "slot": 2,
+                    "turn": 2,
+                    "x": 12,
+                    "y": 8
+                  },
+                  {
+                    "credits": 12,
+                    "facility": 8,
+                    "facility_bits": 258,
+                    "kind": "facility-cost-entry",
+                    "ledger": 0,
+                    "owner": 3,
+                    "slot": 2,
+                    "turn": 2,
+                    "x": 12,
+                    "y": 8
+                  },
+                  {
+                    "cost": 0,
+                    "credits": 12,
+                    "facility": 8,
+                    "facility_bits": 258,
+                    "kind": "facility-cost-return",
+                    "ledger": 0,
+                    "owner": 3,
+                    "slot": 2,
+                    "turn": 2,
+                    "x": 12,
+                    "y": 8
+                  },
+                  {
+                    "cost": 0,
+                    "credits": 12,
+                    "facility": 8,
+                    "facility_bits": 258,
+                    "kind": "facility-debit",
+                    "ledger": 0,
+                    "owner": 3,
+                    "slot": 2,
+                    "turn": 2,
+                    "x": 12,
+                    "y": 8
+                  },
+                  {
+                    "cost": 0,
+                    "credits": 12,
+                    "facility": 8,
+                    "facility_bits": 258,
+                    "kind": "facility-ledger",
+                    "ledger": 0,
+                    "owner": 3,
+                    "slot": 2,
+                    "turn": 2,
+                    "x": 12,
+                    "y": 8
+                  },
+                  {
+                    "credits": 12,
+                    "facility_bits": 258,
+                    "kind": "maintenance-return",
+                    "ledger": 0,
+                    "owner": 3,
+                    "slot": 2,
+                    "turn": 2,
+                    "x": 12,
+                    "y": 8
+                  }
+                ],
+                "hive_base": "base:player:2:1:3:0",
+                "university_base": "base:player:3:12:8:0"
+              },
+              "maintenance_state": {
+                "installed_facilities": {
+                  "base:player:1:19:67:0": [
+                    1
+                  ],
+                  "base:player:2:1:3:0": [
+                    1,
+                    4,
+                    6
+                  ],
+                  "base:player:3:12:8:0": [
+                    1,
+                    8
+                  ],
+                  "base:player:4:37:53:0": [
+                    1
+                  ],
+                  "base:player:5:32:20:0": [
+                    1
+                  ],
+                  "base:player:6:9:13:0": [
+                    1
+                  ],
+                  "base:player:7:14:60:0": [
+                    1
+                  ]
+                },
+                "treasuries": {
+                  "player:1": {
+                    "credits": 13,
+                    "facility_maintenance": 0
+                  },
+                  "player:2": {
+                    "credits": 10,
+                    "facility_maintenance": 1
+                  },
+                  "player:3": {
+                    "credits": 12,
+                    "facility_maintenance": 0
+                  },
+                  "player:4": {
+                    "credits": 106,
+                    "facility_maintenance": 0
+                  },
+                  "player:5": {
+                    "credits": 11,
+                    "facility_maintenance": 0
+                  },
+                  "player:6": {
+                    "credits": 12,
+                    "facility_maintenance": 0
+                  },
+                  "player:7": {
+                    "credits": 12,
+                    "facility_maintenance": 0
+                  }
+                }
+              },
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "faction": "GAIANS",
+                  "id": "player:1",
+                  "is_human": true
+                },
+                {
+                  "faction": "HIVE",
+                  "id": "player:2",
+                  "is_human": false
+                },
+                {
+                  "faction": "UNIV",
+                  "id": "player:3",
+                  "is_human": false
+                },
+                {
+                  "faction": "MORGAN",
+                  "id": "player:4",
+                  "is_human": false
+                },
+                {
+                  "faction": "SPARTANS",
+                  "id": "player:5",
+                  "is_human": false
+                },
+                {
+                  "faction": "BELIEVE",
+                  "id": "player:6",
+                  "is_human": false
+                },
+                {
+                  "faction": "PEACE",
+                  "id": "player:7",
+                  "is_human": false
+                }
+              ],
+              "research": {
+                "player:1": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "target_id": -1
+                },
+                "player:2": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    43
+                  ],
+                  "target_id": -1
+                },
+                "player:3": {
+                  "accumulated": 2,
+                  "owned_tech_ids": [
+                    2,
+                    3
+                  ],
+                  "target_id": 32
+                },
+                "player:4": {
+                  "accumulated": 1,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "target_id": 45
+                },
+                "player:5": {
+                  "accumulated": 1,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "target_id": 3
+                },
+                "player:6": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "target_id": -1
+                },
+                "player:7": {
+                  "accumulated": 1,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "target_id": 6
+                }
+              },
+              "turn": 3,
+              "units": [
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:0",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 0,
+                  "order_code": 2,
+                  "owner": "player:1",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:1",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 1,
+                  "order_code": 0,
+                  "owner": "player:2",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 4,
+                  "y": 2
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:2",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 2,
+                  "order_code": 0,
+                  "owner": "player:3",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 15,
+                  "y": 7
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:3",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 3,
+                  "order_code": 0,
+                  "owner": "player:4",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 0,
+                  "y": 52
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:4",
+                  "movement_spent_thirds": 6,
+                  "native_slot": 4,
+                  "order_code": 0,
+                  "owner": "player:5",
+                  "prototype": "scout-rover",
+                  "prototype_id": 320,
+                  "x": 37,
+                  "y": 19
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:5",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 5,
+                  "order_code": 0,
+                  "owner": "player:6",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 12,
+                  "y": 12
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:6",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 6,
+                  "order_code": 0,
+                  "owner": "player:7",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "x": 17,
+                  "y": 59
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "11ab6cef2e5f9a50d7a6837c0d5792217ef2fb678e9ac908b3e4979f8a36da71",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "game.state_trace.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "map_sha256": "b561f828c7bb1108cb02732d2e9ffcfcc9e920f93e48356dcca7ec85e37c7628",
+    "name": "smacx-original-ui",
+    "observation": "Original first eligible installed facility costs, exact treasury writes and paid ledger.",
+    "profile": "ai-facility-maintenance-v1"
+  },
+  "repeat": 2,
+  "suite_sha256": "95f638d1986d49f04f85aa08c243bf46597dbc5ecd44b84efeee715952dfcf26",
+  "version": 1
+}
