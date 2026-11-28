@@ -41,7 +41,8 @@ def json_pointer(parts):
 
 
 def rectangle_field(key):
-    return (key in GEOMETRY_FIELDS or key == 'bounds' or key.endswith(('_bounds', '_frame', '-frame', '_rect')))
+    return (isinstance(key, str) and
+            (key in GEOMETRY_FIELDS or key == 'bounds' or key.endswith(('_bounds', '_frame', '-frame', '_rect'))))
 
 
 def known_space(key, parent_key, inherited):
@@ -75,7 +76,7 @@ def walk_rectangles(node, path=(), space=UNSPECIFIED, label=None, checkpoint=Non
     elif isinstance(node, list):
         for index, item in enumerate(node):
             child_path = (*path, index)
-            if parent_key in GEOMETRY_GROUPS and is_rectangle(item):
+            if (parent_key in GEOMETRY_GROUPS or rectangle_field(parent_key)) and is_rectangle(item):
                 yield child_path, label, checkpoint, space, item
             else:
                 yield from walk_rectangles(item, child_path, space, label, checkpoint)

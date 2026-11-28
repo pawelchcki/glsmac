@@ -15,6 +15,7 @@ class OriginalLocationsTests(unittest.TestCase):
                                'local_bounds': [0, 0, 3, 4], 'native_bounds': [1, 0, 4, 4]},
             'battle_rectangles': {'attacker-panel': [0, 0, 100, 100]},
             'panes': {'year': [5, 6, 37, 36]},
+            'detail_bounds': [[7, 8, 10, 12], [7, 20, 10, 24]],
             'world': {'owned_tech_ids': [1, 2, 4, 5], 'camera': [2, 3, 4, 5]},
             'context': {'coordinate_space': 'context-menu-origin-top-left',
                         'rows': [{'viewport_bounds': [7, 8, 9, 10], 'bounds': [1, 1, 3, 3]}]},
@@ -29,7 +30,8 @@ class OriginalLocationsTests(unittest.TestCase):
         self.assertEqual(found['/locations/context/rows/0/bounds'][2], 'context-menu-origin-top-left')
         self.assertEqual(found['/locations/context/rows/0/viewport_bounds'][2], VIEWPORT_SPACE)
         self.assertEqual(found['/locations/panes/year'][2], VIEWPORT_SPACE)
-        self.assertEqual(len(found), 8)
+        self.assertEqual(found['/locations/detail_bounds/1'][3], [7, 20, 10, 24])
+        self.assertEqual(len(found), 10)
         self.assertEqual(list(walk_rectangles({'bounds': [0, 0, 10, 10]}))[0][3], UNSPECIFIED)
         self.assertEqual(list(walk_rectangles({'bounds': [0, 0, True, 10]})), [])
 
