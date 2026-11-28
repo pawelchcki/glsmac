@@ -1683,6 +1683,22 @@ The city records its original labor and nutrient changes after emergence.
 [Original falling-sea contract](state_trace/sea-level-fall-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-sea-level-fall.json)
 
+The classic Vehicle Data case adds nine checkpoints after the seven already
+captured on the Moves Expended edit path. Confirming a value of two changes
+the original Scout's HUD to zero and one-third moves. The original Data panel
+reads the saved value back as two. Restoring zero returns the HUD to one move
+on the same tile, with the other two Data fields and the stack preserved.
+[Original Moves Expended contract](ui/classic-scenario-edit-moves.md) ·
+[Original observations](ui/observations/smac-gog-classic-scenario-edit-moves.json)
+
+The Workshop ability-slot case records 28 checkpoints. Each picker omits
+the ability assigned in the other slot. Clearing or replacing one slot
+preserves the other. The original Apply restores the High Morale then
+Non-Lethal Methods display order for the reversed draft, while preserving
+both native flags and the 16-mineral quote. Reopening confirms the order.
+[Original ability-slot contract](ui/design-workshop-second-ability-eligibility.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-second-ability-eligibility.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
