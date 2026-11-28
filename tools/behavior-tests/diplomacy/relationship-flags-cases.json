@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "name": "Original directed faction relationship fields",
+  "cases": [
+    {
+      "id": "commlink-and-treaty-are-directional",
+      "algorithm": "diplomacy.relationship_flags.v1",
+      "input": {
+        "initial": [
+          {"from": 1, "to": 7, "status": 8, "native_counter": 12},
+          {"from": 7, "to": 1, "status": 4, "native_counter": -8}
+        ],
+        "actions": [
+          {"kind": "query", "from": 1, "to": 7, "mask": 10},
+          {"kind": "set", "from": 1, "to": 7, "mask": 2, "enabled": true},
+          {"kind": "query", "from": 1, "to": 7, "mask": 10},
+          {"kind": "query", "from": 7, "to": 1, "mask": 14},
+          {"kind": "set", "from": 1, "to": 7, "mask": 8, "enabled": false},
+          {"kind": "query", "from": 1, "to": 7, "mask": 10}
+        ]
+      }
+    },
+    {
+      "id": "pact-truce-and-vendetta-mask-edits",
+      "algorithm": "diplomacy.relationship_flags.v1",
+      "input": {
+        "initial": [
+          {"from": 2, "to": 3, "status": 10, "native_counter": 9},
+          {"from": 3, "to": 2, "status": 8, "native_counter": 0},
+          {"from": 2, "to": 4, "status": 17, "native_counter": -6}
+        ],
+        "actions": [
+          {"kind": "set", "from": 2, "to": 3, "mask": 5, "enabled": true},
+          {"kind": "query", "from": 2, "to": 3, "mask": 31},
+          {"kind": "set", "from": 2, "to": 3, "mask": 16, "enabled": true},
+          {"kind": "query", "from": 2, "to": 3, "mask": 31},
+          {"kind": "set", "from": 2, "to": 3, "mask": 7, "enabled": false},
+          {"kind": "query", "from": 2, "to": 4, "mask": 31},
+          {"kind": "query", "from": 3, "to": 2, "mask": 31}
+        ]
+      }
+    },
+    {
+      "id": "native-counter-and-repeat-write",
+      "algorithm": "diplomacy.relationship_flags.v1",
+      "input": {
+        "initial": [
+          {"from": 5, "to": 6, "status": 8, "native_counter": -5},
+          {"from": 6, "to": 5, "status": 64, "native_counter": 7}
+        ],
+        "actions": [
+          {"kind": "query", "from": 5, "to": 6, "mask": 64},
+          {"kind": "set", "from": 5, "to": 6, "mask": 66, "enabled": true},
+          {"kind": "set", "from": 5, "to": 6, "mask": 64, "enabled": true},
+          {"kind": "set", "from": 5, "to": 6, "mask": 64, "enabled": false},
+          {"kind": "set", "from": 6, "to": 5, "mask": 64, "enabled": true},
+          {"kind": "query", "from": 5, "to": 6, "mask": 74}
+        ]
+      }
+    },
+    {
+      "id": "zero-mask-and-unsigned-high-bit",
+      "algorithm": "diplomacy.relationship_flags.v1",
+      "input": {
+        "initial": [
+          {"from": 4, "to": 2, "status": 2147483656, "native_counter": 37}
+        ],
+        "actions": [
+          {"kind": "query", "from": 4, "to": 2, "mask": 4294967295},
+          {"kind": "set", "from": 4, "to": 2, "mask": 0, "enabled": true},
+          {"kind": "query", "from": 4, "to": 2, "mask": 0},
+          {"kind": "set", "from": 4, "to": 2, "mask": 2147483648, "enabled": false},
+          {"kind": "query", "from": 4, "to": 2, "mask": 4294967295}
+        ]
+      }
+    }
+  ]
+}

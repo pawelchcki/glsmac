@@ -1,0 +1,236 @@
+{
+  "captured_at": "2026-11-28T13:12:33.740542+00:00",
+  "observations": [
+    {
+      "case_sha256": "4ff95cc5742216d2f0c234695b4ecf7b76d23eba55d01cdbe7c2e684ff32fb78",
+      "id": "commlink-and-treaty-are-directional",
+      "output": {
+        "checkpoints": [
+          {
+            "changed_relationships": [],
+            "matched_mask": 8,
+            "step": 1
+          },
+          {
+            "changed_relationships": [
+              {
+                "from": 1,
+                "native_counter": 12,
+                "status": 10,
+                "to": 7
+              }
+            ],
+            "step": 2
+          },
+          {
+            "changed_relationships": [],
+            "matched_mask": 10,
+            "step": 3
+          },
+          {
+            "changed_relationships": [],
+            "matched_mask": 4,
+            "step": 4
+          },
+          {
+            "changed_relationships": [
+              {
+                "from": 1,
+                "native_counter": 12,
+                "status": 2,
+                "to": 7
+              }
+            ],
+            "step": 5
+          },
+          {
+            "changed_relationships": [],
+            "matched_mask": 2,
+            "step": 6
+          }
+        ]
+      }
+    },
+    {
+      "case_sha256": "23ab55b2ba897bcd9f9c7713989a9369e5c5b4ec762960333b007d81af35bc51",
+      "id": "pact-truce-and-vendetta-mask-edits",
+      "output": {
+        "checkpoints": [
+          {
+            "changed_relationships": [
+              {
+                "from": 2,
+                "native_counter": 9,
+                "status": 15,
+                "to": 3
+              }
+            ],
+            "step": 1
+          },
+          {
+            "changed_relationships": [],
+            "matched_mask": 15,
+            "step": 2
+          },
+          {
+            "changed_relationships": [
+              {
+                "from": 2,
+                "native_counter": 9,
+                "status": 31,
+                "to": 3
+              }
+            ],
+            "step": 3
+          },
+          {
+            "changed_relationships": [],
+            "matched_mask": 31,
+            "step": 4
+          },
+          {
+            "changed_relationships": [
+              {
+                "from": 2,
+                "native_counter": 9,
+                "status": 24,
+                "to": 3
+              }
+            ],
+            "step": 5
+          },
+          {
+            "changed_relationships": [],
+            "matched_mask": 17,
+            "step": 6
+          },
+          {
+            "changed_relationships": [],
+            "matched_mask": 8,
+            "step": 7
+          }
+        ]
+      }
+    },
+    {
+      "case_sha256": "18c227d1377d5905fe0d5b6e540dee4868d4c1291356e81971aee6d9907fc57a",
+      "id": "native-counter-and-repeat-write",
+      "output": {
+        "checkpoints": [
+          {
+            "changed_relationships": [],
+            "matched_mask": 0,
+            "step": 1
+          },
+          {
+            "changed_relationships": [
+              {
+                "from": 5,
+                "native_counter": 50,
+                "status": 74,
+                "to": 6
+              }
+            ],
+            "step": 2
+          },
+          {
+            "changed_relationships": [],
+            "step": 3
+          },
+          {
+            "changed_relationships": [
+              {
+                "from": 5,
+                "native_counter": 50,
+                "status": 10,
+                "to": 6
+              }
+            ],
+            "step": 4
+          },
+          {
+            "changed_relationships": [
+              {
+                "from": 6,
+                "native_counter": 50,
+                "status": 64,
+                "to": 5
+              }
+            ],
+            "step": 5
+          },
+          {
+            "changed_relationships": [],
+            "matched_mask": 10,
+            "step": 6
+          }
+        ]
+      }
+    },
+    {
+      "case_sha256": "8843e8965a1e02a8a09a3be5a83ea46be6a54e0710e75daef609159df3ff4d05",
+      "id": "zero-mask-and-unsigned-high-bit",
+      "output": {
+        "checkpoints": [
+          {
+            "changed_relationships": [],
+            "matched_mask": 2147483656,
+            "step": 1
+          },
+          {
+            "changed_relationships": [],
+            "step": 2
+          },
+          {
+            "changed_relationships": [],
+            "matched_mask": 0,
+            "step": 3
+          },
+          {
+            "changed_relationships": [
+              {
+                "from": 4,
+                "native_counter": 37,
+                "status": 8,
+                "to": 2
+              }
+            ],
+            "step": 4
+          },
+          {
+            "changed_relationships": [],
+            "matched_mask": 8,
+            "step": 5
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "1326a3e100edf6fc19e55f66dbb58f47341a3cd7273143bef105bfda2c5e816a",
+    "adapter_version": 1,
+    "contract": "diplomacy.relationship_flags.v1",
+    "engine": "unicorn",
+    "engine_version": "2.1.4",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "functions": [
+      {
+        "end": "0x00500319",
+        "entry": "0x005002F0",
+        "name": "has_treaty"
+      },
+      {
+        "end": "0x0055BB98",
+        "entry": "0x0055BB30",
+        "name": "set_treaty"
+      }
+    ],
+    "kind": "original-executable",
+    "name": "smacx-original",
+    "observation": "Original query returns and exact post-action changes across all 56 initialized directed slots",
+    "oracle_sha256": "a4ec067d927b159f6c8bc25653701ea885dc52ff0fcfce77180943c45e7af16b"
+  },
+  "repeat": 2,
+  "suite_sha256": "e3c08c4cf821dded0436b85d839fabe8b13c65dae2ace87c095b1b17828a4aeb",
+  "version": 1
+}

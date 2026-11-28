@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "name": "Conventional basic combat strengths outside bases",
+  "cases": [
+    {
+      "id": "equal-disciplined-infantry",
+      "algorithm": "combat.basic_strengths.v1",
+      "input": {"units": [
+        {"owner": 1, "weapon_offense": 1, "armor_defense": 1, "unit_morale": 2, "social_morale": 0, "faction_morale": 0, "damage": 0, "abilities": []},
+        {"owner": 2, "weapon_offense": 1, "armor_defense": 1, "unit_morale": 2, "social_morale": 0, "faction_morale": 0, "damage": 0, "abilities": []}
+      ]}
+    },
+    {
+      "id": "different-weapons-armor-and-morale",
+      "algorithm": "combat.basic_strengths.v1",
+      "input": {"units": [
+        {"owner": 3, "weapon_offense": 4, "armor_defense": 1, "unit_morale": 0, "social_morale": 0, "faction_morale": 0, "damage": 0, "abilities": []},
+        {"owner": 4, "weapon_offense": 1, "armor_defense": 3, "unit_morale": 6, "social_morale": 0, "faction_morale": 0, "damage": 0, "abilities": []}
+      ]}
+    },
+    {
+      "id": "different-weapons-armor-and-morale-damaged",
+      "algorithm": "combat.basic_strengths.v1",
+      "input": {"units": [
+        {"owner": 3, "weapon_offense": 4, "armor_defense": 1, "unit_morale": 0, "social_morale": 0, "faction_morale": 0, "damage": 4, "abilities": []},
+        {"owner": 4, "weapon_offense": 1, "armor_defense": 3, "unit_morale": 6, "social_morale": 0, "faction_morale": 0, "damage": 7, "abilities": []}
+      ]}
+    },
+    {
+      "id": "opposed-social-and-faction-morale",
+      "algorithm": "combat.basic_strengths.v1",
+      "input": {"units": [
+        {"owner": 5, "weapon_offense": 2, "armor_defense": 2, "unit_morale": 3, "social_morale": 4, "faction_morale": -2, "damage": 0, "abilities": []},
+        {"owner": 6, "weapon_offense": 2, "armor_defense": 2, "unit_morale": 3, "social_morale": -4, "faction_morale": 1, "damage": 0, "abilities": []}
+      ]}
+    },
+    {
+      "id": "soporific-gas",
+      "algorithm": "combat.basic_strengths.v1",
+      "input": {"units": [
+        {"owner": 1, "weapon_offense": 1, "armor_defense": 1, "unit_morale": 2, "social_morale": 0, "faction_morale": 0, "damage": 0, "abilities": []},
+        {"owner": 7, "weapon_offense": 1, "armor_defense": 1, "unit_morale": 2, "social_morale": 0, "faction_morale": 0, "damage": 0, "abilities": ["soporific_gas"]}
+      ]}
+    },
+    {
+      "id": "soporific-gas-and-dissociative-wave",
+      "algorithm": "combat.basic_strengths.v1",
+      "input": {"units": [
+        {"owner": 1, "weapon_offense": 1, "armor_defense": 1, "unit_morale": 2, "social_morale": 0, "faction_morale": 0, "damage": 0, "abilities": ["dissociative_wave"]},
+        {"owner": 7, "weapon_offense": 1, "armor_defense": 1, "unit_morale": 2, "social_morale": 0, "faction_morale": 0, "damage": 0, "abilities": ["soporific_gas"]}
+      ]}
+    }
+  ]
+}

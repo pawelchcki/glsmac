@@ -141,5 +141,63 @@ class ReferenceTraceTests(unittest.TestCase):
                         self.assertEqual(moved, unit['owner'] != 'player:1')
 
 
+class AiOpeningReferenceTests(unittest.TestCase):
+    def test_ai_opening_records_every_player_across_both_opponent_rounds(self):
+        suite = compare.read_json(DIRECTORY / 'cases/ai-opening-turns.json')
+        record_path = DIRECTORY / 'observations/smacx-gog-2.0-ai-opening-turns.json'
+        self.assertEqual(hashlib.sha256(record_path.read_bytes()).hexdigest(),
+                         'bd5f3cd24639d50067a612e0c3b2e919e1efcc8030d3dee4c8c23db3832aab4c')
+        record = compare.read_json(record_path)
+        observations = compare.validate_observations(record, suite)
+        self.assertEqual(record['reference']['profile'], 'ai-opening-turns-v1')
+        self.assertEqual(record['repeat'], 2)
+        self.assertEqual(len(suite['cases']), 1)
+        case, = suite['cases']
+        points = validate_reference_output(observations[case['id']], case['input'])
+        states = [point['state'] for point in points]
+        self.assertEqual([state['turn'] for state in states], [1, 1, 2, 2, 3])
+        roster = {f'player:{owner}' for owner in range(1, 8)}
+        for point in points:
+            with self.subTest(checkpoint=point['id']):
+                state = point['state']
+                self.assertEqual({player['id'] for player in state['players']}, roster)
+                self.assertEqual([player['id'] for player in state['players'] if player['is_human']],
+                                 ['player:1'])
+                self.assertEqual(set(state['research']), roster)
+                for domain in ('units', 'bases'):
+                    self.assertEqual({entry['owner'] for entry in state[domain]}, roster)
+                    self.assertEqual({entry['id'] for entry in state[domain]},
+                                     {entry['id'] for entry in states[0][domain]})
+                for base in state['bases']:
+                    self.assertIs(type(base['project']['id']), int)
+                    self.assertTrue(base['project']['name'])
+                    self.assertEqual(sum(base['jobs'].values()), base['population'])
+                    self.assertEqual(base['worked_tile_mask'] & 1, 1)
+                for unit in state['units']:
+                    self.assertIs(type(unit['order_code']), int)
+                    self.assertIs(type(unit['movement_spent_thirds']), int)
+                    self.assertIs(type(unit['damage']), int)
+
+        def positions(state):
+            return {unit['owner']: (unit['x'], unit['y']) for unit in state['units']}
+
+        positions_by_checkpoint = list(map(positions, states))
+        self.assertEqual(positions_by_checkpoint[0], positions_by_checkpoint[1])
+        self.assertEqual(positions_by_checkpoint[2], positions_by_checkpoint[3])
+        for before, after in ((1, 2), (3, 4)):
+            moved = {owner for owner in roster if positions_by_checkpoint[before][owner]
+                     != positions_by_checkpoint[after][owner]}
+            self.assertEqual(moved, roster - {'player:1'})
+        self.assertEqual([positions_by_checkpoint[i]['player:4'][0] for i in (2, 4)], [39, 0])
+        projects = [{base['owner']: base['project'] for base in state['bases']} for state in states]
+        self.assertEqual(projects[0], projects[1])
+        self.assertEqual(projects[2], projects[3])
+        self.assertEqual({owner for owner in roster if projects[3][owner] != projects[4][owner]},
+                         {'player:4', 'player:5'})
+        self.assertEqual({owner for owner, research in states[-1]['research'].items()
+                          if research['target_id'] != -1 and research['accumulated'] > 0},
+                         {'player:3', 'player:4', 'player:5', 'player:7'})
+
+
 if __name__ == '__main__':
     unittest.main()

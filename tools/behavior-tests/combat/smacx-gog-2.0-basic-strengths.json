@@ -1,0 +1,320 @@
+{
+  "captured_at": "2026-11-28T13:18:16.030727+00:00",
+  "observations": [
+    {
+      "case_sha256": "b15618e1d67e47dc71a0ee4ab9dfe134f71bd8659de7eb8af9fad4af9d8ec639",
+      "id": "equal-disciplined-infantry",
+      "output": {
+        "checkpoints": [
+          {
+            "actor": 0,
+            "kind": "offense",
+            "morale_output": [
+              2,
+              -1
+            ],
+            "other": 1,
+            "strength": 256
+          },
+          {
+            "actor": 1,
+            "kind": "defense",
+            "morale_output": [
+              2,
+              2
+            ],
+            "other": 0,
+            "strength": 64
+          },
+          {
+            "actor": 1,
+            "kind": "offense",
+            "morale_output": [
+              2,
+              2
+            ],
+            "other": 0,
+            "strength": 256
+          },
+          {
+            "actor": 0,
+            "kind": "defense",
+            "morale_output": [
+              2,
+              2
+            ],
+            "other": 1,
+            "strength": 64
+          }
+        ]
+      }
+    },
+    {
+      "case_sha256": "cdfcd0fa11ad67d1a726d1026862774f24dd85d66d4fe5c11a5e15dcd06ef8df",
+      "id": "different-weapons-armor-and-morale",
+      "output": {
+        "checkpoints": [
+          {
+            "actor": 0,
+            "kind": "offense",
+            "morale_output": [
+              0,
+              -1
+            ],
+            "other": 1,
+            "strength": 768
+          },
+          {
+            "actor": 1,
+            "kind": "defense",
+            "morale_output": [
+              0,
+              6
+            ],
+            "other": 0,
+            "strength": 288
+          },
+          {
+            "actor": 1,
+            "kind": "offense",
+            "morale_output": [
+              6,
+              6
+            ],
+            "other": 0,
+            "strength": 384
+          },
+          {
+            "actor": 0,
+            "kind": "defense",
+            "morale_output": [
+              6,
+              1
+            ],
+            "other": 1,
+            "strength": 56
+          }
+        ]
+      }
+    },
+    {
+      "case_sha256": "9531178a4a831bd0e24bd9057e55bc0aca54e1b97f7f3545241d5888a3557b8b",
+      "id": "different-weapons-armor-and-morale-damaged",
+      "output": {
+        "checkpoints": [
+          {
+            "actor": 0,
+            "kind": "offense",
+            "morale_output": [
+              0,
+              -1
+            ],
+            "other": 1,
+            "strength": 768
+          },
+          {
+            "actor": 1,
+            "kind": "defense",
+            "morale_output": [
+              0,
+              6
+            ],
+            "other": 0,
+            "strength": 288
+          },
+          {
+            "actor": 1,
+            "kind": "offense",
+            "morale_output": [
+              6,
+              6
+            ],
+            "other": 0,
+            "strength": 384
+          },
+          {
+            "actor": 0,
+            "kind": "defense",
+            "morale_output": [
+              6,
+              1
+            ],
+            "other": 1,
+            "strength": 56
+          }
+        ]
+      }
+    },
+    {
+      "case_sha256": "35f6bb4e41b06afc5f209c9673e2bb3930a69fa2a8e7300a9b80c26c32eb778b",
+      "id": "opposed-social-and-faction-morale",
+      "output": {
+        "checkpoints": [
+          {
+            "actor": 0,
+            "kind": "offense",
+            "morale_output": [
+              4,
+              -1
+            ],
+            "other": 1,
+            "strength": 640
+          },
+          {
+            "actor": 1,
+            "kind": "defense",
+            "morale_output": [
+              4,
+              1
+            ],
+            "other": 0,
+            "strength": 112
+          },
+          {
+            "actor": 1,
+            "kind": "offense",
+            "morale_output": [
+              1,
+              1
+            ],
+            "other": 0,
+            "strength": 448
+          },
+          {
+            "actor": 0,
+            "kind": "defense",
+            "morale_output": [
+              1,
+              4
+            ],
+            "other": 1,
+            "strength": 160
+          }
+        ]
+      }
+    },
+    {
+      "case_sha256": "f5bf2ecbe0e5d5c685e129fc88711e8c646961ffd03e1849d8d4f013684b3b6f",
+      "id": "soporific-gas",
+      "output": {
+        "checkpoints": [
+          {
+            "actor": 0,
+            "kind": "offense",
+            "morale_output": [
+              2,
+              -1
+            ],
+            "other": 1,
+            "strength": 256
+          },
+          {
+            "actor": 1,
+            "kind": "defense",
+            "morale_output": [
+              2,
+              2
+            ],
+            "other": 0,
+            "strength": 64
+          },
+          {
+            "actor": 1,
+            "kind": "offense",
+            "morale_output": [
+              2,
+              2
+            ],
+            "other": 0,
+            "strength": 256
+          },
+          {
+            "actor": 0,
+            "kind": "defense",
+            "morale_output": [
+              2,
+              1
+            ],
+            "other": 1,
+            "strength": 56
+          }
+        ]
+      }
+    },
+    {
+      "case_sha256": "8d628c3e3ac666ab9acecb420b5ff647973fd8f9f35a4889b73b40d5e707e980",
+      "id": "soporific-gas-and-dissociative-wave",
+      "output": {
+        "checkpoints": [
+          {
+            "actor": 0,
+            "kind": "offense",
+            "morale_output": [
+              2,
+              -1
+            ],
+            "other": 1,
+            "strength": 256
+          },
+          {
+            "actor": 1,
+            "kind": "defense",
+            "morale_output": [
+              2,
+              2
+            ],
+            "other": 0,
+            "strength": 64
+          },
+          {
+            "actor": 1,
+            "kind": "offense",
+            "morale_output": [
+              2,
+              2
+            ],
+            "other": 0,
+            "strength": 256
+          },
+          {
+            "actor": 0,
+            "kind": "defense",
+            "morale_output": [
+              2,
+              2
+            ],
+            "other": 1,
+            "strength": 64
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "0b115322a174d1580ba19161dce01edcfa054b44aefe37d33fbfd49b15a48f04",
+    "adapter_version": 1,
+    "contract": "combat.basic_strengths.v1",
+    "engine": "unicorn",
+    "engine_version": "2.1.4",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "functions": [
+      {
+        "end": "0x00501940",
+        "entry": "0x005015B0",
+        "name": "get_basic_offense"
+      },
+      {
+        "end": "0x00501D26",
+        "entry": "0x00501940",
+        "name": "get_basic_defense"
+      }
+    ],
+    "kind": "original-executable",
+    "name": "smacx-original",
+    "observation": "Basic conventional offense and defense return integers and native morale output slots",
+    "oracle_sha256": "a4ec067d927b159f6c8bc25653701ea885dc52ff0fcfce77180943c45e7af16b"
+  },
+  "repeat": 2,
+  "suite_sha256": "b3f11ed8b9a4b6c43fd5131d4e7a8ca0a51d62059cd4ad55c41758ea6cdfbdbd",
+  "version": 1
+}

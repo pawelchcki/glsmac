@@ -205,6 +205,20 @@ class EmulatorGuardTests(unittest.TestCase):
             with self.subTest(target=target), self.assertRaisesRegex(original.ProbeError, "wrote outside"):
                 bad.execute(original.ALGORITHM, (), fixture, mutable=((address, address + 4),))
 
+    def test_readback_returns_only_initialized_fixture_ranges_after_execution(self):
+        address = original.BASE_RESOURCE_CACHE
+        fixture = ((address, struct.pack("<ii", 5, 99)),)
+        scratch = struct.pack("<I", address)
+        oracle = synthetic_oracle(b"\xA1" + scratch + b"\x40\xA3" + scratch + b"\xC3")
+        mutable = ((address, address + 4),)
+        readback = ((address + 4, address + 8), (address, address + 4))
+        for _ in range(2):
+            result = oracle.execute(original.ALGORITHM, (), fixture, mutable=mutable, readback=readback)
+            self.assertEqual(result, (6, (struct.pack("<i", 99), struct.pack("<i", 6))))
+        for invalid in ((address - 1, address + 4), (address, address), (address, address + 9)):
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(original.ProbeError, "readback range"):
+                oracle.execute(original.ALGORITHM, (), fixture, mutable=mutable, readback=(invalid,))
+
     def test_mutable_ranges_must_be_initialized_and_separate_from_code(self):
         oracle = synthetic_oracle(b"\xC3")
         with self.assertRaisesRegex(original.ProbeError, "fully initialized"):
