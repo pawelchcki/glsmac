@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "name": "Original Workshop Fusion Reactor first produced unit",
+  "cases": [
+    {
+      "id": "workshop-produce-fusion-scout-infantry",
+      "algorithm": "ui.workshop_fusion_production.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "reference_rng_seed": 1,
+          "viewport": [1024, 768],
+          "added_starting_technology": "Fusion",
+          "confirmed_project_mineral_input": {"natural": 9, "staged": 23, "project_id": 64},
+          "year_limit": 2102
+        },
+        "actions": [
+          "open-workshop",
+          "open-reactor",
+          "choose-fission",
+          "reopen-reactor",
+          "choose-fusion",
+          "apply-design",
+          "leave-workshop",
+          "open-base",
+          "open-production-picker",
+          "highlight-design",
+          "confirm-production",
+          "close-base",
+          "hold-scout",
+          "stage-minerals",
+          "complete-production"
+        ]
+      }
+    }
+  ]
+}

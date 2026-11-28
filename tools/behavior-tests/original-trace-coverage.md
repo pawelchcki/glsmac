@@ -511,6 +511,16 @@ slot 64, and the reopened design reproduces its card and quote.
 [Fusion Reactor contract](ui/design-workshop-fusion-reactor.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-design-workshop-fusion-reactor.json)
 
+The Fusion production trace follows the committed Scout Infantry design
+through 16 repeat-verified checkpoints and 98 painted measurements. The
+original base switches the project from Formers to slot 64 with its
+natural nine minerals. The separately declared stock fixture changes 9
+to 23 after Hold. One real Turn Complete produces runtime unit 7 at its
+native home tile (19, 67), leaves slot 64 selected and resets the stock.
+The map shows both the build notice and Fusion multiplier.
+[Fusion production contract](ui/design-workshop-fusion-production.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-fusion-production.json)
+
 The Laboratory Summary location trace records five checkpoints and 129
 painted rectangles in two original runs. It measures the research card,
 linked technology buttons, schedule, progress meters and lower panels.
