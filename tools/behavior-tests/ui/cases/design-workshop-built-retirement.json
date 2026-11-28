@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "Original Workshop Retire for a built Laser Squad in active production",
+  "cases": [
+    {
+      "id": "workshop-retire-built-and-producing-laser-squad",
+      "algorithm": "ui.workshop_built_retirement.v1",
+      "input": {
+        "production_case": "workshop-produce-first-laser-squad",
+        "start_checkpoint": "close-gallery",
+        "actions": [
+          "open-stock",
+          "select-built",
+          "request-retire",
+          "decline",
+          "request-retire-again",
+          "highlight-retire",
+          "confirm-retire",
+          "close-workshop"
+        ]
+      }
+    }
+  ]
+}

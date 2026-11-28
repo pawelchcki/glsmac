@@ -1006,6 +1006,14 @@ successful extraction and resulting team loss.
 [Research data contract](state_trace/probe-research-data.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-probe-research-data.json)
 
+The original Workshop retirement trace records nine checkpoints including the
+Chief Engineer warning, its two choices and the resulting first-city display.
+Dismissing the warning preserves the built Laser Squad and its active project.
+Confirming disbands the squad, reclaims design slot 64 and switches its active
+project to Stockpile Energy. The waiting queue was empty throughout this case.
+[Built retirement contract](ui/design-workshop-built-retirement.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-built-retirement.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
