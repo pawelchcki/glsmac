@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-citizen-pirate-escape-pod-sea-founding",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "natural-startup-with-coastal-map-and-roster",
+          "profile": "ai-pirate-sea-founding-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "coastal-ridge-farm-resource",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "mineral_resource_input_sites": [
+            [
+              1,
+              3
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              12,
+              8
+            ],
+            [
+              14,
+              60
+            ],
+            [
+              19,
+              67
+            ],
+            [
+              32,
+              20
+            ],
+            [
+              37,
+              53
+            ]
+          ],
+          "roster_substitution": {
+            "slot": 7,
+            "before": "PEACE",
+            "after": "PIRATES"
+          },
+          "watch": {
+            "from_turn": 1,
+            "origin": [
+              2,
+              76
+            ],
+            "settlement": [
+              37,
+              75
+            ],
+            "owner": 7,
+            "prototype_id": 21
+          }
+        },
+        "actions": [
+          {
+            "id": "year-2101",
+            "kind": "snapshot"
+          },
+          {
+            "id": "year-2102",
+            "kind": "hold-human-and-end-turn"
+          }
+        ]
+      }
+    }
+  ]
+}

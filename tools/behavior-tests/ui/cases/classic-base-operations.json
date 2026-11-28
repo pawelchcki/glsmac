@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "Classic original Base Operations tabs and city loop",
+  "cases": [
+    {
+      "id": "classic-base-operations-tabs-select-and-city",
+      "algorithm": "ui.classic_base_operations.v1",
+      "input": {
+        "executable": "terran.exe",
+        "prefix": "classic-gaian-planetfall-first-base-and-tour-close",
+        "steps": [
+          {"id": "headquarters", "view": "hq", "clicks": [[60, 540], [25, 376]]},
+          {"id": "production-open", "view": "report", "tab": "production", "lower_tab": "governor", "selected": false, "locator_outline": false, "clicks": [[280, 570]]},
+          {"id": "select-all", "view": "report", "tab": "production", "lower_tab": "governor", "selected": true, "locator_outline": false, "clicks": [[120, 612]]},
+          {"id": "locate-city", "view": "report", "tab": "production", "lower_tab": "governor", "selected": true, "locator_outline": true, "clicks": [[300, 78]]},
+          {"id": "citizens", "view": "report", "tab": "citizens", "lower_tab": "governor", "selected": true, "locator_outline": true, "clicks": [[510, 40]]},
+          {"id": "garrison", "view": "report", "tab": "garrison", "lower_tab": "governor", "selected": true, "locator_outline": true, "clicks": [[724, 40]]},
+          {"id": "best-bases", "view": "report", "tab": "garrison", "lower_tab": "best-bases", "selected": true, "locator_outline": true, "clicks": [[180, 585]]},
+          {"id": "governor-restored", "view": "report", "tab": "garrison", "lower_tab": "governor", "selected": true, "locator_outline": true, "clicks": [[68, 585]]},
+          {"id": "production-restored", "view": "report", "tab": "production", "lower_tab": "governor", "selected": true, "locator_outline": true, "clicks": [[301, 40]]},
+          {"id": "city-tour", "view": "city-tour", "double": [303, 78]},
+          {"id": "city-open", "view": "city", "clicks": [[475, 735]]},
+          {"id": "report-restored", "view": "report", "tab": "production", "lower_tab": "governor", "selected": true, "locator_outline": true, "key": "Escape"},
+          {"id": "map-restored", "view": "map", "clicks": [[635, 521]]}
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "name": "Classic original Base Locator before and after the Zoom-to-base preference",
+  "cases": [
+    {
+      "id": "classic-zoom-to-base-preference-locator-comparison",
+      "algorithm": "ui.classic_base_locator_preference.v1",
+      "input": {
+        "landing_prefix": "classic-gaian-planetfall-first-base-and-tour-close",
+        "viewport": [1024, 768],
+        "minimap_targets": {"north": [875, 622], "south": [955, 710]},
+        "actions": [
+          {"id": "basic-open", "key": "ctrl+p"},
+          {"id": "tutorial-off", "control": "TUTORIAL MESSAGES.", "click": [427, 172]},
+          {"id": "tutorial-ok", "control": "OK", "click": [305, 497]},
+          {"id": "pan-before", "pan": true},
+          {"id": "locator-before", "key": "ctrl+b"},
+          {"id": "zoom-before", "control": "zoom", "click": [571, 335]},
+          {"id": "return-before", "key": "Escape"},
+          {"id": "advanced-open", "key": "ctrl+o"},
+          {"id": "preference-enabled", "control": "ZOOM-TO-BASE DOESN'T RECENTER MAP.", "click": [427, 365]},
+          {"id": "preference-ok", "control": "OK", "click": [305, 497]},
+          {"id": "advanced-reopen", "key": "ctrl+o"},
+          {"id": "advanced-close", "control": "CANCEL", "click": [302, 520]},
+          {"id": "pan-after", "pan": true},
+          {"id": "locator-after", "key": "ctrl+b"},
+          {"id": "zoom-after", "control": "zoom", "click": [571, 335]},
+          {"id": "return-after", "key": "Escape"}
+        ]
+      }
+    }
+  ]
+}

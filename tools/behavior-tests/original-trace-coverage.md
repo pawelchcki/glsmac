@@ -1223,6 +1223,85 @@ rectangle uses its initial glyph origin. The other viewport bounds are exact.
 [Classic Map Preferences contract](ui/classic-map-preferences.md) ·
 [Original observations](ui/observations/smac-gog-classic-map-preferences.json)
 
+The classic Energy Banks and Laboratory reports trace adds nine checkpoints
+at MY2101. It measures both reports, their footer navigation, the Technology
+and Bases tabs, and the Centauri Ecology and Centauri Empathy links in both
+directions. Each run verifies its own visible reserves, yields and research
+forecast through navigation. The native classic state remains unobserved.
+[Classic HQ reports contract](ui/classic-hq-reports.md) ·
+[Original observations](ui/observations/smac-gog-classic-hq-reports.json)
+
+The original Pirates founding trace adds 38 native events and independently
+repeats the first two all-player naval checkpoints. A Sea Escape Pod travels
+through `(1,75)`, wraps to `(39,75)`, and reaches `(37,75)`. The original appends
+Port Svensgaard before consuming its Pod. It immediately compacts the existing
+Unity Gunship into the vacated slot. The exposed movement is measured in
+native world coordinates. The route is outside Gaian visibility.
+[Pirates sea founding contract](state_trace/ai-pirate-sea-founding-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-pirate-sea-founding.json)
+
+The original classic Laser Squad design trace records 18 checkpoints and
+measures the cards, picker, draft and original city availability. On a
+declared Applied Physics input, Apply creates a 20-mineral Laser Squad.
+The original retains `1. Laser` on reopen and offers Laser Squad in city
+production while Colony Pod stays active. Estimated build times vary
+with generated terrain. Their vertical glyph locations are recorded.
+[Classic Laser Squad contract](ui/classic-workshop-laser.md) ·
+[Original observations](ui/observations/smac-gog-classic-workshop-laser.json)
+
+The classic Preferences and Gamma trace has ten checkpoints. It locates
+all visible Basic, Advanced, Automation and Audio/Visual options, with
+four audio toggles and each slider's arrows, thumb and track. The original
+Gamma right arrow moves the preview from 1.000000 to 1.010000 and changes
+five sampled grayscale values. Cancel restores the original preview and
+returning to the map restores the captured HUD.
+[Classic Gamma contract](ui/classic-preferences-gamma.md) ·
+[Original observations](ui/observations/smac-gog-classic-preferences-gamma.json)
+
+The classic Tutorial Messages trace has two repeated routes and 20
+checkpoints. Cancel after unchecking Tutorial Messages preserves the first
+City Tour and Workshop Tour overlays. OK keeps the option unchecked.
+First access then opens the same measured City and Workshop windows reached
+by dismissing the original guides. The trace records the checkbox and
+both guide locations, as well as the restored MY2101 map HUD.
+[Classic Tutorial Messages contract](ui/classic-tutorial-preference.md) ·
+[Original observations](ui/observations/smac-gog-classic-tutorial-preference.json)
+
+The stock original Morgan Free Market trace records 13 native events and
+four all-player checkpoints. Original Morgan Industries at `(37,53)`
+acquires Industrial Economics. Morgan queues Free Market, pays 24 credits
+and keeps Simple current through that turn. The next owner upkeep activates
+Free Market and clears the payment ledger. Original selection scoring is
+outside the observed fields.
+[Morgan Free Market contract](state_trace/ai-morgan-free-market-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-morgan-free-market.json)
+
+The classic Base Operations report adds 13 checkpoints and measures its
+five tabs, seven Governor controls and eight Best Bases rows. Select All
+highlights the city row. Clicking that row separately draws the Base Locator
+outline. A double-click opens Gaia's Landing through its original Tour.
+Leaving the city restores its selected report state at MY2101.
+[Classic Base Operations contract](ui/classic-base-operations.md) ·
+[Original observations](ui/observations/smac-gog-classic-base-operations.json)
+
+The classic Base Locator preference trace has 16 checkpoints. It pans
+from the measured initial capital label, opens Gaia's Landing through
+Locate Base and restores the original label position on city exit. The
+same visible outcome occurs after confirming and reopening the original
+`Zoom-to-base doesn't recenter map` checkbox. Both measured routes use
+the same within-run minimap target. Other Zoom entry points remain open.
+[Classic Locator preference contract](ui/classic-base-locator-preference.md) ·
+[Original observations](ui/observations/smac-gog-classic-base-locator-preference.json)
+
+The classic original Laser Squad production trace records 17 checkpoints
+through actual first prototype completion at MY2103. From starts with two
+displayed net minerals, two ordinary turns build the new 2-1-1 unit. The
+trace measures the production picker, milestone, gallery, build notice, first
+unit guide and selectable unit. Workshop then reports Prototype Complete,
+one active and one in production.
+[Classic Laser production contract](ui/classic-workshop-laser-production.md) ·
+[Original observations](ui/observations/smac-gog-classic-workshop-laser-production.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

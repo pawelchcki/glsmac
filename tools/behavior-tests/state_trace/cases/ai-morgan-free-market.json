@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-citizen-morgan-free-market-selection-and-upkeep",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "natural-startup",
+          "profile": "ai-morgan-free-market-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "watch": {
+            "owner": 4,
+            "from_turn": 7,
+            "through_turn": 8,
+            "category": 1,
+            "model": 1,
+            "availability_tech": 45,
+            "capital": [
+              37,
+              53
+            ]
+          }
+        },
+        "actions": [
+          {
+            "id": "year-2101",
+            "kind": "snapshot"
+          },
+          {
+            "id": "year-2102",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2103",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2104",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2105",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2106",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2107",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2108",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2109",
+            "kind": "hold-human-and-end-turn"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "year-2101",
+            "after_action": "year-2101"
+          },
+          {
+            "id": "year-2107",
+            "after_action": "year-2107"
+          },
+          {
+            "id": "year-2108",
+            "after_action": "year-2108"
+          },
+          {
+            "id": "year-2109",
+            "after_action": "year-2109"
+          }
+        ]
+      }
+    }
+  ]
+}
