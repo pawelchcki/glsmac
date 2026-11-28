@@ -146,9 +146,20 @@ production checkpoints show the Hive Pod in MY2109 and the University and
 Peacekeeper Pods in MY2110. Native home references, mineral transitions,
 population dropping from two to one, and original tile routes agree in
 two runs through MY2114. The loaded terrain census confirms the declared
-resource and improvement inputs. Rival founding remains open.
+resource and improvement inputs. This fixture observes routes through MY2114.
 [Rival Colony Pod contract](state_trace/ai-rival-pods.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-rival-pods.json)
+
+
+The controlled coastal Hive opening traces one original rival founding
+through four matching all-player checkpoints and ten original hardware
+execution events. The declared Hive starting Pod moves from (4,68) to
+(6,68) to (8,68). During the MY2104 Hive turn, original code initializes
+Proletarian Knot at (8,68) and consumes the Pod before the University turn.
+All seven factions and the resulting vehicle slot compaction are checked.
+Founding by a previously produced Pod and site scoring remain open.
+[Hive founding contract](state_trace/ai-rival-founding.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-rival-founding.json)
 
 The first-round execution-order trace records one repeat-2 scenario and two
 all-player checkpoints. It adds 32 original events for faction upkeep, enemy
