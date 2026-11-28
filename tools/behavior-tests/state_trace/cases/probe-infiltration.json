@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-probe-team-infiltrates-the-hive",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "natural-startup-with-declared-probe-source-and-position",
+          "profile": "probe-infiltration-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "faction_starting_unit_id": 6,
+          "starting_base_tile": [19, 67],
+          "unstack_tile": [21, 67],
+          "staged_tile": [1, 5],
+          "rival_base_tile": [1, 3]
+        },
+        "actions": [
+          {"id": "natural-start", "kind": "snapshot", "args": {"view": "map", "selection": 0}},
+          {"id": "select-probe", "kind": "select-unit", "args": {"view": "map", "selection": 1, "key": "Tab"}},
+          {"id": "unstacked", "kind": "move-unit", "args": {"view": "map", "selection": 1, "key": "KP_Right"}},
+          {"id": "staged", "kind": "stage-probe-position", "args": {"view": "map", "selection": 1}},
+          {"id": "mission-menu", "kind": "approach-rival-base", "args": {"view": "mission", "selection": 1, "key": "KP_Up"}},
+          {"id": "intelligence-report", "kind": "confirm-infiltration", "args": {"view": "intelligence", "selection": 1, "key": "Return"}},
+          {"id": "mission-success-team-loss", "kind": "close-intelligence", "args": {"view": "loss", "selection": -1, "click": [636, 520]}},
+          {"id": "resolved", "kind": "acknowledge-loss", "args": {"view": "map", "selection": 0, "key": "Return"}}
+        ],
+        "checkpoints": [
+          {"id": "natural-start", "after_action": "natural-start"},
+          {"id": "select-probe", "after_action": "select-probe"},
+          {"id": "unstacked", "after_action": "unstacked"},
+          {"id": "staged", "after_action": "staged"},
+          {"id": "mission-menu", "after_action": "mission-menu"},
+          {"id": "intelligence-report", "after_action": "intelligence-report"},
+          {"id": "mission-success-team-loss", "after_action": "mission-success-team-loss"},
+          {"id": "resolved", "after_action": "resolved"}
+        ]
+      }
+    }
+  ]
+}
