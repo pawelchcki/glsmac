@@ -119,7 +119,8 @@ jobs:
           test_workshop_tooltips test_classic_scenario_rules
           test_sea_level_turn_reference test_classic_scenario_edit_unit
           test_workshop_police_chassis_eligibility test_sea_level_fall_reference
-          test_classic_scenario_edit_moves test_workshop_second_ability_eligibility -v
+          test_classic_scenario_edit_moves test_workshop_second_ability_eligibility
+          test_flooded_city_reference -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v

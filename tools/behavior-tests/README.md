@@ -4,21 +4,24 @@ The [original-game trace coverage ledger](original-trace-coverage.md) tracks
 observed mechanics, recording provenance and the scenario families still open.
 It includes dedicated AI and Design Workshop research inventories.
 
-Use the original location index to find recorded element rectangles by edition,
-case, label or coordinate space. Each JSONL line includes the exact observation
+Use the original location index to find recorded element rectangles and points
+by edition, case, label or coordinate space. Each JSONL line includes the exact observation
 file and JSON Pointer, original executable checksum, repeat count, case,
-checkpoint when present, coordinate space and recorded bounds.
+checkpoint when present, coordinate space and recorded coordinates. Base and
+unit points identify the two coordinate fields in the referenced actor record.
 
 ```sh
 python3 tools/behavior-tests/original_locations.py --edition classic --match 'Zoom to Base'
 python3 tools/behavior-tests/original_locations.py --space viewport-pixels-top-left --summary
+python3 tools/behavior-tests/original_locations.py --kind point --space original-map-tile --match bloom_tile
 ```
 
-The index reads the named rectangle fields in repeat-verified observations for
-the pinned original classic and Alien Crossfire executables. Viewport, local and
-unqualified original rectangles keep their recorded spaces. Repeated elements
-at different checkpoints appear as separate records. See the coverage ledger
-for behavior and location gaps.
+The index reads named geometry fields in repeat-verified observations for the
+pinned original classic and Alien Crossfire executables. Rectangles are the
+default. `--kind all` includes measured points. Viewport, map-tile, camera
+origin, local and unqualified original locations retain their own spaces.
+Repeated elements at different checkpoints appear as separate records. See
+the coverage ledger for behavior and location gaps.
 
 Eight recorded Load Map source-control profiles now match the bounded
 [first-city native production projection](ui/startup-production-transfer.md):

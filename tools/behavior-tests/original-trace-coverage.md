@@ -1699,6 +1699,15 @@ both native flags and the 16-mineral quote. Reopening confirms the order.
 [Original ability-slot contract](ui/design-workshop-second-ability-eligibility.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-design-workshop-second-ability-eligibility.json)
 
+The two flooded-city cases record ten all-player checkpoints and thirteen
+native events. The sea rises around Gaia's Landing in both cases. A city
+with no Pressure Dome drops from six citizens to three before the original
+installs an emergency Dome. The city with a preinstalled Dome retains six.
+Both cities and their resident Scout survive. The warning, submerged tile,
+facility list and three or six citizen portraits have measured locations.
+[Original flooded-city contract](state_trace/flooded-city-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-flooded-city.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
