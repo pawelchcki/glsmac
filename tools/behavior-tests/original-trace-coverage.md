@@ -462,6 +462,15 @@ selection paint and geometry with all committed designs unchanged.
 [Chassis and Armor picker contract](ui/design-workshop-component-locations.md) ·
 [Original spatial observations](ui/observations/smacx-gog-2.0-design-workshop-component-locations.json)
 
+The Laboratory Summary location trace records five checkpoints and 129
+painted rectangles in two original runs. It measures the research card,
+linked technology buttons, schedule, progress meters and lower panels.
+Switching Technology to Bases replaces the visible list row at stable
+control locations. Switching back restores the original view. The
+rendered lab accumulation agrees with the native faction counter.
+[Laboratory Summary location contract](ui/laboratory-locations.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-laboratory-locations.json)
+
 The first-city map GUI registry trace records the entire observed native
 subtree across seven checkpoints in two independent runs. Its ten direct
 children include Preferences, Workshop and Base Operations. There are 81
