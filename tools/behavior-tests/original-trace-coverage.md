@@ -1656,6 +1656,15 @@ are measured. The working-city readback changes assignment without growth.
 [Original sea-level turn contract](state_trace/sea-level-turn-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-sea-level-turn.json)
 
+The classic Edit Unit case records 38 checkpoints. It measures seven flags,
+six main controls, three data fields, eight owner and two home choices, and
+seven morale choices. Cancel discards the Objective, Moves Expended and
+Hardened drafts. Confirming Hardened changes the original Scout readout and
+extends both green flag bounds. Restoring Very Green restores those bounds
+while the same stack and tile stay selected.
+[Classic Edit Unit contract](ui/classic-scenario-edit-unit.md) ·
+[Original observations](ui/observations/smac-gog-classic-scenario-edit-unit.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
