@@ -1735,6 +1735,15 @@ the same-turn edits.
 [Original damage edit contract](ui/classic-scenario-edit-damage.md) ·
 [Original observations](ui/observations/smac-gog-classic-scenario-edit-damage.json)
 
+The paired occupied-shore cases record eleven all-player checkpoints and
+ten native events. Below the original sea-rise threshold, the Scout, Farm
+and Road remain. When the sea rises, the game clears the two improvements,
+removes the Scout and clears its vehicle item bit before classifying the
+tile as Ocean Shelf. The other six units and all seven bases and players
+remain. The case measures the warning and both original tile readouts.
+[Original flooded-shore contract](state_trace/flooded-shore-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-flooded-shore.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

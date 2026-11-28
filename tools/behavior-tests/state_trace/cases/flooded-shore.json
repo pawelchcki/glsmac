@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-original-flooded-shore-below-threshold",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "seeded-scheduled-rise-at-occupied-shore",
+          "profile": "flooded-shore-scout-improvements-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid-one-improved-lowland",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "shore_tile": [
+            21,
+            67
+          ],
+          "contour": 60,
+          "improvements": [
+            "farm",
+            "road"
+          ],
+          "unit": "scout-patrol",
+          "initial_progress": 18
+        },
+        "actions": [
+          {
+            "id": "first-city",
+            "kind": "start"
+          },
+          {
+            "id": "held-on-shore",
+            "kind": "move-scout-east-and-hold"
+          },
+          {
+            "id": "prepared",
+            "kind": "stage-climate-schedule"
+          },
+          {
+            "id": "end-turn",
+            "kind": "end-turn"
+          },
+          {
+            "id": "selected-shore",
+            "kind": "select-original-shore"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "first-city",
+            "after_action": "first-city"
+          },
+          {
+            "id": "held-on-shore",
+            "after_action": "held-on-shore"
+          },
+          {
+            "id": "prepared",
+            "after_action": "prepared"
+          },
+          {
+            "id": "settled-map",
+            "after_action": "end-turn"
+          },
+          {
+            "id": "selected-shore",
+            "after_action": "selected-shore"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gaian-original-flooded-shore-rise",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "seeded-scheduled-rise-at-occupied-shore",
+          "profile": "flooded-shore-scout-improvements-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid-one-improved-lowland",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "shore_tile": [
+            21,
+            67
+          ],
+          "contour": 60,
+          "improvements": [
+            "farm",
+            "road"
+          ],
+          "unit": "scout-patrol",
+          "initial_progress": 19
+        },
+        "actions": [
+          {
+            "id": "first-city",
+            "kind": "start"
+          },
+          {
+            "id": "held-on-shore",
+            "kind": "move-scout-east-and-hold"
+          },
+          {
+            "id": "prepared",
+            "kind": "stage-climate-schedule"
+          },
+          {
+            "id": "end-turn",
+            "kind": "end-turn"
+          },
+          {
+            "id": "acknowledge",
+            "kind": "acknowledge-warning"
+          },
+          {
+            "id": "selected-shore",
+            "kind": "select-original-shore"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "first-city",
+            "after_action": "first-city"
+          },
+          {
+            "id": "held-on-shore",
+            "after_action": "held-on-shore"
+          },
+          {
+            "id": "prepared",
+            "after_action": "prepared"
+          },
+          {
+            "id": "sea-rise-warning",
+            "after_action": "end-turn"
+          },
+          {
+            "id": "settled-map",
+            "after_action": "acknowledge"
+          },
+          {
+            "id": "selected-shore",
+            "after_action": "selected-shore"
+          }
+        ]
+      }
+    }
+  ]
+}
