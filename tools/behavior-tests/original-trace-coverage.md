@@ -1848,6 +1848,15 @@ selected at the same tile with one move and No Orders in both branches.
 [Original Lurker countdown contract](ui/classic-scenario-lurking.md) ·
 [Original observations](ui/observations/smac-gog-classic-scenario-lurking.json)
 
+The stock western Pod route adds five checkpoints. The original move from
+`(22,26)` to `(20,26)` reveals a nutrient resource. The Rover becomes
+active. Clicking the Pod recenters the map and opens the original resource
+guide. After closing it, the selected Pod shows Already Moved and the
+original Build Base action refuses the same-turn request. The case measures
+the two map positions, art, guide and refusal in the same Mission Year.
+[Original western Pod contract](ui/classic-stock-pod-west.md) ·
+[Original observations](ui/observations/smac-gog-classic-stock-pod-west.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

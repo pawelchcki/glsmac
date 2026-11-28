@@ -128,7 +128,7 @@ jobs:
           test_workshop_two_base_upgrade test_classic_scenario_unit_objective
           test_cargo_post_sea_fall_reference test_classic_stock_pod_guide
           test_cargo_slot_reuse_reference test_workshop_two_base_retirement
-          test_classic_scenario_lurking -v
+          test_classic_scenario_lurking test_classic_stock_pod_west -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v
