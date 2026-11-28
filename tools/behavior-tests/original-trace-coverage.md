@@ -966,6 +966,16 @@ four picker controls have independent native and painted rectangles.
 [First-city widget tree contract](ui/base-window-widget-tree.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-base-window-widget-tree.json)
 
+
+The original Workshop Obsolete trace records 24 checkpoints and 223
+measurements for a built Laser Squad that remains the current city
+project. Marking the design keeps the native row, unit and project,
+while removing its production offer and clearing picker focus.
+Cancel preserves the marked state. Reopening Workshop in this fixture
+restores the design, and a separate explicit toggle also restores it.
+[Workshop Obsolete contract](ui/design-workshop-obsolete.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-obsolete.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
