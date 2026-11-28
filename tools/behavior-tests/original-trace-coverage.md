@@ -1144,6 +1144,15 @@ all-player world stay fixed.
 [Landmark locations contract](ui/landmark-locations.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-landmark-locations.json)
 
+The original Peacekeeper AI Road and Solar Collector trace records seven
+all-player checkpoints and 34 native events. A declared starting Former
+moves to `(15,59)` and selects and completes a Road. It then selects Solar
+Collector and progresses through work values 2, 4 and 6 before completion.
+The original clears both completed orders and preserves the Farm and Road.
+The tile stays outside Gaian visibility throughout this route.
+[AI infrastructure contract](state_trace/ai-rival-infrastructure-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-rival-infrastructure.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
