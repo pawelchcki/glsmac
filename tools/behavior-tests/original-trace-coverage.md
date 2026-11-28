@@ -1033,6 +1033,14 @@ leaves the current article and history fixed.
 [Datalinks cross-reference contract](ui/datalinks-crossrefs.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-datalinks-crossrefs.json)
 
+The original Workshop retirement with a populated queue records 21 checkpoints.
+Confirming removes the built and waiting Laser Squads, moves the active project
+to Stockpile Energy and preserves the two waiting projects in order. A direct
+click reopens the city in the same year and verifies both original rows. The
+trace covers all 20 queue cells, all six footer controls and the focused row.
+[Queued retirement contract](ui/design-workshop-queued-retirement.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-queued-retirement.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
