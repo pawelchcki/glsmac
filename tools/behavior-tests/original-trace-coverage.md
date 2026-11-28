@@ -1582,9 +1582,18 @@ checkpoints and 28 native events. With the same declared worked terrain
 and mineral context, Centauri Preserve lowers the final intermediate
 pressure from 39 to 20. Both branches return and display zero Eco Damage.
 The original city readout and 21 worked-radius locations are measured.
-A positive final value, other facility effects and later accumulation remain open.
+Other facility effects and later accumulation remain open.
 [Original Eco Damage computation contract](state_trace/ecology-compute-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ecology-compute.json)
+
+The positive Eco Damage follow-up records eight all-player checkpoints and
+14 native events. The original Scenario Editor grants Advanced Subatomic
+Theory and the original ranking value reaches four. In the same worked-city
+context the next normal turn computes and displays damage one, and the ecology
+accumulator grows from zero to one. The trace measures the original technology
+grant, breakthrough and red Eco Damage readout. The observed run has no bloom.
+[Original positive Eco Damage contract](state_trace/ecology-positive-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ecology-positive.json)
 
 The classic Edit Technology route records 45 checkpoints. The original
 Player chooser and scroll controls expose 23 technology rows and visible
