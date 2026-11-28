@@ -502,6 +502,15 @@ The actual reopened cards and 16-mineral quote agree with the earlier view.
 [Neural Grafting Workshop contract](ui/design-workshop-neural-abilities.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-design-workshop-neural-abilities.json)
 
+A separate Workshop Fusion fixture adds the original Fusion starting-tech
+token. Two matching runs record 16 checkpoints and 155 measured elements.
+The same Scout Infantry draft shows an 8-mineral quote with Fission and a
+24-mineral quote with Fusion. Hover and Escape preserve Fission. A real
+Fusion selection changes the native reactor to ID 2. Apply commits it to
+slot 64, and the reopened design reproduces its card and quote.
+[Fusion Reactor contract](ui/design-workshop-fusion-reactor.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-fusion-reactor.json)
+
 The Laboratory Summary location trace records five checkpoints and 129
 painted rectangles in two original runs. It measures the research card,
 linked technology buttons, schedule, progress meters and lower panels.

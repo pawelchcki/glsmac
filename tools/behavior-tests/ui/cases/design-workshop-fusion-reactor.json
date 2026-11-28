@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "name": "Original Workshop researched Fusion Reactor selection and commit",
+  "cases": [
+    {
+      "id": "workshop-fusion-reactor-fission-switch-and-commit",
+      "algorithm": "ui.workshop_fusion_reactor.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "reference_rng_seed": 1,
+          "viewport": [1024, 768],
+          "added_starting_technology": "Fusion"
+        },
+        "actions": [
+          "open-workshop",
+          "open-picker",
+          "choose-fission",
+          "reopen-on-fission",
+          "hover-fusion",
+          "cancel-fusion",
+          "reopen-before-fusion",
+          "choose-fusion",
+          "reopen-on-fusion",
+          "dismiss-picker",
+          "apply",
+          "leave",
+          "reopen-workshop",
+          "reselect-design",
+          "close"
+        ]
+      }
+    }
+  ]
+}
