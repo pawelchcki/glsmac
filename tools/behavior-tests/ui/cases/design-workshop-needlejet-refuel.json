@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "Original Needlejet fuel across Turn Complete at home and away",
+  "cases": [
+    {
+      "id": "workshop-needlejet-end-turn-at-home",
+      "algorithm": "ui.workshop_needlejet_refuel.v1",
+      "input": {
+        "flight_case": "workshop-trained-gun-needlejet-first-flight",
+        "end_tile": [19, 67],
+        "actions": ["replay-first-flight", "request-end-turn", "highlight-yes", "confirm-end-turn"]
+      }
+    },
+    {
+      "id": "workshop-needlejet-end-turn-away",
+      "algorithm": "ui.workshop_needlejet_refuel.v1",
+      "input": {
+        "flight_case": "workshop-trained-gun-needlejet-first-flight",
+        "end_tile": [21, 67],
+        "actions": ["replay-first-flight", "fly-east-again", "request-end-turn", "highlight-yes", "confirm-end-turn"]
+      }
+    }
+  ]
+}

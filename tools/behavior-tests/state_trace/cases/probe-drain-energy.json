@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-probe-team-drains-hive-energy",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "live-original-probe-encounter",
+          "profile": "probe-drain-energy-v1",
+          "reference_case": "gaian-probe-team-infiltrates-the-hive",
+          "mission": "drain-energy-reserves"
+        },
+        "actions": [
+          {"id": "mission-menu", "kind": "replay-probe-encounter-to-mission-menu"},
+          {"id": "select-drain-energy", "kind": "select-energy-mission", "args": {"click": [400, 423], "view": "selected", "selection": 1}},
+          {"id": "energy-transfer", "kind": "confirm-energy-mission", "args": {"key": "Return", "view": "transfer", "selection": 1}},
+          {"id": "mission-success-team-loss", "kind": "acknowledge-transfer", "args": {"key": "Return", "view": "loss", "selection": -1}},
+          {"id": "resolved", "kind": "acknowledge-loss", "args": {"key": "Return", "view": "map", "selection": 0}}
+        ],
+        "checkpoints": [
+          {"id": "mission-menu", "after_action": "mission-menu"},
+          {"id": "select-drain-energy", "after_action": "select-drain-energy"},
+          {"id": "energy-transfer", "after_action": "energy-transfer"},
+          {"id": "mission-success-team-loss", "after_action": "mission-success-team-loss"},
+          {"id": "resolved", "after_action": "resolved"}
+        ]
+      }
+    }
+  ]
+}

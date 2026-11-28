@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-citizen-hive-rival-forest-work",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "natural-startup",
+          "profile": "ai-rival-former-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "source_bonus": {
+            "faction": "HIVE",
+            "starting_unit_id": 1,
+            "technology": "Ecology"
+          },
+          "watch": {
+            "from_turn": 3,
+            "tile": [
+              1,
+              1
+            ],
+            "action": 4
+          }
+        },
+        "actions": [
+          {
+            "id": "first-city",
+            "kind": "snapshot"
+          },
+          {
+            "id": "year-2102",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2103",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2104",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2105",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2106",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2107",
+            "kind": "hold-human-and-end-turn"
+          }
+        ]
+      }
+    }
+  ]
+}

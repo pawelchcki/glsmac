@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-hive-first-contact-accept-map-exchange",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "live-first-contact-through-completed-technology-exchange",
+          "profile": "first-contact-map-exchange-v1",
+          "reference_case": "gaian-first-hive-call-accepts-technology-exchange",
+          "reply": "accept"
+        },
+        "actions": [
+          {"id": "map-offer", "kind": "replay-first-contact-to-map-offer"},
+          {"id": "accept-choice", "kind": "select-map-exchange", "args": {"key": "Down", "selection": 1}},
+          {"id": "confirmed", "kind": "confirm-map-reply", "args": {"key": "Return"}}
+        ],
+        "checkpoints": [
+          {"id": "map-offer", "after_action": "map-offer"},
+          {"id": "accept-choice", "after_action": "accept-choice"},
+          {"id": "confirmed", "after_action": "confirmed"}
+        ]
+      }
+    },
+    {
+      "id": "gaian-hive-first-contact-decline-map-exchange",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "live-first-contact-through-completed-technology-exchange",
+          "profile": "first-contact-map-exchange-v1",
+          "reference_case": "gaian-first-hive-call-accepts-technology-exchange",
+          "reply": "decline"
+        },
+        "actions": [
+          {"id": "map-offer", "kind": "replay-first-contact-to-map-offer"},
+          {"id": "confirmed", "kind": "confirm-map-reply", "args": {"key": "Return"}}
+        ],
+        "checkpoints": [
+          {"id": "map-offer", "after_action": "map-offer"},
+          {"id": "confirmed", "after_action": "confirmed"}
+        ]
+      }
+    }
+  ]
+}

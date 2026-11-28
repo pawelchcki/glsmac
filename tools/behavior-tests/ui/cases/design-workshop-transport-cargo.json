@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "Original coastal Transport boarding, shallow-water travel, and disembarkation",
+  "cases": [
+    {
+      "id": "workshop-coastal-transport-scout-cargo-roundtrip",
+      "algorithm": "ui.workshop_transport_cargo.v1",
+      "input": {
+        "production_case": "workshop-coastal-transport-production-east-launch",
+        "start_checkpoint": "complete-production",
+        "actions": [
+          "pick-scout",
+          "open-board-menu",
+          "open-board-action",
+          "board-scout",
+          "launch-loaded",
+          "open-unload-menu",
+          "open-unload-action",
+          "activate-unload",
+          "disembark"
+        ]
+      }
+    }
+  ]
+}

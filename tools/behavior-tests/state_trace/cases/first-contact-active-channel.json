@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-first-hive-call-accepts-technology-exchange",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "natural-startup-with-hidden-rival-placement",
+          "profile": "first-contact-active-channel-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "human_origin": [19, 67],
+          "human_step": [19, 69],
+          "rival_origin": [1, 3],
+          "hidden_rival_tile": [19, 71]
+        },
+        "actions": [
+          {"id": "natural-start", "kind": "snapshot", "args": {"view": "map"}},
+          {"id": "hidden-hive-scout", "kind": "stage-foreign-placement", "args": {"view": "map"}},
+          {"id": "incoming-contact", "kind": "move-human-scout", "args": {"view": "incoming", "key": "KP_Down", "selection": 0}},
+          {"id": "hive-greeting", "kind": "accept-channel", "args": {"view": "greeting", "key": "Return"}},
+          {"id": "technology-offer", "kind": "advance-greeting", "args": {"view": "tech-barter", "key": "Escape", "selection": 0}},
+          {"id": "select-technology-exchange", "kind": "move-choice-focus", "args": {"view": "tech-barter", "key": "Down", "selection": 1}},
+          {"id": "acquired-doctrine-loyalty", "kind": "confirm-exchange", "args": {"view": "acquisition", "key": "Return"}},
+          {"id": "map-exchange-offer", "kind": "acknowledge-acquisition", "args": {"view": "map-offer", "key": "Return", "selection": 0}}
+        ],
+        "checkpoints": [
+          {"id": "natural-start", "after_action": "natural-start"},
+          {"id": "hidden-hive-scout", "after_action": "hidden-hive-scout"},
+          {"id": "incoming-contact", "after_action": "incoming-contact"},
+          {"id": "hive-greeting", "after_action": "hive-greeting"},
+          {"id": "technology-offer", "after_action": "technology-offer"},
+          {"id": "select-technology-exchange", "after_action": "select-technology-exchange"},
+          {"id": "acquired-doctrine-loyalty", "after_action": "acquired-doctrine-loyalty"},
+          {"id": "map-exchange-offer", "after_action": "map-exchange-offer"}
+        ]
+      }
+    }
+  ]
+}

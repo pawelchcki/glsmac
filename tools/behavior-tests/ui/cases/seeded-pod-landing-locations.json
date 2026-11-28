@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "Original seeded pod landing viewport locations",
+  "cases": [
+    {
+      "id": "seeded-gaian-pod-filmstrip-positions",
+      "algorithm": "ui.seeded_pod_landing_locations.v1",
+      "input": {
+        "fixture": "natural seeded Gaian/Citizen flat-arid 40x80 startup",
+        "reference_rng_seed": 1,
+        "frame_samples": [1, 7, 15, 21, 27],
+        "viewport": [1024, 768],
+        "land": "confirm original Planetfall by Return and wait for first-base-name prompt"
+      }
+    }
+  ]
+}
