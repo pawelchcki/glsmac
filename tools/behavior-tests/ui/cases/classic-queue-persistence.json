@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "name": "Original Classic queue template in a game save and across restart",
+  "cases": [
+    {
+      "id": "classic-gaian-queue-template-saved-game-persistence",
+      "algorithm": "ui.classic_queue_persistence.v1",
+      "input": {
+        "executable": "terran.exe",
+        "opening_prefix": "classic-gaian-advanced-governor-multiple-priorities",
+        "save_names": ["TRCQT.SAV", "TRCQZ.SAV"],
+        "steps": [
+          {"id": "city-tour", "view": "city-tour", "actions": ["Enter"]},
+          {"id": "default-city", "view": "city", "actions": [[472, 735]], "active": true, "project": "FORMERS"},
+          {"id": "stock-map", "view": "map", "actions": [[650, 523]]},
+          {"id": "pre-save-picker", "view": "save", "actions": ["ctrl+s"], "files": [], "file_focus": 0, "name": "DEIRDRE OF THE GAIANS, 2101.SAV", "entry_selected": true},
+          {"id": "pre-save-draft", "view": "save", "actions": [{"type": "TRCQT.SAV"}], "files": [], "file_focus": 0, "name": "TRCQT.SAV", "entry_selected": false},
+          {"id": "pre-save-created", "view": "map", "actions": [[436, 512]], "creates": "TRCQT.SAV"},
+          {"id": "source-city", "view": "queue-city", "actions": ["Enter"], "city": 0, "project": "FORMERS", "waiting": [], "focus": null, "active": true},
+          {"id": "source-queue-open", "view": "queue-picker", "actions": [[188, 584]], "city": 0, "project": "FORMERS", "waiting": [], "focus": 1, "card": 1},
+          {"id": "source-scout-focus", "view": "queue-picker", "actions": [[241, 120]], "city": 0, "project": "FORMERS", "waiting": [], "focus": 1, "card": 0},
+          {"id": "source-scout-inserted", "view": "queue-picker", "actions": [[562, 516]], "city": 0, "project": "FORMERS", "waiting": ["SCOUT PATROL"], "focus": 2, "card": 0},
+          {"id": "source-pod-focus", "view": "queue-picker", "actions": [[376, 120]], "city": 0, "project": "FORMERS", "waiting": ["SCOUT PATROL"], "focus": 2, "card": 1},
+          {"id": "source-two-orders", "view": "queue-picker", "actions": [[562, 516]], "city": 0, "project": "FORMERS", "waiting": ["SCOUT PATROL", "COLONY POD"], "focus": 3, "card": 1},
+          {"id": "source-queue-accepted", "view": "queue-city", "actions": [[356, 516]], "city": 0, "project": "FORMERS", "waiting": ["SCOUT PATROL", "COLONY POD"], "focus": null, "active": false},
+          {"id": "source-occupied-menu", "view": "queue-context", "actions": ["queue-context"], "city": 0, "project": "FORMERS", "waiting": ["SCOUT PATROL", "COLONY POD"], "focus": 1, "occupied": true},
+          {"id": "source-save-slots", "view": "slots", "actions": [[292, 678]], "city": 0, "project": "FORMERS", "waiting": ["SCOUT PATROL", "COLONY POD"], "focus": 1, "named": false},
+          {"id": "source-template-name", "view": "name", "actions": [[229, 617]], "city": 0, "project": "FORMERS", "waiting": ["SCOUT PATROL", "COLONY POD"], "focus": 1, "typed": false},
+          {"id": "source-template-draft", "view": "name", "actions": [{"type": "Twin Queue"}], "city": 0, "project": "FORMERS", "waiting": ["SCOUT PATROL", "COLONY POD"], "focus": 1, "typed": true},
+          {"id": "source-overwrite-default", "view": "overwrite", "actions": [[344, 420]], "city": 0, "project": "FORMERS", "waiting": ["SCOUT PATROL", "COLONY POD"], "focus": 1, "affirmative": false},
+          {"id": "source-overwrite-yes", "view": "overwrite", "actions": [[230, 409]], "city": 0, "project": "FORMERS", "waiting": ["SCOUT PATROL", "COLONY POD"], "focus": 1, "affirmative": true},
+          {"id": "source-template-saved", "view": "queue-city", "actions": [[510, 439]], "city": 0, "project": "FORMERS", "waiting": ["SCOUT PATROL", "COLONY POD"], "focus": 1, "active": false},
+          {"id": "clear-source-menu", "view": "queue-context", "actions": ["queue-context"], "city": 0, "project": "FORMERS", "waiting": ["SCOUT PATROL", "COLONY POD"], "focus": 1, "occupied": true},
+          {"id": "clear-default", "view": "clear-queue", "actions": [[250, 657]], "waiting": ["SCOUT PATROL", "COLONY POD"], "affirmative": false},
+          {"id": "clear-yes", "view": "clear-queue", "actions": [[230, 409]], "waiting": ["SCOUT PATROL", "COLONY POD"], "affirmative": true},
+          {"id": "source-cleared", "view": "queue-city", "actions": [[510, 439]], "city": 0, "project": "FORMERS", "waiting": [], "focus": 1, "active": false},
+          {"id": "post-save-picker", "view": "save", "actions": [[650, 523], "ctrl+s", [415, 238]], "files": ["TRCQT.SAV"], "file_focus": 2, "name": "TRCQT.SAV", "entry_selected": true},
+          {"id": "post-save-draft", "view": "save", "actions": [{"type": "TRCQZ.SAV"}], "files": ["TRCQT.SAV"], "file_focus": 2, "name": "TRCQZ.SAV", "entry_selected": false},
+          {"id": "post-save-created", "view": "map", "actions": [[436, 512]], "creates": "TRCQZ.SAV"},
+          {"id": "same-process-load-picker", "view": "load", "actions": ["ctrl+l"], "files": ["TRCQT.SAV", "TRCQZ.SAV"], "file_focus": 3, "name": "TRCQZ.SAV", "entry_selected": true},
+          {"id": "pre-save-selected", "view": "load", "actions": [[415, 238]], "files": ["TRCQT.SAV", "TRCQZ.SAV"], "file_focus": 2, "name": "TRCQT.SAV", "entry_selected": true},
+          {"id": "pre-save-summary", "view": "summary", "actions": [[436, 512]]},
+          {"id": "pre-save-loaded", "view": "map", "actions": [[356, 470]]},
+          {"id": "pre-save-city", "view": "queue-city", "actions": ["Enter"], "city": 0, "project": "FORMERS", "waiting": [], "focus": null, "active": true},
+          {"id": "pre-save-context", "view": "queue-context", "actions": ["queue-context"], "city": 0, "project": "FORMERS", "waiting": [], "focus": 1, "occupied": false},
+          {"id": "pre-save-template-slots", "view": "slots", "actions": [[292, 678]], "city": 0, "project": "FORMERS", "waiting": [], "focus": 1, "named": false},
+          {"id": "quit-default", "view": "quit", "actions": ["Escape", [650, 523], "ctrl+q"], "affirmative": false},
+          {"id": "quit-yes", "view": "quit", "actions": [[230, 452]], "affirmative": true},
+          {"id": "fresh-original-main", "view": "main", "actions": [[510, 482]], "restart": true},
+          {"id": "fresh-original-load-picker", "view": "load", "actions": [[835, 513]], "files": ["TRCQT.SAV", "TRCQZ.SAV"], "file_focus": 2, "name": "TRCQT.SAV", "entry_selected": true, "offset": [9, 9]},
+          {"id": "post-save-selected", "view": "load", "actions": [[416, 269]], "files": ["TRCQT.SAV", "TRCQZ.SAV"], "file_focus": 3, "name": "TRCQZ.SAV", "entry_selected": true, "offset": [9, 9]},
+          {"id": "post-save-summary", "view": "summary", "actions": [[445, 521]], "restarted": true},
+          {"id": "post-save-loaded", "view": "map", "actions": [[356, 479]]},
+          {"id": "post-save-city", "view": "queue-city", "actions": ["Enter"], "city": 0, "project": "FORMERS", "waiting": [], "focus": null, "active": false},
+          {"id": "post-save-context", "view": "queue-context", "actions": ["queue-context"], "city": 0, "project": "FORMERS", "waiting": [], "focus": 1, "occupied": false},
+          {"id": "post-save-template-slots", "view": "slots", "actions": [[292, 678]], "city": 0, "project": "FORMERS", "waiting": [], "focus": 1, "named": true},
+          {"id": "post-save-template-applied", "view": "queue-city", "actions": [[229, 617]], "city": 0, "project": "FORMERS", "waiting": ["SCOUT PATROL", "COLONY POD"], "focus": 1, "active": false}
+        ]
+      }
+    }
+  ]
+}
