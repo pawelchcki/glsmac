@@ -2558,6 +2558,15 @@ aircraft controls and retains the seven original faction states.
 [Original Carrier Deck contract](state_trace/design-workshop-carrier-deck.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-carrier-deck.json)
 
+The original Salvage Unity Fusion Core ballot adds seven
+checkpoints. The original passes 6–0 with Morgan abstaining.
+The seven treasuries first retain their opening balances on the
+result screen. Acknowledging the real OK gives each faction 500
+credits in the same Mission Year. The trace measures the ballot,
+award acknowledgment and native world before and after.
+[Original Salvage Unity Fusion Core contract](ui/planetary-salvage-vote.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-planetary-salvage-vote.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
