@@ -45,6 +45,7 @@ MEASURED_FIELDS = {
     'breakthrough': {'illustration'},
     'commlink': {'council'},
     'commlink_paint': {'council'},
+    'contact_ui': {'council'},
     'content': {'green_marker'},
     'defense_pods': {'lines'},
     'description': {'lines'},
@@ -58,7 +59,7 @@ MEASURED_FIELDS = {
         'governor-discover', 'governor-explore', 'governor-next', 'governor-previous', 'icon_delta',
         'menu_control', 'ok', 'picker/cancel', 'picker/help', 'picker/ok', 'picker/workshop',
         'production-pane', 'production_grid', 'psych-tab', 'rename', 'resource-tab', 'support-tab',
-        'title_bar',
+        'second_row', 'title_bar', 'vote',
     },
     'production': {'grid', 'illustration'},
     'rover': {'turn_complete'},
@@ -77,7 +78,7 @@ TILE_FIELDS = {
 }
 ACTOR_GROUPS = {'bases': 'base', 'units': 'unit'}
 TILE_TABLES = {'tiles', 'changed_tiles_before', 'changed_tiles_after'}
-TILE_POINT_LISTS = {('events', 'tiles'), ('terrain', 'fungus_tiles'),
+TILE_POINT_LISTS = {('events', 'tiles'), ('initial_tile_census', 'mineral_sites_xy'), ('terrain', 'fungus_tiles'),
                    ('terrain', 'land_to_water'), ('terrain', 'water_to_land')}
 ELEMENT_FLAGS = ('local_visible', 'subtree_visible', 'visible', 'selected', 'highlighted', 'checked', 'focused')
 # These older record fields have a verified source space outside their JSON node.
@@ -137,7 +138,8 @@ def point_space(key, parent_key, node, value):
         return None if key == 'native_encounter_xy' and value == [-1, -1] else MAP_TILE
     if ((parent_key, key) == ('tile', 'coordinates')
             or (parent_key == 'battle_plans' and key in ('hive_scout_position', 'university_scout_position'))
-            or (parent_key == 'pact_withdrawal' and key in ('position_before', 'position_after'))):
+            or (parent_key == 'pact_withdrawal' and key in ('position_before', 'position_after'))
+            or (parent_key == 'cargo_post_sea_fall_trace' and key in ('scout_start', 'scout_end'))):
         return MAP_TILE
     if key == 'position' and type(node.get('owner_slot')) is int and type(node.get('slot')) is int:
         return MAP_TILE
