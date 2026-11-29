@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "name": "Original Empath Song infantry initiating psi combat against a Hive Mind Worm",
+  "cases": [
+    {
+      "id": "workshop-empath-psi-scout-control",
+      "algorithm": "reference.workshop_empath_psi.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "map": "40x80 flat arid",
+          "reference_rng_seed": 1,
+          "seed_before_encounter": 1,
+          "gaian_added_technology": "CentEmp",
+          "source_bonus": {"faction": "HIVE", "starting_unit_id": 8},
+          "attacker_tile": [19, 67],
+          "defender_tile": [20, 68],
+          "defender_damage": 0,
+          "added_relationship_flags": 24
+        },
+        "workshop_controls": ["u", [727, 309], "Down", "Return", [295, 500], [725, 524]],
+        "attack_key": "KP_Next",
+        "attacker_prototype": 2
+      }
+    },
+    {
+      "id": "workshop-empath-psi-empath-attacker",
+      "algorithm": "reference.workshop_empath_psi.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "map": "40x80 flat arid",
+          "reference_rng_seed": 1,
+          "seed_before_encounter": 1,
+          "gaian_added_technology": "CentEmp",
+          "source_bonus": {"faction": "HIVE", "starting_unit_id": 8},
+          "attacker_tile": [19, 67],
+          "defender_tile": [20, 68],
+          "defender_damage": 0,
+          "added_relationship_flags": 24
+        },
+        "workshop_controls": ["u", [727, 309], "Down", "Return", [295, 500], [725, 524]],
+        "attack_key": "KP_Next",
+        "attacker_prototype": 64
+      }
+    }
+  ]
+}
