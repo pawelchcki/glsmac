@@ -2939,6 +2939,18 @@ edges keep their measured one- and five-pixel differences.
 [Classic 800×600 Workshop contract](ui/classic-workshop-viewport.md) ·
 [Original observations](ui/observations/smac-gog-classic-workshop-viewport.json)
 
+The original Classic Play-by-Email handoff adds 18 checkpoints across
+two separate private Classic installations. The Hive sends a protected
+Spartan turn through the Save and Exit selector. The recipient uses the
+original Hotseat/Play-by-Email Load Multiplayer Game route and restores
+all 21 cities and 64 units before opening the turn. Opening shows MY2251
+and 486 credits. Three Spartan unit counters and one unit order change
+during activation, and all actor tiles stay fixed. The original home
+readback matches the painted Assassin's Redoubt label for the selected
+Speeder. The file transfer is local and its source bytes stay unchanged.
+[Classic Play-by-Email contract](ui/classic-pbem-transfer.md) ·
+[Original observations](ui/observations/smac-gog-classic-pbem-transfer.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
