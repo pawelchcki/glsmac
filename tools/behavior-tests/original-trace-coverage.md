@@ -1465,10 +1465,73 @@ The paired original ecology trace records 13 all-player checkpoints and
 high-damage input to the original MY2102 ecology step grows fungus on one
 of 1,600 cells at `(20,62)`. The zero-damage control grows none. The original
 Book of Planet cover and story, Operations Director warning, map banner and
-Xenofungus tile label have measured locations. Natural damage calculation,
-wildlife spawning and audio remain open.
+Xenofungus tile label have measured locations. Natural damage calculation
+and audio remain open.
 [Original ecology bloom contract](state_trace/ecology-bloom-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ecology-bloom.json)
+
+Two original outbreak cases record 18 all-player checkpoints and 24 native
+events. Both produce fungus at the same tile under the shared high-damage
+input. The declared clean-minerals setting 5 yields no wildlife, while 6
+creates a neutral Fungal Tower and then Mind Worms at `(20,62)`. The trace
+measures the shared warning, both interlude paths and final Xenofungus label.
+Neutral sprites, later movement and general thresholds remain open.
+[Original ecology outbreak contract](state_trace/ecology-outbreak-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ecology-outbreak.json)
+
+The classic Scenario Editor movie selector records 19 checkpoints and all
+33 original titles across four scrolled views. It measures row and focus
+locations, scroll controls, OK and Cancel. Cancel returns to the editor map
+and reopening restores the initial highlight. Two installed movie selections
+reached a Wine error window. Video playback, frames, skip and audio remain open.
+[Classic movie selector contract](ui/classic-movie-selector.md) ·
+[Original observations](ui/observations/smac-gog-classic-movie-selector.json)
+
+The original Workshop research trace records 47 checkpoints with both
+unit-design automation settings enabled. Applied Physics makes Laser
+available and changes the uncommitted draft. The roster gains no design
+until Doctrine: Mobility completes. Recon Rover and Scout Rover then appear
+in the original roster and production picker, and Unity Mining Laser is
+marked obsolete. Declining the proposal keeps both rovers available while
+the city's Formers project and empty waiting queue persist.
+[Original research and Auto Design contract](ui/design-workshop-research-auto-design.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-research-auto-design.json)
+
+The paired Auto Design off route adds 42 checkpoints. The committed setting
+survives reopening and Auto-prune stays enabled. Both research completions
+and component availability agree with the enabled route. After Doctrine:
+Mobility, the original goes directly to the research chooser. Neither rover
+appears, and Unity Mining Laser retains its original status. Cancel discards
+the uncommitted Laser Squad draft and preserves Formers and the waiting queue.
+[Original Auto Design off contract](ui/design-workshop-research-auto-design-off.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-research-auto-design-off.json)
+
+The classic faction diplomacy editor records 36 checkpoints. It measures
+all seven actor choices, each observed partner row, 13 relationship boxes
+and the Commlink. Setting Commlink and Treaty for the Gaians toward the
+Hive also marks the reverse view and shows Treaty beside Yang. Clear from
+the Hive view removes both marks and the status. The University remains
+separate throughout the measured edit.
+[Classic faction diplomacy contract](ui/classic-scenario-diplomacy.md) ·
+[Original observations](ui/observations/smac-gog-classic-scenario-diplomacy.json)
+
+The original Workshop Exit trace records 21 checkpoints from matching
+Laser Squad drafts. Cancel leaves the roster and city options unchanged.
+Done commits the unprototyped design in slot 64 and adds a three-turn
+production offer. Opening and canceling that offer preserves Colony Pod,
+13 stored minerals and the empty queue. The committed card is visible again
+when Workshop reopens.
+[Original Workshop Done and Cancel contract](ui/design-workshop-done-cancel.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-done-cancel.json)
+
+The classic editor rockiness route records 37 checkpoints and two actual
+original exports of a loaded flat map. Place at Cursor changes the picked
+tile to Rolling & Arid and its exported rockiness field is the sole changed
+one of 3,200. The measured Undo and Redo actions leave that tile's readback
+at Rolling. Remove at Cursor restores Flat & Arid and the sampled fields
+of all tiles. Both reads use the same tile and displayed elevation per run.
+[Classic rockiness contract](ui/classic-map-rockiness.md) ·
+[Original observations](ui/observations/smac-gog-classic-map-rockiness.json)
 
 ## Other gameplay and presentation domains
 

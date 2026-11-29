@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "name": "Classic original Scenario Editor movie selector and cancel",
+  "cases": [
+    {
+      "id": "classic-scenario-movies-all-visible-rows-and-cancel",
+      "algorithm": "ui.classic_movie_selector.v1",
+      "input": {
+        "executable": "terran.exe",
+        "landing_prefix": "classic-gaian-planetfall-first-base-and-tour-close",
+        "steps": [
+          {"id": "menu", "view": "root", "click": [25, 538]},
+          {"id": "scenario-disabled", "view": "scenario", "click": [25, 466]},
+          {"id": "editor-warning", "view": "warning", "choice": 0, "click": [233, 11]},
+          {"id": "enable-focused", "view": "warning", "choice": 1, "click": [229, 373]},
+          {"id": "editor-enabled", "view": "root", "active": true, "click": [510, 402]},
+          {"id": "scenario-enabled", "view": "scenario", "active": true, "click": [25, 466]},
+          {"id": "movie-picker", "view": "picker", "page": 0, "focus": "CLINICAL IMMORTALITY", "click": [290, 351]},
+          {"id": "ascent-focused", "view": "picker", "page": 0, "focus": "THE ASCENT TO TRANSCENDENCE", "click": [318, 274]},
+          {"id": "next-page", "view": "picker", "page": 1, "click": [878, 399]},
+          {"id": "late-page", "view": "picker", "page": 2, "click": [878, 433]},
+          {"id": "list-end", "view": "picker", "page": 3, "click": [878, 440]},
+          {"id": "last-focused", "view": "picker", "page": 3, "focus": "THE XENOEMPATHY DOME", "click": [310, 254]},
+          {"id": "picker-canceled", "view": "root", "active": true, "click": [675, 498]},
+          {"id": "editor-map", "view": "editor-map", "active": true, "click": [25, 538]},
+          {"id": "return-menu", "view": "root", "active": true, "click": [25, 538]},
+          {"id": "return-scenario", "view": "scenario", "active": true, "click": [25, 466]},
+          {"id": "picker-reopened", "view": "picker", "page": 0, "focus": "CLINICAL IMMORTALITY", "click": [290, 351]},
+          {"id": "reopened-picker-canceled", "view": "root", "active": true, "click": [675, 498]},
+          {"id": "editor-map-restored", "view": "editor-map", "active": true, "click": [25, 538]}
+        ]
+      }
+    }
+  ]
+}

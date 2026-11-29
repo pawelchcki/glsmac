@@ -1,0 +1,458 @@
+{
+  "version": 1,
+  "name": "Classic original single-tile map rockiness edit",
+  "cases": [
+    {
+      "id": "classic-editor-place-and-remove-single-tile-rockiness",
+      "algorithm": "ui.classic_map_rockiness.v1",
+      "input": {
+        "landing_prefix": "classic-gaian-planetfall-first-base-and-tour-close",
+        "viewport": [
+          1024,
+          768
+        ],
+        "actions": [
+          {
+            "id": "menu",
+            "control": "menu",
+            "click": [
+              60,
+              539
+            ],
+            "observe": {
+              "view": "root"
+            }
+          },
+          {
+            "id": "scenario",
+            "control": "header:SCENARIO",
+            "click": [
+              25,
+              466
+            ],
+            "observe": {
+              "view": "scenario",
+              "active": false
+            }
+          },
+          {
+            "id": "warning",
+            "control": "command:ACTIVATE SCENARIO EDITOR",
+            "click": [
+              233,
+              11
+            ],
+            "observe": {
+              "view": "warning",
+              "choice": 0
+            }
+          },
+          {
+            "id": "yes",
+            "control": "choice:yes",
+            "click": [
+              229,
+              373
+            ],
+            "observe": {
+              "view": "warning",
+              "choice": 1
+            }
+          },
+          {
+            "id": "enable",
+            "control": "button:ok",
+            "click": [
+              510,
+              402
+            ],
+            "observe": {
+              "view": "editor-with-unit"
+            }
+          },
+          {
+            "id": "load-menu",
+            "control": "header:EDIT MAP",
+            "click": [
+              25,
+              484
+            ],
+            "observe": {
+              "view": "edit-map",
+              "active": true
+            }
+          },
+          {
+            "id": "load-list",
+            "control": "command:LOAD MAP",
+            "click": [
+              230,
+              31
+            ],
+            "observe": {
+              "view": "load-list"
+            }
+          },
+          {
+            "id": "load-selected",
+            "control": "load-source",
+            "click": [
+              408,
+              259
+            ],
+            "observe": {
+              "view": "load-selected"
+            }
+          },
+          {
+            "id": "load-ok",
+            "control": "button:ok",
+            "click": [
+              436,
+              512
+            ],
+            "observe": {
+              "view": "editor-empty"
+            }
+          },
+          {
+            "id": "tools-menu",
+            "control": "header:EDIT MAP",
+            "click": [
+              25,
+              484
+            ],
+            "observe": {
+              "view": "edit-map",
+              "active": true
+            }
+          },
+          {
+            "id": "rocky-tool",
+            "control": "command:PLACE ROCKY SQUARES",
+            "click": [
+              230,
+              91
+            ],
+            "observe": {
+              "view": "rockiness"
+            }
+          },
+          {
+            "id": "target",
+            "control": "map-tile",
+            "click": [
+              527,
+              296
+            ],
+            "observe": {
+              "view": "tile",
+              "conditions": "FLAT & ARID"
+            }
+          },
+          {
+            "id": "root2",
+            "control": "menu",
+            "click": [
+              60,
+              539
+            ],
+            "observe": {
+              "view": "root"
+            }
+          },
+          {
+            "id": "edit-at-target",
+            "control": "header:EDIT MAP",
+            "click": [
+              25,
+              484
+            ],
+            "observe": {
+              "view": "edit-map",
+              "active": true
+            }
+          },
+          {
+            "id": "place-at-cursor",
+            "control": "command:PLACE AT CURSOR",
+            "click": [
+              230,
+              311
+            ],
+            "observe": {
+              "view": "rockiness"
+            }
+          },
+          {
+            "id": "after-place",
+            "control": "map-tile",
+            "click": [
+              527,
+              296
+            ],
+            "observe": {
+              "view": "tile",
+              "conditions": "ROLLING & ARID"
+            }
+          },
+          {
+            "id": "root3",
+            "control": "menu",
+            "click": [
+              60,
+              539
+            ],
+            "observe": {
+              "view": "root"
+            }
+          },
+          {
+            "id": "undo-menu",
+            "control": "header:SCENARIO",
+            "click": [
+              25,
+              466
+            ],
+            "observe": {
+              "view": "scenario",
+              "active": true
+            }
+          },
+          {
+            "id": "undo",
+            "control": "command:UNDO",
+            "click": [
+              233,
+              612
+            ],
+            "observe": {
+              "view": "rockiness"
+            }
+          },
+          {
+            "id": "after-undo",
+            "control": "map-tile",
+            "click": [
+              527,
+              296
+            ],
+            "observe": {
+              "view": "tile",
+              "conditions": "ROLLING & ARID"
+            }
+          },
+          {
+            "id": "root4",
+            "control": "menu",
+            "click": [
+              60,
+              539
+            ],
+            "observe": {
+              "view": "root"
+            }
+          },
+          {
+            "id": "redo-menu",
+            "control": "header:SCENARIO",
+            "click": [
+              25,
+              466
+            ],
+            "observe": {
+              "view": "scenario",
+              "active": true
+            }
+          },
+          {
+            "id": "redo",
+            "control": "command:REDO",
+            "click": [
+              233,
+              632
+            ],
+            "observe": {
+              "view": "rockiness"
+            }
+          },
+          {
+            "id": "after-redo",
+            "control": "map-tile",
+            "click": [
+              527,
+              296
+            ],
+            "observe": {
+              "view": "tile",
+              "conditions": "ROLLING & ARID"
+            }
+          },
+          {
+            "id": "root5",
+            "control": "menu",
+            "click": [
+              60,
+              539
+            ],
+            "observe": {
+              "view": "root"
+            }
+          },
+          {
+            "id": "save-menu",
+            "control": "header:EDIT MAP",
+            "click": [
+              25,
+              484
+            ],
+            "observe": {
+              "view": "edit-map",
+              "active": true
+            }
+          },
+          {
+            "id": "save-rolling-picker",
+            "control": "command:SAVE MAP",
+            "click": [
+              227,
+              11
+            ],
+            "observe": {
+              "view": "save",
+              "name": "UNTITLED.MP",
+              "selected": true,
+              "files": [
+                "TRCLOC.MP"
+              ]
+            }
+          },
+          {
+            "id": "save-rolling-typed",
+            "type": "TRCLOC2.MP",
+            "observe": {
+              "view": "save",
+              "name": "TRCLOC2.MP",
+              "selected": false,
+              "files": [
+                "TRCLOC.MP"
+              ]
+            }
+          },
+          {
+            "id": "save-rolling-ok",
+            "control": "button:save",
+            "click": [
+              378,
+              218
+            ],
+            "observe": {
+              "view": "root"
+            },
+            "export": "TRCLOC2.MP"
+          },
+          {
+            "id": "remove-menu",
+            "control": "header:EDIT MAP",
+            "click": [
+              25,
+              484
+            ],
+            "observe": {
+              "view": "edit-map",
+              "active": true
+            }
+          },
+          {
+            "id": "remove-at-cursor",
+            "control": "command:REMOVE AT CURSOR",
+            "click": [
+              230,
+              331
+            ],
+            "observe": {
+              "view": "rockiness"
+            }
+          },
+          {
+            "id": "after-remove",
+            "control": "map-tile",
+            "click": [
+              527,
+              296
+            ],
+            "observe": {
+              "view": "tile",
+              "conditions": "FLAT & ARID"
+            }
+          },
+          {
+            "id": "remove-root",
+            "control": "menu",
+            "click": [
+              60,
+              539
+            ],
+            "observe": {
+              "view": "root"
+            }
+          },
+          {
+            "id": "remove-save-menu",
+            "control": "header:EDIT MAP",
+            "click": [
+              25,
+              484
+            ],
+            "observe": {
+              "view": "edit-map",
+              "active": true
+            }
+          },
+          {
+            "id": "save-flat-picker",
+            "control": "command:SAVE MAP",
+            "click": [
+              227,
+              11
+            ],
+            "observe": {
+              "view": "save",
+              "name": "TRCLOC2",
+              "selected": true,
+              "files": [
+                "TRCLOC.MP",
+                "TRCLOC2.MP"
+              ]
+            }
+          },
+          {
+            "id": "save-flat-typed",
+            "type": "TRCLOC3.MP",
+            "observe": {
+              "view": "save",
+              "name": "TRCLOC3.MP",
+              "selected": false,
+              "files": [
+                "TRCLOC.MP",
+                "TRCLOC2.MP"
+              ]
+            }
+          },
+          {
+            "id": "save-flat-ok",
+            "control": "button:save",
+            "click": [
+              378,
+              218
+            ],
+            "observe": {
+              "view": "root"
+            },
+            "export": "TRCLOC3.MP"
+          }
+        ]
+      }
+    }
+  ]
+}
