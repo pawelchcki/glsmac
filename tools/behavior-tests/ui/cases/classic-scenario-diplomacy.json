@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "name": "Classic original Scenario Editor paired diplomacy and Commlink readback",
+  "cases": [
+    {
+      "id": "classic-scenario-editor-gaian-hive-treaty-and-clear",
+      "algorithm": "ui.classic_scenario_diplomacy.v1",
+      "input": {
+        "executable": "terran.exe",
+        "landing_prefix": "classic-gaian-planetfall-first-base-and-tour-close",
+        "steps": [
+          {"id": "menu", "view": "root", "click": [25, 538]},
+          {"id": "scenario-disabled", "view": "scenario", "click": [25, 466]},
+          {"id": "editor-warning", "view": "warning", "choice": 0, "click": [233, 11]},
+          {"id": "enable-focused", "view": "warning", "choice": 1, "click": [229, 373]},
+          {"id": "editor-enabled", "view": "root", "active": true, "click": [510, 402]},
+          {"id": "commlink-before", "view": "commlink", "click": [950, 539]},
+          {"id": "commlink-closed", "view": "root", "active": true, "click": [950, 539]},
+          {"id": "scenario-enabled", "view": "scenario", "active": true, "click": [25, 466]},
+          {"id": "actor-open", "view": "chooser", "actor": "GAIANS", "click": [290, 431]},
+          {"id": "actor-hive-focused", "view": "chooser", "actor": "HIVE", "click": [241, 336]},
+          {"id": "actor-canceled", "view": "root", "active": true, "click": [664, 484]},
+          {"id": "commlink-after-cancel", "view": "commlink", "click": [950, 539]},
+          {"id": "cancel-commlink-closed", "view": "root", "active": true, "click": [950, 539]},
+          {"id": "scenario-for-edit", "view": "scenario", "active": true, "click": [25, 466]},
+          {"id": "actor-reopened", "view": "chooser", "actor": "GAIANS", "click": [290, 431]},
+          {"id": "gaian-editor", "view": "diplomacy", "actor": "GAIANS", "partner": "HIVE", "checked": [], "click": [360, 484]},
+          {"id": "commlink-checked", "view": "diplomacy", "actor": "GAIANS", "partner": "HIVE", "checked": ["COMMLINK"], "click": [525, 228]},
+          {"id": "university-readback", "view": "diplomacy", "actor": "GAIANS", "partner": "UNIVERSITY", "checked": [], "click": [176, 242]},
+          {"id": "hive-restored", "view": "diplomacy", "actor": "GAIANS", "partner": "HIVE", "checked": ["COMMLINK"], "click": [166, 227]},
+          {"id": "treaty-checked", "view": "diplomacy", "actor": "GAIANS", "partner": "HIVE", "checked": ["COMMLINK", "TREATY"], "click": [525, 300]},
+          {"id": "treaty-ok", "view": "root", "active": true, "click": [797, 570]},
+          {"id": "treaty-commlink", "view": "commlink", "treaty": true, "click": [950, 539]},
+          {"id": "treaty-commlink-closed", "view": "root", "active": true, "click": [950, 539]},
+          {"id": "scenario-for-reverse", "view": "scenario", "active": true, "click": [25, 466]},
+          {"id": "reverse-actor-open", "view": "chooser", "actor": "GAIANS", "click": [290, 431]},
+          {"id": "reverse-hive-focused", "view": "chooser", "actor": "HIVE", "click": [241, 336]},
+          {"id": "hive-editor", "view": "diplomacy", "actor": "HIVE", "partner": "GAIANS", "checked": ["COMMLINK", "TREATY"], "click": [360, 484]},
+          {"id": "hive-clear", "view": "diplomacy", "actor": "HIVE", "partner": "GAIANS", "checked": [], "click": [607, 570]},
+          {"id": "clear-ok", "view": "root", "active": true, "click": [797, 570]},
+          {"id": "cleared-commlink", "view": "commlink", "click": [950, 539]},
+          {"id": "clear-commlink-closed", "view": "root", "active": true, "click": [950, 539]},
+          {"id": "scenario-for-final-read", "view": "scenario", "active": true, "click": [25, 466]},
+          {"id": "final-actor-open", "view": "chooser", "actor": "GAIANS", "click": [290, 431]},
+          {"id": "gaian-cleared-readback", "view": "diplomacy", "actor": "GAIANS", "partner": "HIVE", "checked": [], "click": [360, 484]},
+          {"id": "final-ok", "view": "root", "active": true, "click": [797, 570]},
+          {"id": "editor-map-restored", "view": "editor-map", "click": [25, 538]}
+        ]
+      }
+    }
+  ]
+}

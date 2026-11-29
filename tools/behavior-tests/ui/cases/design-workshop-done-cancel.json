@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire Workshop Done and Cancel on an unapplied Laser Squad draft",
+  "cases": [
+    {
+      "id": "workshop-unapplied-laser-draft-done-versus-cancel",
+      "algorithm": "ui.workshop_done_cancel.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "reference_rng_seed": 1,
+          "starting_technology_override": {"from": "Ecology", "to": "Physic"}
+        },
+        "steps": [
+          {"id": "initial", "screen": "map"},
+          {"id": "open-for-cancel", "screen": "workshop", "control": "u"},
+          {"id": "weapon-for-cancel", "screen": "weapon", "control": [294, 305]},
+          {"id": "draft-before-cancel", "screen": "workshop", "control": [400, 219]},
+          {"id": "cancel-draft", "screen": "map", "control": [725, 524]},
+          {"id": "city-after-cancel", "screen": "city", "control": "Return"},
+          {"id": "production-after-cancel", "screen": "production", "control": [187, 724]},
+          {"id": "cancel-first-production", "screen": "city", "control": [666, 515]},
+          {"id": "leave-first-city", "screen": "map", "control": "Escape"},
+          {"id": "open-for-done", "screen": "workshop", "control": "u"},
+          {"id": "weapon-for-done", "screen": "weapon", "control": [294, 305]},
+          {"id": "draft-before-done", "screen": "workshop", "control": [400, 219]},
+          {"id": "done-with-draft", "screen": "map", "control": [295, 524]},
+          {"id": "city-after-done", "screen": "city", "control": "Return"},
+          {"id": "production-after-done", "screen": "production", "control": [187, 724]},
+          {"id": "focus-new-offer", "screen": "production", "control": [243, 113]},
+          {"id": "cancel-second-production", "screen": "city", "control": [666, 515]},
+          {"id": "leave-second-city", "screen": "map", "control": "Escape"},
+          {"id": "reopen-after-done", "screen": "workshop", "control": "u"},
+          {"id": "inspect-committed-design", "screen": "workshop", "control": [350, 726]},
+          {"id": "finish", "screen": "map", "control": [725, 524]}
+        ]
+      }
+    }
+  ]
+}

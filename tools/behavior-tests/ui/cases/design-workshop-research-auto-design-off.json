@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire research with Workshop Auto Design turned off",
+  "cases": [
+    {
+      "id": "workshop-applied-physics-and-mobility-auto-design-off",
+      "algorithm": "ui.workshop_research_auto_design_off.v1",
+      "input": {
+        "paired_case": "workshop-applied-physics-and-mobility-auto-design",
+        "map": "flat-arid-40x80",
+        "faction": "GAIANS",
+        "difficulty": "Citizen",
+        "seed": 1,
+        "blind_research": false,
+        "faction_research_bonus_per_base": 12,
+        "goals": ["Applied Physics", "Doctrine: Mobility", "Doctrine: Flexibility"],
+        "end_turns": 5,
+        "auto_design": false,
+        "auto_prune": true
+      }
+    }
+  ]
+}

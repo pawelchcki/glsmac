@@ -106,7 +106,11 @@ jobs:
           test_ai_base_capture_reference test_classic_scenario_values
           test_original_locations test_classic_workshop_bulk_upgrade
           test_ai_base_capture_elimination_reference test_classic_hotseat_save_resume
-          test_classic_map_file test_ecology_bloom_reference -v
+          test_classic_map_file test_ecology_bloom_reference
+          test_classic_movie_selector test_workshop_research_auto_design
+          test_workshop_research_auto_design_off test_ecology_outbreak_reference
+          test_classic_scenario_diplomacy test_workshop_done_cancel
+          test_classic_map_rockiness -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v
