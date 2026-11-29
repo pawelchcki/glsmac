@@ -1475,9 +1475,18 @@ events. Both produce fungus at the same tile under the shared high-damage
 input. The declared clean-minerals setting 5 yields no wildlife, while 6
 creates a neutral Fungal Tower and then Mind Worms at `(20,62)`. The trace
 measures the shared warning, both interlude paths and final Xenofungus label.
-Neutral sprites, later movement and general thresholds remain open.
+Neutral sprites and general thresholds remain open.
 [Original ecology outbreak contract](state_trace/ecology-outbreak-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ecology-outbreak.json)
+
+The original neutral-turn follow-up records three new settled checkpoints
+and 36 native events after the matched outbreak. The Mind Worms move through
+`(20,62)`, `(21,61)` and `(22,60)`, spending three movement thirds per turn.
+The Fungal Tower stays on the bloom tile. The trace separates native planning
+from position writes and measures the year, selection and Xenofungus HUD.
+Other destinations, combat and audio remain open.
+[Original neutral-turn contract](state_trace/ecology-neutral-turn-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ecology-neutral-turn.json)
 
 The classic Scenario Editor movie selector records 19 checkpoints and all
 33 original titles across four scrolled views. It measures row and focus
@@ -1532,6 +1541,59 @@ at Rolling. Remove at Cursor restores Flat & Arid and the sampled fields
 of all tiles. Both reads use the same tile and displayed elevation per run.
 [Classic rockiness contract](ui/classic-map-rockiness.md) ·
 [Original observations](ui/observations/smac-gog-classic-map-rockiness.json)
+
+The classic Faction Personality and Strategy route records 33 checkpoints.
+Both original choosers expose seven factions. The trace measures all 11
+Personality and 13 Strategy controls. For the Hive, Explore and Lots of
+Terraformers follow distinct Cancel, OK, reopen and restore actions.
+The repeated readback verifies same-session persistence. Save durability
+and effects on AI decisions remain open.
+[Classic faction personality and strategy contract](ui/classic-faction-personality-strategy.md) ·
+[Original observations](ui/observations/smac-gog-classic-faction-personality-strategy.json)
+
+The original affirmative Auto Design proposal adds ten checkpoints after
+the matched research and prompt. Yes opens Workshop on committed Recon
+Rover. The first Cancel presents committed Scout Rover and the second
+opens the pending research goals. Both centered previews quote 16. The
+city retains both two-turn offers and its Formers project after the route.
+[Original affirmative proposal contract](ui/design-workshop-auto-design-proposal-yes.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-auto-design-proposal-yes.json)
+
+The classic Scenario Victory route records 38 checkpoints and measures all
+13 original conditions and seven parameter fields. Separate Cancel, OK and
+restore paths verify the selected flags. The victory objective count follows
+9,999, canceled 123, committed 234 and restored 9,999. Reopening each dialog
+verifies the visible state and the original campaign stays at MY2101.
+Actual victory evaluation remains open.
+[Classic scenario victory contract](ui/classic-scenario-victory.md) ·
+[Original observations](ui/observations/smac-gog-classic-scenario-victory.json)
+
+The live original auto-designed Recon Rover build adds 17 checkpoints.
+Gaia's Landing chooses the already prototyped slot 64, then spends two
+ordinary turns with mineral stock 14, 15 and 0. The original unit is born
+at its home base `(19,67)` with two moves. Both Rover production options
+and the empty waiting queue persist. The same turn's Doctrine: Flexibility
+and three automatic naval proposals also have measured original locations.
+[Original auto-designed Recon Rover build contract](ui/design-workshop-auto-recon-production.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-auto-recon-production.json)
+
+Two original Eco Damage computation cases record eight all-player
+checkpoints and 28 native events. With the same declared worked terrain
+and mineral context, Centauri Preserve lowers the final intermediate
+pressure from 39 to 20. Both branches return and display zero Eco Damage.
+The original city readout and 21 worked-radius locations are measured.
+A positive final value, other facility effects and later accumulation remain open.
+[Original Eco Damage computation contract](state_trace/ecology-compute-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ecology-compute.json)
+
+The classic Edit Technology route records 45 checkpoints. The original
+Player chooser and scroll controls expose 23 technology rows and visible
+status. Granting Applied Physics shows the original breakthrough, adds
+Laser to the Workshop picker and changes the draft to Laser Squad.
+Revocation restores the original status, Scout Infantry draft and stock
+weapon choices. Both changes survive reopening in the same session.
+[Classic technology editor contract](ui/classic-scenario-technology.md) ·
+[Original observations](ui/observations/smac-gog-classic-scenario-technology.json)
 
 ## Other gameplay and presentation domains
 

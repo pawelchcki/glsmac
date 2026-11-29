@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-original-eco-calculation-control",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "seeded-first-city-minerals",
+          "profile": "ecology-compute-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "base_tile": [
+            19,
+            67
+          ],
+          "population": 6,
+          "farm_bits": [
+            0,
+            1,
+            5,
+            9,
+            13,
+            17
+          ],
+          "common_facilities": [
+            1,
+            6,
+            11,
+            22
+          ],
+          "centauri_preserve_installed": false
+        },
+        "actions": [
+          {
+            "id": "setup",
+            "kind": "start"
+          },
+          {
+            "id": "prepare-and-hold",
+            "kind": "stage-terrain-population-facilities-and-hold"
+          },
+          {
+            "id": "end-turn",
+            "kind": "end-turn"
+          },
+          {
+            "id": "open-city",
+            "kind": "base-operations-open-city"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "stock-city",
+            "after_action": "setup"
+          },
+          {
+            "id": "prepared",
+            "after_action": "prepare-and-hold"
+          },
+          {
+            "id": "settled-2102",
+            "after_action": "end-turn"
+          },
+          {
+            "id": "city-eco-damage",
+            "after_action": "open-city"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gaian-original-eco-calculation-centauri-preserve",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "seeded-first-city-minerals",
+          "profile": "ecology-compute-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "base_tile": [
+            19,
+            67
+          ],
+          "population": 6,
+          "farm_bits": [
+            0,
+            1,
+            5,
+            9,
+            13,
+            17
+          ],
+          "common_facilities": [
+            1,
+            6,
+            11,
+            22
+          ],
+          "centauri_preserve_installed": true
+        },
+        "actions": [
+          {
+            "id": "setup",
+            "kind": "start"
+          },
+          {
+            "id": "prepare-and-hold",
+            "kind": "stage-terrain-population-facilities-and-hold"
+          },
+          {
+            "id": "end-turn",
+            "kind": "end-turn"
+          },
+          {
+            "id": "open-city",
+            "kind": "base-operations-open-city"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "stock-city",
+            "after_action": "setup"
+          },
+          {
+            "id": "prepared",
+            "after_action": "prepare-and-hold"
+          },
+          {
+            "id": "settled-2102",
+            "after_action": "end-turn"
+          },
+          {
+            "id": "city-eco-damage",
+            "after_action": "open-city"
+          }
+        ]
+      }
+    }
+  ]
+}

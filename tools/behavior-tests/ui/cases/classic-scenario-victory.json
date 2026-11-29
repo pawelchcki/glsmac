@@ -1,0 +1,489 @@
+{
+  "version": 1,
+  "name": "Original classic Scenario Victory Conditions and Parameters",
+  "cases": [
+    {
+      "id": "classic-scenario-victory-options-and-objective-count",
+      "algorithm": "ui.classic_scenario_victory.v1",
+      "input": {
+        "landing_prefix": "classic-gaian-planetfall-first-base-and-tour-close",
+        "viewport": [
+          1024,
+          768
+        ],
+        "actions": [
+          {
+            "id": "menu",
+            "control": "menu",
+            "click": [
+              25,
+              538
+            ],
+            "observe": {
+              "view": "root"
+            }
+          },
+          {
+            "id": "scenario",
+            "control": "header:SCENARIO",
+            "click": [
+              25,
+              466
+            ],
+            "observe": {
+              "view": "scenario",
+              "active": false
+            }
+          },
+          {
+            "id": "warning",
+            "control": "command:ACTIVATE SCENARIO EDITOR",
+            "click": [
+              233,
+              11
+            ],
+            "observe": {
+              "view": "warning",
+              "choice": 0
+            }
+          },
+          {
+            "id": "yes",
+            "control": "choice:yes",
+            "click": [
+              229,
+              373
+            ],
+            "observe": {
+              "view": "warning",
+              "choice": 1
+            }
+          },
+          {
+            "id": "enable",
+            "control": "button:ok",
+            "click": [
+              510,
+              402
+            ],
+            "observe": {
+              "view": "root",
+              "brush": 0,
+              "topology": "ROUND"
+            }
+          },
+          {
+            "id": "active",
+            "control": "header:SCENARIO",
+            "click": [
+              25,
+              466
+            ],
+            "observe": {
+              "view": "scenario",
+              "active": true
+            }
+          },
+          {
+            "id": "victory",
+            "control": "command:EDIT SCENARIO VICTORY",
+            "click": [
+              240,
+              571
+            ],
+            "observe": {
+              "view": "victory",
+              "checked": []
+            }
+          },
+          {
+            "id": "draft-tech",
+            "control": "option:10",
+            "click": [
+              209,
+              417
+            ],
+            "observe": {
+              "view": "victory",
+              "checked": [
+                10
+              ]
+            }
+          },
+          {
+            "id": "draft-score",
+            "control": "option:12",
+            "click": [
+              209,
+              461
+            ],
+            "observe": {
+              "view": "victory",
+              "checked": [
+                10,
+                12
+              ]
+            }
+          },
+          {
+            "id": "cancel",
+            "control": "button:cancel",
+            "click": [
+              670,
+              497
+            ],
+            "observe": {
+              "view": "root",
+              "brush": 0,
+              "topology": "ROUND"
+            }
+          },
+          {
+            "id": "reopen-menu",
+            "control": "header:SCENARIO",
+            "click": [
+              25,
+              466
+            ],
+            "observe": {
+              "view": "scenario",
+              "active": true
+            }
+          },
+          {
+            "id": "reopen",
+            "control": "command:EDIT SCENARIO VICTORY",
+            "click": [
+              240,
+              571
+            ],
+            "observe": {
+              "view": "victory",
+              "checked": []
+            }
+          },
+          {
+            "id": "draft-project",
+            "control": "option:3",
+            "click": [
+              209,
+              263
+            ],
+            "observe": {
+              "view": "victory",
+              "checked": [
+                3
+              ]
+            }
+          },
+          {
+            "id": "draft-tech2",
+            "control": "option:10",
+            "click": [
+              209,
+              417
+            ],
+            "observe": {
+              "view": "victory",
+              "checked": [
+                3,
+                10
+              ]
+            }
+          },
+          {
+            "id": "confirm",
+            "control": "button:ok",
+            "click": [
+              352,
+              497
+            ],
+            "observe": {
+              "view": "root",
+              "brush": 0,
+              "topology": "ROUND"
+            }
+          },
+          {
+            "id": "persist-menu",
+            "control": "header:SCENARIO",
+            "click": [
+              25,
+              466
+            ],
+            "observe": {
+              "view": "scenario",
+              "active": true
+            }
+          },
+          {
+            "id": "persist",
+            "control": "command:EDIT SCENARIO VICTORY",
+            "click": [
+              240,
+              571
+            ],
+            "observe": {
+              "view": "victory",
+              "checked": [
+                3,
+                10
+              ]
+            }
+          },
+          {
+            "id": "restore-project",
+            "control": "option:3",
+            "click": [
+              209,
+              263
+            ],
+            "observe": {
+              "view": "victory",
+              "checked": [
+                10
+              ]
+            }
+          },
+          {
+            "id": "restore-tech",
+            "control": "option:10",
+            "click": [
+              209,
+              417
+            ],
+            "observe": {
+              "view": "victory",
+              "checked": []
+            }
+          },
+          {
+            "id": "confirm-restore",
+            "control": "button:ok",
+            "click": [
+              352,
+              497
+            ],
+            "observe": {
+              "view": "root",
+              "brush": 0,
+              "topology": "ROUND"
+            }
+          },
+          {
+            "id": "restored-menu",
+            "control": "header:SCENARIO",
+            "click": [
+              25,
+              466
+            ],
+            "observe": {
+              "view": "scenario",
+              "active": true
+            }
+          },
+          {
+            "id": "restored",
+            "control": "command:EDIT SCENARIO VICTORY",
+            "click": [
+              240,
+              571
+            ],
+            "observe": {
+              "view": "victory",
+              "checked": []
+            }
+          },
+          {
+            "id": "restored-close",
+            "control": "button:cancel",
+            "click": [
+              670,
+              497
+            ],
+            "observe": {
+              "view": "root",
+              "brush": 0,
+              "topology": "ROUND"
+            }
+          },
+          {
+            "id": "parameters-menu",
+            "control": "header:SCENARIO",
+            "click": [
+              25,
+              466
+            ],
+            "observe": {
+              "view": "scenario",
+              "active": true
+            }
+          },
+          {
+            "id": "parameters",
+            "control": "command:EDIT SCENARIO PARAMETERS",
+            "click": [
+              240,
+              550
+            ],
+            "observe": {
+              "view": "parameters",
+              "target": 9999
+            }
+          },
+          {
+            "id": "draft-count",
+            "type": "123",
+            "observe": {
+              "view": "parameters",
+              "target": 123,
+              "drafting": true
+            }
+          },
+          {
+            "id": "cancel-count",
+            "control": "button:cancel",
+            "click": [
+              670,
+              481
+            ],
+            "observe": {
+              "view": "root",
+              "brush": 0,
+              "topology": "ROUND"
+            }
+          },
+          {
+            "id": "reopen-parameters-menu",
+            "control": "header:SCENARIO",
+            "click": [
+              25,
+              466
+            ],
+            "observe": {
+              "view": "scenario",
+              "active": true
+            }
+          },
+          {
+            "id": "reopen-parameters",
+            "control": "command:EDIT SCENARIO PARAMETERS",
+            "click": [
+              240,
+              550
+            ],
+            "observe": {
+              "view": "parameters",
+              "target": 9999
+            }
+          },
+          {
+            "id": "draft-count2",
+            "type": "234",
+            "observe": {
+              "view": "parameters",
+              "target": 234,
+              "drafting": true
+            }
+          },
+          {
+            "id": "confirm-count",
+            "control": "button:ok",
+            "click": [
+              352,
+              481
+            ],
+            "observe": {
+              "view": "root",
+              "brush": 0,
+              "topology": "ROUND"
+            }
+          },
+          {
+            "id": "persist-parameters-menu",
+            "control": "header:SCENARIO",
+            "click": [
+              25,
+              466
+            ],
+            "observe": {
+              "view": "scenario",
+              "active": true
+            }
+          },
+          {
+            "id": "persist-parameters",
+            "control": "command:EDIT SCENARIO PARAMETERS",
+            "click": [
+              240,
+              550
+            ],
+            "observe": {
+              "view": "parameters",
+              "target": 234
+            }
+          },
+          {
+            "id": "restore-count",
+            "type": "9999",
+            "observe": {
+              "view": "parameters",
+              "target": 9999,
+              "drafting": true
+            }
+          },
+          {
+            "id": "confirm-restore-count",
+            "control": "button:ok",
+            "click": [
+              352,
+              481
+            ],
+            "observe": {
+              "view": "root",
+              "brush": 0,
+              "topology": "ROUND"
+            }
+          },
+          {
+            "id": "restored-parameters-menu",
+            "control": "header:SCENARIO",
+            "click": [
+              25,
+              466
+            ],
+            "observe": {
+              "view": "scenario",
+              "active": true
+            }
+          },
+          {
+            "id": "restored-parameters",
+            "control": "command:EDIT SCENARIO PARAMETERS",
+            "click": [
+              240,
+              550
+            ],
+            "observe": {
+              "view": "parameters",
+              "target": 9999
+            }
+          },
+          {
+            "id": "close-parameters",
+            "control": "button:cancel",
+            "click": [
+              670,
+              481
+            ],
+            "observe": {
+              "view": "root",
+              "brush": 0,
+              "topology": "ROUND"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire city construction of an automatically generated Recon Rover",
+  "cases": [
+    {
+      "id": "workshop-build-automatically-designed-recon-rover",
+      "algorithm": "ui.workshop_auto_recon_production.v1",
+      "input": {
+        "prefix": "workshop-accept-automatic-design-proposal",
+        "steps": [
+          {"id": "initial", "screen": "map", "turn": 6},
+          {"id": "open-city", "screen": "city", "turn": 6, "control": [528, 301]},
+          {"id": "open-production", "screen": "production", "turn": 6, "control": [187, 724]},
+          {"id": "focus-recon", "screen": "production", "turn": 6, "control": [242, 112]},
+          {"id": "confirm-recon", "screen": "city", "turn": 6, "control": [565, 515], "allow_world_change": ["bases"]},
+          {"id": "leave-city", "screen": "map", "turn": 6, "control": "Escape"},
+          {"id": "advance-one-year", "screen": "map", "turn": 7, "control": [890, 584]},
+          {"id": "city-one-year", "screen": "city", "turn": 7, "control": [528, 301]},
+          {"id": "leave-city-one-year", "screen": "map", "turn": 7, "control": "Escape"},
+          {"id": "birth-and-breakthrough", "screen": "breakthrough", "turn": 8, "control": [890, 584], "born": true},
+          {"id": "birth-notice-and-proposal", "screen": "proposals", "turn": 8, "control": [512, 659], "variant": "no", "born": true, "notice": true},
+          {"id": "decline-new-proposal", "screen": "goals", "turn": 8, "control": [509, 401], "variant": 2, "born": true},
+          {"id": "choose-progenitor-psych", "screen": "map", "turn": 8, "control": [156, 315], "born": true, "notice": true, "allow_world_change": ["players"]},
+          {"id": "city-after-birth", "screen": "city", "turn": 8, "control": [528, 301]},
+          {"id": "production-after-birth", "screen": "production", "turn": 8, "control": [187, 724]},
+          {"id": "cancel-production-after-birth", "screen": "city", "turn": 8, "control": [666, 515]},
+          {"id": "finish", "screen": "map", "turn": 8, "control": "Escape", "born": true, "notice": true}
+        ]
+      }
+    }
+  ]
+}
