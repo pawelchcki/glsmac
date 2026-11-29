@@ -1582,9 +1582,18 @@ checkpoints and 28 native events. With the same declared worked terrain
 and mineral context, Centauri Preserve lowers the final intermediate
 pressure from 39 to 20. Both branches return and display zero Eco Damage.
 The original city readout and 21 worked-radius locations are measured.
-A positive final value, other facility effects and later accumulation remain open.
+Other facility effects and later accumulation remain open.
 [Original Eco Damage computation contract](state_trace/ecology-compute-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ecology-compute.json)
+
+The positive Eco Damage follow-up records eight all-player checkpoints and
+14 native events. The original Scenario Editor grants Advanced Subatomic
+Theory and the original ranking value reaches four. In the same worked-city
+context the next normal turn computes and displays damage one, and the ecology
+accumulator grows from zero to one. The trace measures the original technology
+grant, breakthrough and red Eco Damage readout. The observed run has no bloom.
+[Original positive Eco Damage contract](state_trace/ecology-positive-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ecology-positive.json)
 
 The classic Edit Technology route records 45 checkpoints. The original
 Player chooser and scroll controls expose 23 technology rows and visible
@@ -1594,6 +1603,58 @@ Revocation restores the original status, Scout Infantry draft and stock
 weapon choices. Both changes survive reopening in the same session.
 [Classic technology editor contract](ui/classic-scenario-technology.md) ·
 [Original observations](ui/observations/smac-gog-classic-scenario-technology.json)
+
+The paired original Auto-prune off route adds 45 checkpoints while leaving
+Auto Design enabled. The setting survives reopening. Both Rover designs
+and the original proposal still appear after Doctrine: Mobility. Unity
+Mining Laser retains its previous status for the Gaians, which is the sole
+prototype-table difference. Both Rover offers, Formers and the empty queue
+agree with the enabled baseline.
+[Original Auto-prune off contract](ui/design-workshop-research-auto-prune-off.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-research-auto-prune-off.json)
+
+The classic scenario file route records 47 checkpoints. The original Save
+selector writes a private version-86 scenario after a separate Cancel leaves
+it absent. Canceling Load preserves the reset live values. Confirming the
+original Load restores the technology-objective flag and count 234, while
+MY2101 and the Scout remain visible. Map and Information keep their toolbar
+locations and the Terrain side control disappears after Load.
+[Classic scenario file contract](ui/classic-scenario-file.md) ·
+[Original observations](ui/observations/smac-gog-classic-scenario-file.json)
+
+The classic Create Unit route records 24 checkpoints, 16 design rows,
+eight faction choices including Aliens and seven morale choices. The
+original Cancel preserves the stack. Confirming adds and selects Formers
+at Gaia's Landing with one move and No Orders. Clicking the two unit
+cards changes selection while the measured tile stays fixed.
+[Classic Create Unit contract](ui/classic-scenario-create-unit.md) ·
+[Original observations](ui/observations/smac-gog-classic-scenario-create-unit.json)
+
+The original Workshop hover route records 48 checkpoints across 40 sampled
+pointer targets. It measures seven action tips, the shared preset advice,
+replacement during direct pointer movement and clearing on leave and close.
+A scoped original audio read records a signal on Cancel hover entry and
+silence before entry and after leaving with Music and Voice disabled.
+[Original Workshop tooltips contract](ui/design-workshop-tooltips.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-tooltips.json)
+
+The classic Special Scenario Rules case records 29 checkpoints and all 15
+rule rows. The original Cancel discards the draft and OK persists the paired
+restrictions on reopening. In normal map mode, the HQ menu omits Social
+Engineering and the city production chooser offers four projects without
+Colony Pod. All 20 cells, Formers focus, original Cancel and the return to
+map are measured.
+[Classic special scenario rules contract](ui/classic-scenario-rules.md) ·
+[Original observations](ui/observations/smac-gog-classic-scenario-rules.json)
+
+Two original sea-level cases record nine all-player checkpoints and seven
+native events. A declared schedule progresses to the original trigger. Sea
+level changes from zero to one and exactly three of 1,600 native tile records
+switch to Ocean Shelf. The selected lowland's readback changes from Elev: 10m
+and Endangered to Depth: 37m. The original Chief Planetologist alert and OK
+are measured. The working-city readback changes assignment without growth.
+[Original sea-level turn contract](state_trace/sea-level-turn-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-sea-level-turn.json)
 
 ## Other gameplay and presentation domains
 

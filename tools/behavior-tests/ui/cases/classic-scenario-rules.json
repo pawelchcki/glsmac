@@ -1,0 +1,366 @@
+{
+  "version": 1,
+  "name": "Original classic scenario restrictions and actual command availability",
+  "cases": [
+    {
+      "id": "classic-scenario-rules-remove-social-and-colony-choices",
+      "algorithm": "ui.classic_scenario_rules.v1",
+      "input": {
+        "landing_prefix": "classic-gaian-planetfall-first-base-and-tour-close",
+        "viewport": [
+          1024,
+          768
+        ],
+        "actions": [
+          {
+            "id": "menu",
+            "control": "menu",
+            "click": [
+              25,
+              538
+            ],
+            "observe": {
+              "view": "root"
+            }
+          },
+          {
+            "id": "stock-hq",
+            "control": "header:HQ",
+            "click": [
+              25,
+              376
+            ],
+            "observe": {
+              "view": "hq"
+            }
+          },
+          {
+            "id": "initial-scenario",
+            "control": "header:SCENARIO",
+            "click": [
+              25,
+              466
+            ],
+            "observe": {
+              "view": "scenario",
+              "active": false
+            }
+          },
+          {
+            "id": "warning",
+            "control": "command:ACTIVATE SCENARIO EDITOR",
+            "click": [
+              233,
+              11
+            ],
+            "observe": {
+              "view": "warning",
+              "choice": 0
+            }
+          },
+          {
+            "id": "yes",
+            "control": "choice:yes",
+            "click": [
+              229,
+              373
+            ],
+            "observe": {
+              "view": "warning",
+              "choice": 1
+            }
+          },
+          {
+            "id": "enable",
+            "control": "button:ok",
+            "click": [
+              510,
+              402
+            ],
+            "observe": {
+              "view": "root",
+              "brush": 0,
+              "topology": "ROUND"
+            }
+          },
+          {
+            "id": "rules-menu",
+            "control": "header:SCENARIO",
+            "click": [
+              25,
+              466
+            ],
+            "observe": {
+              "view": "scenario",
+              "active": true
+            }
+          },
+          {
+            "id": "rules",
+            "control": "command:EDIT SCENARIO RULES",
+            "click": [
+              240,
+              531
+            ],
+            "observe": {
+              "view": "rules",
+              "checked": []
+            }
+          },
+          {
+            "id": "draft-pod-deny",
+            "control": "option:1",
+            "click": [
+              194,
+              176
+            ],
+            "observe": {
+              "view": "rules",
+              "checked": [
+                1
+              ]
+            }
+          },
+          {
+            "id": "draft-both",
+            "control": "option:14",
+            "click": [
+              194,
+              462
+            ],
+            "observe": {
+              "view": "rules",
+              "checked": [
+                1,
+                14
+              ]
+            }
+          },
+          {
+            "id": "cancel",
+            "control": "button:cancel",
+            "click": [
+              676,
+              498
+            ],
+            "observe": {
+              "view": "root",
+              "brush": 0,
+              "topology": "ROUND"
+            }
+          },
+          {
+            "id": "reopen-menu",
+            "control": "header:SCENARIO",
+            "click": [
+              25,
+              466
+            ],
+            "observe": {
+              "view": "scenario",
+              "active": true
+            }
+          },
+          {
+            "id": "reopen",
+            "control": "command:EDIT SCENARIO RULES",
+            "click": [
+              240,
+              531
+            ],
+            "observe": {
+              "view": "rules",
+              "checked": []
+            }
+          },
+          {
+            "id": "choose-pod-deny",
+            "control": "option:1",
+            "click": [
+              194,
+              176
+            ],
+            "observe": {
+              "view": "rules",
+              "checked": [
+                1
+              ]
+            }
+          },
+          {
+            "id": "choose-both",
+            "control": "option:14",
+            "click": [
+              194,
+              462
+            ],
+            "observe": {
+              "view": "rules",
+              "checked": [
+                1,
+                14
+              ]
+            }
+          },
+          {
+            "id": "confirm",
+            "control": "button:ok",
+            "click": [
+              344,
+              498
+            ],
+            "observe": {
+              "view": "root",
+              "brush": 0,
+              "topology": "ROUND"
+            }
+          },
+          {
+            "id": "persist-menu",
+            "control": "header:SCENARIO",
+            "click": [
+              25,
+              466
+            ],
+            "observe": {
+              "view": "scenario",
+              "active": true
+            }
+          },
+          {
+            "id": "persist",
+            "control": "command:EDIT SCENARIO RULES",
+            "click": [
+              240,
+              531
+            ],
+            "observe": {
+              "view": "rules",
+              "checked": [
+                1,
+                14
+              ]
+            }
+          },
+          {
+            "id": "persist-close",
+            "control": "button:cancel",
+            "click": [
+              676,
+              498
+            ],
+            "observe": {
+              "view": "root",
+              "brush": 0,
+              "topology": "ROUND"
+            }
+          },
+          {
+            "id": "disable-menu",
+            "control": "header:SCENARIO",
+            "click": [
+              25,
+              466
+            ],
+            "observe": {
+              "view": "scenario",
+              "active": true
+            }
+          },
+          {
+            "id": "disable",
+            "control": "command:ACTIVATE SCENARIO EDITOR",
+            "click": [
+              233,
+              11
+            ],
+            "observe": {
+              "view": "root"
+            }
+          },
+          {
+            "id": "restricted-hq",
+            "control": "header:HQ",
+            "click": [
+              25,
+              376
+            ],
+            "observe": {
+              "view": "hq",
+              "restricted": true
+            }
+          },
+          {
+            "id": "hide-hq",
+            "key": "Escape",
+            "observe": {
+              "view": "root"
+            }
+          },
+          {
+            "id": "map",
+            "control": "menu",
+            "click": [
+              60,
+              539
+            ],
+            "observe": {
+              "view": "map"
+            }
+          },
+          {
+            "id": "city-tour",
+            "key": "Enter",
+            "observe": {
+              "view": "city-tour"
+            }
+          },
+          {
+            "id": "city-open",
+            "control": "tour-close",
+            "click": [
+              472,
+              735
+            ],
+            "observe": {
+              "view": "city"
+            }
+          },
+          {
+            "id": "production",
+            "control": "change-production",
+            "click": [
+              180,
+              722
+            ],
+            "observe": {
+              "view": "production-picker"
+            }
+          },
+          {
+            "id": "production-cancel",
+            "control": "cancel",
+            "click": [
+              668,
+              514
+            ],
+            "observe": {
+              "view": "city"
+            }
+          },
+          {
+            "id": "city-close",
+            "control": "ok",
+            "click": [
+              649,
+              523
+            ],
+            "observe": {
+              "view": "map"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

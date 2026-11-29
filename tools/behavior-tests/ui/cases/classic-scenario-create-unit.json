@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "name": "Classic original Scenario Editor Gaian Formers placement",
+  "cases": [
+    {
+      "id": "classic-create-gaian-formers-at-landing",
+      "algorithm": "ui.classic_scenario_create_unit.v1",
+      "input": {
+        "executable": "terran.exe",
+        "landing_prefix": "classic-gaian-planetfall-first-base-and-tour-close",
+        "steps": [
+          {"id": "scenario-disabled", "view": "scenario", "clicks": [[25, 538], [25, 466]]},
+          {"id": "editor-warning", "view": "warning", "clicks": [[233, 11]], "choice": 0},
+          {"id": "enable-focused", "view": "warning", "clicks": [[229, 373]], "choice": 1},
+          {"id": "scenario-enabled", "view": "scenario", "clicks": [[510, 402], [25, 466]], "active": true},
+          {"id": "design-baseline", "view": "design", "clicks": [[285, 71]], "focus": "COLONY POD"},
+          {"id": "player-chooser", "view": "faction", "clicks": [[372, 520]], "focus": "GAIANS"},
+          {"id": "player-hive-focus", "view": "faction", "clicks": [[231, 350]], "focus": "HIVE"},
+          {"id": "player-canceled", "view": "design", "clicks": [[657, 495]], "focus": "COLONY POD"},
+          {"id": "player-reopened", "view": "faction", "clicks": [[373, 520]], "focus": "GAIANS"},
+          {"id": "gaian-owner-confirmed", "view": "design", "clicks": [[360, 495]], "focus": "COLONY POD"},
+          {"id": "morale-open", "view": "morale", "clicks": [[510, 520]]},
+          {"id": "morale-confirmed", "view": "design", "clicks": [[510, 474]], "focus": "COLONY POD"},
+          {"id": "all-from-first-page", "view": "design", "clicks": [[236, 521]], "focus": "COLONY POD"},
+          {"id": "design-page-down", "view": "design", "clicks": [[839, 456]], "skip": 11},
+          {"id": "all-returns-to-first-page", "view": "design", "clicks": [[236, 521]], "focus": "COLONY POD"},
+          {"id": "formers-before-cancel", "view": "design", "clicks": [[229, 296]], "focus": "FORMERS"},
+          {"id": "cancel-preserves-stack", "view": "root-map", "clicks": [[785, 520]]},
+          {"id": "canceled-editor-map", "view": "unit-map", "clicks": [[25, 538]]},
+          {"id": "design-reopened", "view": "design", "clicks": [[25, 538], [25, 466], [285, 71]], "focus": "COLONY POD"},
+          {"id": "formers-before-confirm", "view": "design", "clicks": [[229, 296]], "focus": "FORMERS"},
+          {"id": "formers-created", "view": "root-map", "clicks": [[647, 520]], "created": true, "selected": "FORMERS"},
+          {"id": "created-editor-map", "view": "unit-map", "clicks": [[25, 538]], "created": true, "selected": "FORMERS"},
+          {"id": "scout-stack-selected", "view": "unit-map", "clicks": [[312, 730]], "created": true, "selected": "SCOUT PATROL"},
+          {"id": "formers-stack-selected", "view": "unit-map", "clicks": [[243, 730]], "created": true, "selected": "FORMERS"}
+        ]
+      }
+    }
+  ]
+}

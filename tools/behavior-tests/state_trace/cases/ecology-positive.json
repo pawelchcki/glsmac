@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-original-positive-eco-damage-after-technology-grant",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "seeded-first-city-minerals",
+          "profile": "ecology-positive-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "base_tile": [
+            19,
+            67
+          ],
+          "population": 6,
+          "farm_bits": [
+            0,
+            1,
+            5,
+            9,
+            13,
+            17
+          ],
+          "common_facilities": [
+            1,
+            6,
+            11,
+            22
+          ],
+          "centauri_preserve_installed": false,
+          "grant": {
+            "source": "original-scenario-editor",
+            "technology_id": 12,
+            "technology_name": "ADVANCED SUBATOMIC THEORY"
+          }
+        },
+        "actions": [
+          {
+            "id": "stock-city",
+            "kind": "start-original-setup"
+          },
+          {
+            "id": "tech-focused",
+            "kind": "open-editor-and-select-technology"
+          },
+          {
+            "id": "breakthrough",
+            "kind": "toggle-original-technology"
+          },
+          {
+            "id": "grant-confirmed",
+            "kind": "acknowledge-breakthrough"
+          },
+          {
+            "id": "editor-closed",
+            "kind": "close-editor"
+          },
+          {
+            "id": "prepared",
+            "kind": "stage-original-worked-city-and-hold"
+          },
+          {
+            "id": "settled-2102",
+            "kind": "end-turn"
+          },
+          {
+            "id": "city-positive-eco-damage",
+            "kind": "open-city-resource-pane"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "stock-city",
+            "after_action": "stock-city"
+          },
+          {
+            "id": "tech-focused",
+            "after_action": "tech-focused"
+          },
+          {
+            "id": "breakthrough",
+            "after_action": "breakthrough"
+          },
+          {
+            "id": "grant-confirmed",
+            "after_action": "grant-confirmed"
+          },
+          {
+            "id": "editor-closed",
+            "after_action": "editor-closed"
+          },
+          {
+            "id": "prepared",
+            "after_action": "prepared"
+          },
+          {
+            "id": "settled-2102",
+            "after_action": "settled-2102"
+          },
+          {
+            "id": "city-positive-eco-damage",
+            "after_action": "city-positive-eco-damage"
+          }
+        ]
+      }
+    }
+  ]
+}
