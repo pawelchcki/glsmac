@@ -3360,6 +3360,16 @@ and all original actor and camera coordinate points in the route.
 [Alien Crossfire compact minimap](ui/crossfire-minimap-viewport.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-minimap-viewport.json)
 
+The original compact city Rename route adds twelve checkpoints, 314
+viewport rectangles, seventy native logical rectangles and fourteen
+actor points. The Chief Librarian dialog shows the original selected
+name and the entered name's insertion caret. Cancel retains Gaia's
+Landing. The second edit and OK store Trace Port, which appears on
+the city and map. Original production, nine minerals and the queues
+remain in the recorded native scope.
+[Alien Crossfire compact city Rename](ui/crossfire-city-rename.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-city-rename.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
