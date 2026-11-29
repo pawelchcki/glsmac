@@ -3206,6 +3206,16 @@ the Scout Infantry draft and its 8-mineral quote.
 [Alien Crossfire compact Workshop contract](ui/crossfire-workshop-viewport.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-workshop-viewport.json)
 
+The original Alien Crossfire city at 800×600 adds ten checkpoints,
+463 viewport rectangles, 98 native logical rectangles and fourteen actor
+points. Enter opens the city. Resource, Support and Psych display their
+original content and native tab values 0, 2 and 1. Queue shows fifteen
+slots with five projects. Left changes focus from Colony Pod to Scout
+Patrol, and Cancel restores the city with its eight waiting rows empty.
+OK returns to the map with the original Formers project at nine minerals.
+[Alien Crossfire compact city contract](ui/crossfire-city-viewport.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-city-viewport.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
