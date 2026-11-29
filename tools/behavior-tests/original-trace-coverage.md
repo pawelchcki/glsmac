@@ -2267,6 +2267,16 @@ briefing, Turn Complete, and the independent movement warning.
 [Original Battle Plans contract](state_trace/ai-hive-battle-plans-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-battle-plans.json)
 
+The original AAA Tracking pair adds 16 action checkpoints. The same Gun
+Needlejet attacks the declared defender tile (20, 68). The stock Scout
+has displayed defense 0.87 and yields 14:7 odds. The AAA design shows
+Tracking +100%, defense 1.75, and 7:7 odds. Both defenders are removed.
+The surviving Needlejet returns to Gaia's Landing with two damage
+against stock and seven against AAA. The original editor, Workshop,
+odds, faction cards, promotion and gallery locations are recorded.
+[Original AAA Tracking contract](state_trace/design-workshop-aaa-tracking.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-aaa-tracking.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
