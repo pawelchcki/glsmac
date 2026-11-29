@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "name": "Classic original single-base and Select All Advanced Governor Settings",
+  "cases": [
+    {
+      "id": "classic-gaian-two-base-advanced-governor-scope",
+      "algorithm": "ui.classic_governor_base_scope.v1",
+      "input": {
+        "executable": "terran.exe",
+        "settings_prefix": "classic-gaian-advanced-governor-multiple-priorities",
+        "plots": [
+          [["KP_Right", "KP_Right"], ["KP_Left", "KP_Left"], 4, 0],
+          [["KP_Left", "KP_Left"], ["KP_Right", "KP_Right"], -4, 0],
+          [["KP_Down", "KP_Down"], ["KP_Up", "KP_Up"], 0, 4],
+          [["KP_Up", "KP_Up"], ["KP_Down", "KP_Down"], 0, -4],
+          [["KP_End", "KP_End"], ["KP_Prior", "KP_Prior"], -2, 2],
+          [["KP_Next", "KP_Next"], ["KP_Home", "KP_Home"], 2, 2],
+          [["KP_Home", "KP_Home"], ["KP_Next", "KP_Next"], -2, -2],
+          [["KP_Prior", "KP_Prior"], ["KP_End", "KP_End"], 2, -2]
+        ],
+        "steps": [
+          {"id": "city-tour", "view": "city-tour", "actions": ["Enter"]},
+          {"id": "default-city", "view": "city", "actions": [[472, 735]], "active": true, "project": "FORMERS"},
+          {"id": "stock-map", "view": "map", "actions": [[650, 523]]},
+          {"id": "build-site", "view": "find-plot", "actions": [[25, 538], [25, 466], [233, 11], [229, 373], [510, 402], [25, 538]]},
+          {"id": "create-pod", "view": "design", "actions": [[25, 538], [25, 466], [285, 71]]},
+          {"id": "pod-ready-editor-off", "view": "pod-ready", "actions": [[647, 520], [25, 538], "ctrl+k"]},
+          {"id": "build-name-default", "view": "name", "actions": [{"click": "pod-sprite"}, "b"], "selected": true},
+          {"id": "build-name-test-grove", "view": "name", "actions": [{"type": "Test Grove"}], "selected": false, "name": "TEST GROVE"},
+          {"id": "founding-archive", "view": "archive", "actions": [[390, 346]], "button": "BACK"},
+          {"id": "archive-close", "view": "archive", "actions": [[924, 756]], "button": "CLOSE"},
+          {"id": "founding-notice", "view": "notice", "actions": [[924, 756]]},
+          {"id": "test-grove-founded", "view": "city-scope", "actions": [[510, 432]], "city": 1, "active": true, "project": "SCOUT PATROL"},
+          {"id": "starting-report", "view": "report", "actions": [[650, 523], [60, 540], [25, 376], [280, 570]], "selected": [], "off": [], "projects": ["FORMERS", "SCOUT PATROL"]},
+          {"id": "scope-test-grove", "view": "report", "actions": [[386, 119]], "selected": [1], "off": [], "projects": ["FORMERS", "SCOUT PATROL"]},
+          {"id": "single-settings", "view": "settings", "actions": [[121, 722]], "selected": [1], "settings_city": 1, "active": true, "projects": ["FORMERS", "SCOUT PATROL"]},
+          {"id": "single-off-draft", "view": "settings", "actions": [[194, 183]], "selected": [1], "settings_city": 1, "active": false, "projects": ["FORMERS", "SCOUT PATROL"]},
+          {"id": "single-off-applied", "view": "report", "actions": [[343, 616]], "selected": [1], "off": [1], "projects": ["FORMERS", "SCOUT PATROL"]},
+          {"id": "reselect-test-grove", "view": "report", "actions": [[386, 119]], "selected": [1], "off": [1], "projects": ["FORMERS", "SCOUT PATROL"]},
+          {"id": "select-all", "view": "report", "actions": [[120, 612]], "selected": [0, 1], "off": [1], "projects": ["FORMERS", "SCOUT PATROL"]},
+          {"id": "both-settings-shows-gaia", "view": "settings", "actions": [[121, 722]], "selected": [0, 1], "settings_city": 0, "active": true, "projects": ["FORMERS", "SCOUT PATROL"]},
+          {"id": "both-off-draft", "view": "settings", "actions": [[194, 183]], "selected": [0, 1], "settings_city": 0, "active": false, "projects": ["FORMERS", "SCOUT PATROL"]},
+          {"id": "both-off-applied", "view": "report", "actions": [[343, 616]], "selected": [0, 1], "off": [0, 1], "projects": ["FORMERS", "SCOUT PATROL"]},
+          {"id": "both-off-reread", "view": "settings", "actions": [[121, 722]], "selected": [0, 1], "settings_city": 0, "active": false, "projects": ["FORMERS", "SCOUT PATROL"]},
+          {"id": "both-on-draft", "view": "settings", "actions": [[194, 183]], "selected": [0, 1], "settings_city": 0, "active": true, "projects": ["FORMERS", "SCOUT PATROL"]},
+          {"id": "both-on-applied", "view": "report", "actions": [[343, 616]], "selected": [0, 1], "off": [], "projects": ["FORMERS", ["SCOUT PATROL", "COLONY POD"]]},
+          {"id": "focus-gaia-only", "view": "report", "actions": [[386, 76]], "selected": [0], "off": [], "projects": ["FORMERS", ["SCOUT PATROL", "COLONY POD"]]},
+          {"id": "gaia-active-reread", "view": "settings", "actions": [[121, 722]], "selected": [0], "settings_city": 0, "active": true, "projects": ["FORMERS", ["SCOUT PATROL", "COLONY POD"]]},
+          {"id": "gaia-reread-closed", "view": "report", "actions": [[676, 616]], "selected": [0], "off": [], "projects": ["FORMERS", ["SCOUT PATROL", "COLONY POD"]]},
+          {"id": "focus-test-grove-only", "view": "report", "actions": [[386, 119]], "selected": [1], "off": [], "projects": ["FORMERS", ["SCOUT PATROL", "COLONY POD"]]},
+          {"id": "test-grove-active-reread", "view": "settings", "actions": [[121, 722]], "selected": [1], "settings_city": 1, "active": true, "projects": ["FORMERS", ["SCOUT PATROL", "COLONY POD"]]},
+          {"id": "test-grove-reread-closed", "view": "report", "actions": [[676, 616]], "selected": [1], "off": [], "projects": ["FORMERS", ["SCOUT PATROL", "COLONY POD"]]},
+          {"id": "gaia-city-open", "view": "city-scope", "actions": [[254, 69], [254, 69]], "city": 0, "active": true, "project": "FORMERS"},
+          {"id": "next-city-test-grove", "view": "city-scope", "actions": [[744, 603]], "city": 1, "active": true, "project": ["SCOUT PATROL", "COLONY POD"]},
+          {"id": "previous-city-gaia", "view": "city-scope", "actions": [[280, 603]], "city": 0, "active": true, "project": "FORMERS"},
+          {"id": "report-reopened", "view": "report", "actions": [[650, 523], [60, 540], [25, 376], [280, 570]], "selected": [0], "off": [], "projects": ["FORMERS", ["SCOUT PATROL", "COLONY POD"]]}
+        ]
+      }
+    }
+  ]
+}

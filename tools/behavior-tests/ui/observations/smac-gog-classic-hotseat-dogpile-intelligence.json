@@ -1,0 +1,3659 @@
+{
+  "captured_at": "2026-11-29T01:00:04.727466+00:00",
+  "observations": [
+    {
+      "case_sha256": "5e1ffb9c48598d1a66e1ce793380794391818d9d38b986999624ae02e3f8ff47",
+      "id": "classic-hotseat-dogpile-intelligence-focus-and-scroll",
+      "output": {
+        "native_map_and_actors_unchanged": true,
+        "prefix": "classic-hotseat-dogpile-believer-profile-and-reply",
+        "trace": [
+          {
+            "id": "the-hand-of-god-selected",
+            "locations": {
+              "bases": [
+                {
+                  "bounds": [
+                    790,
+                    599,
+                    875,
+                    608
+                  ],
+                  "label": "NEW JERUSALEM",
+                  "population_bounds": [
+                    1004,
+                    599,
+                    1009,
+                    608
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    22,
+                    26
+                  ]
+                },
+                {
+                  "bounds": [
+                    790,
+                    616,
+                    865,
+                    626
+                  ],
+                  "label": "FROM ON HIGH",
+                  "population_bounds": [
+                    1004,
+                    616,
+                    1009,
+                    625
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    27,
+                    25
+                  ]
+                },
+                {
+                  "bounds": [
+                    790,
+                    633,
+                    900,
+                    643
+                  ],
+                  "label": "RIGHTEOUS SENTENCE",
+                  "population_bounds": [
+                    1004,
+                    633,
+                    1009,
+                    642
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    31,
+                    29
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    650,
+                    881,
+                    659
+                  ],
+                  "label": "THE HAND OF GOD",
+                  "population_bounds": [
+                    1004,
+                    650,
+                    1009,
+                    659
+                  ],
+                  "selected": true,
+                  "tile_xy": [
+                    15,
+                    29
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    667,
+                    879,
+                    677
+                  ],
+                  "label": "THE GLORY OF GOD",
+                  "population_bounds": [
+                    1004,
+                    667,
+                    1009,
+                    676
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    7,
+                    31
+                  ]
+                }
+              ],
+              "changed_bounds": [
+                789,
+                599,
+                1009,
+                659
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "technologies": [
+                {
+                  "bounds": [
+                    15,
+                    599,
+                    78,
+                    609
+                  ],
+                  "label": "BIOGENETICS",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    15,
+                    616,
+                    96,
+                    625
+                  ],
+                  "label": "INDUSTRIAL BASE",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    633,
+                    130,
+                    642
+                  ],
+                  "label": "INFORMATION NETWORKS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    14,
+                    650,
+                    100,
+                    660
+                  ],
+                  "label": "APPLIED PHYSICS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    667,
+                    83,
+                    677
+                  ],
+                  "label": "SOCIAL PSYCH",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    684,
+                    106,
+                    694
+                  ],
+                  "label": "DOCTRINE: MOBILITY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    701,
+                    107,
+                    711
+                  ],
+                  "label": "CENTAURI ECOLOGY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    718,
+                    116,
+                    728
+                  ],
+                  "label": "SUPERCONDUCTOR (*)",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    735,
+                    140,
+                    744
+                  ],
+                  "label": "NONLINEAR MATHEMATICS",
+                  "selected": false
+                }
+              ]
+            }
+          },
+          {
+            "id": "righteous-sentence-selected",
+            "locations": {
+              "bases": [
+                {
+                  "bounds": [
+                    790,
+                    599,
+                    875,
+                    608
+                  ],
+                  "label": "NEW JERUSALEM",
+                  "population_bounds": [
+                    1004,
+                    599,
+                    1009,
+                    608
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    22,
+                    26
+                  ]
+                },
+                {
+                  "bounds": [
+                    790,
+                    616,
+                    865,
+                    626
+                  ],
+                  "label": "FROM ON HIGH",
+                  "population_bounds": [
+                    1004,
+                    616,
+                    1009,
+                    625
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    27,
+                    25
+                  ]
+                },
+                {
+                  "bounds": [
+                    790,
+                    633,
+                    900,
+                    643
+                  ],
+                  "label": "RIGHTEOUS SENTENCE",
+                  "population_bounds": [
+                    1004,
+                    633,
+                    1009,
+                    642
+                  ],
+                  "selected": true,
+                  "tile_xy": [
+                    31,
+                    29
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    650,
+                    881,
+                    659
+                  ],
+                  "label": "THE HAND OF GOD",
+                  "population_bounds": [
+                    1004,
+                    650,
+                    1009,
+                    659
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    15,
+                    29
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    667,
+                    879,
+                    677
+                  ],
+                  "label": "THE GLORY OF GOD",
+                  "population_bounds": [
+                    1004,
+                    667,
+                    1009,
+                    676
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    7,
+                    31
+                  ]
+                }
+              ],
+              "changed_bounds": [
+                789,
+                633,
+                1009,
+                659
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "technologies": [
+                {
+                  "bounds": [
+                    15,
+                    599,
+                    78,
+                    609
+                  ],
+                  "label": "BIOGENETICS",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    15,
+                    616,
+                    96,
+                    625
+                  ],
+                  "label": "INDUSTRIAL BASE",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    633,
+                    130,
+                    642
+                  ],
+                  "label": "INFORMATION NETWORKS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    14,
+                    650,
+                    100,
+                    660
+                  ],
+                  "label": "APPLIED PHYSICS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    667,
+                    83,
+                    677
+                  ],
+                  "label": "SOCIAL PSYCH",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    684,
+                    106,
+                    694
+                  ],
+                  "label": "DOCTRINE: MOBILITY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    701,
+                    107,
+                    711
+                  ],
+                  "label": "CENTAURI ECOLOGY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    718,
+                    116,
+                    728
+                  ],
+                  "label": "SUPERCONDUCTOR (*)",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    735,
+                    140,
+                    744
+                  ],
+                  "label": "NONLINEAR MATHEMATICS",
+                  "selected": false
+                }
+              ]
+            }
+          },
+          {
+            "id": "base-arrow-down",
+            "locations": {
+              "bases": [
+                {
+                  "bounds": [
+                    790,
+                    599,
+                    875,
+                    608
+                  ],
+                  "label": "NEW JERUSALEM",
+                  "population_bounds": [
+                    1004,
+                    599,
+                    1009,
+                    608
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    22,
+                    26
+                  ]
+                },
+                {
+                  "bounds": [
+                    790,
+                    616,
+                    865,
+                    626
+                  ],
+                  "label": "FROM ON HIGH",
+                  "population_bounds": [
+                    1004,
+                    616,
+                    1009,
+                    625
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    27,
+                    25
+                  ]
+                },
+                {
+                  "bounds": [
+                    790,
+                    633,
+                    900,
+                    643
+                  ],
+                  "label": "RIGHTEOUS SENTENCE",
+                  "population_bounds": [
+                    1004,
+                    633,
+                    1009,
+                    642
+                  ],
+                  "selected": true,
+                  "tile_xy": [
+                    31,
+                    29
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    650,
+                    881,
+                    659
+                  ],
+                  "label": "THE HAND OF GOD",
+                  "population_bounds": [
+                    1004,
+                    650,
+                    1009,
+                    659
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    15,
+                    29
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    667,
+                    879,
+                    677
+                  ],
+                  "label": "THE GLORY OF GOD",
+                  "population_bounds": [
+                    1004,
+                    667,
+                    1009,
+                    676
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    7,
+                    31
+                  ]
+                }
+              ],
+              "changed_bounds": null,
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "technologies": [
+                {
+                  "bounds": [
+                    15,
+                    599,
+                    78,
+                    609
+                  ],
+                  "label": "BIOGENETICS",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    15,
+                    616,
+                    96,
+                    625
+                  ],
+                  "label": "INDUSTRIAL BASE",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    633,
+                    130,
+                    642
+                  ],
+                  "label": "INFORMATION NETWORKS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    14,
+                    650,
+                    100,
+                    660
+                  ],
+                  "label": "APPLIED PHYSICS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    667,
+                    83,
+                    677
+                  ],
+                  "label": "SOCIAL PSYCH",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    684,
+                    106,
+                    694
+                  ],
+                  "label": "DOCTRINE: MOBILITY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    701,
+                    107,
+                    711
+                  ],
+                  "label": "CENTAURI ECOLOGY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    718,
+                    116,
+                    728
+                  ],
+                  "label": "SUPERCONDUCTOR (*)",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    735,
+                    140,
+                    744
+                  ],
+                  "label": "NONLINEAR MATHEMATICS",
+                  "selected": false
+                }
+              ]
+            }
+          },
+          {
+            "id": "nonlinear-mathematics-selected",
+            "locations": {
+              "bases": [
+                {
+                  "bounds": [
+                    790,
+                    599,
+                    875,
+                    608
+                  ],
+                  "label": "NEW JERUSALEM",
+                  "population_bounds": [
+                    1004,
+                    599,
+                    1009,
+                    608
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    22,
+                    26
+                  ]
+                },
+                {
+                  "bounds": [
+                    790,
+                    616,
+                    865,
+                    626
+                  ],
+                  "label": "FROM ON HIGH",
+                  "population_bounds": [
+                    1004,
+                    616,
+                    1009,
+                    625
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    27,
+                    25
+                  ]
+                },
+                {
+                  "bounds": [
+                    790,
+                    633,
+                    900,
+                    643
+                  ],
+                  "label": "RIGHTEOUS SENTENCE",
+                  "population_bounds": [
+                    1004,
+                    633,
+                    1009,
+                    642
+                  ],
+                  "selected": true,
+                  "tile_xy": [
+                    31,
+                    29
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    650,
+                    881,
+                    659
+                  ],
+                  "label": "THE HAND OF GOD",
+                  "population_bounds": [
+                    1004,
+                    650,
+                    1009,
+                    659
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    15,
+                    29
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    667,
+                    879,
+                    677
+                  ],
+                  "label": "THE GLORY OF GOD",
+                  "population_bounds": [
+                    1004,
+                    667,
+                    1009,
+                    676
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    7,
+                    31
+                  ]
+                }
+              ],
+              "changed_bounds": [
+                15,
+                599,
+                140,
+                744
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "technologies": [
+                {
+                  "bounds": [
+                    15,
+                    599,
+                    78,
+                    609
+                  ],
+                  "label": "BIOGENETICS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    616,
+                    96,
+                    625
+                  ],
+                  "label": "INDUSTRIAL BASE",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    633,
+                    130,
+                    642
+                  ],
+                  "label": "INFORMATION NETWORKS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    14,
+                    650,
+                    100,
+                    660
+                  ],
+                  "label": "APPLIED PHYSICS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    667,
+                    83,
+                    677
+                  ],
+                  "label": "SOCIAL PSYCH",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    684,
+                    106,
+                    694
+                  ],
+                  "label": "DOCTRINE: MOBILITY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    701,
+                    107,
+                    711
+                  ],
+                  "label": "CENTAURI ECOLOGY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    718,
+                    116,
+                    728
+                  ],
+                  "label": "SUPERCONDUCTOR (*)",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    735,
+                    140,
+                    744
+                  ],
+                  "label": "NONLINEAR MATHEMATICS",
+                  "selected": true
+                }
+              ]
+            }
+          },
+          {
+            "id": "tech-arrowdown",
+            "locations": {
+              "bases": [
+                {
+                  "bounds": [
+                    790,
+                    599,
+                    875,
+                    608
+                  ],
+                  "label": "NEW JERUSALEM",
+                  "population_bounds": [
+                    1004,
+                    599,
+                    1009,
+                    608
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    22,
+                    26
+                  ]
+                },
+                {
+                  "bounds": [
+                    790,
+                    616,
+                    865,
+                    626
+                  ],
+                  "label": "FROM ON HIGH",
+                  "population_bounds": [
+                    1004,
+                    616,
+                    1009,
+                    625
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    27,
+                    25
+                  ]
+                },
+                {
+                  "bounds": [
+                    790,
+                    633,
+                    900,
+                    643
+                  ],
+                  "label": "RIGHTEOUS SENTENCE",
+                  "population_bounds": [
+                    1004,
+                    633,
+                    1009,
+                    642
+                  ],
+                  "selected": true,
+                  "tile_xy": [
+                    31,
+                    29
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    650,
+                    881,
+                    659
+                  ],
+                  "label": "THE HAND OF GOD",
+                  "population_bounds": [
+                    1004,
+                    650,
+                    1009,
+                    659
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    15,
+                    29
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    667,
+                    879,
+                    677
+                  ],
+                  "label": "THE GLORY OF GOD",
+                  "population_bounds": [
+                    1004,
+                    667,
+                    1009,
+                    676
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    7,
+                    31
+                  ]
+                }
+              ],
+              "changed_bounds": null,
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "technologies": [
+                {
+                  "bounds": [
+                    15,
+                    599,
+                    78,
+                    609
+                  ],
+                  "label": "BIOGENETICS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    616,
+                    96,
+                    625
+                  ],
+                  "label": "INDUSTRIAL BASE",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    633,
+                    130,
+                    642
+                  ],
+                  "label": "INFORMATION NETWORKS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    14,
+                    650,
+                    100,
+                    660
+                  ],
+                  "label": "APPLIED PHYSICS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    667,
+                    83,
+                    677
+                  ],
+                  "label": "SOCIAL PSYCH",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    684,
+                    106,
+                    694
+                  ],
+                  "label": "DOCTRINE: MOBILITY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    701,
+                    107,
+                    711
+                  ],
+                  "label": "CENTAURI ECOLOGY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    718,
+                    116,
+                    728
+                  ],
+                  "label": "SUPERCONDUCTOR (*)",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    735,
+                    140,
+                    744
+                  ],
+                  "label": "NONLINEAR MATHEMATICS",
+                  "selected": true
+                }
+              ]
+            }
+          },
+          {
+            "id": "tech-end",
+            "locations": {
+              "bases": [
+                {
+                  "bounds": [
+                    790,
+                    599,
+                    875,
+                    608
+                  ],
+                  "label": "NEW JERUSALEM",
+                  "population_bounds": [
+                    1004,
+                    599,
+                    1009,
+                    608
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    22,
+                    26
+                  ]
+                },
+                {
+                  "bounds": [
+                    790,
+                    616,
+                    865,
+                    626
+                  ],
+                  "label": "FROM ON HIGH",
+                  "population_bounds": [
+                    1004,
+                    616,
+                    1009,
+                    625
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    27,
+                    25
+                  ]
+                },
+                {
+                  "bounds": [
+                    790,
+                    633,
+                    900,
+                    643
+                  ],
+                  "label": "RIGHTEOUS SENTENCE",
+                  "population_bounds": [
+                    1004,
+                    633,
+                    1009,
+                    642
+                  ],
+                  "selected": true,
+                  "tile_xy": [
+                    31,
+                    29
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    650,
+                    881,
+                    659
+                  ],
+                  "label": "THE HAND OF GOD",
+                  "population_bounds": [
+                    1004,
+                    650,
+                    1009,
+                    659
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    15,
+                    29
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    667,
+                    879,
+                    677
+                  ],
+                  "label": "THE GLORY OF GOD",
+                  "population_bounds": [
+                    1004,
+                    667,
+                    1009,
+                    676
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    7,
+                    31
+                  ]
+                }
+              ],
+              "changed_bounds": null,
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "technologies": [
+                {
+                  "bounds": [
+                    15,
+                    599,
+                    78,
+                    609
+                  ],
+                  "label": "BIOGENETICS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    616,
+                    96,
+                    625
+                  ],
+                  "label": "INDUSTRIAL BASE",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    633,
+                    130,
+                    642
+                  ],
+                  "label": "INFORMATION NETWORKS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    14,
+                    650,
+                    100,
+                    660
+                  ],
+                  "label": "APPLIED PHYSICS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    667,
+                    83,
+                    677
+                  ],
+                  "label": "SOCIAL PSYCH",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    684,
+                    106,
+                    694
+                  ],
+                  "label": "DOCTRINE: MOBILITY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    701,
+                    107,
+                    711
+                  ],
+                  "label": "CENTAURI ECOLOGY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    718,
+                    116,
+                    728
+                  ],
+                  "label": "SUPERCONDUCTOR (*)",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    735,
+                    140,
+                    744
+                  ],
+                  "label": "NONLINEAR MATHEMATICS",
+                  "selected": true
+                }
+              ]
+            }
+          },
+          {
+            "id": "tech-home",
+            "locations": {
+              "bases": [
+                {
+                  "bounds": [
+                    790,
+                    599,
+                    875,
+                    608
+                  ],
+                  "label": "NEW JERUSALEM",
+                  "population_bounds": [
+                    1004,
+                    599,
+                    1009,
+                    608
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    22,
+                    26
+                  ]
+                },
+                {
+                  "bounds": [
+                    790,
+                    616,
+                    865,
+                    626
+                  ],
+                  "label": "FROM ON HIGH",
+                  "population_bounds": [
+                    1004,
+                    616,
+                    1009,
+                    625
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    27,
+                    25
+                  ]
+                },
+                {
+                  "bounds": [
+                    790,
+                    633,
+                    900,
+                    643
+                  ],
+                  "label": "RIGHTEOUS SENTENCE",
+                  "population_bounds": [
+                    1004,
+                    633,
+                    1009,
+                    642
+                  ],
+                  "selected": true,
+                  "tile_xy": [
+                    31,
+                    29
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    650,
+                    881,
+                    659
+                  ],
+                  "label": "THE HAND OF GOD",
+                  "population_bounds": [
+                    1004,
+                    650,
+                    1009,
+                    659
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    15,
+                    29
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    667,
+                    879,
+                    677
+                  ],
+                  "label": "THE GLORY OF GOD",
+                  "population_bounds": [
+                    1004,
+                    667,
+                    1009,
+                    676
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    7,
+                    31
+                  ]
+                }
+              ],
+              "changed_bounds": null,
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "technologies": [
+                {
+                  "bounds": [
+                    15,
+                    599,
+                    78,
+                    609
+                  ],
+                  "label": "BIOGENETICS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    616,
+                    96,
+                    625
+                  ],
+                  "label": "INDUSTRIAL BASE",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    633,
+                    130,
+                    642
+                  ],
+                  "label": "INFORMATION NETWORKS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    14,
+                    650,
+                    100,
+                    660
+                  ],
+                  "label": "APPLIED PHYSICS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    667,
+                    83,
+                    677
+                  ],
+                  "label": "SOCIAL PSYCH",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    684,
+                    106,
+                    694
+                  ],
+                  "label": "DOCTRINE: MOBILITY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    701,
+                    107,
+                    711
+                  ],
+                  "label": "CENTAURI ECOLOGY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    718,
+                    116,
+                    728
+                  ],
+                  "label": "SUPERCONDUCTOR (*)",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    735,
+                    140,
+                    744
+                  ],
+                  "label": "NONLINEAR MATHEMATICS",
+                  "selected": true
+                }
+              ]
+            }
+          },
+          {
+            "id": "wheel-down-01",
+            "locations": {
+              "bases": [
+                {
+                  "bounds": [
+                    790,
+                    599,
+                    875,
+                    608
+                  ],
+                  "label": "NEW JERUSALEM",
+                  "population_bounds": [
+                    1004,
+                    599,
+                    1009,
+                    608
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    22,
+                    26
+                  ]
+                },
+                {
+                  "bounds": [
+                    790,
+                    616,
+                    865,
+                    626
+                  ],
+                  "label": "FROM ON HIGH",
+                  "population_bounds": [
+                    1004,
+                    616,
+                    1009,
+                    625
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    27,
+                    25
+                  ]
+                },
+                {
+                  "bounds": [
+                    790,
+                    633,
+                    900,
+                    643
+                  ],
+                  "label": "RIGHTEOUS SENTENCE",
+                  "population_bounds": [
+                    1004,
+                    633,
+                    1009,
+                    642
+                  ],
+                  "selected": true,
+                  "tile_xy": [
+                    31,
+                    29
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    650,
+                    881,
+                    659
+                  ],
+                  "label": "THE HAND OF GOD",
+                  "population_bounds": [
+                    1004,
+                    650,
+                    1009,
+                    659
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    15,
+                    29
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    667,
+                    879,
+                    677
+                  ],
+                  "label": "THE GLORY OF GOD",
+                  "population_bounds": [
+                    1004,
+                    667,
+                    1009,
+                    676
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    7,
+                    31
+                  ]
+                }
+              ],
+              "changed_bounds": [
+                14,
+                599,
+                235,
+                745
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "technologies": [
+                {
+                  "bounds": [
+                    15,
+                    599,
+                    83,
+                    609
+                  ],
+                  "label": "SOCIAL PSYCH",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    616,
+                    106,
+                    626
+                  ],
+                  "label": "DOCTRINE: MOBILITY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    633,
+                    107,
+                    643
+                  ],
+                  "label": "CENTAURI ECOLOGY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    650,
+                    116,
+                    660
+                  ],
+                  "label": "SUPERCONDUCTOR (*)",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    667,
+                    140,
+                    676
+                  ],
+                  "label": "NONLINEAR MATHEMATICS",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    15,
+                    684,
+                    105,
+                    694
+                  ],
+                  "label": "FUSION POWER (*)",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    14,
+                    701,
+                    169,
+                    711
+                  ],
+                  "label": "ADVANCED SUBATOMIC THEORY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    718,
+                    140,
+                    728
+                  ],
+                  "label": "HIGH ENERGY CHEMISTRY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    735,
+                    133,
+                    745
+                  ],
+                  "label": "SUPERSTRING THEORY (*)",
+                  "selected": false
+                }
+              ]
+            }
+          },
+          {
+            "id": "wheel-down-02",
+            "locations": {
+              "bases": [
+                {
+                  "bounds": [
+                    790,
+                    599,
+                    875,
+                    608
+                  ],
+                  "label": "NEW JERUSALEM",
+                  "population_bounds": [
+                    1004,
+                    599,
+                    1009,
+                    608
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    22,
+                    26
+                  ]
+                },
+                {
+                  "bounds": [
+                    790,
+                    616,
+                    865,
+                    626
+                  ],
+                  "label": "FROM ON HIGH",
+                  "population_bounds": [
+                    1004,
+                    616,
+                    1009,
+                    625
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    27,
+                    25
+                  ]
+                },
+                {
+                  "bounds": [
+                    790,
+                    633,
+                    900,
+                    643
+                  ],
+                  "label": "RIGHTEOUS SENTENCE",
+                  "population_bounds": [
+                    1004,
+                    633,
+                    1009,
+                    642
+                  ],
+                  "selected": true,
+                  "tile_xy": [
+                    31,
+                    29
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    650,
+                    881,
+                    659
+                  ],
+                  "label": "THE HAND OF GOD",
+                  "population_bounds": [
+                    1004,
+                    650,
+                    1009,
+                    659
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    15,
+                    29
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    667,
+                    879,
+                    677
+                  ],
+                  "label": "THE GLORY OF GOD",
+                  "population_bounds": [
+                    1004,
+                    667,
+                    1009,
+                    676
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    7,
+                    31
+                  ]
+                }
+              ],
+              "changed_bounds": [
+                14,
+                599,
+                235,
+                745
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "technologies": [
+                {
+                  "bounds": [
+                    15,
+                    599,
+                    140,
+                    608
+                  ],
+                  "label": "NONLINEAR MATHEMATICS",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    15,
+                    616,
+                    105,
+                    626
+                  ],
+                  "label": "FUSION POWER (*)",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    14,
+                    633,
+                    169,
+                    643
+                  ],
+                  "label": "ADVANCED SUBATOMIC THEORY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    650,
+                    140,
+                    660
+                  ],
+                  "label": "HIGH ENERGY CHEMISTRY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    667,
+                    133,
+                    677
+                  ],
+                  "label": "SUPERSTRING THEORY (*)",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    14,
+                    684,
+                    168,
+                    694
+                  ],
+                  "label": "ADVANCED MILITARY ALGORITHMS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    701,
+                    132,
+                    711
+                  ],
+                  "label": "POLYMORPHIC SOFTWARE",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    718,
+                    159,
+                    728
+                  ],
+                  "label": "PRE-SENTIENT ALGORITHMS (*)",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    735,
+                    119,
+                    745
+                  ],
+                  "label": "PLANETARY NETWORKS",
+                  "selected": false
+                }
+              ]
+            }
+          },
+          {
+            "id": "wheel-down-03",
+            "locations": {
+              "bases": [
+                {
+                  "bounds": [
+                    790,
+                    599,
+                    875,
+                    608
+                  ],
+                  "label": "NEW JERUSALEM",
+                  "population_bounds": [
+                    1004,
+                    599,
+                    1009,
+                    608
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    22,
+                    26
+                  ]
+                },
+                {
+                  "bounds": [
+                    790,
+                    616,
+                    865,
+                    626
+                  ],
+                  "label": "FROM ON HIGH",
+                  "population_bounds": [
+                    1004,
+                    616,
+                    1009,
+                    625
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    27,
+                    25
+                  ]
+                },
+                {
+                  "bounds": [
+                    790,
+                    633,
+                    900,
+                    643
+                  ],
+                  "label": "RIGHTEOUS SENTENCE",
+                  "population_bounds": [
+                    1004,
+                    633,
+                    1009,
+                    642
+                  ],
+                  "selected": true,
+                  "tile_xy": [
+                    31,
+                    29
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    650,
+                    881,
+                    659
+                  ],
+                  "label": "THE HAND OF GOD",
+                  "population_bounds": [
+                    1004,
+                    650,
+                    1009,
+                    659
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    15,
+                    29
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    667,
+                    879,
+                    677
+                  ],
+                  "label": "THE GLORY OF GOD",
+                  "population_bounds": [
+                    1004,
+                    667,
+                    1009,
+                    676
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    7,
+                    31
+                  ]
+                }
+              ],
+              "changed_bounds": [
+                14,
+                599,
+                235,
+                745
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "technologies": [
+                {
+                  "bounds": [
+                    15,
+                    599,
+                    133,
+                    609
+                  ],
+                  "label": "SUPERSTRING THEORY (*)",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    14,
+                    616,
+                    168,
+                    626
+                  ],
+                  "label": "ADVANCED MILITARY ALGORITHMS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    633,
+                    132,
+                    643
+                  ],
+                  "label": "POLYMORPHIC SOFTWARE",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    650,
+                    159,
+                    660
+                  ],
+                  "label": "PRE-SENTIENT ALGORITHMS (*)",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    667,
+                    119,
+                    677
+                  ],
+                  "label": "PLANETARY NETWORKS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    684,
+                    109,
+                    693
+                  ],
+                  "label": "DOCTRINE: INITIATIVE",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    701,
+                    115,
+                    711
+                  ],
+                  "label": "DOCTRINE: FLEXIBILITY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    718,
+                    118,
+                    728
+                  ],
+                  "label": "INTELLECTUAL INTEGRITY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    735,
+                    133,
+                    745
+                  ],
+                  "label": "SYNTHETIC FOSSIL FUELS",
+                  "selected": false
+                }
+              ]
+            }
+          },
+          {
+            "id": "wheel-down-04",
+            "locations": {
+              "bases": [
+                {
+                  "bounds": [
+                    790,
+                    599,
+                    875,
+                    608
+                  ],
+                  "label": "NEW JERUSALEM",
+                  "population_bounds": [
+                    1004,
+                    599,
+                    1009,
+                    608
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    22,
+                    26
+                  ]
+                },
+                {
+                  "bounds": [
+                    790,
+                    616,
+                    865,
+                    626
+                  ],
+                  "label": "FROM ON HIGH",
+                  "population_bounds": [
+                    1004,
+                    616,
+                    1009,
+                    625
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    27,
+                    25
+                  ]
+                },
+                {
+                  "bounds": [
+                    790,
+                    633,
+                    900,
+                    643
+                  ],
+                  "label": "RIGHTEOUS SENTENCE",
+                  "population_bounds": [
+                    1004,
+                    633,
+                    1009,
+                    642
+                  ],
+                  "selected": true,
+                  "tile_xy": [
+                    31,
+                    29
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    650,
+                    881,
+                    659
+                  ],
+                  "label": "THE HAND OF GOD",
+                  "population_bounds": [
+                    1004,
+                    650,
+                    1009,
+                    659
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    15,
+                    29
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    667,
+                    879,
+                    677
+                  ],
+                  "label": "THE GLORY OF GOD",
+                  "population_bounds": [
+                    1004,
+                    667,
+                    1009,
+                    676
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    7,
+                    31
+                  ]
+                }
+              ],
+              "changed_bounds": [
+                14,
+                599,
+                235,
+                745
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "technologies": [
+                {
+                  "bounds": [
+                    15,
+                    599,
+                    119,
+                    609
+                  ],
+                  "label": "PLANETARY NETWORKS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    616,
+                    109,
+                    625
+                  ],
+                  "label": "DOCTRINE: INITIATIVE",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    633,
+                    115,
+                    643
+                  ],
+                  "label": "DOCTRINE: FLEXIBILITY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    650,
+                    118,
+                    660
+                  ],
+                  "label": "INTELLECTUAL INTEGRITY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    667,
+                    133,
+                    677
+                  ],
+                  "label": "SYNTHETIC FOSSIL FUELS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    684,
+                    118,
+                    693
+                  ],
+                  "label": "DOCTRINE: AIR POWER",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    701,
+                    103,
+                    711
+                  ],
+                  "label": "DOCTRINE: LOYALTY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    718,
+                    102,
+                    727
+                  ],
+                  "label": "ETHICAL CALCULUS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    735,
+                    129,
+                    744
+                  ],
+                  "label": "INDUSTRIAL ECONOMICS",
+                  "selected": false
+                }
+              ]
+            }
+          },
+          {
+            "id": "wheel-down-05",
+            "locations": {
+              "bases": [
+                {
+                  "bounds": [
+                    790,
+                    599,
+                    875,
+                    608
+                  ],
+                  "label": "NEW JERUSALEM",
+                  "population_bounds": [
+                    1004,
+                    599,
+                    1009,
+                    608
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    22,
+                    26
+                  ]
+                },
+                {
+                  "bounds": [
+                    790,
+                    616,
+                    865,
+                    626
+                  ],
+                  "label": "FROM ON HIGH",
+                  "population_bounds": [
+                    1004,
+                    616,
+                    1009,
+                    625
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    27,
+                    25
+                  ]
+                },
+                {
+                  "bounds": [
+                    790,
+                    633,
+                    900,
+                    643
+                  ],
+                  "label": "RIGHTEOUS SENTENCE",
+                  "population_bounds": [
+                    1004,
+                    633,
+                    1009,
+                    642
+                  ],
+                  "selected": true,
+                  "tile_xy": [
+                    31,
+                    29
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    650,
+                    881,
+                    659
+                  ],
+                  "label": "THE HAND OF GOD",
+                  "population_bounds": [
+                    1004,
+                    650,
+                    1009,
+                    659
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    15,
+                    29
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    667,
+                    879,
+                    677
+                  ],
+                  "label": "THE GLORY OF GOD",
+                  "population_bounds": [
+                    1004,
+                    667,
+                    1009,
+                    676
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    7,
+                    31
+                  ]
+                }
+              ],
+              "changed_bounds": [
+                15,
+                599,
+                235,
+                745
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "technologies": [
+                {
+                  "bounds": [
+                    15,
+                    599,
+                    133,
+                    609
+                  ],
+                  "label": "SYNTHETIC FOSSIL FUELS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    616,
+                    118,
+                    625
+                  ],
+                  "label": "DOCTRINE: AIR POWER",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    633,
+                    103,
+                    643
+                  ],
+                  "label": "DOCTRINE: LOYALTY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    650,
+                    102,
+                    659
+                  ],
+                  "label": "ETHICAL CALCULUS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    667,
+                    129,
+                    676
+                  ],
+                  "label": "INDUSTRIAL ECONOMICS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    684,
+                    129,
+                    693
+                  ],
+                  "label": "INDUSTRIAL AUTOMATION",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    701,
+                    119,
+                    710
+                  ],
+                  "label": "CENTAURI MEDITATION",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    718,
+                    164,
+                    727
+                  ],
+                  "label": "SECRETS OF THE HUMAN BRAIN",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    735,
+                    90,
+                    745
+                  ],
+                  "label": "GENE SPLICING",
+                  "selected": false
+                }
+              ]
+            }
+          },
+          {
+            "id": "wheel-down-06",
+            "locations": {
+              "bases": [
+                {
+                  "bounds": [
+                    790,
+                    599,
+                    875,
+                    608
+                  ],
+                  "label": "NEW JERUSALEM",
+                  "population_bounds": [
+                    1004,
+                    599,
+                    1009,
+                    608
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    22,
+                    26
+                  ]
+                },
+                {
+                  "bounds": [
+                    790,
+                    616,
+                    865,
+                    626
+                  ],
+                  "label": "FROM ON HIGH",
+                  "population_bounds": [
+                    1004,
+                    616,
+                    1009,
+                    625
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    27,
+                    25
+                  ]
+                },
+                {
+                  "bounds": [
+                    790,
+                    633,
+                    900,
+                    643
+                  ],
+                  "label": "RIGHTEOUS SENTENCE",
+                  "population_bounds": [
+                    1004,
+                    633,
+                    1009,
+                    642
+                  ],
+                  "selected": true,
+                  "tile_xy": [
+                    31,
+                    29
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    650,
+                    881,
+                    659
+                  ],
+                  "label": "THE HAND OF GOD",
+                  "population_bounds": [
+                    1004,
+                    650,
+                    1009,
+                    659
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    15,
+                    29
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    667,
+                    879,
+                    677
+                  ],
+                  "label": "THE GLORY OF GOD",
+                  "population_bounds": [
+                    1004,
+                    667,
+                    1009,
+                    676
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    7,
+                    31
+                  ]
+                }
+              ],
+              "changed_bounds": [
+                15,
+                599,
+                235,
+                745
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "technologies": [
+                {
+                  "bounds": [
+                    15,
+                    599,
+                    129,
+                    608
+                  ],
+                  "label": "INDUSTRIAL ECONOMICS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    616,
+                    129,
+                    625
+                  ],
+                  "label": "INDUSTRIAL AUTOMATION",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    633,
+                    119,
+                    642
+                  ],
+                  "label": "CENTAURI MEDITATION",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    650,
+                    164,
+                    659
+                  ],
+                  "label": "SECRETS OF THE HUMAN BRAIN",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    667,
+                    90,
+                    677
+                  ],
+                  "label": "GENE SPLICING",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    684,
+                    102,
+                    694
+                  ],
+                  "label": "BIO-ENGINEERING",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    701,
+                    96,
+                    711
+                  ],
+                  "label": "NEURAL GRAFTING",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    718,
+                    94,
+                    728
+                  ],
+                  "label": "CYBERETHICS (*)",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    735,
+                    112,
+                    745
+                  ],
+                  "label": "CENTAURI EMPATHY",
+                  "selected": false
+                }
+              ]
+            }
+          },
+          {
+            "id": "wheel-down-07",
+            "locations": {
+              "bases": [
+                {
+                  "bounds": [
+                    790,
+                    599,
+                    875,
+                    608
+                  ],
+                  "label": "NEW JERUSALEM",
+                  "population_bounds": [
+                    1004,
+                    599,
+                    1009,
+                    608
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    22,
+                    26
+                  ]
+                },
+                {
+                  "bounds": [
+                    790,
+                    616,
+                    865,
+                    626
+                  ],
+                  "label": "FROM ON HIGH",
+                  "population_bounds": [
+                    1004,
+                    616,
+                    1009,
+                    625
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    27,
+                    25
+                  ]
+                },
+                {
+                  "bounds": [
+                    790,
+                    633,
+                    900,
+                    643
+                  ],
+                  "label": "RIGHTEOUS SENTENCE",
+                  "population_bounds": [
+                    1004,
+                    633,
+                    1009,
+                    642
+                  ],
+                  "selected": true,
+                  "tile_xy": [
+                    31,
+                    29
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    650,
+                    881,
+                    659
+                  ],
+                  "label": "THE HAND OF GOD",
+                  "population_bounds": [
+                    1004,
+                    650,
+                    1009,
+                    659
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    15,
+                    29
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    667,
+                    879,
+                    677
+                  ],
+                  "label": "THE GLORY OF GOD",
+                  "population_bounds": [
+                    1004,
+                    667,
+                    1009,
+                    676
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    7,
+                    31
+                  ]
+                }
+              ],
+              "changed_bounds": [
+                15,
+                599,
+                235,
+                745
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "technologies": [
+                {
+                  "bounds": [
+                    15,
+                    599,
+                    90,
+                    609
+                  ],
+                  "label": "GENE SPLICING",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    616,
+                    102,
+                    626
+                  ],
+                  "label": "BIO-ENGINEERING",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    633,
+                    96,
+                    643
+                  ],
+                  "label": "NEURAL GRAFTING",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    650,
+                    94,
+                    660
+                  ],
+                  "label": "CYBERETHICS (*)",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    667,
+                    112,
+                    677
+                  ],
+                  "label": "CENTAURI EMPATHY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    684,
+                    140,
+                    694
+                  ],
+                  "label": "ECOLOGICAL ENGINEERING",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    701,
+                    116,
+                    711
+                  ],
+                  "label": "OPTICAL COMPUTERS",
+                  "selected": false
+                }
+              ]
+            }
+          },
+          {
+            "id": "wheel-down-08",
+            "locations": {
+              "bases": [
+                {
+                  "bounds": [
+                    790,
+                    599,
+                    875,
+                    608
+                  ],
+                  "label": "NEW JERUSALEM",
+                  "population_bounds": [
+                    1004,
+                    599,
+                    1009,
+                    608
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    22,
+                    26
+                  ]
+                },
+                {
+                  "bounds": [
+                    790,
+                    616,
+                    865,
+                    626
+                  ],
+                  "label": "FROM ON HIGH",
+                  "population_bounds": [
+                    1004,
+                    616,
+                    1009,
+                    625
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    27,
+                    25
+                  ]
+                },
+                {
+                  "bounds": [
+                    790,
+                    633,
+                    900,
+                    643
+                  ],
+                  "label": "RIGHTEOUS SENTENCE",
+                  "population_bounds": [
+                    1004,
+                    633,
+                    1009,
+                    642
+                  ],
+                  "selected": true,
+                  "tile_xy": [
+                    31,
+                    29
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    650,
+                    881,
+                    659
+                  ],
+                  "label": "THE HAND OF GOD",
+                  "population_bounds": [
+                    1004,
+                    650,
+                    1009,
+                    659
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    15,
+                    29
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    667,
+                    879,
+                    677
+                  ],
+                  "label": "THE GLORY OF GOD",
+                  "population_bounds": [
+                    1004,
+                    667,
+                    1009,
+                    676
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    7,
+                    31
+                  ]
+                }
+              ],
+              "changed_bounds": [
+                15,
+                599,
+                235,
+                734
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "technologies": [
+                {
+                  "bounds": [
+                    15,
+                    599,
+                    112,
+                    609
+                  ],
+                  "label": "CENTAURI EMPATHY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    616,
+                    140,
+                    626
+                  ],
+                  "label": "ECOLOGICAL ENGINEERING",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    633,
+                    116,
+                    643
+                  ],
+                  "label": "OPTICAL COMPUTERS",
+                  "selected": false
+                }
+              ]
+            }
+          },
+          {
+            "id": "wheel-down-09",
+            "locations": {
+              "bases": [
+                {
+                  "bounds": [
+                    790,
+                    599,
+                    875,
+                    608
+                  ],
+                  "label": "NEW JERUSALEM",
+                  "population_bounds": [
+                    1004,
+                    599,
+                    1009,
+                    608
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    22,
+                    26
+                  ]
+                },
+                {
+                  "bounds": [
+                    790,
+                    616,
+                    865,
+                    626
+                  ],
+                  "label": "FROM ON HIGH",
+                  "population_bounds": [
+                    1004,
+                    616,
+                    1009,
+                    625
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    27,
+                    25
+                  ]
+                },
+                {
+                  "bounds": [
+                    790,
+                    633,
+                    900,
+                    643
+                  ],
+                  "label": "RIGHTEOUS SENTENCE",
+                  "population_bounds": [
+                    1004,
+                    633,
+                    1009,
+                    642
+                  ],
+                  "selected": true,
+                  "tile_xy": [
+                    31,
+                    29
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    650,
+                    881,
+                    659
+                  ],
+                  "label": "THE HAND OF GOD",
+                  "population_bounds": [
+                    1004,
+                    650,
+                    1009,
+                    659
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    15,
+                    29
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    667,
+                    879,
+                    677
+                  ],
+                  "label": "THE GLORY OF GOD",
+                  "population_bounds": [
+                    1004,
+                    667,
+                    1009,
+                    676
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    7,
+                    31
+                  ]
+                }
+              ],
+              "changed_bounds": [
+                15,
+                599,
+                235,
+                741
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "technologies": [
+                {
+                  "bounds": [
+                    15,
+                    599,
+                    116,
+                    609
+                  ],
+                  "label": "OPTICAL COMPUTERS",
+                  "selected": false
+                }
+              ]
+            }
+          },
+          {
+            "id": "wheel-down-10",
+            "locations": {
+              "bases": [
+                {
+                  "bounds": [
+                    790,
+                    599,
+                    875,
+                    608
+                  ],
+                  "label": "NEW JERUSALEM",
+                  "population_bounds": [
+                    1004,
+                    599,
+                    1009,
+                    608
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    22,
+                    26
+                  ]
+                },
+                {
+                  "bounds": [
+                    790,
+                    616,
+                    865,
+                    626
+                  ],
+                  "label": "FROM ON HIGH",
+                  "population_bounds": [
+                    1004,
+                    616,
+                    1009,
+                    625
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    27,
+                    25
+                  ]
+                },
+                {
+                  "bounds": [
+                    790,
+                    633,
+                    900,
+                    643
+                  ],
+                  "label": "RIGHTEOUS SENTENCE",
+                  "population_bounds": [
+                    1004,
+                    633,
+                    1009,
+                    642
+                  ],
+                  "selected": true,
+                  "tile_xy": [
+                    31,
+                    29
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    650,
+                    881,
+                    659
+                  ],
+                  "label": "THE HAND OF GOD",
+                  "population_bounds": [
+                    1004,
+                    650,
+                    1009,
+                    659
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    15,
+                    29
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    667,
+                    879,
+                    677
+                  ],
+                  "label": "THE GLORY OF GOD",
+                  "population_bounds": [
+                    1004,
+                    667,
+                    1009,
+                    676
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    7,
+                    31
+                  ]
+                }
+              ],
+              "changed_bounds": null,
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "technologies": [
+                {
+                  "bounds": [
+                    15,
+                    599,
+                    116,
+                    609
+                  ],
+                  "label": "OPTICAL COMPUTERS",
+                  "selected": false
+                }
+              ]
+            }
+          },
+          {
+            "id": "wheel-restored-top",
+            "locations": {
+              "bases": [
+                {
+                  "bounds": [
+                    790,
+                    599,
+                    875,
+                    608
+                  ],
+                  "label": "NEW JERUSALEM",
+                  "population_bounds": [
+                    1004,
+                    599,
+                    1009,
+                    608
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    22,
+                    26
+                  ]
+                },
+                {
+                  "bounds": [
+                    790,
+                    616,
+                    865,
+                    626
+                  ],
+                  "label": "FROM ON HIGH",
+                  "population_bounds": [
+                    1004,
+                    616,
+                    1009,
+                    625
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    27,
+                    25
+                  ]
+                },
+                {
+                  "bounds": [
+                    790,
+                    633,
+                    900,
+                    643
+                  ],
+                  "label": "RIGHTEOUS SENTENCE",
+                  "population_bounds": [
+                    1004,
+                    633,
+                    1009,
+                    642
+                  ],
+                  "selected": true,
+                  "tile_xy": [
+                    31,
+                    29
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    650,
+                    881,
+                    659
+                  ],
+                  "label": "THE HAND OF GOD",
+                  "population_bounds": [
+                    1004,
+                    650,
+                    1009,
+                    659
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    15,
+                    29
+                  ]
+                },
+                {
+                  "bounds": [
+                    789,
+                    667,
+                    879,
+                    677
+                  ],
+                  "label": "THE GLORY OF GOD",
+                  "population_bounds": [
+                    1004,
+                    667,
+                    1009,
+                    676
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    7,
+                    31
+                  ]
+                }
+              ],
+              "changed_bounds": [
+                14,
+                599,
+                235,
+                744
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "technologies": [
+                {
+                  "bounds": [
+                    15,
+                    599,
+                    78,
+                    609
+                  ],
+                  "label": "BIOGENETICS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    616,
+                    96,
+                    625
+                  ],
+                  "label": "INDUSTRIAL BASE",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    633,
+                    130,
+                    642
+                  ],
+                  "label": "INFORMATION NETWORKS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    14,
+                    650,
+                    100,
+                    660
+                  ],
+                  "label": "APPLIED PHYSICS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    667,
+                    83,
+                    677
+                  ],
+                  "label": "SOCIAL PSYCH",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    684,
+                    106,
+                    694
+                  ],
+                  "label": "DOCTRINE: MOBILITY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    701,
+                    107,
+                    711
+                  ],
+                  "label": "CENTAURI ECOLOGY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    718,
+                    116,
+                    728
+                  ],
+                  "label": "SUPERCONDUCTOR (*)",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    15,
+                    735,
+                    140,
+                    744
+                  ],
+                  "label": "NONLINEAR MATHEMATICS",
+                  "selected": true
+                }
+              ]
+            }
+          },
+          {
+            "id": "profile-closed",
+            "locations": {
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    852,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      832,
+                      743,
+                      852,
+                      752
+                    ],
+                    "label": "449"
+                  },
+                  "label": "ENERGY: 449"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2252"
+                }
+              },
+              "choices": [
+                {
+                  "bounds": [
+                    183,
+                    414,
+                    838,
+                    433
+                  ],
+                  "glyph_bounds": [
+                    186,
+                    418,
+                    406,
+                    432
+                  ],
+                  "label": "YES, SWITCH TO MAIN VIEWSCREEN.",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    183,
+                    436,
+                    838,
+                    455
+                  ],
+                  "glyph_bounds": [
+                    187,
+                    440,
+                    340,
+                    454
+                  ],
+                  "label": "NO, CLOSE THE CHANNEL.",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    183,
+                    458,
+                    838,
+                    477
+                  ],
+                  "glyph_bounds": [
+                    187,
+                    462,
+                    388,
+                    476
+                  ],
+                  "label": "DISPLAY FACTION LEADER PROFILE.",
+                  "selected": false
+                }
+              ],
+              "message_prefix_bounds": [
+                321,
+                250,
+                653,
+                262
+              ],
+              "ok": {
+                "bounds": [
+                  183,
+                  488,
+                  838,
+                  508
+                ],
+                "glyph": {
+                  "bounds": [
+                    501,
+                    492,
+                    520,
+                    504
+                  ],
+                  "label": "OK"
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            }
+          }
+        ],
+        "verified_profile_prefix": 3
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "05301bbda6c68ecf944174e3c8011f1f7dd14f650ab2364d04468c97c63ad9a6",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "classic-hotseat-dogpile-intelligence-v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "0a61eb3642df750c0d5e516c3e3efeb4ad5ae7e1ce3163617759449327952a01",
+    "kind": "original-executable",
+    "name": "smac-classic-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "3d79a293ede140686a838df7462172f88d498465600346541fab53de80c07845",
+  "version": 1
+}

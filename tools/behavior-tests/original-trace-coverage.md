@@ -2141,6 +2141,45 @@ return have measured locations and preserve the final state.
 [Original technology gift and Pact contract](state_trace/ai-hive-gift-pact-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-gift-pact.json)
 
+The original right-click Drop Pods case adds 22 measured checkpoints.
+A target nine squares away produces the original eight-square limit
+warning. The Workshop design lands at the eight-square target (27, 59),
+then drops again to (24, 62) in the same year. Damage rises from two to
+four while normal movement stays available. A southeast step spends it.
+The menu states, refusal, viewport controls, target map tiles, and all
+seven factions' actor and treasury states are recorded.
+[Original Drop Pods range contract](state_trace/design-workshop-drop-pods-range.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-drop-pods-range.json)
+
+The original Cancel Pact pair adds fourteen checkpoints. Declining
+keeps the native Pact. Confirming restores Treaty and opens the original
+Operations Director notice. Further Business then omits Cancel Pact and
+the Hive-to-Gaia patience field advances from one to two. Every measured
+unit, base and visibility mask persists in this fixture. The original
+notice and both decision buttons have measured viewport locations.
+[Original Cancel Pact contract](state_trace/ai-hive-cancel-pact-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-cancel-pact.json)
+
+The original two-city Governor case adds 35 checkpoints. An original
+editor-placed Colony Pod founds Test Grove through the ordinary Build
+Base command after the editor is disabled. A single-city report edit
+affects Test Grove. Select All highlights both rows and applies its
+settings to both, even though the original dialog title names Gaia's
+Landing. Original city arrows and individual report rows independently
+verify the result. The game remains in MY2101.
+[Original Governor scope contract](ui/classic-governor-base-scope.md) ·
+[Original observations](ui/observations/smac-gog-classic-governor-base-scope.json)
+
+The original Believer intelligence lists add 19 checkpoints and
+measure all 35 displayed technologies as well as five base rows. Base
+and technology clicks change separate highlights. The recorded Arrow
+Down, End and Home actions leave the active selections unchanged.
+Mouse-wheel scrolling moves the selected technology out of view and
+clamps at Optical Computers. Returning to the top restores the prior
+highlight. The same seeded original map and all actor records persist.
+[Original intelligence scrolling contract](ui/classic-hotseat-dogpile-intelligence.md) ·
+[Original observations](ui/observations/smac-gog-classic-hotseat-dogpile-intelligence.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

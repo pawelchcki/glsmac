@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-original-hive-pact-retain",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "original-hive-pact-cancellation",
+          "profile": "ai-hive-cancel-pact-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "contact_words": [
+            8,
+            8
+          ],
+          "answer": "retain"
+        },
+        "actions": [
+          {
+            "id": "pact-further-business",
+            "kind": "replay-verified-pact-and-map-share"
+          },
+          {
+            "id": "cancel-pact-selected",
+            "kind": "select-cancel-pact"
+          },
+          {
+            "id": "cancellation-confirmation",
+            "kind": "open-original-pact-cancellation"
+          },
+          {
+            "id": "retained-reply",
+            "kind": "decline-pact-dissolution"
+          },
+          {
+            "id": "retained-further-business",
+            "kind": "acknowledge-hive-retention-reply"
+          },
+          {
+            "id": "returned-to-map",
+            "kind": "end-original-conversation"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "pact-further-business",
+            "after_action": "pact-further-business"
+          },
+          {
+            "id": "cancel-pact-selected",
+            "after_action": "cancel-pact-selected"
+          },
+          {
+            "id": "cancellation-confirmation",
+            "after_action": "cancellation-confirmation"
+          },
+          {
+            "id": "retained-reply",
+            "after_action": "retained-reply"
+          },
+          {
+            "id": "retained-further-business",
+            "after_action": "retained-further-business"
+          },
+          {
+            "id": "returned-to-map",
+            "after_action": "returned-to-map"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gaian-original-hive-pact-dissolve",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "original-hive-pact-cancellation",
+          "profile": "ai-hive-cancel-pact-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "contact_words": [
+            8,
+            8
+          ],
+          "answer": "dissolve"
+        },
+        "actions": [
+          {
+            "id": "pact-further-business",
+            "kind": "replay-verified-pact-and-map-share"
+          },
+          {
+            "id": "cancel-pact-selected",
+            "kind": "select-cancel-pact"
+          },
+          {
+            "id": "cancellation-confirmation",
+            "kind": "open-original-pact-cancellation"
+          },
+          {
+            "id": "dissolve-selected",
+            "kind": "select-confirm-original-pact-dissolution"
+          },
+          {
+            "id": "dissolved-reply",
+            "kind": "confirm-original-pact-dissolution"
+          },
+          {
+            "id": "operations-notice",
+            "kind": "acknowledge-hive-pact-dissolution-reply"
+          },
+          {
+            "id": "dissolved-further-business",
+            "kind": "acknowledge-operations-notice"
+          },
+          {
+            "id": "returned-to-map",
+            "kind": "end-original-conversation"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "pact-further-business",
+            "after_action": "pact-further-business"
+          },
+          {
+            "id": "cancel-pact-selected",
+            "after_action": "cancel-pact-selected"
+          },
+          {
+            "id": "cancellation-confirmation",
+            "after_action": "cancellation-confirmation"
+          },
+          {
+            "id": "dissolve-selected",
+            "after_action": "dissolve-selected"
+          },
+          {
+            "id": "dissolved-reply",
+            "after_action": "dissolved-reply"
+          },
+          {
+            "id": "operations-notice",
+            "after_action": "operations-notice"
+          },
+          {
+            "id": "dissolved-further-business",
+            "after_action": "dissolved-further-business"
+          },
+          {
+            "id": "returned-to-map",
+            "after_action": "returned-to-map"
+          }
+        ]
+      }
+    }
+  ]
+}
