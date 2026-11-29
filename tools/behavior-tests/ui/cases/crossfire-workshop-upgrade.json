@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire compact Workshop Upgrade quote, Cancel and confirm",
+  "cases": [
+    {
+      "id": "crossfire-workshop-upgrade-800",
+      "algorithm": "ui.crossfire_workshop_upgrade.v1",
+      "input": {
+        "viewport": [800, 600],
+        "video_mode": 800,
+        "seed": 1,
+        "pointer_park": [20, 20],
+        "starting_stock": {"base": 0, "project": 66, "before": 13, "after": 15},
+        "steps": [
+          {"id": "map", "view": "map", "turn": 1},
+          {"id": "tour", "view": "tour", "turn": 1, "action": "u", "draft": [66, 0, 0]},
+          {"id": "workshop", "view": "workshop", "turn": 1, "action": [323, 568], "draft": [66, 0, 0], "name": "SCOUT INFANTRY"},
+          {"id": "weapon", "view": "weapon", "turn": 1, "action": [184, 139], "draft": [66, 0, 0]},
+          {"id": "laser", "view": "workshop", "turn": 1, "action": [288, 51], "draft": [66, 1, 0], "name": "LASER INFANTRY"},
+          {"id": "apply", "view": "workshop", "turn": 1, "action": [183, 332], "draft": [66, 1, 0], "name": "LASER INFANTRY"},
+          {"id": "done", "view": "map", "turn": 1, "action": [177, 356]},
+          {"id": "city-tour", "view": "city-tour", "turn": 1, "action": "Return"},
+          {"id": "city", "view": "city", "turn": 1, "action": [326, 567], "name": "COLONY POD"},
+          {"id": "change", "view": "production", "turn": 1, "action": [189, 555], "selected": 4},
+          {"id": "focus", "view": "production", "turn": 1, "action": [100, 49], "selected": 0},
+          {"id": "choose-production", "view": "city", "turn": 1, "action": "Return", "name": "LASER INFANTRY"},
+          {"id": "city-done", "view": "map", "turn": 1, "action": [499, 362]},
+          {"id": "staged", "view": "map", "turn": 1, "action": "stage-minerals"},
+          {"id": "hold-turn", "view": "map", "turn": 2, "action": "h"},
+          {"id": "reopen", "view": "workshop", "turn": 2, "action": "u", "draft": [67, 0, 0], "name": "SCOUT INFANTRY"},
+          {"id": "built-design", "view": "workshop", "turn": 2, "action": [237, 560], "draft": [66, 1, 0], "name": "LASER INFANTRY"},
+          {"id": "quote", "view": "quote", "turn": 2, "action": [509, 357], "draft": [66, 1, 0], "selected": 0},
+          {"id": "cancel", "view": "workshop", "turn": 2, "action": "Return", "draft": [66, 1, 0], "name": "LASER INFANTRY"},
+          {"id": "quote-again", "view": "quote", "turn": 2, "action": [509, 357], "draft": [66, 1, 0], "selected": 0},
+          {"id": "focus-confirm", "view": "quote", "turn": 2, "action": "Down", "draft": [66, 1, 0], "selected": 1},
+          {"id": "focus-cancel", "view": "quote", "turn": 2, "action": "Up", "draft": [66, 1, 0], "selected": 0},
+          {"id": "cancel-again", "view": "workshop", "turn": 2, "action": "Return", "draft": [66, 1, 0], "name": "LASER INFANTRY"},
+          {"id": "quote-for-paid", "view": "quote", "turn": 2, "action": [509, 357], "draft": [66, 1, 0], "selected": 0},
+          {"id": "focus-for-paid", "view": "quote", "turn": 2, "action": "Down", "draft": [66, 1, 0], "selected": 1},
+          {"id": "paid", "view": "workshop", "turn": 2, "action": "Return", "draft": [65, 1, 1], "name": "LASER SQUAD"},
+          {"id": "return-map", "view": "map", "turn": 2, "action": [177, 356]}
+        ]
+      }
+    }
+  ]
+}

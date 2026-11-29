@@ -3370,6 +3370,16 @@ remain in the recorded native scope.
 [Alien Crossfire compact city Rename](ui/crossfire-city-rename.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-city-rename.json)
 
+The original compact Workshop Upgrade route adds 27 checkpoints and
+1,014 painted rectangles. The original first builds Laser Infantry
+in slot 66. Its Upgrade quote shows forty credits. Cancel preserves
+the unit, designs and treasury. The original focus moves through No
+and Yes. Confirmation changes the treasury from 112 to 72 and moves
+the same unit and the active project to slot 65. The native locations,
+Workshop usage display, and city project are measured independently.
+[Alien Crossfire compact Workshop Upgrade](ui/crossfire-workshop-upgrade.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-workshop-upgrade.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
