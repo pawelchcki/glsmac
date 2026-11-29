@@ -3247,6 +3247,17 @@ original queued Communications Officer prompt.
 [Original Nerve Gas Pods forecast contract](state_trace/design-workshop-nerve-gas.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-nerve-gas.json)
 
+The original Pirates Transport Foil pair adds six checkpoints and
+measures all-player state, map controls and native ship coordinates.
+The ordinary AI retains the Scout and Foil at Safe Haven in the port
+case. From the declared offshore tile (1,75), the original Foil crosses
+(39,75) and reaches Port Svensgaard at (37,75). Both cases retain the
+Scout at Safe Haven with no observed boarding. The route's named
+tile records include contours. The outside checksum covers the other
+projected native fields after a boot-varying contour byte was isolated.
+[Original Pirates Transport Foil contract](state_trace/ai-pirate-transport-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-pirate-transport.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

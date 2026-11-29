@@ -198,7 +198,8 @@ jobs:
           test_crossfire_advanced_preferences test_workshop_heavy_transport
           test_ai_hive_artillery_reference test_crossfire_workshop_viewport
           test_crossfire_city_viewport test_crossfire_workshop_components
-          test_crossfire_city_queue test_workshop_nerve_gas -v
+          test_crossfire_city_queue test_workshop_nerve_gas
+          test_ai_pirate_transport_reference -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v
