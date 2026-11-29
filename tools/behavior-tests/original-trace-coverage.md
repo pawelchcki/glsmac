@@ -3164,6 +3164,17 @@ native library capacity, widget registrations, painted catalog and Exit.
 [Alien Crossfire compact category sweep](ui/crossfire-datalinks-compact-sweep.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-datalinks-compact-sweep.json)
 
+The original Alien Crossfire Advanced, Warning and Automation route
+adds eighteen checkpoints and 43 checkbox rows across four pages.
+At 800×600, the native Warning More and Back registration is partly
+covered by the HUD. The original label and two visible fill bands
+remain measurable, and both clicks work. The facility-warning draft
+persists across tabs and Cancel discards it. OK clears its native bit,
+and a second OK restores it. The index records 633 viewport rectangles
+and 166 native logical rectangles for this route.
+[Alien Crossfire compact Advanced Preferences](ui/crossfire-advanced-preferences.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-advanced-preferences.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

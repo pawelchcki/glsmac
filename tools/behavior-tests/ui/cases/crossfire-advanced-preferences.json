@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire Advanced, Warning and Automation Preferences at 800×600",
+  "cases": [
+    {
+      "id": "crossfire-advanced-preferences-800",
+      "algorithm": "ui.crossfire_advanced_preferences.v1",
+      "input": {
+        "viewport": [800, 600],
+        "video_mode": 800,
+        "seed": 1,
+        "steps": [
+          {"id": "initial"},
+          {"id": "game-open", "key": "ctrl+p", "page": "game"},
+          {"id": "advanced", "choose": "ADV. PREFERENCES", "page": "advanced"},
+          {"id": "warning", "choose": "WARNING PREFERENCES", "page": "warning", "checked": true},
+          {"id": "warning-more", "choose": "MORE", "page": "warning-continuation"},
+          {"id": "warning-back", "choose": "BACK", "page": "warning", "checked": true},
+          {"id": "warning-draft-off", "choose": "STOP FOR NEW FACILITIES BUILT.", "page": "warning", "checked": false},
+          {"id": "automation", "choose": "AUTOMATION PREFERENCES", "page": "automation"},
+          {"id": "warning-draft-retained", "choose": "WARNING PREFERENCES", "page": "warning", "checked": false},
+          {"id": "cancel", "choose": "CANCEL"},
+          {"id": "reopen-canceled", "key": "ctrl+w", "page": "warning", "checked": true},
+          {"id": "warning-draft-for-ok", "choose": "STOP FOR NEW FACILITIES BUILT.", "page": "warning", "checked": false},
+          {"id": "apply", "choose": "OK"},
+          {"id": "reopen-applied", "key": "ctrl+w", "page": "warning", "checked": false},
+          {"id": "warning-restore-draft", "choose": "STOP FOR NEW FACILITIES BUILT.", "page": "warning", "checked": true},
+          {"id": "restore", "choose": "OK"},
+          {"id": "reopen-restored", "key": "ctrl+w", "page": "warning", "checked": true},
+          {"id": "close", "key": "Escape"}
+        ]
+      }
+    }
+  ]
+}

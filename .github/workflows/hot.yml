@@ -194,7 +194,8 @@ jobs:
           test_classic_reports_viewport test_workshop_fuel_nanocells
           test_ai_hive_chopper_reference test_crossfire_audio_visual_viewport
           test_classic_report_icons test_ai_hive_needlejet_reference
-          test_crossfire_game_map_preferences test_crossfire_datalinks_compact_sweep -v
+          test_crossfire_game_map_preferences test_crossfire_datalinks_compact_sweep
+          test_crossfire_advanced_preferences -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v
