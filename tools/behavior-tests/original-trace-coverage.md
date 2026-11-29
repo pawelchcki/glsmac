@@ -2495,6 +2495,15 @@ picker, work tracker, original world actors and terrain change.
 [Original Fungicide Tanks contract](state_trace/design-workshop-fungicide-tanks.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-fungicide-tanks.json)
 
+The original Supreme Leader threshold trace adds 17 checkpoints.
+Twenty actual population increments give Deirdre 21 votes against
+seven rival votes. Yea passes at exactly three quarters. The original
+victory notice, chronicle and memorial retain the tally. The trace
+records the editor controls, all seven ballot seats and the ending
+controls.
+[Original Supreme Leader threshold contract](ui/planetary-supreme-leader-threshold.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-planetary-supreme-leader-threshold.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

@@ -41,7 +41,7 @@ TILE_FIELDS = {
     'base_tile', 'bloom_tile', 'facility_location', 'hive_scout_tile', 'native_encounter_xy', 'native_tile',
     'scout_tile', 'shore_tile', 'target_tile', 'target_tile_xy', 'tile', 'tile_xy', 'top_left_tile_xy', 'xy',
 }
-ACTOR_GROUPS = {'bases', 'units'}
+ACTOR_GROUPS = {'bases': 'base', 'units': 'unit'}
 TILE_TABLES = {'tiles', 'changed_tiles_before', 'changed_tiles_after'}
 ELEMENT_FLAGS = ('local_visible', 'subtree_visible', 'visible', 'selected', 'highlighted', 'checked', 'focused')
 # These older record fields have a verified source space outside their JSON node.
@@ -181,6 +181,35 @@ def element_flags(output, path):
     return {key: owner[key] for key in ELEMENT_FLAGS if type(owner.get(key)) is bool}
 
 
+def at_path(output, path):
+    for part in path:
+        output = output[part]
+    return output
+
+
+def actor_details(output, path):
+    actor_path = path[:-1] if path[-1:] == ('position',) else path
+    if len(actor_path) < 2 or actor_path[-2] not in ACTOR_GROUPS:
+        return None
+    row = at_path(output, actor_path)
+    if not isinstance(row, dict):
+        return None
+    owner = row.get('owner_slot', row.get('owner'))
+    if isinstance(owner, str) and owner.startswith('player:') and owner[7:].isdigit():
+        owner = int(owner[7:])
+    if type(owner) is not int:
+        return None
+    actor = {'kind': ACTOR_GROUPS[actor_path[-2]], 'owner_slot': owner}
+    slot = row.get('runtime_id', row.get('slot'))
+    if type(slot) is int:
+        actor['native_slot'] = slot
+    if isinstance(row.get('id'), str):
+        actor['id'] = row['id']
+    if isinstance(row.get('prototype_name'), str):
+        actor['prototype_name'] = row['prototype_name']
+    return actor
+
+
 def locations(directory, kinds=('rectangle',)):
     for domain in ('ui', 'state_trace'):
         for source in sorted((directory / domain / 'observations').glob('smac*.json')):
@@ -201,12 +230,11 @@ def locations(directory, kinds=('rectangle',)):
                              ('bounds' if kind == 'rectangle' else 'point'): value}
                     if flags := element_flags(output, path):
                         entry['element_state'] = flags
-                    if kind == 'point' and len(path) >= 2:
+                    if kind == 'point' and space == MAP_TILE and len(path) >= 2:
+                        if actor := actor_details(output, path):
+                            entry['actor'] = actor
                         if type(path[-1]) is int and path[-2] in TILE_TABLES:
-                            table = output
-                            for part in path[:-2]:
-                                table = table[part]
-                            entry['fields'] = tile_coordinate_columns(table)
+                            entry['fields'] = tile_coordinate_columns(at_path(output, path[:-2]))
                         elif path[-2] in ACTOR_GROUPS or path[-2] == 'tiles':
                             entry['fields'] = ['x', 'y']
                     yield entry
@@ -219,14 +247,21 @@ def main(argv=None):
     parser.add_argument('--checkpoint', help='exact recorded checkpoint ID')
     parser.add_argument('--space', help='exact recorded coordinate-space name')
     parser.add_argument('--match', help='case-insensitive search across labels and source paths')
-    parser.add_argument('--kind', choices=('rectangle', 'point', 'all'), default='rectangle')
+    parser.add_argument('--actor-kind', choices=tuple(ACTOR_GROUPS.values()), help='filter recorded base or unit points')
+    parser.add_argument('--owner-slot', type=int, choices=range(8), help='filter original actor points by owner')
+    parser.add_argument('--kind', choices=('rectangle', 'point', 'all'))
     parser.add_argument('--summary', action='store_true', help='count records by coordinate space')
     args = parser.parse_args(argv)
     search = args.match.casefold() if args.match else None
     counts = Counter()
     totals = Counter()
-    kinds = ('rectangle', 'point') if args.kind == 'all' else (args.kind,)
+    kind = args.kind or ('point' if args.actor_kind or args.owner_slot is not None else 'rectangle')
+    kinds = ('rectangle', 'point') if kind == 'all' else (kind,)
     for entry in locations(ROOT, kinds):
+        actor = entry.get('actor', {})
+        if ((args.actor_kind and actor.get('kind') != args.actor_kind)
+                or (args.owner_slot is not None and actor.get('owner_slot') != args.owner_slot)):
+            continue
         if ((args.edition and entry['edition'] != args.edition) or (args.case and entry['case'] != args.case)
                 or (args.checkpoint and entry['checkpoint'] != args.checkpoint)
                 or (args.space and entry['space'] != args.space)):

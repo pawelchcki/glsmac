@@ -140,18 +140,34 @@ class OriginalLocationsTests(unittest.TestCase):
         self.assertTrue(all(row['space'] == MAP_TILE for row in rows))
         self.assertEqual({row['label'].split(':')[2] for row in rows if '/bases/' in row['pointer']},
                          {str(player) for player in range(1, 8)})
+        self.assertEqual({(row['actor']['kind'], row['actor']['owner_slot']) for row in rows},
+                         {(kind, owner) for kind in ('base', 'unit') for owner in range(1, 8)})
+        self.assertTrue(all(row['actor']['id'] == row['label'] for row in rows if '/units/' in row['pointer']))
 
     def test_index_contains_native_withdrawal_slots_and_viewport_projection(self):
         rows = list(locations(ROOT, ('point',)))
         scout = next(row for row in rows if row['source'].endswith('ai-hive-pact-withdrawal.json')
                      and row['checkpoint'] == 'operations-notice' and row['pointer'].endswith('/units/1/position'))
         self.assertEqual((scout['point'], scout['space']), ([1, 3], MAP_TILE))
+        self.assertEqual(scout['actor']['kind'], 'unit')
+        self.assertEqual(scout['actor']['native_slot'], 1)
         exposed = next(row for row in rows if row['source'] == scout['source']
                        and row['checkpoint'] == 'operations-notice' and row['pointer'].endswith('/tiles/exposed'))
         self.assertEqual((exposed['point'], exposed['space'], exposed['fields']), ([18, 66], MAP_TILE, ['x', 'y']))
         radar = [row for row in rows if row['source'].endswith('design-workshop-deep-radar.json')
                  and row['pointer'].endswith('/projected_center')]
         self.assertEqual([row['space'] for row in radar], [VIEWPORT_SPACE] * 7)
+
+    def test_location_cli_filters_original_actor_kind_and_owner(self):
+        output = StringIO()
+        with redirect_stdout(output):
+            self.assertEqual(main(['--case', 'original-energy-market-approve', '--checkpoint', 'opening',
+                                   '--actor-kind', 'unit', '--owner-slot', '1']), 0)
+        entry, = map(json.loads, output.getvalue().splitlines())
+        self.assertEqual(entry['actor'], {'kind': 'unit', 'native_slot': 0, 'owner_slot': 1,
+                                          'prototype_name': 'Scout Patrol'})
+        self.assertEqual((entry['point'], entry['fields']), ([19, 67], ['x', 'y']))
+        self.assertTrue(entry['pointer'].endswith('/units/0'))
 
     def test_original_location_includes_visibility_and_selection_of_its_widget(self):
         source = 'original-datalinks-content-and-hud-registry'
