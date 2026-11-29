@@ -2151,6 +2151,15 @@ seven factions' actor and treasury states are recorded.
 [Original Drop Pods range contract](state_trace/design-workshop-drop-pods-range.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-drop-pods-range.json)
 
+The original Cancel Pact pair adds fourteen checkpoints. Declining
+keeps the native Pact. Confirming restores Treaty and opens the original
+Operations Director notice. Further Business then omits Cancel Pact and
+the Hive-to-Gaia patience field advances from one to two. Every measured
+unit, base and visibility mask persists in this fixture. The original
+notice and both decision buttons have measured viewport locations.
+[Original Cancel Pact contract](state_trace/ai-hive-cancel-pact-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-cancel-pact.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
