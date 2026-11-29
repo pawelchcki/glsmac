@@ -2236,7 +2236,7 @@ and return-to-map Commlink have measured positions.
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-joint-attack.json)
 
 The original Applied Physics Voice pair adds 37 checkpoints. In both
-runs the original awards Applied Physics in MY2105 and offers the same
+branches the original awards Applied Physics in MY2105 and offers the same
 next research goals and Monuments controls. The Voice-on branch measures
 audio at the breakthrough and across the next-goal observation, after
 Music and SFX are disabled. The Voice-off branch stays silent in the same
@@ -2244,6 +2244,17 @@ windows. Both preserve the original seven-player world and previously
 measured research screen locations.
 [Original technology Voice contract](ui/technology-voice.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-technology-voice.json)
+
+The original Classic queue persistence case adds 45 checkpoints. The
+earlier original save restores the default template slot when loaded in
+the same process. A later save created after naming Twin Queue and
+clearing the city queue restores the named template in a fresh original
+process. Applying it restores Scout Patrol and Colony Pod to the empty
+queue. Both originals stay in MY2101. The trace measures the save, load,
+Quit, template, and city controls, and verifies both original files remain
+byte-identical after writing.
+[Original queue persistence contract](ui/classic-queue-persistence.md) ·
+[Original observations](ui/observations/smac-gog-classic-queue-persistence.json)
 
 ## Other gameplay and presentation domains
 
