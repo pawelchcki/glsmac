@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire Game and Map Preferences drafts at 800×600",
+  "cases": [
+    {
+      "id": "crossfire-game-map-preferences-800",
+      "algorithm": "ui.crossfire_game_map_preferences.v1",
+      "input": {
+        "viewport": [800, 600],
+        "video_mode": 800,
+        "seed": 1,
+        "steps": [
+          {"id": "initial"},
+          {"id": "game-open", "action": "open", "page": "game", "checked": false},
+          {"id": "game-draft", "action": "toggle-pause", "page": "game", "checked": true},
+          {"id": "map-open", "action": "map-tab", "page": "map", "checked": true},
+          {"id": "map-draft", "action": "toggle-names", "page": "map", "checked": false},
+          {"id": "game-draft-revisited", "action": "game-tab", "page": "game", "checked": true},
+          {"id": "cancel", "action": "cancel"},
+          {"id": "game-reopen-canceled", "action": "open", "page": "game", "checked": false},
+          {"id": "map-canceled", "action": "map-tab", "page": "map", "checked": true},
+          {"id": "map-draft-for-ok", "action": "toggle-names", "page": "map", "checked": false},
+          {"id": "game-before-ok", "action": "game-tab", "page": "game", "checked": false},
+          {"id": "game-draft-for-ok", "action": "toggle-pause", "page": "game", "checked": true},
+          {"id": "apply", "action": "ok"},
+          {"id": "game-reopen-applied", "action": "open", "page": "game", "checked": true},
+          {"id": "game-restore-draft", "action": "toggle-pause", "page": "game", "checked": false},
+          {"id": "map-applied", "action": "map-tab", "page": "map", "checked": false},
+          {"id": "map-restore-draft", "action": "toggle-names", "page": "map", "checked": true},
+          {"id": "restore", "action": "ok"},
+          {"id": "game-reopen-restored", "action": "open", "page": "game", "checked": false},
+          {"id": "map-restored", "action": "map-tab", "page": "map", "checked": true},
+          {"id": "close", "action": "escape"}
+        ]
+      }
+    }
+  ]
+}

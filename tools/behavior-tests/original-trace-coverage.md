@@ -3144,6 +3144,16 @@ glyphs, along with all-player state, camera and native actor locations.
 [Original Hive Needlejet contract](state_trace/ai-hive-needlejet-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-needlejet.json)
 
+The original Alien Crossfire Game and Map Preferences add 21 checkpoints,
+610 viewport rectangles, 192 native logical rectangles and fourteen actor
+points at 800×600. Both tabs show eight measured checkboxes. Pause at End
+retains its draft across tabs, and Cancel discards both edits. OK from
+Game commits Pause at End and clears Show Base Names. The actual Gaia's
+Landing and production captions disappear, then reappear at the same
+positions after OK from Map restores both preferences.
+[Alien Crossfire 800×600 Game and Map contract](ui/crossfire-game-map-preferences.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-game-map-preferences.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
