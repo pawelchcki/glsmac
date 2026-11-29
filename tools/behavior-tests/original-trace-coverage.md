@@ -2235,6 +2235,16 @@ and return-to-map Commlink have measured positions.
 [Original joint attack contract](state_trace/ai-hive-joint-attack-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-joint-attack.json)
 
+The original Applied Physics Voice pair adds 37 checkpoints. In both
+runs the original awards Applied Physics in MY2105 and offers the same
+next research goals and Monuments controls. The Voice-on branch measures
+audio at the breakthrough and across the next-goal observation, after
+Music and SFX are disabled. The Voice-off branch stays silent in the same
+windows. Both preserve the original seven-player world and previously
+measured research screen locations.
+[Original technology Voice contract](ui/technology-voice.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-technology-voice.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
