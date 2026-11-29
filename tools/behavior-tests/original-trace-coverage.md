@@ -3380,6 +3380,18 @@ Workshop usage display, and city project are measured independently.
 [Alien Crossfire compact Workshop Upgrade](ui/crossfire-workshop-upgrade.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-workshop-upgrade.json)
 
+The original compact Alien Crossfire Social Engineering route adds
+thirteen checkpoints, 1,097 painted viewport rectangles, 504 registered
+client and local rectangles and fourteen native actor points. The tour,
+four policy rows, ten painted society ratings, effects, three allocation
+controls and footer are measured. Cancel restores the original 50/0/50
+rates and retains the Labs lock. Reset also shows 50/0/50. The next Psych
+increase displays 30/20/50. OK keeps those rates through reopening.
+Native allocations, lock bits, draft ratings and original paint are sampled
+independently, with all seven players' allocation values and actor state.
+[Alien Crossfire compact Social Engineering](ui/crossfire-social-viewport.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-social-viewport.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
