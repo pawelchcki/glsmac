@@ -35,13 +35,37 @@ GEOMETRY_GROUPS = {
     'panes', 'pane_bounds', 'controls', 'side_buttons', 'buttons', 'rectangles',
     'battle_rectangles', 'queue_rows', 'painted_button_bounds', 'painted_controls',
     'hud_controls', 'render_checks', 'local_bounds', 'button_local_bounds', 'icons',
+    'arrows', 'campaign_footer', 'city_arrows', 'frames', 'quote_controls',
+}
+MEASURED_FIELDS = {
+    'art': {'book', 'divider'},
+    'breakthrough': {'illustration'},
+    'commlink': {'council'},
+    'content': {'green_marker'},
+    'dialog': {'filename_field', 'filename_selection', 'illustration'},
+    'locations': {'pointer', 'turn_complete'},
+    'orbital_view': {'globe'},
+    'paint': {
+        'base_flag', 'cancel', 'category_separator', 'change-production', 'city-name', 'council',
+        'edit_base', 'emblem', 'forecast_track', 'governor', 'governor-build', 'governor-conquer',
+        'governor-discover', 'governor-explore', 'governor-next', 'governor-previous', 'icon_delta',
+        'menu_control', 'ok', 'picker/cancel', 'picker/help', 'picker/ok', 'picker/workshop',
+        'production-pane', 'production_grid', 'psych-tab', 'rename', 'resource-tab', 'support-tab',
+        'title_bar',
+    },
+    'production': {'grid', 'illustration'},
+    'rover': {'turn_complete'},
+    'row': {'citizen_portrait'},
+    'rows': {'selection_edge', 'separator'},
+    'scout': {'faction_flag'},
+    'seats': {'emblem'},
 }
 SPACE_FIELDS = ('coordinate_space', 'bounds_space', 'pixel_space', 'space')
 TILE_FIELDS = {
     'base_tile', 'bloom_tile', 'facility_location', 'hive_scout_tile', 'native_encounter_xy', 'native_tile',
     'scout_tile', 'shore_tile', 'target_tile', 'target_tile_xy', 'tile', 'tile_xy', 'top_left_tile_xy', 'xy',
 }
-ACTOR_GROUPS = {'bases', 'units'}
+ACTOR_GROUPS = {'bases': 'base', 'units': 'unit'}
 TILE_TABLES = {'tiles', 'changed_tiles_before', 'changed_tiles_after'}
 ELEMENT_FLAGS = ('local_visible', 'subtree_visible', 'visible', 'selected', 'highlighted', 'checked', 'focused')
 # These older record fields have a verified source space outside their JSON node.
@@ -49,6 +73,9 @@ OLDER_RECTANGLE_SPACES = {
     ('map_reserves_before', 'bounds'): VIEWPORT_SPACE,
     ('obsolete_banner', 'visible_bounds'): VIEWPORT_SPACE,
     ('initial_mineral_income', 'bounds'): VIEWPORT_SPACE,
+    ('remove_fungus', 'bounds'): VIEWPORT_SPACE,
+    ('remove_fungus', 'glyph_bounds'): VIEWPORT_SPACE,
+    ('remove_fungus', 'right_glyph_bounds'): VIEWPORT_SPACE,
     ('commlink_window', 'bounds'): NATIVE,
 }
 
@@ -113,6 +140,10 @@ def walk_geometry(node, kinds, path=(), space=UNSPECIFIED, label=None, checkpoin
     parent_key = path[-1] if path else ''
     if isinstance(node, dict):
         space = next((node[key] for key in SPACE_FIELDS if isinstance(node.get(key), str)), space)
+        # The shared in-game menu reader measures these directly in the screenshot.
+        if (space == UNSPECIFIED and parent_key == 'menu' and isinstance(node.get('headers'), list)
+                and is_rectangle(node.get('menu_bounds')) and 'child' in node):
+            space = VIEWPORT_SPACE
         painted_label = node.get('label')
         if isinstance(painted_label, dict):
             painted_label = painted_label.get('label')
@@ -122,8 +153,10 @@ def walk_geometry(node, kinds, path=(), space=UNSPECIFIED, label=None, checkpoin
             label = next((node[key] for key in ('element', 'name', 'text', 'entity_id', 'id', 'prototype_name')
                           if isinstance(node.get(key), str)), label)
         action = node.get('action')
-        phase = action.get('id') if isinstance(action, dict) else node.get('id')
+        phase = action.get('id', node.get('id')) if isinstance(action, dict) else node.get('id')
         is_checkpoint = len(path) >= 2 and path[-2] in ('trace', 'checkpoints')
+        if is_checkpoint and phase is None:
+            phase = node.get('phase', node.get('after_action'))
         if isinstance(phase, str) and (is_checkpoint or 'locations' in node or 'state' in node):
             checkpoint = phase
         recorded_points = 'point' in kinds and not any(part in ('action', 'input', 'fixture') for part in path)
@@ -134,10 +167,12 @@ def walk_geometry(node, kinds, path=(), space=UNSPECIFIED, label=None, checkpoin
             if all(type(coordinate) is int and coordinate >= 0 for coordinate in point):
                 point_label = f'Tile ({point[0]},{point[1]})' if native_tile else label
                 yield 'point', path, point_label, checkpoint, MAP_TILE, point
+        section = path[-2] if len(path) >= 2 and type(parent_key) is int else parent_key
+        measured = MEASURED_FIELDS.get(section, ())
         for key, value in node.items():
             child_path = (*path, key)
             entry_space = known_space(key, parent_key, space)
-            if ('rectangle' in kinds and (rectangle_field(key) or parent_key in GEOMETRY_GROUPS)
+            if ('rectangle' in kinds and (rectangle_field(key) or parent_key in GEOMETRY_GROUPS or key in measured)
                     and is_rectangle(value)):
                 yield 'rectangle', child_path, label, checkpoint, entry_space, value
             elif recorded_points and (position := point_space(key, parent_key, node, value)):
@@ -181,6 +216,35 @@ def element_flags(output, path):
     return {key: owner[key] for key in ELEMENT_FLAGS if type(owner.get(key)) is bool}
 
 
+def at_path(output, path):
+    for part in path:
+        output = output[part]
+    return output
+
+
+def actor_details(output, path):
+    actor_path = path[:-1] if path[-1:] == ('position',) else path
+    if len(actor_path) < 2 or actor_path[-2] not in ACTOR_GROUPS:
+        return None
+    row = at_path(output, actor_path)
+    if not isinstance(row, dict):
+        return None
+    owner = row.get('owner_slot', row.get('owner'))
+    if isinstance(owner, str) and owner.startswith('player:') and owner[7:].isdigit():
+        owner = int(owner[7:])
+    if type(owner) is not int:
+        return None
+    actor = {'kind': ACTOR_GROUPS[actor_path[-2]], 'owner_slot': owner}
+    slot = row.get('runtime_id', row.get('slot'))
+    if type(slot) is int:
+        actor['native_slot'] = slot
+    if isinstance(row.get('id'), str):
+        actor['id'] = row['id']
+    if isinstance(row.get('prototype_name'), str):
+        actor['prototype_name'] = row['prototype_name']
+    return actor
+
+
 def locations(directory, kinds=('rectangle',)):
     for domain in ('ui', 'state_trace'):
         for source in sorted((directory / domain / 'observations').glob('smac*.json')):
@@ -201,12 +265,11 @@ def locations(directory, kinds=('rectangle',)):
                              ('bounds' if kind == 'rectangle' else 'point'): value}
                     if flags := element_flags(output, path):
                         entry['element_state'] = flags
-                    if kind == 'point' and len(path) >= 2:
+                    if kind == 'point' and space == MAP_TILE and len(path) >= 2:
+                        if actor := actor_details(output, path):
+                            entry['actor'] = actor
                         if type(path[-1]) is int and path[-2] in TILE_TABLES:
-                            table = output
-                            for part in path[:-2]:
-                                table = table[part]
-                            entry['fields'] = tile_coordinate_columns(table)
+                            entry['fields'] = tile_coordinate_columns(at_path(output, path[:-2]))
                         elif path[-2] in ACTOR_GROUPS or path[-2] == 'tiles':
                             entry['fields'] = ['x', 'y']
                     yield entry
@@ -219,14 +282,21 @@ def main(argv=None):
     parser.add_argument('--checkpoint', help='exact recorded checkpoint ID')
     parser.add_argument('--space', help='exact recorded coordinate-space name')
     parser.add_argument('--match', help='case-insensitive search across labels and source paths')
-    parser.add_argument('--kind', choices=('rectangle', 'point', 'all'), default='rectangle')
+    parser.add_argument('--actor-kind', choices=tuple(ACTOR_GROUPS.values()), help='filter recorded base or unit points')
+    parser.add_argument('--owner-slot', type=int, choices=range(8), help='filter original actor points by owner')
+    parser.add_argument('--kind', choices=('rectangle', 'point', 'all'))
     parser.add_argument('--summary', action='store_true', help='count records by coordinate space')
     args = parser.parse_args(argv)
     search = args.match.casefold() if args.match else None
     counts = Counter()
     totals = Counter()
-    kinds = ('rectangle', 'point') if args.kind == 'all' else (args.kind,)
+    kind = args.kind or ('point' if args.actor_kind or args.owner_slot is not None else 'rectangle')
+    kinds = ('rectangle', 'point') if kind == 'all' else (kind,)
     for entry in locations(ROOT, kinds):
+        actor = entry.get('actor', {})
+        if ((args.actor_kind and actor.get('kind') != args.actor_kind)
+                or (args.owner_slot is not None and actor.get('owner_slot') != args.owner_slot)):
+            continue
         if ((args.edition and entry['edition'] != args.edition) or (args.case and entry['case'] != args.case)
                 or (args.checkpoint and entry['checkpoint'] != args.checkpoint)
                 or (args.space and entry['space'] != args.space)):

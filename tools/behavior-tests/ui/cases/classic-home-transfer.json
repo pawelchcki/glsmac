@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "name": "Original Classic Scout rehoming from Gaia’s Landing to Test Grove",
+  "cases": [
+    {
+      "id": "classic-gaian-scout-set-home-base-test-grove",
+      "algorithm": "ui.classic_home_transfer.v1",
+      "input": {
+        "executable": "terran.exe",
+        "founding_prefix": "classic-gaian-two-base-advanced-governor-scope",
+        "steps": [
+          {"id": "source-opening", "view": "city", "actions": [[280, 603]], "city": 0, "project": "FORMERS", "active": true, "supported": false, "stationed": true, "tab": "resource", "year": 2101, "stock": 12},
+          {"id": "source-action", "view": "scout", "actions": [[650, 523], [60, 538], [28, 430]], "at": "source", "home": "INDEPENDENT", "year": 2101, "menu": "action"},
+          {"id": "source-home-set", "view": "scout", "actions": [[242, 231]], "at": "source", "home": "GAIA'S LANDING", "year": 2101, "menu": "root"},
+          {"id": "source-governor-off", "view": "city", "actions": ["Enter", [512, 82]], "city": 0, "project": "FORMERS", "active": false, "supported": true, "stationed": true, "tab": "resource", "year": 2101, "stock": 12},
+          {"id": "target-scout-project", "view": "city", "actions": [[744, 603]], "city": 1, "project": "SCOUT PATROL", "active": true, "supported": false, "stationed": false, "tab": "resource", "year": 2101},
+          {"id": "target-picker", "view": "picker", "actions": [[188, 723]], "focus": 0},
+          {"id": "formers-focus", "view": "picker", "actions": [[511, 118]], "focus": 2},
+          {"id": "target-formers", "view": "city", "actions": [[561, 515]], "city": 1, "project": "FORMERS", "active": false, "supported": false, "stationed": false, "tab": "resource", "year": 2101, "stock": 10},
+          {"id": "source-support-before-travel", "view": "city", "actions": [[280, 603], [509, 306]], "city": 0, "project": "FORMERS", "active": false, "supported": true, "stationed": true, "tab": "support", "year": 2101, "stock": 12},
+          {"id": "tutorial-preferences", "view": "preferences", "actions": [[650, 523], "ctrl+p"], "tutorial": true},
+          {"id": "tutorial-messages-off", "view": "preferences", "actions": [[427, 173]], "tutorial": false},
+          {"id": "movement-ready", "view": "scout", "actions": [[302, 498]], "at": "source", "home": "GAIA'S LANDING", "year": 2101},
+          {"id": "field-arrival", "view": "scout", "actions": [{"move": 1}], "at": "field", "home": "GAIA'S LANDING", "year": 2102},
+          {"id": "field-action", "view": "scout", "actions": [[60, 538], [28, 430]], "at": "field", "home": "GAIA'S LANDING", "year": 2102, "menu": "action"},
+          {"id": "target-arrival", "view": "scout", "actions": [[60, 538], {"move": 2}], "at": "target", "home": "GAIA'S LANDING", "year": 2103},
+          {"id": "target-before-support", "view": "city", "actions": ["Enter", [509, 306]], "city": 1, "project": "FORMERS", "active": false, "supported": false, "stationed": true, "tab": "support", "year": 2103, "measure_stock": true},
+          {"id": "source-before-support", "view": "city", "actions": [[280, 603]], "city": 0, "project": "FORMERS", "active": false, "supported": true, "stationed": false, "tab": "support", "year": 2103, "measure_stock": true},
+          {"id": "production-before", "view": "report", "actions": [[744, 603], [650, 523], [60, 540], [25, 376], [280, 570]]},
+          {"id": "target-action", "view": "scout", "actions": [[635, 521], [60, 538], [28, 430]], "at": "target", "home": "GAIA'S LANDING", "year": 2103, "menu": "action"},
+          {"id": "target-home-set", "view": "scout", "actions": [[247, 231]], "at": "target", "home": "TEST GROVE", "year": 2103, "menu": "root"},
+          {"id": "target-after-support", "view": "city", "actions": [[60, 538], "Enter", [509, 306]], "city": 1, "project": "FORMERS", "active": false, "supported": true, "stationed": true, "tab": "support", "year": 2103, "measure_stock": true},
+          {"id": "source-after-support", "view": "city", "actions": [[280, 603]], "city": 0, "project": "FORMERS", "active": false, "supported": false, "stationed": false, "tab": "support", "year": 2103, "measure_stock": true},
+          {"id": "production-reread", "view": "report", "actions": [[744, 603], [650, 523], [60, 540], [25, 376], [280, 570]]},
+          {"id": "map-reread", "view": "scout", "actions": [[635, 521]], "at": "target", "home": "TEST GROVE", "year": 2103}
+        ]
+      }
+    }
+  ]
+}
