@@ -2356,6 +2356,17 @@ dialog, Zoom and Proceed, first-facility Archives and city controls.
 [Original queued facility contract](ui/classic-queued-facility.md) ·
 [Original observations](ui/observations/smac-gog-classic-queued-facility.json)
 
+The original Datalinks widget trace adds seven checkpoints across the
+content and lower-HUD registries. All sixteen category controls share
+exact native and painted viewport rectangles and the same selection.
+Back, Exit and the three displayed technology links also agree with
+their paint. The portable index retains the content registry projection,
+painted library arrows, and nested glyph geometry with their respective
+coordinate spaces. The native control reference and selected category
+are observed independently throughout navigation.
+[Original Datalinks widget contract](ui/datalinks-widget-tree.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-datalinks-widget-tree.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

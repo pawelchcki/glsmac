@@ -28,6 +28,8 @@ GEOMETRY_FIELDS = {
     'card', 'checkbox', 'decrease', 'down', 'faction_emblem', 'field', 'fill',
     'flag', 'glyph', 'highlight', 'left_connector', 'local_surface', 'lock',
     'increase', 'pane', 'panel', 'portrait', 'right_connector', 'sprite', 'up',
+    'scroll_up', 'scroll_down', 'scroll_thumb', 'left_controls', 'right_controls',
+    'unselected_glyph_lines', 'selected_rows', 'card_paint_lines', 'text_lines', 'quote_lines', 'glyph_lines',
 }
 GEOMETRY_GROUPS = {
     'panes', 'pane_bounds', 'controls', 'side_buttons', 'buttons', 'rectangles',
@@ -151,9 +153,10 @@ def walk_geometry(node, kinds, path=(), space=UNSPECIFIED, label=None, checkpoin
             else:
                 yield from walk_geometry(value, kinds, child_path, entry_space, label, checkpoint)
     elif isinstance(node, list):
+        container_key = next((part for part in reversed(path) if isinstance(part, str)), '')
         for index, item in enumerate(node):
             child_path = (*path, index)
-            if ('rectangle' in kinds and (parent_key in GEOMETRY_GROUPS or rectangle_field(parent_key))
+            if ('rectangle' in kinds and (container_key in GEOMETRY_GROUPS or rectangle_field(container_key))
                     and is_rectangle(item)):
                 yield 'rectangle', child_path, label, checkpoint, space, item
             else:
