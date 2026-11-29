@@ -2327,6 +2327,35 @@ milestone. The trace locates both dialogs and the actors' native tiles.
 [Original Scout battle audio contract](ui/scout-combat-audio.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-scout-combat-audio.json)
 
+The original Comm Jammer comparison adds 36 action checkpoints across
+four matchups. Against Scout Patrol, both defenders show 0.87 defense
+and 14:7 odds. Against Scout Rover, the original Comm Jammer card shows
+Jammer +50%, defense 1.31 and 5:3 odds, compared with 5:2 against stock.
+The Rover separately retains its mobile-in-open modifier. The surviving
+Rover takes six damage against Comm Jammer and two against stock. The
+trace locates the editor, Workshop, defender, battle geometry and result.
+[Original Comm Jammer contract](state_trace/design-workshop-comm-jammer.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-comm-jammer.json)
+
+The original incoming Hive Treaty offer adds eleven checkpoints across
+two replies. Accepting activates Treaty during the call and opens a
+separate Commerce notice. The closed call shows Treaty in Commlink.
+Refusing proceeds directly to Further Business and shows Truce in
+Commlink after closure. Both preserve the shared maps, all seven factions,
+and the prior hardware events. The trace locates the original choices,
+Commerce notice and relationship rows.
+[Original incoming Treaty contract](state_trace/first-contact-treaty-reply.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-first-contact-treaty-reply.json)
+
+The original Classic queued facility trace adds 62 checkpoints including
+its frozen production prefix. After two ordinary turns, Gaia's Landing
+finishes Recycling Tanks and promotes Formers at 2/20 minerals. All
+eight waiting rows are empty. Nutrient, mineral and energy intake each
+rise by one in that city. The trace locates the original completion
+dialog, Zoom and Proceed, first-facility Archives and city controls.
+[Original queued facility contract](ui/classic-queued-facility.md) ·
+[Original observations](ui/observations/smac-gog-classic-queued-facility.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

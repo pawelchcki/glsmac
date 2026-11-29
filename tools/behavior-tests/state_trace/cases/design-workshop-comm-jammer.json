@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "name": "Original Comm Jammer against a Scout Patrol and Scout Rover",
+  "cases": [
+    {
+      "id": "workshop-comm-jammer-scout-plain",
+      "algorithm": "reference.workshop_comm_jammer.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "map": "40x80 flat arid",
+          "reference_rng_seed": 1,
+          "seed_before_encounter": 1,
+          "gaian_added_technologies": [
+            "Mobile",
+            "Subat"
+          ],
+          "home": [
+            19,
+            67
+          ],
+          "defender_tile": [
+            20,
+            68
+          ],
+          "added_relationship_flags": 24
+        },
+        "workshop_controls": [
+          "u",
+          [
+            727,
+            309
+          ],
+          "Return",
+          [
+            727,
+            309
+          ],
+          "Down",
+          "Return",
+          [
+            295,
+            500
+          ]
+        ],
+        "scout_selection": [
+          307,
+          727
+        ],
+        "attack_key": "KP_Next",
+        "attacker_slot": 7,
+        "defender_prototype": 2
+      }
+    },
+    {
+      "id": "workshop-comm-jammer-scout-ecm",
+      "algorithm": "reference.workshop_comm_jammer.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "map": "40x80 flat arid",
+          "reference_rng_seed": 1,
+          "seed_before_encounter": 1,
+          "gaian_added_technologies": [
+            "Mobile",
+            "Subat"
+          ],
+          "home": [
+            19,
+            67
+          ],
+          "defender_tile": [
+            20,
+            68
+          ],
+          "added_relationship_flags": 24
+        },
+        "workshop_controls": [
+          "u",
+          [
+            727,
+            309
+          ],
+          "Return",
+          [
+            727,
+            309
+          ],
+          "Down",
+          "Return",
+          [
+            295,
+            500
+          ]
+        ],
+        "scout_selection": [
+          307,
+          727
+        ],
+        "attack_key": "KP_Next",
+        "attacker_slot": 7,
+        "defender_prototype": 65
+      }
+    },
+    {
+      "id": "workshop-comm-jammer-rover-plain",
+      "algorithm": "reference.workshop_comm_jammer.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "map": "40x80 flat arid",
+          "reference_rng_seed": 1,
+          "seed_before_encounter": 1,
+          "gaian_added_technologies": [
+            "Mobile",
+            "Subat"
+          ],
+          "home": [
+            19,
+            67
+          ],
+          "defender_tile": [
+            20,
+            68
+          ],
+          "added_relationship_flags": 24
+        },
+        "workshop_controls": [
+          "u",
+          [
+            727,
+            309
+          ],
+          "Return",
+          [
+            727,
+            309
+          ],
+          "Down",
+          "Return",
+          [
+            295,
+            500
+          ]
+        ],
+        "scout_selection": [
+          307,
+          727
+        ],
+        "attack_key": "KP_Next",
+        "attacker_slot": 8,
+        "defender_prototype": 2
+      }
+    },
+    {
+      "id": "workshop-comm-jammer-rover-ecm",
+      "algorithm": "reference.workshop_comm_jammer.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "map": "40x80 flat arid",
+          "reference_rng_seed": 1,
+          "seed_before_encounter": 1,
+          "gaian_added_technologies": [
+            "Mobile",
+            "Subat"
+          ],
+          "home": [
+            19,
+            67
+          ],
+          "defender_tile": [
+            20,
+            68
+          ],
+          "added_relationship_flags": 24
+        },
+        "workshop_controls": [
+          "u",
+          [
+            727,
+            309
+          ],
+          "Return",
+          [
+            727,
+            309
+          ],
+          "Down",
+          "Return",
+          [
+            295,
+            500
+          ]
+        ],
+        "scout_selection": [
+          307,
+          727
+        ],
+        "attack_key": "KP_Next",
+        "attacker_slot": 8,
+        "defender_prototype": 65
+      }
+    }
+  ]
+}
