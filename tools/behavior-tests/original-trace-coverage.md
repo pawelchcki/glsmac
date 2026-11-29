@@ -2880,6 +2880,11 @@ seven factions and the 1,600-tile state checked through both decisions.
 [Original Governor Charter decision contract](ui/planetary-governor-charter-choice.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-planetary-governor-charter-choice.json)
 
+The location index also exposes previously recorded Social Engineering
+and report text bands, city stock cells, map thumbnails, Datalinks content,
+covered Hotseat regions, and native terrain edits and tile readbacks. Each
+entry points to its original observed field and retains its coordinate space.
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
