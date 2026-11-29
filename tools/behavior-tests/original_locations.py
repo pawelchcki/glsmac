@@ -73,6 +73,9 @@ OLDER_RECTANGLE_SPACES = {
     ('map_reserves_before', 'bounds'): VIEWPORT_SPACE,
     ('obsolete_banner', 'visible_bounds'): VIEWPORT_SPACE,
     ('initial_mineral_income', 'bounds'): VIEWPORT_SPACE,
+    ('remove_fungus', 'bounds'): VIEWPORT_SPACE,
+    ('remove_fungus', 'glyph_bounds'): VIEWPORT_SPACE,
+    ('remove_fungus', 'right_glyph_bounds'): VIEWPORT_SPACE,
     ('commlink_window', 'bounds'): NATIVE,
 }
 
@@ -150,8 +153,10 @@ def walk_geometry(node, kinds, path=(), space=UNSPECIFIED, label=None, checkpoin
             label = next((node[key] for key in ('element', 'name', 'text', 'entity_id', 'id', 'prototype_name')
                           if isinstance(node.get(key), str)), label)
         action = node.get('action')
-        phase = action.get('id') if isinstance(action, dict) else node.get('id')
+        phase = action.get('id', node.get('id')) if isinstance(action, dict) else node.get('id')
         is_checkpoint = len(path) >= 2 and path[-2] in ('trace', 'checkpoints')
+        if is_checkpoint and phase is None:
+            phase = node.get('phase', node.get('after_action'))
         if isinstance(phase, str) and (is_checkpoint or 'locations' in node or 'state' in node):
             checkpoint = phase
         recorded_points = 'point' in kinds and not any(part in ('action', 'input', 'fixture') for part in path)

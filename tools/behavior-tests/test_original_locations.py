@@ -170,12 +170,13 @@ class OriginalLocationsTests(unittest.TestCase):
                                  'top-frame-stroke': [112, 17, 191, 18], 'separator': [116, 44, 164, 45]})
 
     def test_original_terraform_menu_subtree_uses_the_observed_viewport(self):
-        rows = [row for row in locations(ROOT)
-                if row['source'].endswith('design-workshop-fungicide-tanks.json')
-                and '/menu/child/rows/' in row['pointer']]
-        self.assertEqual(len(rows), 108)
-        self.assertTrue(all(row['space'] == VIEWPORT_SPACE for row in rows))
-        self.assertTrue(any(row['label'].startswith('REMOVE FUNGUS') for row in rows if row['label']))
+        entries = [row for row in locations(ROOT) if row['source'].endswith('design-workshop-fungicide-tanks.json')]
+        rows = [row for row in entries if '/menu/child/rows/' in row['pointer']]
+        target = [row for row in entries if '/remove_fungus/' in row['pointer']]
+        self.assertEqual((len(rows), len(target)), (108, 6))
+        self.assertTrue(all(row['space'] == VIEWPORT_SPACE and row['checkpoint'] == 'terraform-menu'
+                            for row in rows + target))
+        self.assertTrue(all(row['label'].startswith('REMOVE FUNGUS') for row in target))
 
     def test_location_cli_filters_original_actor_kind_and_owner(self):
         output = StringIO()
