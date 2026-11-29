@@ -3319,6 +3319,17 @@ scope while the cargo moves outside the viewport.
 [Original Pirates cargo release](state_trace/ai-pirate-boarded-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-pirate-boarded.json)
 
+The original compact Laboratory, Base Operations and Datalinks route
+adds nineteen checkpoints and 905 viewport rectangles. Laboratory
+Bases displays Gaia's Landing lab output with the Biogenetics card.
+Base Operations exposes Citizens, Garrison and eight Best Bases
+rankings. Laboratory Datalinks opens Biogenetics. The original Gene
+Splicing link and Back change the native article from 0 to 49 to 0,
+and list top from 0 to 14 to 11. Exit restores Laboratory Technology
+selection and Close returns to MY2101 with the same observed world.
+[Alien Crossfire compact report navigation](ui/crossfire-report-navigation.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-report-navigation.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
