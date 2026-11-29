@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "name": "Original Ascent partial payment and same-turn refusal",
+  "cases": [
+    {
+      "id": "original-transcendence-partial-payment",
+      "algorithm": "ui.transcendence_partial_payment.v1",
+      "input": {
+        "seed": 1,
+        "balance": 20000,
+        "choice": "partial",
+        "partial_amount": 13000,
+        "checkpoints": [
+          "opening",
+          "preferences-open",
+          "preferences-secret-project-movies",
+          "preferences-interludes",
+          "preferences-committed",
+          "initial-city",
+          "voice-picker",
+          "voice-selected",
+          "voice-production",
+          "voice-quote",
+          "voice-pay-selected",
+          "voice-paid",
+          "voice-ready",
+          "voice-built",
+          "voice-article",
+          "ascent-linked-article",
+          "voice-article-after-back",
+          "voice-chronicle",
+          "voice-memorial",
+          "city-with-voice",
+          "ascent-picker",
+          "ascent-selected",
+          "ascent-production",
+          "ascent-quote",
+          "ascent-partial-selected",
+          "ascent-payment-default",
+          "ascent-payment-edited",
+          "ascent-partly-paid",
+          "ascent-remaining-quote",
+          "ascent-second-partial-selected",
+          "ascent-second-payment-refused",
+          "ascent-restored-after-refusal"
+        ]
+      }
+    }
+  ]
+}

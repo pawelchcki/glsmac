@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "name": "Original Workshop Soporific Gas against a matched Disciplined Scout",
+  "cases": [
+    {
+      "id": "workshop-soporific-gas-stock-scout",
+      "algorithm": "reference.workshop_soporific_gas.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "map": "40x80 flat arid",
+          "reference_rng_seed": 1,
+          "gaian_added_technologies": [
+            "Bioadap"
+          ],
+          "home": [
+            19,
+            67
+          ],
+          "defender_tile": [
+            20,
+            68
+          ],
+          "added_relationship_flags": 24,
+          "defender_morale": 2
+        },
+        "workshop_controls": [
+          "u",
+          [
+            727,
+            309
+          ],
+          "Down",
+          "Return",
+          [
+            295,
+            500
+          ]
+        ],
+        "attacker_prototype": 2,
+        "attack_key": "KP_Next"
+      }
+    },
+    {
+      "id": "workshop-soporific-gas-gas-scout",
+      "algorithm": "reference.workshop_soporific_gas.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "map": "40x80 flat arid",
+          "reference_rng_seed": 1,
+          "gaian_added_technologies": [
+            "Bioadap"
+          ],
+          "home": [
+            19,
+            67
+          ],
+          "defender_tile": [
+            20,
+            68
+          ],
+          "added_relationship_flags": 24,
+          "defender_morale": 2
+        },
+        "workshop_controls": [
+          "u",
+          [
+            727,
+            309
+          ],
+          "Down",
+          "Return",
+          [
+            295,
+            500
+          ]
+        ],
+        "attacker_prototype": 65,
+        "attack_key": "KP_Next"
+      }
+    }
+  ]
+}
