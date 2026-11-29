@@ -2277,6 +2277,26 @@ odds, faction cards, promotion and gallery locations are recorded.
 [Original AAA Tracking contract](state_trace/design-workshop-aaa-tracking.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-aaa-tracking.json)
 
+The original Classic production queue turn adds 40 checkpoints. Scout
+Patrol completes on the original MY2102 turn. A stationary Scout joins
+the city. Colony Pod becomes active at 2/30 minerals and Formers moves
+from waiting row two to row one while Governor stays off. The original
+news line reports two items left. The city grid and independent Base
+Operations confirm the Pod mineral stock, and the trace locates the
+production controls, completion notice and resulting unit.
+[Original production queue turn contract](ui/classic-queue-turn.md) ·
+[Original observations](ui/observations/smac-gog-classic-queue-turn.json)
+
+The original Whole Unit Blinks trace adds nine checkpoints at the
+selected Scout on (19, 67). With the stock setting, the alternate map
+frame changes 379 pixels and keeps the white highlight. Enabling the
+setting changes a 950-pixel region in the alternate frame and the
+highlight disappears. Restoring the setting reproduces the stock
+frames. The trace measures the original checkbox and both changes'
+viewport bounds while preserving the camera and all actors.
+[Original selected Scout animation contract](ui/whole-scout-blink.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-whole-scout-blink.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "Original Classic production queue promotion after Scout Patrol completion",
+  "cases": [
+    {
+      "id": "classic-gaian-scout-completion-promotes-queued-colony-pod",
+      "algorithm": "ui.classic_queue_turn.v1",
+      "input": {
+        "executable": "terran.exe",
+        "setup_prefix": "classic-conquer-governor-turn-off",
+        "steps": [
+          {"id": "queue-open", "view": "queue-picker", "actions": [[188, 584]], "city": 0, "project": "SCOUT PATROL", "waiting": [], "focus": 1, "card": 1},
+          {"id": "colony-pod-focused", "view": "queue-picker", "actions": [[376, 120]], "city": 0, "project": "SCOUT PATROL", "waiting": [], "focus": 1, "card": 1},
+          {"id": "colony-pod-inserted", "view": "queue-picker", "actions": [[562, 516]], "city": 0, "project": "SCOUT PATROL", "waiting": ["COLONY POD"], "focus": 2, "card": 1},
+          {"id": "formers-focused", "view": "queue-picker", "actions": [[510, 120]], "city": 0, "project": "SCOUT PATROL", "waiting": ["COLONY POD"], "focus": 2, "card": 2},
+          {"id": "two-waiting", "view": "queue-picker", "actions": [[562, 516]], "city": 0, "project": "SCOUT PATROL", "waiting": ["COLONY POD", "FORMERS"], "focus": 3, "card": 2},
+          {"id": "queued-city-ready", "view": "queue-city", "actions": [[356, 516]], "tab": "resource", "waiting": ["COLONY POD", "FORMERS"]},
+          {"id": "queued-report-ready", "view": "report", "actions": [[650, 523], [60, 540], [25, 376], [280, 570]]},
+          {"id": "queued-map-ready", "view": "pre-map", "actions": [[635, 521]]},
+          {"id": "warning-default", "view": "turn-warning", "actions": [[893, 583]]},
+          {"id": "warning-yes", "view": "turn-warning", "actions": [[470, 372]], "yes": true},
+          {"id": "scout-completed", "view": "post-map", "actions": [[510, 402]], "after_turn": true, "queue_notice": true},
+          {"id": "promoted-city", "view": "queue-city", "actions": ["Enter"], "tab": "resource", "waiting": ["FORMERS"], "after_turn": true, "stock": 2},
+          {"id": "promoted-support", "view": "queue-city", "actions": [[510, 307]], "tab": "support", "waiting": ["FORMERS"], "after_turn": true, "stock": 2},
+          {"id": "promoted-report", "view": "queue-report", "actions": [[650, 523], [60, 540], [25, 376], [280, 570]], "after_turn": true, "stock": 2},
+          {"id": "promoted-map", "view": "post-map", "actions": [[635, 521]], "after_turn": true}
+        ]
+      }
+    }
+  ]
+}
