@@ -1,0 +1,5068 @@
+{
+  "captured_at": "2026-11-29T08:31:00.308734+00:00",
+  "observations": [
+    {
+      "case_sha256": "38af0e0fb9d364dd99ec6fb412bcf32b5720caf83d442024b594452bdb8b3fb8",
+      "id": "crossfire-report-icons-800",
+      "output": {
+        "audio_route": "private-null-sink",
+        "desktop": {
+          "current": [
+            800,
+            600
+          ],
+          "maximum": [
+            800,
+            600
+          ]
+        },
+        "energy_reserves": {
+          "1": 11,
+          "2": 10,
+          "3": 10,
+          "4": 110,
+          "5": 10,
+          "6": 10,
+          "7": 10
+        },
+        "size": [
+          800,
+          600
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "action": null,
+            "id": "map",
+            "locations": {
+              "commlink": {
+                "bounds": [
+                  699,
+                  367,
+                  776,
+                  377
+                ],
+                "label": "COMMLINK"
+              },
+              "menu": {
+                "bounds": [
+                  43,
+                  365,
+                  83,
+                  375
+                ],
+                "label": "MENU"
+              },
+              "turn_complete": {
+                "bounds": [
+                  615,
+                  412,
+                  733,
+                  422
+                ],
+                "label": "TURN COMPLETE"
+              },
+              "year": {
+                "bounds": [
+                  565,
+                  562,
+                  665,
+                  577
+                ],
+                "label": "MISSION YEAR 2101"
+              }
+            }
+          },
+          {
+            "action": {
+              "position": [
+                63,
+                370
+              ],
+              "target": "menu"
+            },
+            "id": "menu",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    9,
+                    204,
+                    25,
+                    215
+                  ],
+                  "id": "hq",
+                  "label": "HQ",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "menu": {
+                "headers": [
+                  {
+                    "active": false,
+                    "bounds": [
+                      5,
+                      181,
+                      134,
+                      198
+                    ],
+                    "glyph_bounds": [
+                      8,
+                      186,
+                      41,
+                      195
+                    ],
+                    "label": "GAME",
+                    "selected": false
+                  },
+                  {
+                    "active": false,
+                    "bounds": [
+                      5,
+                      199,
+                      134,
+                      216
+                    ],
+                    "glyph_bounds": [
+                      9,
+                      204,
+                      25,
+                      215
+                    ],
+                    "label": "HQ",
+                    "selected": false
+                  },
+                  {
+                    "active": false,
+                    "bounds": [
+                      5,
+                      217,
+                      134,
+                      234
+                    ],
+                    "glyph_bounds": [
+                      9,
+                      222,
+                      67,
+                      231
+                    ],
+                    "label": "NETWORK",
+                    "selected": false
+                  },
+                  {
+                    "active": false,
+                    "bounds": [
+                      5,
+                      235,
+                      134,
+                      252
+                    ],
+                    "glyph_bounds": [
+                      9,
+                      240,
+                      34,
+                      249
+                    ],
+                    "label": "MAP",
+                    "selected": false
+                  },
+                  {
+                    "active": false,
+                    "bounds": [
+                      5,
+                      253,
+                      134,
+                      270
+                    ],
+                    "glyph_bounds": [
+                      8,
+                      258,
+                      50,
+                      267
+                    ],
+                    "label": "ACTION",
+                    "selected": false
+                  },
+                  {
+                    "active": false,
+                    "bounds": [
+                      5,
+                      271,
+                      134,
+                      288
+                    ],
+                    "glyph_bounds": [
+                      8,
+                      276,
+                      78,
+                      285
+                    ],
+                    "label": "TERRAFORM",
+                    "selected": false
+                  },
+                  {
+                    "active": false,
+                    "bounds": [
+                      5,
+                      289,
+                      134,
+                      306
+                    ],
+                    "glyph_bounds": [
+                      8,
+                      294,
+                      67,
+                      303
+                    ],
+                    "label": "SCENARIO",
+                    "selected": false
+                  },
+                  {
+                    "active": false,
+                    "bounds": [
+                      5,
+                      307,
+                      134,
+                      324
+                    ],
+                    "glyph_bounds": [
+                      9,
+                      312,
+                      62,
+                      321
+                    ],
+                    "label": "EDIT MAP",
+                    "selected": false
+                  },
+                  {
+                    "active": false,
+                    "bounds": [
+                      5,
+                      325,
+                      134,
+                      342
+                    ],
+                    "glyph_bounds": [
+                      9,
+                      330,
+                      38,
+                      339
+                    ],
+                    "label": "HELP",
+                    "selected": false
+                  }
+                ],
+                "menu_bounds": [
+                  0,
+                  181,
+                  137,
+                  351
+                ]
+              }
+            }
+          },
+          {
+            "action": {
+              "position": [
+                17,
+                209
+              ],
+              "target": "hq"
+            },
+            "id": "headquarters",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    9,
+                    204,
+                    25,
+                    215
+                  ],
+                  "id": "hq",
+                  "label": "HQ",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    151,
+                    299,
+                    266,
+                    308
+                  ],
+                  "id": "laboratories",
+                  "label": "LABORATORIES STATUS...",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    151,
+                    313,
+                    234,
+                    324
+                  ],
+                  "id": "energy-banks",
+                  "label": "ENERGY BANKS...",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                }
+              ],
+              "menu": {
+                "child": {
+                  "frame": [
+                    139,
+                    211,
+                    407,
+                    464
+                  ],
+                  "parent_index": 1,
+                  "rows": [
+                    {
+                      "bounds": [
+                        140,
+                        211,
+                        367,
+                        224
+                      ],
+                      "glyph_bounds": [
+                        151,
+                        215,
+                        350,
+                        223
+                      ],
+                      "index": 0,
+                      "right_glyph_bounds": [
+                        350,
+                        215,
+                        355,
+                        220
+                      ]
+                    },
+                    {
+                      "bounds": [
+                        140,
+                        224,
+                        367,
+                        238
+                      ],
+                      "glyph_bounds": [
+                        151,
+                        229,
+                        350,
+                        237
+                      ],
+                      "index": 1,
+                      "right_glyph_bounds": [
+                        350,
+                        229,
+                        355,
+                        237
+                      ]
+                    },
+                    {
+                      "bounds": [
+                        140,
+                        238,
+                        367,
+                        252
+                      ],
+                      "index": 2
+                    },
+                    {
+                      "bounds": [
+                        140,
+                        252,
+                        367,
+                        266
+                      ],
+                      "glyph_bounds": [
+                        151,
+                        257,
+                        350,
+                        265
+                      ],
+                      "index": 3,
+                      "right_glyph_bounds": [
+                        353,
+                        257,
+                        355,
+                        265
+                      ]
+                    },
+                    {
+                      "bounds": [
+                        140,
+                        266,
+                        367,
+                        280
+                      ],
+                      "index": 4
+                    },
+                    {
+                      "bounds": [
+                        140,
+                        280,
+                        367,
+                        294
+                      ],
+                      "glyph_bounds": [
+                        151,
+                        285,
+                        349,
+                        293
+                      ],
+                      "index": 5,
+                      "label": "Datalinks",
+                      "right_glyph_bounds": [
+                        350,
+                        285,
+                        353,
+                        293
+                      ]
+                    },
+                    {
+                      "bounds": [
+                        140,
+                        294,
+                        367,
+                        308
+                      ],
+                      "glyph_bounds": [
+                        151,
+                        299,
+                        349,
+                        307
+                      ],
+                      "index": 6,
+                      "label": "Laboratories Status",
+                      "right_glyph_bounds": [
+                        350,
+                        299,
+                        355,
+                        307
+                      ]
+                    },
+                    {
+                      "bounds": [
+                        140,
+                        308,
+                        367,
+                        322
+                      ],
+                      "glyph_bounds": [
+                        151,
+                        313,
+                        349,
+                        321
+                      ],
+                      "index": 7,
+                      "label": "Energy Banks",
+                      "right_glyph_bounds": [
+                        350,
+                        313,
+                        355,
+                        321
+                      ]
+                    },
+                    {
+                      "bounds": [
+                        140,
+                        322,
+                        367,
+                        336
+                      ],
+                      "index": 8
+                    },
+                    {
+                      "bounds": [
+                        140,
+                        336,
+                        367,
+                        350
+                      ],
+                      "glyph_bounds": [
+                        151,
+                        341,
+                        350,
+                        349
+                      ],
+                      "index": 9,
+                      "right_glyph_bounds": [
+                        350,
+                        341,
+                        356,
+                        349
+                      ]
+                    },
+                    {
+                      "bounds": [
+                        140,
+                        350,
+                        367,
+                        364
+                      ],
+                      "glyph_bounds": [
+                        151,
+                        355,
+                        349,
+                        363
+                      ],
+                      "index": 10,
+                      "right_glyph_bounds": [
+                        350,
+                        355,
+                        355,
+                        363
+                      ]
+                    },
+                    {
+                      "bounds": [
+                        140,
+                        364,
+                        367,
+                        378
+                      ],
+                      "glyph_bounds": [
+                        151,
+                        369,
+                        349,
+                        377
+                      ],
+                      "index": 11,
+                      "right_glyph_bounds": [
+                        350,
+                        369,
+                        355,
+                        377
+                      ]
+                    },
+                    {
+                      "bounds": [
+                        140,
+                        378,
+                        407,
+                        392
+                      ],
+                      "glyph_bounds": [
+                        151,
+                        383,
+                        349,
+                        391
+                      ],
+                      "index": 12,
+                      "right_glyph_bounds": [
+                        350,
+                        383,
+                        355,
+                        391
+                      ]
+                    },
+                    {
+                      "bounds": [
+                        140,
+                        392,
+                        367,
+                        406
+                      ],
+                      "index": 13
+                    },
+                    {
+                      "bounds": [
+                        140,
+                        406,
+                        367,
+                        420
+                      ],
+                      "glyph_bounds": [
+                        150,
+                        411,
+                        349,
+                        419
+                      ],
+                      "index": 14,
+                      "right_glyph_bounds": [
+                        350,
+                        411,
+                        355,
+                        419
+                      ]
+                    },
+                    {
+                      "bounds": [
+                        140,
+                        420,
+                        367,
+                        434
+                      ],
+                      "glyph_bounds": [
+                        150,
+                        425,
+                        349,
+                        433
+                      ],
+                      "index": 15,
+                      "right_glyph_bounds": [
+                        350,
+                        425,
+                        355,
+                        433
+                      ]
+                    },
+                    {
+                      "bounds": [
+                        140,
+                        434,
+                        367,
+                        448
+                      ],
+                      "glyph_bounds": [
+                        150,
+                        439,
+                        350,
+                        447
+                      ],
+                      "index": 16,
+                      "right_glyph_bounds": [
+                        350,
+                        439,
+                        356,
+                        447
+                      ]
+                    },
+                    {
+                      "bounds": [
+                        140,
+                        448,
+                        367,
+                        462
+                      ],
+                      "glyph_bounds": [
+                        151,
+                        453,
+                        346,
+                        461
+                      ],
+                      "index": 17,
+                      "right_glyph_bounds": [
+                        350,
+                        453,
+                        355,
+                        461
+                      ]
+                    }
+                  ]
+                },
+                "headers": [
+                  {
+                    "active": false,
+                    "bounds": [
+                      5,
+                      181,
+                      134,
+                      198
+                    ],
+                    "glyph_bounds": [
+                      8,
+                      186,
+                      41,
+                      195
+                    ],
+                    "label": "GAME",
+                    "selected": false
+                  },
+                  {
+                    "active": true,
+                    "bounds": [
+                      5,
+                      199,
+                      134,
+                      217
+                    ],
+                    "glyph_bounds": [
+                      9,
+                      204,
+                      25,
+                      215
+                    ],
+                    "label": "HQ",
+                    "selected": true
+                  },
+                  {
+                    "active": false,
+                    "bounds": [
+                      5,
+                      217,
+                      134,
+                      234
+                    ],
+                    "glyph_bounds": [
+                      9,
+                      222,
+                      67,
+                      231
+                    ],
+                    "label": "NETWORK",
+                    "selected": false
+                  },
+                  {
+                    "active": false,
+                    "bounds": [
+                      5,
+                      235,
+                      134,
+                      252
+                    ],
+                    "glyph_bounds": [
+                      9,
+                      240,
+                      34,
+                      249
+                    ],
+                    "label": "MAP",
+                    "selected": false
+                  },
+                  {
+                    "active": false,
+                    "bounds": [
+                      5,
+                      253,
+                      134,
+                      270
+                    ],
+                    "glyph_bounds": [
+                      8,
+                      258,
+                      50,
+                      267
+                    ],
+                    "label": "ACTION",
+                    "selected": false
+                  },
+                  {
+                    "active": false,
+                    "bounds": [
+                      5,
+                      271,
+                      134,
+                      288
+                    ],
+                    "glyph_bounds": [
+                      8,
+                      276,
+                      78,
+                      285
+                    ],
+                    "label": "TERRAFORM",
+                    "selected": false
+                  },
+                  {
+                    "active": false,
+                    "bounds": [
+                      5,
+                      289,
+                      134,
+                      306
+                    ],
+                    "glyph_bounds": [
+                      8,
+                      294,
+                      67,
+                      303
+                    ],
+                    "label": "SCENARIO",
+                    "selected": false
+                  },
+                  {
+                    "active": false,
+                    "bounds": [
+                      5,
+                      307,
+                      134,
+                      324
+                    ],
+                    "glyph_bounds": [
+                      9,
+                      312,
+                      62,
+                      321
+                    ],
+                    "label": "EDIT MAP",
+                    "selected": false
+                  },
+                  {
+                    "active": false,
+                    "bounds": [
+                      5,
+                      325,
+                      134,
+                      342
+                    ],
+                    "glyph_bounds": [
+                      9,
+                      330,
+                      38,
+                      339
+                    ],
+                    "label": "HELP",
+                    "selected": false
+                  }
+                ],
+                "menu_bounds": [
+                  0,
+                  181,
+                  137,
+                  351
+                ]
+              }
+            }
+          },
+          {
+            "action": {
+              "position": [
+                192,
+                318
+              ],
+              "target": "energy-banks"
+            },
+            "id": "initial-energy",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    78,
+                    18,
+                    722,
+                    335
+                  ],
+                  "id": "upper-pane",
+                  "label": "Report",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    7,
+                    396,
+                    242,
+                    592
+                  ],
+                  "id": "left-pane",
+                  "label": "Left report pane",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    255,
+                    398,
+                    541,
+                    520
+                  ],
+                  "id": "summary-pane",
+                  "label": "Central report summary",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    552,
+                    396,
+                    799,
+                    595
+                  ],
+                  "id": "right-pane",
+                  "label": "Right report pane",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    248,
+                    535,
+                    547,
+                    591
+                  ],
+                  "id": "navigation",
+                  "label": "Report icon navigation",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    290,
+                    25,
+                    511,
+                    36
+                  ],
+                  "id": "heading",
+                  "label": "GAIA'S STEPDAUGHTERS BUDGET",
+                  "measurement": "glyph-pixels",
+                  "parent": "upper-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    308,
+                    419,
+                    492,
+                    430
+                  ],
+                  "id": "summary-heading",
+                  "label": "GAIAN ENERGY ALLOCATION",
+                  "measurement": "glyph-pixels",
+                  "parent": "summary-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    153,
+                    342,
+                    399,
+                    362
+                  ],
+                  "id": "datalinks",
+                  "label": "DATALINKS",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    236,
+                    347,
+                    311,
+                    357
+                  ],
+                  "id": "datalinks-label",
+                  "label": "DATALINKS",
+                  "measurement": "glyph-pixels",
+                  "parent": "datalinks",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    401,
+                    342,
+                    647,
+                    362
+                  ],
+                  "id": "close",
+                  "label": "CLOSE",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    501,
+                    347,
+                    546,
+                    357
+                  ],
+                  "id": "close-label",
+                  "label": "CLOSE",
+                  "measurement": "glyph-pixels",
+                  "parent": "close",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    78,
+                    41,
+                    399,
+                    335
+                  ],
+                  "id": "budget-summary",
+                  "label": "Budget summary",
+                  "measurement": "painted-pixels",
+                  "parent": "upper-pane",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    400,
+                    41,
+                    722,
+                    335
+                  ],
+                  "id": "base-budget",
+                  "label": "Selected base budget",
+                  "measurement": "painted-pixels",
+                  "parent": "upper-pane",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    207,
+                    47,
+                    274,
+                    58
+                  ],
+                  "id": "budget-summary-title",
+                  "label": "SUMMARY",
+                  "measurement": "glyph-pixels",
+                  "parent": "budget-summary",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    480,
+                    47,
+                    642,
+                    58
+                  ],
+                  "id": "base-budget-title",
+                  "label": "GAIA'S LANDING BUDGET",
+                  "measurement": "glyph-pixels",
+                  "parent": "base-budget",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    88,
+                    74,
+                    207,
+                    83
+                  ],
+                  "id": "energy-reserves",
+                  "label": "ENERGY RESERVES:",
+                  "measurement": "glyph-pixels",
+                  "parent": "budget-summary",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    380,
+                    74,
+                    392,
+                    83
+                  ],
+                  "id": "energy-reserve-digits",
+                  "label": "11",
+                  "measurement": "glyph-pixels",
+                  "parent": "budget-summary",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    87,
+                    102,
+                    176,
+                    111
+                  ],
+                  "id": "total-income",
+                  "label": "TOTAL INCOME:",
+                  "measurement": "glyph-pixels",
+                  "parent": "budget-summary",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    387,
+                    102,
+                    392,
+                    111
+                  ],
+                  "id": "total-income-value",
+                  "label": "TOTAL INCOME: value",
+                  "measurement": "painted-pixels",
+                  "parent": "budget-summary",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    87,
+                    116,
+                    214,
+                    125
+                  ],
+                  "id": "total-maintenance",
+                  "label": "TOTAL MAINTENANCE:",
+                  "measurement": "glyph-pixels",
+                  "parent": "budget-summary",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    383,
+                    116,
+                    393,
+                    125
+                  ],
+                  "id": "total-maintenance-value",
+                  "label": "TOTAL MAINTENANCE: value",
+                  "measurement": "painted-pixels",
+                  "parent": "budget-summary",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    87,
+                    130,
+                    161,
+                    139
+                  ],
+                  "id": "total-loan",
+                  "label": "TOTAL LOAN:",
+                  "measurement": "glyph-pixels",
+                  "parent": "budget-summary",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    386,
+                    130,
+                    393,
+                    139
+                  ],
+                  "id": "total-loan-value",
+                  "label": "TOTAL LOAN: value",
+                  "measurement": "painted-pixels",
+                  "parent": "budget-summary",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    88,
+                    158,
+                    163,
+                    167
+                  ],
+                  "id": "net-income",
+                  "label": "NET INCOME:",
+                  "measurement": "glyph-pixels",
+                  "parent": "budget-summary",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    353,
+                    158,
+                    392,
+                    168
+                  ],
+                  "id": "net-income-value",
+                  "label": "NET INCOME: value",
+                  "measurement": "painted-pixels",
+                  "parent": "budget-summary",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    407,
+                    70,
+                    481,
+                    80
+                  ],
+                  "id": "headquarters-maintenance",
+                  "label": "HEADQUARTERS",
+                  "measurement": "glyph-pixels",
+                  "parent": "base-budget",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    406,
+                    104,
+                    481,
+                    113
+                  ],
+                  "id": "base-total-cost",
+                  "label": "TOTAL COST:",
+                  "measurement": "glyph-pixels",
+                  "parent": "base-budget",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    54,
+                    409,
+                    194,
+                    420
+                  ],
+                  "id": "base-expenditures",
+                  "label": "BASE EXPENDITURES",
+                  "measurement": "glyph-pixels",
+                  "parent": "left-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    604,
+                    410,
+                    747,
+                    421
+                  ],
+                  "id": "maintenance-costs",
+                  "label": "MAINTENANCE COSTS",
+                  "measurement": "glyph-pixels",
+                  "parent": "right-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    15,
+                    431,
+                    96,
+                    441
+                  ],
+                  "id": "base-expenses",
+                  "label": "GAIA'S LANDING",
+                  "measurement": "glyph-pixels",
+                  "parent": "left-pane",
+                  "role": "text"
+                }
+              ],
+              "report": "GAIA'S STEPDAUGHTERS BUDGET",
+              "report_icons": [
+                {
+                  "bounds": [
+                    261,
+                    546,
+                    289,
+                    580
+                  ],
+                  "index": 0,
+                  "label": "LABORATORY SUMMARY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    300,
+                    546,
+                    328,
+                    580
+                  ],
+                  "index": 1,
+                  "label": "GAIA'S STEPDAUGHTERS BUDGET",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    339,
+                    546,
+                    367,
+                    580
+                  ],
+                  "index": 2,
+                  "label": "GAIAN BASE OPERATIONS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    378,
+                    546,
+                    406,
+                    580
+                  ],
+                  "index": 3,
+                  "label": "GAIAN SECRET PROJECT REPORTS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    417,
+                    546,
+                    445,
+                    580
+                  ],
+                  "index": 4,
+                  "label": "GAIAN SATELLITE SURVEY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    456,
+                    546,
+                    484,
+                    580
+                  ],
+                  "index": 5,
+                  "label": "GAIAN SECURITY NEXUS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    495,
+                    546,
+                    523,
+                    580
+                  ],
+                  "index": 6,
+                  "label": "GAIAN ALPHA CENTAURI SCORE",
+                  "selected": false
+                }
+              ],
+              "reserves": 11,
+              "selected_index": 1
+            }
+          },
+          {
+            "action": {
+              "position": [
+                275,
+                563
+              ],
+              "target": "icon-0"
+            },
+            "id": "laboratory",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    78,
+                    18,
+                    722,
+                    300
+                  ],
+                  "id": "upper-pane",
+                  "label": "Report",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    7,
+                    396,
+                    242,
+                    592
+                  ],
+                  "id": "left-pane",
+                  "label": "Left report pane",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    255,
+                    398,
+                    541,
+                    520
+                  ],
+                  "id": "summary-pane",
+                  "label": "Central report summary",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    552,
+                    396,
+                    799,
+                    595
+                  ],
+                  "id": "right-pane",
+                  "label": "Right report pane",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    248,
+                    535,
+                    547,
+                    591
+                  ],
+                  "id": "navigation",
+                  "label": "Report icon navigation",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    326,
+                    26,
+                    486,
+                    37
+                  ],
+                  "id": "heading",
+                  "label": "LABORATORY SUMMARY",
+                  "measurement": "glyph-pixels",
+                  "parent": "upper-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    299,
+                    419,
+                    504,
+                    430
+                  ],
+                  "id": "summary-heading",
+                  "label": "GAIAN LABORATORY SUMMARY",
+                  "measurement": "glyph-pixels",
+                  "parent": "summary-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    153,
+                    342,
+                    399,
+                    362
+                  ],
+                  "id": "datalinks",
+                  "label": "DATALINKS",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    236,
+                    347,
+                    311,
+                    357
+                  ],
+                  "id": "datalinks-label",
+                  "label": "DATALINKS",
+                  "measurement": "glyph-pixels",
+                  "parent": "datalinks",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    401,
+                    342,
+                    647,
+                    362
+                  ],
+                  "id": "close",
+                  "label": "CLOSE",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    501,
+                    347,
+                    546,
+                    357
+                  ],
+                  "id": "close-label",
+                  "label": "CLOSE",
+                  "measurement": "glyph-pixels",
+                  "parent": "close",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    302,
+                    105,
+                    500,
+                    300
+                  ],
+                  "id": "technology-card",
+                  "label": "Centauri Ecology card",
+                  "measurement": "painted-pixels",
+                  "parent": "upper-pane",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    326,
+                    114,
+                    473,
+                    126
+                  ],
+                  "id": "technology-title",
+                  "label": "CENTAURI ECOLOGY",
+                  "measurement": "glyph-pixels",
+                  "parent": "technology-card",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    364,
+                    134,
+                    434,
+                    145
+                  ],
+                  "id": "technology-level",
+                  "label": "EXPLORE 1",
+                  "measurement": "glyph-pixels",
+                  "parent": "technology-card",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    378,
+                    155,
+                    427,
+                    204
+                  ],
+                  "id": "technology-emblem",
+                  "label": "Centauri Ecology emblem",
+                  "measurement": "painted-pixels",
+                  "parent": "technology-card",
+                  "role": "graphic"
+                },
+                {
+                  "bounds": [
+                    308,
+                    209,
+                    471,
+                    223
+                  ],
+                  "id": "technology-description-1",
+                  "label": "Visible text line 1",
+                  "measurement": "painted-pixels",
+                  "parent": "technology-card",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    309,
+                    226,
+                    378,
+                    240
+                  ],
+                  "id": "technology-description-2",
+                  "label": "Visible text line 2",
+                  "measurement": "painted-pixels",
+                  "parent": "technology-card",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    309,
+                    243,
+                    427,
+                    257
+                  ],
+                  "id": "technology-description-3",
+                  "label": "Visible text line 3",
+                  "measurement": "painted-pixels",
+                  "parent": "technology-card",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    309,
+                    260,
+                    474,
+                    271
+                  ],
+                  "id": "technology-description-4",
+                  "label": "Visible text line 4",
+                  "measurement": "painted-pixels",
+                  "parent": "technology-card",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    309,
+                    277,
+                    363,
+                    291
+                  ],
+                  "id": "technology-description-5",
+                  "label": "Visible text line 5",
+                  "measurement": "painted-pixels",
+                  "parent": "technology-card",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    527,
+                    135,
+                    717,
+                    175
+                  ],
+                  "id": "centauri-empathy",
+                  "label": "CENTAURI EMPATHY",
+                  "measurement": "painted-pixels",
+                  "parent": "upper-pane",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    551,
+                    150,
+                    691,
+                    160
+                  ],
+                  "id": "centauri-empathy-label",
+                  "label": "CENTAURI EMPATHY",
+                  "measurement": "glyph-pixels",
+                  "parent": "centauri-empathy",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    527,
+                    191,
+                    717,
+                    231
+                  ],
+                  "id": "ecological-engineering",
+                  "label": "ECOLOGICAL ENGINEERING",
+                  "measurement": "painted-pixels",
+                  "parent": "upper-pane",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    574,
+                    198,
+                    664,
+                    208
+                  ],
+                  "id": "ecological-engineering-line-1",
+                  "label": "ECOLOGICAL",
+                  "measurement": "glyph-pixels",
+                  "parent": "ecological-engineering",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    574,
+                    214,
+                    669,
+                    224
+                  ],
+                  "id": "ecological-engineering-line-2",
+                  "label": "ENGINEERING",
+                  "measurement": "glyph-pixels",
+                  "parent": "ecological-engineering",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    527,
+                    247,
+                    717,
+                    287
+                  ],
+                  "id": "field-modulation",
+                  "label": "FIELD MODULATION",
+                  "measurement": "painted-pixels",
+                  "parent": "upper-pane",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    552,
+                    262,
+                    688,
+                    272
+                  ],
+                  "id": "field-modulation-label",
+                  "label": "FIELD MODULATION",
+                  "measurement": "glyph-pixels",
+                  "parent": "field-modulation",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    13,
+                    408,
+                    123,
+                    428
+                  ],
+                  "id": "technology",
+                  "label": "TECHNOLOGY",
+                  "measurement": "painted-pixels",
+                  "parent": "left-pane",
+                  "role": "button",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    19,
+                    413,
+                    115,
+                    423
+                  ],
+                  "id": "technology-label",
+                  "label": "TECHNOLOGY",
+                  "measurement": "glyph-pixels",
+                  "parent": "technology",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    125,
+                    408,
+                    236,
+                    428
+                  ],
+                  "id": "bases",
+                  "label": "BASES",
+                  "measurement": "painted-pixels",
+                  "parent": "left-pane",
+                  "role": "button",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    158,
+                    413,
+                    202,
+                    423
+                  ],
+                  "id": "bases-label",
+                  "label": "BASES",
+                  "measurement": "glyph-pixels",
+                  "parent": "bases",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    15,
+                    441,
+                    107,
+                    451
+                  ],
+                  "id": "owned-technology",
+                  "label": "CENTAURI ECOLOGY",
+                  "measurement": "glyph-pixels",
+                  "parent": "left-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    619,
+                    410,
+                    731,
+                    421
+                  ],
+                  "id": "progress-title",
+                  "label": "TECH PROGRESS",
+                  "measurement": "glyph-pixels",
+                  "parent": "right-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    567,
+                    453,
+                    658,
+                    464
+                  ],
+                  "id": "explore-progress",
+                  "label": "EXPLORE 4%",
+                  "measurement": "glyph-pixels",
+                  "parent": "right-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    567,
+                    494,
+                    663,
+                    505
+                  ],
+                  "id": "discover-progress",
+                  "label": "DISCOVER 0%",
+                  "measurement": "glyph-pixels",
+                  "parent": "right-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    567,
+                    535,
+                    634,
+                    546
+                  ],
+                  "id": "build-progress",
+                  "label": "BUILD 0%",
+                  "measurement": "glyph-pixels",
+                  "parent": "right-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    567,
+                    576,
+                    661,
+                    588
+                  ],
+                  "id": "conquer-progress",
+                  "label": "CONQUER 0%",
+                  "measurement": "glyph-pixels",
+                  "parent": "right-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    87,
+                    43,
+                    553,
+                    57
+                  ],
+                  "id": "breakthrough-forecast-1",
+                  "label": "Visible text line 1",
+                  "measurement": "painted-pixels",
+                  "parent": "upper-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    300,
+                    438,
+                    505,
+                    445
+                  ],
+                  "id": "laboratory-counters-1",
+                  "label": "Visible text line 1",
+                  "measurement": "painted-pixels",
+                  "parent": "summary-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    354,
+                    452,
+                    448,
+                    459
+                  ],
+                  "id": "laboratory-counters-2",
+                  "label": "Visible text line 2",
+                  "measurement": "painted-pixels",
+                  "parent": "summary-pane",
+                  "role": "text"
+                }
+              ],
+              "report": "LABORATORY SUMMARY",
+              "report_icons": [
+                {
+                  "bounds": [
+                    261,
+                    546,
+                    289,
+                    580
+                  ],
+                  "index": 0,
+                  "label": "LABORATORY SUMMARY",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    300,
+                    546,
+                    328,
+                    580
+                  ],
+                  "index": 1,
+                  "label": "GAIA'S STEPDAUGHTERS BUDGET",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    339,
+                    546,
+                    367,
+                    580
+                  ],
+                  "index": 2,
+                  "label": "GAIAN BASE OPERATIONS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    378,
+                    546,
+                    406,
+                    580
+                  ],
+                  "index": 3,
+                  "label": "GAIAN SECRET PROJECT REPORTS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    417,
+                    546,
+                    445,
+                    580
+                  ],
+                  "index": 4,
+                  "label": "GAIAN SATELLITE SURVEY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    456,
+                    546,
+                    484,
+                    580
+                  ],
+                  "index": 5,
+                  "label": "GAIAN SECURITY NEXUS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    495,
+                    546,
+                    523,
+                    580
+                  ],
+                  "index": 6,
+                  "label": "GAIAN ALPHA CENTAURI SCORE",
+                  "selected": false
+                }
+              ],
+              "selected_index": 0
+            }
+          },
+          {
+            "action": {
+              "position": [
+                314,
+                563
+              ],
+              "target": "icon-1"
+            },
+            "id": "energy-banks",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    78,
+                    18,
+                    722,
+                    335
+                  ],
+                  "id": "upper-pane",
+                  "label": "Report",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    7,
+                    396,
+                    242,
+                    592
+                  ],
+                  "id": "left-pane",
+                  "label": "Left report pane",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    255,
+                    398,
+                    541,
+                    520
+                  ],
+                  "id": "summary-pane",
+                  "label": "Central report summary",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    552,
+                    396,
+                    799,
+                    595
+                  ],
+                  "id": "right-pane",
+                  "label": "Right report pane",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    248,
+                    535,
+                    547,
+                    591
+                  ],
+                  "id": "navigation",
+                  "label": "Report icon navigation",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    290,
+                    25,
+                    511,
+                    36
+                  ],
+                  "id": "heading",
+                  "label": "GAIA'S STEPDAUGHTERS BUDGET",
+                  "measurement": "glyph-pixels",
+                  "parent": "upper-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    308,
+                    419,
+                    492,
+                    430
+                  ],
+                  "id": "summary-heading",
+                  "label": "GAIAN ENERGY ALLOCATION",
+                  "measurement": "glyph-pixels",
+                  "parent": "summary-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    153,
+                    342,
+                    399,
+                    362
+                  ],
+                  "id": "datalinks",
+                  "label": "DATALINKS",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    236,
+                    347,
+                    311,
+                    357
+                  ],
+                  "id": "datalinks-label",
+                  "label": "DATALINKS",
+                  "measurement": "glyph-pixels",
+                  "parent": "datalinks",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    401,
+                    342,
+                    647,
+                    362
+                  ],
+                  "id": "close",
+                  "label": "CLOSE",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    501,
+                    347,
+                    546,
+                    357
+                  ],
+                  "id": "close-label",
+                  "label": "CLOSE",
+                  "measurement": "glyph-pixels",
+                  "parent": "close",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    78,
+                    41,
+                    399,
+                    335
+                  ],
+                  "id": "budget-summary",
+                  "label": "Budget summary",
+                  "measurement": "painted-pixels",
+                  "parent": "upper-pane",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    400,
+                    41,
+                    722,
+                    335
+                  ],
+                  "id": "base-budget",
+                  "label": "Selected base budget",
+                  "measurement": "painted-pixels",
+                  "parent": "upper-pane",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    207,
+                    47,
+                    274,
+                    58
+                  ],
+                  "id": "budget-summary-title",
+                  "label": "SUMMARY",
+                  "measurement": "glyph-pixels",
+                  "parent": "budget-summary",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    480,
+                    47,
+                    642,
+                    58
+                  ],
+                  "id": "base-budget-title",
+                  "label": "GAIA'S LANDING BUDGET",
+                  "measurement": "glyph-pixels",
+                  "parent": "base-budget",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    88,
+                    74,
+                    207,
+                    83
+                  ],
+                  "id": "energy-reserves",
+                  "label": "ENERGY RESERVES:",
+                  "measurement": "glyph-pixels",
+                  "parent": "budget-summary",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    380,
+                    74,
+                    392,
+                    83
+                  ],
+                  "id": "energy-reserve-digits",
+                  "label": "11",
+                  "measurement": "glyph-pixels",
+                  "parent": "budget-summary",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    87,
+                    102,
+                    176,
+                    111
+                  ],
+                  "id": "total-income",
+                  "label": "TOTAL INCOME:",
+                  "measurement": "glyph-pixels",
+                  "parent": "budget-summary",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    387,
+                    102,
+                    392,
+                    111
+                  ],
+                  "id": "total-income-value",
+                  "label": "TOTAL INCOME: value",
+                  "measurement": "painted-pixels",
+                  "parent": "budget-summary",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    87,
+                    116,
+                    214,
+                    125
+                  ],
+                  "id": "total-maintenance",
+                  "label": "TOTAL MAINTENANCE:",
+                  "measurement": "glyph-pixels",
+                  "parent": "budget-summary",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    383,
+                    116,
+                    393,
+                    125
+                  ],
+                  "id": "total-maintenance-value",
+                  "label": "TOTAL MAINTENANCE: value",
+                  "measurement": "painted-pixels",
+                  "parent": "budget-summary",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    87,
+                    130,
+                    161,
+                    139
+                  ],
+                  "id": "total-loan",
+                  "label": "TOTAL LOAN:",
+                  "measurement": "glyph-pixels",
+                  "parent": "budget-summary",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    386,
+                    130,
+                    393,
+                    139
+                  ],
+                  "id": "total-loan-value",
+                  "label": "TOTAL LOAN: value",
+                  "measurement": "painted-pixels",
+                  "parent": "budget-summary",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    88,
+                    158,
+                    163,
+                    167
+                  ],
+                  "id": "net-income",
+                  "label": "NET INCOME:",
+                  "measurement": "glyph-pixels",
+                  "parent": "budget-summary",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    353,
+                    158,
+                    392,
+                    168
+                  ],
+                  "id": "net-income-value",
+                  "label": "NET INCOME: value",
+                  "measurement": "painted-pixels",
+                  "parent": "budget-summary",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    407,
+                    70,
+                    481,
+                    80
+                  ],
+                  "id": "headquarters-maintenance",
+                  "label": "HEADQUARTERS",
+                  "measurement": "glyph-pixels",
+                  "parent": "base-budget",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    406,
+                    104,
+                    481,
+                    113
+                  ],
+                  "id": "base-total-cost",
+                  "label": "TOTAL COST:",
+                  "measurement": "glyph-pixels",
+                  "parent": "base-budget",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    54,
+                    409,
+                    194,
+                    420
+                  ],
+                  "id": "base-expenditures",
+                  "label": "BASE EXPENDITURES",
+                  "measurement": "glyph-pixels",
+                  "parent": "left-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    604,
+                    410,
+                    747,
+                    421
+                  ],
+                  "id": "maintenance-costs",
+                  "label": "MAINTENANCE COSTS",
+                  "measurement": "glyph-pixels",
+                  "parent": "right-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    15,
+                    431,
+                    96,
+                    441
+                  ],
+                  "id": "base-expenses",
+                  "label": "GAIA'S LANDING",
+                  "measurement": "glyph-pixels",
+                  "parent": "left-pane",
+                  "role": "text"
+                }
+              ],
+              "report": "GAIA'S STEPDAUGHTERS BUDGET",
+              "report_icons": [
+                {
+                  "bounds": [
+                    261,
+                    546,
+                    289,
+                    580
+                  ],
+                  "index": 0,
+                  "label": "LABORATORY SUMMARY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    300,
+                    546,
+                    328,
+                    580
+                  ],
+                  "index": 1,
+                  "label": "GAIA'S STEPDAUGHTERS BUDGET",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    339,
+                    546,
+                    367,
+                    580
+                  ],
+                  "index": 2,
+                  "label": "GAIAN BASE OPERATIONS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    378,
+                    546,
+                    406,
+                    580
+                  ],
+                  "index": 3,
+                  "label": "GAIAN SECRET PROJECT REPORTS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    417,
+                    546,
+                    445,
+                    580
+                  ],
+                  "index": 4,
+                  "label": "GAIAN SATELLITE SURVEY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    456,
+                    546,
+                    484,
+                    580
+                  ],
+                  "index": 5,
+                  "label": "GAIAN SECURITY NEXUS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    495,
+                    546,
+                    523,
+                    580
+                  ],
+                  "index": 6,
+                  "label": "GAIAN ALPHA CENTAURI SCORE",
+                  "selected": false
+                }
+              ],
+              "reserves": 11,
+              "selected_index": 1
+            }
+          },
+          {
+            "action": {
+              "position": [
+                353,
+                563
+              ],
+              "target": "icon-2"
+            },
+            "id": "base-operations",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    78,
+                    18,
+                    722,
+                    335
+                  ],
+                  "id": "upper-pane",
+                  "label": "Report",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    7,
+                    396,
+                    242,
+                    592
+                  ],
+                  "id": "left-pane",
+                  "label": "Left report pane",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    255,
+                    398,
+                    541,
+                    520
+                  ],
+                  "id": "summary-pane",
+                  "label": "Central report summary",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    552,
+                    396,
+                    799,
+                    595
+                  ],
+                  "id": "right-pane",
+                  "label": "Right report pane",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    248,
+                    535,
+                    547,
+                    591
+                  ],
+                  "id": "navigation",
+                  "label": "Report icon navigation",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    315,
+                    25,
+                    484,
+                    36
+                  ],
+                  "id": "heading",
+                  "label": "GAIAN BASE OPERATIONS",
+                  "measurement": "glyph-pixels",
+                  "parent": "upper-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    316,
+                    419,
+                    485,
+                    430
+                  ],
+                  "id": "summary-heading",
+                  "label": "GAIAN BASE OPERATIONS",
+                  "measurement": "glyph-pixels",
+                  "parent": "summary-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    153,
+                    342,
+                    399,
+                    362
+                  ],
+                  "id": "datalinks",
+                  "label": "DATALINKS",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    236,
+                    347,
+                    311,
+                    357
+                  ],
+                  "id": "datalinks-label",
+                  "label": "DATALINKS",
+                  "measurement": "glyph-pixels",
+                  "parent": "datalinks",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    401,
+                    342,
+                    647,
+                    362
+                  ],
+                  "id": "close",
+                  "label": "CLOSE",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    501,
+                    347,
+                    546,
+                    357
+                  ],
+                  "id": "close-label",
+                  "label": "CLOSE",
+                  "measurement": "glyph-pixels",
+                  "parent": "close",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    81,
+                    43,
+                    291,
+                    63
+                  ],
+                  "id": "production",
+                  "label": "PRODUCTION",
+                  "measurement": "painted-pixels",
+                  "parent": "upper-pane",
+                  "role": "button",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    140,
+                    48,
+                    231,
+                    58
+                  ],
+                  "id": "production-label",
+                  "label": "PRODUCTION",
+                  "measurement": "glyph-pixels",
+                  "parent": "production",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    293,
+                    43,
+                    505,
+                    63
+                  ],
+                  "id": "citizens",
+                  "label": "CITIZENS",
+                  "measurement": "painted-pixels",
+                  "parent": "upper-pane",
+                  "role": "button",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    368,
+                    48,
+                    428,
+                    58
+                  ],
+                  "id": "citizens-label",
+                  "label": "CITIZENS",
+                  "measurement": "glyph-pixels",
+                  "parent": "citizens",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    507,
+                    43,
+                    719,
+                    63
+                  ],
+                  "id": "garrison",
+                  "label": "GARRISON",
+                  "measurement": "painted-pixels",
+                  "parent": "upper-pane",
+                  "role": "button",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    576,
+                    48,
+                    648,
+                    58
+                  ],
+                  "id": "garrison-label",
+                  "label": "GARRISON",
+                  "measurement": "glyph-pixels",
+                  "parent": "garrison",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    79,
+                    68,
+                    721,
+                    103
+                  ],
+                  "id": "gaia-row",
+                  "label": "Gaia's Landing",
+                  "measurement": "painted-pixels",
+                  "parent": "upper-pane",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    128,
+                    77,
+                    218,
+                    86
+                  ],
+                  "id": "base-name",
+                  "label": "GAIA'S LANDING",
+                  "measurement": "glyph-pixels",
+                  "parent": "gaia-row",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    381,
+                    86,
+                    427,
+                    95
+                  ],
+                  "id": "project",
+                  "label": "FORMERS",
+                  "measurement": "glyph-pixels",
+                  "parent": "gaia-row",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    625,
+                    86,
+                    713,
+                    97
+                  ],
+                  "id": "build-progress",
+                  "label": "(9/16) TURNS: 7",
+                  "measurement": "glyph-pixels",
+                  "parent": "gaia-row",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    13,
+                    408,
+                    123,
+                    428
+                  ],
+                  "id": "governor",
+                  "label": "GOVERNOR",
+                  "measurement": "painted-pixels",
+                  "parent": "left-pane",
+                  "role": "button",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    28,
+                    413,
+                    107,
+                    423
+                  ],
+                  "id": "governor-label",
+                  "label": "GOVERNOR",
+                  "measurement": "glyph-pixels",
+                  "parent": "governor",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    125,
+                    408,
+                    236,
+                    428
+                  ],
+                  "id": "best-bases",
+                  "label": "BEST BASES",
+                  "measurement": "painted-pixels",
+                  "parent": "left-pane",
+                  "role": "button",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    137,
+                    413,
+                    221,
+                    423
+                  ],
+                  "id": "best-bases-label",
+                  "label": "BEST BASES",
+                  "measurement": "glyph-pixels",
+                  "parent": "best-bases",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    13,
+                    434,
+                    236,
+                    453
+                  ],
+                  "id": "governor-0",
+                  "label": "SELECT ALL",
+                  "measurement": "painted-pixels",
+                  "parent": "left-pane",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    81,
+                    439,
+                    163,
+                    449
+                  ],
+                  "id": "governor-0-label",
+                  "label": "SELECT ALL",
+                  "measurement": "glyph-pixels",
+                  "parent": "governor-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    13,
+                    453,
+                    236,
+                    475
+                  ],
+                  "id": "governor-1",
+                  "label": "SET TO EXPLORE",
+                  "measurement": "painted-pixels",
+                  "parent": "left-pane",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    64,
+                    461,
+                    181,
+                    471
+                  ],
+                  "id": "governor-1-label",
+                  "label": "SET TO EXPLORE",
+                  "measurement": "glyph-pixels",
+                  "parent": "governor-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    13,
+                    475,
+                    236,
+                    497
+                  ],
+                  "id": "governor-2",
+                  "label": "SET TO DISCOVER",
+                  "measurement": "painted-pixels",
+                  "parent": "left-pane",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    61,
+                    483,
+                    185,
+                    493
+                  ],
+                  "id": "governor-2-label",
+                  "label": "SET TO DISCOVER",
+                  "measurement": "glyph-pixels",
+                  "parent": "governor-2",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    13,
+                    497,
+                    236,
+                    519
+                  ],
+                  "id": "governor-3",
+                  "label": "SET TO BUILD",
+                  "measurement": "painted-pixels",
+                  "parent": "left-pane",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    75,
+                    505,
+                    169,
+                    515
+                  ],
+                  "id": "governor-3-label",
+                  "label": "SET TO BUILD",
+                  "measurement": "glyph-pixels",
+                  "parent": "governor-3",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    13,
+                    519,
+                    236,
+                    541
+                  ],
+                  "id": "governor-4",
+                  "label": "SET TO CONQUER",
+                  "measurement": "painted-pixels",
+                  "parent": "left-pane",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    61,
+                    527,
+                    184,
+                    538
+                  ],
+                  "id": "governor-4-label",
+                  "label": "SET TO CONQUER",
+                  "measurement": "glyph-pixels",
+                  "parent": "governor-4",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    13,
+                    541,
+                    236,
+                    563
+                  ],
+                  "id": "governor-5",
+                  "label": "ADVANCED SETTINGS",
+                  "measurement": "painted-pixels",
+                  "parent": "left-pane",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    48,
+                    549,
+                    195,
+                    559
+                  ],
+                  "id": "governor-5-label",
+                  "label": "ADVANCED SETTINGS",
+                  "measurement": "glyph-pixels",
+                  "parent": "governor-5",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    13,
+                    563,
+                    236,
+                    585
+                  ],
+                  "id": "governor-6",
+                  "label": "TURN GOVERNOR OFF",
+                  "measurement": "painted-pixels",
+                  "parent": "left-pane",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    46,
+                    571,
+                    201,
+                    581
+                  ],
+                  "id": "governor-6-label",
+                  "label": "TURN GOVERNOR OFF",
+                  "measurement": "glyph-pixels",
+                  "parent": "governor-6",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    625,
+                    410,
+                    725,
+                    421
+                  ],
+                  "id": "base-locator",
+                  "label": "BASE LOCATOR",
+                  "measurement": "glyph-pixels",
+                  "parent": "right-pane",
+                  "role": "text"
+                }
+              ],
+              "report": "GAIAN BASE OPERATIONS",
+              "report_icons": [
+                {
+                  "bounds": [
+                    261,
+                    546,
+                    289,
+                    580
+                  ],
+                  "index": 0,
+                  "label": "LABORATORY SUMMARY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    300,
+                    546,
+                    328,
+                    580
+                  ],
+                  "index": 1,
+                  "label": "GAIA'S STEPDAUGHTERS BUDGET",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    339,
+                    546,
+                    367,
+                    580
+                  ],
+                  "index": 2,
+                  "label": "GAIAN BASE OPERATIONS",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    378,
+                    546,
+                    406,
+                    580
+                  ],
+                  "index": 3,
+                  "label": "GAIAN SECRET PROJECT REPORTS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    417,
+                    546,
+                    445,
+                    580
+                  ],
+                  "index": 4,
+                  "label": "GAIAN SATELLITE SURVEY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    456,
+                    546,
+                    484,
+                    580
+                  ],
+                  "index": 5,
+                  "label": "GAIAN SECURITY NEXUS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    495,
+                    546,
+                    523,
+                    580
+                  ],
+                  "index": 6,
+                  "label": "GAIAN ALPHA CENTAURI SCORE",
+                  "selected": false
+                }
+              ],
+              "selected_index": 2
+            }
+          },
+          {
+            "action": {
+              "position": [
+                392,
+                563
+              ],
+              "target": "icon-3"
+            },
+            "id": "secret-projects",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    78,
+                    18,
+                    722,
+                    335
+                  ],
+                  "id": "upper-pane",
+                  "label": "Report",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    7,
+                    396,
+                    242,
+                    592
+                  ],
+                  "id": "left-pane",
+                  "label": "Left report pane",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    255,
+                    398,
+                    541,
+                    520
+                  ],
+                  "id": "summary-pane",
+                  "label": "Central report summary",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    552,
+                    396,
+                    799,
+                    595
+                  ],
+                  "id": "right-pane",
+                  "label": "Right report pane",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    248,
+                    535,
+                    547,
+                    591
+                  ],
+                  "id": "navigation",
+                  "label": "Report icon navigation",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    286,
+                    25,
+                    514,
+                    36
+                  ],
+                  "id": "heading",
+                  "label": "GAIAN SECRET PROJECT REPORTS",
+                  "measurement": "glyph-pixels",
+                  "parent": "upper-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    286,
+                    419,
+                    514,
+                    430
+                  ],
+                  "id": "summary-heading",
+                  "label": "GAIAN SECRET PROJECT REPORTS",
+                  "measurement": "glyph-pixels",
+                  "parent": "summary-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    153,
+                    342,
+                    399,
+                    362
+                  ],
+                  "id": "datalinks",
+                  "label": "DATALINKS",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    236,
+                    347,
+                    311,
+                    357
+                  ],
+                  "id": "datalinks-label",
+                  "label": "DATALINKS",
+                  "measurement": "glyph-pixels",
+                  "parent": "datalinks",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    401,
+                    342,
+                    647,
+                    362
+                  ],
+                  "id": "close",
+                  "label": "CLOSE",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    501,
+                    347,
+                    546,
+                    357
+                  ],
+                  "id": "close-label",
+                  "label": "CLOSE",
+                  "measurement": "glyph-pixels",
+                  "parent": "close",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    48,
+                    409,
+                    200,
+                    420
+                  ],
+                  "id": "project-description",
+                  "label": "PROJECT DESCRIPTION",
+                  "measurement": "glyph-pixels",
+                  "parent": "left-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    14,
+                    432,
+                    184,
+                    443
+                  ],
+                  "id": "project-help-1",
+                  "label": "Visible text line 1",
+                  "measurement": "painted-pixels",
+                  "parent": "left-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    14,
+                    446,
+                    77,
+                    455
+                  ],
+                  "id": "project-help-2",
+                  "label": "Visible text line 2",
+                  "measurement": "painted-pixels",
+                  "parent": "left-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    625,
+                    410,
+                    725,
+                    421
+                  ],
+                  "id": "base-locator",
+                  "label": "BASE LOCATOR",
+                  "measurement": "glyph-pixels",
+                  "parent": "right-pane",
+                  "role": "text"
+                }
+              ],
+              "report": "GAIAN SECRET PROJECT REPORTS",
+              "report_icons": [
+                {
+                  "bounds": [
+                    261,
+                    546,
+                    289,
+                    580
+                  ],
+                  "index": 0,
+                  "label": "LABORATORY SUMMARY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    300,
+                    546,
+                    328,
+                    580
+                  ],
+                  "index": 1,
+                  "label": "GAIA'S STEPDAUGHTERS BUDGET",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    339,
+                    546,
+                    367,
+                    580
+                  ],
+                  "index": 2,
+                  "label": "GAIAN BASE OPERATIONS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    378,
+                    546,
+                    406,
+                    580
+                  ],
+                  "index": 3,
+                  "label": "GAIAN SECRET PROJECT REPORTS",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    417,
+                    546,
+                    445,
+                    580
+                  ],
+                  "index": 4,
+                  "label": "GAIAN SATELLITE SURVEY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    456,
+                    546,
+                    484,
+                    580
+                  ],
+                  "index": 5,
+                  "label": "GAIAN SECURITY NEXUS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    495,
+                    546,
+                    523,
+                    580
+                  ],
+                  "index": 6,
+                  "label": "GAIAN ALPHA CENTAURI SCORE",
+                  "selected": false
+                }
+              ],
+              "selected_index": 3
+            }
+          },
+          {
+            "action": {
+              "position": [
+                431,
+                563
+              ],
+              "target": "icon-4"
+            },
+            "id": "satellite-survey",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    78,
+                    18,
+                    722,
+                    335
+                  ],
+                  "id": "upper-pane",
+                  "label": "Report",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    7,
+                    396,
+                    242,
+                    592
+                  ],
+                  "id": "left-pane",
+                  "label": "Left report pane",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    255,
+                    398,
+                    541,
+                    520
+                  ],
+                  "id": "summary-pane",
+                  "label": "Central report summary",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    552,
+                    396,
+                    799,
+                    595
+                  ],
+                  "id": "right-pane",
+                  "label": "Right report pane",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    248,
+                    535,
+                    547,
+                    591
+                  ],
+                  "id": "navigation",
+                  "label": "Report icon navigation",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    314,
+                    25,
+                    484,
+                    36
+                  ],
+                  "id": "heading",
+                  "label": "GAIAN SATELLITE SURVEY",
+                  "measurement": "glyph-pixels",
+                  "parent": "upper-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    315,
+                    419,
+                    485,
+                    430
+                  ],
+                  "id": "summary-heading",
+                  "label": "GAIAN SATELLITE SURVEY",
+                  "measurement": "glyph-pixels",
+                  "parent": "summary-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    153,
+                    342,
+                    399,
+                    362
+                  ],
+                  "id": "datalinks",
+                  "label": "DATALINKS",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    236,
+                    347,
+                    311,
+                    357
+                  ],
+                  "id": "datalinks-label",
+                  "label": "DATALINKS",
+                  "measurement": "glyph-pixels",
+                  "parent": "datalinks",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    401,
+                    342,
+                    647,
+                    362
+                  ],
+                  "id": "close",
+                  "label": "CLOSE",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    501,
+                    347,
+                    546,
+                    357
+                  ],
+                  "id": "close-label",
+                  "label": "CLOSE",
+                  "measurement": "glyph-pixels",
+                  "parent": "close",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    81,
+                    43,
+                    399,
+                    63
+                  ],
+                  "id": "satellite-summary",
+                  "label": "SATELLITE SUMMARY",
+                  "measurement": "painted-pixels",
+                  "parent": "upper-pane",
+                  "role": "button",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    163,
+                    48,
+                    312,
+                    58
+                  ],
+                  "id": "satellite-summary-label",
+                  "label": "SATELLITE SUMMARY",
+                  "measurement": "glyph-pixels",
+                  "parent": "satellite-summary",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    401,
+                    43,
+                    719,
+                    63
+                  ],
+                  "id": "orbital-attack",
+                  "label": "ORBITAL ATTACK VIEW",
+                  "measurement": "painted-pixels",
+                  "parent": "upper-pane",
+                  "role": "button",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    479,
+                    48,
+                    635,
+                    58
+                  ],
+                  "id": "orbital-attack-label",
+                  "label": "ORBITAL ATTACK VIEW",
+                  "measurement": "glyph-pixels",
+                  "parent": "orbital-attack",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    292,
+                    171,
+                    504,
+                    185
+                  ],
+                  "id": "orbit-status",
+                  "label": "ORBITAL SPACEFLIGHT NOT YET ACHIEVED.",
+                  "measurement": "glyph-pixels",
+                  "parent": "upper-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    15,
+                    410,
+                    216,
+                    421
+                  ],
+                  "id": "satellite-production-help-1",
+                  "label": "Visible text line 1",
+                  "measurement": "painted-pixels",
+                  "parent": "left-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    14,
+                    424,
+                    205,
+                    435
+                  ],
+                  "id": "satellite-production-help-2",
+                  "label": "Visible text line 2",
+                  "measurement": "painted-pixels",
+                  "parent": "left-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    15,
+                    438,
+                    224,
+                    449
+                  ],
+                  "id": "satellite-production-help-3",
+                  "label": "Visible text line 3",
+                  "measurement": "painted-pixels",
+                  "parent": "left-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    15,
+                    452,
+                    222,
+                    463
+                  ],
+                  "id": "satellite-production-help-4",
+                  "label": "Visible text line 4",
+                  "measurement": "painted-pixels",
+                  "parent": "left-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    15,
+                    466,
+                    204,
+                    477
+                  ],
+                  "id": "satellite-production-help-5",
+                  "label": "Visible text line 5",
+                  "measurement": "painted-pixels",
+                  "parent": "left-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    14,
+                    480,
+                    215,
+                    489
+                  ],
+                  "id": "satellite-production-help-6",
+                  "label": "Visible text line 6",
+                  "measurement": "painted-pixels",
+                  "parent": "left-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    14,
+                    494,
+                    207,
+                    505
+                  ],
+                  "id": "satellite-production-help-7",
+                  "label": "Visible text line 7",
+                  "measurement": "painted-pixels",
+                  "parent": "left-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    15,
+                    508,
+                    218,
+                    519
+                  ],
+                  "id": "satellite-production-help-8",
+                  "label": "Visible text line 8",
+                  "measurement": "painted-pixels",
+                  "parent": "left-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    14,
+                    522,
+                    64,
+                    531
+                  ],
+                  "id": "satellite-production-help-9",
+                  "label": "Visible text line 9",
+                  "measurement": "painted-pixels",
+                  "parent": "left-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    566,
+                    411,
+                    773,
+                    422
+                  ],
+                  "id": "satellite-defense-help-1",
+                  "label": "Visible text line 1",
+                  "measurement": "painted-pixels",
+                  "parent": "right-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    566,
+                    425,
+                    780,
+                    436
+                  ],
+                  "id": "satellite-defense-help-2",
+                  "label": "Visible text line 2",
+                  "measurement": "painted-pixels",
+                  "parent": "right-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    565,
+                    439,
+                    788,
+                    450
+                  ],
+                  "id": "satellite-defense-help-3",
+                  "label": "Visible text line 3",
+                  "measurement": "painted-pixels",
+                  "parent": "right-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    566,
+                    453,
+                    734,
+                    464
+                  ],
+                  "id": "satellite-defense-help-4",
+                  "label": "Visible text line 4",
+                  "measurement": "painted-pixels",
+                  "parent": "right-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    566,
+                    467,
+                    621,
+                    478
+                  ],
+                  "id": "satellite-defense-help-5",
+                  "label": "Visible text line 5",
+                  "measurement": "painted-pixels",
+                  "parent": "right-pane",
+                  "role": "text"
+                }
+              ],
+              "report": "GAIAN SATELLITE SURVEY",
+              "report_icons": [
+                {
+                  "bounds": [
+                    261,
+                    546,
+                    289,
+                    580
+                  ],
+                  "index": 0,
+                  "label": "LABORATORY SUMMARY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    300,
+                    546,
+                    328,
+                    580
+                  ],
+                  "index": 1,
+                  "label": "GAIA'S STEPDAUGHTERS BUDGET",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    339,
+                    546,
+                    367,
+                    580
+                  ],
+                  "index": 2,
+                  "label": "GAIAN BASE OPERATIONS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    378,
+                    546,
+                    406,
+                    580
+                  ],
+                  "index": 3,
+                  "label": "GAIAN SECRET PROJECT REPORTS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    417,
+                    546,
+                    445,
+                    580
+                  ],
+                  "index": 4,
+                  "label": "GAIAN SATELLITE SURVEY",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    456,
+                    546,
+                    484,
+                    580
+                  ],
+                  "index": 5,
+                  "label": "GAIAN SECURITY NEXUS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    495,
+                    546,
+                    523,
+                    580
+                  ],
+                  "index": 6,
+                  "label": "GAIAN ALPHA CENTAURI SCORE",
+                  "selected": false
+                }
+              ],
+              "selected_index": 4
+            }
+          },
+          {
+            "action": {
+              "position": [
+                470,
+                563
+              ],
+              "target": "icon-5"
+            },
+            "id": "security-nexus",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    78,
+                    18,
+                    722,
+                    335
+                  ],
+                  "id": "upper-pane",
+                  "label": "Report",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    7,
+                    396,
+                    242,
+                    592
+                  ],
+                  "id": "left-pane",
+                  "label": "Left report pane",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    255,
+                    398,
+                    541,
+                    520
+                  ],
+                  "id": "summary-pane",
+                  "label": "Central report summary",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    552,
+                    396,
+                    799,
+                    595
+                  ],
+                  "id": "right-pane",
+                  "label": "Right report pane",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    248,
+                    535,
+                    547,
+                    591
+                  ],
+                  "id": "navigation",
+                  "label": "Report icon navigation",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    321,
+                    25,
+                    479,
+                    36
+                  ],
+                  "id": "heading",
+                  "label": "GAIAN SECURITY NEXUS",
+                  "measurement": "glyph-pixels",
+                  "parent": "upper-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    321,
+                    419,
+                    479,
+                    430
+                  ],
+                  "id": "summary-heading",
+                  "label": "GAIAN SECURITY NEXUS",
+                  "measurement": "glyph-pixels",
+                  "parent": "summary-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    153,
+                    342,
+                    399,
+                    362
+                  ],
+                  "id": "datalinks",
+                  "label": "DATALINKS",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    236,
+                    347,
+                    311,
+                    357
+                  ],
+                  "id": "datalinks-label",
+                  "label": "DATALINKS",
+                  "measurement": "glyph-pixels",
+                  "parent": "datalinks",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    401,
+                    342,
+                    647,
+                    362
+                  ],
+                  "id": "close",
+                  "label": "CLOSE",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    501,
+                    347,
+                    546,
+                    357
+                  ],
+                  "id": "close-label",
+                  "label": "CLOSE",
+                  "measurement": "glyph-pixels",
+                  "parent": "close",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    81,
+                    43,
+                    719,
+                    84
+                  ],
+                  "id": "formers-row",
+                  "label": "FORMERS",
+                  "measurement": "painted-pixels",
+                  "parent": "upper-pane",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    155,
+                    58,
+                    201,
+                    67
+                  ],
+                  "id": "formers",
+                  "label": "FORMERS",
+                  "measurement": "glyph-pixels",
+                  "parent": "formers-row",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    415,
+                    58,
+                    537,
+                    69
+                  ],
+                  "id": "formers-task",
+                  "label": "PLANTING/TERRAFORMING",
+                  "measurement": "glyph-pixels",
+                  "parent": "formers-row",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    563,
+                    58,
+                    694,
+                    69
+                  ],
+                  "id": "formers-counts-1",
+                  "label": "Visible text line 1",
+                  "measurement": "painted-pixels",
+                  "parent": "formers-row",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    81,
+                    86,
+                    719,
+                    127
+                  ],
+                  "id": "scout-row",
+                  "label": "SCOUT PATROL",
+                  "measurement": "painted-pixels",
+                  "parent": "upper-pane",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    154,
+                    101,
+                    223,
+                    110
+                  ],
+                  "id": "scout",
+                  "label": "SCOUT PATROL",
+                  "measurement": "glyph-pixels",
+                  "parent": "scout-row",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    415,
+                    101,
+                    539,
+                    112
+                  ],
+                  "id": "scout-task",
+                  "label": "EXPLORE/DEFENSE, 1/1/1",
+                  "measurement": "glyph-pixels",
+                  "parent": "scout-row",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    564,
+                    101,
+                    694,
+                    112
+                  ],
+                  "id": "scout-counts-1",
+                  "label": "Visible text line 1",
+                  "measurement": "painted-pixels",
+                  "parent": "scout-row",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    86,
+                    409,
+                    162,
+                    420
+                  ],
+                  "id": "unit-types",
+                  "label": "UNIT TYPES",
+                  "measurement": "glyph-pixels",
+                  "parent": "left-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    15,
+                    434,
+                    234,
+                    443
+                  ],
+                  "id": "aggregate-unit-counts-1",
+                  "label": "Visible text line 1",
+                  "measurement": "painted-pixels",
+                  "parent": "left-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    15,
+                    448,
+                    234,
+                    457
+                  ],
+                  "id": "aggregate-unit-counts-2",
+                  "label": "Visible text line 2",
+                  "measurement": "painted-pixels",
+                  "parent": "left-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    14,
+                    462,
+                    234,
+                    471
+                  ],
+                  "id": "aggregate-unit-counts-3",
+                  "label": "Visible text line 3",
+                  "measurement": "painted-pixels",
+                  "parent": "left-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    15,
+                    476,
+                    234,
+                    485
+                  ],
+                  "id": "aggregate-unit-counts-4",
+                  "label": "Visible text line 4",
+                  "measurement": "painted-pixels",
+                  "parent": "left-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    13,
+                    488,
+                    235,
+                    489
+                  ],
+                  "id": "aggregate-unit-counts-5",
+                  "label": "Visible text line 5",
+                  "measurement": "painted-pixels",
+                  "parent": "left-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    14,
+                    494,
+                    234,
+                    503
+                  ],
+                  "id": "aggregate-unit-counts-6",
+                  "label": "Visible text line 6",
+                  "measurement": "painted-pixels",
+                  "parent": "left-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    617,
+                    410,
+                    733,
+                    421
+                  ],
+                  "id": "automate-units-heading",
+                  "label": "AUTOMATE UNITS",
+                  "measurement": "glyph-pixels",
+                  "parent": "right-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    564,
+                    432,
+                    787,
+                    452
+                  ],
+                  "id": "orders-0",
+                  "label": "SELECT ALL",
+                  "measurement": "painted-pixels",
+                  "parent": "right-pane",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    632,
+                    437,
+                    714,
+                    447
+                  ],
+                  "id": "orders-0-label",
+                  "label": "SELECT ALL",
+                  "measurement": "glyph-pixels",
+                  "parent": "orders-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    564,
+                    451,
+                    787,
+                    474
+                  ],
+                  "id": "orders-1",
+                  "label": "AUTOMATE UNITS",
+                  "measurement": "painted-pixels",
+                  "parent": "right-pane",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    612,
+                    459,
+                    733,
+                    469
+                  ],
+                  "id": "orders-1-label",
+                  "label": "AUTOMATE UNITS",
+                  "measurement": "glyph-pixels",
+                  "parent": "orders-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    564,
+                    473,
+                    787,
+                    496
+                  ],
+                  "id": "orders-2",
+                  "label": "CANCEL ORDERS",
+                  "measurement": "painted-pixels",
+                  "parent": "right-pane",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    616,
+                    481,
+                    733,
+                    491
+                  ],
+                  "id": "orders-2-label",
+                  "label": "CANCEL ORDERS",
+                  "measurement": "glyph-pixels",
+                  "parent": "orders-2",
+                  "role": "text"
+                }
+              ],
+              "report": "GAIAN SECURITY NEXUS",
+              "report_icons": [
+                {
+                  "bounds": [
+                    261,
+                    546,
+                    289,
+                    580
+                  ],
+                  "index": 0,
+                  "label": "LABORATORY SUMMARY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    300,
+                    546,
+                    328,
+                    580
+                  ],
+                  "index": 1,
+                  "label": "GAIA'S STEPDAUGHTERS BUDGET",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    339,
+                    546,
+                    367,
+                    580
+                  ],
+                  "index": 2,
+                  "label": "GAIAN BASE OPERATIONS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    378,
+                    546,
+                    406,
+                    580
+                  ],
+                  "index": 3,
+                  "label": "GAIAN SECRET PROJECT REPORTS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    417,
+                    546,
+                    445,
+                    580
+                  ],
+                  "index": 4,
+                  "label": "GAIAN SATELLITE SURVEY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    456,
+                    546,
+                    484,
+                    580
+                  ],
+                  "index": 5,
+                  "label": "GAIAN SECURITY NEXUS",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    495,
+                    546,
+                    523,
+                    580
+                  ],
+                  "index": 6,
+                  "label": "GAIAN ALPHA CENTAURI SCORE",
+                  "selected": false
+                }
+              ],
+              "selected_index": 5
+            }
+          },
+          {
+            "action": {
+              "position": [
+                509,
+                563
+              ],
+              "target": "icon-6"
+            },
+            "id": "score",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    78,
+                    18,
+                    722,
+                    335
+                  ],
+                  "id": "upper-pane",
+                  "label": "Report",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    7,
+                    396,
+                    242,
+                    592
+                  ],
+                  "id": "left-pane",
+                  "label": "Left report pane",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    255,
+                    398,
+                    541,
+                    520
+                  ],
+                  "id": "summary-pane",
+                  "label": "Central report summary",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    552,
+                    396,
+                    799,
+                    595
+                  ],
+                  "id": "right-pane",
+                  "label": "Right report pane",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    248,
+                    535,
+                    547,
+                    591
+                  ],
+                  "id": "navigation",
+                  "label": "Report icon navigation",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    297,
+                    25,
+                    503,
+                    36
+                  ],
+                  "id": "heading",
+                  "label": "GAIAN ALPHA CENTAURI SCORE",
+                  "measurement": "glyph-pixels",
+                  "parent": "upper-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    297,
+                    419,
+                    503,
+                    430
+                  ],
+                  "id": "summary-heading",
+                  "label": "GAIAN ALPHA CENTAURI SCORE",
+                  "measurement": "glyph-pixels",
+                  "parent": "summary-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    153,
+                    342,
+                    399,
+                    362
+                  ],
+                  "id": "datalinks",
+                  "label": "DATALINKS",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    236,
+                    347,
+                    311,
+                    357
+                  ],
+                  "id": "datalinks-label",
+                  "label": "DATALINKS",
+                  "measurement": "glyph-pixels",
+                  "parent": "datalinks",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    401,
+                    342,
+                    647,
+                    362
+                  ],
+                  "id": "close",
+                  "label": "CLOSE",
+                  "measurement": "painted-pixels",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    501,
+                    347,
+                    546,
+                    357
+                  ],
+                  "id": "close-label",
+                  "label": "CLOSE",
+                  "measurement": "glyph-pixels",
+                  "parent": "close",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    86,
+                    49,
+                    143,
+                    60
+                  ],
+                  "id": "score-population",
+                  "label": "POPULATION",
+                  "measurement": "glyph-pixels",
+                  "parent": "upper-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    699,
+                    49,
+                    714,
+                    58
+                  ],
+                  "id": "score-population-value",
+                  "label": "+1",
+                  "measurement": "glyph-pixels",
+                  "parent": "upper-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    85,
+                    57,
+                    148,
+                    74
+                  ],
+                  "id": "score-technology",
+                  "label": "TECHNOLOGY",
+                  "measurement": "glyph-pixels",
+                  "parent": "upper-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    699,
+                    57,
+                    714,
+                    72
+                  ],
+                  "id": "score-technology-value",
+                  "label": "+1",
+                  "measurement": "glyph-pixels",
+                  "parent": "upper-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    85,
+                    91,
+                    200,
+                    102
+                  ],
+                  "id": "score-total",
+                  "label": "ALPHA CENTAURI SCORE",
+                  "measurement": "glyph-pixels",
+                  "parent": "upper-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    709,
+                    91,
+                    714,
+                    100
+                  ],
+                  "id": "score-total-value",
+                  "label": "2",
+                  "measurement": "glyph-pixels",
+                  "parent": "upper-pane",
+                  "role": "text"
+                }
+              ],
+              "report": "GAIAN ALPHA CENTAURI SCORE",
+              "report_icons": [
+                {
+                  "bounds": [
+                    261,
+                    546,
+                    289,
+                    580
+                  ],
+                  "index": 0,
+                  "label": "LABORATORY SUMMARY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    300,
+                    546,
+                    328,
+                    580
+                  ],
+                  "index": 1,
+                  "label": "GAIA'S STEPDAUGHTERS BUDGET",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    339,
+                    546,
+                    367,
+                    580
+                  ],
+                  "index": 2,
+                  "label": "GAIAN BASE OPERATIONS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    378,
+                    546,
+                    406,
+                    580
+                  ],
+                  "index": 3,
+                  "label": "GAIAN SECRET PROJECT REPORTS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    417,
+                    546,
+                    445,
+                    580
+                  ],
+                  "index": 4,
+                  "label": "GAIAN SATELLITE SURVEY",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    456,
+                    546,
+                    484,
+                    580
+                  ],
+                  "index": 5,
+                  "label": "GAIAN SECURITY NEXUS",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    495,
+                    546,
+                    523,
+                    580
+                  ],
+                  "index": 6,
+                  "label": "GAIAN ALPHA CENTAURI SCORE",
+                  "selected": true
+                }
+              ],
+              "score": {
+                "population": "+1",
+                "technology": "+1",
+                "total": "2"
+              },
+              "selected_index": 6
+            }
+          },
+          {
+            "action": {
+              "position": [
+                524,
+                352
+              ],
+              "target": "close"
+            },
+            "id": "map-return",
+            "locations": {
+              "commlink": {
+                "bounds": [
+                  699,
+                  367,
+                  776,
+                  377
+                ],
+                "label": "COMMLINK"
+              },
+              "menu": {
+                "bounds": [
+                  43,
+                  365,
+                  83,
+                  375
+                ],
+                "label": "MENU"
+              },
+              "turn_complete": {
+                "bounds": [
+                  615,
+                  412,
+                  733,
+                  422
+                ],
+                "label": "TURN COMPLETE"
+              },
+              "year": {
+                "bounds": [
+                  565,
+                  562,
+                  665,
+                  577
+                ],
+                "label": "MISSION YEAR 2101"
+              }
+            }
+          }
+        ],
+        "world": {
+          "bases": [
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 1,
+              "population": 1,
+              "project_id": 1,
+              "raw_minerals": 9,
+              "raw_nutrients": 0,
+              "runtime_id": 0,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 2,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 1,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 3,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 2,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 4,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 3,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 5,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 4,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 6,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 5,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 7,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 6,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 14,
+              "y": 60
+            }
+          ],
+          "map": {
+            "height": 80,
+            "width": 40
+          },
+          "players": [
+            {
+              "alive": true,
+              "faction_filename": "GAIANS",
+              "id": 1,
+              "identity": {
+                "adjective": "Gaian",
+                "formal_name": "Gaia's Stepdaughters",
+                "leader_description": "beautiful",
+                "leader_name": "Deirdre",
+                "leader_title": "Lady",
+                "noun": "Gaians"
+              },
+              "is_human": true,
+              "owned_tech_ids": [
+                6
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "HIVE",
+              "id": 2,
+              "identity": {
+                "adjective": "Hive",
+                "formal_name": "Human Hive",
+                "leader_description": "ruthless",
+                "leader_name": "Yang",
+                "leader_title": "Chairman",
+                "noun": "Hive"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                43
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "UNIV",
+              "id": 3,
+              "identity": {
+                "adjective": "University",
+                "formal_name": "University of Planet",
+                "leader_description": "brilliant",
+                "leader_name": "Zakharov",
+                "leader_title": "Provost",
+                "noun": "University"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                2
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "MORGAN",
+              "id": 4,
+              "identity": {
+                "adjective": "Morganic",
+                "formal_name": "Morgan Industries",
+                "leader_description": "shrewd",
+                "leader_name": "Morgan",
+                "leader_title": "CEO",
+                "noun": "Morganites"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                1
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "SPARTANS",
+              "id": 5,
+              "identity": {
+                "adjective": "Spartan",
+                "formal_name": "Spartan Federation",
+                "leader_description": "vigilant",
+                "leader_name": "Santiago",
+                "leader_title": "Colonel",
+                "noun": "Spartans"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                5
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "BELIEVE",
+              "id": 6,
+              "identity": {
+                "adjective": "Believing",
+                "formal_name": "The Lord's Believers",
+                "leader_description": "pious",
+                "leader_name": "Miriam",
+                "leader_title": "Sister",
+                "noun": "Believers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                4
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "PEACE",
+              "id": 7,
+              "identity": {
+                "adjective": "Peacekeeper",
+                "formal_name": "Peacekeeping Forces",
+                "leader_description": "humane",
+                "leader_name": "Lal",
+                "leader_title": "Brother",
+                "noun": "Peacekeepers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                0
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            }
+          ],
+          "turn": 1,
+          "units": [
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 1,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 0,
+              "work": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 2,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 1,
+              "work": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 3,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 2,
+              "work": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 4,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 3,
+              "work": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 5,
+              "prototype_id": 320,
+              "prototype_name": "Scout Rover",
+              "runtime_id": 4,
+              "work": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 6,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 5,
+              "work": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 7,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 6,
+              "work": 0,
+              "x": 14,
+              "y": 60
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "526429d0c6b6411851f25286ee8d64b78d58095bd468972588dbc0c296c30a81",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.crossfire_report_icons.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "map_sha256": "b561f828c7bb1108cb02732d2e9ffcfcc9e920f93e48356dcca7ec85e37c7628",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "63b5b9db7d9ae44bad6485e84e9c45d3bd7e731b734bd4d69718f7058c5eb3a8",
+  "version": 1
+}

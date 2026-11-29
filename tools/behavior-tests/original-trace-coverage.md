@@ -3279,6 +3279,16 @@ their observed values.
 [Alien Crossfire compact Hurry](ui/crossfire-city-hurry.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-city-hurry.json)
 
+The original Alien Crossfire Headquarters at 800×600 adds twelve
+checkpoints and 388 viewport rectangles. All seven icons match the
+Classic locations. Each activates its original Gaian report and
+measures the Datalinks and Close footer. The route samples eleven
+energy reserves, Centauri Ecology, Gaia's Landing operations and a
+score of two. All seven factions retain their native actor and treasury
+state through the original close and return to the map.
+[Alien Crossfire compact Headquarters reports](ui/crossfire-report-icons.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-report-icons.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
