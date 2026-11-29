@@ -3024,6 +3024,17 @@ session, lobby and connected turns remain open.
 [Original TCP/IP loopback contract](ui/tcp-loopback.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-tcp-loopback.json)
 
+The original Classic Bunker 118 city at 800×600 adds nine checkpoints
+and 295 measured rectangles. Double-click opens the city. The Resource,
+Support and Psych tabs retain their measured focus, and the queue
+paints eight waiting rows at a twelve-pixel pitch. Choose Production
+shows fifteen card slots and seven named projects. Right moves the
+white outline from Scout Patrol to Colony Pod. Cancel returns to the
+original Scout Patrol project, then OK returns to the map. All six
+cities, nine units and seven player slots match the saved state.
+[Classic 800×600 city contract](ui/classic-city-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-city-viewport.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

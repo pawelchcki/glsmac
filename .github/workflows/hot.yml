@@ -188,7 +188,7 @@ jobs:
           test_workshop_deep_pressure_hull test_classic_map_viewport
           test_ai_hive_probe_theft_reference test_classic_dogpile_home_slots
           test_ai_hive_probe_guard_reference test_workshop_repair_bay
-          test_tcp_loopback_reference -v
+          test_tcp_loopback_reference test_classic_city_viewport -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v
