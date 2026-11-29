@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "name": "Original Classic single-square coastal elevation and removal",
+  "cases": [
+    {
+      "id": "classic-conquer-coastal-elevation-and-removal",
+      "algorithm": "ui.classic_coastal_elevation.v1",
+      "input": {
+        "launch_prefix": "classic-conquer-high-garden-land-capture",
+        "launch_checkpoints": 8,
+        "target": [24, 14],
+        "seed": 1,
+        "steps": [
+          {"id":"editor-activated","view":"tool","actions":[[230,373],[510,402]],"phase":"initial"},
+          {"id":"initial-shelf","view":"tile","actions":["v","KP_Home","KP_Home","KP_Up","KP_Up","KP_Up","KP_Left","KP_Left"],"at":"target","phase":"initial"},
+          {"id":"east-neighbor-before","view":"tile","actions":["KP_Right"],"at":"east","phase":"initial"},
+          {"id":"initial-shelf-returned","view":"tile","actions":["KP_Left"],"at":"target","phase":"initial"},
+          {"id":"north-neighbor-before","view":"tile","actions":["KP_Up"],"at":"north","phase":"initial"},
+          {"id":"initial-shelf-from-north","view":"tile","actions":["KP_Down"],"at":"target","phase":"initial"},
+          {"id":"west-neighbor-before","view":"tile","actions":["KP_Left"],"at":"west","phase":"initial"},
+          {"id":"initial-shelf-from-west","view":"tile","actions":["KP_Right"],"at":"target","phase":"initial"},
+          {"id":"edit-map-open","view":"menu","actions":[[25,538],[25,484]],"phase":"initial"},
+          {"id":"elevation-tool-selected","view":"tool","actions":[[285,71]],"phase":"initial"},
+          {"id":"place-command-visible","view":"menu","actions":[[25,484]],"phase":"initial"},
+          {"id":"place-updates-coast-first","view":"tile","actions":[[280,310]],"at":"target","phase":"raised","hud_phase":"initial","seed_before":true},
+          {"id":"east-neighbor-became-arid","view":"tile","actions":["KP_Right"],"at":"east","phase":"raised"},
+          {"id":"target-raised-refreshed","view":"tile","actions":["KP_Left"],"at":"target","phase":"raised"},
+          {"id":"north-neighbor-raised","view":"tile","actions":["KP_Up"],"at":"north","phase":"raised"},
+          {"id":"raised-target-from-north","view":"tile","actions":["KP_Down"],"at":"target","phase":"raised"},
+          {"id":"west-neighbor-raised","view":"tile","actions":["KP_Left"],"at":"west","phase":"raised"},
+          {"id":"raised-target-from-west","view":"tile","actions":["KP_Right"],"at":"target","phase":"raised"},
+          {"id":"remove-command-visible","view":"menu","actions":[[25,538],[25,484]],"phase":"raised"},
+          {"id":"remove-updates-coast-first","view":"tile","actions":[[280,331]],"at":"target","phase":"lowered","hud_phase":"raised","seed_before":true},
+          {"id":"east-neighbor-moist-again","view":"tile","actions":["KP_Right"],"at":"east","phase":"lowered"},
+          {"id":"target-lowered-refreshed","view":"tile","actions":["KP_Left"],"at":"target","phase":"lowered"}
+        ]
+      }
+    }
+  ]
+}
