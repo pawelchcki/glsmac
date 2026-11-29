@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "name": "Classic original Advanced Governor multiple-priority persistence",
+  "cases": [
+    {
+      "id": "classic-gaian-advanced-governor-multiple-priorities",
+      "algorithm": "ui.classic_advanced_governor.v1",
+      "input": {
+        "executable": "terran.exe",
+        "governor_prefix": "classic-gaian-city-governor-objectives",
+        "steps": [
+          {"id": "city-tour", "view": "city-tour", "actions": ["Enter"]},
+          {"id": "default-city", "view": "city", "actions": [[472, 735]], "active": true, "project": "FORMERS"},
+          {"id": "stock-map", "view": "map", "actions": [[650, 523]]},
+          {"id": "starting-report", "view": "report", "actions": [[60, 540], [25, 376], [280, 570]], "selected": false, "project": "FORMERS"},
+          {"id": "selected-report", "view": "report", "actions": [[120, 612]], "project": "FORMERS"},
+          {"id": "advanced-baseline", "view": "settings", "actions": [[121, 722]], "project": "FORMERS"},
+          {"id": "multiple-cancel-draft", "view": "settings", "actions": [[194, 205]], "project": "FORMERS", "multiple": true},
+          {"id": "cancelled-report", "view": "report", "actions": [[676, 616]], "project": "FORMERS"},
+          {"id": "multiple-cancel-reread", "view": "settings", "actions": [[121, 722]], "project": "FORMERS"},
+          {"id": "multiple-ok-draft", "view": "settings", "actions": [[194, 205]], "project": "FORMERS", "multiple": true},
+          {"id": "multiple-applied-report", "view": "report", "actions": [[343, 616]], "project": "COLONY POD"},
+          {"id": "multiple-committed-reread", "view": "settings", "actions": [[121, 722]], "project": "COLONY POD", "multiple": true},
+          {"id": "committed-settings-closed", "view": "report", "actions": [[676, 616]], "project": "COLONY POD"},
+          {"id": "map-before-priorities", "view": "map", "actions": [[635, 521]]},
+          {"id": "city-after-confirm", "view": "city-after-settings", "actions": ["Enter"], "active": true},
+          {"id": "explore-added", "view": "city-after-settings", "actions": [[235, 82]], "active": true, "objectives": ["EXPLORE"]},
+          {"id": "discover-added", "view": "city-after-settings", "actions": [[349, 82]], "active": true, "objectives": ["EXPLORE", "DISCOVER"]},
+          {"id": "map-with-two-priorities", "view": "map", "actions": [[650, 523]]},
+          {"id": "both-priorities-reread", "view": "city-after-settings", "actions": ["Enter"], "active": true, "objectives": ["EXPLORE", "DISCOVER"]},
+          {"id": "explore-removed", "view": "city-after-settings", "actions": [[235, 82]], "active": true, "objectives": ["DISCOVER"]},
+          {"id": "last-priority-removed", "view": "city-after-settings", "actions": [[349, 82]], "active": false},
+          {"id": "off-map", "view": "map", "actions": [[650, 523]]},
+          {"id": "off-report-open", "view": "report", "actions": [[60, 540], [25, 376], [280, 570]], "project": "COLONY POD", "off": true},
+          {"id": "off-city-selected", "view": "report", "actions": [[120, 612]], "project": "COLONY POD", "off": true},
+          {"id": "off-multiple-setting-reread", "view": "settings", "actions": [[121, 722]], "project": "COLONY POD", "off": true, "multiple": true},
+          {"id": "off-settings-closed", "view": "report", "actions": [[676, 616]], "project": "COLONY POD", "off": true},
+          {"id": "advanced-route-closed", "view": "map", "actions": [[635, 521]]}
+        ]
+      }
+    }
+  ]
+}

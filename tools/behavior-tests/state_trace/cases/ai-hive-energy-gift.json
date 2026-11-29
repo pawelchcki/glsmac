@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-original-hive-energy-gift",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "original-hive-energy-gift-after-treaty",
+          "profile": "ai-hive-energy-gift-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "contact_words": [
+            8,
+            8
+          ],
+          "gaian_treasury_fixture": {
+            "owner": "player:1",
+            "before": 11,
+            "after": 100
+          },
+          "gift_amount": 25
+        },
+        "actions": [
+          {
+            "id": "initial-known-contact",
+            "kind": "stage-known-hive-contact"
+          },
+          {
+            "id": "treaty-further-business",
+            "kind": "replay-original-treaty-acceptance"
+          },
+          {
+            "id": "gift-funds-readback",
+            "kind": "declare-and-verify-gaian-treasury"
+          },
+          {
+            "id": "proposal-selected",
+            "kind": "select-make-proposal"
+          },
+          {
+            "id": "proposal-menu",
+            "kind": "open-proposal-menu"
+          },
+          {
+            "id": "gift-selected",
+            "kind": "select-offer-gift"
+          },
+          {
+            "id": "gift-open",
+            "kind": "open-gift-category-menu"
+          },
+          {
+            "id": "credits-selected",
+            "kind": "select-energy-credits"
+          },
+          {
+            "id": "credit-amounts",
+            "kind": "open-gift-amount-menu"
+          },
+          {
+            "id": "amount-selected",
+            "kind": "select-25-energy-credits"
+          },
+          {
+            "id": "gift-accepted",
+            "kind": "confirm-energy-gift"
+          },
+          {
+            "id": "returned-to-map",
+            "kind": "return-to-original-map"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "initial-known-contact",
+            "after_action": "initial-known-contact"
+          },
+          {
+            "id": "treaty-further-business",
+            "after_action": "treaty-further-business"
+          },
+          {
+            "id": "gift-funds-readback",
+            "after_action": "gift-funds-readback"
+          },
+          {
+            "id": "proposal-selected",
+            "after_action": "proposal-selected"
+          },
+          {
+            "id": "proposal-menu",
+            "after_action": "proposal-menu"
+          },
+          {
+            "id": "gift-selected",
+            "after_action": "gift-selected"
+          },
+          {
+            "id": "gift-open",
+            "after_action": "gift-open"
+          },
+          {
+            "id": "credits-selected",
+            "after_action": "credits-selected"
+          },
+          {
+            "id": "credit-amounts",
+            "after_action": "credit-amounts"
+          },
+          {
+            "id": "amount-selected",
+            "after_action": "amount-selected"
+          },
+          {
+            "id": "gift-accepted",
+            "after_action": "gift-accepted"
+          },
+          {
+            "id": "returned-to-map",
+            "after_action": "returned-to-map"
+          }
+        ]
+      }
+    }
+  ]
+}
