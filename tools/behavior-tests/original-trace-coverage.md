@@ -2540,6 +2540,24 @@ the two outcome labels and the acknowledgment controls are located.
 [Original Supreme Leader boundary contract](ui/planetary-supreme-leader-boundary.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-planetary-supreme-leader-boundary.json)
 
+The original Global Trade Pact ballot adds seven checkpoints. Morgan
+abstains, Deirdre votes Yea, and the five rival Nays count as five
+even though those seats have six native vote weight. The 1–5 measure
+fails. Original OK returns to Commlink with the native result intact.
+The trace locates all seats and measures the native world and map.
+[Original Global Trade Pact contract](ui/planetary-global-trade-vote.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-planetary-global-trade-vote.json)
+
+The original Carrier Deck pair adds 20 gameplay checkpoints. Both
+routes bring a Gun Needlejet to (20, 66) over a Foil. With Carrier
+Deck, the Sentry choice applies and the aircraft shows 20/20 fuel
+in MY2102. With the stock Foil, No Orders remains and the aircraft
+shows 10/20 after the original turn confirmation at MY2101. Both
+native boarding words remain −1. The trace locates Workshop and
+aircraft controls and retains the seven original faction states.
+[Original Carrier Deck contract](state_trace/design-workshop-carrier-deck.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-carrier-deck.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
