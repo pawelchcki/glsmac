@@ -2504,6 +2504,16 @@ controls.
 [Original Supreme Leader threshold contract](ui/planetary-supreme-leader-threshold.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-planetary-supreme-leader-threshold.json)
 
+The original Economic Victory countdown adds 36 checkpoints from
+approval through twenty ordinary years. The original shows the
+MY2105 and MY2111 research preferences, two breakthroughs, and
+Economic Victory at the previously quoted MY2121. The ending
+continues through the Gaian chronicle, memorial and first Epilogue
+page. The trace records the original controls, display locations
+and all seven native factions throughout the countdown.
+[Original Economic Victory countdown contract](ui/energy-market-victory.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-energy-market-victory.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
