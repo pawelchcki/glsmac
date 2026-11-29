@@ -2745,6 +2745,16 @@ unseeded trials produced different exact contours and remain private.
 [Classic coastal elevation contract](ui/classic-coastal-elevation.md) ·
 [Original observations](ui/observations/smac-gog-classic-coastal-elevation.json)
 
+The original Soporific Gas pair adds two cases and 28 observed layouts across
+the Workshop and a confirmed first battle. At matched native defender morale 2,
+Gas lowers the displayed defense modifier from +0% to −12%, the defense from
+1.00 to 0.87 and changes the attack odds from 3:2 to 12:7. Both fixed-seed
+attacks promote the Gaian Scout and remove the Hive defender. The trace
+records both forecasts, the promotion and milestone controls and the native
+positions and state for all seven factions.
+[Original Soporific Gas contract](state_trace/design-workshop-soporific-gas.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-soporific-gas.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
