@@ -2054,6 +2054,44 @@ The original choices, focus, replies and Commlink have measured geometry.
 [Original Pact counteroffer contract](state_trace/ai-hive-pact-counteroffer-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-pact-counteroffer.json)
 
+The classic Advanced Governor Settings case adds 27 original
+checkpoints and measures all 19 settings rows. Cancel preserves Formers
+and keeps the multiple-priorities option clear. Confirming the same draft
+persists the option and changes the original project to Colony Pod. Explore
+and Discover can stay active together across city reopen. Removing the last
+priority turns Governor off and keeps the Pod and stored setting.
+[Original Advanced Governor contract](ui/classic-advanced-governor.md) ·
+[Original observations](ui/observations/smac-gog-classic-advanced-governor.json)
+
+The Deep Radar pair adds sixteen original checkpoints. The original
+Workshop authors the Scout Infantry with Deep Radar, and both actors
+move from (19, 67) to (20, 68). The plain branch stays at 21 known tiles.
+Radar reaches 28 and each additional native tile changes from black fog
+to arid terrain at its measured viewport position. The camera and the
+other six factions' discovered tiles stay fixed.
+[Original Deep Radar contract](state_trace/design-workshop-deep-radar.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-deep-radar.json)
+
+Three seeded original Dogpile branches add three all-player
+checkpoints at the next Hive turn. The two Classic RNG inputs are set
+only at the verified Spartan confirmation. Each repeats the same prior
+world and visible route. The Believer counts finish at 19, 20, and 22.
+All runs leave the same bases and human unit positions. Seed 3 has two
+new Unity Rovers at (30, 30) and (31, 29). Every native actor tile agrees
+with the separate map flags. Intermediate Believer decisions remain open.
+[Original seeded Dogpile contract](ui/classic-hotseat-dogpile-seeded.md) ·
+[Original observations](ui/observations/smac-gog-classic-hotseat-dogpile-seeded.json)
+
+The original Hive energy gift adds twelve all-player checkpoints.
+After the verified original Treaty, the declared Gaian treasury fixture
+offers 100, 50, 25 or zero. Selecting 25 leaves both treasuries fixed
+until confirmation. The original confirmation changes Gaia/Hive
+from 100/10 to 75/35, and Hive-to-Gaia friction decreases from 7 to 6.
+The Treaty and new balances persist after the call. Both native focus
+and visible option locations are measured.
+[Original energy gift contract](state_trace/ai-hive-energy-gift-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-energy-gift.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

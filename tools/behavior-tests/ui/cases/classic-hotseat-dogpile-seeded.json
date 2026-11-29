@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "classic-hotseat-dogpile-believers-seed-1",
+      "algorithm": "classic-hotseat-dogpile-seeded-v1",
+      "input": {"prefix": "classic-hotseat-dogpile-all-actor-locations", "seed": 1}
+    },
+    {
+      "id": "classic-hotseat-dogpile-believers-seed-2",
+      "algorithm": "classic-hotseat-dogpile-seeded-v1",
+      "input": {"prefix": "classic-hotseat-dogpile-all-actor-locations", "seed": 2}
+    },
+    {
+      "id": "classic-hotseat-dogpile-believers-seed-3",
+      "algorithm": "classic-hotseat-dogpile-seeded-v1",
+      "input": {"prefix": "classic-hotseat-dogpile-all-actor-locations", "seed": 3}
+    }
+  ]
+}
