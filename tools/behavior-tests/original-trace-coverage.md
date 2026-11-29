@@ -2972,6 +2972,17 @@ Unity Rover's saved move and selects the Scout Patrol.
 [Classic 800×600 map contract](ui/classic-map-viewport.md) ·
 [Original observations](ui/observations/smac-gog-classic-map-viewport.json)
 
+The original Hive Probe Team theft adds four checkpoints and fifteen scoped
+events. The ordinary original MY2101 AI turn enters the Probe routine first
+with the Gaian Scout target and again with Gaia's Landing. The Operations
+Director displays the Centauri Ecology download notice while its ownership
+mask is still Gaian-only. After acknowledgment the native mask adds Hive
+ownership with Hive still active. The original Probe returns to (1,3) and
+its morale field rises from 1 to 2. The trace measures the notice and OK
+control, all player slots and original map positions through MY2102.
+[Original Hive Probe Team contract](state_trace/ai-hive-probe-theft-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-probe-theft.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

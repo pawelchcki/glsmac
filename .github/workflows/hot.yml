@@ -185,7 +185,8 @@ jobs:
           test_classic_to_crossfire_load test_crossfire_to_classic_load
           test_workshop_antigrav_struts test_first_contact_frequency_reference
           test_classic_workshop_viewport test_classic_pbem_transfer
-          test_workshop_deep_pressure_hull test_classic_map_viewport -v
+          test_workshop_deep_pressure_hull test_classic_map_viewport
+          test_ai_hive_probe_theft_reference -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v
