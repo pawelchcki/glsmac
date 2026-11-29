@@ -189,7 +189,8 @@ jobs:
           test_ai_hive_probe_theft_reference test_classic_dogpile_home_slots
           test_ai_hive_probe_guard_reference test_workshop_repair_bay
           test_tcp_loopback_reference test_classic_city_viewport
-          test_crossfire_menu_viewport test_ai_hive_probe_hunter_seeker_reference -v
+          test_crossfire_menu_viewport test_ai_hive_probe_hunter_seeker_reference
+          test_classic_social_viewport -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v

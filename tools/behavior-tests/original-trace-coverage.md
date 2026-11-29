@@ -3057,6 +3057,16 @@ state through MY2102.
 [Original Hunter-Seeker Probe contract](state_trace/ai-hive-probe-hunter-seeker-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-probe-hunter-seeker.json)
 
+The original Classic Social Engineering at 800×600 adds twelve
+checkpoints, 1,105 measured rectangles and 216 native location points.
+The record follows the actual tour, four policy rows, ten Spartan ratings,
+and the three allocation controls with their lock state. With Labs
+locked at 50%, the first Psych increase displays 40/10/50. Cancel restores
+50/0/50 and retains the lock. Reset displays 50/0/50. The next original
+Psych click displays 30/20/50, which persists after OK and reopening.
+[Classic 800×600 Social Engineering contract](ui/classic-social-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-social-viewport.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
