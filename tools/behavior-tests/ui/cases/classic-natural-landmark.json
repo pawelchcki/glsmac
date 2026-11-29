@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "name": "Original Classic New Sargasso landmark placement and removal",
+  "cases": [
+    {
+      "id": "classic-conquer-new-sargasso-place-and-remove",
+      "algorithm": "ui.classic_natural_landmark.v1",
+      "input": {
+        "launch_prefix": "classic-conquer-high-garden-land-capture",
+        "launch_checkpoints": 8,
+        "target": [
+          12,
+          8
+        ],
+        "seed": 1,
+        "steps": [
+          {"id":"editor-activated","view":"tool","actions":[[230,373],[510,402]],"phase":"initial"},
+          {"id":"open-ocean-target","view":"tile","actions":["v","KP_Home","KP_Home","KP_Home","KP_Home","KP_Home","KP_Home","KP_Home","KP_Home","KP_Home","KP_Home","KP_Home","KP_Home","KP_Home","KP_Home","KP_Left","KP_Left"],"phase":"initial","at":"target"},
+          {"id":"east-neighbor-before","view":"tile","actions":["KP_Right"],"phase":"initial","at":"east"},
+          {"id":"initial-target-from-east","view":"tile","actions":["KP_Left"],"phase":"initial","at":"target"},
+          {"id":"north-neighbor-before","view":"tile","actions":["KP_Up"],"phase":"initial","at":"north"},
+          {"id":"initial-target-from-north","view":"tile","actions":["KP_Down"],"phase":"initial","at":"target"},
+          {"id":"place-menu-visible","view":"menu","actions":[[25,538],[25,484]],"phase":"initial"},
+          {"id":"placement-chooser","view":"picker","actions":[[285,230]],"phase":"initial","mode":"place","choice":"GARLAND CRATER"},
+          {"id":"new-sargasso-selected","view":"picker","actions":[[341,392]],"phase":"initial","mode":"place","choice":"NEW SARGASSO"},
+          {"id":"new-sargasso-placed","view":"tile","actions":[[390,472]],"phase":"placed","at":"target","hud_phase":"initial","seed_before":true},
+          {"id":"east-neighbor-placed","view":"tile","actions":["KP_Right"],"phase":"placed","at":"east"},
+          {"id":"target-placed-refreshed","view":"tile","actions":["KP_Left"],"phase":"placed","at":"target"},
+          {"id":"north-neighbor-placed","view":"tile","actions":["KP_Up"],"phase":"placed","at":"north"},
+          {"id":"placed-target-from-north","view":"tile","actions":["KP_Down"],"phase":"placed","at":"target"},
+          {"id":"remove-menu-visible","view":"menu","actions":[[25,538],[25,484]],"phase":"placed"},
+          {"id":"removal-chooser","view":"picker","actions":[[285,250]],"phase":"placed","mode":"remove","choice":"GARLAND CRATER"},
+          {"id":"remove-choice-focused","view":"picker","actions":[[341,392]],"phase":"placed","mode":"remove","choice":"NEW SARGASSO"},
+          {"id":"removal-cancelled","view":"tile","actions":[[636,472]],"phase":"placed","at":"target"},
+          {"id":"removal-reopened","view":"picker","actions":[[25,484],[285,250]],"phase":"placed","mode":"remove","choice":"GARLAND CRATER"},
+          {"id":"remove-choice-reselected","view":"picker","actions":[[341,392]],"phase":"placed","mode":"remove","choice":"NEW SARGASSO"},
+          {"id":"new-sargasso-removed","view":"tile","actions":[[390,472]],"phase":"removed","at":"target","hud_phase":"placed","seed_before":true},
+          {"id":"east-neighbor-removed","view":"tile","actions":["KP_Right"],"phase":"removed","at":"east"},
+          {"id":"target-removed-refreshed","view":"tile","actions":["KP_Left"],"phase":"removed","at":"target"},
+          {"id":"north-neighbor-removed","view":"tile","actions":["KP_Up"],"phase":"removed","at":"north"}
+        ]
+      }
+    }
+  ]
+}

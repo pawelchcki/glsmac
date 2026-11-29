@@ -7,6 +7,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
+import subprocess
 import tempfile
 import time
 
@@ -17,17 +18,19 @@ from ui import audio_visual_locations_original as preferences
 from ui import credits_motion_original as credits
 from ui import datalinks_category_sweep_original as datalinks
 from ui import energy_market_original as market
+from ui import first_city_hurry_original as base_hurry
 from ui import highest_score_original as scores
 from ui import energy_market_victory_original as dialogs
 from ui import spatial
 from ui import workshop_naval_launch_original as production
-from ui.vision import VisionError
+from ui.vision import VisionError, consensus
 
 
 UI = Path(__file__).resolve().parent
 CASES = UI / "cases/transcendence-projects.json"
 DOCUMENT = UI / "transcendence-projects.md"
-ALGORITHM = "ui.transcendence_projects.v1"
+PARTIAL_CASES = UI / "cases/transcendence-partial-payment.json"
+PARTIAL_DOCUMENT = UI / "transcendence-partial-payment.md"
 VOICE, ASCENT = -101, -102
 PROJECTS = {VOICE: "THE VOICE OF PLANET", ASCENT: "THE ASCENT TO TRANSCENDENCE"}
 STAGED_PREFS = ("SECRET PROJECT MOVIES.", "INTERLUDES.")
@@ -35,10 +38,11 @@ PICKER = production.picker
 HURRY_SELECTED = {(104, 140, 196), (120, 164, 212)}
 
 
-def fingerprint():
+def fingerprint(cases=CASES, document=DOCUMENT):
     digest = sha256((original.fingerprint() + market.fingerprint() + production.fingerprint()
                      + datalinks.fingerprint() + preferences.fingerprint() + scores.fingerprint()).encode())
-    for path in (Path(__file__), CASES, DOCUMENT, Path(dialogs.__file__), Path(credits.__file__)):
+    for path in (Path(__file__), cases, document, Path(dialogs.__file__), Path(credits.__file__),
+                 Path(base_hurry.__file__)):
         digest.update(path.read_bytes())
     return digest.hexdigest()
 
@@ -128,6 +132,59 @@ def hurry(image, ocr, project, price, funds, selected):
     return {"title": caption, "quote_glyph_bounds": [row["glyph_bounds"] for row in messages],
             "price": price, "treasury": funds, "choices": choices,
             "ok": dialogs.button(image, ocr, (210, bottom - 1, 812, bottom + 23))}
+
+
+def payment_amount(image, ocr, maximum, value, selected):
+    special = base_hurry.special
+    element = base_hurry.element
+    rows = base_hurry.dialog_header(image, ocr, (192, 320, 832, 447), (204, 331, 820, 364), (338, 335, 688, 358))
+    if rows[2]["label"] != f"ENTER PAYMENT AMOUNT (0-{maximum})":
+        raise VisionError("Original Ascent payment range has not settled")
+    rows.extend((
+        element("payment-panel", "panel", "Payment field panel",
+                dialogs.bounds(image, (205, 364, 816, 400), {special.OUTLINE}), "painted-frame", "dialog"),
+        special.glyph(image, ocr, "payment-label", (213, 372, 281, 391), base_hurry.STOCK.WORKSHOP_TEXT,
+                      "payment-panel"),
+    ))
+    highlight = special.NESTED.measure_glyph(image, (281, 370, 342, 396), base_hurry.INPUT_SELECTED)
+    if bool(highlight) != selected:
+        raise VisionError("Original Ascent amount selection has not settled")
+    if highlight:
+        rows.append(element("input-selection", "text-selection", "Selected payment value", highlight,
+                            "painted-highlight", "payment-panel", selected=True))
+        field = special.glyph(image, ocr, "payment-value", (highlight[0] + 1, 374, highlight[2], 387),
+                              special.BLACK, "input-selection")
+    else:
+        field = special.glyph(image, ocr, "payment-value", (280, 372, 340, 389), base_hurry.STOCK.WORKSHOP_TEXT,
+                              "payment-panel")
+    if field["label"] != str(value):
+        raise VisionError("Original Ascent payment amount has not settled")
+    rows.append(field)
+    rows.extend(special.buttons(image, ocr, (
+        ("ok", (208, 406, 511, 433), (332, 414, 382, 428)),
+        ("cancel", (511, 406, 815, 433), (617, 414, 710, 428)),
+    )))
+    return {"range": [0, maximum], "value": value, "elements": rows}
+
+
+def repeat_hurry_notice(image, ocr):
+    message = 'ONLY ONE "HURRY" PAYMENT PER TURN CAN BE MADE AT A SINGLE BASE.'
+    color = (92, 124, 188)
+    measured = dialogs.bounds(image, (177, 371, 850, 394), {color})
+    crop = image.crop(measured)
+    mask = ocr.Image.new("L", crop.size)
+    mask.putdata([0 if pixel == color else 255 for pixel in crop.getdata()])
+    mask = ocr.ImageOps.expand(mask, 6, 255)
+    normalize = lambda value: re.sub(r"[^A-Z0-9]", "", value)
+    readings = [normalize(ocr.text(mask.resize((mask.width * scale, mask.height * scale),
+                                               ocr.Image.Resampling.LANCZOS))) for scale in (2, 3, 4)]
+    if consensus(readings) != normalize(message):
+        raise VisionError("Original single-payment warning has not settled")
+    return {
+        "title": dialogs.caption(image, ocr, (408, 341, 617, 367), "OPERATIONS DIRECTOR"),
+        "message": {"label": message, "glyph_bounds": measured},
+        "ok": dialogs.button(image, ocr, (181, 404, 844, 436)),
+    }
 
 
 def project_article(image, ocr, project, link=False):
@@ -338,6 +395,32 @@ def capture(case, args, folder):
         def end_turn(ready):
             market.click(driver, ready["paint"]["turn_complete"]["glyph_bounds"])
 
+        def make_partial_payment(quote, funds):
+            partial, = (row for row in quote["paint"]["choices"] if row["id"] == "partial")
+            click(partial)
+            selected = painted("ascent-partial-selected", 2, 1, hurry, ASCENT, 51168, funds, "partial")
+            click(selected["paint"]["ok"])
+            painted("ascent-payment-default", 2, 1, payment_amount, funds, funds, True)
+            amount = config["partial_amount"]
+            subprocess.run(["xdotool", "type", "--clearmodifiers", str(amount)], env=driver.env, check=True, timeout=10)
+            edited = painted("ascent-payment-edited", 2, 1, payment_amount, funds, amount, False)
+            ok, = (row for row in edited["paint"]["elements"] if row["id"] == "ok")
+            click(ok)
+            paid = painted("ascent-partly-paid", 2, 0, city, ASCENT)
+            if (paid["world"]["bases"][0]["raw_minerals"], paid["diplomacy"]["relationships"]["player:1"]["energy"]) != (390, 0):
+                raise ProtocolError("Original Ascent did not apply the measured capped payment")
+            click(paid["paint"]["hurry"])
+            repeat = painted("ascent-remaining-quote", 2, 1, hurry, ASCENT, 9680, 0, "cancel")
+            partial, = (row for row in repeat["paint"]["choices"] if row["id"] == "partial")
+            click(partial)
+            selected = painted("ascent-second-partial-selected", 2, 1, hurry, ASCENT, 9680, 0, "partial")
+            click(selected["paint"]["ok"])
+            denied = painted("ascent-second-payment-refused", 2, 1, repeat_hurry_notice)
+            click(denied["paint"]["ok"])
+            restored = painted("ascent-restored-after-refusal", 2, 0, city, ASCENT)
+            if restored["world"] != paid["world"] or restored["diplomacy"] != paid["diplomacy"]:
+                raise ProtocolError("Original single-payment warning changed the completed partial transaction")
+
         painted("opening", 1, 0, market.paint_map)
         key("ctrl+i")
         panel = pref_panel("preferences-open")
@@ -378,6 +461,8 @@ def capture(case, args, folder):
             denied = painted("ascent-unpaid", 2, 0, city, ASCENT)
             if denied["world"] != ascent["world"] or denied["diplomacy"] != ascent["diplomacy"]:
                 raise ProtocolError("Cancel changed the original Ascent project or reserve")
+        elif config["choice"] == "partial":
+            make_partial_payment(quote, after_voice_funds)
         else:
             buy_project(2, ASCENT, quote, 51168, after_voice_funds, 1600)
             key("Escape")
@@ -403,11 +488,14 @@ def main():
     parser.add_argument("--assets", type=Path, required=True)
     parser.add_argument("--wine", required=True)
     parser.add_argument("--artifacts", type=Path, required=True)
+    parser.add_argument("--partial-payment", action="store_true", help="record only the separate partial-payment case")
     args = parser.parse_args()
+    cases, document = (PARTIAL_CASES, PARTIAL_DOCUMENT) if args.partial_payment else (CASES, DOCUMENT)
+    declared = read_json(cases)
     request = load_request()
-    if request != probe_request(read_json(CASES)):
+    if request != probe_request(declared):
         raise ProtocolError("Expected the declared original Transcendence cases")
-    initial = fingerprint()
+    initial = fingerprint(cases, document)
     args.artifacts.mkdir(parents=True, exist_ok=True)
     results, reference = [], None
     for case in request["cases"]:
@@ -417,9 +505,9 @@ def main():
             raise ProtocolError("Original Transcendence runtime changed between cases")
         reference = metadata
         results.append({"id": case["id"], "status": "ok", "output": output})
-    if fingerprint() != initial:
+    if fingerprint(cases, document) != initial:
         raise ProtocolError("Original Transcendence recorder changed during capture")
-    write_response(dict(reference, contract=ALGORITHM, adapter_sha256=initial), results)
+    write_response(dict(reference, contract=declared["cases"][0]["algorithm"], adapter_sha256=initial), results)
 
 
 if __name__ == "__main__":
