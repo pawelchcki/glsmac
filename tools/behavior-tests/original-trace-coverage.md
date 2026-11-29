@@ -2092,6 +2092,16 @@ and visible option locations are measured.
 [Original energy gift contract](state_trace/ai-hive-energy-gift-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-energy-gift.json)
 
+The original classic Governor Colony Pod permission adds 25 checkpoints.
+Cancel preserves the permission and original Formers stock. Confirming
+the denied permission leaves Formers active until Explore is selected.
+Explore chooses Scout Patrol with the permission off. Reallowing Colony
+Pods and confirming immediately selects Colony Pod. The original City
+screen preserves the Explore highlight and MY2101. The nineteen original
+settings controls and independent city and report locations are measured.
+[Original Pod eligibility contract](ui/classic-governor-pod-eligibility.md) ·
+[Original observations](ui/observations/smac-gog-classic-governor-pod-eligibility.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
