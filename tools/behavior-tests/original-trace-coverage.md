@@ -2377,6 +2377,16 @@ technology editor, available cards, queue order, news and city controls.
 [Original queue prerequisite contract](ui/classic-queue-tech-invalidation.md) ·
 [Original observations](ui/observations/smac-gog-classic-queue-tech-invalidation.json)
 
+The original Air Superiority pair adds twelve action checkpoints. A
+regular Gun Needlejet receives the original airborne-target refusal.
+The original Workshop's Gun Tactical reaches the same Hive aircraft at
+(20, 68) and shows 28:7 odds, Air-to-Air +100%, and strength 3.50
+against 0.87. The Hive aircraft is removed. Gun Tactical survives at
+Gaia's Landing with two damage and spent 24. The Workshop, refusal,
+battle, and promotion locations are recorded.
+[Original Air Superiority contract](state_trace/design-workshop-air-superiority.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-air-superiority.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
