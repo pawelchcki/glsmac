@@ -2640,6 +2640,16 @@ captures, the city readbacks, objective controls and result.
 [Original Classic Conquer Victory contract](ui/classic-conquer-eradication.md) ·
 [Original observations](ui/observations/smac-gog-classic-conquer-eradication.json)
 
+The original Cloaking Device pair adds 21 checkpoints across
+Workshop and map actions. The stock Scout stays at (21, 67) and
+spends no movement when it encounters Zone of Control. The same
+input moves the Cloaked Scout to (23, 67), spends three movement
+units and opens first contact. The Hive Scout stays at (22, 68).
+The trace locates the original help panel, Close and contact
+controls and the native actors and visibility masks.
+[Original Cloaking Device contract](state_trace/design-workshop-cloaking-device.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-cloaking-device.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
