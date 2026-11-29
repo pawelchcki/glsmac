@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "name": "Original Classic queued Recycling Tanks finish and promote Formers",
+  "cases": [
+    {
+      "id": "classic-gaian-recycling-tanks-queued-through-completion",
+      "algorithm": "ui.classic_queued_facility.v1",
+      "input": {
+        "executable": "terran.exe",
+        "setup_prefix": "classic-conquer-governor-turn-off",
+        "steps": [
+          {"id": "biogenetics-available", "view": "technology", "actions": [[25, 538], [25, 466], [289, 131]], "selected": false},
+          {"id": "biogenetics-focused", "view": "technology", "actions": [[225, 429]], "selected": true},
+          {"id": "biogenetics-breakthrough", "view": "breakthrough", "actions": [[511, 521]]},
+          {"id": "biogenetics-discovered", "view": "technology", "actions": [[509, 659]], "selected": true, "discovered": true},
+          {"id": "tech-editor-disabled", "view": "scenario", "actions": [[770, 520], [25, 466], [233, 11], [25, 466]]},
+          {"id": "unlocked-map", "view": "pre-map", "actions": ["Escape", [60, 539]]},
+          {"id": "scout-still-ready", "view": "ready-city", "actions": ["Enter", [512, 82]]},
+          {"id": "queue-opens-with-tanks", "view": "facility-picker", "actions": [[188, 584]], "card": 1, "focus": 1, "waiting": []},
+          {"id": "tanks-focused", "view": "facility-picker", "actions": [[646, 120]], "card": 3, "focus": 1, "waiting": []},
+          {"id": "tanks-inserted", "view": "facility-picker", "actions": [[562, 516]], "card": 3, "focus": 2, "waiting": ["RECYCLING TANKS"]},
+          {"id": "formers-focused", "view": "facility-picker", "actions": [[510, 120]], "card": 2, "focus": 2, "waiting": ["RECYCLING TANKS"]},
+          {"id": "facility-and-unit-waiting", "view": "facility-picker", "actions": [[562, 516]], "card": 2, "focus": 3, "waiting": ["RECYCLING TANKS", "FORMERS"]},
+          {"id": "waiting-cities", "view": "facility-city", "actions": [[356, 516]], "year": 2101, "project": "SCOUT PATROL", "waiting": ["RECYCLING TANKS", "FORMERS"], "after_turn": false},
+          {"id": "scout-report", "view": "report", "actions": [[650, 523], [60, 540], [25, 376], [280, 570]]},
+          {"id": "scout-turn-ready-map", "view": "pre-map", "actions": [[635, 521]]},
+          {"id": "scout-turn-warning", "view": "turn-warning", "actions": [[893, 583]]},
+          {"id": "scout-turn-yes", "view": "turn-warning", "actions": [[470, 372]], "yes": true},
+          {"id": "scout-finished", "view": "facility-map", "actions": [[510, 402]], "year": 2102, "after_turn": true, "notice": true},
+          {"id": "promoted-tanks-city", "view": "facility-city", "actions": ["Enter"], "year": 2102, "project": "RECYCLING TANKS", "waiting": ["FORMERS"], "after_turn": true},
+          {"id": "promoted-tanks-report", "view": "facility-report", "actions": [[650, 523], [60, 540], [25, 376], [280, 570]], "project": "RECYCLING TANKS", "stock": 2, "year": 2102, "after_turn": true},
+          {"id": "promoted-tanks-map", "view": "facility-map", "actions": [[635, 521]], "year": 2102, "after_turn": true},
+          {"id": "threshold-editor-active", "view": "facility-map", "actions": ["ctrl+k"], "year": 2102, "after_turn": true, "editor": true},
+          {"id": "threshold-editor-city", "view": "facility-city", "actions": ["Enter"], "year": 2102, "project": "RECYCLING TANKS", "waiting": ["FORMERS"], "after_turn": true, "editor": true},
+          {"id": "before-threshold", "view": "facility-mineral-field", "actions": [[780, 307], [600, 578]], "amount": "2", "after_turn": true},
+          {"id": "threshold-draft", "view": "facility-mineral-field", "actions": [[271, 380], "BackSpace", "BackSpace", "4", "1"], "amount": "41", "after_turn": true, "draft": true},
+          {"id": "threshold-applied", "view": "facility-city", "actions": [[344, 419]], "year": 2102, "project": "RECYCLING TANKS", "waiting": ["FORMERS"], "after_turn": true, "editor": true},
+          {"id": "threshold-reread", "view": "facility-mineral-field", "actions": [[780, 307], [600, 578]], "amount": "41", "after_turn": true},
+          {"id": "facility-ready-city", "view": "facility-city", "actions": [[677, 419]], "year": 2102, "project": "RECYCLING TANKS", "waiting": ["FORMERS"], "after_turn": true, "editor": true},
+          {"id": "threshold-editor-off", "view": "facility-map", "actions": [[650, 523], "ctrl+k"], "year": 2102, "after_turn": true, "editor_off": true},
+          {"id": "facility-ready-report", "view": "facility-report", "actions": [[60, 540], [25, 376], [280, 570]], "project": "RECYCLING TANKS", "stock": 41, "year": 2102, "after_turn": true},
+          {"id": "facility-turn-ready-map", "view": "facility-map", "actions": [[635, 521]], "year": 2102, "after_turn": true},
+          {"id": "facility-turn-warning", "view": "facility-turn-warning", "actions": [[893, 583]], "after_turn": true},
+          {"id": "facility-turn-yes", "view": "facility-turn-warning", "actions": [[470, 372]], "yes": true, "after_turn": true},
+          {"id": "tanks-complete-popup", "view": "facility-complete", "actions": [[510, 402]], "after_turn": true},
+          {"id": "facility-archive-detail", "view": "facility-archive", "actions": ["Enter"], "button": "BACK", "after_turn": true},
+          {"id": "facility-archives", "view": "facility-archive", "actions": [[924, 756]], "button": "CLOSE", "after_turn": true},
+          {"id": "installed-city", "view": "facility-city", "actions": [[924, 756]], "year": 2103, "project": "FORMERS", "waiting": [], "after_turn": true},
+          {"id": "installed-support", "view": "facility-city", "actions": [[510, 307]], "year": 2103, "project": "FORMERS", "waiting": [], "after_turn": true, "tab": "support"},
+          {"id": "formers-report", "view": "facility-report", "actions": [[650, 523], [60, 540], [25, 376], [280, 570]], "project": "FORMERS", "stock": 2, "year": 2103, "after_turn": true},
+          {"id": "facility-route-closed", "view": "facility-map", "actions": [[635, 521]], "year": 2103, "after_turn": true}
+        ]
+      }
+    }
+  ]
+}
