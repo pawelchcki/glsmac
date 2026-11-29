@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "Original Classic single-player Save, quit, fresh Load, and resumed movement",
+  "cases": [
+    {
+      "id": "classic-conquer-rover-fresh-save-resume",
+      "algorithm": "ui.classic_conquer_save_resume.v1",
+      "input": {
+        "launch_prefix": "classic-conquer-high-garden-land-capture",
+        "launch_checkpoints": 7,
+        "save": "TRACE.SAV",
+        "steps": [
+          {"id":"rover-moved-to-save-tile","view":"map","actions":["KP_Left"],"pose":"saved"},
+          {"id":"save-selector-root","view":"save","actions":["ctrl+s"],"folder":"root"},
+          {"id":"save-selector-saves","view":"save","actions":[{"double":[409,458]}],"folder":"saves"},
+          {"id":"private-filename-entered","view":"save","actions":[{"type":"TRACE.SAV"}],"folder":"saves","named":true},
+          {"id":"game-saved","view":"map","actions":[[437,513]],"pose":"saved","save_confirmed":true},
+          {"id":"live-rover-moved-again","view":"map","actions":["KP_Left"],"pose":"spent"},
+          {"id":"quit-confirmation","view":"quit","actions":["Escape"],"choice":0},
+          {"id":"quit-yes","view":"quit","actions":[[329,453]],"choice":1},
+          {"id":"fresh-original-title","view":"title","actions":[[510,483]],"focus":0,"restart":true},
+          {"id":"first-fresh-load-selector","view":"load","actions":[[826,513]]},
+          {"id":"fresh-load-cancelled","view":"title","actions":[[593,522]],"focus":3},
+          {"id":"fresh-load-reopened","view":"load","actions":[[826,513]]},
+          {"id":"fresh-save-restored","view":"map","actions":[[446,522]],"pose":"loaded"},
+          {"id":"same-move-after-reload","view":"map","actions":["KP_Left"],"pose":"spent"}
+        ]
+      }
+    }
+  ]
+}

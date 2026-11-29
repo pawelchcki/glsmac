@@ -2712,6 +2712,17 @@ frames, audio output and skip remain unverified.
 [Original opening movie request contract](ui/opening-movie-request.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-opening-movie-request.json)
 
+An original Classic single-player save and fresh load add 14 checkpoints
+beyond the seven observed stock scenario launch checkpoints. The Bunker 118
+Rover moves to (28,22), saves with one move left, then proceeds to (26,22)
+in the live session. Original Quit and fresh Load restore all six cities,
+nine units, and the saved Rover selection and movement at (28,22). The
+first Load cancellation restores title focus. The reloaded camera shifts
+the label 96 pixels right while the underlying city tile stays in place.
+An ordinary second move reproduces the original Scout auto-selection.
+[Classic fresh save and load contract](ui/classic-conquer-save-resume.md) ·
+[Original observations](ui/observations/smac-gog-classic-conquer-save-resume.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
