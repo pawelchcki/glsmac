@@ -3077,6 +3077,16 @@ Back restores Adaptive Doctrine, and Exit returns to the map.
 [Alien Crossfire 800×600 Datalinks contract](ui/crossfire-datalinks-viewport.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-datalinks-viewport.json)
 
+The original Classic Headquarters and reports at 800×600 add nine
+checkpoints with 258 viewport rectangles and 162 native location points.
+The complete 18-row HQ cascade uses a 14-pixel pitch, compared with 20
+pixels in the 1024×768 capture. Energy Banks displays 91 reserves.
+Laboratory shows six advances and the Biogenetics card. Bases changes
+the list to Sparta Command, Ironholm and Bunker 118. Restoring Technology
+then Energy Banks preserves both report states, and Close returns to MY2169.
+[Classic 800×600 Headquarters contract](ui/classic-reports-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-reports-viewport.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
