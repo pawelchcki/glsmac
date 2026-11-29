@@ -3216,6 +3216,16 @@ OK returns to the map with the original Formers project at nine minerals.
 [Alien Crossfire compact city contract](ui/crossfire-city-viewport.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-city-viewport.json)
 
+The original compact Workshop component route adds fourteen checkpoints,
+1,052 viewport rectangles, 241 native client and 241 local rectangles.
+Chassis, Shielding and Reactor show nine, fourteen and four measured
+card frames. The first Special Ability choice shows No Special Ability.
+The second card opens the original Chief Engineer Neural Grafting
+warning with its illustration, text and OK. Each input returns to the
+same native draft after Escape, and Done returns to the map.
+[Alien Crossfire compact Workshop components](ui/crossfire-workshop-components.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-workshop-components.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
