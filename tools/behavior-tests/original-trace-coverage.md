@@ -2514,6 +2514,14 @@ and all seven native factions throughout the countdown.
 [Original Economic Victory countdown contract](ui/energy-market-victory.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-energy-market-victory.json)
 
+A separate 17-checkpoint original ballot gives Deirdre 20 of 27
+weighted votes. The actual original vote passes and reaches the
+Diplomatic Victory notice, chronicle and memorial. The capture
+records all seven vote weights and painted choices alongside the
+native outcome.
+[Original 20–7 Supreme Leader contract](ui/planetary-supreme-leader-below-threshold.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-planetary-supreme-leader-below-threshold.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
