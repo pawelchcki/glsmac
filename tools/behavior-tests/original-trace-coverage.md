@@ -3309,6 +3309,16 @@ animation remains open while the static route repeats exactly.
 [Alien Crossfire compact roster and presets](ui/crossfire-workshop-roster.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-workshop-roster.json)
 
+The original Pirates cargo release adds six checkpoints. At Safe
+Haven, the Foil releases the Scout on the same tile. From the declared
+offshore fixture, the Foil carries the Scout to (2,74), releases it,
+and the Scout takes its own action to land at (3,73). The trace observes
+the original native location, order and link writes at each stage.
+The seven-player world and measured Gaian HUD retain their observed
+scope while the cargo moves outside the viewport.
+[Original Pirates cargo release](state_trace/ai-pirate-boarded-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-pirate-boarded.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
