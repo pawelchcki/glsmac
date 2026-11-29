@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-original-hive-chopper-evaluates-scout-and-diverts-to-capital",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "stock-hive-aircraft-bonus-with-visible-land-target",
+          "profile": "ai-hive-chopper-diversion-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "source_bonus": { "faction": "HIVE", "starting_unit_id": 12 },
+          "attacker_tile": [1, 5],
+          "defender_tile": [2, 6],
+          "defender_damage": 9,
+          "target_actor_visibility_mask": 4,
+          "bilateral_status_word": 24
+        },
+        "actions": [
+          { "id": "held", "kind": "hold-original-gaian-scout" },
+          { "id": "prepared", "kind": "declare-visible-land-target-and-stock-aircraft" },
+          { "id": "settled", "kind": "end-original-turn", "args": { "click": [890, 584] } }
+        ],
+        "checkpoints": [
+          { "id": "held", "after_action": "held" },
+          { "id": "prepared", "after_action": "prepared" },
+          { "id": "settled", "after_action": "settled" }
+        ]
+      }
+    }
+  ]
+}

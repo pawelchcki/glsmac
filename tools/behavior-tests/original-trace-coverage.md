@@ -3098,6 +3098,16 @@ the visible warnings, original UI and all player slots at each boundary.
 [Original Fuel Nanocells contract](state_trace/design-workshop-fuel-nanocells.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-fuel-nanocells.json)
 
+The original Hive Unity Scout Chopper adds three checkpoints and 22
+events. During its ordinary turn it evaluates a visible held Gaian Scout
+at (2,6), flies from (1,5) to the Hive capital at (1,3), then writes the
+same tile with movement spent increased from 3 to 24 thirds. The watched
+battle call uses evaluation option 0. Both actors survive through
+MY2102. The trace records the actual AI order, all seven player slots,
+the native aircraft positions and settled map HUD.
+[Original Hive Chopper contract](state_trace/ai-hive-chopper-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-chopper.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
