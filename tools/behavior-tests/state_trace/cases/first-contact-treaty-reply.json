@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-incoming-hive-treaty-accept",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "verified-incoming-first-contact-through-map-acceptance",
+          "profile": "first-contact-treaty-reply-v1",
+          "reference_case": "gaian-hive-first-contact-accept-map-exchange",
+          "reply": "accept"
+        },
+        "actions": [
+          {
+            "id": "ai-treaty-offer",
+            "kind": "replay-accepted-incoming-map-exchange"
+          },
+          {
+            "id": "accepted-treaty-notice",
+            "kind": "accept-original-ai-treaty"
+          },
+          {
+            "id": "commerce-notice",
+            "kind": "acknowledge-original-treaty-acceptance"
+          },
+          {
+            "id": "accepted-further-business",
+            "kind": "acknowledge-original-commerce"
+          },
+          {
+            "id": "returned-to-map",
+            "kind": "end-original-conversation"
+          },
+          {
+            "id": "commlink-open",
+            "kind": "open-original-commlink-status"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "ai-treaty-offer",
+            "after_action": "ai-treaty-offer"
+          },
+          {
+            "id": "accepted-treaty-notice",
+            "after_action": "accepted-treaty-notice"
+          },
+          {
+            "id": "commerce-notice",
+            "after_action": "commerce-notice"
+          },
+          {
+            "id": "accepted-further-business",
+            "after_action": "accepted-further-business"
+          },
+          {
+            "id": "returned-to-map",
+            "after_action": "returned-to-map"
+          },
+          {
+            "id": "commlink-open",
+            "after_action": "commlink-open"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gaian-incoming-hive-treaty-refuse",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "verified-incoming-first-contact-through-map-acceptance",
+          "profile": "first-contact-treaty-reply-v1",
+          "reference_case": "gaian-hive-first-contact-accept-map-exchange",
+          "reply": "refuse"
+        },
+        "actions": [
+          {
+            "id": "ai-treaty-offer",
+            "kind": "replay-accepted-incoming-map-exchange"
+          },
+          {
+            "id": "refuse-highlighted",
+            "kind": "select-original-treaty-refusal"
+          },
+          {
+            "id": "refused-further-business",
+            "kind": "refuse-original-ai-treaty"
+          },
+          {
+            "id": "returned-to-map",
+            "kind": "end-original-conversation"
+          },
+          {
+            "id": "commlink-open",
+            "kind": "open-original-commlink-status"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "ai-treaty-offer",
+            "after_action": "ai-treaty-offer"
+          },
+          {
+            "id": "refuse-highlighted",
+            "after_action": "refuse-highlighted"
+          },
+          {
+            "id": "refused-further-business",
+            "after_action": "refused-further-business"
+          },
+          {
+            "id": "returned-to-map",
+            "after_action": "returned-to-map"
+          },
+          {
+            "id": "commlink-open",
+            "after_action": "commlink-open"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "Original Datalinks content and lower-HUD widget trees",
+  "cases": [
+    {
+      "id": "original-datalinks-content-and-hud-registry",
+      "algorithm": "ui.datalinks_widget_tree.v1",
+      "input": {
+        "seed": 1,
+        "checkpoints": [
+          "first-city-map",
+          "datalinks-open",
+          "technologies",
+          "adaptive-economics",
+          "back-to-doctrine",
+          "back-to-zone",
+          "datalinks-closed"
+        ]
+      }
+    }
+  ]
+}
