@@ -2951,6 +2951,17 @@ Speeder. The file transfer is local and its source bytes stay unchanged.
 [Classic Play-by-Email contract](ui/classic-pbem-transfer.md) ·
 [Original observations](ui/observations/smac-gog-classic-pbem-transfer.json)
 
+The original Deep Pressure Hull comparison adds 30 Workshop and map
+checkpoints. The original Foil transport can apply the ability and changes
+its quote from 24 to 32 minerals. The matched Infantry transport picker
+omits it. Both observer Foils reach (22,66) and reveal the target tile at
+(24,66). The surface target gains Gaian visibility, opens communications
+and paints a measured badge. The Sub Transport remains hidden on that
+visible tile. Original terrain occupancy and the all-player native state
+are recorded in both routes.
+[Original Deep Pressure Hull contract](state_trace/design-workshop-deep-pressure-hull.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-deep-pressure-hull.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
