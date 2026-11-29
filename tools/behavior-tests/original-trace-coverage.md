@@ -2993,6 +2993,16 @@ and the location index retains each painted home and the selected unit tile.
 [Classic Dogpile home-slot contract](ui/classic-dogpile-home-slots.md) ·
 [Original observations](ui/observations/smac-gog-classic-dogpile-home-slots.json)
 
+The original guarded-capital Probe case adds four checkpoints and
+fourteen scoped events. The Gaian Scout uses Hold on Gaia's Landing.
+The Hive skips the moved Scout's separate target call, enters the base
+mission and shows the same Centauri Ecology download notice. After OK
+it gains the technology and the original Probe returns to (1,3), as in
+the unguarded trace. The record checks notice geometry, both maps,
+all seven factions and the native Scout states.
+[Original guarded Probe contract](state_trace/ai-hive-probe-guard-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-probe-guard.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

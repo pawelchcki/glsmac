@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-original-held-scout-does-not-prevent-hive-probe-theft",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "arid-opening-with-source-granted-hive-probe-and-held-capital-scout",
+          "profile": "ai-hive-probe-guard-v1",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "width": 40,
+          "height": 80,
+          "reference_rng_seed": 1,
+          "hive_source_bonus": {
+            "faction": "HIVE",
+            "prototype_id": 6
+          },
+          "directed_vendetta_words": [
+            24,
+            24
+          ],
+          "local_hive_sight_tiles": [
+            "probe_adjacent",
+            "gaia"
+          ],
+          "tiles": {
+            "hive_home": [
+              1,
+              3
+            ],
+            "probe_adjacent": [
+              19,
+              69
+            ],
+            "gaia": [
+              19,
+              67
+            ],
+            "gaian_scout": [
+              21,
+              67
+            ]
+          },
+          "held_gaian_scout_slot": 0
+        },
+        "actions": [
+          {
+            "id": "held",
+            "kind": "hold-gaian-scout-at-capital"
+          },
+          {
+            "id": "prepared",
+            "kind": "stage-and-read-back-hive-probe-and-local-knowledge"
+          },
+          {
+            "id": "download-notice",
+            "kind": "end-turn-and-observe-hive-probe",
+            "args": {
+              "click": [
+                890,
+                584
+              ]
+            }
+          },
+          {
+            "id": "settled",
+            "kind": "acknowledge-original-download-notice",
+            "args": {
+              "click": [
+                511,
+                432
+              ]
+            }
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "held",
+            "after_action": "held"
+          },
+          {
+            "id": "prepared",
+            "after_action": "prepared"
+          },
+          {
+            "id": "download-notice",
+            "after_action": "download-notice"
+          },
+          {
+            "id": "settled",
+            "after_action": "settled"
+          }
+        ]
+      }
+    }
+  ]
+}
