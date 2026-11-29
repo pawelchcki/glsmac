@@ -3330,6 +3330,16 @@ selection and Close returns to MY2101 with the same observed world.
 [Alien Crossfire compact report navigation](ui/crossfire-report-navigation.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-report-navigation.json)
 
+The original compact Save and cold Load adds seventeen checkpoints,
+252 viewport rectangles, sixty native logical rectangles and fourteen
+actor points. Save writes the named original file and Quit closes the
+process. Cold Load selects the file, shows the original difficulty,
+leader and year, and restores the measured seven-player world. Show
+Base Names stays off on the restored map and in its reopened preference.
+The saved bytes remain in the private capture throughout.
+[Alien Crossfire compact Save and cold Load](ui/crossfire-compact-save-restart.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-compact-save-restart.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
