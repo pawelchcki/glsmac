@@ -73,6 +73,16 @@ class OriginalLocationsTests(unittest.TestCase):
         self.assertEqual(element_metadata({'size': [20, 15], 'bounds': [1, 2, 21, 17]},
                                           ('bounds',), VIEWPORT_SPACE), {})
 
+    def test_lookup_preserves_original_lock_availability_and_clipping(self):
+        output = {
+            'space': VIEWPORT_SPACE, 'size': [800, 600],
+            'control': {'bounds': [4, 5, 10, 20], 'locked': True, 'enabled': False, 'clipped': True,
+                        'opacity': 0, 'disabled': 'automatic'},
+        }
+        state = element_metadata(output, ('control', 'bounds'), VIEWPORT_SPACE)
+        self.assertEqual(state['element_state'], {'locked': True, 'enabled': False, 'clipped': True})
+        self.assertEqual(state['viewport_size'], [800, 600])
+
     def test_paint_and_state_checkpoints_keep_their_own_coordinate_spaces(self):
         data = {'trace': [{'id': 'original-frame', 'paint': {
             'pixel_space': VIEWPORT_SPACE,

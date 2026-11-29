@@ -12,8 +12,9 @@ unit points identify the coordinate fields in the referenced actor record.
 They also include the actor kind, original owner slot and any recorded actor
 ID or native slot. A native slot can be reused after an actor disappears.
 Tile points identify the coordinate columns in the corresponding map row.
-When the source element records visibility, selection, highlight, check state
-or focus, the JSONL line includes those boolean fields in `element_state`.
+When the source records element state, each JSONL entry includes its boolean
+visibility, selection, focus, highlight, check, lock, availability or clipping
+fields in `element_state`.
 Viewport entries include `viewport_size` when the source declares the dimensions.
 
 ```sh
