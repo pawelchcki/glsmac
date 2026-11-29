@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "name": "Original Scout combat sounds with SFX enabled and muted",
+  "cases": [
+    {
+      "id": "original-scout-battle-audio-on",
+      "algorithm": "ui.scout_combat_audio.v1",
+      "input": {
+        "seed": 1,
+        "sfx_enabled": true,
+        "checkpoints": [
+          "audio-open",
+          "music-off",
+          "voice-off",
+          "apply-audio",
+          "quiet-map",
+          "staged",
+          "enemy-spotted",
+          "first-odds",
+          "cancelled-incoming-call",
+          "close-call-selected",
+          "call-closed",
+          "second-odds",
+          "proceed-selected",
+          "promotion",
+          "first-battle-milestone"
+        ]
+      }
+    },
+    {
+      "id": "original-scout-battle-audio-off",
+      "algorithm": "ui.scout_combat_audio.v1",
+      "input": {
+        "seed": 1,
+        "sfx_enabled": false,
+        "checkpoints": [
+          "audio-open",
+          "music-off",
+          "voice-off",
+          "sfx-off",
+          "apply-audio",
+          "quiet-map",
+          "staged",
+          "enemy-spotted",
+          "first-odds",
+          "cancelled-incoming-call",
+          "close-call-selected",
+          "call-closed",
+          "second-odds",
+          "proceed-selected",
+          "promotion",
+          "first-battle-milestone"
+        ]
+      }
+    }
+  ]
+}

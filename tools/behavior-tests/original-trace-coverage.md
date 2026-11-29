@@ -2317,6 +2317,16 @@ reply controls above the hidden retained picker.
 [Original Call Off Vendetta contract](state_trace/ai-hive-call-off-vendetta-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-call-off-vendetta.json)
 
+The original Scout battle audio pair adds 31 checkpoints. With only
+SFX enabled, the first attack cancellation and incoming call window
+produces a virtual PCM signal. Closing the call is silent. Approving
+the second attack produces signal during combat and promotion. The
+same windows stay silent with SFX off. The defender is still recorded
+with damage 10 at promotion and disappears at the original battle
+milestone. The trace locates both dialogs and the actors' native tiles.
+[Original Scout battle audio contract](ui/scout-combat-audio.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-scout-combat-audio.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
