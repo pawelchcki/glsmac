@@ -3340,6 +3340,16 @@ The saved bytes remain in the private capture throughout.
 [Alien Crossfire compact Save and cold Load](ui/crossfire-compact-save-restart.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-compact-save-restart.json)
 
+The original Hive Supply Crawler comparison adds twelve checkpoints.
+Both routes move the original stock unit through (3,3) to (5,3)
+and issue the nutrient convoy order. At MY2105 the Hive capital
+has adjusted nutrient intake eight with the declared home assignment
+and five without one. Surplus and stock are six and fifteen, or three
+and twelve. Raw nutrient intake, mineral stock, worked tiles, native
+actor positions and the other factions match the recorded scope.
+[Original Hive Supply Crawler convoy](state_trace/ai-supply-crawler-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-supply-crawler.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
