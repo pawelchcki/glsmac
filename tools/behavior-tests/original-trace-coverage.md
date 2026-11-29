@@ -2102,6 +2102,25 @@ settings controls and independent city and report locations are measured.
 [Original Pod eligibility contract](ui/classic-governor-pod-eligibility.md) ·
 [Original observations](ui/observations/smac-gog-classic-governor-pod-eligibility.json)
 
+The original Hive energy loan adds twelve all-player checkpoints. The
+declared Hive treasury change enables an original 83-credit offer after
+Treaty. Choosing Accept holds reserves until confirmation. Confirming
+moves Gaia/Hive from 11/250 to 94/167 and raises Hive-to-Gaia patience
+from zero to one. The original contract displays two credits per year
+for 100 years. The two balances and Treaty persist on the map.
+[Original energy loan contract](state_trace/ai-hive-energy-loan-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-energy-loan.json)
+
+The original Clean Reactor pair adds 32 measured checkpoints with
+the same two stock homed Scouts and a third ordinary or Clean unit.
+The original editor places each, then is disabled. Mineral intake stays
+one, support changes from one to zero, and the surplus changes from zero
+to one. All three Forces Supported sprites stay at the same locations,
+while the original paid-support mark disappears. Native and painted
+resource fields agree.
+[Original Clean Reactor contract](state_trace/design-workshop-clean-support.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-clean-support.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

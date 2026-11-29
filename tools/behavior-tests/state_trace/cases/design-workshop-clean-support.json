@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "name": "Original Clean Reactor and first-city mineral support above free allocation",
+  "cases": [
+    {
+      "id": "workshop-clean-support-three-ordinary",
+      "algorithm": "reference.workshop_clean_support.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS", "difficulty": "Citizen", "map": "40x80 flat arid",
+          "reference_rng_seed": 1, "gaian_added_technology": "BioEng", "home": [19, 67]
+        },
+        "workshop_controls": ["u", [727, 309], "Down", "Return", [295, 500], [725, 524]],
+        "placed_prototypes": [2, 2, 2]
+      }
+    },
+    {
+      "id": "workshop-clean-support-two-ordinary-one-clean",
+      "algorithm": "reference.workshop_clean_support.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS", "difficulty": "Citizen", "map": "40x80 flat arid",
+          "reference_rng_seed": 1, "gaian_added_technology": "BioEng", "home": [19, 67]
+        },
+        "workshop_controls": ["u", [727, 309], "Down", "Return", [295, 500], [725, 524]],
+        "placed_prototypes": [2, 2, 64]
+      }
+    }
+  ]
+}
