@@ -3392,6 +3392,29 @@ independently, with all seven players' allocation values and actor state.
 [Alien Crossfire compact Social Engineering](ui/crossfire-social-viewport.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-social-viewport.json)
 
+The original compact Workshop Upgrade shortfall adds eleven checkpoints,
+377 viewport rectangles, 84 native and local rectangles and 164 actor
+points. In the matched setup without the declared 100-credit bonus, the
+original quotes forty credits while the treasury holds twelve. The notice
+has one OK response. Down leaves it in place, and Return and a later OK
+click each dismiss it. The existing unit, designs, active project and
+queues stay in their observed state. The city still offers both tested
+designs.
+[Alien Crossfire compact Workshop shortfall](ui/crossfire-workshop-upgrade-insufficient.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-workshop-upgrade-insufficient.json)
+
+The original Hive Crawler mineral convoy adds seven checkpoints. A
+declared tile change on arrival at (5,3) preserves the Farm and adds a
+Mine and mineral bonus in place of the nutrient bonus. The original AI
+writes order 3. The action's return also reads native resource selector
+1, independently corroborated through the original human Convoy
+dialog. The next upkeep records adjusted mineral intake and surplus of
+six and stock of twenty. The prior matched nutrient route has three
+and seventeen. The capture samples all seven factions and the Gaian
+HUD while the Crawler remains offscreen.
+[Original Hive Crawler mineral convoy](state_trace/ai-crawler-minerals-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-crawler-minerals.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
