@@ -2458,6 +2458,25 @@ map HUD, alongside the native fields for all seven factions.
 [Original Economic Victory initiation contract](ui/energy-market.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-energy-market.json)
 
+The original Super Former pair adds eighteen action checkpoints. Both
+units use the genuine Farm command on arid tile (20, 68). The stock
+menu quotes four turns and the Farm flag appears in MY2105. The Super
+Former quotes two and completes in MY2103. Raw work advances by two
+per observed tick on stock and by four on the Super Former. The trace
+records the original Workshop, command, native target and Farm paint.
+[Original Super Former contract](state_trace/design-workshop-super-former.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-super-former.json)
+
+The original Classic Stockpile Energy pair adds 37 checkpoints from a
+shared original save. With mineral intake two, switching to Stockpile
+yields one additional credit across the ordinary turn. Base Operations
+displays 0/0 for Stockpile while the original Edit Minerals field
+still shows the previous twelve minerals. The Formers control reaches
+14/20. The trace locates the picker, project, Economy output, report
+and read-only mineral check.
+[Original Stockpile Energy contract](ui/classic-stockpile-energy.md) ·
+[Original observations](ui/observations/smac-gog-classic-stockpile-energy.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
