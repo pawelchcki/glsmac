@@ -1995,6 +1995,16 @@ captions, the original map badge and the independent report.
 [Original city Governor contract](ui/classic-city-governor.md) ·
 [Original observations](ui/observations/smac-gog-classic-city-governor.json)
 
+The Hypnotic Trance pair adds 27 original checkpoints and 36 native
+events. The Workshop authors Trance Scout Infantry in both routes. The
+declared combat fixture selects the ordinary Scout or the actual Trance
+design as defender. The Hive commits at attack 672 in both. Defense is
+448 for the Scout and 672 for Trance. The Scout dies, while Trance survives
+and shows an original Green promotion. The trace measures the Workshop,
+promotion and milestone controls, and the settled map for both routes.
+[Original Trance psi defense contract](state_trace/design-workshop-trance-psi.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-trance-psi.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
