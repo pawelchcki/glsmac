@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "name": "Original Workshop Antigrav Struts and ordinary Scout movement",
+  "cases": [
+    {
+      "id": "workshop-antigrav-struts-stock-scout",
+      "algorithm": "reference.workshop_antigrav_struts.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "map": "40x80 flat arid",
+          "reference_rng_seed": 1,
+          "gaian_added_technologies": [
+            "Gravity"
+          ],
+          "route": [
+            [
+              19,
+              67
+            ],
+            [
+              21,
+              67
+            ],
+            [
+              23,
+              67
+            ]
+          ]
+        },
+        "workshop_controls": [
+          "u",
+          [
+            727,
+            309
+          ],
+          "Return",
+          [
+            727,
+            309
+          ],
+          "Down",
+          "Return",
+          [
+            295,
+            500
+          ]
+        ],
+        "scout_prototype": 2,
+        "move_key": "KP_Right"
+      }
+    },
+    {
+      "id": "workshop-antigrav-struts-grav-scout",
+      "algorithm": "reference.workshop_antigrav_struts.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "map": "40x80 flat arid",
+          "reference_rng_seed": 1,
+          "gaian_added_technologies": [
+            "Gravity"
+          ],
+          "route": [
+            [
+              19,
+              67
+            ],
+            [
+              21,
+              67
+            ],
+            [
+              23,
+              67
+            ]
+          ]
+        },
+        "workshop_controls": [
+          "u",
+          [
+            727,
+            309
+          ],
+          "Return",
+          [
+            727,
+            309
+          ],
+          "Down",
+          "Return",
+          [
+            295,
+            500
+          ]
+        ],
+        "scout_prototype": 65,
+        "move_key": "KP_Right"
+      }
+    }
+  ]
+}

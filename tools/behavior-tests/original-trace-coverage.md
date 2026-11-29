@@ -2907,6 +2907,18 @@ transferred actor positions. Each transfer preserves its source bytes.
 [Original Alien Crossfire observations](ui/observations/smacx-gog-2.0-classic-to-crossfire-load.json) ·
 [Original Classic observations](ui/observations/smac-gog-classic-crossfire-to-classic-load.json)
 
+The original Antigrav Struts comparison adds 22 measured Workshop and map
+layouts. Both branches remove and reselect the ability and apply the
+8-mineral slot 65 design. The first eastward move costs three native movement
+units in both cases. Stock leaves selection at (21,67), while the Struts
+Scout stays selected with one move remaining. The next input moves the Struts
+Scout to (23,67), spending six in total. A third input places the tile inspector
+at (23,67) in both branches. Native unit position and occupancy identify
+which tile contains each Scout independently of the inspector. The trace
+tracks actor-marker locations, map labels and all seven player slots.
+[Original Antigrav Struts contract](state_trace/design-workshop-antigrav-struts.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-antigrav-struts.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
