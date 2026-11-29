@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-original-hive-pact-scout-withdrawal",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "original-hive-pact-with-exposed-scout",
+          "profile": "ai-hive-pact-withdrawal-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "contact_words": [
+            8,
+            8
+          ],
+          "answer": "dissolve",
+          "placements": {
+            "origin": [
+              1,
+              3
+            ],
+            "exposed": [
+              18,
+              66
+            ]
+          }
+        },
+        "actions": [
+          {
+            "id": "pact-further-business",
+            "kind": "replay-verified-pact-and-map-share"
+          },
+          {
+            "id": "exposed-scout-fixture",
+            "kind": "declare-and-read-back-hive-scout-in-gaian-territory"
+          },
+          {
+            "id": "cancel-pact-selected",
+            "kind": "select-cancel-pact"
+          },
+          {
+            "id": "cancellation-confirmation",
+            "kind": "open-original-pact-cancellation"
+          },
+          {
+            "id": "dissolve-selected",
+            "kind": "select-confirm-original-pact-dissolution"
+          },
+          {
+            "id": "dissolved-reply",
+            "kind": "confirm-original-pact-dissolution"
+          },
+          {
+            "id": "operations-notice",
+            "kind": "acknowledge-hive-pact-dissolution-reply"
+          },
+          {
+            "id": "dissolved-further-business",
+            "kind": "acknowledge-operations-notice"
+          },
+          {
+            "id": "returned-to-map",
+            "kind": "end-original-conversation"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "pact-further-business",
+            "after_action": "pact-further-business"
+          },
+          {
+            "id": "exposed-scout-fixture",
+            "after_action": "exposed-scout-fixture"
+          },
+          {
+            "id": "cancel-pact-selected",
+            "after_action": "cancel-pact-selected"
+          },
+          {
+            "id": "cancellation-confirmation",
+            "after_action": "cancellation-confirmation"
+          },
+          {
+            "id": "dissolve-selected",
+            "after_action": "dissolve-selected"
+          },
+          {
+            "id": "dissolved-reply",
+            "after_action": "dissolved-reply"
+          },
+          {
+            "id": "operations-notice",
+            "after_action": "operations-notice"
+          },
+          {
+            "id": "dissolved-further-business",
+            "after_action": "dissolved-further-business"
+          },
+          {
+            "id": "returned-to-map",
+            "after_action": "returned-to-map"
+          }
+        ]
+      }
+    }
+  ]
+}
