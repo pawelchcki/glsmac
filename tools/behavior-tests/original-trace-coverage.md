@@ -2141,6 +2141,16 @@ return have measured locations and preserve the final state.
 [Original technology gift and Pact contract](state_trace/ai-hive-gift-pact-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-gift-pact.json)
 
+The original right-click Drop Pods case adds 22 measured checkpoints.
+A target nine squares away produces the original eight-square limit
+warning. The Workshop design lands at the eight-square target (27, 59),
+then drops again to (24, 62) in the same year. Damage rises from two to
+four while normal movement stays available. A southeast step spends it.
+The menu states, refusal, viewport controls, target map tiles, and all
+seven factions' actor and treasury states are recorded.
+[Original Drop Pods range contract](state_trace/design-workshop-drop-pods-range.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-drop-pods-range.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

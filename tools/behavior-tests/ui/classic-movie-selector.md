@@ -44,6 +44,12 @@ for `terran.exe`. Both installed movie files were present. These
 attempts establish a playback blocker for this environment. Video
 frames, playback viewport, skip behavior, and audio output remain
 unverified. The repeat-backed route covers the selector and Cancel.
+A later Classic trial using Wine's built-in DirectDraw with DirectDraw
+enabled reached the same actual Clinical Immortality picker and serious
+error after OK. A separate Alien Crossfire startup with opening playback
+enabled reached a Wine error before any measured movie frame. The Classic
+selector remains the repeat-backed playback-related case.
+
 Raw screenshots and runtime logs stay private.
 [Recorder](classic_movie_selector_original.py),
 [evidence tests](../test_classic_movie_selector.py).

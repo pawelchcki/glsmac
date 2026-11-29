@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "Original right-click Drop Pods range and same-turn movement",
+  "cases": [
+    {
+      "id": "workshop-drop-pods-right-click-range",
+      "algorithm": "reference.workshop_drop_pods_range.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS", "difficulty": "Citizen", "map": "40x80 flat arid",
+          "reference_rng_seed": 1, "gaian_added_technology": "MindMac", "home": [19, 67]
+        },
+        "workshop_controls": ["u", [727, 309], "Down", "Return", [295, 500], [725, 524]],
+        "over_range": {"pointer": [960, 96], "tile": [28, 58], "action": [765, 168]},
+        "at_range": {"pointer": [912, 120], "tile": [27, 59], "action": [720, 193]},
+        "repeat": {"pointer": [768, 192], "tile": [24, 62], "action": [830, 265]},
+        "ground": {"key": "KP_Next", "tile": [25, 63]}
+      }
+    }
+  ]
+}
