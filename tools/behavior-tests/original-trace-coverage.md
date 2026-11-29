@@ -2784,7 +2784,7 @@ native (19,67). Releasing moves it to (18,66). Ordinary Turn Complete
 reaches (17,65) in MY2102, (18,66) in MY2103 and the original home tile
 in MY2104. The native order field is 24 on both legs and 0 at both
 endpoints. The index preserves the preview's viewport endpoints and
-all native actor tiles. Waypoints and enemy interruption remain open.
+all native actor tiles. The paired waypoint case below records a separate route. Enemy interruption remains open.
 [Original Scout Patrol contract](ui/scout-patrol-locations.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-scout-patrol-locations.json)
 
@@ -2811,6 +2811,17 @@ and 24 up with the native base tile unchanged. All seven player slots,
 six bases and nine units are covered.
 [Classic Save overwrite contract](ui/classic-save-overwrite.md) ·
 [Original observations](ui/observations/smac-gog-classic-save-overwrite.json)
+
+The original Scout Patrol waypoint pair records 16 checkpoints across
+two routes to (15,67). The direct Scout arrives in MY2102. Pressing Space
+while holding the drag at (17,65) adds two measured connecting segments
+and brings the Scout through that waypoint in MY2102, then to the common
+endpoint in MY2104. The original next turn resumes the outward route
+from native order field 0 at the intermediate waypoint. The preview's
+native and viewport endpoints are indexed separately, alongside both
+routes' seven-player world and diplomacy readbacks.
+[Original Patrol waypoint contract](ui/scout-patrol-waypoint.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-scout-patrol-waypoint.json)
 
 ## Other gameplay and presentation domains
 

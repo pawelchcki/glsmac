@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "name": "Original Scout Patrol direct and waypoint routes",
+  "cases": [
+    {
+      "id": "original-scout-patrol-direct-far",
+      "algorithm": "ui.scout_patrol_waypoint.v1",
+      "input": {
+        "seed": 1,
+        "origin_tile": [19, 67],
+        "destination_tile": [15, 67],
+        "waypoint_tile": null,
+        "readbacks": [
+          ["outbound-first-step", 1, 17, 67, 24],
+          ["far-endpoint", 2, 15, 67, 0],
+          ["return-first-step", 3, 17, 67, 24],
+          ["home-endpoint", 4, 19, 67, 0]
+        ]
+      }
+    },
+    {
+      "id": "original-scout-patrol-waypoint",
+      "algorithm": "ui.scout_patrol_waypoint.v1",
+      "input": {
+        "seed": 1,
+        "origin_tile": [19, 67],
+        "destination_tile": [15, 67],
+        "waypoint_tile": [17, 65],
+        "readbacks": [
+          ["outbound-first-step", 1, 18, 66, 24],
+          ["waypoint-arrival", 2, 17, 65, 0],
+          ["final-first-step", 3, 16, 66, 24],
+          ["far-endpoint", 4, 15, 67, 0]
+        ]
+      }
+    }
+  ]
+}
