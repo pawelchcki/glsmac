@@ -3289,6 +3289,15 @@ state through the original close and return to the map.
 [Alien Crossfire compact Headquarters reports](ui/crossfire-report-icons.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-report-icons.json)
 
+The original Show Base Names restart adds twelve checkpoints, 216
+viewport rectangles and sixty native rectangles. OK hides both map
+captions. The original Quit confirmation exits the old process. Its
+fresh title retains the native setting off. Starting the same seeded
+game returns the setting to on and restores both map caption locations.
+Reopening the original Map Preferences confirms the restored checkmark.
+[Alien Crossfire compact preference restart](ui/crossfire-preferences-restart.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-preferences-restart.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
