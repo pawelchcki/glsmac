@@ -2729,7 +2729,7 @@ original 20-year restriction notice and names MY2101 as the last call.
 A normal turn to MY2121 opens the ballot. Lal stays Governor, Morgan votes
 Yea, five other rivals vote Nay, and the human ballot stays uncast.
 The location index accepts `2120-notice`, `2121-ballot`, and annual keys
-such as `MY2120`. The Governor's separate 10-year boundary remains open.
+such as `MY2120`. The separate original Governor case below covers the 10-year boundary.
 [Original elapsed Council contract](ui/planetary-council-elapsed.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-planetary-council-elapsed.json)
 
@@ -2787,6 +2787,17 @@ endpoints. The index preserves the preview's viewport endpoints and
 all native actor tiles. Waypoints and enemy interruption remain open.
 [Original Scout Patrol contract](ui/scout-patrol-locations.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-scout-patrol-locations.json)
+
+The original Governor route adds 45 checkpoints including all ten ordinary
+mission years and the editor, election and Council windows. Deirdre wins the
+real election 3–2 and the original welcome appears before the first Trade Pact
+call. On that already-opposed ballot, Veto registers Nay and fails 0–6. Repeal
+U.N. Charter is refused in MY2110 and opens uncast in MY2111. Retrying the
+old Trade Pact in MY2111 still shows its distinct 20-year same-proposal notice.
+The final ballot indexes 52 measured viewport rectangles. The observer records
+screen and native state from all factions and the paired calendar readbacks.
+[Original Governor interval contract](ui/planetary-governor-cooldown.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-planetary-governor-cooldown.json)
 
 ## Other gameplay and presentation domains
 

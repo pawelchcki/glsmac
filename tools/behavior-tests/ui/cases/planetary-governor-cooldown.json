@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "original-deirdre-governor-nine-versus-ten-years",
+      "algorithm": "ui.planetary_governor_cooldown.v1",
+      "input": {
+        "fixture": {
+          "council_reference": "original-council-all-gaian-contacts-agenda",
+          "gaian_known_contacts": [2, 3, 4, 5, 6, 7],
+          "gaian_added_technology": "PlaEcon",
+          "gaian_alternate_motion_technology": "MilAlg",
+          "capital_population": 3
+        },
+        "first_motion": "GLOBAL TRADE PACT",
+        "first_vote": "VETO",
+        "boundary_motion": "REPEAL U.N. CHARTER",
+        "boundary_years": [2110, 2111]
+      }
+    }
+  ]
+}

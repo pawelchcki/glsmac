@@ -156,7 +156,7 @@ def walk_geometry(node, kinds, path=(), space=UNSPECIFIED, label=None, checkpoin
         action = node.get('action')
         phase = action.get('id', node.get('id')) if isinstance(action, dict) else node.get('id')
         series = path[-2] if len(path) >= 2 and type(parent_key) is int else None
-        is_checkpoint = series in ('trace', 'checkpoints', 'boundary', 'calendar')
+        is_checkpoint = series in ('trace', 'checkpoints', 'setup', 'boundary', 'calendar')
         if is_checkpoint and phase is None:
             phase = node.get('phase', node.get('after_action'))
             if series == 'calendar' and type(node.get('year')) is int:
