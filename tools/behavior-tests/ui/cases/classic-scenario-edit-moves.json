@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "name": "Classic original Scenario Editor positive Moves Expended and restoration",
+  "cases": [
+    {
+      "id": "classic-scout-confirm-and-restore-moves-expended",
+      "algorithm": "ui.classic_scenario_edit_moves.v1",
+      "input": {
+        "executable": "terran.exe",
+        "vehicle_edit_prefix": "classic-edit-scout-individual-morale",
+        "vehicle_edit_prefix_checkpoints": 7,
+        "steps": [
+          {"id": "scenario-disabled", "view": "scenario", "actions": [[25, 538], [25, 466]]},
+          {"id": "editor-warning", "view": "warning", "actions": [[233, 11]], "choice": 0},
+          {"id": "enable-focused", "view": "warning", "actions": [[229, 373]], "choice": 1},
+          {"id": "scenario-enabled", "view": "scenario", "actions": [[510, 402], [25, 466]], "active": true},
+          {"id": "edit-baseline", "view": "edit", "actions": [[285, 91]], "title": "EDITING UNIT (GAIA'S LANDING)"},
+          {"id": "data-open", "view": "data", "actions": [[329, 471]]},
+          {"id": "moves-draft", "view": "data", "actions": [[434, 328], "2"], "draft": true},
+          {"id": "moves-applied", "view": "opened-map", "actions": [[359, 390]], "phase": "fractional"},
+          {"id": "edit-reread", "view": "edit", "actions": [[25, 466], [285, 91]], "title": "EDITING UNIT (0)"},
+          {"id": "moves-committed-reread", "view": "data", "actions": [[329, 471]], "phase": "committed"},
+          {"id": "moves-restore-draft", "view": "data", "actions": [[434, 327], "BackSpace", "0"], "phase": "restore-draft"},
+          {"id": "moves-restored", "view": "opened-map", "actions": [[359, 390]]},
+          {"id": "edit-after-restore", "view": "edit", "actions": [[25, 466], [285, 91]], "title": "EDITING UNIT (0)"},
+          {"id": "moves-restored-reread", "view": "data", "actions": [[329, 471]]},
+          {"id": "moves-reread-closed", "view": "opened-map", "actions": [[662, 391]]},
+          {"id": "editor-map-restored", "view": "closed-map", "actions": [[25, 538]]}
+        ]
+      }
+    }
+  ]
+}

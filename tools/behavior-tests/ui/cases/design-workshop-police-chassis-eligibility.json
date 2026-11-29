@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire Non-Lethal Methods eligibility on Infantry and Needlejet",
+  "cases": [
+    {
+      "id": "workshop-nonlethal-methods-infantry-needlejet-eligibility",
+      "algorithm": "ui.workshop_police_chassis_eligibility.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "reference_rng_seed": 1,
+          "viewport": [1024, 768],
+          "added_starting_technologies": ["DocAir", "Integ"]
+        },
+        "hover_sampling": {"count": 8, "initial_wait_ms": 200, "between_samples_ms": 250},
+        "steps": [
+          {"id": "initial", "screen": "map"},
+          {"id": "open-aircraft", "screen": "workshop", "control": "u"},
+          {"id": "aircraft-abilities", "screen": "ability", "control": [727, 309]},
+          {"id": "hover-aircraft-last", "screen": "ability", "hover": [474, 401], "baseline": "aircraft-abilities"},
+          {"id": "aircraft-focus-air-superiority", "screen": "ability", "control": "Down", "park": true},
+          {"id": "aircraft-focus-high-morale", "screen": "ability", "control": "Down"},
+          {"id": "aircraft-attempt-next-row", "screen": "ability", "control": "Down"},
+          {"id": "cancel-aircraft-abilities", "screen": "workshop", "control": "Escape"},
+          {"id": "aircraft-chassis", "screen": "chassis", "control": [295, 215]},
+          {"id": "choose-infantry", "screen": "workshop", "control": [295, 219]},
+          {"id": "infantry-abilities", "screen": "ability", "control": [727, 309]},
+          {"id": "hover-nonlethal-methods", "screen": "ability", "hover": [474, 411], "baseline": "infantry-abilities"},
+          {"id": "focus-nonlethal-methods", "screen": "ability", "control": [474, 411]},
+          {"id": "choose-nonlethal-methods", "screen": "workshop", "control": "Return"},
+          {"id": "infantry-police-chassis", "screen": "chassis", "control": [295, 215]},
+          {"id": "choose-needlejet-with-police", "screen": "workshop", "control": [295, 312]},
+          {"id": "cleared-aircraft-abilities", "screen": "ability", "control": [727, 309]},
+          {"id": "cancel-cleared-aircraft-abilities", "screen": "workshop", "control": "Escape"},
+          {"id": "cleared-aircraft-chassis", "screen": "chassis", "control": [295, 215]},
+          {"id": "return-to-infantry", "screen": "workshop", "control": [295, 219]},
+          {"id": "return-to-infantry-abilities", "screen": "ability", "control": [727, 309]},
+          {"id": "refocus-nonlethal-methods", "screen": "ability", "control": [474, 411]},
+          {"id": "reselect-nonlethal-methods", "screen": "workshop", "control": "Return"},
+          {"id": "apply-police-infantry", "screen": "workshop", "control": [295, 500], "park_after": true},
+          {"id": "close-workshop", "screen": "map", "control": [725, 524]},
+          {"id": "reopen-workshop", "screen": "workshop", "control": "u", "park": true},
+          {"id": "inspect-committed-infantry", "screen": "workshop", "control": [349, 728]},
+          {"id": "finish", "screen": "map", "control": "Escape"}
+        ]
+      }
+    }
+  ]
+}

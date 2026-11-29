@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "name": "Classic original Scenario Editor positive Scout Home and Forces Supported",
+  "cases": [
+    {
+      "id": "classic-assign-and-restore-scout-home",
+      "algorithm": "ui.classic_scenario_edit_home.v1",
+      "input": {
+        "executable": "terran.exe",
+        "city_prefix": "classic-first-city-tour-and-production-cancel",
+        "steps": [
+          {"id": "city-tour", "view": "city-tour", "actions": ["Enter"]},
+          {"id": "city-resource", "view": "city-resource", "actions": [[472, 735]]},
+          {"id": "support-independent", "view": "city-support", "actions": [[509, 306]]},
+          {"id": "independent-map", "view": "closed-map", "actions": [[650, 523]]},
+          {"id": "scenario-disabled", "view": "scenario", "actions": [[25, 538], [25, 466]]},
+          {"id": "editor-warning", "view": "warning", "actions": [[233, 11]], "choice": 0},
+          {"id": "enable-focused", "view": "warning", "actions": [[229, 373]], "choice": 1},
+          {"id": "scenario-enabled", "view": "scenario", "actions": [[510, 402], [25, 466]], "active": true},
+          {"id": "edit-baseline", "view": "edit", "actions": [[285, 91]], "title": "EDITING UNIT (GAIA'S LANDING)"},
+          {"id": "home-open", "view": "home", "actions": [[569, 472]], "focus": "NONE"},
+          {"id": "home-base-focused", "view": "home", "actions": [[241, 320]], "focus": "GAIA'S LANDING"},
+          {"id": "home-assigned", "view": "opened-map", "actions": [[359, 354]], "assigned": true},
+          {"id": "assigned-map", "view": "closed-map", "actions": [[25, 538]], "assigned": true},
+          {"id": "support-assigned", "view": "city-support", "actions": ["Enter"], "assigned": true, "active": true},
+          {"id": "supported-scout-open", "view": "support-context", "actions": [[898, 671]], "assigned": true, "active": true},
+          {"id": "supported-scout-close", "view": "city-support", "actions": ["Escape"], "assigned": true, "active": true},
+          {"id": "assigned-city-closed", "view": "closed-map", "actions": [[650, 523]], "assigned": true},
+          {"id": "edit-assigned", "view": "edit", "actions": [[25, 538], [25, 466], [285, 91]], "title": "EDITING UNIT (GAIA'S LANDING)"},
+          {"id": "home-committed-reread", "view": "home", "actions": [[569, 472]], "focus": "GAIA'S LANDING"},
+          {"id": "home-none-focused", "view": "home", "actions": [[239, 301]], "focus": "NONE"},
+          {"id": "home-restored", "view": "opened-map", "actions": [[359, 354]]},
+          {"id": "restored-map", "view": "closed-map", "actions": [[25, 538]]},
+          {"id": "support-restored", "view": "city-support", "actions": ["Enter"], "active": true},
+          {"id": "restored-city-closed", "view": "closed-map", "actions": [[650, 523]]},
+          {"id": "edit-after-restore", "view": "edit", "actions": [[25, 538], [25, 466], [285, 91]], "title": "EDITING UNIT (GAIA'S LANDING)"},
+          {"id": "home-restored-reread", "view": "home", "actions": [[569, 472]], "focus": "NONE"},
+          {"id": "home-reread-closed", "view": "opened-map", "actions": [[663, 352]]},
+          {"id": "editor-map-restored", "view": "closed-map", "actions": [[25, 538]]}
+        ]
+      }
+    }
+  ]
+}

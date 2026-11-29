@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "name": "Classic original Scenario Editor Scout Damage and HUD display boundary",
+  "cases": [
+    {
+      "id": "classic-edit-scout-damage-and-display-cap",
+      "algorithm": "ui.classic_scenario_edit_damage.v1",
+      "input": {
+        "executable": "terran.exe",
+        "vehicle_edit_prefix": "classic-edit-scout-individual-morale",
+        "vehicle_edit_prefix_checkpoints": 6,
+        "steps": [
+          {"id": "baseline-map", "view": "closed-map", "actions": [], "percent": 0},
+          {"id": "scenario-disabled", "view": "scenario", "actions": [[25, 538], [25, 466]]},
+          {"id": "editor-warning", "view": "warning", "actions": [[233, 11]], "choice": 0},
+          {"id": "enable-focused", "view": "warning", "actions": [[229, 373]], "choice": 1},
+          {"id": "scenario-enabled", "view": "scenario", "actions": [[510, 402], [25, 466]], "active": true},
+          {"id": "edit-baseline", "view": "edit", "actions": [[285, 91]], "title": "EDITING UNIT (GAIA'S LANDING)"},
+          {"id": "data-open", "view": "data", "actions": [[329, 471]]},
+          {"id": "damage-five-draft", "view": "data", "actions": [[434, 304], "5"], "raw": "05", "draft": true},
+          {"id": "damage-fifty-applied", "view": "opened-map", "actions": [[359, 390]], "percent": 50},
+          {"id": "edit-fifty-reread", "view": "edit", "actions": [[25, 466], [285, 91]], "title": "EDITING UNIT (05)"},
+          {"id": "damage-five-reread", "view": "data", "actions": [[329, 471]], "raw": "5"},
+          {"id": "first-restore-draft", "view": "data", "actions": [[434, 304], "BackSpace", "0"], "raw": "0", "draft": true},
+          {"id": "first-restore-ok", "view": "opened-map", "actions": [[359, 390]], "percent": 0},
+          {"id": "edit-first-restored", "view": "edit", "actions": [[25, 466], [285, 91]], "title": "EDITING UNIT (0)"},
+          {"id": "first-zero-reread", "view": "data", "actions": [[329, 471]]},
+          {"id": "damage-ten-draft", "view": "data", "actions": [[434, 304], "BackSpace", "1", "0"], "raw": "10", "draft": true},
+          {"id": "damage-hundred-applied", "view": "opened-map", "actions": [[359, 390]], "percent": 100},
+          {"id": "edit-hundred-reread", "view": "edit", "actions": [[25, 466], [285, 91]], "title": "EDITING UNIT (10)"},
+          {"id": "damage-ten-reread", "view": "data", "actions": [[329, 471]], "raw": "10"},
+          {"id": "damage-eleven-draft", "view": "data", "actions": [[445, 304], "BackSpace", "1"], "raw": "11", "draft": true},
+          {"id": "damage-hud-cap", "view": "opened-map", "actions": [[359, 390]], "percent": 100},
+          {"id": "edit-over-cap-reread", "view": "edit", "actions": [[25, 466], [285, 91]], "title": "EDITING UNIT (11)"},
+          {"id": "damage-eleven-reread", "view": "data", "actions": [[329, 471]], "raw": "11"},
+          {"id": "last-restore-draft", "view": "data", "actions": [[445, 304], "BackSpace", "BackSpace", "0"], "raw": "0", "draft": true},
+          {"id": "last-restore-ok", "view": "opened-map", "actions": [[359, 390]], "percent": 0},
+          {"id": "edit-fully-restored", "view": "edit", "actions": [[25, 466], [285, 91]], "title": "EDITING UNIT (0)"},
+          {"id": "last-zero-reread", "view": "data", "actions": [[329, 471]]},
+          {"id": "data-closed", "view": "opened-map", "actions": [[662, 391]], "percent": 0},
+          {"id": "editor-map-restored", "view": "closed-map", "actions": [[25, 538]], "percent": 0}
+        ]
+      }
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""List recorded element rectangles from the pinned original-game probes."""
+"""List recorded element locations from the pinned original-game probes."""
 
 import argparse
 from collections import Counter
@@ -20,15 +20,26 @@ UNSPECIFIED = 'unspecified-recorded-space'
 LOCAL = 'original-element-local'
 NATIVE = 'original-native-unqualified'
 HUD_LOCAL = 'original-hud-local'
+MAP_TILE = 'original-map-tile'
+CAMERA_PIXEL = 'original-map-camera-pixel-origin'
 GEOMETRY_FIELDS = {
     'frame', 'paint', 'plate', 'icon', 'glyph_span', 'bar_track', 'bar_fill',
     'field_outline', 'focus_outline', 'track', 'thumb', 'selection',
+    'card', 'checkbox', 'decrease', 'down', 'faction_emblem', 'field', 'fill',
+    'flag', 'glyph', 'highlight', 'left_connector', 'local_surface', 'lock',
+    'increase', 'pane', 'panel', 'portrait', 'right_connector', 'sprite', 'up',
 }
 GEOMETRY_GROUPS = {
     'panes', 'pane_bounds', 'controls', 'side_buttons', 'buttons', 'rectangles',
-    'battle_rectangles', 'queue_rows',
+    'battle_rectangles', 'queue_rows', 'painted_button_bounds', 'painted_controls',
+    'hud_controls', 'render_checks', 'local_bounds', 'button_local_bounds', 'icons',
 }
-SPACE_FIELDS = ('coordinate_space', 'bounds_space', 'space')
+SPACE_FIELDS = ('coordinate_space', 'bounds_space', 'pixel_space', 'space')
+TILE_FIELDS = {
+    'bloom_tile', 'facility_location', 'native_encounter_xy', 'native_tile',
+    'target_tile', 'target_tile_xy', 'tile_xy', 'top_left_tile_xy', 'xy',
+}
+ACTOR_GROUPS = {'bases', 'units'}
 
 
 def is_rectangle(value):
@@ -42,13 +53,16 @@ def json_pointer(parts):
 
 def rectangle_field(key):
     return (isinstance(key, str) and
-            (key in GEOMETRY_FIELDS or key == 'bounds' or key.endswith(('_bounds', '_frame', '-frame', '_rect'))))
+            (key in GEOMETRY_FIELDS or key == 'bounds' or key.endswith((
+                '_bounds', '_frame', '-frame', '_rect', '_rectangle', '_outline',
+                '_paint', '_arrow', '-arrow', '_glyphs', '-glyphs', '_button', '-control', '_pane',
+            ))))
 
 
 def known_space(key, parent_key, inherited):
-    if key == 'viewport_bounds':
+    if key in ('viewport_bounds', 'native_commlink_button'):
         return VIEWPORT_SPACE
-    if key == 'local_bounds':
+    if key in ('local_bounds', 'button_local_bounds', 'local_surface'):
         return LOCAL
     if key == 'native_bounds' or key.startswith('native_'):
         return NATIVE
@@ -57,32 +71,60 @@ def known_space(key, parent_key, inherited):
     return inherited
 
 
-def walk_rectangles(node, path=(), space=UNSPECIFIED, label=None, checkpoint=None):
+def point_space(key, parent_key, node, value):
+    if not isinstance(value, list) or len(value) != 2 or any(type(n) is not int for n in value):
+        return None
+    if key in ('asset_origin', 'forecast_marker_start') or (key == 'xy' and 'gray' in node):
+        return VIEWPORT_SPACE
+    if key in TILE_FIELDS or (key == 'cursor' and parent_key == 'native'):
+        return None if key == 'native_encounter_xy' and value == [-1, -1] else MAP_TILE
+    if key == 'pixel_origin_xy':
+        return CAMERA_PIXEL
+    return None
+
+
+def walk_geometry(node, kinds, path=(), space=UNSPECIFIED, label=None, checkpoint=None):
     parent_key = path[-1] if path else ''
     if isinstance(node, dict):
         space = next((node[key] for key in SPACE_FIELDS if isinstance(node.get(key), str)), space)
-        label = next((node[key] for key in ('label', 'element', 'id') if isinstance(node.get(key), str)), label)
+        label = next((node[key] for key in ('label', 'element', 'name', 'text', 'entity_id', 'id')
+                      if isinstance(node.get(key), str)), label)
         action = node.get('action')
         phase = action.get('id') if isinstance(action, dict) else node.get('id')
-        if any(key in node for key in ('locations', 'state')) and isinstance(phase, str):
+        is_checkpoint = len(path) >= 2 and path[-2] in ('trace', 'checkpoints')
+        if isinstance(phase, str) and (is_checkpoint or 'locations' in node or 'state' in node):
             checkpoint = phase
+        recorded_points = 'point' in kinds and not any(part in ('action', 'input', 'fixture') for part in path)
+        if recorded_points and len(path) >= 2 and path[-2] in ACTOR_GROUPS and 'owner' in node:
+            point = [node.get('x'), node.get('y')]
+            if all(type(coordinate) is int and coordinate >= 0 for coordinate in point):
+                yield 'point', path, label, checkpoint, MAP_TILE, point
         for key, value in node.items():
             child_path = (*path, key)
             entry_space = known_space(key, parent_key, space)
-            if is_rectangle(value) and (rectangle_field(key) or parent_key in GEOMETRY_GROUPS):
-                yield child_path, label, checkpoint, entry_space, value
+            if ('rectangle' in kinds and (rectangle_field(key) or parent_key in GEOMETRY_GROUPS)
+                    and is_rectangle(value)):
+                yield 'rectangle', child_path, label, checkpoint, entry_space, value
+            elif recorded_points and (position := point_space(key, parent_key, node, value)):
+                yield 'point', child_path, label, checkpoint, position, value
             else:
-                yield from walk_rectangles(value, child_path, entry_space, label, checkpoint)
+                yield from walk_geometry(value, kinds, child_path, entry_space, label, checkpoint)
     elif isinstance(node, list):
         for index, item in enumerate(node):
             child_path = (*path, index)
-            if (parent_key in GEOMETRY_GROUPS or rectangle_field(parent_key)) and is_rectangle(item):
-                yield child_path, label, checkpoint, space, item
+            if ('rectangle' in kinds and (parent_key in GEOMETRY_GROUPS or rectangle_field(parent_key))
+                    and is_rectangle(item)):
+                yield 'rectangle', child_path, label, checkpoint, space, item
             else:
-                yield from walk_rectangles(item, child_path, space, label, checkpoint)
+                yield from walk_geometry(item, kinds, child_path, space, label, checkpoint)
 
 
-def locations(directory):
+def walk_rectangles(node):
+    for _, *rectangle in walk_geometry(node, ('rectangle',)):
+        yield tuple(rectangle)
+
+
+def locations(directory, kinds=('rectangle',)):
     for domain in ('ui', 'state_trace'):
         for source in sorted((directory / domain / 'observations').glob('smac*.json')):
             data = read_json(source)
@@ -93,11 +135,15 @@ def locations(directory):
                 continue
             source_name = source.relative_to(directory).as_posix()
             for index, observation in enumerate(data['observations']):
-                for path, label, checkpoint, space, bounds in walk_rectangles(observation.get('output')):
-                    yield {'source': source_name, 'pointer': json_pointer(('observations', index, 'output', *path)),
-                           'edition': ORIGINALS[executable], 'executable_sha256': executable,
-                           'repeat': data['repeat'], 'case': observation['id'], 'checkpoint': checkpoint,
-                           'label': label, 'space': space, 'bounds': bounds}
+                for kind, path, label, checkpoint, space, value in walk_geometry(observation.get('output'), kinds):
+                    entry = {'source': source_name, 'pointer': json_pointer(('observations', index, 'output', *path)),
+                             'edition': ORIGINALS[executable], 'executable_sha256': executable,
+                             'repeat': data['repeat'], 'case': observation['id'], 'checkpoint': checkpoint,
+                             'label': label, 'space': space, 'kind': kind,
+                             ('bounds' if kind == 'rectangle' else 'point'): value}
+                    if kind == 'point' and type(path[-1]) is int:
+                        entry['fields'] = ['x', 'y']
+                    yield entry
 
 
 def main(argv=None):
@@ -106,11 +152,14 @@ def main(argv=None):
     parser.add_argument('--case', help='exact recorded case ID')
     parser.add_argument('--space', help='exact recorded coordinate-space name')
     parser.add_argument('--match', help='case-insensitive search across labels and source paths')
+    parser.add_argument('--kind', choices=('rectangle', 'point', 'all'), default='rectangle')
     parser.add_argument('--summary', action='store_true', help='count records by coordinate space')
     args = parser.parse_args(argv)
     search = args.match.casefold() if args.match else None
     counts = Counter()
-    for entry in locations(ROOT):
+    totals = Counter()
+    kinds = ('rectangle', 'point') if args.kind == 'all' else (args.kind,)
+    for entry in locations(ROOT, kinds):
         if ((args.edition and entry['edition'] != args.edition) or (args.case and entry['case'] != args.case)
                 or (args.space and entry['space'] != args.space)):
             continue
@@ -118,10 +167,13 @@ def main(argv=None):
             continue
         if args.summary:
             counts[entry['space']] += 1
+            totals[entry['kind']] += 1
         else:
             print(json.dumps(entry, sort_keys=True))
     if args.summary:
-        print(json.dumps({'rectangles': counts.total(), 'spaces': dict(sorted(counts.items()))}, sort_keys=True))
+        summary = {f'{kind}s': totals[kind] for kind in kinds}
+        summary['spaces'] = dict(sorted(counts.items()))
+        print(json.dumps(summary, sort_keys=True))
     return 0
 
 

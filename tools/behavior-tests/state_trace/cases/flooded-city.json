@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-original-flooded-city-emergency-dome",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "seeded-scheduled-flood-into-first-city",
+          "profile": "flooded-city-pressure-dome-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "city_tile": [
+            19,
+            67
+          ],
+          "city_contour": 60,
+          "population": 6,
+          "nutrients": 16,
+          "initial_progress": 19,
+          "pressure_dome_preinstalled": false
+        },
+        "actions": [
+          {
+            "id": "held",
+            "kind": "start-and-hold"
+          },
+          {
+            "id": "prepared",
+            "kind": "stage-city-and-rise"
+          },
+          {
+            "id": "end-turn",
+            "kind": "end-turn"
+          },
+          {
+            "id": "acknowledge",
+            "kind": "acknowledge-warning"
+          },
+          {
+            "id": "open-city",
+            "kind": "base-operations-open-city"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "held",
+            "after_action": "held"
+          },
+          {
+            "id": "prepared",
+            "after_action": "prepared"
+          },
+          {
+            "id": "sea-rise-warning",
+            "after_action": "end-turn"
+          },
+          {
+            "id": "settled-map",
+            "after_action": "acknowledge"
+          },
+          {
+            "id": "city-open",
+            "after_action": "open-city"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gaian-original-flooded-city-preinstalled-dome",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "seeded-scheduled-flood-into-first-city",
+          "profile": "flooded-city-pressure-dome-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "city_tile": [
+            19,
+            67
+          ],
+          "city_contour": 60,
+          "population": 6,
+          "nutrients": 16,
+          "initial_progress": 19,
+          "pressure_dome_preinstalled": true
+        },
+        "actions": [
+          {
+            "id": "held",
+            "kind": "start-and-hold"
+          },
+          {
+            "id": "prepared",
+            "kind": "stage-city-and-rise"
+          },
+          {
+            "id": "end-turn",
+            "kind": "end-turn"
+          },
+          {
+            "id": "acknowledge",
+            "kind": "acknowledge-warning"
+          },
+          {
+            "id": "open-city",
+            "kind": "base-operations-open-city"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "held",
+            "after_action": "held"
+          },
+          {
+            "id": "prepared",
+            "after_action": "prepared"
+          },
+          {
+            "id": "sea-rise-warning",
+            "after_action": "end-turn"
+          },
+          {
+            "id": "settled-map",
+            "after_action": "acknowledge"
+          },
+          {
+            "id": "city-open",
+            "after_action": "open-city"
+          }
+        ]
+      }
+    }
+  ]
+}

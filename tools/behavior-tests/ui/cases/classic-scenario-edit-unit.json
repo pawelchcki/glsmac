@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "name": "Classic original Scenario Editor Edit Unit and Scout morale",
+  "cases": [
+    {
+      "id": "classic-edit-scout-individual-morale",
+      "algorithm": "ui.classic_scenario_edit_unit.v1",
+      "input": {
+        "executable": "terran.exe",
+        "landing_prefix": "classic-gaian-planetfall-first-base-and-tour-close",
+        "steps": [
+          {"id": "scenario-disabled", "view": "scenario", "actions": [[25, 538], [25, 466]]},
+          {"id": "editor-warning", "view": "warning", "actions": [[233, 11]], "choice": 0},
+          {"id": "enable-focused", "view": "warning", "actions": [[229, 373]], "choice": 1},
+          {"id": "scenario-enabled", "view": "scenario", "actions": [[510, 402], [25, 466]], "active": true},
+          {"id": "edit-baseline", "view": "edit", "actions": [[285, 91]], "title": "EDITING UNIT (GAIA'S LANDING)"},
+          {"id": "data-open", "view": "data", "actions": [[329, 471]]},
+          {"id": "moves-draft", "view": "data", "actions": [[434, 328], "2"], "draft": true},
+          {"id": "data-canceled", "view": "opened-map", "actions": [[662, 392]]},
+          {"id": "edit-after-data", "view": "edit", "actions": [[25, 466], [285, 91]], "title": "EDITING UNIT (0)"},
+          {"id": "owner-open", "view": "owner", "actions": [[451, 472]], "focus": "GAIANS"},
+          {"id": "hive-owner-focus", "view": "owner", "actions": [[229, 339]], "focus": "HIVE"},
+          {"id": "owner-canceled", "view": "opened-map", "actions": [[662, 467]]},
+          {"id": "edit-after-owner", "view": "edit", "actions": [[25, 466], [285, 91]], "title": "EDITING UNIT (0)"},
+          {"id": "home-open", "view": "home", "actions": [[570, 472]], "focus": "NONE"},
+          {"id": "base-home-focus", "view": "home", "actions": [[243, 320]], "focus": "GAIA'S LANDING"},
+          {"id": "home-canceled", "view": "opened-map", "actions": [[663, 351]]},
+          {"id": "edit-after-home", "view": "edit", "actions": [[25, 466], [285, 91]], "title": "EDITING UNIT (0)"},
+          {"id": "objective-draft", "view": "edit", "actions": [[164, 303]], "title": "EDITING UNIT (0)", "objective": true},
+          {"id": "objective-canceled", "view": "opened-map", "actions": [[808, 471]]},
+          {"id": "objective-reread", "view": "edit", "actions": [[25, 466], [285, 91]], "title": "EDITING UNIT (0)"},
+          {"id": "data-reread", "view": "data", "actions": [[329, 472]]},
+          {"id": "data-confirmed", "view": "opened-map", "actions": [[357, 389]]},
+          {"id": "edit-before-morale", "view": "edit", "actions": [[25, 466], [285, 91]], "title": "EDITING UNIT (0)"},
+          {"id": "morale-open", "view": "morale", "actions": [[209, 472]], "focus": "VERY GREEN"},
+          {"id": "morale-draft", "view": "morale", "actions": [[206, 370]], "focus": "HARDENED"},
+          {"id": "morale-canceled", "view": "opened-map", "actions": [[665, 472]]},
+          {"id": "edit-after-morale-cancel", "view": "edit", "actions": [[25, 466], [285, 91]], "title": "EDITING UNIT (0)"},
+          {"id": "morale-cancel-reread", "view": "morale", "actions": [[209, 472]], "focus": "VERY GREEN"},
+          {"id": "morale-redraft", "view": "morale", "actions": [[205, 370]], "focus": "HARDENED"},
+          {"id": "morale-applied", "view": "opened-map", "actions": [[345, 472]], "morale": "HARDENED"},
+          {"id": "edit-after-morale-apply", "view": "edit", "actions": [[25, 466], [285, 91]], "title": "EDITING UNIT (0)"},
+          {"id": "morale-applied-reread", "view": "morale", "actions": [[209, 472]], "focus": "HARDENED"},
+          {"id": "morale-restore-draft", "view": "morale", "actions": [[213, 306]], "focus": "VERY GREEN"},
+          {"id": "morale-restored", "view": "opened-map", "actions": [[345, 472]]},
+          {"id": "edit-after-morale-restore", "view": "edit", "actions": [[25, 466], [285, 91]], "title": "EDITING UNIT (0)"},
+          {"id": "morale-baseline-reread", "view": "morale", "actions": [[209, 472]], "focus": "VERY GREEN"},
+          {"id": "morale-reread-closed", "view": "opened-map", "actions": [[663, 472]]},
+          {"id": "editor-map-restored", "view": "closed-map", "actions": [[25, 538]]}
+        ]
+      }
+    }
+  ]
+}
