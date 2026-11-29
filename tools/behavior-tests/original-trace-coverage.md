@@ -2277,6 +2277,56 @@ odds, faction cards, promotion and gallery locations are recorded.
 [Original AAA Tracking contract](state_trace/design-workshop-aaa-tracking.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-aaa-tracking.json)
 
+The original Classic production queue turn adds 40 checkpoints. Scout
+Patrol completes on the original MY2102 turn. A stationary Scout joins
+the city. Colony Pod becomes active at 2/30 minerals and Formers moves
+from waiting row two to row one while Governor stays off. The original
+news line reports two items left. The city grid and independent Base
+Operations confirm the Pod mineral stock, and the trace locates the
+production controls, completion notice and resulting unit.
+[Original production queue turn contract](ui/classic-queue-turn.md) ·
+[Original observations](ui/observations/smac-gog-classic-queue-turn.json)
+
+The original Whole Unit Blinks trace adds nine checkpoints at the
+selected Scout on (19, 67). With the stock setting, the alternate map
+frame changes 379 pixels and keeps the white highlight. Enabling the
+setting changes a 950-pixel region in the alternate frame and the
+highlight disappears. Restoring the setting reproduces the stock
+frames. The trace measures the original checkbox and both changes'
+viewport bounds while preserving the camera and all actors.
+[Original selected Scout animation contract](ui/whole-scout-blink.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-whole-scout-blink.json)
+
+The original SFX gain comparison adds 36 checkpoints. With Music and
+Voice off, four branches repeat the same Scout move. Lowering SFX from
+95 to 23 leaves the measured effect at 20–29 percent of the stock peak.
+The low value persists on reopening after OK and Cancel. At volume zero
+the monitor is silent while the SFX switch remains on. The trace records
+the corresponding thumb locations, unchanged other sliders, and native
+movement.
+[Original SFX gain contract](ui/sfx-gain.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-sfx-gain.json)
+
+The original Call Off Vendetta pair adds 20 checkpoints. With the
+declared plain relationship word, Yang pledges Truce and the original
+acknowledgment clears both Vendetta bits. The settled native words carry
+the separately observed Treaty bit. With the extra 0x40 fixture bit,
+Yang cites a contract and both Vendetta words persist. The trace records
+all seven factions, stationary actors, the target picker, and the full
+reply controls above the hidden retained picker.
+[Original Call Off Vendetta contract](state_trace/ai-hive-call-off-vendetta-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-call-off-vendetta.json)
+
+The original Scout battle audio pair adds 31 checkpoints. With only
+SFX enabled, the first attack cancellation and incoming call window
+produces a virtual PCM signal. Closing the call is silent. Approving
+the second attack produces signal during combat and promotion. The
+same windows stay silent with SFX off. The defender is still recorded
+with damage 10 at promotion and disappears at the original battle
+milestone. The trace locates both dialogs and the actors' native tiles.
+[Original Scout battle audio contract](ui/scout-combat-audio.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-scout-combat-audio.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
