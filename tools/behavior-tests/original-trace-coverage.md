@@ -2765,6 +2765,18 @@ warning. Acknowledging it leaves the same recorded city and diplomacy.
 [Original Ascent partial payment contract](ui/transcendence-partial-payment.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-transcendence-partial-payment.json)
 
+The original Classic New Sargasso placement and removal add 24 checkpoints
+beyond the eight known stock launch steps. Two fresh original runs tracked
+both 14-choice pickers and all 1,152 terrain tiles. Placement at native
+(12,8) names 81 deep-ocean cells that become shelf, with 66 gaining fungus.
+Cancel preserves the landmark. Confirmed removal clears all original
+landmark flags, the map label and the added fungus and retains the altered
+shelf contours. The trace records the label before the targeted HUD refresh,
+the nearby depth readbacks, and unchanged state for the six bases and nine
+units across all seven player slots.
+[Classic natural landmark contract](ui/classic-natural-landmark.md) ·
+[Original observations](ui/observations/smac-gog-classic-natural-landmark.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
