@@ -3035,6 +3035,16 @@ cities, nine units and seven player slots match the saved state.
 [Classic 800×600 city contract](ui/classic-city-viewport.md) ·
 [Original observations](ui/observations/smac-gog-classic-city-viewport.json)
 
+The original Alien Crossfire multiplayer setup at 800×600 adds ten
+matching checkpoints and 119 viewport rectangles. The title and Hotseat
+glyphs translate 224 pixels left and 168 up from the 1024×768 recording
+with the same dimensions and labels. The original Multiplayer Setup
+and Host or Join windows narrow, and Host or Join wraps its question
+before One? The original Join highlight, Cancel, Hotseat and Escape
+return the declared focus to Multiplayer.
+[Alien Crossfire 800×600 menu contract](ui/crossfire-menu-viewport.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-menu-viewport.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
