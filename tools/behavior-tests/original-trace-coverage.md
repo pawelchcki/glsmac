@@ -2367,6 +2367,16 @@ are observed independently throughout navigation.
 [Original Datalinks widget contract](ui/datalinks-widget-tree.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-datalinks-widget-tree.json)
 
+The original Classic queue prerequisite trace adds 52 checkpoints.
+Revoking Biogenetics removes Recycling Tanks from the original picker
+while its waiting row stays visible. The ordinary Scout completion
+then reports one item left and activates Formers at 2/20 minerals. All
+eight waiting rows are empty. The earlier eligible route independently
+promotes Recycling Tanks in the same fixture. The trace measures the
+technology editor, available cards, queue order, news and city controls.
+[Original queue prerequisite contract](ui/classic-queue-tech-invalidation.md) ·
+[Original observations](ui/observations/smac-gog-classic-queue-tech-invalidation.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
