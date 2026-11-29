@@ -1,0 +1,249 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-incoming-hive-tech-for-truce-pledge",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "verified-incoming-first-contact-with-declared-bilateral-vendetta",
+          "profile": "first-contact-tech-for-truce-v1",
+          "reference_case": "gaian-first-hive-call-accepts-technology-exchange",
+          "reply": "pledge",
+          "directed_words": [
+            {
+              "from": 1,
+              "to": 2,
+              "prior_status": 0,
+              "initial_status": 16
+            },
+            {
+              "from": 2,
+              "to": 1,
+              "prior_status": 0,
+              "initial_status": 16
+            }
+          ]
+        },
+        "actions": [
+          {
+            "id": "declared-vendetta",
+            "kind": "replay-verified-incoming-call-and-declare-bilateral-vendetta"
+          },
+          {
+            "id": "opened-hostile-channel",
+            "kind": "open-original-incoming-channel"
+          },
+          {
+            "id": "initial-barter",
+            "kind": "acknowledge-original-greeting"
+          },
+          {
+            "id": "ai-tech-demand",
+            "kind": "decline-original-technology-barter"
+          },
+          {
+            "id": "transmit-highlighted",
+            "kind": "highlight-original-transmission"
+          },
+          {
+            "id": "blood-truce-offer",
+            "kind": "transmit-centauri-ecology"
+          },
+          {
+            "id": "accepted-blood-truce",
+            "kind": "accept-original-blood-truce"
+          },
+          {
+            "id": "subsequent-treaty-offer",
+            "kind": "acknowledge-original-truce-notice"
+          },
+          {
+            "id": "decline-subsequent-treaty",
+            "kind": "highlight-original-treaty-refusal"
+          },
+          {
+            "id": "further-business",
+            "kind": "decline-original-follow-up-treaty"
+          },
+          {
+            "id": "returned-to-map",
+            "kind": "end-original-conversation"
+          },
+          {
+            "id": "commlink-open",
+            "kind": "open-original-commlink-status"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "declared-vendetta",
+            "after_action": "declared-vendetta"
+          },
+          {
+            "id": "opened-hostile-channel",
+            "after_action": "opened-hostile-channel"
+          },
+          {
+            "id": "initial-barter",
+            "after_action": "initial-barter"
+          },
+          {
+            "id": "ai-tech-demand",
+            "after_action": "ai-tech-demand"
+          },
+          {
+            "id": "transmit-highlighted",
+            "after_action": "transmit-highlighted"
+          },
+          {
+            "id": "blood-truce-offer",
+            "after_action": "blood-truce-offer"
+          },
+          {
+            "id": "accepted-blood-truce",
+            "after_action": "accepted-blood-truce"
+          },
+          {
+            "id": "subsequent-treaty-offer",
+            "after_action": "subsequent-treaty-offer"
+          },
+          {
+            "id": "decline-subsequent-treaty",
+            "after_action": "decline-subsequent-treaty"
+          },
+          {
+            "id": "further-business",
+            "after_action": "further-business"
+          },
+          {
+            "id": "returned-to-map",
+            "after_action": "returned-to-map"
+          },
+          {
+            "id": "commlink-open",
+            "after_action": "commlink-open"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gaian-incoming-hive-tech-for-truce-reject",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "verified-incoming-first-contact-with-declared-bilateral-vendetta",
+          "profile": "first-contact-tech-for-truce-v1",
+          "reference_case": "gaian-first-hive-call-accepts-technology-exchange",
+          "reply": "reject",
+          "directed_words": [
+            {
+              "from": 1,
+              "to": 2,
+              "prior_status": 0,
+              "initial_status": 16
+            },
+            {
+              "from": 2,
+              "to": 1,
+              "prior_status": 0,
+              "initial_status": 16
+            }
+          ]
+        },
+        "actions": [
+          {
+            "id": "declared-vendetta",
+            "kind": "replay-verified-incoming-call-and-declare-bilateral-vendetta"
+          },
+          {
+            "id": "opened-hostile-channel",
+            "kind": "open-original-incoming-channel"
+          },
+          {
+            "id": "initial-barter",
+            "kind": "acknowledge-original-greeting"
+          },
+          {
+            "id": "ai-tech-demand",
+            "kind": "decline-original-technology-barter"
+          },
+          {
+            "id": "free-truce-offer",
+            "kind": "reject-original-technology-demand"
+          },
+          {
+            "id": "accepted-blood-truce",
+            "kind": "accept-original-blood-truce"
+          },
+          {
+            "id": "subsequent-treaty-offer",
+            "kind": "acknowledge-original-truce-notice"
+          },
+          {
+            "id": "decline-subsequent-treaty",
+            "kind": "highlight-original-treaty-refusal"
+          },
+          {
+            "id": "further-business",
+            "kind": "decline-original-follow-up-treaty"
+          },
+          {
+            "id": "returned-to-map",
+            "kind": "end-original-conversation"
+          },
+          {
+            "id": "commlink-open",
+            "kind": "open-original-commlink-status"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "declared-vendetta",
+            "after_action": "declared-vendetta"
+          },
+          {
+            "id": "opened-hostile-channel",
+            "after_action": "opened-hostile-channel"
+          },
+          {
+            "id": "initial-barter",
+            "after_action": "initial-barter"
+          },
+          {
+            "id": "ai-tech-demand",
+            "after_action": "ai-tech-demand"
+          },
+          {
+            "id": "free-truce-offer",
+            "after_action": "free-truce-offer"
+          },
+          {
+            "id": "accepted-blood-truce",
+            "after_action": "accepted-blood-truce"
+          },
+          {
+            "id": "subsequent-treaty-offer",
+            "after_action": "subsequent-treaty-offer"
+          },
+          {
+            "id": "decline-subsequent-treaty",
+            "after_action": "decline-subsequent-treaty"
+          },
+          {
+            "id": "further-business",
+            "after_action": "further-business"
+          },
+          {
+            "id": "returned-to-map",
+            "after_action": "returned-to-map"
+          },
+          {
+            "id": "commlink-open",
+            "after_action": "commlink-open"
+          }
+        ]
+      }
+    }
+  ]
+}

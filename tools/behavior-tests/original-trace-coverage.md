@@ -2387,6 +2387,17 @@ battle, and promotion locations are recorded.
 [Original Air Superiority contract](state_trace/design-workshop-air-superiority.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-air-superiority.json)
 
+The original incoming technology demand adds 23 checkpoints. After the
+declared reciprocal Vendetta, Yang offers peace for Centauri Ecology.
+Transmitting the technology gives it to the Hive while Vendetta remains.
+Blood Truce takes effect through a separate original reply. Declining
+the demand leads to a free Blood Truce offer and leaves the technology
+with Gaia. Both routes close with original Commlink Truce after the
+subsequent Treaty is declined. The choices, native relationship words,
+technology ownership and all seven actors are recorded.
+[Original technology-for-truce contract](state_trace/first-contact-tech-for-truce.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-first-contact-tech-for-truce.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

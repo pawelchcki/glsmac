@@ -156,7 +156,8 @@ jobs:
           test_ai_hive_call_off_vendetta_reference test_scout_combat_audio_reference
           test_workshop_comm_jammer test_first_contact_treaty_reply_reference
           test_classic_queued_facility test_datalinks_widget_tree
-          test_classic_queue_tech_invalidation test_workshop_air_superiority -v
+          test_classic_queue_tech_invalidation test_workshop_air_superiority
+          test_first_contact_tech_for_truce_reference -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v
