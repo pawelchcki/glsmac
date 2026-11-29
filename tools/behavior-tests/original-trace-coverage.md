@@ -2307,6 +2307,16 @@ movement.
 [Original SFX gain contract](ui/sfx-gain.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-sfx-gain.json)
 
+The original Call Off Vendetta pair adds 20 checkpoints. With the
+declared plain relationship word, Yang pledges Truce and the original
+acknowledgment clears both Vendetta bits. The settled native words carry
+the separately observed Treaty bit. With the extra 0x40 fixture bit,
+Yang cites a contract and both Vendetta words persist. The trace records
+all seven factions, stationary actors, the target picker, and the full
+reply controls above the hidden retained picker.
+[Original Call Off Vendetta contract](state_trace/ai-hive-call-off-vendetta-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-call-off-vendetta.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
