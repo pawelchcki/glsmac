@@ -2595,6 +2595,61 @@ selected. All seven menu labels have measured bounds and focus.
 [Original title credits contract](ui/title-credits.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-title-credits.json)
 
+The original Blink Displacer pair adds 24 checkpoints across authoring
+and combat. The original preview keeps the attacker at 1.87 strength,
+changes the defender from 1.75 to 0.87, and changes the odds from
+15:14 to 15:7 while the base retains Perimeter Defense. Cancel restores
+the preview’s movement charge. The capture measures the painted
+modifiers and retains one unexplained post-contact tile flag difference.
+[Original Blink Displacer contract](state_trace/design-workshop-blink-displacer.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-blink-displacer.json)
+
+The original Council cooldown adds four checkpoints after the frozen
+seven-point Global Trade vote. In MY2101 the original agenda reopens.
+Selecting the same motion opens the notice announcing 20 years for
+ordinary votes and 10 for Governor. Original OK restores Commlink and
+Detail Map focus with the earlier tally and native actors unchanged.
+[Original Council cooldown contract](ui/planetary-council-cooldown.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-planetary-council-cooldown.json)
+
+The original Score Datalinks trace adds five checkpoints. Datalinks
+opens Advanced Concepts → Scoring at score 873 and raises the
+native dialog count from one to two. The view has 16 painted
+category controls, 15 library entries and 11 visible article lines.
+Back and Exit each restore the same score report and native world.
+The trace preserves the distinct viewport and registry locations.
+[Original Score Datalinks contract](ui/score-datalinks.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-score-datalinks.json)
+
+The original Repeal U.N. Charter ballot adds eight checkpoints.
+The original counts four Yea factions against three Nay factions
+when their native vote weights total four each. After acknowledging
+passage, reopening the same-year agenda offers Reinstate at the
+same row. The trace preserves the visible and native outcome across
+all seven factions and locates the agenda, seat and result controls.
+[Original Charter vote contract](ui/planetary-charter-vote.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-planetary-charter-vote.json)
+
+The original Classic Conquer Victory adds 33 checkpoints after
+the accepted first-capture prefix. A separate attack and entry take
+Virgin Soil and remove the remaining Gaian actors. The original
+Review Objectives count rises from two to three. The next normal
+turn opens the original Victory notice in MY2170. The case uses
+the original Audio/Visual preference controls and locates both
+captures, the city readbacks, objective controls and result.
+[Original Classic Conquer Victory contract](ui/classic-conquer-eradication.md) ·
+[Original observations](ui/observations/smac-gog-classic-conquer-eradication.json)
+
+The original Cloaking Device pair adds 21 checkpoints across
+Workshop and map actions. The stock Scout stays at (21, 67) and
+spends no movement when it encounters Zone of Control. The same
+input moves the Cloaked Scout to (23, 67), spends three movement
+units and opens first contact. The Hive Scout stays at (22, 68).
+The trace locates the original help panel, Close and contact
+controls and the native actors and visibility masks.
+[Original Cloaking Device contract](state_trace/design-workshop-cloaking-device.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-cloaking-device.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
