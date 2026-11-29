@@ -2054,6 +2054,24 @@ The original choices, focus, replies and Commlink have measured geometry.
 [Original Pact counteroffer contract](state_trace/ai-hive-pact-counteroffer-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-pact-counteroffer.json)
 
+The classic Advanced Governor Settings case adds 27 original
+checkpoints and measures all 19 settings rows. Cancel preserves Formers
+and keeps the multiple-priorities option clear. Confirming the same draft
+persists the option and changes the original project to Colony Pod. Explore
+and Discover can stay active together across city reopen. Removing the last
+priority turns Governor off and keeps the Pod and stored setting.
+[Original Advanced Governor contract](ui/classic-advanced-governor.md) ·
+[Original observations](ui/observations/smac-gog-classic-advanced-governor.json)
+
+The Deep Radar pair adds sixteen original checkpoints. The original
+Workshop authors the Scout Infantry with Deep Radar, and both actors
+move from (19, 67) to (20, 68). The plain branch stays at 21 known tiles.
+Radar reaches 28 and each additional native tile changes from black fog
+to arid terrain at its measured viewport position. The camera and the
+other six factions' discovered tiles stay fixed.
+[Original Deep Radar contract](state_trace/design-workshop-deep-radar.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-deep-radar.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
