@@ -3226,6 +3226,17 @@ same native draft after Escape, and Done returns to the map.
 [Alien Crossfire compact Workshop components](ui/crossfire-workshop-components.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-workshop-components.json)
 
+The original 800×600 queue editing route adds eighteen checkpoints,
+669 viewport rectangles and sixty native logical rectangles. Insert
+and Delete immediately change the waiting list. Cancel restores the
+previous list, while OK retains the edit. The first Insert clears the
+native Governor active bit. Cancel keeps that bit clear while the city
+button still paints selected. The later OK refreshes the style, and the
+map shows Formers without the Governor prefix. The active project, nine
+minerals and the other six cities retain their recorded state.
+[Alien Crossfire compact queue editing](ui/crossfire-city-queue.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-city-queue.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
