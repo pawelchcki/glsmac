@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "name": "Classic original city Governor automation and direct production choices",
+  "cases": [
+    {
+      "id": "classic-gaian-city-governor-objectives",
+      "algorithm": "ui.classic_city_governor.v1",
+      "input": {
+        "executable": "terran.exe",
+        "city_prefix": "classic-first-city-tour-and-production-cancel",
+        "steps": [
+          {"id": "city-tour", "view": "city-tour", "actions": ["Enter"]},
+          {"id": "default-city", "view": "city", "actions": [[472, 735]], "active": true, "project": "FORMERS"},
+          {"id": "default-governor-off", "view": "city", "actions": [[512, 82]], "active": false, "project": "FORMERS"},
+          {"id": "off-formers-map", "view": "map", "actions": [[650, 523]]},
+          {"id": "off-formers-reopened", "view": "city", "actions": ["Enter"], "active": false, "project": "FORMERS"},
+          {"id": "explore", "view": "city", "actions": [[235, 82]], "active": true, "focus": "EXPLORE", "project": "COLONY POD"},
+          {"id": "discover", "view": "city", "actions": [[349, 82]], "active": true, "focus": "DISCOVER", "project": "COLONY POD"},
+          {"id": "build", "view": "city", "actions": [[673, 82]], "active": true, "focus": "BUILD", "project": "FORMERS"},
+          {"id": "conquer", "view": "city", "actions": [[789, 82]], "active": true, "focus": "CONQUER", "project": "SCOUT PATROL"},
+          {"id": "conquer-map", "view": "map", "actions": [[650, 523]]},
+          {"id": "conquer-city-reopened", "view": "city", "actions": ["Enter"], "active": true, "focus": "CONQUER", "project": "SCOUT PATROL"},
+          {"id": "conquer-clicked-again", "view": "city", "actions": [[789, 82]], "active": true, "focus": "CONQUER", "project": "SCOUT PATROL"},
+          {"id": "conquer-governor-off", "view": "city", "actions": [[512, 82]], "active": false, "project": "SCOUT PATROL"},
+          {"id": "off-scout-map", "view": "map", "actions": [[650, 523]]},
+          {"id": "off-scout-report", "view": "report", "actions": [[60, 540], [25, 376], [280, 570]]},
+          {"id": "governor-route-closed", "view": "map", "actions": [[635, 521]]}
+        ]
+      }
+    }
+  ]
+}

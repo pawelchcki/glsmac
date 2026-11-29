@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-original-hive-capital-scout-reinforcement",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "bilateral_flags": 24,
+          "profile": "ai-hive-reinforcement-v1",
+          "prior_case": "gaian-original-university-applied-physics-completion",
+          "capital": [
+            1,
+            3
+          ],
+          "native_turn": 4,
+          "prototype_id": 2
+        },
+        "actions": [
+          {
+            "id": "resolved-2104",
+            "kind": "replay-original-guarded-capital-opening"
+          },
+          {
+            "id": "resolved-2105",
+            "kind": "hold-and-original-end-turn"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "resolved-2104",
+            "after_action": "resolved-2104"
+          },
+          {
+            "id": "resolved-2105",
+            "after_action": "resolved-2105"
+          }
+        ]
+      }
+    }
+  ]
+}

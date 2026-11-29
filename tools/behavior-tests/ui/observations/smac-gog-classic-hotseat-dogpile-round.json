@@ -1,0 +1,2532 @@
+{
+  "captured_at": "2026-11-28T23:58:14.811371+00:00",
+  "observations": [
+    {
+      "case_sha256": "b85aa095fd8e770a067dcc68afff49fa8f5a4efde2c4f80eebda4b8c634a9eae",
+      "id": "classic-hotseat-dogpile-first-local-round",
+      "output": {
+        "prefix": "classic-hotseat-dogpile-scenario-hive-start",
+        "prefix_checkpoints": 21,
+        "scenario_sha256": "06cc06f60f3e411cf8df91d15e8c6bb2eda5b316f79382f721a6c2b77734df44",
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "id": "hive-objectives",
+            "locations": {
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    852,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      832,
+                      743,
+                      852,
+                      752
+                    ],
+                    "label": "449"
+                  },
+                  "label": "ENERGY: 449"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2251"
+                }
+              },
+              "controlled_bases": 11,
+              "counter": {
+                "bounds": [
+                  339,
+                  373,
+                  684,
+                  388
+                ],
+                "label": "OBJECTIVE BASES CURRENTLY UNDER YOUR CONTROL: 11"
+              },
+              "deadline": 2300,
+              "objective": {
+                "bounds": [
+                  261,
+                  313,
+                  769,
+                  328
+                ],
+                "label": "OBJECTIVES: CONTROL AS MANY OBJECTIVE BASES AS POSSIBLE BY M.Y. 2300"
+              },
+              "ok": {
+                "bounds": [
+                  181,
+                  422,
+                  841,
+                  442
+                ],
+                "glyph": {
+                  "bounds": [
+                    501,
+                    426,
+                    520,
+                    438
+                  ],
+                  "label": "OK"
+                }
+              },
+              "panel_bounds": [
+                175,
+                287,
+                849,
+                416
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "bounds": [
+                  435,
+                  266,
+                  587,
+                  276
+                ],
+                "label": "DOGPILE ON THE HIVE"
+              }
+            }
+          },
+          {
+            "id": "hive-objectives-closed",
+            "locations": {
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    852,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      832,
+                      743,
+                      852,
+                      752
+                    ],
+                    "label": "449"
+                  },
+                  "label": "ENERGY: 449"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2251"
+                }
+              },
+              "hud": {
+                "controls": {
+                  "commlink": {
+                    "bounds": [
+                      908,
+                      533,
+                      1014,
+                      547
+                    ],
+                    "label": {
+                      "bounds": [
+                        923,
+                        535,
+                        1000,
+                        545
+                      ],
+                      "label": "COMMLINK"
+                    }
+                  },
+                  "globe": {
+                    "bounds": [
+                      904,
+                      725,
+                      958,
+                      757
+                    ]
+                  },
+                  "information": {
+                    "bounds": [
+                      734,
+                      654,
+                      754,
+                      674
+                    ],
+                    "label": {
+                      "bounds": [
+                        743,
+                        659,
+                        745,
+                        669
+                      ],
+                      "label": "I"
+                    }
+                  },
+                  "map-display": {
+                    "bounds": [
+                      960,
+                      726,
+                      1014,
+                      757
+                    ]
+                  },
+                  "menu": {
+                    "bounds": [
+                      11,
+                      531,
+                      117,
+                      545
+                    ],
+                    "label": {
+                      "bounds": [
+                        44,
+                        533,
+                        84,
+                        543
+                      ],
+                      "label": "MENU"
+                    }
+                  },
+                  "messages": {
+                    "bounds": [
+                      734,
+                      586,
+                      754,
+                      606
+                    ],
+                    "label": {
+                      "bounds": [
+                        739,
+                        591,
+                        750,
+                        601
+                      ],
+                      "label": "M"
+                    }
+                  },
+                  "turn-complete": {
+                    "bounds": [
+                      783,
+                      572,
+                      1016,
+                      595
+                    ],
+                    "label": {
+                      "bounds": [
+                        839,
+                        579,
+                        957,
+                        589
+                      ],
+                      "label": "TURN COMPLETE"
+                    }
+                  }
+                },
+                "panes": {
+                  "campaign": [
+                    785,
+                    725,
+                    901,
+                    757
+                  ],
+                  "central": [
+                    266,
+                    581,
+                    759,
+                    679
+                  ],
+                  "occupants": [
+                    139,
+                    703,
+                    764,
+                    759
+                  ],
+                  "tile": [
+                    140,
+                    571,
+                    241,
+                    700
+                  ],
+                  "unit": [
+                    8,
+                    571,
+                    136,
+                    759
+                  ]
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "tile": {
+                "bounds": [
+                  189,
+                  681,
+                  232,
+                  692
+                ],
+                "label": "(20,42)"
+              },
+              "unit_home": {
+                "bounds": [
+                  15,
+                  684,
+                  106,
+                  695
+                ],
+                "label": "DISCIPLINE TUBES"
+              },
+              "unit_moves": {
+                "bounds": [
+                  15,
+                  698,
+                  61,
+                  707
+                ],
+                "label": "MOVES: 2"
+              },
+              "unit_name": {
+                "bounds": [
+                  38,
+                  642,
+                  105,
+                  651
+                ],
+                "label": "PROBE TEAM"
+              },
+              "unit_orders": {
+                "bounds": [
+                  15,
+                  712,
+                  70,
+                  721
+                ],
+                "label": "NO ORDERS"
+              },
+              "view": "first-hive-map",
+              "visible_base_labels": [
+                {
+                  "bounds": [
+                    242,
+                    13,
+                    334,
+                    22
+                  ],
+                  "label": "THE HAND OF GOD"
+                },
+                {
+                  "bounds": [
+                    739,
+                    60,
+                    796,
+                    69
+                  ],
+                  "label": "PLEX ANTHILL"
+                },
+                {
+                  "bounds": [
+                    246,
+                    162,
+                    334,
+                    173
+                  ],
+                  "label": "DEEP PASSAGES"
+                },
+                {
+                  "bounds": [
+                    478,
+                    186,
+                    577,
+                    197
+                  ],
+                  "label": "WORKING MAN HOLD"
+                },
+                {
+                  "bounds": [
+                    696,
+                    229,
+                    743,
+                    238
+                  ],
+                  "label": "THE HIVE"
+                },
+                {
+                  "bounds": [
+                    205,
+                    324,
+                    273,
+                    335
+                  ],
+                  "label": "FACTORY MAZE"
+                },
+                {
+                  "bounds": [
+                    484,
+                    330,
+                    575,
+                    341
+                  ],
+                  "label": "DISCIPLINE TUBES"
+                },
+                {
+                  "bounds": [
+                    683,
+                    427,
+                    760,
+                    436
+                  ],
+                  "label": "WORKER'S NEST"
+                },
+                {
+                  "bounds": [
+                    313,
+                    523,
+                    370,
+                    538
+                  ],
+                  "label": "IRONHOLM"
+                }
+              ]
+            }
+          },
+          {
+            "id": "hive-warning-default",
+            "locations": {
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    852,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      832,
+                      743,
+                      852,
+                      752
+                    ],
+                    "label": "449"
+                  },
+                  "label": "ENERGY: 449"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2251"
+                }
+              },
+              "choices": [
+                {
+                  "bounds": [
+                    272,
+                    340,
+                    749,
+                    360
+                  ],
+                  "glyph_bounds": [
+                    276,
+                    344,
+                    325,
+                    356
+                  ],
+                  "label": "CANCEL.",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    272,
+                    362,
+                    749,
+                    382
+                  ],
+                  "glyph_bounds": [
+                    275,
+                    366,
+                    397,
+                    380
+                  ],
+                  "label": "YES, END THE TURN.",
+                  "selected": false
+                }
+              ],
+              "message_frame": [
+                266,
+                287,
+                757,
+                386
+              ],
+              "ok": {
+                "bounds": [
+                  272,
+                  392,
+                  749,
+                  412
+                ],
+                "glyph": {
+                  "bounds": [
+                    491,
+                    396,
+                    531,
+                    413
+                  ],
+                  "label": "OK"
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "text_bounds": [
+                [
+                  273,
+                  293,
+                  748,
+                  308
+                ],
+                [
+                  273,
+                  313,
+                  393,
+                  325
+                ]
+              ],
+              "title": {
+                "bounds": [
+                  428,
+                  266,
+                  592,
+                  276
+                ],
+                "label": "OPERATIONS DIRECTOR"
+              }
+            }
+          },
+          {
+            "id": "hive-turn-canceled",
+            "locations": {
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    852,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      832,
+                      743,
+                      852,
+                      752
+                    ],
+                    "label": "449"
+                  },
+                  "label": "ENERGY: 449"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2251"
+                }
+              },
+              "hud": {
+                "controls": {
+                  "commlink": {
+                    "bounds": [
+                      908,
+                      533,
+                      1014,
+                      547
+                    ],
+                    "label": {
+                      "bounds": [
+                        923,
+                        535,
+                        1000,
+                        545
+                      ],
+                      "label": "COMMLINK"
+                    }
+                  },
+                  "globe": {
+                    "bounds": [
+                      904,
+                      725,
+                      958,
+                      757
+                    ]
+                  },
+                  "information": {
+                    "bounds": [
+                      734,
+                      654,
+                      754,
+                      674
+                    ],
+                    "label": {
+                      "bounds": [
+                        743,
+                        659,
+                        745,
+                        669
+                      ],
+                      "label": "I"
+                    }
+                  },
+                  "map-display": {
+                    "bounds": [
+                      960,
+                      726,
+                      1014,
+                      757
+                    ]
+                  },
+                  "menu": {
+                    "bounds": [
+                      11,
+                      531,
+                      117,
+                      545
+                    ],
+                    "label": {
+                      "bounds": [
+                        44,
+                        533,
+                        84,
+                        543
+                      ],
+                      "label": "MENU"
+                    }
+                  },
+                  "messages": {
+                    "bounds": [
+                      734,
+                      586,
+                      754,
+                      606
+                    ],
+                    "label": {
+                      "bounds": [
+                        739,
+                        591,
+                        750,
+                        601
+                      ],
+                      "label": "M"
+                    }
+                  },
+                  "turn-complete": {
+                    "bounds": [
+                      783,
+                      572,
+                      1016,
+                      595
+                    ],
+                    "label": {
+                      "bounds": [
+                        839,
+                        579,
+                        957,
+                        589
+                      ],
+                      "label": "TURN COMPLETE"
+                    }
+                  }
+                },
+                "panes": {
+                  "campaign": [
+                    785,
+                    725,
+                    901,
+                    757
+                  ],
+                  "central": [
+                    266,
+                    581,
+                    759,
+                    679
+                  ],
+                  "occupants": [
+                    139,
+                    703,
+                    764,
+                    759
+                  ],
+                  "tile": [
+                    140,
+                    571,
+                    241,
+                    700
+                  ],
+                  "unit": [
+                    8,
+                    571,
+                    136,
+                    759
+                  ]
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "tile": {
+                "bounds": [
+                  189,
+                  681,
+                  232,
+                  692
+                ],
+                "label": "(20,42)"
+              },
+              "unit_home": {
+                "bounds": [
+                  15,
+                  684,
+                  106,
+                  695
+                ],
+                "label": "DISCIPLINE TUBES"
+              },
+              "unit_moves": {
+                "bounds": [
+                  15,
+                  698,
+                  61,
+                  707
+                ],
+                "label": "MOVES: 2"
+              },
+              "unit_name": {
+                "bounds": [
+                  38,
+                  642,
+                  105,
+                  651
+                ],
+                "label": "PROBE TEAM"
+              },
+              "unit_orders": {
+                "bounds": [
+                  15,
+                  712,
+                  70,
+                  721
+                ],
+                "label": "NO ORDERS"
+              },
+              "view": "first-hive-map",
+              "visible_base_labels": [
+                {
+                  "bounds": [
+                    242,
+                    13,
+                    334,
+                    22
+                  ],
+                  "label": "THE HAND OF GOD"
+                },
+                {
+                  "bounds": [
+                    739,
+                    60,
+                    796,
+                    69
+                  ],
+                  "label": "PLEX ANTHILL"
+                },
+                {
+                  "bounds": [
+                    246,
+                    162,
+                    334,
+                    173
+                  ],
+                  "label": "DEEP PASSAGES"
+                },
+                {
+                  "bounds": [
+                    478,
+                    186,
+                    577,
+                    197
+                  ],
+                  "label": "WORKING MAN HOLD"
+                },
+                {
+                  "bounds": [
+                    696,
+                    229,
+                    743,
+                    238
+                  ],
+                  "label": "THE HIVE"
+                },
+                {
+                  "bounds": [
+                    205,
+                    324,
+                    273,
+                    335
+                  ],
+                  "label": "FACTORY MAZE"
+                },
+                {
+                  "bounds": [
+                    484,
+                    330,
+                    575,
+                    341
+                  ],
+                  "label": "DISCIPLINE TUBES"
+                },
+                {
+                  "bounds": [
+                    683,
+                    427,
+                    760,
+                    436
+                  ],
+                  "label": "WORKER'S NEST"
+                },
+                {
+                  "bounds": [
+                    313,
+                    523,
+                    370,
+                    538
+                  ],
+                  "label": "IRONHOLM"
+                }
+              ]
+            }
+          },
+          {
+            "id": "hive-warning-reopened",
+            "locations": {
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    852,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      832,
+                      743,
+                      852,
+                      752
+                    ],
+                    "label": "449"
+                  },
+                  "label": "ENERGY: 449"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2251"
+                }
+              },
+              "choices": [
+                {
+                  "bounds": [
+                    272,
+                    340,
+                    749,
+                    360
+                  ],
+                  "glyph_bounds": [
+                    276,
+                    344,
+                    325,
+                    356
+                  ],
+                  "label": "CANCEL.",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    272,
+                    362,
+                    749,
+                    382
+                  ],
+                  "glyph_bounds": [
+                    275,
+                    366,
+                    397,
+                    380
+                  ],
+                  "label": "YES, END THE TURN.",
+                  "selected": false
+                }
+              ],
+              "message_frame": [
+                266,
+                287,
+                757,
+                386
+              ],
+              "ok": {
+                "bounds": [
+                  272,
+                  392,
+                  749,
+                  412
+                ],
+                "glyph": {
+                  "bounds": [
+                    491,
+                    396,
+                    531,
+                    413
+                  ],
+                  "label": "OK"
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "text_bounds": [
+                [
+                  273,
+                  293,
+                  748,
+                  308
+                ],
+                [
+                  273,
+                  313,
+                  393,
+                  325
+                ]
+              ],
+              "title": {
+                "bounds": [
+                  428,
+                  266,
+                  592,
+                  276
+                ],
+                "label": "OPERATIONS DIRECTOR"
+              }
+            }
+          },
+          {
+            "id": "hive-warning-yes",
+            "locations": {
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    852,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      832,
+                      743,
+                      852,
+                      752
+                    ],
+                    "label": "449"
+                  },
+                  "label": "ENERGY: 449"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2251"
+                }
+              },
+              "choices": [
+                {
+                  "bounds": [
+                    272,
+                    340,
+                    749,
+                    360
+                  ],
+                  "glyph_bounds": [
+                    276,
+                    344,
+                    325,
+                    356
+                  ],
+                  "label": "CANCEL.",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    272,
+                    362,
+                    749,
+                    382
+                  ],
+                  "glyph_bounds": [
+                    275,
+                    366,
+                    397,
+                    380
+                  ],
+                  "label": "YES, END THE TURN.",
+                  "selected": true
+                }
+              ],
+              "message_frame": [
+                266,
+                287,
+                757,
+                386
+              ],
+              "ok": {
+                "bounds": [
+                  272,
+                  392,
+                  749,
+                  412
+                ],
+                "glyph": {
+                  "bounds": [
+                    491,
+                    396,
+                    531,
+                    413
+                  ],
+                  "label": "OK"
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "text_bounds": [
+                [
+                  273,
+                  293,
+                  748,
+                  308
+                ],
+                [
+                  273,
+                  313,
+                  393,
+                  325
+                ]
+              ],
+              "title": {
+                "bounds": [
+                  428,
+                  266,
+                  592,
+                  276
+                ],
+                "label": "OPERATIONS DIRECTOR"
+              }
+            }
+          },
+          {
+            "id": "spartan-covered",
+            "locations": {
+              "buttons": [
+                {
+                  "bounds": [
+                    181,
+                    474,
+                    508,
+                    494
+                  ],
+                  "glyph_bounds": [
+                    288,
+                    478,
+                    398,
+                    490
+                  ],
+                  "label": "SAVE AND EXIT"
+                },
+                {
+                  "bounds": [
+                    514,
+                    474,
+                    841,
+                    494
+                  ],
+                  "glyph_bounds": [
+                    668,
+                    478,
+                    687,
+                    490
+                  ],
+                  "label": "OK"
+                }
+              ],
+              "campaign_values_hidden": true,
+              "covered_regions": [
+                [
+                  0,
+                  0,
+                  1024,
+                  253
+                ],
+                [
+                  0,
+                  254,
+                  146,
+                  508
+                ],
+                [
+                  877,
+                  254,
+                  1024,
+                  508
+                ]
+              ],
+              "frame": [
+                175,
+                259,
+                849,
+                468
+              ],
+              "heading": {
+                "bounds": [
+                  439,
+                  313,
+                  580,
+                  325
+                ],
+                "label": "NEXT PLAYER TURN"
+              },
+              "hud": {
+                "controls": {
+                  "commlink": {
+                    "bounds": [
+                      908,
+                      533,
+                      1014,
+                      547
+                    ],
+                    "label": {
+                      "bounds": [
+                        923,
+                        535,
+                        1000,
+                        545
+                      ],
+                      "label": "COMMLINK"
+                    }
+                  },
+                  "globe": {
+                    "bounds": [
+                      904,
+                      726,
+                      961,
+                      757
+                    ]
+                  },
+                  "information": {
+                    "bounds": [
+                      734,
+                      654,
+                      754,
+                      674
+                    ],
+                    "label": {
+                      "bounds": [
+                        743,
+                        659,
+                        745,
+                        669
+                      ],
+                      "label": "I"
+                    }
+                  },
+                  "map-display": {
+                    "bounds": [
+                      957,
+                      726,
+                      1014,
+                      757
+                    ]
+                  },
+                  "menu": {
+                    "bounds": [
+                      11,
+                      531,
+                      117,
+                      545
+                    ],
+                    "label": {
+                      "bounds": [
+                        44,
+                        533,
+                        84,
+                        543
+                      ],
+                      "label": "MENU"
+                    }
+                  },
+                  "messages": {
+                    "bounds": [
+                      734,
+                      586,
+                      754,
+                      606
+                    ],
+                    "label": {
+                      "bounds": [
+                        739,
+                        591,
+                        750,
+                        601
+                      ],
+                      "label": "M"
+                    }
+                  },
+                  "turn-complete": {
+                    "bounds": [
+                      783,
+                      572,
+                      1016,
+                      595
+                    ],
+                    "label": {
+                      "bounds": [
+                        839,
+                        579,
+                        957,
+                        589
+                      ],
+                      "label": "TURN COMPLETE"
+                    }
+                  }
+                },
+                "panes": {
+                  "campaign": [
+                    785,
+                    725,
+                    901,
+                    757
+                  ],
+                  "central": [
+                    266,
+                    581,
+                    759,
+                    679
+                  ],
+                  "covered-info": [
+                    272,
+                    587,
+                    721,
+                    673
+                  ],
+                  "occupants": [
+                    139,
+                    703,
+                    764,
+                    759
+                  ],
+                  "overview": [
+                    780,
+                    599,
+                    1019,
+                    718
+                  ],
+                  "tile": [
+                    140,
+                    571,
+                    241,
+                    700
+                  ],
+                  "unit": [
+                    8,
+                    571,
+                    136,
+                    759
+                  ]
+                }
+              },
+              "leader": {
+                "bounds": [
+                  400,
+                  353,
+                  625,
+                  368
+                ],
+                "label": "COLONEL SANTIAGO OF THE SPARTANS"
+              },
+              "password": {
+                "entered": false,
+                "entry_bounds": [
+                  405,
+                  441,
+                  841,
+                  460
+                ],
+                "prompt": {
+                  "bounds": [
+                    185,
+                    444,
+                    399,
+                    456
+                  ],
+                  "label": "SET PASSWORD OR PRESS ENTER:"
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "bounds": [
+                  403,
+                  266,
+                  614,
+                  276
+                ],
+                "label": "HOTSEAT/EMAIL MULTIPLAYER"
+              },
+              "year": {
+                "bounds": [
+                  461,
+                  393,
+                  562,
+                  405
+                ],
+                "label": "MISSION YEAR 0"
+              }
+            }
+          },
+          {
+            "id": "spartan-speeder-guide",
+            "locations": {
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    852,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      832,
+                      743,
+                      852,
+                      752
+                    ],
+                    "label": "486"
+                  },
+                  "label": "ENERGY: 486"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2251"
+                }
+              },
+              "close": {
+                "bounds": [
+                  24,
+                  725,
+                  624,
+                  745
+                ],
+                "glyph": {
+                  "bounds": [
+                    306,
+                    729,
+                    344,
+                    741
+                  ],
+                  "label": "CLOSE"
+                }
+              },
+              "frame": [
+                18,
+                630,
+                632,
+                719
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "text_bounds": [
+                [
+                  24,
+                  636,
+                  609,
+                  651
+                ],
+                [
+                  25,
+                  656,
+                  599,
+                  671
+                ],
+                [
+                  25,
+                  676,
+                  597,
+                  691
+                ],
+                [
+                  25,
+                  696,
+                  337,
+                  711
+                ]
+              ]
+            }
+          },
+          {
+            "id": "spartan-objectives",
+            "locations": {
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    852,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      832,
+                      743,
+                      852,
+                      752
+                    ],
+                    "label": "486"
+                  },
+                  "label": "ENERGY: 486"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2251"
+                }
+              },
+              "controlled_bases": 0,
+              "counter": {
+                "bounds": [
+                  343,
+                  373,
+                  682,
+                  388
+                ],
+                "label": "OBJECTIVE BASES CURRENTLY UNDER YOUR CONTROL: 0"
+              },
+              "deadline": 2300,
+              "objective": {
+                "bounds": [
+                  261,
+                  313,
+                  769,
+                  328
+                ],
+                "label": "OBJECTIVES: CONTROL AS MANY OBJECTIVE BASES AS POSSIBLE BY M.Y. 2300"
+              },
+              "ok": {
+                "bounds": [
+                  181,
+                  422,
+                  841,
+                  442
+                ],
+                "glyph": {
+                  "bounds": [
+                    501,
+                    426,
+                    520,
+                    438
+                  ],
+                  "label": "OK"
+                }
+              },
+              "panel_bounds": [
+                175,
+                287,
+                849,
+                416
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "bounds": [
+                  435,
+                  266,
+                  587,
+                  276
+                ],
+                "label": "DOGPILE ON THE HIVE"
+              },
+              "unit": {
+                "home": {
+                  "bounds": [
+                    14,
+                    698,
+                    125,
+                    707
+                  ],
+                  "label": "ASSASSIN'S REDOUBT"
+                },
+                "movement": {
+                  "bounds": [
+                    15,
+                    712,
+                    61,
+                    721
+                  ],
+                  "label": "MOVES: 3"
+                },
+                "name": {
+                  "bounds": [
+                    29,
+                    642,
+                    110,
+                    651
+                  ],
+                  "label": "TRAINED CHAOS"
+                },
+                "name_second_line": {
+                  "bounds": [
+                    48,
+                    656,
+                    96,
+                    667
+                  ],
+                  "label": "SPEEDER"
+                },
+                "orders": {
+                  "bounds": [
+                    15,
+                    726,
+                    70,
+                    735
+                  ],
+                  "label": "NO ORDERS"
+                },
+                "tile": {
+                  "bounds": [
+                    196,
+                    681,
+                    232,
+                    692
+                  ],
+                  "label": "(8,48)"
+                },
+                "tile_xy": [
+                  8,
+                  48
+                ]
+              }
+            }
+          },
+          {
+            "id": "spartan-objectives-closed",
+            "locations": {
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    852,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      832,
+                      743,
+                      852,
+                      752
+                    ],
+                    "label": "486"
+                  },
+                  "label": "ENERGY: 486"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2251"
+                }
+              },
+              "hud": {
+                "controls": {
+                  "commlink": {
+                    "bounds": [
+                      908,
+                      533,
+                      1014,
+                      547
+                    ],
+                    "label": {
+                      "bounds": [
+                        923,
+                        535,
+                        1000,
+                        545
+                      ],
+                      "label": "COMMLINK"
+                    }
+                  },
+                  "globe": {
+                    "bounds": [
+                      904,
+                      725,
+                      958,
+                      757
+                    ]
+                  },
+                  "information": {
+                    "bounds": [
+                      734,
+                      654,
+                      754,
+                      674
+                    ],
+                    "label": {
+                      "bounds": [
+                        743,
+                        659,
+                        745,
+                        669
+                      ],
+                      "label": "I"
+                    }
+                  },
+                  "map-display": {
+                    "bounds": [
+                      960,
+                      726,
+                      1014,
+                      757
+                    ]
+                  },
+                  "menu": {
+                    "bounds": [
+                      11,
+                      531,
+                      117,
+                      545
+                    ],
+                    "label": {
+                      "bounds": [
+                        44,
+                        533,
+                        84,
+                        543
+                      ],
+                      "label": "MENU"
+                    }
+                  },
+                  "messages": {
+                    "bounds": [
+                      734,
+                      586,
+                      754,
+                      606
+                    ],
+                    "label": {
+                      "bounds": [
+                        739,
+                        591,
+                        750,
+                        601
+                      ],
+                      "label": "M"
+                    }
+                  },
+                  "turn-complete": {
+                    "bounds": [
+                      783,
+                      572,
+                      1016,
+                      595
+                    ],
+                    "label": {
+                      "bounds": [
+                        839,
+                        579,
+                        957,
+                        589
+                      ],
+                      "label": "TURN COMPLETE"
+                    }
+                  }
+                },
+                "panes": {
+                  "campaign": [
+                    785,
+                    725,
+                    901,
+                    757
+                  ],
+                  "central": [
+                    266,
+                    581,
+                    759,
+                    679
+                  ],
+                  "occupants": [
+                    139,
+                    703,
+                    764,
+                    759
+                  ],
+                  "tile": [
+                    140,
+                    571,
+                    241,
+                    700
+                  ],
+                  "unit": [
+                    8,
+                    571,
+                    136,
+                    759
+                  ]
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "unit": {
+                "home": {
+                  "bounds": [
+                    14,
+                    698,
+                    125,
+                    707
+                  ],
+                  "label": "ASSASSIN'S REDOUBT"
+                },
+                "movement": {
+                  "bounds": [
+                    15,
+                    712,
+                    61,
+                    721
+                  ],
+                  "label": "MOVES: 3"
+                },
+                "name": {
+                  "bounds": [
+                    29,
+                    642,
+                    110,
+                    651
+                  ],
+                  "label": "TRAINED CHAOS"
+                },
+                "name_second_line": {
+                  "bounds": [
+                    48,
+                    656,
+                    96,
+                    667
+                  ],
+                  "label": "SPEEDER"
+                },
+                "orders": {
+                  "bounds": [
+                    15,
+                    726,
+                    70,
+                    735
+                  ],
+                  "label": "NO ORDERS"
+                },
+                "tile": {
+                  "bounds": [
+                    196,
+                    681,
+                    232,
+                    692
+                  ],
+                  "label": "(8,48)"
+                },
+                "tile_xy": [
+                  8,
+                  48
+                ]
+              }
+            }
+          },
+          {
+            "id": "spartan-warning-default",
+            "locations": {
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    852,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      832,
+                      743,
+                      852,
+                      752
+                    ],
+                    "label": "486"
+                  },
+                  "label": "ENERGY: 486"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2251"
+                }
+              },
+              "choices": [
+                {
+                  "bounds": [
+                    272,
+                    340,
+                    749,
+                    360
+                  ],
+                  "glyph_bounds": [
+                    276,
+                    344,
+                    325,
+                    356
+                  ],
+                  "label": "CANCEL.",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    272,
+                    362,
+                    749,
+                    382
+                  ],
+                  "glyph_bounds": [
+                    275,
+                    366,
+                    397,
+                    380
+                  ],
+                  "label": "YES, END THE TURN.",
+                  "selected": false
+                }
+              ],
+              "message_frame": [
+                266,
+                287,
+                757,
+                386
+              ],
+              "ok": {
+                "bounds": [
+                  272,
+                  392,
+                  749,
+                  412
+                ],
+                "glyph": {
+                  "bounds": [
+                    491,
+                    396,
+                    531,
+                    413
+                  ],
+                  "label": "OK"
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "text_bounds": [
+                [
+                  273,
+                  293,
+                  748,
+                  308
+                ],
+                [
+                  273,
+                  313,
+                  393,
+                  325
+                ]
+              ],
+              "title": {
+                "bounds": [
+                  428,
+                  266,
+                  592,
+                  276
+                ],
+                "label": "OPERATIONS DIRECTOR"
+              }
+            }
+          },
+          {
+            "id": "spartan-warning-yes",
+            "locations": {
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    852,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      832,
+                      743,
+                      852,
+                      752
+                    ],
+                    "label": "486"
+                  },
+                  "label": "ENERGY: 486"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2251"
+                }
+              },
+              "choices": [
+                {
+                  "bounds": [
+                    272,
+                    340,
+                    749,
+                    360
+                  ],
+                  "glyph_bounds": [
+                    276,
+                    344,
+                    325,
+                    356
+                  ],
+                  "label": "CANCEL.",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    272,
+                    362,
+                    749,
+                    382
+                  ],
+                  "glyph_bounds": [
+                    275,
+                    366,
+                    397,
+                    380
+                  ],
+                  "label": "YES, END THE TURN.",
+                  "selected": true
+                }
+              ],
+              "message_frame": [
+                266,
+                287,
+                757,
+                386
+              ],
+              "ok": {
+                "bounds": [
+                  272,
+                  392,
+                  749,
+                  412
+                ],
+                "glyph": {
+                  "bounds": [
+                    491,
+                    396,
+                    531,
+                    413
+                  ],
+                  "label": "OK"
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "text_bounds": [
+                [
+                  273,
+                  293,
+                  748,
+                  308
+                ],
+                [
+                  273,
+                  313,
+                  393,
+                  325
+                ]
+              ],
+              "title": {
+                "bounds": [
+                  428,
+                  266,
+                  592,
+                  276
+                ],
+                "label": "OPERATIONS DIRECTOR"
+              }
+            }
+          },
+          {
+            "id": "second-hive-covered",
+            "locations": {
+              "buttons": [
+                {
+                  "bounds": [
+                    181,
+                    474,
+                    508,
+                    494
+                  ],
+                  "glyph_bounds": [
+                    288,
+                    478,
+                    398,
+                    490
+                  ],
+                  "label": "SAVE AND EXIT"
+                },
+                {
+                  "bounds": [
+                    514,
+                    474,
+                    841,
+                    494
+                  ],
+                  "glyph_bounds": [
+                    668,
+                    478,
+                    687,
+                    490
+                  ],
+                  "label": "OK"
+                }
+              ],
+              "campaign_values_hidden": true,
+              "covered_regions": [
+                [
+                  0,
+                  0,
+                  1024,
+                  253
+                ],
+                [
+                  0,
+                  254,
+                  146,
+                  508
+                ],
+                [
+                  877,
+                  254,
+                  1024,
+                  508
+                ]
+              ],
+              "frame": [
+                175,
+                259,
+                849,
+                468
+              ],
+              "heading": {
+                "bounds": [
+                  439,
+                  313,
+                  580,
+                  325
+                ],
+                "label": "NEXT PLAYER TURN"
+              },
+              "hud": {
+                "controls": {
+                  "commlink": {
+                    "bounds": [
+                      908,
+                      533,
+                      1014,
+                      547
+                    ],
+                    "label": {
+                      "bounds": [
+                        923,
+                        535,
+                        1000,
+                        545
+                      ],
+                      "label": "COMMLINK"
+                    }
+                  },
+                  "globe": {
+                    "bounds": [
+                      904,
+                      726,
+                      961,
+                      757
+                    ]
+                  },
+                  "information": {
+                    "bounds": [
+                      734,
+                      654,
+                      754,
+                      674
+                    ],
+                    "label": {
+                      "bounds": [
+                        743,
+                        659,
+                        745,
+                        669
+                      ],
+                      "label": "I"
+                    }
+                  },
+                  "map-display": {
+                    "bounds": [
+                      957,
+                      726,
+                      1014,
+                      757
+                    ]
+                  },
+                  "menu": {
+                    "bounds": [
+                      11,
+                      531,
+                      117,
+                      545
+                    ],
+                    "label": {
+                      "bounds": [
+                        44,
+                        533,
+                        84,
+                        543
+                      ],
+                      "label": "MENU"
+                    }
+                  },
+                  "messages": {
+                    "bounds": [
+                      734,
+                      586,
+                      754,
+                      606
+                    ],
+                    "label": {
+                      "bounds": [
+                        739,
+                        591,
+                        750,
+                        601
+                      ],
+                      "label": "M"
+                    }
+                  },
+                  "turn-complete": {
+                    "bounds": [
+                      783,
+                      572,
+                      1016,
+                      595
+                    ],
+                    "label": {
+                      "bounds": [
+                        839,
+                        579,
+                        957,
+                        589
+                      ],
+                      "label": "TURN COMPLETE"
+                    }
+                  }
+                },
+                "panes": {
+                  "campaign": [
+                    785,
+                    725,
+                    901,
+                    757
+                  ],
+                  "central": [
+                    266,
+                    581,
+                    759,
+                    679
+                  ],
+                  "covered-info": [
+                    272,
+                    587,
+                    721,
+                    673
+                  ],
+                  "occupants": [
+                    139,
+                    703,
+                    764,
+                    759
+                  ],
+                  "overview": [
+                    780,
+                    599,
+                    1019,
+                    718
+                  ],
+                  "tile": [
+                    140,
+                    571,
+                    241,
+                    700
+                  ],
+                  "unit": [
+                    8,
+                    571,
+                    136,
+                    759
+                  ]
+                }
+              },
+              "leader": {
+                "bounds": [
+                  421,
+                  353,
+                  602,
+                  368
+                ],
+                "label": "CHAIRMAN YANG OF THE HIVE"
+              },
+              "password": {
+                "entered": false,
+                "entry_bounds": [
+                  405,
+                  441,
+                  841,
+                  460
+                ],
+                "prompt": {
+                  "bounds": [
+                    185,
+                    444,
+                    399,
+                    456
+                  ],
+                  "label": "SET PASSWORD OR PRESS ENTER:"
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "bounds": [
+                  403,
+                  266,
+                  614,
+                  276
+                ],
+                "label": "HOTSEAT/EMAIL MULTIPLAYER"
+              },
+              "year": {
+                "bounds": [
+                  449,
+                  393,
+                  574,
+                  405
+                ],
+                "label": "MISSION YEAR 2252"
+              }
+            }
+          },
+          {
+            "id": "second-hive-incoming-call",
+            "locations": {
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    852,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      832,
+                      743,
+                      852,
+                      752
+                    ],
+                    "label": "449"
+                  },
+                  "label": "ENERGY: 449"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2252"
+                }
+              },
+              "channel_displayed": true,
+              "choices": [
+                {
+                  "bounds": [
+                    183,
+                    414,
+                    838,
+                    433
+                  ],
+                  "glyph_bounds": [
+                    186,
+                    418,
+                    406,
+                    432
+                  ],
+                  "label": "YES, SWITCH TO MAIN VIEWSCREEN.",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    183,
+                    436,
+                    838,
+                    455
+                  ],
+                  "glyph_bounds": [
+                    187,
+                    440,
+                    340,
+                    454
+                  ],
+                  "label": "NO, CLOSE THE CHANNEL.",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    183,
+                    458,
+                    838,
+                    477
+                  ],
+                  "glyph_bounds": [
+                    187,
+                    462,
+                    388,
+                    476
+                  ],
+                  "label": "DISPLAY FACTION LEADER PROFILE.",
+                  "selected": false
+                }
+              ],
+              "message_prefix_bounds": [
+                321,
+                250,
+                653,
+                262
+              ],
+              "message_top_edge_bounds": [
+                316,
+                244,
+                844,
+                245
+              ],
+              "ok": {
+                "bounds": [
+                  183,
+                  488,
+                  838,
+                  508
+                ],
+                "glyph": {
+                  "bounds": [
+                    501,
+                    492,
+                    520,
+                    504
+                  ],
+                  "label": "OK"
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "speaker": "Sister Miriam of the Believers",
+              "unit": {
+                "home": {
+                  "bounds": [
+                    15,
+                    698,
+                    125,
+                    708
+                  ],
+                  "label": "SHENG-JI YANG BASE"
+                },
+                "movement": {
+                  "bounds": [
+                    15,
+                    712,
+                    61,
+                    721
+                  ],
+                  "label": "MOVES: 1"
+                },
+                "name": {
+                  "bounds": [
+                    35,
+                    642,
+                    105,
+                    651
+                  ],
+                  "label": "ECM PLASMA"
+                },
+                "name_second_line": {
+                  "bounds": [
+                    47,
+                    656,
+                    95,
+                    665
+                  ],
+                  "label": "GARRISON"
+                },
+                "orders": {
+                  "bounds": [
+                    15,
+                    726,
+                    39,
+                    735
+                  ],
+                  "label": "HOLD"
+                },
+                "tile": {
+                  "bounds": [
+                    196,
+                    681,
+                    232,
+                    692
+                  ],
+                  "label": "(3,39)"
+                },
+                "tile_xy": [
+                  3,
+                  39
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "0d30b8ff8a3e9bbb15ba5725c6a3fc3ee33a2b95c841a61c46e4a3f05946d2f9",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "classic-hotseat-dogpile-round-v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "0a61eb3642df750c0d5e516c3e3efeb4ad5ae7e1ce3163617759449327952a01",
+    "kind": "original-executable",
+    "name": "smac-classic-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "14a57aa76efb08dcbc1182c97c8beb155a7da324a044831c60f6b9fabf7e50ef",
+  "version": 1
+}

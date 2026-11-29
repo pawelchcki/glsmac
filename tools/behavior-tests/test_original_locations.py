@@ -94,6 +94,32 @@ class OriginalLocationsTests(unittest.TestCase):
         self.assertEqual(rows[0]['kind'], 'point')
         self.assertTrue(rows[0]['pointer'].endswith('/ecology_trace/bloom_tile'))
 
+    def test_original_palette_and_native_window_use_verified_older_spaces(self):
+        sources = {
+            'map_reserves_before': ('bounds', VIEWPORT_SPACE),
+            'initial_mineral_income': ('bounds', VIEWPORT_SPACE),
+            'obsolete_banner': ('visible_bounds', VIEWPORT_SPACE),
+            'commlink_window': ('bounds', NATIVE),
+        }
+        rows = [row for row in locations(ROOT)
+                if any(row['pointer'].endswith(f'/{key}/{field}') for key, (field, _) in sources.items())]
+        self.assertEqual({row['pointer'].split('/')[-2] for row in rows}, set(sources))
+        for row in rows:
+            self.assertEqual(row['space'], sources[row['pointer'].split('/')[-2]][1])
+
+    def test_painted_label_applies_to_control_plate_and_checkpoint_filter(self):
+        observed = {'controls': {'turn': {'bounds': [1, 3, 20, 30],
+                                            'label': {'label': 'TURN COMPLETE', 'bounds': [3, 5, 15, 22]}}}}
+        self.assertEqual([label for _, label, _, _, _ in walk_rectangles(observed)],
+                         ['TURN COMPLETE', 'TURN COMPLETE'])
+        output = StringIO()
+        with redirect_stdout(output):
+            self.assertEqual(main(['--case', 'classic-hotseat-dogpile-scenario-hive-start',
+                                   '--checkpoint', 'custom-name-draft', '--match', 'name insertion caret']), 0)
+        entry, = map(json.loads, output.getvalue().splitlines())
+        self.assertEqual(entry['bounds'], [481, 552, 482, 570])
+        self.assertEqual(entry['space'], VIEWPORT_SPACE)
+
     def test_original_actor_points_follow_slotted_coordinates_for_every_owner(self):
         rows = [row for row in locations(ROOT, ('point',))
                 if row['case'] == 'gaian-citizen-two-opponent-rounds' and row['checkpoint'] == 'first-city'
