@@ -2408,6 +2408,56 @@ element's visibility and selection fields when observed.
 [Original Datalinks category contract](ui/datalinks-category-sweep.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-datalinks-category-sweep.json)
 
+The original incoming expense and barter replies add nineteen
+checkpoints. Yang refuses the 25-credit expenses. Choosing to transmit
+anyway gives the Hive Centauri Ecology and preserves both treasuries.
+The reciprocal Doctrine: Loyalty request gets a separate refusal.
+Insisting on a trade preserves both technologies, and both routes
+finish with original Commlink Truce. The trace records native changes,
+all player locations and the actual response controls.
+[Original incoming technology expense contract](state_trace/first-contact-tech-expenses.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-first-contact-tech-expenses.json)
+
+The original High Morale comparison adds 28 action checkpoints. Gaia's
+Landing produces each unit in MY2102 through ordinary production.
+Stock Scout Patrol starts Very Green (+). The Workshop's Trained
+Scout Infantry starts Green. The first original attack shows 12:7
+for stock and 14:7 for Trained. Both win. The stock unit becomes
+Green and the Trained unit becomes Disciplined. The trace records
+the birth, city stock, odds, morale lines, and map actor positions.
+[Original High Morale contract](state_trace/design-workshop-high-morale.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-high-morale.json)
+
+The original Classic Headquarters relocation adds 44 checkpoints. The
+ordinary turn to MY2102 completes Headquarters in Test Grove. The
+original completion notice, first-facility Archives, Facilities panes,
+and Base Operations confirm both sides of the transfer. Gaia's Landing
+loses Headquarters and advances Formers to 14/20. Test Grove gains
+Headquarters and advances to Stockpile Energy at 0/0. The trace records
+both city labels, map anchors and original action controls.
+[Original Headquarters relocation contract](ui/classic-headquarters-relocation.md) ·
+[Original observations](ui/observations/smac-gog-classic-headquarters-relocation.json)
+
+The original Supreme Leader ballot adds seven checkpoints. With the
+declared Mind/Machine Interface and established Council contacts, the
+original agenda offers the motion alongside Governor. The ballot has
+Yea, Nay and Abstain controls. Deirdre's Yea moves the tally to 1–7 and
+the original reports failure with three quarters needed. Its native
+result persists through Commlink. The agenda, all seven seats, original
+registered voting controls and result OK are measured.
+[Original Supreme Leader contract](ui/planetary-supreme-leader-vote.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-planetary-supreme-leader-vote.json)
+
+The original Economic Victory command adds fourteen checkpoints. With
+the declared Planetary Economics grant and 999 credits, the original
+shortcut stays on the map. At 1,000 credits the Chief Economist quotes
+1,000. Declining preserves the treasury. Approving spends it and schedules
+MY2121. The original deadline and stake persist through ordinary MY2102.
+The trace locates the economist dialog, separate decision controls and
+map HUD, alongside the native fields for all seven factions.
+[Original Economic Victory initiation contract](ui/energy-market.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-energy-market.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
