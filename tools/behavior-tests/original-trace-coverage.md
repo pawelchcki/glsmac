@@ -2650,6 +2650,89 @@ controls and the native actors and visibility masks.
 [Original Cloaking Device contract](state_trace/design-workshop-cloaking-device.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-cloaking-device.json)
 
+The original incoming Governor election adds eight checkpoints after
+the accepted Trade vote. Chairman Yang convenes the Council during
+the next turn, while the original still reads MY2101. The Hive has
+already switched production to a Colony Pod. The original elects Lal,
+and acknowledging the result finishes the turn to MY2102. The trace
+locates the incoming notice, all seats, the ballot and the result.
+[Original incoming Governor contract](ui/planetary-incoming-governor.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-planetary-incoming-governor.json)
+
+The original Classic Conquer time-limit route adds 18 checkpoints
+after eight frozen launch steps. The original scenario controls set
+Final Year to MY2170. An ordinary turn with one achieved objective
+shows Defeat and score 100. Replay ends at MY2169. The original
+Continue choice restores the same six-city and nine-unit world at
+MY2170, with both Gaian targets retained.
+[Original time-limit defeat contract](ui/classic-conquer-time-limit.md) ·
+[Original observations](ui/observations/smac-gog-classic-conquer-time-limit.json)
+
+The original Polymorphic Encryption pair adds 28 checkpoints across
+Workshop authoring and a field Probe Team operation. The original
+quotes and charges seven credits for stock and 14 for Secure, with
+the same displayed success and escape odds. The real Abort leaves
+both actors in place. Paying transfers the same Scout to the Gaians,
+assigns its home and brings the Probe Team onto its tile. The trace
+locates the original offers, controls and native actors.
+[Original Polymorphic Encryption contract](state_trace/design-workshop-polymorphic-encryption.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-polymorphic-encryption.json)
+
+Two original Transcendence cases add 59 checkpoints. Both record the city
+chooser before and after Voice of Planet, its actual build in MY2102,
+Datalinks navigation, and the original chronicle. The 51,168-credit Ascent
+quote yields a canceled shortfall with one mineral and 12,466 energy or
+fills all 1,600 minerals and debits the original treasury from 52,466 to
+1,298. The funded route records the Voice operational notice, the Ascent
+completion and chronicle in MY2103, credit letter motion, and the original
+1,536 score. The recorder includes all seven native faction records and
+viewport geometry for the measured controls. Partial Ascent payment and
+movie playback remain open.
+[Original Transcendence contract](ui/transcendence-projects.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-transcendence-projects.json)
+
+Two paired original Workshop and combat routes add 42 checkpoints for
+Dissociative Wave. The stock Scout Rover and Wave Rover have the same
+chassis, weapon, armor and reactor and face the same Hive ECM Scout on
+native tile (20,68). The stock forecast displays Jammer +50%, defender
+strength 1.31 and odds 10:7. The Wave forecast drops the Jammer modifier
+and displays defender strength 0.87 and odds 15:7. The attacker's
+Mobile in open +25% and strength 1.87 persist. Both original cancellations
+restore the movement spent during attack preview. The traces index the
+Workshop card, live map actors, attack focus and modifier rows.
+[Original Dissociative Wave contract](state_trace/design-workshop-dissociative-wave.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-dissociative-wave.json)
+
+Two original Alien Crossfire startup routes add four bounded checkpoints.
+With the opening movie enabled, Wine file diagnostics record the original
+lookup and discovery of `movies/openingx.wve`, then the same thread's Wine
+read fault. The disabled branch reaches the seven located title options
+with Start Game focused and no opening-file lookup. File opening, movie
+frames, audio output and skip remain unverified.
+[Original opening movie request contract](ui/opening-movie-request.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-opening-movie-request.json)
+
+An original Classic single-player save and fresh load add 14 checkpoints
+beyond the seven observed stock scenario launch checkpoints. The Bunker 118
+Rover moves to (28,22), saves with one move left, then proceeds to (26,22)
+in the live session. Original Quit and fresh Load restore all six cities,
+nine units, and the saved Rover selection and movement at (28,22). The
+first Load cancellation restores title focus. The reloaded camera shifts
+the label 96 pixels right while the underlying city tile stays in place.
+An ordinary second move reproduces the original Scout auto-selection.
+[Classic fresh save and load contract](ui/classic-conquer-save-resume.md) ·
+[Original observations](ui/observations/smac-gog-classic-conquer-save-resume.json)
+
+The original non-Governor Council retry adds 19 annual checks and nine
+boundary checkpoints. The same Trade Pact row at MY2120 opens the
+original 20-year restriction notice and names MY2101 as the last call.
+A normal turn to MY2121 opens the ballot. Lal stays Governor, Morgan votes
+Yea, five other rivals vote Nay, and the human ballot stays uncast.
+The location index accepts `2120-notice`, `2121-ballot`, and annual keys
+such as `MY2120`. The Governor's separate 10-year boundary remains open.
+[Original elapsed Council contract](ui/planetary-council-elapsed.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-planetary-council-elapsed.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

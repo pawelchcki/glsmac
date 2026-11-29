@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "original-yang-governor-election-interrupts-first-turn",
+      "algorithm": "ui.planetary_incoming_governor.v1",
+      "input": {
+        "fixture": {
+          "council_reference": "original-council-all-gaian-contacts-agenda",
+          "gaian_known_contacts": [2, 3, 4, 5, 6, 7],
+          "gaian_added_technology": "PlaEcon"
+        },
+        "actions": [
+          "close-commlink",
+          "hold-scout",
+          "turn-complete-yang-call",
+          "acknowledge-call",
+          "open-candidate-picker",
+          "select-deirdre",
+          "cast-deirdre-vote",
+          "acknowledge-election"
+        ]
+      }
+    }
+  ]
+}

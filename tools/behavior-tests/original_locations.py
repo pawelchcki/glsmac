@@ -154,9 +154,12 @@ def walk_geometry(node, kinds, path=(), space=UNSPECIFIED, label=None, checkpoin
                           if isinstance(node.get(key), str)), label)
         action = node.get('action')
         phase = action.get('id', node.get('id')) if isinstance(action, dict) else node.get('id')
-        is_checkpoint = len(path) >= 2 and path[-2] in ('trace', 'checkpoints')
+        series = path[-2] if len(path) >= 2 and type(parent_key) is int else None
+        is_checkpoint = series in ('trace', 'checkpoints', 'boundary', 'calendar')
         if is_checkpoint and phase is None:
             phase = node.get('phase', node.get('after_action'))
+            if series == 'calendar' and type(node.get('year')) is int:
+                phase = f"MY{node['year']}"
         if isinstance(phase, str) and (is_checkpoint or 'locations' in node or 'state' in node):
             checkpoint = phase
         recorded_points = 'point' in kinds and not any(part in ('action', 'input', 'fixture') for part in path)
@@ -279,7 +282,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--edition', choices=tuple(ORIGINALS.values()))
     parser.add_argument('--case', help='exact recorded case ID')
-    parser.add_argument('--checkpoint', help='exact recorded checkpoint ID')
+    parser.add_argument('--checkpoint', help='exact checkpoint ID or calendar year such as MY2120')
     parser.add_argument('--space', help='exact recorded coordinate-space name')
     parser.add_argument('--match', help='case-insensitive search across labels and source paths')
     parser.add_argument('--actor-kind', choices=tuple(ACTOR_GROUPS.values()), help='filter recorded base or unit points')

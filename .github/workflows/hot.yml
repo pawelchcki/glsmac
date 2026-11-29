@@ -170,7 +170,11 @@ jobs:
           test_energy_market_ending test_title_credits
           test_workshop_blink_displacer test_planetary_council_cooldown
           test_score_datalinks test_planetary_charter_vote
-          test_classic_conquer_eradication test_workshop_cloaking_device -v
+          test_classic_conquer_eradication test_workshop_cloaking_device
+          test_planetary_incoming_governor test_classic_conquer_time_limit
+          test_workshop_polymorphic_encryption test_transcendence_projects
+          test_workshop_dissociative_wave test_opening_movie_request
+          test_classic_conquer_save_resume test_planetary_council_elapsed -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v

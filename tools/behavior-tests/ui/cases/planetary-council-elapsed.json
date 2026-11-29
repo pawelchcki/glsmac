@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "original-council-trade-retry-nineteen-versus-twenty-years",
+      "algorithm": "ui.planetary_council_elapsed.v1",
+      "input": {
+        "opening_reference": "original-yang-governor-election-interrupts-first-turn",
+        "observation_years": [2120, 2121],
+        "settled_start_year": 2102,
+        "hold_ready_gaian_units": true,
+        "retry_motion": "GLOBAL TRADE PACT"
+      }
+    }
+  ]
+}
