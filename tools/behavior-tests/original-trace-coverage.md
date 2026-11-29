@@ -3175,6 +3175,17 @@ and 166 native logical rectangles for this route.
 [Alien Crossfire compact Advanced Preferences](ui/crossfire-advanced-preferences.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-advanced-preferences.json)
 
+The original Heavy Transport comparison adds three cases and 76 measured
+layouts with 2,578 rectangles. The installed rules withhold Heavy
+Transport. Two private fixtures use the same one-field prerequisite
+change and author the same original Foil with the ability. Its original
+quote rises from 24 to 32 minerals. The stock carrier takes two Scouts
+and leaves the third at the dock. Heavy Transport carries all three
+linked Scouts on the same real northeast move to (20,66). The trace
+measures the picker, original boarding control, shortcut and cargo HUD.
+[Original Heavy Transport contract](state_trace/design-workshop-heavy-transport.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-heavy-transport.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
