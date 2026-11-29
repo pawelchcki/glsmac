@@ -2691,6 +2691,18 @@ movie playback remain open.
 [Original Transcendence contract](ui/transcendence-projects.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-transcendence-projects.json)
 
+Two paired original Workshop and combat routes add 42 checkpoints for
+Dissociative Wave. The stock Scout Rover and Wave Rover have the same
+chassis, weapon, armor and reactor and face the same Hive ECM Scout on
+native tile (20,68). The stock forecast displays Jammer +50%, defender
+strength 1.31 and odds 10:7. The Wave forecast drops the Jammer modifier
+and displays defender strength 0.87 and odds 15:7. The attacker's
+Mobile in open +25% and strength 1.87 persist. Both original cancellations
+restore the movement spent during attack preview. The traces index the
+Workshop card, live map actors, attack focus and modifier rows.
+[Original Dissociative Wave contract](state_trace/design-workshop-dissociative-wave.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-dissociative-wave.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
