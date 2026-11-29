@@ -2224,6 +2224,17 @@ positions and boarding links.
 [Original Amphibious Pods contract](state_trace/design-workshop-amphibious-assault.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-amphibious-assault.json)
 
+The original Hive joint attack negotiation adds 13 checkpoints. In a
+declared Gaia–University Vendetta, the original Joint Attack menu offers
+University as its target. Asking the price opens a Centauri Ecology
+counteroffer. Confirming transfers that technology and starts the Hive's
+Vendetta against University in both directed relationship words. The
+original Further Business menu gains Coordinate Battle Plans. Actor and
+tile states stay settled. The target list, OK and Cancel controls, terms,
+and return-to-map Commlink have measured positions.
+[Original joint attack contract](state_trace/ai-hive-joint-attack-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-joint-attack.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
