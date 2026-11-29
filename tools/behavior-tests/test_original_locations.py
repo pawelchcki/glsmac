@@ -4,8 +4,8 @@ import json
 from pathlib import Path
 import unittest
 
-from original_locations import HUD_LOCAL, LOCAL, NATIVE, ROOT, UNSPECIFIED, VIEWPORT_SPACE
-from original_locations import json_pointer, locations, main, walk_rectangles
+from original_locations import CAMERA_PIXEL, HUD_LOCAL, LOCAL, MAP_TILE, NATIVE, ROOT, UNSPECIFIED, VIEWPORT_SPACE
+from original_locations import json_pointer, locations, main, walk_geometry, walk_rectangles
 
 
 class OriginalLocationsTests(unittest.TestCase):
@@ -55,6 +55,50 @@ class OriginalLocationsTests(unittest.TestCase):
         result = json.loads(output.getvalue())
         self.assertGreater(result['rectangles'], 0)
         self.assertEqual(result['spaces'], {'context-menu-origin-top-left': result['rectangles']})
+
+    def test_paint_and_state_checkpoints_keep_their_own_coordinate_spaces(self):
+        data = {'trace': [{'id': 'original-frame', 'paint': {
+            'pixel_space': VIEWPORT_SPACE,
+            'panel': [12, 24, 48, 52],
+            'checkbox': [15, 28, 25, 38],
+            'painted_button_bounds': {'confirm': [15, 40, 45, 50]},
+            'button_local_bounds': {'confirm': [3, 16, 33, 26]},
+            'asset_origin': [12, 24],
+            'samples': [{'xy': [35, 42], 'gray': 128}],
+            'camera': {'target_tile_xy': [19, 67], 'pixel_origin_xy': [-48, 0]},
+            'input': {'tile_xy': [20, 68]},
+            'native_encounter_xy': [-1, -1],
+            'pairs': [19, 67],
+        }}]}
+        found = {path[-2:]: (kind, phase, space, value)
+                 for kind, path, _, phase, space, value in walk_geometry(data, ('rectangle', 'point'))}
+        self.assertEqual(found[('paint', 'checkbox')], ('rectangle', 'original-frame', VIEWPORT_SPACE, [15, 28, 25, 38]))
+        self.assertEqual(found[('painted_button_bounds', 'confirm')][2], VIEWPORT_SPACE)
+        self.assertEqual(found[('button_local_bounds', 'confirm')][2], LOCAL)
+        self.assertEqual(found[('paint', 'asset_origin')][2], VIEWPORT_SPACE)
+        self.assertEqual(found[(0, 'xy')][2], VIEWPORT_SPACE)
+        self.assertEqual(found[('camera', 'target_tile_xy')][2], MAP_TILE)
+        self.assertEqual(found[('camera', 'pixel_origin_xy')][2], CAMERA_PIXEL)
+        self.assertEqual(len(found), 8)
+
+    def test_cli_points_report_original_coordinates_and_source_pointer(self):
+        output = StringIO()
+        with redirect_stdout(output):
+            self.assertEqual(main(['--kind', 'point', '--space', MAP_TILE, '--match', 'bloom_tile']), 0)
+        rows = [json.loads(line) for line in output.getvalue().splitlines()]
+        self.assertEqual([row['point'] for row in rows], [[20, 62]])
+        self.assertEqual(rows[0]['kind'], 'point')
+        self.assertTrue(rows[0]['pointer'].endswith('/ecology_trace/bloom_tile'))
+
+    def test_original_actor_points_follow_slotted_coordinates_for_every_owner(self):
+        rows = [row for row in locations(ROOT, ('point',))
+                if row['case'] == 'gaian-citizen-two-opponent-rounds' and row['checkpoint'] == 'first-city'
+                and row['source'].endswith('ai-opening-turns.json') and row.get('fields') == ['x', 'y']]
+        self.assertEqual(len(rows), 14)
+        self.assertEqual(len({row['pointer'] for row in rows}), 14)
+        self.assertTrue(all(row['space'] == MAP_TILE for row in rows))
+        self.assertEqual({row['label'].split(':')[2] for row in rows if '/bases/' in row['pointer']},
+                         {str(player) for player in range(1, 8)})
 
 
 if __name__ == '__main__':

@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire second ability duplicate filtering and first-slot clearing",
+  "cases": [
+    {
+      "id": "workshop-neural-second-ability-duplicate-and-slot-order",
+      "algorithm": "ui.workshop_second_ability_eligibility.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "reference_rng_seed": 1,
+          "viewport": [1024, 768],
+          "added_starting_technologies": ["Neural", "Integ"]
+        },
+        "steps": [
+          {"id": "initial", "screen": "map"},
+          {"id": "open-workshop", "screen": "workshop", "control": "u"},
+          {"id": "open-first-with-neither", "screen": "ability-one", "control": [725, 309]},
+          {"id": "focus-first-morale", "screen": "ability-one", "control": "Down"},
+          {"id": "choose-first-morale", "screen": "workshop", "control": "Return"},
+          {"id": "open-second-with-first-morale", "screen": "ability-two", "control": [725, 404]},
+          {"id": "focus-second-police", "screen": "ability-two", "control": "Down"},
+          {"id": "attempt-next-second-row", "screen": "ability-two", "control": "Down"},
+          {"id": "cancel-second-at-boundary", "screen": "workshop", "control": [662, 426]},
+          {"id": "reopen-second-with-first-morale", "screen": "ability-two", "control": [725, 404]},
+          {"id": "refocus-second-police", "screen": "ability-two", "control": "Down"},
+          {"id": "choose-second-police", "screen": "workshop", "control": "Return"},
+          {"id": "open-first-with-second-police", "screen": "ability-one", "control": [725, 309]},
+          {"id": "focus-only-first-morale", "screen": "ability-one", "control": "Down"},
+          {"id": "attempt-next-first-row", "screen": "ability-one", "control": "Down"},
+          {"id": "focus-clear-first", "screen": "ability-one", "control": "Up"},
+          {"id": "clear-first", "screen": "workshop", "control": "Return"},
+          {"id": "open-second-after-clear", "screen": "ability-two", "control": [725, 404]},
+          {"id": "focus-replacement-second-morale", "screen": "ability-two", "control": "Down"},
+          {"id": "replace-second-with-morale", "screen": "workshop", "control": "Return"},
+          {"id": "open-first-with-second-morale", "screen": "ability-one", "control": [725, 309]},
+          {"id": "focus-first-police", "screen": "ability-one", "control": "Down"},
+          {"id": "choose-first-police", "screen": "workshop", "control": "Return"},
+          {"id": "apply-pair", "screen": "workshop", "control": [295, 500], "park": true},
+          {"id": "close-with-committed-pair", "screen": "map", "control": [725, 524]},
+          {"id": "reopen-workshop", "screen": "workshop", "control": "u", "park": true},
+          {"id": "select-committed-pair", "screen": "workshop", "control": [349, 728]},
+          {"id": "finish", "screen": "map", "control": "Escape"}
+        ]
+      }
+    }
+  ]
+}

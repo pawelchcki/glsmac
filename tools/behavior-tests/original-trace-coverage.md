@@ -1656,6 +1656,103 @@ are measured. The working-city readback changes assignment without growth.
 [Original sea-level turn contract](state_trace/sea-level-turn-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-sea-level-turn.json)
 
+The classic Edit Unit case records 38 checkpoints. It measures seven flags,
+six main controls, three data fields, eight owner and two home choices, and
+seven morale choices. Cancel discards the Objective, Moves Expended and
+Hardened drafts. Confirming Hardened changes the original Scout readout and
+extends both green flag bounds. Restoring Very Green restores those bounds
+while the same stack and tile stay selected.
+[Classic Edit Unit contract](ui/classic-scenario-edit-unit.md) ·
+[Original observations](ui/observations/smac-gog-classic-scenario-edit-unit.json)
+
+The original Workshop chassis eligibility trace records 28 checkpoints.
+Infantry offers Non-Lethal Methods for Cost 1 and the Needlejet picker has
+three other rows. Switching the same Infantry draft to Needlejet clears the
+native ability flag. Returning to Infantry exposes the offer again. The
+original Apply commits Police Infantry after the legal selection, and the
+card persists on reopening.
+[Original chassis eligibility contract](ui/design-workshop-police-chassis-eligibility.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-police-chassis-eligibility.json)
+
+Two original falling-sea cases record nine all-player checkpoints and seven
+native events. At the declared original trigger, sea level drops from zero
+to minus one and three declared shelf tiles emerge. The selected tile changes
+from Ocean Shelf at 38m depth and Endangered to Flat & Arid at 10m elevation.
+The Chief Planetologist alert, OK and resulting tile readout are measured.
+The city records its original labor and nutrient changes after emergence.
+[Original falling-sea contract](state_trace/sea-level-fall-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-sea-level-fall.json)
+
+The classic Vehicle Data case adds nine checkpoints after the seven already
+captured on the Moves Expended edit path. Confirming a value of two changes
+the original Scout's HUD to zero and one-third moves. The original Data panel
+reads the saved value back as two. Restoring zero returns the HUD to one move
+on the same tile, with the other two Data fields and the stack preserved.
+[Original Moves Expended contract](ui/classic-scenario-edit-moves.md) ·
+[Original observations](ui/observations/smac-gog-classic-scenario-edit-moves.json)
+
+The Workshop ability-slot case records 28 checkpoints. Each picker omits
+the ability assigned in the other slot. Clearing or replacing one slot
+preserves the other. The original Apply restores the High Morale then
+Non-Lethal Methods display order for the reversed draft, while preserving
+both native flags and the 16-mineral quote. Reopening confirms the order.
+[Original ability-slot contract](ui/design-workshop-second-ability-eligibility.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-second-ability-eligibility.json)
+
+The two flooded-city cases record ten all-player checkpoints and thirteen
+native events. The sea rises around Gaia's Landing in both cases. A city
+with no Pressure Dome drops from six citizens to three before the original
+installs an emergency Dome. The city with a preinstalled Dome retains six.
+Both cities and their resident Scout survive. The warning, submerged tile,
+facility list and three or six citizen portraits have measured locations.
+[Original flooded-city contract](state_trace/flooded-city-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-flooded-city.json)
+
+The classic Scout Home case records 28 checkpoints through assignment,
+support roster and restoration. Confirming Gaia's Landing in the original
+Home dialog adds one Scout icon to Forces Supported. Opening that icon
+shows the same Scout, its home, one move and No Orders. Restoring None
+empties the roster and restores Independent on the map, with the same
+stationed stack, selected tile and visible mineral strip.
+[Original Scout home contract](ui/classic-scenario-edit-home.md) ·
+[Original observations](ui/observations/smac-gog-classic-scenario-edit-home.json)
+
+The original Workshop queued upgrade case records 30 checkpoints. The
+confirmed 40-energy bulk upgrade converts the same fielded unit, its active
+project and two matching waiting projects. An intervening Scout Patrol stays
+in place. The Workshop immediately reports zero in production while the
+city displays the three upgraded references. The city retains the queue
+through its next turn and the original research-priority dialog.
+[Original queued upgrade contract](ui/design-workshop-queued-upgrade.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-queued-upgrade.json)
+
+The classic Damage Incurred case records 29 checkpoints on the same Scout.
+The original stores five and paints yellow 50% with shortened unit and
+stack bars. It also stores ten and eleven, painting red 100% with no
+colored bar for either value. Confirming zero removes the damage line and
+restores both green bars. The Scout remains selected with one move across
+the same-turn edits.
+[Original damage edit contract](ui/classic-scenario-edit-damage.md) ·
+[Original observations](ui/observations/smac-gog-classic-scenario-edit-damage.json)
+
+The paired occupied-shore cases record eleven all-player checkpoints and
+ten native events. Below the original sea-rise threshold, the Scout, Farm
+and Road remain. When the sea rises, the game clears the two improvements,
+removes the Scout and clears its vehicle item bit before classifying the
+tile as Ocean Shelf. The other six units and all seven bases and players
+remain. The case measures the warning and both original tile readouts.
+[Original flooded-shore contract](state_trace/flooded-shore-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-flooded-shore.json)
+
+The classic stock Explore & Expand case records seventeen checkpoints.
+It measures the four title Scenario choices, load cancellation, ten stock
+folders, both filename paint phases, the original briefing and the playable
+map. The keyboard and HQ show the same four victory, four sudden-death and
+one achieved objectives. Keyboard dismissal returns straight to the map.
+The HQ route restores the root gameplay menu before Menu returns to the map.
+[Original stock Scenario contract](ui/classic-stock-scenario.md) ·
+[Original observations](ui/observations/smac-gog-classic-stock-scenario.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
