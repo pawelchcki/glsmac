@@ -3237,6 +3237,16 @@ minerals and the other six cities retain their recorded state.
 [Alien Crossfire compact queue editing](ui/crossfire-city-queue.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-city-queue.json)
 
+The original Nerve Gas Pods forecast adds three cases, 33 measured
+layouts and 1,138 rectangles. The Workshop applies the ability to the
+same eight-mineral Scout recipe. The original tactical choice opens
+before movement, and the conventional choice and stock contrast show
+12:7. The armed choice shows 18:7 and paints its +50% bonus. Calling off
+each attack restores movement, preserves both units and shows the
+original queued Communications Officer prompt.
+[Original Nerve Gas Pods forecast contract](state_trace/design-workshop-nerve-gas.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-nerve-gas.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
