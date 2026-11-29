@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-original-hive-gift-pact-and-map-share",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "original-hive-gift-pact-and-map-share",
+          "profile": "ai-hive-gift-pact-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "contact_words": [
+            8,
+            8
+          ],
+          "offer": "all-research-then-goodwill"
+        },
+        "actions": [
+          {
+            "id": "initial-known-contact",
+            "kind": "stage-known-hive-contact"
+          },
+          {
+            "id": "treaty-further-business",
+            "kind": "replay-original-treaty-acceptance"
+          },
+          {
+            "id": "proposal-selected",
+            "kind": "select-make-proposal"
+          },
+          {
+            "id": "proposal-menu",
+            "kind": "open-proposal-menu"
+          },
+          {
+            "id": "gift-selected",
+            "kind": "select-research-gift"
+          },
+          {
+            "id": "gift-categories",
+            "kind": "open-original-gift-types"
+          },
+          {
+            "id": "all-research-selected",
+            "kind": "select-give-all-research"
+          },
+          {
+            "id": "gift-received",
+            "kind": "confirm-original-technology-gift"
+          },
+          {
+            "id": "post-gift-further-business",
+            "kind": "acknowledge-original-gift-receipt"
+          },
+          {
+            "id": "new-proposal-selected",
+            "kind": "select-new-proposal"
+          },
+          {
+            "id": "new-proposal-menu",
+            "kind": "open-new-proposal-menu"
+          },
+          {
+            "id": "pact-selected",
+            "kind": "select-request-pact"
+          },
+          {
+            "id": "pact-counteroffer",
+            "kind": "ask-original-hive-for-pact"
+          },
+          {
+            "id": "goodwill-selected",
+            "kind": "select-goodwill-offer"
+          },
+          {
+            "id": "pact-accepted",
+            "kind": "confirm-original-goodwill-offer"
+          },
+          {
+            "id": "map-upload-notice",
+            "kind": "acknowledge-original-pact"
+          },
+          {
+            "id": "pact-summary-notice",
+            "kind": "acknowledge-original-map-upload"
+          },
+          {
+            "id": "pact-further-business",
+            "kind": "acknowledge-original-pact-summary"
+          },
+          {
+            "id": "returned-to-map",
+            "kind": "end-original-conversation"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "initial-known-contact",
+            "after_action": "initial-known-contact"
+          },
+          {
+            "id": "treaty-further-business",
+            "after_action": "treaty-further-business"
+          },
+          {
+            "id": "proposal-selected",
+            "after_action": "proposal-selected"
+          },
+          {
+            "id": "proposal-menu",
+            "after_action": "proposal-menu"
+          },
+          {
+            "id": "gift-selected",
+            "after_action": "gift-selected"
+          },
+          {
+            "id": "gift-categories",
+            "after_action": "gift-categories"
+          },
+          {
+            "id": "all-research-selected",
+            "after_action": "all-research-selected"
+          },
+          {
+            "id": "gift-received",
+            "after_action": "gift-received"
+          },
+          {
+            "id": "post-gift-further-business",
+            "after_action": "post-gift-further-business"
+          },
+          {
+            "id": "new-proposal-selected",
+            "after_action": "new-proposal-selected"
+          },
+          {
+            "id": "new-proposal-menu",
+            "after_action": "new-proposal-menu"
+          },
+          {
+            "id": "pact-selected",
+            "after_action": "pact-selected"
+          },
+          {
+            "id": "pact-counteroffer",
+            "after_action": "pact-counteroffer"
+          },
+          {
+            "id": "goodwill-selected",
+            "after_action": "goodwill-selected"
+          },
+          {
+            "id": "pact-accepted",
+            "after_action": "pact-accepted"
+          },
+          {
+            "id": "map-upload-notice",
+            "after_action": "map-upload-notice"
+          },
+          {
+            "id": "pact-summary-notice",
+            "after_action": "pact-summary-notice"
+          },
+          {
+            "id": "pact-further-business",
+            "after_action": "pact-further-business"
+          },
+          {
+            "id": "returned-to-map",
+            "after_action": "returned-to-map"
+          }
+        ]
+      }
+    }
+  ]
+}
