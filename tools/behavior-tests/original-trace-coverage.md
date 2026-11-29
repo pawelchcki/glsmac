@@ -1813,6 +1813,78 @@ The camera stays in place and the mapped shore HUD loses the Scout labels.
 [Original post-fall movement contract](state_trace/cargo-post-sea-fall-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-cargo-post-sea-fall.json)
 
+The stock Colony Pod guide case adds eight checkpoints beyond the original
+production route. Wait selects the Pod and opens the guide. Close reveals
+the same original unit readout, and reselection opens the guide again.
+Don't Show Again keeps it hidden on the next reselection. The viewport
+trace measures both buttons, the three text lines and both ends of the
+line that points to the Pod.
+[Original Colony Pod guide contract](ui/classic-stock-pod-guide.md) ·
+[Original observations](ui/observations/smac-gog-classic-stock-pod-guide.json)
+
+The paired transport slot-reuse cases record ten new all-player checkpoints
+and six native events after the verified fall and Scout movement. The
+funded original production completes a replacement in the old slot seven.
+The Scout still holds raw link seven and the replacement shows zero cargo.
+The original Sentry/Board click changes the Scout order and the display
+to one cargo. The ordinary-stock control produces no replacement.
+[Original transport slot-reuse contract](state_trace/cargo-slot-reuse-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-cargo-slot-reuse.json)
+
+The original two-city Workshop retire case records twelve checkpoints.
+Confirming removes both fielded units and three matching waiting orders.
+Both active projects become Stockpile Energy while credits, minerals and
+unrelated orders stay the same. Gaia's Landing still paints its old
+project on the map immediately afterward. Inspecting the two cities
+refreshes the map so both captions show Stockpile Energy.
+[Original two-city retirement contract](ui/design-workshop-two-base-retirement.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-two-base-retirement.json)
+
+The two classic Lurker cases record 59 checkpoints. The original editor
+accepts the displayed draft 2102, rereads 54 after OK and rereads 53 after
+one ordinary turn, with its flag checked. The second case starts at one.
+The next turn reaches zero and clears the flag. The original Scout stays
+selected at the same tile with one move and No Orders in both branches.
+[Original Lurker countdown contract](ui/classic-scenario-lurking.md) ·
+[Original observations](ui/observations/smac-gog-classic-scenario-lurking.json)
+
+The stock western Pod route adds five checkpoints. The original move from
+`(22,26)` to `(20,26)` reveals a nutrient resource. The Rover becomes
+active. Clicking the Pod recenters the map and opens the original resource
+guide. After closing it, the selected Pod shows Already Moved and the
+original Build Base action refuses the same-turn request. The case measures
+the two map positions, art, guide and refusal in the same Mission Year.
+[Original western Pod contract](ui/classic-stock-pod-west.md) ·
+[Original observations](ui/observations/smac-gog-classic-stock-pod-west.json)
+
+The paired original Hive capital cases add six all-player checkpoints and
+twelve native events. Both begin with the same original units and bilateral
+Commlink. With Vendetta added, the Hive retains Scout Patrol production and
+holds its Scout at the capital. The Commlink branch selects and commits
+Colony Pod and moves the Scout from `(1,3)` to `(3,3)`. The viewport and
+native visibility checks retain the distinction between the visible Gaian
+map and the original offscreen Hive decisions.
+[Original Hive capital guard contract](state_trace/ai-hive-capital-guard-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-capital-guard.json)
+
+The Workshop recreation case records fifteen checkpoints beyond the
+two-city retirement. The original Apply restores Laser Infantry to its
+former slot 66 with the same native recipe, stored cost and prototyped
+flag. The displayed price remains sixteen minerals and both cities offer
+the design again. Active projects, waiting orders, the treasury and
+surviving units stay the same.
+[Original design recreation contract](ui/design-workshop-retired-design-recreation.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-retired-design-recreation.json)
+
+The classic base population case records twenty checkpoints. Increase Base
+Population changes Gaia's Landing from one citizen to two. The city, map
+and tile-stack badges agree with the two visible portraits and nutrient
+consumption rises from two to four. Decrease reverses the change. The
+Formers project and waiting queue persist. The trace retains the original
+viewport rectangles and the map badge location relative to its city caption.
+[Original base population contract](ui/classic-scenario-base-population.md) ·
+[Original observations](ui/observations/smac-gog-classic-scenario-base-population.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

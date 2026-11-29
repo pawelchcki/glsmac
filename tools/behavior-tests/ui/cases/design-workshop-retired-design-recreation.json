@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "name": "Original Workshop recreation of Laser Infantry after two-city Retire",
+  "cases": [
+    {
+      "id": "workshop-recreate-laser-infantry-after-two-city-retire",
+      "algorithm": "ui.workshop_retired_design_recreation.v1",
+      "input": {
+        "start_checkpoint": "return-to-map",
+        "steps": [
+          {
+            "id": "reopen-retired-slot",
+            "screen": "workshop",
+            "controls": [
+              "u"
+            ]
+          },
+          {
+            "id": "open-weapon-picker",
+            "screen": "weapon",
+            "controls": [
+              [
+                294,
+                305
+              ]
+            ]
+          },
+          {
+            "id": "select-laser",
+            "screen": "workshop",
+            "controls": [
+              [
+                400,
+                219
+              ]
+            ]
+          },
+          {
+            "id": "apply-recreated-design",
+            "screen": "workshop",
+            "controls": [
+              [
+                295,
+                500
+              ]
+            ]
+          },
+          {
+            "id": "done",
+            "screen": "map",
+            "controls": [
+              [
+                295,
+                524
+              ]
+            ]
+          },
+          {
+            "id": "reopen-workshop",
+            "screen": "workshop",
+            "controls": [
+              "u"
+            ]
+          },
+          {
+            "id": "select-recreated-card",
+            "screen": "workshop",
+            "controls": [
+              [
+                349,
+                728
+              ]
+            ]
+          },
+          {
+            "id": "leave-reopened-workshop",
+            "screen": "map",
+            "controls": [
+              [
+                728,
+                524
+              ]
+            ]
+          },
+          {
+            "id": "reopen-garden",
+            "screen": "city",
+            "controls": [
+              [
+                528,
+                302
+              ]
+            ],
+            "city": 7
+          },
+          {
+            "id": "inspect-garden-offers",
+            "screen": "queue",
+            "controls": [
+              [
+                188,
+                584
+              ]
+            ],
+            "city": 7
+          },
+          {
+            "id": "focus-garden-laser",
+            "screen": "queue",
+            "controls": [
+              [
+                241,
+                120
+              ]
+            ],
+            "city": 7
+          },
+          {
+            "id": "navigate-to-landing",
+            "screen": "city",
+            "controls": [
+              [
+                768,
+                516
+              ],
+              [
+                279,
+                601
+              ]
+            ],
+            "city": 0
+          },
+          {
+            "id": "inspect-landing-offers",
+            "screen": "queue",
+            "controls": [
+              [
+                188,
+                584
+              ]
+            ],
+            "city": 0
+          },
+          {
+            "id": "finish-map",
+            "screen": "map",
+            "controls": [
+              [
+                768,
+                516
+              ],
+              "Escape"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -60,6 +60,8 @@ class OriginalLocationsTests(unittest.TestCase):
         data = {'trace': [{'id': 'original-frame', 'paint': {
             'pixel_space': VIEWPORT_SPACE,
             'panel': [12, 24, 48, 52],
+            'resource_panel': [10, 20, 50, 55],
+            'garrison_sprite': [23, 30, 43, 50],
             'checkbox': [15, 28, 25, 38],
             'painted_button_bounds': {'confirm': [15, 40, 45, 50]},
             'button_local_bounds': {'confirm': [3, 16, 33, 26]},
@@ -73,13 +75,15 @@ class OriginalLocationsTests(unittest.TestCase):
         found = {path[-2:]: (kind, phase, space, value)
                  for kind, path, _, phase, space, value in walk_geometry(data, ('rectangle', 'point'))}
         self.assertEqual(found[('paint', 'checkbox')], ('rectangle', 'original-frame', VIEWPORT_SPACE, [15, 28, 25, 38]))
+        self.assertEqual(found[('paint', 'resource_panel')][2], VIEWPORT_SPACE)
+        self.assertEqual(found[('paint', 'garrison_sprite')][2], VIEWPORT_SPACE)
         self.assertEqual(found[('painted_button_bounds', 'confirm')][2], VIEWPORT_SPACE)
         self.assertEqual(found[('button_local_bounds', 'confirm')][2], LOCAL)
         self.assertEqual(found[('paint', 'asset_origin')][2], VIEWPORT_SPACE)
         self.assertEqual(found[(0, 'xy')][2], VIEWPORT_SPACE)
         self.assertEqual(found[('camera', 'target_tile_xy')][2], MAP_TILE)
         self.assertEqual(found[('camera', 'pixel_origin_xy')][2], CAMERA_PIXEL)
-        self.assertEqual(len(found), 8)
+        self.assertEqual(len(found), 10)
 
     def test_cli_points_report_original_coordinates_and_source_pointer(self):
         output = StringIO()
