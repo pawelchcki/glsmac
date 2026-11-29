@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "name": "Original Economic Victory market price and scheduling",
+  "cases": [
+    {
+      "id": "original-energy-market-below-threshold",
+      "algorithm": "ui.energy_market.v1",
+      "input": {
+        "seed": 1,
+        "balance": 999,
+        "choice": "below-threshold",
+        "checkpoints": [
+          "opening",
+          "treasury-staged",
+          "shortcut-stays-on-map"
+        ]
+      }
+    },
+    {
+      "id": "original-energy-market-decline",
+      "algorithm": "ui.energy_market.v1",
+      "input": {
+        "seed": 1,
+        "balance": 1000,
+        "choice": "decline",
+        "checkpoints": [
+          "opening",
+          "treasury-staged",
+          "quote",
+          "declined-on-map"
+        ]
+      }
+    },
+    {
+      "id": "original-energy-market-approve",
+      "algorithm": "ui.energy_market.v1",
+      "input": {
+        "seed": 1,
+        "balance": 1000,
+        "choice": "approve",
+        "checkpoints": [
+          "opening",
+          "treasury-staged",
+          "quote",
+          "approve-selected",
+          "market-approved",
+          "active-on-map",
+          "market-after-year"
+        ]
+      }
+    }
+  ]
+}

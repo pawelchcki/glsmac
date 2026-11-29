@@ -1,0 +1,15 @@
+# Original Planetary Council Supreme Leader vote
+
+The original GOG Alien Crossfire 2.0 first Council meets in MY2101. The fixture reuses the seven original factions, arid seed-1 map and reciprocal Gaian Commlink contacts from the [Council agenda observation](planetary-council-locations.md). It adds Mind/Machine Interface to the original Gaian faction source in the private game copy. At the first map checkpoint, native research shows [6, 41] for the Gaian faction. The recorder declares the contacts and this technology. It reads all Council fields from the original.
+
+The original Protocol Director lists Elect Planetary Governor and Unite Behind Me as Supreme Leader. Down selects the second row, then the measured OK opens the Council board. The motion names Deirdre and provides Yea, Nay and Abstain in the lower interface. The other six factions’ Nay markers are already displayed. The human vote field starts at 0 and the six original AI vote fields contain -2. The seven weights are [1, 1, 1, 1, 1, 1, 2].
+
+Clicking the painted Yea changes the human vote field to -1, shows the Gaian Yea marker and moves the tally from Yea 0 / Nay 7 to Yea 1 / Nay 7. The original paints “Measure Fails (3/4 Needed)” and replaces the three controls with OK. Native proposal 1 and candidate slot 1 remain. The native outcome changes from 0 to -1 and the Governor remains -1. Acknowledging the result returns to the open six-row Commlink with the native result retained. The Council itself introduces the rival-to-rival contacts on opening the ballot, as in the earlier Governor route. The rest of the all-player world, including research, units, bases, treasuries, and other diplomatic fields, matches the independent baseline at every checkpoint.
+
+Coordinates are half-open viewport pixels at 1024×768. The native agenda list is [183,419,838,463] with the rendered Supreme Leader row at [183,442,838,462]. The seven Council seats include measured frame, portrait, bright emblem pixels, surname, weight and visible vote markers. The painted motion, candidate, tallies and result notice have their own locations. The Council board root, three voting controls, result OK and returned Commlink are observed in the native widget registry. The settled board has no focused voting or acknowledgment button. The returned map focuses Detail Map.
+
+The record covers the affirmative Gaian vote and failed measure with this opening electorate. Success, other vote selections, abstentions, other weight distributions, post-victory diplomacy, council cooldown and hidden AI decision criteria remain outside this trace. Raw screenshots and originals stay in the private capture directories.
+
+## Repeat the original capture
+
+Use the [original capture dependencies](../state_trace/ai-opening-contract.md#capture) and `compare.py record` with `ui/cases/planetary-supreme-leader-vote.json`. The reference command uses `-m ui.planetary_supreme_leader_vote_original` with a fresh private artifact directory. Two independent runs must agree.

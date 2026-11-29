@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-incoming-hive-tech-expenses-expenses-then-gift",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "verified-original-incoming-first-contact",
+          "profile": "first-contact-tech-expenses-v1",
+          "reference_case": "gaian-first-hive-call-accepts-technology-exchange",
+          "branch": "expenses-then-gift",
+          "expenses": 25
+        },
+        "actions": [
+          {
+            "id": "initial-barter",
+            "kind": "replay-verified-original-incoming-barter"
+          },
+          {
+            "id": "charter-request",
+            "kind": "decline-barter-and-observe-original-data-request"
+          },
+          {
+            "id": "expenses-highlighted",
+            "kind": "highlight-original-25-credit-request"
+          },
+          {
+            "id": "cannot-afford",
+            "kind": "ask-hive-for-original-25-credit-expenses"
+          },
+          {
+            "id": "free-transfer-highlighted",
+            "kind": "highlight-transmission-without-expenses"
+          },
+          {
+            "id": "treaty-offer",
+            "kind": "confirm-technology-transfer-without-expenses"
+          },
+          {
+            "id": "decline-treaty-highlighted",
+            "kind": "highlight-original-treaty-refusal"
+          },
+          {
+            "id": "further-business",
+            "kind": "decline-original-follow-up-treaty"
+          },
+          {
+            "id": "returned-to-map",
+            "kind": "end-original-conversation"
+          },
+          {
+            "id": "commlink-open",
+            "kind": "open-original-commlink-status"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "initial-barter",
+            "after_action": "initial-barter"
+          },
+          {
+            "id": "charter-request",
+            "after_action": "charter-request"
+          },
+          {
+            "id": "expenses-highlighted",
+            "after_action": "expenses-highlighted"
+          },
+          {
+            "id": "cannot-afford",
+            "after_action": "cannot-afford"
+          },
+          {
+            "id": "free-transfer-highlighted",
+            "after_action": "free-transfer-highlighted"
+          },
+          {
+            "id": "treaty-offer",
+            "after_action": "treaty-offer"
+          },
+          {
+            "id": "decline-treaty-highlighted",
+            "after_action": "decline-treaty-highlighted"
+          },
+          {
+            "id": "further-business",
+            "after_action": "further-business"
+          },
+          {
+            "id": "returned-to-map",
+            "after_action": "returned-to-map"
+          },
+          {
+            "id": "commlink-open",
+            "after_action": "commlink-open"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gaian-incoming-hive-tech-expenses-counterbarter",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "verified-original-incoming-first-contact",
+          "profile": "first-contact-tech-expenses-v1",
+          "reference_case": "gaian-first-hive-call-accepts-technology-exchange",
+          "branch": "counterbarter",
+          "expenses": 25
+        },
+        "actions": [
+          {
+            "id": "initial-barter",
+            "kind": "replay-verified-original-incoming-barter"
+          },
+          {
+            "id": "charter-request",
+            "kind": "decline-barter-and-observe-original-data-request"
+          },
+          {
+            "id": "counterbarter-highlighted",
+            "kind": "highlight-reciprocal-doctrine-loyalty-counteroffer"
+          },
+          {
+            "id": "counterbarter-refused",
+            "kind": "propose-original-reciprocal-technology-counteroffer"
+          },
+          {
+            "id": "treaty-offer",
+            "kind": "insist-on-reciprocal-price"
+          },
+          {
+            "id": "decline-treaty-highlighted",
+            "kind": "highlight-original-treaty-refusal"
+          },
+          {
+            "id": "further-business",
+            "kind": "decline-original-follow-up-treaty"
+          },
+          {
+            "id": "returned-to-map",
+            "kind": "end-original-conversation"
+          },
+          {
+            "id": "commlink-open",
+            "kind": "open-original-commlink-status"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "initial-barter",
+            "after_action": "initial-barter"
+          },
+          {
+            "id": "charter-request",
+            "after_action": "charter-request"
+          },
+          {
+            "id": "counterbarter-highlighted",
+            "after_action": "counterbarter-highlighted"
+          },
+          {
+            "id": "counterbarter-refused",
+            "after_action": "counterbarter-refused"
+          },
+          {
+            "id": "treaty-offer",
+            "after_action": "treaty-offer"
+          },
+          {
+            "id": "decline-treaty-highlighted",
+            "after_action": "decline-treaty-highlighted"
+          },
+          {
+            "id": "further-business",
+            "after_action": "further-business"
+          },
+          {
+            "id": "returned-to-map",
+            "after_action": "returned-to-map"
+          },
+          {
+            "id": "commlink-open",
+            "after_action": "commlink-open"
+          }
+        ]
+      }
+    }
+  ]
+}
