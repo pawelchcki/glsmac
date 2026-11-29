@@ -3350,6 +3350,16 @@ actor positions and the other factions match the recorded scope.
 [Original Hive Supply Crawler convoy](state_trace/ai-supply-crawler-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-supply-crawler.json)
 
+The original compact World and Detail Map route adds eleven checkpoints.
+It locates both original toolbar tooltips, the shared pane, viewport
+anchors and the native camera. The original starts without a painted
+overview frame. World clicks move the camera to (19,33) and (25,65).
+C restores the camera fields and the same click in Detail keeps them
+fixed. The trace measures 140 viewport rectangles, 77 native rectangles
+and all original actor and camera coordinate points in the route.
+[Alien Crossfire compact minimap](ui/crossfire-minimap-viewport.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-minimap-viewport.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
