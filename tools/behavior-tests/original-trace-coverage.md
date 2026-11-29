@@ -3196,6 +3196,16 @@ turn glyphs and verifies every faction and actor through MY2102.
 [Original Hive artillery contract](state_trace/ai-hive-artillery-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-artillery.json)
 
+The original Alien Crossfire Workshop at 800×600 adds eleven checkpoints,
+731 viewport rectangles, 234 native client and 234 local rectangles.
+The trace covers its tour, action controls, six cards and twenty visible
+Weapon picker regions. Hover highlights Colony Module in the fourth
+row and third column. The original changes the native weapon from 0
+to 17 and shows Colony Pod at 24 minerals. Cancel and reopening restore
+the Scout Infantry draft and its 8-mineral quote.
+[Alien Crossfire compact Workshop contract](ui/crossfire-workshop-viewport.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-workshop-viewport.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
