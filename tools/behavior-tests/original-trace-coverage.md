@@ -2612,6 +2612,15 @@ Detail Map focus with the earlier tally and native actors unchanged.
 [Original Council cooldown contract](ui/planetary-council-cooldown.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-planetary-council-cooldown.json)
 
+The original Score Datalinks trace adds five checkpoints. Datalinks
+opens Advanced Concepts → Scoring at score 873 and raises the
+native dialog count from one to two. The view has 16 painted
+category controls, 15 library entries and 11 visible article lines.
+Back and Exit each restore the same score report and native world.
+The trace preserves the distinct viewport and registry locations.
+[Original Score Datalinks contract](ui/score-datalinks.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-score-datalinks.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

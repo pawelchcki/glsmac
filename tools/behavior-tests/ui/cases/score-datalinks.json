@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "original-economic-score-datalinks",
+      "algorithm": "ui.score_datalinks.v1",
+      "input": {
+        "checkpoints": [
+          "score",
+          "scoring-before-back",
+          "score-after-back",
+          "scoring-before-exit",
+          "score-after-exit"
+        ]
+      }
+    }
+  ]
+}
