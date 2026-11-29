@@ -3013,6 +3013,17 @@ player slots.
 [Original Repair Bay contract](state_trace/design-workshop-repair-bay.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-repair-bay.json)
 
+The original Alien Crossfire TCP/IP route adds sixteen checkpoints and
+145 measured rectangles across two fresh pairs on private loopback.
+The real Host and Join forms accept typed names. Host returns to the
+Multiplayer title focus, with Wine 11.20 reporting unsupported DirectPlay
+session creation. The original Join error includes Try Again and OK.
+Retry issues another enumeration and the same Game Not Found dialog.
+The trace records the forms, focus, error, retry and return. A successful
+session, lobby and connected turns remain open.
+[Original TCP/IP loopback contract](ui/tcp-loopback.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-tcp-loopback.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
