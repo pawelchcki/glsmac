@@ -40,6 +40,13 @@ TILE_FIELDS = {
     'target_tile', 'target_tile_xy', 'tile_xy', 'top_left_tile_xy', 'xy',
 }
 ACTOR_GROUPS = {'bases', 'units'}
+# These older record fields have a verified source space outside their JSON node.
+OLDER_RECTANGLE_SPACES = {
+    ('map_reserves_before', 'bounds'): VIEWPORT_SPACE,
+    ('obsolete_banner', 'visible_bounds'): VIEWPORT_SPACE,
+    ('initial_mineral_income', 'bounds'): VIEWPORT_SPACE,
+    ('commlink_window', 'bounds'): NATIVE,
+}
 
 
 def is_rectangle(value):
@@ -69,6 +76,8 @@ def known_space(key, parent_key, inherited):
         return NATIVE
     if parent_key == 'battle_rectangles':
         return HUD_LOCAL
+    if inherited == UNSPECIFIED:
+        return OLDER_RECTANGLE_SPACES.get((parent_key, key), inherited)
     return inherited
 
 
@@ -88,8 +97,14 @@ def walk_geometry(node, kinds, path=(), space=UNSPECIFIED, label=None, checkpoin
     parent_key = path[-1] if path else ''
     if isinstance(node, dict):
         space = next((node[key] for key in SPACE_FIELDS if isinstance(node.get(key), str)), space)
-        label = next((node[key] for key in ('label', 'element', 'name', 'text', 'entity_id', 'id')
-                      if isinstance(node.get(key), str)), label)
+        painted_label = node.get('label')
+        if isinstance(painted_label, dict):
+            painted_label = painted_label.get('label')
+        if isinstance(painted_label, str):
+            label = painted_label
+        else:
+            label = next((node[key] for key in ('element', 'name', 'text', 'entity_id', 'id')
+                          if isinstance(node.get(key), str)), label)
         action = node.get('action')
         phase = action.get('id') if isinstance(action, dict) else node.get('id')
         is_checkpoint = len(path) >= 2 and path[-2] in ('trace', 'checkpoints')
@@ -151,6 +166,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--edition', choices=tuple(ORIGINALS.values()))
     parser.add_argument('--case', help='exact recorded case ID')
+    parser.add_argument('--checkpoint', help='exact recorded checkpoint ID')
     parser.add_argument('--space', help='exact recorded coordinate-space name')
     parser.add_argument('--match', help='case-insensitive search across labels and source paths')
     parser.add_argument('--kind', choices=('rectangle', 'point', 'all'), default='rectangle')
@@ -162,9 +178,10 @@ def main(argv=None):
     kinds = ('rectangle', 'point') if args.kind == 'all' else (args.kind,)
     for entry in locations(ROOT, kinds):
         if ((args.edition and entry['edition'] != args.edition) or (args.case and entry['case'] != args.case)
+                or (args.checkpoint and entry['checkpoint'] != args.checkpoint)
                 or (args.space and entry['space'] != args.space)):
             continue
-        if search and search not in ' '.join(entry[key] or '' for key in ('label', 'case', 'pointer', 'source')).casefold():
+        if search and search not in ' '.join(entry[key] or '' for key in ('label', 'case', 'checkpoint', 'pointer', 'source')).casefold():
             continue
         if args.summary:
             counts[entry['space']] += 1

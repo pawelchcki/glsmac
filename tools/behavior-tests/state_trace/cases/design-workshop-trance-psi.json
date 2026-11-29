@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "name": "Original Hypnotic Trance infantry against the Hive Mind Worm",
+  "cases": [
+    {
+      "id": "workshop-trance-psi-scout-control",
+      "algorithm": "reference.workshop_trance_psi.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "map": "40x80 flat arid",
+          "reference_rng_seed": 1,
+          "gaian_added_technology": "Brain",
+          "source_bonus": {"faction": "HIVE", "starting_unit_id": 8},
+          "attacker_tile": [1, 5],
+          "defender_tile": [2, 6],
+          "defender_damage": 9,
+          "added_relationship_flags": 24
+        },
+        "workshop_controls": ["u", [727, 309], "Down", "Escape", [727, 309], "Down", "Return", [295, 500], [725, 524]],
+        "end_turn": [890, 584],
+        "defender_prototype": 2
+      }
+    },
+    {
+      "id": "workshop-trance-psi-trance-defender",
+      "algorithm": "reference.workshop_trance_psi.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "map": "40x80 flat arid",
+          "reference_rng_seed": 1,
+          "gaian_added_technology": "Brain",
+          "source_bonus": {"faction": "HIVE", "starting_unit_id": 8},
+          "attacker_tile": [1, 5],
+          "defender_tile": [2, 6],
+          "defender_damage": 9,
+          "added_relationship_flags": 24
+        },
+        "workshop_controls": ["u", [727, 309], "Down", "Escape", [727, 309], "Down", "Return", [295, 500], [725, 524]],
+        "end_turn": [890, 584],
+        "defender_prototype": 64
+      }
+    }
+  ]
+}
