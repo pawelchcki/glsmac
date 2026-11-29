@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "name": "Original High Morale at infantry birth and first battle",
+  "cases": [
+    {
+      "id": "workshop-high-morale-stock",
+      "algorithm": "reference.workshop_high_morale.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS", "difficulty": "Citizen", "map": "40x80 flat arid",
+          "reference_rng_seed": 1, "seed_before_encounter": 1,
+          "gaian_added_technologies": ["Integ"], "home": [19, 67],
+          "defender_origin": [3, 3], "defender_tile": [20, 68], "added_relationship_flags": 24
+        },
+        "workshop_controls": ["u", [727, 309], "Down", "Return", [295, 500]],
+        "production_prototype": 2, "attack_key": "KP_Next"
+      }
+    },
+    {
+      "id": "workshop-high-morale-trained",
+      "algorithm": "reference.workshop_high_morale.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS", "difficulty": "Citizen", "map": "40x80 flat arid",
+          "reference_rng_seed": 1, "seed_before_encounter": 1,
+          "gaian_added_technologies": ["Integ"], "home": [19, 67],
+          "defender_origin": [3, 3], "defender_tile": [20, 68], "added_relationship_flags": 24
+        },
+        "workshop_controls": ["u", [727, 309], "Down", "Return", [295, 500]],
+        "production_prototype": 64, "attack_key": "KP_Next"
+      }
+    }
+  ]
+}

@@ -2418,6 +2418,16 @@ all player locations and the actual response controls.
 [Original incoming technology expense contract](state_trace/first-contact-tech-expenses.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-first-contact-tech-expenses.json)
 
+The original High Morale comparison adds 28 action checkpoints. Gaia's
+Landing produces each unit in MY2102 through ordinary production.
+Stock Scout Patrol starts Very Green (+). The Workshop's Trained
+Scout Infantry starts Green. The first original attack shows 12:7
+for stock and 14:7 for Trained. Both win. The stock unit becomes
+Green and the Trained unit becomes Disciplined. The trace records
+the birth, city stock, odds, morale lines, and map actor positions.
+[Original High Morale contract](state_trace/design-workshop-high-morale.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-high-morale.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
