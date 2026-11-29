@@ -2650,6 +2650,24 @@ controls and the native actors and visibility masks.
 [Original Cloaking Device contract](state_trace/design-workshop-cloaking-device.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-cloaking-device.json)
 
+The original incoming Governor election adds eight checkpoints after
+the accepted Trade vote. Chairman Yang convenes the Council during
+the next turn, while the original still reads MY2101. The Hive has
+already switched production to a Colony Pod. The original elects Lal,
+and acknowledging the result finishes the turn to MY2102. The trace
+locates the incoming notice, all seats, the ballot and the result.
+[Original incoming Governor contract](ui/planetary-incoming-governor.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-planetary-incoming-governor.json)
+
+The original Classic Conquer time-limit route adds 18 checkpoints
+after eight frozen launch steps. The original scenario controls set
+Final Year to MY2170. An ordinary turn with one achieved objective
+shows Defeat and score 100. Replay ends at MY2169. The original
+Continue choice restores the same six-city and nine-unit world at
+MY2170, with both Gaian targets retained.
+[Original time-limit defeat contract](ui/classic-conquer-time-limit.md) ·
+[Original observations](ui/observations/smac-gog-classic-conquer-time-limit.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
