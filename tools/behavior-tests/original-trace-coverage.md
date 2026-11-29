@@ -2180,6 +2180,50 @@ highlight. The same seeded original map and all actor records persist.
 [Original intelligence scrolling contract](ui/classic-hotseat-dogpile-intelligence.md) ·
 [Original observations](ui/observations/smac-gog-classic-hotseat-dogpile-intelligence.json)
 
+The original Pact withdrawal trace adds nine checkpoints with a declared
+placement of the existing Hive Scout on Gaian tile (18, 66). The confirmed
+reply restores Treaty while the Scout remains exposed. Acknowledging the
+reply opens the Operations Director notice and relocates that same unit to
+the Hive capital (1, 3). The vacated tile clears its vehicle-present bit
+and retains its occupant field. The trace records both positions, their
+visibility and ownership, the notice geometry, and the unchanged digest
+of the other 1,598 tile records.
+[Original Pact withdrawal contract](state_trace/ai-hive-pact-withdrawal-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-pact-withdrawal.json)
+
+The original Classic queue-template trace adds 43 checkpoints across two
+cities, including the founding prefix. Gaia's Landing stores its current
+Formers and two waiting orders in the original named template dialog.
+Loading Twin Queue replaces Test Grove's waiting list immediately. Its
+open city continues painting Scout Patrol, while Base Operations and the
+reopened city already identify Formers as the active project. Deleting a
+copied order changes only the recipient. The trace locates the context
+menus, eight slots, name input, confirmation and city arrows.
+[Original production queue template contract](ui/classic-queue-template.md) ·
+[Original observations](ui/observations/smac-gog-classic-queue-template.json)
+
+The original Scout movement audio pair adds 22 checkpoints. The same
+southeast move and native tile transition give a short virtual PCM signal
+with SFX enabled and silence with SFX disabled. The silent stationary
+map and Music-only output provide controls. The open panel can retain
+Main On after the last individual setting is disabled. Reopening shows
+Main Off. Selecting Music alone restores sustained output before OK.
+The trace locates the tabs, buttons, checkbox rows, slider thumbs and
+changed tiles.
+[Original individual audio contract](ui/individual-audio.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-individual-audio.json)
+
+The original Amphibious Pods pair adds 24 action checkpoints. Both
+branches board a Transport Foil and move to (20, 66) before the original
+Unload command selects the cargo. The normal Scout gets a brief map
+footer and remains aboard unchanged. The Workshop design gets 14:7
+odds against the Hive Scout at (19, 65), survives with two damage and
+Disciplined morale, then settles aboard the original compacted ship.
+The trace records the footer, attack choice, battle geometry, and native
+positions and boarding links.
+[Original Amphibious Pods contract](state_trace/design-workshop-amphibious-assault.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-amphibious-assault.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

@@ -1,0 +1,7 @@
+# Original Amphibious Pods attack from a Transport Foil
+
+Both branches use separate original GOG Alien Crossfire games on the accepted seed-1 coastal terrain. The copied Gaian faction source grants Doctrine: Flexibility and Doctrine: Initiative. Both use the original Workshop to author the Amphibious Pods Scout Infantry. The original Scenario Editor places a stock Transport Foil and either a matched regular Scout Patrol or the authored infantry, all homed at Gaia's Landing. The editor is disabled before boarding.
+
+Both branches use the original Sentry/Board Transport option, move northeast with the loaded ship and invoke Unload Transport to select the infantry on shallow water. The declared encounter on the adjacent dry tile moves one existing, unstacked Hive Scout and sets the two directed relationship flags in the private game. The probe validates the original all-player world outside these fields and seeds the original random state immediately before the genuine attack inputs.
+
+The ordinary branch records the original brief map footer about attacking from the sea and verifies that it clears with the actor and world unchanged. The amphibious branch follows the original odds choice through Proceed, promotion and the milestone back to the map. The comparison records the actual locations and homes of the survivor, ship and defender, including original runtime slot compaction and boarding data. Viewport bounds use exclusive lower-right coordinates at 1024×768. The case covers this one coast, unit matchup and original order path.
