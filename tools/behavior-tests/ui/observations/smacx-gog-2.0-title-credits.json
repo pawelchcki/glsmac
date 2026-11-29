@@ -1,0 +1,599 @@
+{
+  "captured_at": "2026-11-29T03:45:59.704029+00:00",
+  "observations": [
+    {
+      "case_sha256": "b2f71f197fddf587a6f8be8d0280b3b780ef171746e11c534554ddf78c0db1d4",
+      "id": "original-title-credits-escape",
+      "output": {
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "id": "title",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    777,
+                    282,
+                    894,
+                    294
+                  ],
+                  "id": "row-0",
+                  "label": "START GAME",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    775,
+                    357,
+                    897,
+                    372
+                  ],
+                  "id": "row-1",
+                  "label": "QUICK START",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    789,
+                    432,
+                    882,
+                    444
+                  ],
+                  "id": "row-2",
+                  "label": "SCENARIO",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    781,
+                    507,
+                    889,
+                    519
+                  ],
+                  "id": "row-3",
+                  "label": "LOAD GAME",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    772,
+                    582,
+                    899,
+                    594
+                  ],
+                  "id": "row-4",
+                  "label": "MULTIPLAYER",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    770,
+                    657,
+                    900,
+                    669
+                  ],
+                  "id": "row-5",
+                  "label": "VIEW CREDITS",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    787,
+                    732,
+                    884,
+                    744
+                  ],
+                  "id": "row-6",
+                  "label": "EXIT GAME",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "surface": {
+              "caption": null,
+              "entries": [
+                "START GAME",
+                "QUICK START",
+                "SCENARIO",
+                "LOAD GAME",
+                "MULTIPLAYER",
+                "VIEW CREDITS",
+                "EXIT GAME"
+              ],
+              "kind": "sliding-menu",
+              "selected": [
+                "START GAME"
+              ]
+            }
+          },
+          {
+            "id": "credits-motion",
+            "paint": {
+              "direction": "up",
+              "heading_band_bounds": [
+                [
+                  65,
+                  568,
+                  401,
+                  601
+                ],
+                [
+                  65,
+                  530,
+                  401,
+                  567
+                ]
+              ],
+              "heading_ink_span": [
+                75,
+                381
+              ]
+            }
+          },
+          {
+            "id": "return-to-title",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    777,
+                    282,
+                    894,
+                    294
+                  ],
+                  "id": "row-0",
+                  "label": "START GAME",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    775,
+                    357,
+                    897,
+                    372
+                  ],
+                  "id": "row-1",
+                  "label": "QUICK START",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    789,
+                    432,
+                    882,
+                    444
+                  ],
+                  "id": "row-2",
+                  "label": "SCENARIO",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    781,
+                    507,
+                    889,
+                    519
+                  ],
+                  "id": "row-3",
+                  "label": "LOAD GAME",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    772,
+                    582,
+                    899,
+                    594
+                  ],
+                  "id": "row-4",
+                  "label": "MULTIPLAYER",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    770,
+                    657,
+                    900,
+                    669
+                  ],
+                  "id": "row-5",
+                  "label": "VIEW CREDITS",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    787,
+                    732,
+                    884,
+                    744
+                  ],
+                  "id": "row-6",
+                  "label": "EXIT GAME",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "surface": {
+              "caption": null,
+              "entries": [
+                "START GAME",
+                "QUICK START",
+                "SCENARIO",
+                "LOAD GAME",
+                "MULTIPLAYER",
+                "VIEW CREDITS",
+                "EXIT GAME"
+              ],
+              "kind": "sliding-menu",
+              "selected": [
+                "VIEW CREDITS"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case_sha256": "c16f92c023dd08e42957958c733930359b50fb5cf49e66dcad5be31471bc7229",
+      "id": "original-title-credits-mouse",
+      "output": {
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "id": "title",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    777,
+                    282,
+                    894,
+                    294
+                  ],
+                  "id": "row-0",
+                  "label": "START GAME",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    775,
+                    357,
+                    897,
+                    372
+                  ],
+                  "id": "row-1",
+                  "label": "QUICK START",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    789,
+                    432,
+                    882,
+                    444
+                  ],
+                  "id": "row-2",
+                  "label": "SCENARIO",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    781,
+                    507,
+                    889,
+                    519
+                  ],
+                  "id": "row-3",
+                  "label": "LOAD GAME",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    772,
+                    582,
+                    899,
+                    594
+                  ],
+                  "id": "row-4",
+                  "label": "MULTIPLAYER",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    770,
+                    657,
+                    900,
+                    669
+                  ],
+                  "id": "row-5",
+                  "label": "VIEW CREDITS",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    787,
+                    732,
+                    884,
+                    744
+                  ],
+                  "id": "row-6",
+                  "label": "EXIT GAME",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "surface": {
+              "caption": null,
+              "entries": [
+                "START GAME",
+                "QUICK START",
+                "SCENARIO",
+                "LOAD GAME",
+                "MULTIPLAYER",
+                "VIEW CREDITS",
+                "EXIT GAME"
+              ],
+              "kind": "sliding-menu",
+              "selected": [
+                "START GAME"
+              ]
+            }
+          },
+          {
+            "id": "credits-motion",
+            "paint": {
+              "direction": "up",
+              "heading_band_bounds": [
+                [
+                  65,
+                  568,
+                  401,
+                  601
+                ],
+                [
+                  65,
+                  530,
+                  401,
+                  567
+                ]
+              ],
+              "heading_ink_span": [
+                75,
+                381
+              ]
+            }
+          },
+          {
+            "id": "return-to-title",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    777,
+                    282,
+                    894,
+                    294
+                  ],
+                  "id": "row-0",
+                  "label": "START GAME",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    775,
+                    357,
+                    897,
+                    372
+                  ],
+                  "id": "row-1",
+                  "label": "QUICK START",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    789,
+                    432,
+                    882,
+                    444
+                  ],
+                  "id": "row-2",
+                  "label": "SCENARIO",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    781,
+                    507,
+                    889,
+                    519
+                  ],
+                  "id": "row-3",
+                  "label": "LOAD GAME",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    772,
+                    582,
+                    899,
+                    594
+                  ],
+                  "id": "row-4",
+                  "label": "MULTIPLAYER",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    770,
+                    657,
+                    900,
+                    669
+                  ],
+                  "id": "row-5",
+                  "label": "VIEW CREDITS",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    787,
+                    732,
+                    884,
+                    744
+                  ],
+                  "id": "row-6",
+                  "label": "EXIT GAME",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "option",
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "surface": {
+              "caption": null,
+              "entries": [
+                "START GAME",
+                "QUICK START",
+                "SCENARIO",
+                "LOAD GAME",
+                "MULTIPLAYER",
+                "VIEW CREDITS",
+                "EXIT GAME"
+              ],
+              "kind": "sliding-menu",
+              "selected": [
+                "VIEW CREDITS"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "d9a3d3debf614c1cb2ec0ff9880d502c39de0ba0756bb09085da98bd5afd5615",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.title_credits.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "7fcd294b44afd28a57b03cfa28042812e9cc9ed70f386b0f7b5912c542746c0d",
+  "version": 1
+}

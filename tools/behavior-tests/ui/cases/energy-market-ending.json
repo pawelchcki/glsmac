@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "original-economic-ending-leave",
+      "algorithm": "ui.energy_market_ending.v1",
+      "input": {
+        "choice": "leave",
+        "checkpoints": [
+          "credits-entry",
+          "score",
+          "archives",
+          "highest-score",
+          "replay",
+          "game-over",
+          "main-menu"
+        ]
+      }
+    },
+    {
+      "id": "original-economic-ending-continue",
+      "algorithm": "ui.energy_market_ending.v1",
+      "input": {
+        "choice": "continue",
+        "checkpoints": [
+          "credits-entry",
+          "score",
+          "archives",
+          "highest-score",
+          "replay",
+          "game-over",
+          "continue-selected",
+          "continue-on-map",
+          "continue-next-year"
+        ]
+      }
+    }
+  ]
+}

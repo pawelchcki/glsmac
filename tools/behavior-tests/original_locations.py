@@ -223,7 +223,7 @@ def at_path(output, path):
 
 
 def actor_details(output, path):
-    actor_path = path[:-1] if path[-1:] == ('position',) else path
+    actor_path = path[:-1] if path and path[-1] in ('position', 'xy') else path
     if len(actor_path) < 2 or actor_path[-2] not in ACTOR_GROUPS:
         return None
     row = at_path(output, actor_path)
