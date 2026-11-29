@@ -2408,6 +2408,16 @@ element's visibility and selection fields when observed.
 [Original Datalinks category contract](ui/datalinks-category-sweep.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-datalinks-category-sweep.json)
 
+The original incoming expense and barter replies add nineteen
+checkpoints. Yang refuses the 25-credit expenses. Choosing to transmit
+anyway gives the Hive Centauri Ecology and preserves both treasuries.
+The reciprocal Doctrine: Loyalty request gets a separate refusal.
+Insisting on a trade preserves both technologies, and both routes
+finish with original Commlink Truce. The trace records native changes,
+all player locations and the actual response controls.
+[Original incoming technology expense contract](state_trace/first-contact-tech-expenses.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-first-contact-tech-expenses.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
