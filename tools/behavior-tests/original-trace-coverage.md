@@ -2477,6 +2477,24 @@ and read-only mineral check.
 [Original Stockpile Energy contract](ui/classic-stockpile-energy.md) ·
 [Original observations](ui/observations/smac-gog-classic-stockpile-energy.json)
 
+The original Supreme Leader success trace adds 17 checkpoints. Actual
+Scenario Editor clicks raise Gaia's Landing to population 22 before
+the editor is switched off. The original ballot passes 22–7 with
+all seven seats located. The original Diplomatic Victory notice
+leads to the MY2101 chronicle and memorial, with the native tally
+preserved across these screens.
+[Original Supreme Leader success contract](ui/planetary-supreme-leader-success.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-planetary-supreme-leader-success.json)
+
+The original Fungicide Tanks pair adds 44 checkpoints. Both Formers
+use the same original action on Xenofungus at (20, 68). The stock
+Former quotes six turns and clears the tile in MY2107. The Workshop
+Fungicidal Former quotes three and clears it in MY2104. Both still
+quote four turns for Farm. The trace locates the Workshop, order
+picker, work tracker, original world actors and terrain change.
+[Original Fungicide Tanks contract](state_trace/design-workshop-fungicide-tanks.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-fungicide-tanks.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
