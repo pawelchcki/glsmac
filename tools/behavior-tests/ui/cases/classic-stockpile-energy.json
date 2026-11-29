@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "name": "Original Classic matched Stockpile Energy and Formers turns",
+  "cases": [
+    {
+      "id": "classic-gaian-stockpile-energy-matched-formers-turn",
+      "algorithm": "ui.classic_stockpile_energy.v1",
+      "input": {
+        "executable": "terran.exe",
+        "setup_prefix": "classic-conquer-governor-turn-off",
+        "save_name": "TRCQT.SAV",
+        "steps": [
+          {"id": "save-open", "view": "save", "actions": [[650, 523], "ctrl+s"], "files": [], "file_focus": 0, "name": "DEIRDRE OF THE GAIANS, 2101.SAV", "entry_selected": true},
+          {"id": "save-draft", "view": "save", "actions": [{"type": "TRCQT.SAV"}], "files": [], "file_focus": 0, "name": "TRCQT.SAV", "entry_selected": false},
+          {"id": "save-written", "view": "map", "actions": [[436, 512]], "project": "FORMERS"},
+          {"id": "control-before-report", "view": "report", "actions": [[60, 540], [25, 376], [280, 570]], "project": "FORMERS", "stock": 12},
+          {"id": "control-ready-map", "view": "map", "actions": [[635, 521]], "project": "FORMERS"},
+          {"id": "control-turn-warning", "view": "turn-warning", "actions": [[893, 583]]},
+          {"id": "control-turn-confirm", "view": "turn-warning", "actions": [[470, 372]], "yes": true},
+          {"id": "control-turn-result", "view": "map", "actions": [[510, 402]], "project": "FORMERS", "year": 2102},
+          {"id": "control-after-city", "view": "city", "actions": ["Enter"], "project": "FORMERS", "stock": 14, "year": 2102},
+          {"id": "control-after-report", "view": "report", "actions": [[650, 523], [60, 540], [25, 376], [280, 570]], "project": "FORMERS", "stock": 14, "year": 2102},
+          {"id": "control-report-closed", "view": "map", "actions": [[635, 521]], "project": "FORMERS", "year": 2102},
+          {"id": "load-open", "view": "load", "actions": ["ctrl+l"], "files": ["TRCQT.SAV"], "file_focus": 2, "name": "TRCQT.SAV", "entry_selected": true},
+          {"id": "load-summary", "view": "summary", "actions": [[436, 512]]},
+          {"id": "loaded-map", "view": "map", "actions": [[356, 470]], "project": "FORMERS"},
+          {"id": "loaded-city", "view": "city", "actions": ["Enter"], "project": "FORMERS", "stock": 12},
+          {"id": "change-open", "view": "picker", "actions": [[188, 723]], "focus": 2},
+          {"id": "stockpile-focus", "view": "picker", "actions": [[643, 120]], "focus": 3},
+          {"id": "stockpile-selected", "view": "city", "actions": [[561, 515]], "project": "STOCKPILE ENERGY"},
+          {"id": "stockpile-before-report", "view": "report", "actions": [[650, 523], [60, 540], [25, 376], [280, 570]], "project": "STOCKPILE ENERGY", "stock": 0},
+          {"id": "stockpile-ready-map", "view": "map", "actions": [[635, 521]], "project": "STOCKPILE ENERGY"},
+          {"id": "stockpile-turn-warning", "view": "turn-warning", "actions": [[893, 583]]},
+          {"id": "stockpile-turn-confirm", "view": "turn-warning", "actions": [[470, 372]], "yes": true},
+          {"id": "stockpile-turn-result", "view": "map", "actions": [[510, 402]], "project": "STOCKPILE ENERGY", "year": 2102},
+          {"id": "stockpile-after-city", "view": "city", "actions": ["Enter"], "project": "STOCKPILE ENERGY", "year": 2102},
+          {"id": "stockpile-after-report", "view": "report", "actions": [[650, 523], [60, 540], [25, 376], [280, 570]], "project": "STOCKPILE ENERGY", "stock": 0, "year": 2102},
+          {"id": "stockpile-report-closed", "view": "map", "actions": [[635, 521]], "project": "STOCKPILE ENERGY", "year": 2102},
+          {"id": "editor-warning", "view": "warning", "actions": [[25, 538], [25, 466], [233, 11]], "choice": 0},
+          {"id": "editor-warning-yes", "view": "warning", "actions": [[229, 373]], "choice": 1},
+          {"id": "editor-confirmed", "view": "scenario", "actions": [[510, 402], [25, 466]], "active": true},
+          {"id": "editor-city", "view": "city", "actions": ["Escape", [60, 539], [60, 540], [25, 376], [280, 570], [254, 69], [254, 69]], "project": "STOCKPILE ENERGY", "editor": true, "year": 2102},
+          {"id": "stored-minerals", "view": "mineral-readback", "actions": [[780, 307], [600, 578]], "amount": "12"},
+          {"id": "readback-canceled", "view": "city", "actions": [[677, 420]], "project": "STOCKPILE ENERGY", "editor": true, "year": 2102}
+        ]
+      }
+    }
+  ]
+}

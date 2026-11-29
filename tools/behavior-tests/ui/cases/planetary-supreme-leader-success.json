@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "original-council-supreme-leader-22-to-7-victory",
+      "algorithm": "ui.planetary_supreme_leader_success.v1",
+      "input": {
+        "fixture": {
+          "council_reference": "original-council-all-gaian-contacts-agenda",
+          "gaian_known_contacts": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "gaian_added_technology": "MindMac",
+          "capital_population": 22
+        },
+        "actions": [
+          "initial",
+          "editor-warning",
+          "editor-consent",
+          "editor-enabled",
+          "base-before-growth",
+          "population-menu",
+          "grown-base",
+          "map-before-editor-off",
+          "editor-off",
+          "open-commlink",
+          "open-agenda",
+          "highlight-supreme-leader",
+          "open-ballot",
+          "cast-yea",
+          "victory-notice",
+          "victory-chronicle",
+          "memorial"
+        ]
+      }
+    }
+  ]
+}

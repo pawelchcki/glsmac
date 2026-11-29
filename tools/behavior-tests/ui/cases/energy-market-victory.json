@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "original-energy-market-victory",
+      "algorithm": "ui.energy_market_victory.v1",
+      "input": {
+        "seed": 1,
+        "balance": 1000,
+        "checkpoints": [
+          "opening",
+          "treasury-staged",
+          "quote",
+          "approve-selected",
+          "market-approved",
+          "active-on-map",
+          "year-2102",
+          "year-2103",
+          "year-2104",
+          "research-priorities-2105",
+          "year-2105",
+          "year-2106",
+          "year-2107",
+          "year-2108",
+          "year-2109",
+          "year-2110",
+          "breakthrough-2111",
+          "research-priorities-2111",
+          "research-chronicle",
+          "research-memorial",
+          "year-2111",
+          "year-2112",
+          "year-2113",
+          "year-2114",
+          "year-2115",
+          "year-2116",
+          "year-2117",
+          "breakthrough-2118",
+          "year-2118",
+          "year-2119",
+          "year-2120",
+          "victory-notice",
+          "victory-chronicle",
+          "victory-memorial",
+          "epilogue-notice",
+          "epilogue-page"
+        ]
+      }
+    }
+  ]
+}

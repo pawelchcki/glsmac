@@ -2458,6 +2458,79 @@ map HUD, alongside the native fields for all seven factions.
 [Original Economic Victory initiation contract](ui/energy-market.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-energy-market.json)
 
+The original Super Former pair adds eighteen action checkpoints. Both
+units use the genuine Farm command on arid tile (20, 68). The stock
+menu quotes four turns and the Farm flag appears in MY2105. The Super
+Former quotes two and completes in MY2103. Raw work advances by two
+per observed tick on stock and by four on the Super Former. The trace
+records the original Workshop, command, native target and Farm paint.
+[Original Super Former contract](state_trace/design-workshop-super-former.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-super-former.json)
+
+The original Classic Stockpile Energy pair adds 37 checkpoints from a
+shared original save. With mineral intake two, switching to Stockpile
+yields one additional credit across the ordinary turn. Base Operations
+displays 0/0 for Stockpile while the original Edit Minerals field
+still shows the previous twelve minerals. The Formers control reaches
+14/20. The trace locates the picker, project, Economy output, report
+and read-only mineral check.
+[Original Stockpile Energy contract](ui/classic-stockpile-energy.md) ·
+[Original observations](ui/observations/smac-gog-classic-stockpile-energy.json)
+
+The original Supreme Leader success trace adds 17 checkpoints. Actual
+Scenario Editor clicks raise Gaia's Landing to population 22 before
+the editor is switched off. The original ballot passes 22–7 with
+all seven seats located. The original Diplomatic Victory notice
+leads to the MY2101 chronicle and memorial, with the native tally
+preserved across these screens.
+[Original Supreme Leader success contract](ui/planetary-supreme-leader-success.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-planetary-supreme-leader-success.json)
+
+The original Fungicide Tanks pair adds 44 checkpoints. Both Formers
+use the same original action on Xenofungus at (20, 68). The stock
+Former quotes six turns and clears the tile in MY2107. The Workshop
+Fungicidal Former quotes three and clears it in MY2104. Both still
+quote four turns for Farm. The trace locates the Workshop, order
+picker, work tracker, original world actors and terrain change.
+[Original Fungicide Tanks contract](state_trace/design-workshop-fungicide-tanks.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-fungicide-tanks.json)
+
+The original Supreme Leader threshold trace adds 17 checkpoints.
+Twenty actual population increments give Deirdre 21 votes against
+seven rival votes. Yea passes at exactly three quarters. The original
+victory notice, chronicle and memorial retain the tally. The trace
+records the editor controls, all seven ballot seats and the ending
+controls.
+[Original Supreme Leader threshold contract](ui/planetary-supreme-leader-threshold.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-planetary-supreme-leader-threshold.json)
+
+The original Economic Victory countdown adds 36 checkpoints from
+approval through twenty ordinary years. The original shows the
+MY2105 and MY2111 research preferences, two breakthroughs, and
+Economic Victory at the previously quoted MY2121. The ending
+continues through the Gaian chronicle, memorial and first Epilogue
+page. The trace records the original controls, display locations
+and all seven native factions throughout the countdown.
+[Original Economic Victory countdown contract](ui/energy-market-victory.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-energy-market-victory.json)
+
+A separate 17-checkpoint original ballot gives Deirdre 20 of 27
+weighted votes. The actual original vote passes and reaches the
+Diplomatic Victory notice, chronicle and memorial. The capture
+records all seven vote weights and painted choices alongside the
+native outcome.
+[Original 20–7 Supreme Leader contract](ui/planetary-supreme-leader-below-threshold.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-planetary-supreme-leader-below-threshold.json)
+
+The original Classic rehoming trace adds 24 checkpoints after a
+verified 12-checkpoint founding prefix. The independent Scout first
+sets Gaia’s Landing as home. Set Home Base disappears in the field
+and reappears when the Scout reaches Test Grove through normal
+movement. The order transfers the support slot between the cities
+without another move or a change in the observed mineral stocks.
+[Original rehoming contract](ui/classic-home-transfer.md) ·
+[Original observations](ui/observations/smac-gog-classic-home-transfer.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
