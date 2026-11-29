@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire opening movie lookup and startup control",
+  "cases": [
+    {
+      "id": "original-opening-movie-enabled",
+      "algorithm": "ui.opening_movie_request.v1",
+      "input": {
+        "opening_movie_disabled": false,
+        "checkpoints": ["opening-file-lookup", "opening-file-found", "opening-runtime-fault"]
+      }
+    },
+    {
+      "id": "original-opening-movie-disabled",
+      "algorithm": "ui.opening_movie_request.v1",
+      "input": {
+        "opening_movie_disabled": true,
+        "checkpoints": ["title-menu-without-lookup"]
+      }
+    }
+  ]
+}

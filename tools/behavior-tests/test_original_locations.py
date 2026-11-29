@@ -207,5 +207,22 @@ class OriginalLocationsTests(unittest.TestCase):
         self.assertEqual(hidden['bounds'], selected['bounds'])
 
 
+    def test_locations_have_council_boundary_and_calendar_checkpoints(self):
+        case = 'original-council-trade-retry-nineteen-versus-twenty-years'
+        checks = (
+            ('2121-ballot', '/boundary/8/council_window/viewport_bounds'),
+            ('MY2120', '/calendar/17/turn_button'),
+        )
+        for checkpoint, suffix in checks:
+            with self.subTest(checkpoint=checkpoint):
+                output = StringIO()
+                with redirect_stdout(output):
+                    self.assertEqual(main(['--case', case, '--checkpoint', checkpoint]), 0)
+                entries = [json.loads(row) for row in output.getvalue().splitlines()]
+                self.assertTrue(all(row['checkpoint'] == checkpoint for row in entries))
+                self.assertTrue(any(row['space'] == VIEWPORT_SPACE and row['pointer'].endswith(suffix)
+                                    for row in entries))
+
+
 if __name__ == '__main__':
     unittest.main()

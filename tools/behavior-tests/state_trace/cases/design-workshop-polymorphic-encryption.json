@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "name": "Original Workshop Polymorphic Encryption and field Scout subversion",
+  "cases": [
+    {
+      "id": "workshop-polymorphic-encryption-stock-scout",
+      "algorithm": "reference.workshop_polymorphic_encryption.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "map": "40x80 flat arid",
+          "reference_rng_seed": 1,
+          "gaian_added_technology": "Algor",
+          "starting_probe_template": 6,
+          "gaian_probe_treasury": 500,
+          "home": [
+            19,
+            67
+          ],
+          "approach": [
+            21,
+            67
+          ],
+          "target": [
+            22,
+            68
+          ]
+        },
+        "workshop_controls": [
+          "u",
+          [
+            727,
+            309
+          ],
+          "Down",
+          "Return",
+          [
+            295,
+            500
+          ]
+        ],
+        "target_prototype": 2,
+        "approach_move": "KP_Right",
+        "field_move": "KP_Next"
+      }
+    },
+    {
+      "id": "workshop-polymorphic-encryption-secure-scout",
+      "algorithm": "reference.workshop_polymorphic_encryption.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "map": "40x80 flat arid",
+          "reference_rng_seed": 1,
+          "gaian_added_technology": "Algor",
+          "starting_probe_template": 6,
+          "gaian_probe_treasury": 500,
+          "home": [
+            19,
+            67
+          ],
+          "approach": [
+            21,
+            67
+          ],
+          "target": [
+            22,
+            68
+          ]
+        },
+        "workshop_controls": [
+          "u",
+          [
+            727,
+            309
+          ],
+          "Down",
+          "Return",
+          [
+            295,
+            500
+          ]
+        ],
+        "target_prototype": 64,
+        "approach_move": "KP_Right",
+        "field_move": "KP_Next"
+      }
+    }
+  ]
+}

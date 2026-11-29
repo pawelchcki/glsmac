@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "name": "Original Classic Conquer time-limit defeat, score, Replay and continued game",
+  "cases": [
+    {
+      "id": "classic-conquer-final-year-defeat-and-replay",
+      "algorithm": "ui.classic_conquer_time_limit.v1",
+      "input": {
+        "launch_prefix": "classic-conquer-high-garden-land-capture",
+        "launch_checkpoints": 8,
+        "scenario_text_sha256": "123a3f9f3c7cdbdce3ab9dbbe229617048bf50d34e5f195290b0c42e448e1809",
+        "steps": [
+          {"id":"editor-active","view":"editor","actions":[[230,373],[510,402]]},
+          {"id":"stock-scenario-parameters","view":"parameters","actions":[[25,538],[25,466],[240,550]],"final_year":2500},
+          {"id":"draft-final-year","view":"parameters","actions":[[470,417],"Home","Delete","Delete","Delete","Delete","2","1","7","0"],"final_year":2170,"draft":true},
+          {"id":"final-year-committed","view":"editor","actions":[[350,481]]},
+          {"id":"final-year-reread","view":"parameters","actions":[[25,466],[240,550]],"final_year":2170},
+          {"id":"editor-disabled","view":"editor-off","actions":[[668,481],"ctrl+k"],"year":2169},
+          {"id":"objectives-before-deadline","view":"objectives","actions":["equal"],"year":2169},
+          {"id":"deadline-ready-map","view":"map","actions":[[510,412]],"year":2169},
+          {"id":"deadline-turn-warning","view":"turn-warning","actions":[[895,583]],"affirmative":false},
+          {"id":"deadline-turn-yes","view":"turn-warning","actions":[[470,372]],"affirmative":true},
+          {"id":"end-of-scenario","view":"end","actions":[[510,402]]},
+          {"id":"spartan-defeat-score","view":"score","actions":[[510,412]]},
+          {"id":"deadline-replay","view":"replay","actions":[[637,520]]},
+          {"id":"game-over","view":"game-over","actions":[[512,670]],"choice":0},
+          {"id":"continue-selected","view":"game-over","actions":[[340,451]],"choice":1},
+          {"id":"returned-to-scenario","view":"map","actions":[[510,482]],"year":2170},
+          {"id":"objectives-after-continuation","view":"objectives","actions":["equal"],"year":2170},
+          {"id":"continued-map","view":"map","actions":[[510,412]],"year":2170}
+        ]
+      }
+    }
+  ]
+}
