@@ -2438,6 +2438,16 @@ both city labels, map anchors and original action controls.
 [Original Headquarters relocation contract](ui/classic-headquarters-relocation.md) ·
 [Original observations](ui/observations/smac-gog-classic-headquarters-relocation.json)
 
+The original Supreme Leader ballot adds seven checkpoints. With the
+declared Mind/Machine Interface and established Council contacts, the
+original agenda offers the motion alongside Governor. The ballot has
+Yea, Nay and Abstain controls. Deirdre's Yea moves the tally to 1–7 and
+the original reports failure with three quarters needed. Its native
+result persists through Commlink. The agenda, all seven seats, original
+registered voting controls and result OK are measured.
+[Original Supreme Leader contract](ui/planetary-supreme-leader-vote.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-planetary-supreme-leader-vote.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
