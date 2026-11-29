@@ -2297,6 +2297,16 @@ viewport bounds while preserving the camera and all actors.
 [Original selected Scout animation contract](ui/whole-scout-blink.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-whole-scout-blink.json)
 
+The original SFX gain comparison adds 36 checkpoints. With Music and
+Voice off, four branches repeat the same Scout move. Lowering SFX from
+95 to 23 leaves the measured effect at 20–29 percent of the stock peak.
+The low value persists on reopening after OK and Cancel. At volume zero
+the monitor is silent while the SFX switch remains on. The trace records
+the corresponding thumb locations, unchanged other sliders, and native
+movement.
+[Original SFX gain contract](ui/sfx-gain.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-sfx-gain.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

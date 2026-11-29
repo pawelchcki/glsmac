@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "name": "Original Scout movement SFX gain and Preferences persistence",
+  "cases": [
+    {
+      "id": "original-scout-sfx-gain-default",
+      "algorithm": "ui.sfx_gain.v1",
+      "input": {
+        "reference_rng_seed": 1,
+        "drag_x": null,
+        "sfx_value": 95,
+        "close_with": "OK",
+        "expected_relative_peak_band_start": 100,
+        "checkpoints": [
+          "audio-open",
+          "music-off",
+          "voice-off",
+          "apply-isolated-sfx",
+          "gain-open",
+          "volume-before-close",
+          "volume-panel-closed",
+          "scout-move",
+          "volume-reopened"
+        ]
+      }
+    },
+    {
+      "id": "original-scout-sfx-gain-lower-ok",
+      "algorithm": "ui.sfx_gain.v1",
+      "input": {
+        "reference_rng_seed": 1,
+        "drag_x": 623,
+        "sfx_value": 23,
+        "close_with": "OK",
+        "expected_relative_peak_band_start": 20,
+        "checkpoints": [
+          "audio-open",
+          "music-off",
+          "voice-off",
+          "apply-isolated-sfx",
+          "gain-open",
+          "volume-before-close",
+          "volume-panel-closed",
+          "scout-move",
+          "volume-reopened"
+        ]
+      }
+    },
+    {
+      "id": "original-scout-sfx-gain-lower-cancel",
+      "algorithm": "ui.sfx_gain.v1",
+      "input": {
+        "reference_rng_seed": 1,
+        "drag_x": 623,
+        "sfx_value": 23,
+        "close_with": "CANCEL",
+        "expected_relative_peak_band_start": 20,
+        "checkpoints": [
+          "audio-open",
+          "music-off",
+          "voice-off",
+          "apply-isolated-sfx",
+          "gain-open",
+          "volume-before-close",
+          "volume-panel-closed",
+          "scout-move",
+          "volume-reopened"
+        ]
+      }
+    },
+    {
+      "id": "original-scout-sfx-gain-minimum",
+      "algorithm": "ui.sfx_gain.v1",
+      "input": {
+        "reference_rng_seed": 1,
+        "drag_x": 568,
+        "sfx_value": 0,
+        "close_with": "OK",
+        "expected_relative_peak_band_start": 0,
+        "checkpoints": [
+          "audio-open",
+          "music-off",
+          "voice-off",
+          "apply-isolated-sfx",
+          "gain-open",
+          "volume-before-close",
+          "volume-panel-closed",
+          "scout-move",
+          "volume-reopened"
+        ]
+      }
+    }
+  ]
+}
