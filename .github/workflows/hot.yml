@@ -172,7 +172,7 @@ jobs:
           test_score_datalinks test_planetary_charter_vote
           test_classic_conquer_eradication test_workshop_cloaking_device
           test_planetary_incoming_governor test_classic_conquer_time_limit
-          test_workshop_polymorphic_encryption -v
+          test_workshop_polymorphic_encryption test_transcendence_projects -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v

@@ -2678,6 +2678,19 @@ locates the original offers, controls and native actors.
 [Original Polymorphic Encryption contract](state_trace/design-workshop-polymorphic-encryption.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-polymorphic-encryption.json)
 
+Two original Transcendence cases add 59 checkpoints. Both record the city
+chooser before and after Voice of Planet, its actual build in MY2102,
+Datalinks navigation, and the original chronicle. The 51,168-credit Ascent
+quote yields a canceled shortfall with one mineral and 12,466 energy or
+fills all 1,600 minerals and debits the original treasury from 52,466 to
+1,298. The funded route records the Voice operational notice, the Ascent
+completion and chronicle in MY2103, credit letter motion, and the original
+1,536 score. The recorder includes all seven native faction records and
+viewport geometry for the measured controls. Partial Ascent payment and
+movie playback remain open.
+[Original Transcendence contract](ui/transcendence-projects.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-transcendence-projects.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

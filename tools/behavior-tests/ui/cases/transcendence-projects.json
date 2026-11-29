@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "original-transcendence-shortfall",
+      "algorithm": "ui.transcendence_projects.v1",
+      "input": {
+        "seed": 1,
+        "balance": 20000,
+        "choice": "cancel",
+        "checkpoints": [
+          "opening",
+          "preferences-open",
+          "preferences-secret-project-movies",
+          "preferences-interludes",
+          "preferences-committed",
+          "initial-city",
+          "voice-picker",
+          "voice-selected",
+          "voice-production",
+          "voice-quote",
+          "voice-pay-selected",
+          "voice-paid",
+          "voice-ready",
+          "voice-built",
+          "voice-article",
+          "ascent-linked-article",
+          "voice-article-after-back",
+          "voice-chronicle",
+          "voice-memorial",
+          "city-with-voice",
+          "ascent-picker",
+          "ascent-selected",
+          "ascent-production",
+          "ascent-quote",
+          "ascent-unpaid"
+        ]
+      }
+    },
+    {
+      "id": "original-transcendence-completion",
+      "algorithm": "ui.transcendence_projects.v1",
+      "input": {
+        "seed": 1,
+        "balance": 60000,
+        "choice": "approve",
+        "checkpoints": [
+          "opening",
+          "preferences-open",
+          "preferences-secret-project-movies",
+          "preferences-interludes",
+          "preferences-committed",
+          "initial-city",
+          "voice-picker",
+          "voice-selected",
+          "voice-production",
+          "voice-quote",
+          "voice-pay-selected",
+          "voice-paid",
+          "voice-ready",
+          "voice-built",
+          "voice-article",
+          "ascent-linked-article",
+          "voice-article-after-back",
+          "voice-chronicle",
+          "voice-memorial",
+          "city-with-voice",
+          "ascent-picker",
+          "ascent-selected",
+          "ascent-production",
+          "ascent-quote",
+          "ascent-pay-selected",
+          "ascent-paid",
+          "ascent-ready",
+          "voice-operational",
+          "ascent-built",
+          "ascent-completed-article",
+          "ascent-chronicle",
+          "ascent-memorial",
+          "transcendence-credits",
+          "transcendence-score"
+        ]
+      }
+    }
+  ]
+}
