@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "name": "Classic original Scenario Editor reversible accumulated minerals",
+  "cases": [
+    {
+      "id": "classic-gaians-first-base-minerals-increase-and-restore",
+      "algorithm": "ui.classic_scenario_base_minerals.v1",
+      "input": {
+        "executable": "terran.exe",
+        "city_editor_prefix": "classic-gaians-base-population-increase-and-reversal",
+        "steps": [
+          {"id": "city-tour", "view": "city-tour", "actions": ["Enter"]},
+          {"id": "stock-city", "view": "city", "actions": [[472, 735]]},
+          {"id": "stock-map", "view": "map", "actions": [[650, 523]]},
+          {"id": "scenario-disabled", "view": "scenario", "actions": [[25, 538], [25, 466]]},
+          {"id": "editor-warning", "view": "warning", "actions": [[233, 11]], "choice": 0},
+          {"id": "enable-focused", "view": "warning", "actions": [[229, 373]], "choice": 1},
+          {"id": "scenario-enabled", "view": "scenario", "actions": [[510, 402], [25, 466]], "active": true},
+          {"id": "editor-map", "view": "map", "actions": ["Escape", [60, 539]]},
+          {"id": "editor-city", "view": "city", "actions": ["Enter"], "active": true},
+          {"id": "mineral-menu", "view": "base-menu", "actions": [[780, 307]]},
+          {"id": "minerals-baseline", "view": "minerals", "actions": [[600, 578]], "field": "12", "stock": 12},
+          {"id": "cancel-draft", "view": "minerals", "actions": [[267, 380], "BackSpace", "BackSpace", "1", "9"], "field": "19", "stock": 12, "draft": true},
+          {"id": "minerals-cancelled", "view": "city", "actions": [[677, 419]], "active": true, "stock": 12},
+          {"id": "baseline-reread", "view": "minerals", "actions": [[780, 307], [600, 578]], "field": "12", "stock": 12},
+          {"id": "increase-draft", "view": "minerals", "actions": [[267, 380], "BackSpace", "BackSpace", "1", "9"], "field": "19", "stock": 12, "draft": true},
+          {"id": "minerals-increased", "view": "city", "actions": [[344, 419]], "active": true, "stock": 19},
+          {"id": "increase-reread", "view": "minerals", "actions": [[780, 307], [600, 578]], "field": "19", "stock": 19},
+          {"id": "increase-form-closed", "view": "city", "actions": [[677, 419]], "active": true, "stock": 19},
+          {"id": "increased-map", "view": "map", "actions": [[650, 523]]},
+          {"id": "report-increased", "view": "production-report", "actions": [[60, 540], [25, 376], [280, 570]], "stock": 19},
+          {"id": "increased-report-closed", "view": "map", "actions": [[635, 521]]},
+          {"id": "increased-city-reread", "view": "city", "actions": ["Enter"], "active": true, "stock": 19},
+          {"id": "restore-editor", "view": "minerals", "actions": [[780, 307], [600, 578]], "field": "19", "stock": 19},
+          {"id": "restore-draft", "view": "minerals", "actions": [[267, 380], "BackSpace", "BackSpace", "1", "2"], "field": "12", "stock": 19, "draft": true},
+          {"id": "minerals-restored", "view": "city", "actions": [[344, 419]], "active": true, "stock": 12},
+          {"id": "restore-reread", "view": "minerals", "actions": [[780, 307], [600, 578]], "field": "12", "stock": 12},
+          {"id": "restore-form-closed", "view": "city", "actions": [[677, 419]], "active": true, "stock": 12},
+          {"id": "restored-map", "view": "map", "actions": [[650, 523]]},
+          {"id": "report-restored", "view": "production-report", "actions": [[60, 540], [25, 376], [280, 570]], "stock": 12},
+          {"id": "editor-map-restored", "view": "map", "actions": [[635, 521]]}
+        ]
+      }
+    }
+  ]
+}

@@ -1885,6 +1885,87 @@ viewport rectangles and the map badge location relative to its city caption.
 [Original base population contract](ui/classic-scenario-base-population.md) ·
 [Original observations](ui/observations/smac-gog-classic-scenario-base-population.json)
 
+The second Hive guard pair adds four all-player checkpoints and twenty
+native events. Vendetta retains the Scout's order through the next turn
+and its movement reset, with the Scout still at `(1,3)` and Scout Patrol
+production showing seven minerals. With Commlink alone, the original
+nests selection and commit inside the production call, switches back to
+Scout Patrol, and moves the Scout from `(3,3)` to `(4,2)`.
+[Original second Hive guard contract](state_trace/ai-hive-guard-second-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-guard-second.json)
+
+The recreated-design production case adds sixteen checkpoints. The
+original Hurry accepts 82 credits and raises the city store from one
+mineral to sixteen. The next normal turn creates the original slot-66
+Laser Infantry and starts Scout Patrol. The resulting production notice
+and empty native waiting list are both recorded.
+[Original recreated-design production contract](ui/design-workshop-recreated-design-production.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-recreated-design-production.json)
+
+The classic mineral editor case adds thirty checkpoints. Cancel preserves
+twelve accumulated minerals. Confirming nineteen changes the city grid
+and the independent Base Operations report, which shows nineteen of twenty
+and one turn remaining. Restoring twelve returns the original city and
+report values in MY2101.
+[Original base mineral contract](ui/classic-scenario-base-minerals.md) ·
+[Original observations](ui/observations/smac-gog-classic-scenario-base-minerals.json)
+
+The University research pair adds eight all-player checkpoints and 24
+native events. Both routes start with Information Networks. The original
+free-choice call grants Applied Physics or Biogenetics. The later ordinary
+selector starts with two labs and chooses Planetary Networks or Applied
+Physics while holdings stay the same. The outer contexts match the two
+Hive traces. The cause of the University divergence remains unresolved.
+[Original University research contract](state_trace/ai-university-research-variant-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-university-research-variant.json)
+
+The classic Recycling Tanks case adds 25 checkpoints. Original Toggle
+installs the facility from the editor's Not Available row and changes the
+visible Facilities list immediately. Reopening the city refreshes its
+Resource pane, with one additional nutrient, mineral and energy in both
+observed runs. Removing the Tanks immediately clears the facility row.
+Reopening again restores the original intake values.
+[Original facility editor contract](ui/classic-scenario-base-facilities.md) ·
+[Original observations](ui/observations/smac-gog-classic-scenario-base-facilities.json)
+
+The original University completes Applied Physics in four additional normal
+rounds. Eight all-player checkpoints and eleven native events record University
+Base adding three labs to nine, crossing a threshold of ten, acquiring Applied
+Physics, resetting the lab counter and choosing Social Psych within the same
+original research call. The local Turn Complete control and year glyphs are
+measured. The University is outside the player's view in these checkpoints.
+[Original Applied Physics completion contract](state_trace/ai-university-physics-completion-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-university-physics-completion.json)
+
+The Workshop Non-Lethal Methods case adds nineteen checkpoints at one paused
+year. Gaia's Landing has two unmodified drones with a constant Police rating
+of −1. A single Scout lowers the final count to one. Moving it out restores both
+drones, and moving an original Workshop-designed Police Infantry into the city
+removes both. Native actor positions and home IDs accompany the measured
+Workshop controls, citizen portraits, Psych rows and worked-tile markers.
+[Original city policing contract](ui/design-workshop-police-city-effect.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-police-city-effect.json)
+
+The classic Dogpile scenario adds 21 original checkpoints after four matching
+Hotseat opening states. The stock scenario restricts the faction chooser,
+records both phases of the name caret, and lists Yang above Santiago after
+Santiago is accepted first. The covered Hive handoff paints Mission Year 0.
+Opening the turn reveals MY2251, the original Vendetta alert and Probe Team
+guide. Both overlays, their controls and nine map captions have measured
+viewport bounds. The trace ends during the first Hive turn.
+[Original Hotseat Dogpile contract](ui/classic-hotseat-dogpile.md) ·
+[Original observations](ui/observations/smac-gog-classic-hotseat-dogpile.json)
+
+The classic sale case adds 35 checkpoints, including the verified Recycling
+Tanks setup and the transition back to ordinary city controls. The default
+Never Mind preserves reserves and output. The original confirmation adds 20
+energy, immediately removes the facility and returns all three intake rows
+to their pre-installation values. The new balance persists on the map and
+after reopening the city. An observed same-turn Headquarters attempt shows
+the one-facility-per-turn notice. Each treasury delta uses its own opening.
+[Original facility sale contract](ui/classic-sell-facility.md) ·
+[Original observations](ui/observations/smac-gog-classic-sell-facility.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
