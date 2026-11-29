@@ -3186,6 +3186,16 @@ measures the picker, original boarding control, shortcut and cargo HUD.
 [Original Heavy Transport contract](state_trace/design-workshop-heavy-transport.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-heavy-transport.json)
 
+The original Hive Laser Artillery pair adds six checkpoints. Both cases
+use the same declared private design and capture an ordinary opponent
+turn. With the Scout at (3,3), the gun issues six option-1 battle calls,
+each returning zero, and holds at (1,5). With the Scout at (2,6), the
+gun makes one option-0 call and returns to its capital at (1,3). Both
+original defenders stay healthy. The trace measures the city, year and
+turn glyphs and verifies every faction and actor through MY2102.
+[Original Hive artillery contract](state_trace/ai-hive-artillery-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-artillery.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
