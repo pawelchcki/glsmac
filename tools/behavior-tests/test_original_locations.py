@@ -84,6 +84,25 @@ class OriginalLocationsTests(unittest.TestCase):
         native_tile = next(row for row in rows if row['space'] == MAP_TILE)
         self.assertNotIn('viewport_size', native_tile)
 
+    def test_original_fixed_display_menu_and_projection_retain_viewport_dimensions(self):
+        expected = {
+            ('smacx-gog-2.0-design-workshop-fungicide-tanks.json', '/trace/4/menu/headers/0/bounds'),
+            ('smacx-gog-2.0-design-workshop-super-former.json', '/trace/4/menu/headers/0/bounds'),
+            ('smacx-gog-2.0-design-workshop-deep-radar.json', '/newly_visible/0/projected_center'),
+            ('smac-gog-classic-dogpile-home-slots.json', '/painted_home_match/painted_home/bounds'),
+            ('smac-gog-classic-hq-reports.json', '/map_reserves_before/bounds'),
+            ('smac-gog-classic-workshop-laser-obsolete.json', '/obsolete_banner/visible_bounds'),
+            ('smac-gog-classic-workshop-laser-production.json', '/initial_mineral_income/bounds'),
+        }
+        found = set()
+        for row in locations(ROOT, ('rectangle', 'point')):
+            _, _, pointer = row['pointer'].partition('/output')
+            key = Path(row['source']).name, pointer
+            if key in expected:
+                self.assertEqual((row['space'], row['viewport_size']), (VIEWPORT_SPACE, [1024, 768]))
+                found.add(key)
+        self.assertEqual(found, expected)
+
     def test_lookup_preserves_original_lock_availability_and_clipping(self):
         output = {
             'space': VIEWPORT_SPACE, 'size': [800, 600],

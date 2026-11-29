@@ -3119,7 +3119,9 @@ OK clears it. Both outcomes remain visible on reopening.
 
 The Original Locations index adds the verified 1024×768 frame dimensions
 to the Hunter-Seeker editor and diplomacy measurements. Its map tiles
-retain native map coordinates.
+retain native map coordinates. The index also fills the fixed 1024×768
+dimensions for seven earlier original records, including the Deep Radar
+viewport projections and the Super Former and Fungicide menu locations.
 [Original location index](original_locations.py)
 
 The original Classic Headquarters icon route adds twelve checkpoints,
@@ -3130,6 +3132,17 @@ The original Budget displays 91 energy reserves via either route, and
 Close on Score returns to the map in MY2169.
 [Classic report icon contract](ui/classic-report-icons.md) ·
 [Original observations](ui/observations/smac-gog-classic-report-icons.json)
+
+The original Hive Gun Penetrator adds three checkpoints and 113 watched
+native events. The Hive generates the standard Needlejet recipe after
+receiving its declared private Air Power fixture. In its ordinary turn,
+the aircraft evaluates six rival actor tiles, then flies west through
+ten tiles to (8,60). The native trace has zero committed battle entries.
+The visible Scout survives undamaged and the empty Gaian capital keeps
+its owner. The checkpoints measure the original city, turn and year
+glyphs, along with all-player state, camera and native actor locations.
+[Original Hive Needlejet contract](state_trace/ai-hive-needlejet-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-needlejet.json)
 
 ## Other gameplay and presentation domains
 
