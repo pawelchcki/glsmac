@@ -2531,6 +2531,15 @@ without another move or a change in the observed mineral stocks.
 [Original rehoming contract](ui/classic-home-transfer.md) ·
 [Original observations](ui/observations/smac-gog-classic-home-transfer.json)
 
+The original Supreme Leader boundary pair adds 32 checkpoints.
+With the same six rival Nays totaling seven votes, the original
+fails at 17 Gaian votes and passes at 18. The failed ballot returns
+to Commlink and preserves the tally. The successful ballot reaches
+Diplomatic Victory, chronicle and memorial. All seven ballot seats,
+the two outcome labels and the acknowledgment controls are located.
+[Original Supreme Leader boundary contract](ui/planetary-supreme-leader-boundary.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-planetary-supreme-leader-boundary.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
