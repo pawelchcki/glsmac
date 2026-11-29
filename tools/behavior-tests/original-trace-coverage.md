@@ -2723,6 +2723,16 @@ An ordinary second move reproduces the original Scout auto-selection.
 [Classic fresh save and load contract](ui/classic-conquer-save-resume.md) ·
 [Original observations](ui/observations/smac-gog-classic-conquer-save-resume.json)
 
+The original non-Governor Council retry adds 19 annual checks and nine
+boundary checkpoints. The same Trade Pact row at MY2120 opens the
+original 20-year restriction notice and names MY2101 as the last call.
+A normal turn to MY2121 opens the ballot. Lal stays Governor, Morgan votes
+Yea, five other rivals vote Nay, and the human ballot stays uncast.
+The location index accepts `2120-notice`, `2121-ballot`, and annual keys
+such as `MY2120`. The Governor's separate 10-year boundary remains open.
+[Original elapsed Council contract](ui/planetary-council-elapsed.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-planetary-council-elapsed.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
