@@ -2567,6 +2567,17 @@ award acknowledgment and native world before and after.
 [Original Salvage Unity Fusion Core contract](ui/planetary-salvage-vote.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-planetary-salvage-vote.json)
 
+The original Classic Conquer trace adds 27 checkpoints. An ordinary
+attack defeats the Scout defending Gaia’s High Garden. The city
+changes its project from Formers to Scout Patrol while still Gaian.
+The Rover’s next move captures the city for Sparta, holds population at
+two and diverts 87 credits. The formerly damaged Rover becomes healthy
+and remains independent. Virgin Soil stays Gaian and switches to Formers
+on the return to the original map. The trace locates the combat, city
+controls, original roster and native actors.
+[Original defended capture contract](ui/classic-conquer-capture.md) ·
+[Original observations](ui/observations/smac-gog-classic-conquer-capture.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "name": "Original Classic Spartan Rover defeats a Gaian defender and captures High Garden",
+  "cases": [
+    {
+      "id": "classic-conquer-high-garden-land-capture",
+      "algorithm": "ui.classic_conquer_capture.v1",
+      "input": {
+        "executable": "terran.exe",
+        "asset": "Alpha Centauri Scenarios/3Conquer/conquer.SC",
+        "asset_sha256": "d53a50102abbb3e58b634693b8136ec4ef2c5dca39d8723e97780fb9579e6b45",
+        "seed": 1,
+        "steps": [
+          {"id":"scenario-menu","view":"scenario","actions":[[826,436]]},
+          {"id":"scenario-root","view":"root","actions":[[826,513]]},
+          {"id":"shipped-scenarios","view":"stock","actions":[{"double":[465,225]}]},
+          {"id":"conquer-selected","view":"file","actions":[{"double":[420,269]}]},
+          {"id":"conquest-briefing","view":"briefing","actions":[[445,521]]},
+          {"id":"stock-world","view":"initial","actions":[[510,459]],"world":true},
+          {"id":"editor-warning","view":"warning","actions":["ctrl+k"]},
+          {"id":"adjacent-dry-tile","view":"stage","actions":[[230,373],[510,402],"v","KP_Home","KP_Home","KP_Up","KP_Up","KP_Up"],"world":true},
+          {"id":"create-unit","view":"design","actions":[[25,538],[25,466],[285,71]],"selected":"COLONY POD"},
+          {"id":"rover-selected","view":"design","actions":[[310,487]],"selected":"UNITY ROVER"},
+          {"id":"morale-open","view":"morale","actions":[[510,519]],"selected":"DISCIPLINED"},
+          {"id":"elite-selected","view":"morale","actions":[[371,441]],"selected":"ELITE"},
+          {"id":"elite-rover-ready","view":"design","actions":[[510,473]],"selected":"UNITY ROVER"},
+          {"id":"rover-created","view":"contact","actions":[[647,520]],"world":true},
+          {"id":"close-channel-focused","view":"contact","actions":[[325,447]],"close":true},
+          {"id":"gaian-response","view":"hostile","actions":[[510,499]]},
+          {"id":"editor-off","view":"editor-off","actions":[[510,470],"ctrl+k"],"world":true},
+          {"id":"foreign-unit-guide","view":"foreign-guide","actions":[[436,122],"a"]},
+          {"id":"before-attack","view":"ready","actions":[[324,735],[534,309],"a"],"world":true},
+          {"id":"defender-defeated","view":"damage-guide","actions":["KP_Up"],"seed_before":true,"world":true},
+          {"id":"after-combat-before-entry","view":"damage-map","actions":[[324,735]],"world":true},
+          {"id":"ordinary-entry-captures-base","view":"capture","actions":["KP_Up"],"world":true},
+          {"id":"captured-map","view":"captured","actions":[[510,433],"Return"],"world":true},
+          {"id":"captured-resource","view":"city","actions":[{"double":[530,259]}],"tab":"resource","world":true},
+          {"id":"captured-support","view":"city","actions":[[509,309]],"tab":"support","world":true},
+          {"id":"captured-city-closed","view":"closed","actions":[[648,523]],"world":true}
+        ]
+      }
+    }
+  ]
+}
