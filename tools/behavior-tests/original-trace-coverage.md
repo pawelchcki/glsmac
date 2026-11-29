@@ -2859,6 +2859,17 @@ sinking. A successful boarding outcome remains open.
 [Original Marine Detachment contract](state_trace/design-workshop-marine-detachment.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-marine-detachment.json)
 
+The original Classic autosave rotation adds 19 checkpoints after the seven
+recorded first-autosave checkpoints. Enabled MY2113 writes slot 1. Enabled
+MY2114 writes the new state to slot 1 and moves the original bytes to slot 2.
+Independent original Loads restore the two respective years, city stocks,
+four and five units, and both Mind Worm routes. The newest entry opens the
+original Mind Worm tutorial and recenters its map pointer. The measured
+selector, notices, player slots and city and unit tiles are all preserved.
+Capacity and expiration beyond the two writes remain open.
+[Classic autosave slots contract](ui/classic-autosave-slots.md) ·
+[Original observations](ui/observations/smac-gog-classic-autosave-slots.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

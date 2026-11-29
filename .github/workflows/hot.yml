@@ -180,7 +180,7 @@ jobs:
           test_scout_patrol_locations test_planetary_governor_cooldown
           test_classic_save_overwrite test_scout_patrol_waypoint
           test_classic_autosave test_scout_patrol_encounter
-          test_workshop_marine_detachment -v
+          test_workshop_marine_detachment test_classic_autosave_slots -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v
