@@ -3045,6 +3045,18 @@ return the declared focus to Multiplayer.
 [Alien Crossfire 800×600 menu contract](ui/crossfire-menu-viewport.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-menu-viewport.json)
 
+The original Hunter-Seeker comparison adds sixteen checkpoints. Its
+Scenario Editor assigns the project to Gaia's Landing through measured
+project and location pickers. The native table confirms entry 15 at the
+capital. On the ordinary Hive turn the Probe moves to (18,68), and Yang
+opens Channel 10. Closing the original call resumes the turn and the
+Probe finishes at (17,67). In the watched interval the records contain
+the Probe movements and the same Gaian-only Centauri Ecology ownership.
+The trace checks the protected capital, notice geometry and native actor
+state through MY2102.
+[Original Hunter-Seeker Probe contract](state_trace/ai-hive-probe-hunter-seeker-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-probe-hunter-seeker.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
