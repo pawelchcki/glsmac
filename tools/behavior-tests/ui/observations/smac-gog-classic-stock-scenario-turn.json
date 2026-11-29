@@ -1,0 +1,3412 @@
+{
+  "captured_at": "2026-11-28T22:29:35.786123+00:00",
+  "observations": [
+    {
+      "case_sha256": "180406d62495eb7c52e3e93cd7982df8a3b507c82318a51c3b109629a74136b1",
+      "id": "classic-stock-explore-first-colony-pod-production",
+      "output": {
+        "prefix": "classic-stock-explore-and-expand-objectives",
+        "prefix_checkpoints": 17,
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "id": "opening-map",
+            "locations": {
+              "base": {
+                "project": {
+                  "bounds": [
+                    383,
+                    393,
+                    479,
+                    404
+                  ],
+                  "label": "(GOV: COLONY POD)"
+                },
+                "sprite": [
+                  413,
+                  345,
+                  452,
+                  360
+                ],
+                "title": {
+                  "bounds": [
+                    385,
+                    379,
+                    481,
+                    390
+                  ],
+                  "label": "SPARTA COMMAND"
+                }
+              },
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    853,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      833,
+                      743,
+                      853,
+                      752
+                    ],
+                    "label": "120"
+                  },
+                  "label": "ENERGY: 120"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2112"
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "tile": {
+                "bounds": [
+                  189,
+                  681,
+                  232,
+                  692
+                ],
+                "label": "(24,24)"
+              },
+              "turn_complete": [
+                783,
+                572,
+                1016,
+                595
+              ],
+              "unit": {
+                "home": {
+                  "bounds": [
+                    15,
+                    679,
+                    111,
+                    695
+                  ],
+                  "label": "SPARTA COMMAND"
+                },
+                "moves": {
+                  "bounds": [
+                    15,
+                    694,
+                    61,
+                    707
+                  ],
+                  "label": "MOVES: 2"
+                },
+                "orders": {
+                  "bounds": [
+                    15,
+                    712,
+                    70,
+                    721
+                  ],
+                  "label": "NO ORDERS"
+                }
+              },
+              "view": "gameplay"
+            }
+          },
+          {
+            "id": "decline-warning",
+            "locations": {
+              "choices": [
+                {
+                  "bounds": [
+                    272,
+                    340,
+                    749,
+                    360
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      276,
+                      344,
+                      325,
+                      356
+                    ],
+                    "label": "CANCEL."
+                  },
+                  "label": "CANCEL.",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    272,
+                    362,
+                    749,
+                    382
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      275,
+                      366,
+                      397,
+                      379
+                    ],
+                    "label": "YES, END THE TURN."
+                  },
+                  "label": "YES, END THE TURN.",
+                  "selected": false
+                }
+              ],
+              "content_frame": [
+                266,
+                287,
+                757,
+                386
+              ],
+              "ok": {
+                "bounds": [
+                  272,
+                  392,
+                  749,
+                  412
+                ],
+                "glyph": {
+                  "bounds": [
+                    501,
+                    396,
+                    520,
+                    408
+                  ],
+                  "label": "OK"
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "bounds": [
+                  428,
+                  266,
+                  592,
+                  276
+                ],
+                "label": "OPERATIONS DIRECTOR"
+              },
+              "title_frame": [
+                266,
+                259,
+                757,
+                283
+              ],
+              "view": "turn-warning",
+              "warning_bounds": [
+                [
+                  273,
+                  293,
+                  749,
+                  308
+                ],
+                [
+                  273,
+                  313,
+                  393,
+                  325
+                ]
+              ]
+            }
+          },
+          {
+            "id": "cancel-preserves-opening",
+            "locations": {
+              "base": {
+                "project": {
+                  "bounds": [
+                    383,
+                    393,
+                    479,
+                    404
+                  ],
+                  "label": "(GOV: COLONY POD)"
+                },
+                "sprite": [
+                  413,
+                  345,
+                  452,
+                  360
+                ],
+                "title": {
+                  "bounds": [
+                    385,
+                    379,
+                    481,
+                    390
+                  ],
+                  "label": "SPARTA COMMAND"
+                }
+              },
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    853,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      833,
+                      743,
+                      853,
+                      752
+                    ],
+                    "label": "120"
+                  },
+                  "label": "ENERGY: 120"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2112"
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "tile": {
+                "bounds": [
+                  189,
+                  681,
+                  232,
+                  692
+                ],
+                "label": "(24,24)"
+              },
+              "turn_complete": [
+                783,
+                572,
+                1016,
+                595
+              ],
+              "unit": {
+                "home": {
+                  "bounds": [
+                    15,
+                    679,
+                    111,
+                    695
+                  ],
+                  "label": "SPARTA COMMAND"
+                },
+                "moves": {
+                  "bounds": [
+                    15,
+                    694,
+                    61,
+                    707
+                  ],
+                  "label": "MOVES: 2"
+                },
+                "orders": {
+                  "bounds": [
+                    15,
+                    712,
+                    70,
+                    721
+                  ],
+                  "label": "NO ORDERS"
+                }
+              },
+              "view": "gameplay"
+            }
+          },
+          {
+            "id": "city-two-turns",
+            "locations": {
+              "citizen_portraits": [
+                {
+                  "bounds": [
+                    269,
+                    628,
+                    307,
+                    676
+                  ]
+                },
+                {
+                  "bounds": [
+                    317,
+                    628,
+                    355,
+                    676
+                  ]
+                }
+              ],
+              "city": {
+                "bounds": [
+                  380,
+                  590,
+                  644,
+                  614
+                ],
+                "label": "SPARTA COMMAND"
+              },
+              "energy": {
+                "bounds": [
+                  228,
+                  474,
+                  248,
+                  483
+                ],
+                "label": "120"
+              },
+              "estimate": {
+                "bounds": [
+                  43,
+                  729,
+                  100,
+                  738
+                ],
+                "label": "TURNS: 2"
+              },
+              "facilities": {
+                "bounds": [
+                  721,
+                  106,
+                  834,
+                  116
+                ],
+                "label": "BASE FACILITIES"
+              },
+              "frame": [
+                176,
+                98,
+                848,
+                537
+              ],
+              "mineral_cells": [
+                {
+                  "bounds": [
+                    19,
+                    660,
+                    29,
+                    679
+                  ],
+                  "column": 0,
+                  "filled": true,
+                  "row": 0
+                },
+                {
+                  "bounds": [
+                    31,
+                    660,
+                    41,
+                    679
+                  ],
+                  "column": 1,
+                  "filled": true,
+                  "row": 0
+                },
+                {
+                  "bounds": [
+                    43,
+                    660,
+                    53,
+                    679
+                  ],
+                  "column": 2,
+                  "filled": true,
+                  "row": 0
+                },
+                {
+                  "bounds": [
+                    55,
+                    660,
+                    65,
+                    679
+                  ],
+                  "column": 3,
+                  "filled": true,
+                  "row": 0
+                },
+                {
+                  "bounds": [
+                    67,
+                    660,
+                    77,
+                    679
+                  ],
+                  "column": 4,
+                  "filled": true,
+                  "row": 0
+                },
+                {
+                  "bounds": [
+                    79,
+                    660,
+                    89,
+                    679
+                  ],
+                  "column": 5,
+                  "filled": true,
+                  "row": 0
+                },
+                {
+                  "bounds": [
+                    91,
+                    660,
+                    101,
+                    679
+                  ],
+                  "column": 6,
+                  "filled": true,
+                  "row": 0
+                },
+                {
+                  "bounds": [
+                    103,
+                    660,
+                    113,
+                    679
+                  ],
+                  "column": 7,
+                  "filled": true,
+                  "row": 0
+                },
+                {
+                  "bounds": [
+                    115,
+                    660,
+                    125,
+                    679
+                  ],
+                  "column": 8,
+                  "filled": true,
+                  "row": 0
+                },
+                {
+                  "bounds": [
+                    19,
+                    681,
+                    29,
+                    700
+                  ],
+                  "column": 0,
+                  "filled": true,
+                  "row": 1
+                },
+                {
+                  "bounds": [
+                    31,
+                    681,
+                    41,
+                    700
+                  ],
+                  "column": 1,
+                  "filled": true,
+                  "row": 1
+                },
+                {
+                  "bounds": [
+                    43,
+                    681,
+                    53,
+                    700
+                  ],
+                  "column": 2,
+                  "filled": true,
+                  "row": 1
+                },
+                {
+                  "bounds": [
+                    55,
+                    681,
+                    65,
+                    700
+                  ],
+                  "column": 3,
+                  "filled": true,
+                  "row": 1
+                },
+                {
+                  "bounds": [
+                    67,
+                    681,
+                    77,
+                    700
+                  ],
+                  "column": 4,
+                  "filled": true,
+                  "row": 1
+                },
+                {
+                  "bounds": [
+                    79,
+                    681,
+                    89,
+                    700
+                  ],
+                  "column": 5,
+                  "filled": true,
+                  "row": 1
+                },
+                {
+                  "bounds": [
+                    91,
+                    681,
+                    101,
+                    700
+                  ],
+                  "column": 6,
+                  "filled": true,
+                  "row": 1
+                },
+                {
+                  "bounds": [
+                    103,
+                    681,
+                    113,
+                    700
+                  ],
+                  "column": 7,
+                  "filled": true,
+                  "row": 1
+                },
+                {
+                  "bounds": [
+                    115,
+                    681,
+                    125,
+                    700
+                  ],
+                  "column": 8,
+                  "filled": true,
+                  "row": 1
+                },
+                {
+                  "bounds": [
+                    19,
+                    702,
+                    29,
+                    721
+                  ],
+                  "column": 0,
+                  "filled": true,
+                  "row": 2
+                },
+                {
+                  "bounds": [
+                    31,
+                    702,
+                    41,
+                    721
+                  ],
+                  "column": 1,
+                  "filled": true,
+                  "row": 2
+                },
+                {
+                  "bounds": [
+                    43,
+                    702,
+                    53,
+                    721
+                  ],
+                  "column": 2,
+                  "filled": true,
+                  "row": 2
+                },
+                {
+                  "bounds": [
+                    55,
+                    702,
+                    65,
+                    721
+                  ],
+                  "column": 3,
+                  "filled": true,
+                  "row": 2
+                },
+                {
+                  "bounds": [
+                    67,
+                    702,
+                    77,
+                    721
+                  ],
+                  "column": 4,
+                  "filled": false,
+                  "row": 2
+                },
+                {
+                  "bounds": [
+                    79,
+                    702,
+                    89,
+                    721
+                  ],
+                  "column": 5,
+                  "filled": false,
+                  "row": 2
+                },
+                {
+                  "bounds": [
+                    91,
+                    702,
+                    101,
+                    721
+                  ],
+                  "column": 6,
+                  "filled": false,
+                  "row": 2
+                },
+                {
+                  "bounds": [
+                    103,
+                    702,
+                    113,
+                    721
+                  ],
+                  "column": 7,
+                  "filled": false,
+                  "row": 2
+                },
+                {
+                  "bounds": [
+                    115,
+                    702,
+                    125,
+                    721
+                  ],
+                  "column": 8,
+                  "filled": false,
+                  "row": 2
+                }
+              ],
+              "ok": {
+                "bounds": [
+                  530,
+                  514,
+                  768,
+                  534
+                ],
+                "glyph": {
+                  "bounds": [
+                    639,
+                    519,
+                    658,
+                    529
+                  ],
+                  "label": "OK"
+                }
+              },
+              "project": {
+                "bounds": [
+                  32,
+                  643,
+                  108,
+                  652
+                ],
+                "label": "COLONY POD"
+              },
+              "queue_rows": [
+                {
+                  "bounds": [
+                    149,
+                    601,
+                    219,
+                    612
+                  ],
+                  "label": "1. EMPTY SLOT"
+                },
+                {
+                  "bounds": [
+                    149,
+                    615,
+                    219,
+                    626
+                  ],
+                  "label": "2. EMPTY SLOT"
+                },
+                {
+                  "bounds": [
+                    149,
+                    629,
+                    219,
+                    640
+                  ],
+                  "label": "3. EMPTY SLOT"
+                },
+                {
+                  "bounds": [
+                    148,
+                    643,
+                    219,
+                    654
+                  ],
+                  "label": "4. EMPTY SLOT"
+                },
+                {
+                  "bounds": [
+                    149,
+                    657,
+                    219,
+                    668
+                  ],
+                  "label": "5. EMPTY SLOT"
+                },
+                {
+                  "bounds": [
+                    149,
+                    671,
+                    219,
+                    682
+                  ],
+                  "label": "6. EMPTY SLOT"
+                },
+                {
+                  "bounds": [
+                    149,
+                    685,
+                    219,
+                    696
+                  ],
+                  "label": "7. EMPTY SLOT"
+                },
+                {
+                  "bounds": [
+                    149,
+                    699,
+                    219,
+                    710
+                  ],
+                  "label": "8. EMPTY SLOT"
+                }
+              ],
+              "resource_tabs": [
+                {
+                  "bounds": [
+                    318,
+                    299,
+                    446,
+                    319
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      344,
+                      304,
+                      420,
+                      314
+                    ],
+                    "label": "RESOURCE"
+                  },
+                  "label": "RESOURCE",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    448,
+                    299,
+                    576,
+                    319
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      478,
+                      304,
+                      544,
+                      314
+                    ],
+                    "label": "SUPPORT"
+                  },
+                  "label": "SUPPORT",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    578,
+                    299,
+                    706,
+                    319
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      619,
+                      304,
+                      665,
+                      314
+                    ],
+                    "label": "PSYCH"
+                  },
+                  "label": "PSYCH",
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "stationed_units": [
+                {
+                  "bounds": [
+                    253,
+                    711,
+                    286,
+                    756
+                  ]
+                }
+              ],
+              "view": "city-resource",
+              "year": {
+                "bounds": [
+                  210,
+                  460,
+                  236,
+                  469
+                ],
+                "label": "2112"
+              }
+            }
+          },
+          {
+            "id": "city-closed-before-first-turn",
+            "locations": {
+              "base": {
+                "project": {
+                  "bounds": [
+                    479,
+                    345,
+                    575,
+                    356
+                  ],
+                  "label": "(GOV: COLONY POD)"
+                },
+                "sprite": [
+                  509,
+                  297,
+                  548,
+                  312
+                ],
+                "title": {
+                  "bounds": [
+                    481,
+                    331,
+                    577,
+                    342
+                  ],
+                  "label": "SPARTA COMMAND"
+                }
+              },
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    853,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      833,
+                      743,
+                      853,
+                      752
+                    ],
+                    "label": "120"
+                  },
+                  "label": "ENERGY: 120"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2112"
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "tile": {
+                "bounds": [
+                  189,
+                  681,
+                  232,
+                  692
+                ],
+                "label": "(24,24)"
+              },
+              "turn_complete": [
+                783,
+                572,
+                1016,
+                595
+              ],
+              "unit": {
+                "home": {
+                  "bounds": [
+                    15,
+                    679,
+                    111,
+                    695
+                  ],
+                  "label": "SPARTA COMMAND"
+                },
+                "moves": {
+                  "bounds": [
+                    15,
+                    694,
+                    61,
+                    707
+                  ],
+                  "label": "MOVES: 2"
+                },
+                "orders": {
+                  "bounds": [
+                    15,
+                    712,
+                    70,
+                    721
+                  ],
+                  "label": "NO ORDERS"
+                }
+              },
+              "view": "gameplay"
+            }
+          },
+          {
+            "id": "first-turn-warning",
+            "locations": {
+              "choices": [
+                {
+                  "bounds": [
+                    272,
+                    340,
+                    749,
+                    360
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      276,
+                      344,
+                      325,
+                      356
+                    ],
+                    "label": "CANCEL."
+                  },
+                  "label": "CANCEL.",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    272,
+                    362,
+                    749,
+                    382
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      275,
+                      366,
+                      397,
+                      379
+                    ],
+                    "label": "YES, END THE TURN."
+                  },
+                  "label": "YES, END THE TURN.",
+                  "selected": false
+                }
+              ],
+              "content_frame": [
+                266,
+                287,
+                757,
+                386
+              ],
+              "ok": {
+                "bounds": [
+                  272,
+                  392,
+                  749,
+                  412
+                ],
+                "glyph": {
+                  "bounds": [
+                    501,
+                    396,
+                    520,
+                    408
+                  ],
+                  "label": "OK"
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "bounds": [
+                  428,
+                  266,
+                  592,
+                  276
+                ],
+                "label": "OPERATIONS DIRECTOR"
+              },
+              "title_frame": [
+                266,
+                259,
+                757,
+                283
+              ],
+              "view": "turn-warning",
+              "warning_bounds": [
+                [
+                  273,
+                  293,
+                  749,
+                  308
+                ],
+                [
+                  273,
+                  313,
+                  393,
+                  325
+                ]
+              ]
+            }
+          },
+          {
+            "id": "first-turn-yes",
+            "locations": {
+              "choices": [
+                {
+                  "bounds": [
+                    272,
+                    340,
+                    749,
+                    360
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      276,
+                      344,
+                      325,
+                      356
+                    ],
+                    "label": "CANCEL."
+                  },
+                  "label": "CANCEL.",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    272,
+                    362,
+                    749,
+                    382
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      275,
+                      366,
+                      397,
+                      379
+                    ],
+                    "label": "YES, END THE TURN."
+                  },
+                  "label": "YES, END THE TURN.",
+                  "selected": true
+                }
+              ],
+              "content_frame": [
+                266,
+                287,
+                757,
+                386
+              ],
+              "ok": {
+                "bounds": [
+                  272,
+                  392,
+                  749,
+                  412
+                ],
+                "glyph": {
+                  "bounds": [
+                    501,
+                    396,
+                    520,
+                    408
+                  ],
+                  "label": "OK"
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "bounds": [
+                  428,
+                  266,
+                  592,
+                  276
+                ],
+                "label": "OPERATIONS DIRECTOR"
+              },
+              "title_frame": [
+                266,
+                259,
+                757,
+                283
+              ],
+              "view": "turn-warning",
+              "warning_bounds": [
+                [
+                  273,
+                  293,
+                  749,
+                  308
+                ],
+                [
+                  273,
+                  313,
+                  393,
+                  325
+                ]
+              ]
+            }
+          },
+          {
+            "id": "first-turn-advanced",
+            "locations": {
+              "base": {
+                "project": {
+                  "bounds": [
+                    143,
+                    465,
+                    239,
+                    476
+                  ],
+                  "label": "(GOV: COLONY POD)"
+                },
+                "sprite": [
+                  173,
+                  417,
+                  212,
+                  432
+                ],
+                "title": {
+                  "bounds": [
+                    145,
+                    451,
+                    241,
+                    462
+                  ],
+                  "label": "SPARTA COMMAND"
+                }
+              },
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    852,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      833,
+                      743,
+                      852,
+                      752
+                    ],
+                    "label": "121"
+                  },
+                  "label": "ENERGY: 121"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2113"
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "tile": {
+                "bounds": [
+                  189,
+                  681,
+                  232,
+                  692
+                ],
+                "label": "(24,24)"
+              },
+              "turn_complete": [
+                783,
+                572,
+                1016,
+                595
+              ],
+              "unit": {
+                "home": {
+                  "bounds": [
+                    15,
+                    679,
+                    111,
+                    695
+                  ],
+                  "label": "SPARTA COMMAND"
+                },
+                "moves": {
+                  "bounds": [
+                    15,
+                    694,
+                    61,
+                    707
+                  ],
+                  "label": "MOVES: 2"
+                },
+                "orders": {
+                  "bounds": [
+                    15,
+                    712,
+                    70,
+                    721
+                  ],
+                  "label": "NO ORDERS"
+                }
+              },
+              "view": "gameplay"
+            }
+          },
+          {
+            "id": "city-one-turn",
+            "locations": {
+              "citizen_portraits": [
+                {
+                  "bounds": [
+                    269,
+                    628,
+                    307,
+                    676
+                  ]
+                },
+                {
+                  "bounds": [
+                    317,
+                    628,
+                    355,
+                    676
+                  ]
+                }
+              ],
+              "city": {
+                "bounds": [
+                  380,
+                  590,
+                  644,
+                  614
+                ],
+                "label": "SPARTA COMMAND"
+              },
+              "energy": {
+                "bounds": [
+                  228,
+                  474,
+                  247,
+                  483
+                ],
+                "label": "121"
+              },
+              "estimate": {
+                "bounds": [
+                  43,
+                  729,
+                  100,
+                  738
+                ],
+                "label": "TURNS: 1"
+              },
+              "facilities": {
+                "bounds": [
+                  721,
+                  106,
+                  834,
+                  116
+                ],
+                "label": "BASE FACILITIES"
+              },
+              "frame": [
+                176,
+                98,
+                848,
+                537
+              ],
+              "mineral_cells": [
+                {
+                  "bounds": [
+                    19,
+                    660,
+                    29,
+                    679
+                  ],
+                  "column": 0,
+                  "filled": true,
+                  "row": 0
+                },
+                {
+                  "bounds": [
+                    31,
+                    660,
+                    41,
+                    679
+                  ],
+                  "column": 1,
+                  "filled": true,
+                  "row": 0
+                },
+                {
+                  "bounds": [
+                    43,
+                    660,
+                    53,
+                    679
+                  ],
+                  "column": 2,
+                  "filled": true,
+                  "row": 0
+                },
+                {
+                  "bounds": [
+                    55,
+                    660,
+                    65,
+                    679
+                  ],
+                  "column": 3,
+                  "filled": true,
+                  "row": 0
+                },
+                {
+                  "bounds": [
+                    67,
+                    660,
+                    77,
+                    679
+                  ],
+                  "column": 4,
+                  "filled": true,
+                  "row": 0
+                },
+                {
+                  "bounds": [
+                    79,
+                    660,
+                    89,
+                    679
+                  ],
+                  "column": 5,
+                  "filled": true,
+                  "row": 0
+                },
+                {
+                  "bounds": [
+                    91,
+                    660,
+                    101,
+                    679
+                  ],
+                  "column": 6,
+                  "filled": true,
+                  "row": 0
+                },
+                {
+                  "bounds": [
+                    103,
+                    660,
+                    113,
+                    679
+                  ],
+                  "column": 7,
+                  "filled": true,
+                  "row": 0
+                },
+                {
+                  "bounds": [
+                    115,
+                    660,
+                    125,
+                    679
+                  ],
+                  "column": 8,
+                  "filled": true,
+                  "row": 0
+                },
+                {
+                  "bounds": [
+                    19,
+                    681,
+                    29,
+                    700
+                  ],
+                  "column": 0,
+                  "filled": true,
+                  "row": 1
+                },
+                {
+                  "bounds": [
+                    31,
+                    681,
+                    41,
+                    700
+                  ],
+                  "column": 1,
+                  "filled": true,
+                  "row": 1
+                },
+                {
+                  "bounds": [
+                    43,
+                    681,
+                    53,
+                    700
+                  ],
+                  "column": 2,
+                  "filled": true,
+                  "row": 1
+                },
+                {
+                  "bounds": [
+                    55,
+                    681,
+                    65,
+                    700
+                  ],
+                  "column": 3,
+                  "filled": true,
+                  "row": 1
+                },
+                {
+                  "bounds": [
+                    67,
+                    681,
+                    77,
+                    700
+                  ],
+                  "column": 4,
+                  "filled": true,
+                  "row": 1
+                },
+                {
+                  "bounds": [
+                    79,
+                    681,
+                    89,
+                    700
+                  ],
+                  "column": 5,
+                  "filled": true,
+                  "row": 1
+                },
+                {
+                  "bounds": [
+                    91,
+                    681,
+                    101,
+                    700
+                  ],
+                  "column": 6,
+                  "filled": true,
+                  "row": 1
+                },
+                {
+                  "bounds": [
+                    103,
+                    681,
+                    113,
+                    700
+                  ],
+                  "column": 7,
+                  "filled": true,
+                  "row": 1
+                },
+                {
+                  "bounds": [
+                    115,
+                    681,
+                    125,
+                    700
+                  ],
+                  "column": 8,
+                  "filled": true,
+                  "row": 1
+                },
+                {
+                  "bounds": [
+                    19,
+                    702,
+                    29,
+                    721
+                  ],
+                  "column": 0,
+                  "filled": true,
+                  "row": 2
+                },
+                {
+                  "bounds": [
+                    31,
+                    702,
+                    41,
+                    721
+                  ],
+                  "column": 1,
+                  "filled": true,
+                  "row": 2
+                },
+                {
+                  "bounds": [
+                    43,
+                    702,
+                    53,
+                    721
+                  ],
+                  "column": 2,
+                  "filled": true,
+                  "row": 2
+                },
+                {
+                  "bounds": [
+                    55,
+                    702,
+                    65,
+                    721
+                  ],
+                  "column": 3,
+                  "filled": true,
+                  "row": 2
+                },
+                {
+                  "bounds": [
+                    67,
+                    702,
+                    77,
+                    721
+                  ],
+                  "column": 4,
+                  "filled": true,
+                  "row": 2
+                },
+                {
+                  "bounds": [
+                    79,
+                    702,
+                    89,
+                    721
+                  ],
+                  "column": 5,
+                  "filled": true,
+                  "row": 2
+                },
+                {
+                  "bounds": [
+                    91,
+                    702,
+                    101,
+                    721
+                  ],
+                  "column": 6,
+                  "filled": true,
+                  "row": 2
+                },
+                {
+                  "bounds": [
+                    103,
+                    702,
+                    113,
+                    721
+                  ],
+                  "column": 7,
+                  "filled": false,
+                  "row": 2
+                },
+                {
+                  "bounds": [
+                    115,
+                    702,
+                    125,
+                    721
+                  ],
+                  "column": 8,
+                  "filled": false,
+                  "row": 2
+                }
+              ],
+              "ok": {
+                "bounds": [
+                  530,
+                  514,
+                  768,
+                  534
+                ],
+                "glyph": {
+                  "bounds": [
+                    639,
+                    519,
+                    658,
+                    529
+                  ],
+                  "label": "OK"
+                }
+              },
+              "project": {
+                "bounds": [
+                  32,
+                  643,
+                  108,
+                  652
+                ],
+                "label": "COLONY POD"
+              },
+              "queue_rows": [
+                {
+                  "bounds": [
+                    149,
+                    601,
+                    219,
+                    612
+                  ],
+                  "label": "1. EMPTY SLOT"
+                },
+                {
+                  "bounds": [
+                    149,
+                    615,
+                    219,
+                    626
+                  ],
+                  "label": "2. EMPTY SLOT"
+                },
+                {
+                  "bounds": [
+                    149,
+                    629,
+                    219,
+                    640
+                  ],
+                  "label": "3. EMPTY SLOT"
+                },
+                {
+                  "bounds": [
+                    148,
+                    643,
+                    219,
+                    654
+                  ],
+                  "label": "4. EMPTY SLOT"
+                },
+                {
+                  "bounds": [
+                    149,
+                    657,
+                    219,
+                    668
+                  ],
+                  "label": "5. EMPTY SLOT"
+                },
+                {
+                  "bounds": [
+                    149,
+                    671,
+                    219,
+                    682
+                  ],
+                  "label": "6. EMPTY SLOT"
+                },
+                {
+                  "bounds": [
+                    149,
+                    685,
+                    219,
+                    696
+                  ],
+                  "label": "7. EMPTY SLOT"
+                },
+                {
+                  "bounds": [
+                    149,
+                    699,
+                    219,
+                    710
+                  ],
+                  "label": "8. EMPTY SLOT"
+                }
+              ],
+              "resource_tabs": [
+                {
+                  "bounds": [
+                    318,
+                    299,
+                    446,
+                    319
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      344,
+                      304,
+                      420,
+                      314
+                    ],
+                    "label": "RESOURCE"
+                  },
+                  "label": "RESOURCE",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    448,
+                    299,
+                    576,
+                    319
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      478,
+                      304,
+                      544,
+                      314
+                    ],
+                    "label": "SUPPORT"
+                  },
+                  "label": "SUPPORT",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    578,
+                    299,
+                    706,
+                    319
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      619,
+                      304,
+                      665,
+                      314
+                    ],
+                    "label": "PSYCH"
+                  },
+                  "label": "PSYCH",
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "stationed_units": [
+                {
+                  "bounds": [
+                    253,
+                    710,
+                    286,
+                    756
+                  ]
+                }
+              ],
+              "view": "city-resource",
+              "year": {
+                "bounds": [
+                  210,
+                  460,
+                  236,
+                  469
+                ],
+                "label": "2113"
+              }
+            }
+          },
+          {
+            "id": "city-closed-before-second-turn",
+            "locations": {
+              "base": {
+                "project": {
+                  "bounds": [
+                    479,
+                    345,
+                    575,
+                    356
+                  ],
+                  "label": "(GOV: COLONY POD)"
+                },
+                "sprite": [
+                  509,
+                  297,
+                  548,
+                  312
+                ],
+                "title": {
+                  "bounds": [
+                    481,
+                    331,
+                    577,
+                    342
+                  ],
+                  "label": "SPARTA COMMAND"
+                }
+              },
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    852,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      833,
+                      743,
+                      852,
+                      752
+                    ],
+                    "label": "121"
+                  },
+                  "label": "ENERGY: 121"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2113"
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "tile": {
+                "bounds": [
+                  189,
+                  681,
+                  232,
+                  692
+                ],
+                "label": "(24,24)"
+              },
+              "turn_complete": [
+                783,
+                572,
+                1016,
+                595
+              ],
+              "unit": {
+                "home": {
+                  "bounds": [
+                    15,
+                    679,
+                    111,
+                    695
+                  ],
+                  "label": "SPARTA COMMAND"
+                },
+                "moves": {
+                  "bounds": [
+                    15,
+                    694,
+                    61,
+                    707
+                  ],
+                  "label": "MOVES: 2"
+                },
+                "orders": {
+                  "bounds": [
+                    15,
+                    712,
+                    70,
+                    721
+                  ],
+                  "label": "NO ORDERS"
+                }
+              },
+              "view": "gameplay"
+            }
+          },
+          {
+            "id": "second-turn-warning",
+            "locations": {
+              "choices": [
+                {
+                  "bounds": [
+                    272,
+                    340,
+                    749,
+                    360
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      276,
+                      344,
+                      325,
+                      356
+                    ],
+                    "label": "CANCEL."
+                  },
+                  "label": "CANCEL.",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    272,
+                    362,
+                    749,
+                    382
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      275,
+                      366,
+                      397,
+                      379
+                    ],
+                    "label": "YES, END THE TURN."
+                  },
+                  "label": "YES, END THE TURN.",
+                  "selected": false
+                }
+              ],
+              "content_frame": [
+                266,
+                287,
+                757,
+                386
+              ],
+              "ok": {
+                "bounds": [
+                  272,
+                  392,
+                  749,
+                  412
+                ],
+                "glyph": {
+                  "bounds": [
+                    501,
+                    396,
+                    520,
+                    408
+                  ],
+                  "label": "OK"
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "bounds": [
+                  428,
+                  266,
+                  592,
+                  276
+                ],
+                "label": "OPERATIONS DIRECTOR"
+              },
+              "title_frame": [
+                266,
+                259,
+                757,
+                283
+              ],
+              "view": "turn-warning",
+              "warning_bounds": [
+                [
+                  273,
+                  293,
+                  749,
+                  308
+                ],
+                [
+                  273,
+                  313,
+                  393,
+                  325
+                ]
+              ]
+            }
+          },
+          {
+            "id": "second-turn-yes",
+            "locations": {
+              "choices": [
+                {
+                  "bounds": [
+                    272,
+                    340,
+                    749,
+                    360
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      276,
+                      344,
+                      325,
+                      356
+                    ],
+                    "label": "CANCEL."
+                  },
+                  "label": "CANCEL.",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    272,
+                    362,
+                    749,
+                    382
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      275,
+                      366,
+                      397,
+                      379
+                    ],
+                    "label": "YES, END THE TURN."
+                  },
+                  "label": "YES, END THE TURN.",
+                  "selected": true
+                }
+              ],
+              "content_frame": [
+                266,
+                287,
+                757,
+                386
+              ],
+              "ok": {
+                "bounds": [
+                  272,
+                  392,
+                  749,
+                  412
+                ],
+                "glyph": {
+                  "bounds": [
+                    501,
+                    396,
+                    520,
+                    408
+                  ],
+                  "label": "OK"
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "bounds": [
+                  428,
+                  266,
+                  592,
+                  276
+                ],
+                "label": "OPERATIONS DIRECTOR"
+              },
+              "title_frame": [
+                266,
+                259,
+                757,
+                283
+              ],
+              "view": "turn-warning",
+              "warning_bounds": [
+                [
+                  273,
+                  293,
+                  749,
+                  308
+                ],
+                [
+                  273,
+                  313,
+                  393,
+                  325
+                ]
+              ]
+            }
+          },
+          {
+            "id": "actual-colony-pod-built",
+            "locations": {
+              "base": {
+                "project": {
+                  "bounds": [
+                    479,
+                    345,
+                    575,
+                    356
+                  ],
+                  "label": "(GOV: COLONY POD)"
+                },
+                "sprite": [
+                  509,
+                  297,
+                  548,
+                  312
+                ],
+                "title": {
+                  "bounds": [
+                    481,
+                    331,
+                    577,
+                    342
+                  ],
+                  "label": "SPARTA COMMAND"
+                }
+              },
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    852,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      833,
+                      743,
+                      852,
+                      752
+                    ],
+                    "label": "122"
+                  },
+                  "label": "ENERGY: 122"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    890,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2114"
+                }
+              },
+              "notice": {
+                "bounds": [
+                  294,
+                  589,
+                  562,
+                  599
+                ],
+                "label": "GOVERNOR OF SPARTA COMMAND BUILDS COLONY POD."
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "tile": {
+                "bounds": [
+                  189,
+                  681,
+                  232,
+                  692
+                ],
+                "label": "(24,24)"
+              },
+              "turn_complete": [
+                783,
+                572,
+                1016,
+                595
+              ],
+              "unit": {
+                "home": {
+                  "bounds": [
+                    15,
+                    679,
+                    111,
+                    695
+                  ],
+                  "label": "SPARTA COMMAND"
+                },
+                "moves": {
+                  "bounds": [
+                    15,
+                    694,
+                    61,
+                    707
+                  ],
+                  "label": "MOVES: 2"
+                },
+                "orders": {
+                  "bounds": [
+                    15,
+                    712,
+                    70,
+                    721
+                  ],
+                  "label": "NO ORDERS"
+                }
+              },
+              "view": "gameplay"
+            }
+          },
+          {
+            "id": "new-colony-pod-support",
+            "locations": {
+              "citizen_portraits": [
+                {
+                  "bounds": [
+                    269,
+                    628,
+                    307,
+                    676
+                  ]
+                }
+              ],
+              "city": {
+                "bounds": [
+                  380,
+                  590,
+                  644,
+                  614
+                ],
+                "label": "SPARTA COMMAND"
+              },
+              "energy": {
+                "bounds": [
+                  228,
+                  474,
+                  247,
+                  483
+                ],
+                "label": "122"
+              },
+              "estimate": {
+                "bounds": [
+                  39,
+                  729,
+                  103,
+                  738
+                ],
+                "label": "TURNS: 26"
+              },
+              "facilities": {
+                "bounds": [
+                  721,
+                  106,
+                  834,
+                  116
+                ],
+                "label": "BASE FACILITIES"
+              },
+              "frame": [
+                176,
+                98,
+                848,
+                537
+              ],
+              "mineral_cells": [
+                {
+                  "bounds": [
+                    19,
+                    660,
+                    29,
+                    679
+                  ],
+                  "column": 0,
+                  "filled": true,
+                  "row": 0
+                },
+                {
+                  "bounds": [
+                    31,
+                    660,
+                    41,
+                    679
+                  ],
+                  "column": 1,
+                  "filled": false,
+                  "row": 0
+                },
+                {
+                  "bounds": [
+                    43,
+                    660,
+                    53,
+                    679
+                  ],
+                  "column": 2,
+                  "filled": false,
+                  "row": 0
+                },
+                {
+                  "bounds": [
+                    55,
+                    660,
+                    65,
+                    679
+                  ],
+                  "column": 3,
+                  "filled": false,
+                  "row": 0
+                },
+                {
+                  "bounds": [
+                    67,
+                    660,
+                    77,
+                    679
+                  ],
+                  "column": 4,
+                  "filled": false,
+                  "row": 0
+                },
+                {
+                  "bounds": [
+                    79,
+                    660,
+                    89,
+                    679
+                  ],
+                  "column": 5,
+                  "filled": false,
+                  "row": 0
+                },
+                {
+                  "bounds": [
+                    91,
+                    660,
+                    101,
+                    679
+                  ],
+                  "column": 6,
+                  "filled": false,
+                  "row": 0
+                },
+                {
+                  "bounds": [
+                    103,
+                    660,
+                    113,
+                    679
+                  ],
+                  "column": 7,
+                  "filled": false,
+                  "row": 0
+                },
+                {
+                  "bounds": [
+                    115,
+                    660,
+                    125,
+                    679
+                  ],
+                  "column": 8,
+                  "filled": false,
+                  "row": 0
+                },
+                {
+                  "bounds": [
+                    19,
+                    681,
+                    29,
+                    700
+                  ],
+                  "column": 0,
+                  "filled": false,
+                  "row": 1
+                },
+                {
+                  "bounds": [
+                    31,
+                    681,
+                    41,
+                    700
+                  ],
+                  "column": 1,
+                  "filled": false,
+                  "row": 1
+                },
+                {
+                  "bounds": [
+                    43,
+                    681,
+                    53,
+                    700
+                  ],
+                  "column": 2,
+                  "filled": false,
+                  "row": 1
+                },
+                {
+                  "bounds": [
+                    55,
+                    681,
+                    65,
+                    700
+                  ],
+                  "column": 3,
+                  "filled": false,
+                  "row": 1
+                },
+                {
+                  "bounds": [
+                    67,
+                    681,
+                    77,
+                    700
+                  ],
+                  "column": 4,
+                  "filled": false,
+                  "row": 1
+                },
+                {
+                  "bounds": [
+                    79,
+                    681,
+                    89,
+                    700
+                  ],
+                  "column": 5,
+                  "filled": false,
+                  "row": 1
+                },
+                {
+                  "bounds": [
+                    91,
+                    681,
+                    101,
+                    700
+                  ],
+                  "column": 6,
+                  "filled": false,
+                  "row": 1
+                },
+                {
+                  "bounds": [
+                    103,
+                    681,
+                    113,
+                    700
+                  ],
+                  "column": 7,
+                  "filled": false,
+                  "row": 1
+                },
+                {
+                  "bounds": [
+                    115,
+                    681,
+                    125,
+                    700
+                  ],
+                  "column": 8,
+                  "filled": false,
+                  "row": 1
+                },
+                {
+                  "bounds": [
+                    19,
+                    702,
+                    29,
+                    721
+                  ],
+                  "column": 0,
+                  "filled": false,
+                  "row": 2
+                },
+                {
+                  "bounds": [
+                    31,
+                    702,
+                    41,
+                    721
+                  ],
+                  "column": 1,
+                  "filled": false,
+                  "row": 2
+                },
+                {
+                  "bounds": [
+                    43,
+                    702,
+                    53,
+                    721
+                  ],
+                  "column": 2,
+                  "filled": false,
+                  "row": 2
+                },
+                {
+                  "bounds": [
+                    55,
+                    702,
+                    65,
+                    721
+                  ],
+                  "column": 3,
+                  "filled": false,
+                  "row": 2
+                },
+                {
+                  "bounds": [
+                    67,
+                    702,
+                    77,
+                    721
+                  ],
+                  "column": 4,
+                  "filled": false,
+                  "row": 2
+                },
+                {
+                  "bounds": [
+                    79,
+                    702,
+                    89,
+                    721
+                  ],
+                  "column": 5,
+                  "filled": false,
+                  "row": 2
+                },
+                {
+                  "bounds": [
+                    91,
+                    702,
+                    101,
+                    721
+                  ],
+                  "column": 6,
+                  "filled": false,
+                  "row": 2
+                },
+                {
+                  "bounds": [
+                    103,
+                    702,
+                    113,
+                    721
+                  ],
+                  "column": 7,
+                  "filled": false,
+                  "row": 2
+                },
+                {
+                  "bounds": [
+                    115,
+                    702,
+                    125,
+                    721
+                  ],
+                  "column": 8,
+                  "filled": false,
+                  "row": 2
+                }
+              ],
+              "ok": {
+                "bounds": [
+                  530,
+                  514,
+                  768,
+                  534
+                ],
+                "glyph": {
+                  "bounds": [
+                    639,
+                    519,
+                    658,
+                    529
+                  ],
+                  "label": "OK"
+                }
+              },
+              "project": {
+                "bounds": [
+                  32,
+                  643,
+                  108,
+                  652
+                ],
+                "label": "COLONY POD"
+              },
+              "queue_rows": [
+                {
+                  "bounds": [
+                    149,
+                    601,
+                    219,
+                    612
+                  ],
+                  "label": "1. EMPTY SLOT"
+                },
+                {
+                  "bounds": [
+                    149,
+                    615,
+                    219,
+                    626
+                  ],
+                  "label": "2. EMPTY SLOT"
+                },
+                {
+                  "bounds": [
+                    149,
+                    629,
+                    219,
+                    640
+                  ],
+                  "label": "3. EMPTY SLOT"
+                },
+                {
+                  "bounds": [
+                    148,
+                    643,
+                    219,
+                    654
+                  ],
+                  "label": "4. EMPTY SLOT"
+                },
+                {
+                  "bounds": [
+                    149,
+                    657,
+                    219,
+                    668
+                  ],
+                  "label": "5. EMPTY SLOT"
+                },
+                {
+                  "bounds": [
+                    149,
+                    671,
+                    219,
+                    682
+                  ],
+                  "label": "6. EMPTY SLOT"
+                },
+                {
+                  "bounds": [
+                    149,
+                    685,
+                    219,
+                    696
+                  ],
+                  "label": "7. EMPTY SLOT"
+                },
+                {
+                  "bounds": [
+                    149,
+                    699,
+                    219,
+                    710
+                  ],
+                  "label": "8. EMPTY SLOT"
+                }
+              ],
+              "resource_tabs": [
+                {
+                  "bounds": [
+                    318,
+                    299,
+                    446,
+                    319
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      344,
+                      304,
+                      420,
+                      314
+                    ],
+                    "label": "RESOURCE"
+                  },
+                  "label": "RESOURCE",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    448,
+                    299,
+                    576,
+                    319
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      478,
+                      304,
+                      544,
+                      314
+                    ],
+                    "label": "SUPPORT"
+                  },
+                  "label": "SUPPORT",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    578,
+                    299,
+                    706,
+                    319
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      619,
+                      304,
+                      665,
+                      314
+                    ],
+                    "label": "PSYCH"
+                  },
+                  "label": "PSYCH",
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "stationed_units": [
+                {
+                  "bounds": [
+                    253,
+                    712,
+                    290,
+                    756
+                  ]
+                },
+                {
+                  "bounds": [
+                    314,
+                    710,
+                    347,
+                    756
+                  ]
+                }
+              ],
+              "view": "city-resource",
+              "year": {
+                "bounds": [
+                  210,
+                  460,
+                  237,
+                  469
+                ],
+                "label": "2114"
+              }
+            }
+          },
+          {
+            "id": "new-colony-pod-stationed",
+            "locations": {
+              "citizen_portraits": [
+                {
+                  "bounds": [
+                    269,
+                    628,
+                    307,
+                    676
+                  ]
+                }
+              ],
+              "city": {
+                "bounds": [
+                  380,
+                  590,
+                  644,
+                  614
+                ],
+                "label": "SPARTA COMMAND"
+              },
+              "energy": {
+                "bounds": [
+                  228,
+                  474,
+                  247,
+                  483
+                ],
+                "label": "122"
+              },
+              "estimate": {
+                "bounds": [
+                  39,
+                  729,
+                  103,
+                  738
+                ],
+                "label": "TURNS: 26"
+              },
+              "facilities": {
+                "bounds": [
+                  721,
+                  106,
+                  834,
+                  116
+                ],
+                "label": "BASE FACILITIES"
+              },
+              "frame": [
+                176,
+                98,
+                848,
+                537
+              ],
+              "mineral_cells": [
+                {
+                  "bounds": [
+                    19,
+                    660,
+                    29,
+                    679
+                  ],
+                  "column": 0,
+                  "filled": true,
+                  "row": 0
+                },
+                {
+                  "bounds": [
+                    31,
+                    660,
+                    41,
+                    679
+                  ],
+                  "column": 1,
+                  "filled": false,
+                  "row": 0
+                },
+                {
+                  "bounds": [
+                    43,
+                    660,
+                    53,
+                    679
+                  ],
+                  "column": 2,
+                  "filled": false,
+                  "row": 0
+                },
+                {
+                  "bounds": [
+                    55,
+                    660,
+                    65,
+                    679
+                  ],
+                  "column": 3,
+                  "filled": false,
+                  "row": 0
+                },
+                {
+                  "bounds": [
+                    67,
+                    660,
+                    77,
+                    679
+                  ],
+                  "column": 4,
+                  "filled": false,
+                  "row": 0
+                },
+                {
+                  "bounds": [
+                    79,
+                    660,
+                    89,
+                    679
+                  ],
+                  "column": 5,
+                  "filled": false,
+                  "row": 0
+                },
+                {
+                  "bounds": [
+                    91,
+                    660,
+                    101,
+                    679
+                  ],
+                  "column": 6,
+                  "filled": false,
+                  "row": 0
+                },
+                {
+                  "bounds": [
+                    103,
+                    660,
+                    113,
+                    679
+                  ],
+                  "column": 7,
+                  "filled": false,
+                  "row": 0
+                },
+                {
+                  "bounds": [
+                    115,
+                    660,
+                    125,
+                    679
+                  ],
+                  "column": 8,
+                  "filled": false,
+                  "row": 0
+                },
+                {
+                  "bounds": [
+                    19,
+                    681,
+                    29,
+                    700
+                  ],
+                  "column": 0,
+                  "filled": false,
+                  "row": 1
+                },
+                {
+                  "bounds": [
+                    31,
+                    681,
+                    41,
+                    700
+                  ],
+                  "column": 1,
+                  "filled": false,
+                  "row": 1
+                },
+                {
+                  "bounds": [
+                    43,
+                    681,
+                    53,
+                    700
+                  ],
+                  "column": 2,
+                  "filled": false,
+                  "row": 1
+                },
+                {
+                  "bounds": [
+                    55,
+                    681,
+                    65,
+                    700
+                  ],
+                  "column": 3,
+                  "filled": false,
+                  "row": 1
+                },
+                {
+                  "bounds": [
+                    67,
+                    681,
+                    77,
+                    700
+                  ],
+                  "column": 4,
+                  "filled": false,
+                  "row": 1
+                },
+                {
+                  "bounds": [
+                    79,
+                    681,
+                    89,
+                    700
+                  ],
+                  "column": 5,
+                  "filled": false,
+                  "row": 1
+                },
+                {
+                  "bounds": [
+                    91,
+                    681,
+                    101,
+                    700
+                  ],
+                  "column": 6,
+                  "filled": false,
+                  "row": 1
+                },
+                {
+                  "bounds": [
+                    103,
+                    681,
+                    113,
+                    700
+                  ],
+                  "column": 7,
+                  "filled": false,
+                  "row": 1
+                },
+                {
+                  "bounds": [
+                    115,
+                    681,
+                    125,
+                    700
+                  ],
+                  "column": 8,
+                  "filled": false,
+                  "row": 1
+                },
+                {
+                  "bounds": [
+                    19,
+                    702,
+                    29,
+                    721
+                  ],
+                  "column": 0,
+                  "filled": false,
+                  "row": 2
+                },
+                {
+                  "bounds": [
+                    31,
+                    702,
+                    41,
+                    721
+                  ],
+                  "column": 1,
+                  "filled": false,
+                  "row": 2
+                },
+                {
+                  "bounds": [
+                    43,
+                    702,
+                    53,
+                    721
+                  ],
+                  "column": 2,
+                  "filled": false,
+                  "row": 2
+                },
+                {
+                  "bounds": [
+                    55,
+                    702,
+                    65,
+                    721
+                  ],
+                  "column": 3,
+                  "filled": false,
+                  "row": 2
+                },
+                {
+                  "bounds": [
+                    67,
+                    702,
+                    77,
+                    721
+                  ],
+                  "column": 4,
+                  "filled": false,
+                  "row": 2
+                },
+                {
+                  "bounds": [
+                    79,
+                    702,
+                    89,
+                    721
+                  ],
+                  "column": 5,
+                  "filled": false,
+                  "row": 2
+                },
+                {
+                  "bounds": [
+                    91,
+                    702,
+                    101,
+                    721
+                  ],
+                  "column": 6,
+                  "filled": false,
+                  "row": 2
+                },
+                {
+                  "bounds": [
+                    103,
+                    702,
+                    113,
+                    721
+                  ],
+                  "column": 7,
+                  "filled": false,
+                  "row": 2
+                },
+                {
+                  "bounds": [
+                    115,
+                    702,
+                    125,
+                    721
+                  ],
+                  "column": 8,
+                  "filled": false,
+                  "row": 2
+                }
+              ],
+              "ok": {
+                "bounds": [
+                  530,
+                  514,
+                  768,
+                  534
+                ],
+                "glyph": {
+                  "bounds": [
+                    639,
+                    519,
+                    658,
+                    529
+                  ],
+                  "label": "OK"
+                }
+              },
+              "project": {
+                "bounds": [
+                  32,
+                  643,
+                  108,
+                  652
+                ],
+                "label": "COLONY POD"
+              },
+              "queue_rows": [
+                {
+                  "bounds": [
+                    149,
+                    601,
+                    219,
+                    612
+                  ],
+                  "label": "1. EMPTY SLOT"
+                },
+                {
+                  "bounds": [
+                    149,
+                    615,
+                    219,
+                    626
+                  ],
+                  "label": "2. EMPTY SLOT"
+                },
+                {
+                  "bounds": [
+                    149,
+                    629,
+                    219,
+                    640
+                  ],
+                  "label": "3. EMPTY SLOT"
+                },
+                {
+                  "bounds": [
+                    148,
+                    643,
+                    219,
+                    654
+                  ],
+                  "label": "4. EMPTY SLOT"
+                },
+                {
+                  "bounds": [
+                    149,
+                    657,
+                    219,
+                    668
+                  ],
+                  "label": "5. EMPTY SLOT"
+                },
+                {
+                  "bounds": [
+                    149,
+                    671,
+                    219,
+                    682
+                  ],
+                  "label": "6. EMPTY SLOT"
+                },
+                {
+                  "bounds": [
+                    149,
+                    685,
+                    219,
+                    696
+                  ],
+                  "label": "7. EMPTY SLOT"
+                },
+                {
+                  "bounds": [
+                    149,
+                    699,
+                    219,
+                    710
+                  ],
+                  "label": "8. EMPTY SLOT"
+                }
+              ],
+              "resource_tabs": [
+                {
+                  "bounds": [
+                    318,
+                    299,
+                    446,
+                    319
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      344,
+                      304,
+                      420,
+                      314
+                    ],
+                    "label": "RESOURCE"
+                  },
+                  "label": "RESOURCE",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    448,
+                    299,
+                    576,
+                    319
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      478,
+                      304,
+                      544,
+                      314
+                    ],
+                    "label": "SUPPORT"
+                  },
+                  "label": "SUPPORT",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    578,
+                    299,
+                    706,
+                    319
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      619,
+                      304,
+                      665,
+                      314
+                    ],
+                    "label": "PSYCH"
+                  },
+                  "label": "PSYCH",
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "stationed_units": [
+                {
+                  "bounds": [
+                    253,
+                    712,
+                    290,
+                    756
+                  ]
+                },
+                {
+                  "bounds": [
+                    314,
+                    710,
+                    347,
+                    756
+                  ]
+                }
+              ],
+              "view": "city-resource",
+              "year": {
+                "bounds": [
+                  210,
+                  460,
+                  237,
+                  469
+                ],
+                "label": "2114"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "77d69960156ff82fbf6eaa75663c9c7bc4700b34f9e311a3f0d5ab5f865a0a20",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "classic-stock-scenario-turn-v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "0a61eb3642df750c0d5e516c3e3efeb4ad5ae7e1ce3163617759449327952a01",
+    "kind": "original-executable",
+    "name": "smac-classic-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "65943d3af0cbe4c76d4af381670c34dede7e3186b060fd0ead96107c0de3dde2",
+  "version": 1
+}

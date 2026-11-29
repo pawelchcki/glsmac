@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "name": "Classic original Scenario Editor reversible Scout ownership with a Gaian guard",
+  "cases": [
+    {
+      "id": "classic-switch-independent-scout-to-hive-and-back",
+      "algorithm": "ui.classic_scenario_edit_owner.v1",
+      "input": {
+        "executable": "terran.exe",
+        "city_prefix": "classic-first-city-tour-and-production-cancel",
+        "steps": [
+          {"id": "scenario-disabled", "view": "scenario", "actions": [[25, 538], [25, 466]]},
+          {"id": "editor-warning", "view": "warning", "actions": [[233, 11]], "choice": 0},
+          {"id": "enable-focused", "view": "warning", "actions": [[229, 373]], "choice": 1},
+          {"id": "scenario-enabled", "view": "scenario", "actions": [[510, 402], [25, 466]], "active": true},
+          {"id": "create-guard-open", "view": "design", "actions": [[285, 71]], "focus": "COLONY POD"},
+          {"id": "guard-formers-focused", "view": "design", "actions": [[229, 296]], "focus": "FORMERS"},
+          {"id": "guard-created", "view": "guard-open-map", "actions": [[647, 520]], "selected": "FORMERS", "scout_owner": "GAIANS"},
+          {"id": "gaian-scout-selected", "view": "guard-open-map", "actions": [[312, 730]], "selected": "SCOUT PATROL", "scout_owner": "GAIANS"},
+          {"id": "guard-map-before-city", "view": "guard-closed-map", "actions": [[25, 538]], "selected": "SCOUT PATROL", "scout_owner": "GAIANS"},
+          {"id": "city-tour", "view": "city-tour", "actions": ["Return"]},
+          {"id": "city-resource", "view": "city-resource", "actions": [[472, 735]]},
+          {"id": "support-before-transfer", "view": "city-support", "actions": [[509, 306]], "scout_owner": "GAIANS"},
+          {"id": "gaian-city-closed", "view": "guard-closed-map", "actions": [[650, 523]], "selected": "SCOUT PATROL", "scout_owner": "GAIANS"},
+          {"id": "edit-scout", "view": "edit", "actions": [[25, 538], [25, 466], [285, 91]], "title": "EDITING UNIT (GAIA'S LANDING)"},
+          {"id": "gaian-owner-current", "view": "owner", "actions": [[450, 471]], "focus": "GAIANS"},
+          {"id": "hive-owner-focused", "view": "owner", "actions": [[228, 339]], "focus": "HIVE"},
+          {"id": "hive-owner-confirmed", "view": "guard-open-map", "actions": [[359, 468]], "selected": "FORMERS", "scout_owner": "HIVE"},
+          {"id": "foreign-stack-click", "view": "guard-open-map", "actions": [[312, 730]], "selected": "FORMERS", "scout_owner": "HIVE"},
+          {"id": "hive-ownership-map", "view": "guard-closed-map", "actions": [[25, 538]], "selected": "FORMERS", "scout_owner": "HIVE"},
+          {"id": "support-during-transfer", "view": "city-support", "actions": ["Return"], "scout_owner": "HIVE"},
+          {"id": "hive-city-closed", "view": "guard-closed-map", "actions": [[650, 523]], "selected": "FORMERS", "scout_owner": "HIVE"},
+          {"id": "view-mode-start", "view": "guard-closed-map", "actions": ["v"], "selected": "FORMERS", "scout_owner": "HIVE"},
+          {"id": "view-mode-unit-picker", "view": "unit-picker", "actions": [[25, 538], [25, 466], [285, 91]], "focus": 0},
+          {"id": "foreign-scout-picker-focus", "view": "unit-picker", "actions": [[230, 400]], "focus": 1},
+          {"id": "foreign-scout-editor", "view": "edit", "actions": [[360, 448]], "title": "EDITING UNIT (GAIA'S LANDING)"},
+          {"id": "hive-owner-reread", "view": "owner", "actions": [[451, 471]], "focus": "HIVE"},
+          {"id": "gaian-owner-focused", "view": "owner", "actions": [[237, 319]], "focus": "GAIANS"},
+          {"id": "gaian-owner-restored", "view": "guard-open-map", "actions": [[359, 468]], "selected": "FORMERS", "scout_owner": "GAIANS"},
+          {"id": "restored-view-map", "view": "guard-closed-map", "actions": [[25, 538]], "selected": "FORMERS", "scout_owner": "GAIANS"},
+          {"id": "restored-scout-selected", "view": "guard-closed-map", "actions": ["v", [311, 730]], "selected": "SCOUT PATROL", "scout_owner": "GAIANS"},
+          {"id": "support-after-restoration", "view": "city-support", "actions": ["Return"], "scout_owner": "GAIANS"},
+          {"id": "editor-map-restored", "view": "guard-closed-map", "actions": [[650, 523]], "selected": "SCOUT PATROL", "scout_owner": "GAIANS"}
+        ]
+      }
+    }
+  ]
+}
