@@ -153,6 +153,16 @@ class OriginalLocationsTests(unittest.TestCase):
                  and row['pointer'].endswith('/projected_center')]
         self.assertEqual([row['space'] for row in radar], [VIEWPORT_SPACE] * 7)
 
+    def test_original_location_includes_visibility_and_selection_of_its_widget(self):
+        source = 'original-datalinks-content-and-hud-registry'
+        rows = [row for row in locations(ROOT) if row['case'] == source
+                and '/lower_hud_widgets/' in row['pointer'] and row['pointer'].endswith('/viewport_bounds')]
+        hidden = next(row for row in rows if row['checkpoint'] == 'first-city-map' and row['label'] == 'category-0-2')
+        selected = next(row for row in rows if row['checkpoint'] == 'datalinks-open' and row['label'] == 'ALL CATEGORIES')
+        self.assertFalse(hidden['element_state']['subtree_visible'])
+        self.assertEqual(selected['element_state'], {'local_visible': True, 'subtree_visible': True, 'selected': True})
+        self.assertEqual(hidden['bounds'], selected['bounds'])
+
 
 if __name__ == '__main__':
     unittest.main()
