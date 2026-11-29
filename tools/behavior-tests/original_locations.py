@@ -35,6 +35,30 @@ GEOMETRY_GROUPS = {
     'panes', 'pane_bounds', 'controls', 'side_buttons', 'buttons', 'rectangles',
     'battle_rectangles', 'queue_rows', 'painted_button_bounds', 'painted_controls',
     'hud_controls', 'render_checks', 'local_bounds', 'button_local_bounds', 'icons',
+    'arrows', 'campaign_footer', 'city_arrows', 'frames', 'quote_controls',
+}
+MEASURED_FIELDS = {
+    'art': {'book', 'divider'},
+    'breakthrough': {'illustration'},
+    'commlink': {'council'},
+    'content': {'green_marker'},
+    'dialog': {'filename_field', 'filename_selection', 'illustration'},
+    'locations': {'pointer', 'turn_complete'},
+    'orbital_view': {'globe'},
+    'paint': {
+        'base_flag', 'cancel', 'category_separator', 'change-production', 'city-name', 'council',
+        'edit_base', 'emblem', 'forecast_track', 'governor', 'governor-build', 'governor-conquer',
+        'governor-discover', 'governor-explore', 'governor-next', 'governor-previous', 'icon_delta',
+        'menu_control', 'ok', 'picker/cancel', 'picker/help', 'picker/ok', 'picker/workshop',
+        'production-pane', 'production_grid', 'psych-tab', 'rename', 'resource-tab', 'support-tab',
+        'title_bar',
+    },
+    'production': {'grid', 'illustration'},
+    'rover': {'turn_complete'},
+    'row': {'citizen_portrait'},
+    'rows': {'selection_edge', 'separator'},
+    'scout': {'faction_flag'},
+    'seats': {'emblem'},
 }
 SPACE_FIELDS = ('coordinate_space', 'bounds_space', 'pixel_space', 'space')
 TILE_FIELDS = {
@@ -113,6 +137,10 @@ def walk_geometry(node, kinds, path=(), space=UNSPECIFIED, label=None, checkpoin
     parent_key = path[-1] if path else ''
     if isinstance(node, dict):
         space = next((node[key] for key in SPACE_FIELDS if isinstance(node.get(key), str)), space)
+        # The shared in-game menu reader measures these directly in the screenshot.
+        if (space == UNSPECIFIED and parent_key == 'menu' and isinstance(node.get('headers'), list)
+                and is_rectangle(node.get('menu_bounds')) and 'child' in node):
+            space = VIEWPORT_SPACE
         painted_label = node.get('label')
         if isinstance(painted_label, dict):
             painted_label = painted_label.get('label')
@@ -134,10 +162,12 @@ def walk_geometry(node, kinds, path=(), space=UNSPECIFIED, label=None, checkpoin
             if all(type(coordinate) is int and coordinate >= 0 for coordinate in point):
                 point_label = f'Tile ({point[0]},{point[1]})' if native_tile else label
                 yield 'point', path, point_label, checkpoint, MAP_TILE, point
+        section = path[-2] if len(path) >= 2 and type(parent_key) is int else parent_key
+        measured = MEASURED_FIELDS.get(section, ())
         for key, value in node.items():
             child_path = (*path, key)
             entry_space = known_space(key, parent_key, space)
-            if ('rectangle' in kinds and (rectangle_field(key) or parent_key in GEOMETRY_GROUPS)
+            if ('rectangle' in kinds and (rectangle_field(key) or parent_key in GEOMETRY_GROUPS or key in measured)
                     and is_rectangle(value)):
                 yield 'rectangle', child_path, label, checkpoint, entry_space, value
             elif recorded_points and (position := point_space(key, parent_key, node, value)):
