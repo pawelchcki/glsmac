@@ -2894,6 +2894,19 @@ rectangles in their original viewport coordinates.
 [Classic 800×600 menu contract](ui/classic-menu-viewport.md) ·
 [Original observations](ui/observations/smac-gog-classic-menu-viewport.json)
 
+The original cross-edition Save and Load pair covers two different genuine
+files. Alien Crossfire opens the Classic Conquer MY2169 save and restores
+the measured seven player slots, six bases and nine units. The original
+Unity Rover spends its remaining move to reach (26,22). Classic shows its
+original Load Error for the seeded first-city Alien Crossfire save. Error
+OK returns to Load Game and the same file still appears selected when the
+selector reopens. Both routes cover the measured selectors, controls and
+transferred actor positions. Each transfer preserves its source bytes.
+[Classic to Alien Crossfire contract](ui/classic-to-crossfire-load.md) ·
+[Alien Crossfire to Classic contract](ui/crossfire-to-classic-load.md) ·
+[Original Alien Crossfire observations](ui/observations/smacx-gog-2.0-classic-to-crossfire-load.json) ·
+[Original Classic observations](ui/observations/smac-gog-classic-crossfire-to-classic-load.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

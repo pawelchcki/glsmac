@@ -1,0 +1,975 @@
+{
+  "captured_at": "2026-11-29T06:08:25.374087+00:00",
+  "observations": [
+    {
+      "case_sha256": "14c9737b187434b98e897e22d13c45eb47791e41a7f1e266a4b8ec2f6f80c479",
+      "id": "alien-crossfire-first-city-save-to-classic",
+      "output": {
+        "result": {
+          "accepted": false,
+          "byte_identical_transfer_and_rejection": true,
+          "error_dialog": "LOAD ERROR",
+          "filename": "TRACE.SAV"
+        },
+        "size": [
+          1024,
+          768
+        ],
+        "source": {
+          "case": "first-city-save-cancel-hold-and-restore",
+          "checkpoints": 6,
+          "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+          "observation_sha256": "21319581995b1e2db32576f247d078dc1eb3ac19db0972353f219fb4e9f043b2",
+          "saved_state": {
+            "bases": [
+              {
+                "id": "base:player:1:19:67:0",
+                "jobs": {
+                  "doctors": 1,
+                  "workers": 0
+                },
+                "owner": "player:1",
+                "population": 1,
+                "project": "formers",
+                "resources": {
+                  "minerals": 9
+                },
+                "x": 19,
+                "y": 67
+              },
+              {
+                "id": "base:player:2:1:3:0",
+                "jobs": {
+                  "doctors": 1,
+                  "workers": 0
+                },
+                "owner": "player:2",
+                "population": 1,
+                "project": "scout-patrol",
+                "resources": {
+                  "minerals": 5
+                },
+                "x": 1,
+                "y": 3
+              },
+              {
+                "id": "base:player:3:12:8:0",
+                "jobs": {
+                  "doctors": 1,
+                  "workers": 0
+                },
+                "owner": "player:3",
+                "population": 1,
+                "project": "scout-patrol",
+                "resources": {
+                  "minerals": 5
+                },
+                "x": 12,
+                "y": 8
+              },
+              {
+                "id": "base:player:4:37:53:0",
+                "jobs": {
+                  "doctors": 1,
+                  "workers": 0
+                },
+                "owner": "player:4",
+                "population": 1,
+                "project": "scout-patrol",
+                "resources": {
+                  "minerals": 5
+                },
+                "x": 37,
+                "y": 53
+              },
+              {
+                "id": "base:player:5:32:20:0",
+                "jobs": {
+                  "doctors": 1,
+                  "workers": 0
+                },
+                "owner": "player:5",
+                "population": 1,
+                "project": "scout-patrol",
+                "resources": {
+                  "minerals": 5
+                },
+                "x": 32,
+                "y": 20
+              },
+              {
+                "id": "base:player:6:9:13:0",
+                "jobs": {
+                  "doctors": 1,
+                  "workers": 0
+                },
+                "owner": "player:6",
+                "population": 1,
+                "project": "scout-patrol",
+                "resources": {
+                  "minerals": 5
+                },
+                "x": 9,
+                "y": 13
+              },
+              {
+                "id": "base:player:7:14:60:0",
+                "jobs": {
+                  "doctors": 1,
+                  "workers": 0
+                },
+                "owner": "player:7",
+                "population": 1,
+                "project": "scout-patrol",
+                "resources": {
+                  "minerals": 5
+                },
+                "x": 14,
+                "y": 60
+              }
+            ],
+            "map": {
+              "height": 80,
+              "width": 40
+            },
+            "persistence": {
+              "save_present": true,
+              "screen": "map"
+            },
+            "players": [
+              {
+                "faction": "GAIANS",
+                "id": "player:1"
+              },
+              {
+                "faction": "HIVE",
+                "id": "player:2"
+              },
+              {
+                "faction": "UNIV",
+                "id": "player:3"
+              },
+              {
+                "faction": "MORGAN",
+                "id": "player:4"
+              },
+              {
+                "faction": "SPARTANS",
+                "id": "player:5"
+              },
+              {
+                "faction": "BELIEVE",
+                "id": "player:6"
+              },
+              {
+                "faction": "PEACE",
+                "id": "player:7"
+              }
+            ],
+            "research": {
+              "player:1": {
+                "accumulated": 0,
+                "owned_tech_ids": [
+                  6
+                ],
+                "target_id": -1
+              },
+              "player:2": {
+                "accumulated": 0,
+                "owned_tech_ids": [
+                  43
+                ],
+                "target_id": -1
+              },
+              "player:3": {
+                "accumulated": 0,
+                "owned_tech_ids": [
+                  2
+                ],
+                "target_id": -1
+              },
+              "player:4": {
+                "accumulated": 0,
+                "owned_tech_ids": [
+                  1
+                ],
+                "target_id": -1
+              },
+              "player:5": {
+                "accumulated": 0,
+                "owned_tech_ids": [
+                  5
+                ],
+                "target_id": -1
+              },
+              "player:6": {
+                "accumulated": 0,
+                "owned_tech_ids": [
+                  4
+                ],
+                "target_id": -1
+              },
+              "player:7": {
+                "accumulated": 0,
+                "owned_tech_ids": [
+                  0
+                ],
+                "target_id": -1
+              }
+            },
+            "turn": 1,
+            "units": [
+              {
+                "id": "unit:player:1:scout-patrol:19:67:0",
+                "movement_spent": 0,
+                "native_damage": 0,
+                "native_order": 0,
+                "native_work": 0,
+                "owner": "player:1",
+                "prototype": "scout-patrol",
+                "x": 19,
+                "y": 67
+              },
+              {
+                "id": "unit:player:2:scout-patrol:1:3:0",
+                "movement_spent": 0,
+                "native_damage": 0,
+                "native_order": 0,
+                "native_work": 0,
+                "owner": "player:2",
+                "prototype": "scout-patrol",
+                "x": 1,
+                "y": 3
+              },
+              {
+                "id": "unit:player:3:scout-patrol:12:8:0",
+                "movement_spent": 0,
+                "native_damage": 0,
+                "native_order": 0,
+                "native_work": 0,
+                "owner": "player:3",
+                "prototype": "scout-patrol",
+                "x": 12,
+                "y": 8
+              },
+              {
+                "id": "unit:player:4:scout-patrol:37:53:0",
+                "movement_spent": 0,
+                "native_damage": 0,
+                "native_order": 0,
+                "native_work": 0,
+                "owner": "player:4",
+                "prototype": "scout-patrol",
+                "x": 37,
+                "y": 53
+              },
+              {
+                "id": "unit:player:5:scout-rover:32:20:0",
+                "movement_spent": 0,
+                "native_damage": 0,
+                "native_order": 0,
+                "native_work": 0,
+                "owner": "player:5",
+                "prototype": "scout-rover",
+                "x": 32,
+                "y": 20
+              },
+              {
+                "id": "unit:player:6:scout-patrol:9:13:0",
+                "movement_spent": 0,
+                "native_damage": 0,
+                "native_order": 0,
+                "native_work": 0,
+                "owner": "player:6",
+                "prototype": "scout-patrol",
+                "x": 9,
+                "y": 13
+              },
+              {
+                "id": "unit:player:7:scout-patrol:14:60:0",
+                "movement_spent": 0,
+                "native_damage": 0,
+                "native_order": 0,
+                "native_work": 0,
+                "owner": "player:7",
+                "prototype": "scout-patrol",
+                "x": 14,
+                "y": 60
+              }
+            ]
+          }
+        },
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "id": "classic-title",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    777,
+                    282,
+                    894,
+                    294
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "START GAME",
+                  "plate_bounds": [
+                    684,
+                    269,
+                    971,
+                    303
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": true
+                },
+                {
+                  "glyph_bounds": [
+                    775,
+                    357,
+                    897,
+                    372
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "QUICK START",
+                  "plate_bounds": [
+                    684,
+                    344,
+                    971,
+                    378
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    789,
+                    432,
+                    882,
+                    444
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "SCENARIO",
+                  "plate_bounds": [
+                    684,
+                    419,
+                    971,
+                    453
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    781,
+                    507,
+                    889,
+                    519
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "LOAD GAME",
+                  "plate_bounds": [
+                    684,
+                    494,
+                    971,
+                    528
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    772,
+                    582,
+                    899,
+                    594
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "MULTIPLAYER",
+                  "plate_bounds": [
+                    684,
+                    569,
+                    971,
+                    603
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    770,
+                    657,
+                    900,
+                    669
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "VIEW CREDITS",
+                  "plate_bounds": [
+                    684,
+                    644,
+                    971,
+                    678
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    787,
+                    732,
+                    884,
+                    744
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "EXIT GAME",
+                  "plate_bounds": [
+                    684,
+                    719,
+                    971,
+                    753
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "view": "title"
+          },
+          {
+            "id": "classic-load-selected",
+            "locations": {
+              "cancel": {
+                "bounds": [
+                  522,
+                  511,
+                  669,
+                  531
+                ],
+                "glyph": {
+                  "bounds": [
+                    567,
+                    517,
+                    622,
+                    527
+                  ],
+                  "label": "CANCEL"
+                }
+              },
+              "filename_field": {
+                "bounds": [
+                  371,
+                  485,
+                  671,
+                  505
+                ],
+                "glyph_bounds": [
+                  375,
+                  487,
+                  441,
+                  500
+                ],
+                "selected": true,
+                "selection": null,
+                "text": "TRACE.SAV"
+              },
+              "frame": [
+                361,
+                160,
+                681,
+                541
+              ],
+              "list_frame": [
+                366,
+                188,
+                676,
+                486
+              ],
+              "ok": {
+                "bounds": [
+                  373,
+                  511,
+                  519,
+                  531
+                ],
+                "glyph": {
+                  "bounds": [
+                    436,
+                    517,
+                    455,
+                    527
+                  ],
+                  "label": "OK"
+                }
+              },
+              "rows": [
+                {
+                  "bounds": [
+                    374,
+                    198,
+                    398,
+                    209
+                  ],
+                  "glyph_bounds": [
+                    394,
+                    207,
+                    398,
+                    208
+                  ],
+                  "icon": [
+                    374,
+                    198,
+                    387,
+                    209
+                  ],
+                  "label": "..",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    374,
+                    220,
+                    416,
+                    231
+                  ],
+                  "glyph_bounds": [
+                    394,
+                    221,
+                    416,
+                    230
+                  ],
+                  "icon": [
+                    374,
+                    220,
+                    387,
+                    231
+                  ],
+                  "label": "AUTO",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    368,
+                    239,
+                    673,
+                    255
+                  ],
+                  "glyph_bounds": [
+                    393,
+                    243,
+                    458,
+                    252
+                  ],
+                  "icon": [
+                    375,
+                    243,
+                    386,
+                    249
+                  ],
+                  "label": "TRACE.SAV",
+                  "selected": true
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "bounds": [
+                  504,
+                  172,
+                  537,
+                  183
+                ],
+                "label": "LOAD"
+              },
+              "view": "load"
+            },
+            "view": "load"
+          },
+          {
+            "id": "classic-load-error",
+            "locations": {
+              "frame": [
+                171,
+                293,
+                853,
+                474
+              ],
+              "message": {
+                "bounds": [
+                  432,
+                  351,
+                  587,
+                  363
+                ],
+                "label": "ERROR READING FILE"
+              },
+              "message_frame": [
+                175,
+                325,
+                849,
+                434
+              ],
+              "ok": {
+                "bounds": [
+                  181,
+                  440,
+                  841,
+                  460
+                ],
+                "glyph": {
+                  "bounds": [
+                    501,
+                    444,
+                    520,
+                    456
+                  ],
+                  "label": "OK"
+                }
+              },
+              "path_line": {
+                "basename": "TRACE.SAV",
+                "bottom": 406,
+                "top": 391
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "bounds": [
+                  466,
+                  304,
+                  556,
+                  314
+                ],
+                "label": "LOAD ERROR"
+              },
+              "title_frame": [
+                175,
+                297,
+                849,
+                321
+              ]
+            },
+            "view": "error"
+          },
+          {
+            "id": "classic-error-dismissed",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    777,
+                    282,
+                    894,
+                    294
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "START GAME",
+                  "plate_bounds": [
+                    684,
+                    269,
+                    971,
+                    303
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    775,
+                    357,
+                    897,
+                    372
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "QUICK START",
+                  "plate_bounds": [
+                    684,
+                    344,
+                    971,
+                    378
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    789,
+                    432,
+                    882,
+                    444
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "SCENARIO",
+                  "plate_bounds": [
+                    684,
+                    419,
+                    971,
+                    453
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    781,
+                    507,
+                    889,
+                    519
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "LOAD GAME",
+                  "plate_bounds": [
+                    684,
+                    494,
+                    971,
+                    528
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": true
+                },
+                {
+                  "glyph_bounds": [
+                    772,
+                    582,
+                    899,
+                    594
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "MULTIPLAYER",
+                  "plate_bounds": [
+                    684,
+                    569,
+                    971,
+                    603
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    770,
+                    657,
+                    900,
+                    669
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "VIEW CREDITS",
+                  "plate_bounds": [
+                    684,
+                    644,
+                    971,
+                    678
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    787,
+                    732,
+                    884,
+                    744
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "EXIT GAME",
+                  "plate_bounds": [
+                    684,
+                    719,
+                    971,
+                    753
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "view": "title"
+          },
+          {
+            "id": "classic-load-reopened",
+            "locations": {
+              "cancel": {
+                "bounds": [
+                  522,
+                  511,
+                  669,
+                  531
+                ],
+                "glyph": {
+                  "bounds": [
+                    567,
+                    517,
+                    622,
+                    527
+                  ],
+                  "label": "CANCEL"
+                }
+              },
+              "filename_field": {
+                "bounds": [
+                  371,
+                  485,
+                  671,
+                  505
+                ],
+                "glyph_bounds": [
+                  375,
+                  487,
+                  441,
+                  500
+                ],
+                "selected": true,
+                "selection": null,
+                "text": "TRACE.SAV"
+              },
+              "frame": [
+                361,
+                160,
+                681,
+                541
+              ],
+              "list_frame": [
+                366,
+                188,
+                676,
+                486
+              ],
+              "ok": {
+                "bounds": [
+                  373,
+                  511,
+                  519,
+                  531
+                ],
+                "glyph": {
+                  "bounds": [
+                    436,
+                    517,
+                    455,
+                    527
+                  ],
+                  "label": "OK"
+                }
+              },
+              "rows": [
+                {
+                  "bounds": [
+                    374,
+                    198,
+                    398,
+                    209
+                  ],
+                  "glyph_bounds": [
+                    394,
+                    207,
+                    398,
+                    208
+                  ],
+                  "icon": [
+                    374,
+                    198,
+                    387,
+                    209
+                  ],
+                  "label": "..",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    374,
+                    220,
+                    416,
+                    231
+                  ],
+                  "glyph_bounds": [
+                    394,
+                    221,
+                    416,
+                    230
+                  ],
+                  "icon": [
+                    374,
+                    220,
+                    387,
+                    231
+                  ],
+                  "label": "AUTO",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    368,
+                    239,
+                    673,
+                    255
+                  ],
+                  "glyph_bounds": [
+                    393,
+                    243,
+                    458,
+                    252
+                  ],
+                  "icon": [
+                    375,
+                    243,
+                    386,
+                    249
+                  ],
+                  "label": "TRACE.SAV",
+                  "selected": true
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "bounds": [
+                  504,
+                  172,
+                  537,
+                  183
+                ],
+                "label": "LOAD"
+              },
+              "view": "load"
+            },
+            "view": "load"
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "5b6b5a0201f51f7f1d046ae74d96a98c1445ae548d77c1862040366c42c77d5d",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.crossfire_to_classic_load.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "0a61eb3642df750c0d5e516c3e3efeb4ad5ae7e1ce3163617759449327952a01",
+    "kind": "original-executable",
+    "name": "smac-classic-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "e0591672eaf808c0f0ed12a1ea062f9c731b60e98d62cb50879595896ecfff91",
+  "version": 1
+}
