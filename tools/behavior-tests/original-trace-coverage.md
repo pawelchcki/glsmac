@@ -2848,6 +2848,17 @@ controls and all seven native player slots through the compatibility boundary.
 [Original Patrol encounter contract](ui/scout-patrol-encounter.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-scout-patrol-encounter.json)
 
+The original Marine Detachment pair records 40 Workshop and naval layouts.
+The Transport Foil picker offers the original No Special Ability row. The
+Gun Foil offers Marine Detachment, raises its quote from 16 to 24 minerals
+and applies the variant while keeping the stock design. Both original boats
+launch to (20,66) and show 120:7 against the matched damaged Hive Transport
+at (21,67). Both seeded attacks sink it, after the measured promotion and
+damage readbacks. The map clears the actual vehicle-presence flag at the
+sinking. A successful boarding outcome remains open.
+[Original Marine Detachment contract](state_trace/design-workshop-marine-detachment.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-marine-detachment.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
