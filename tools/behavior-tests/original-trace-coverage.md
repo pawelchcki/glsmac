@@ -3122,6 +3122,15 @@ to the Hunter-Seeker editor and diplomacy measurements. Its map tiles
 retain native map coordinates.
 [Original location index](original_locations.py)
 
+The original Classic Headquarters icon route adds twelve checkpoints,
+277 viewport rectangles and 216 native actor points at 800×600. It
+opens all seven observed report destinations and measures the selected
+icon and report headings. Icons follow a 39-pixel horizontal pitch.
+The original Budget displays 91 energy reserves via either route, and
+Close on Score returns to the map in MY2169.
+[Classic report icon contract](ui/classic-report-icons.md) ·
+[Original observations](ui/observations/smac-gog-classic-report-icons.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

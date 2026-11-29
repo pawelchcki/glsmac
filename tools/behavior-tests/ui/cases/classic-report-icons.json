@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "Original Classic seven Headquarters report icon destinations at 800×600",
+  "cases": [
+    {
+      "id": "classic-seven-report-icon-destinations-at-800-by-600",
+      "algorithm": "ui.classic_report_icons.v1",
+      "input": {
+        "viewport": [800, 600],
+        "source_case": "classic-conquer-rover-fresh-save-resume",
+        "source_checkpoints": 5,
+        "steps": [
+          {"id":"map-loaded","view":"map","action":"Enter"},
+          {"id":"menu","view":"menu","action":[60,372]},
+          {"id":"hq-menu","view":"hq","action":[25,208]},
+          {"id":"initial-energy","view":"report","slot":1,"action":[280,318]},
+          {"id":"laboratory","view":"report","slot":0,"action":[275,563]},
+          {"id":"energy-banks","view":"report","slot":1,"action":[314,563]},
+          {"id":"base-operations","view":"report","slot":2,"action":[353,563]},
+          {"id":"secret-projects","view":"report","slot":3,"action":[392,563]},
+          {"id":"satellite-survey","view":"report","slot":4,"action":[431,563]},
+          {"id":"security-nexus","view":"report","slot":5,"action":[470,563]},
+          {"id":"score","view":"report","slot":6,"action":[509,563]},
+          {"id":"closed-map","view":"map","action":[524,352]}
+        ]
+      }
+    }
+  ]
+}
