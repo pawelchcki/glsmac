@@ -3258,6 +3258,27 @@ projected native fields after a boot-varying contour byte was isolated.
 [Original Pirates Transport Foil contract](state_trace/ai-pirate-transport-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-pirate-transport.json)
 
+The original compact Workshop naming routes add 21 checkpoints.
+Rename selects the default Scout Infantry text and measures the typed
+name and insertion caret. The first Cancel rolls back the text. OK
+updates the original draft and the outer Cancel restores it. Attempting
+Apply on the renamed intrinsic recipe opens the Operations Director
+warning. OK selects the stock Scout Patrol slot 2.
+[Alien Crossfire compact Workshop rename](ui/crossfire-workshop-rename.md) ·
+[Rename observations](ui/observations/smacx-gog-2.0-crossfire-workshop-rename.json) ·
+[Original intrinsic Apply warning](ui/crossfire-workshop-duplicate-apply.md) ·
+[Apply observations](ui/observations/smacx-gog-2.0-crossfire-workshop-duplicate-apply.json)
+
+The original Alien Crossfire Hurry route at 800×600 adds sixteen
+checkpoints, 169 viewport rectangles and 28 actor points. The city
+quotes 32 energy with 11 available and opens the original partial
+payment field. Cancel leaves 11 energy and nine minerals. Confirming
+ten credits leaves one and raises minerals to eleven. The Formers
+estimate changes from seven to five turns and rival treasuries retain
+their observed values.
+[Alien Crossfire compact Hurry](ui/crossfire-city-hurry.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-city-hurry.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
