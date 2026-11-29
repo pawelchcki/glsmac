@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-original-hive-battle-plans-map-exchange-and-round",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "original-hive-battle-plans-after-technology-agreement",
+          "profile": "ai-hive-battle-plans-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "contact_words": [
+            8,
+            8
+          ],
+          "target": "player:3",
+          "third_party_relations": [
+            {
+              "from": 1,
+              "to": 3,
+              "prior_status": 0,
+              "initial_status": 24
+            },
+            {
+              "from": 3,
+              "to": 1,
+              "prior_status": 0,
+              "initial_status": 24
+            },
+            {
+              "from": 2,
+              "to": 3,
+              "prior_status": 0,
+              "initial_status": 8
+            },
+            {
+              "from": 3,
+              "to": 2,
+              "prior_status": 0,
+              "initial_status": 8
+            }
+          ]
+        },
+        "actions": [
+          {
+            "id": "joint-further-business",
+            "kind": "replay-original-joint-agreement"
+          },
+          {
+            "id": "battle-plans-selected",
+            "kind": "select-original-coordinate-battle-plans"
+          },
+          {
+            "id": "map-exchange-offer",
+            "kind": "open-original-battle-plans-map-request"
+          },
+          {
+            "id": "map-exchange-selected",
+            "kind": "select-yes-to-original-map-exchange"
+          },
+          {
+            "id": "maps-shared-plans-deferred",
+            "kind": "confirm-original-map-exchange"
+          },
+          {
+            "id": "return-further-business",
+            "kind": "acknowledge-original-deferred-briefing"
+          },
+          {
+            "id": "map-my2101",
+            "kind": "end-original-conversation"
+          },
+          {
+            "id": "turn-warning",
+            "kind": "click-original-turn-complete"
+          },
+          {
+            "id": "turn-affirmative-selected",
+            "kind": "select-yes-on-original-turn-warning"
+          },
+          {
+            "id": "map-my2102",
+            "kind": "confirm-original-turn-and-observe-the-opponents"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "joint-further-business",
+            "after_action": "joint-further-business"
+          },
+          {
+            "id": "battle-plans-selected",
+            "after_action": "battle-plans-selected"
+          },
+          {
+            "id": "map-exchange-offer",
+            "after_action": "map-exchange-offer"
+          },
+          {
+            "id": "map-exchange-selected",
+            "after_action": "map-exchange-selected"
+          },
+          {
+            "id": "maps-shared-plans-deferred",
+            "after_action": "maps-shared-plans-deferred"
+          },
+          {
+            "id": "return-further-business",
+            "after_action": "return-further-business"
+          },
+          {
+            "id": "map-my2101",
+            "after_action": "map-my2101"
+          },
+          {
+            "id": "turn-warning",
+            "after_action": "turn-warning"
+          },
+          {
+            "id": "turn-affirmative-selected",
+            "after_action": "turn-affirmative-selected"
+          },
+          {
+            "id": "map-my2102",
+            "after_action": "map-my2102"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -2256,6 +2256,17 @@ byte-identical after writing.
 [Original queue persistence contract](ui/classic-queue-persistence.md) ·
 [Original observations](ui/observations/smac-gog-classic-queue-persistence.json)
 
+The original Battle Plans path after the joint agreement adds ten
+checkpoints. The original asks to exchange maps. Saying Yes gives Gaia
+and the Hive 21 new known tiles each and records shared capital
+knowledge. Yang then defers the briefing without offering a target.
+After the ordinary MY2102 turn, the two opposing Scouts are at their
+capitals, the shared map persists, and the observed Hive-to-University
+counter moves from 50 to 49. The trace locates the map exchange controls,
+briefing, Turn Complete, and the independent movement warning.
+[Original Battle Plans contract](state_trace/ai-hive-battle-plans-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-battle-plans.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
