@@ -3298,6 +3298,17 @@ Reopening the original Map Preferences confirms the restored checkmark.
 [Alien Crossfire compact preference restart](ui/crossfire-preferences-restart.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-preferences-restart.json)
 
+The original compact Workshop roster and presets add fourteen checkpoints
+and 1,101 rendered rectangles. Each of two Right clicks shifts one cell.
+The first Left keeps the observed cells in place and the second shifts
+one cell back. The original Formers draft quotes sixteen minerals.
+Transport opens a technology warning, and Garrison changes the preview to
+Scout Infantry at eight. Cancel and reopen restore the opening draft.
+Two private first-tour pointer frames show different bounds. That
+animation remains open while the static route repeats exactly.
+[Alien Crossfire compact roster and presets](ui/crossfire-workshop-roster.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-workshop-roster.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
