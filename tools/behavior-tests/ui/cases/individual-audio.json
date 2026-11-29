@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "name": "Original individual audio controls and measured Scout move output",
+  "cases": [
+    {
+      "id": "original-scout-movement-sfx-on",
+      "algorithm": "ui.individual_audio.v1",
+      "input": {
+        "reference_rng_seed": 1,
+        "sfx_during_move": true,
+        "scout_origin": [
+          19,
+          67
+        ],
+        "scout_destination": [
+          20,
+          68
+        ],
+        "checkpoints": [
+          "open-preferences",
+          "music-off",
+          "voice-off",
+          "apply-sfx-setting",
+          "stationary",
+          "scout-move",
+          "reopen-preferences",
+          "sfx-off",
+          "all-individual-off",
+          "music-only-before-ok",
+          "music-only-after-ok"
+        ]
+      }
+    },
+    {
+      "id": "original-scout-movement-sfx-off",
+      "algorithm": "ui.individual_audio.v1",
+      "input": {
+        "reference_rng_seed": 1,
+        "sfx_during_move": false,
+        "scout_origin": [
+          19,
+          67
+        ],
+        "scout_destination": [
+          20,
+          68
+        ],
+        "checkpoints": [
+          "open-preferences",
+          "music-off",
+          "voice-off",
+          "sfx-off",
+          "apply-sfx-setting",
+          "stationary",
+          "scout-move",
+          "reopen-preferences",
+          "all-individual-off",
+          "music-only-before-ok",
+          "music-only-after-ok"
+        ]
+      }
+    }
+  ]
+}

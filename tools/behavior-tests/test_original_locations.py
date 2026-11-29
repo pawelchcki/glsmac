@@ -141,6 +141,18 @@ class OriginalLocationsTests(unittest.TestCase):
         self.assertEqual({row['label'].split(':')[2] for row in rows if '/bases/' in row['pointer']},
                          {str(player) for player in range(1, 8)})
 
+    def test_index_contains_native_withdrawal_slots_and_viewport_projection(self):
+        rows = list(locations(ROOT, ('point',)))
+        scout = next(row for row in rows if row['source'].endswith('ai-hive-pact-withdrawal.json')
+                     and row['checkpoint'] == 'operations-notice' and row['pointer'].endswith('/units/1/position'))
+        self.assertEqual((scout['point'], scout['space']), ([1, 3], MAP_TILE))
+        exposed = next(row for row in rows if row['source'] == scout['source']
+                       and row['checkpoint'] == 'operations-notice' and row['pointer'].endswith('/tiles/exposed'))
+        self.assertEqual((exposed['point'], exposed['space'], exposed['fields']), ([18, 66], MAP_TILE, ['x', 'y']))
+        radar = [row for row in rows if row['source'].endswith('design-workshop-deep-radar.json')
+                 and row['pointer'].endswith('/projected_center')]
+        self.assertEqual([row['space'] for row in radar], [VIEWPORT_SPACE] * 7)
+
 
 if __name__ == '__main__':
     unittest.main()

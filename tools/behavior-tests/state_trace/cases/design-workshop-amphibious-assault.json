@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "name": "Original Amphibious Pods attack from a loaded Transport Foil",
+  "cases": [
+    {
+      "id": "workshop-amphibious-ordinary-refusal",
+      "algorithm": "reference.workshop_amphibious_assault.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS", "difficulty": "Citizen", "map": "accepted 40x80 coastal arid",
+          "reference_rng_seed": 1, "seed_before_encounter": 1,
+          "gaian_added_technologies": ["DocFlex", "DocInit"],
+          "home": [19, 67], "water": [20, 66], "defender_tile": [19, 65], "added_relationship_flags": 24
+        },
+        "workshop_controls": ["u", [727, 309], "Down", "Return", [295, 500], [725, 524]],
+        "cargo_prototype": 2, "sea_key": "KP_Prior", "attack_key": "KP_Home"
+      }
+    },
+    {
+      "id": "workshop-amphibious-authorized-assault",
+      "algorithm": "reference.workshop_amphibious_assault.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS", "difficulty": "Citizen", "map": "accepted 40x80 coastal arid",
+          "reference_rng_seed": 1, "seed_before_encounter": 1,
+          "gaian_added_technologies": ["DocFlex", "DocInit"],
+          "home": [19, 67], "water": [20, 66], "defender_tile": [19, 65], "added_relationship_flags": 24
+        },
+        "workshop_controls": ["u", [727, 309], "Down", "Return", [295, 500], [725, 524]],
+        "cargo_prototype": 68, "sea_key": "KP_Prior", "attack_key": "KP_Home"
+      }
+    }
+  ]
+}

@@ -36,10 +36,11 @@ GEOMETRY_GROUPS = {
 }
 SPACE_FIELDS = ('coordinate_space', 'bounds_space', 'pixel_space', 'space')
 TILE_FIELDS = {
-    'bloom_tile', 'facility_location', 'native_encounter_xy', 'native_tile',
-    'target_tile', 'target_tile_xy', 'tile_xy', 'top_left_tile_xy', 'xy',
+    'base_tile', 'bloom_tile', 'facility_location', 'hive_scout_tile', 'native_encounter_xy', 'native_tile',
+    'scout_tile', 'shore_tile', 'target_tile', 'target_tile_xy', 'tile', 'tile_xy', 'top_left_tile_xy', 'xy',
 }
 ACTOR_GROUPS = {'bases', 'units'}
+TILE_TABLES = {'tiles', 'changed_tiles_before', 'changed_tiles_after'}
 # These older record fields have a verified source space outside their JSON node.
 OLDER_RECTANGLE_SPACES = {
     ('map_reserves_before', 'bounds'): VIEWPORT_SPACE,
@@ -86,9 +87,14 @@ def point_space(key, parent_key, node, value):
         return None
     if key in ('asset_origin', 'forecast_marker_start') or (key == 'xy' and 'gray' in node):
         return VIEWPORT_SPACE
+    if ((key == 'projected_center' and 'tile_xy' in node and 'after_terrain_pixels' in node)
+            or (key == 'selection_origin' and parent_key == 'initial_name')):
+        return VIEWPORT_SPACE
     if key in TILE_FIELDS or (key == 'cursor' and parent_key == 'native'):
         return None if key == 'native_encounter_xy' and value == [-1, -1] else MAP_TILE
-    if key == 'pixel_origin_xy':
+    if key == 'position' and type(node.get('owner_slot')) is int and type(node.get('slot')) is int:
+        return MAP_TILE
+    if key == 'pixel_origin_xy' or (key == 'pixel_origin' and parent_key == 'camera' and 'target_tile' in node):
         return CAMERA_PIXEL
     return None
 
@@ -110,7 +116,7 @@ def walk_geometry(node, kinds, path=(), space=UNSPECIFIED, label=None, checkpoin
         if isinstance(painted_label, str):
             label = painted_label
         else:
-            label = next((node[key] for key in ('element', 'name', 'text', 'entity_id', 'id')
+            label = next((node[key] for key in ('element', 'name', 'text', 'entity_id', 'id', 'prototype_name')
                           if isinstance(node.get(key), str)), label)
         action = node.get('action')
         phase = action.get('id') if isinstance(action, dict) else node.get('id')
@@ -118,10 +124,13 @@ def walk_geometry(node, kinds, path=(), space=UNSPECIFIED, label=None, checkpoin
         if isinstance(phase, str) and (is_checkpoint or 'locations' in node or 'state' in node):
             checkpoint = phase
         recorded_points = 'point' in kinds and not any(part in ('action', 'input', 'fixture') for part in path)
-        if recorded_points and len(path) >= 2 and path[-2] in ACTOR_GROUPS and 'owner' in node:
+        slotted_actor = len(path) >= 2 and path[-2] in ACTOR_GROUPS and 'owner' in node
+        native_tile = len(path) >= 2 and path[-2] == 'tiles' and type(node.get('address_offset_bytes')) is int
+        if recorded_points and (slotted_actor or native_tile):
             point = [node.get('x'), node.get('y')]
             if all(type(coordinate) is int and coordinate >= 0 for coordinate in point):
-                yield 'point', path, label, checkpoint, MAP_TILE, point
+                point_label = f'Tile ({point[0]},{point[1]})' if native_tile else label
+                yield 'point', path, point_label, checkpoint, MAP_TILE, point
         for key, value in node.items():
             child_path = (*path, key)
             entry_space = known_space(key, parent_key, space)
@@ -130,7 +139,8 @@ def walk_geometry(node, kinds, path=(), space=UNSPECIFIED, label=None, checkpoin
                 yield 'rectangle', child_path, label, checkpoint, entry_space, value
             elif recorded_points and (position := point_space(key, parent_key, node, value)):
                 yield 'point', child_path, label, checkpoint, position, value
-            elif recorded_points and key == 'tiles' and isinstance(value, list) and (columns := tile_coordinate_columns(node)):
+            elif (recorded_points and key in TILE_TABLES and isinstance(value, list)
+                  and (columns := tile_coordinate_columns(node))):
                 for index, row in enumerate(value):
                     if not isinstance(row, list) or len(row) <= max(columns):
                         continue
@@ -173,13 +183,13 @@ def locations(directory, kinds=('rectangle',)):
                              'repeat': data['repeat'], 'case': observation['id'], 'checkpoint': checkpoint,
                              'label': label, 'space': space, 'kind': kind,
                              ('bounds' if kind == 'rectangle' else 'point'): value}
-                    if kind == 'point' and type(path[-1]) is int:
-                        if path[-2] == 'tiles':
+                    if kind == 'point' and len(path) >= 2:
+                        if type(path[-1]) is int and path[-2] in TILE_TABLES:
                             table = output
                             for part in path[:-2]:
                                 table = table[part]
                             entry['fields'] = tile_coordinate_columns(table)
-                        else:
+                        elif path[-2] in ACTOR_GROUPS or path[-2] == 'tiles':
                             entry['fields'] = ['x', 'y']
                     yield entry
 

@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "name": "Original Classic named production queue template transfer",
+  "cases": [
+    {
+      "id": "classic-gaian-two-base-queue-template",
+      "algorithm": "ui.classic_queue_template.v1",
+      "input": {
+        "executable": "terran.exe",
+        "founding_prefix": "classic-gaian-two-base-advanced-governor-scope",
+        "steps": [
+          {"id": "source-empty", "view": "queue-city", "actions": [[280, 603]], "city": 0, "project": "FORMERS", "waiting": [], "focus": null, "active": true},
+          {"id": "empty-queue-menu", "view": "queue-context", "actions": ["queue-context"], "city": 0, "project": "FORMERS", "waiting": [], "focus": 1, "occupied": false},
+          {"id": "source-queue-open", "view": "queue-picker", "actions": ["Escape", [188, 584]], "city": 0, "project": "FORMERS", "waiting": [], "focus": 1, "card": 1},
+          {"id": "source-scout-focus", "view": "queue-picker", "actions": [[241, 120]], "city": 0, "project": "FORMERS", "waiting": [], "focus": 1, "card": 0},
+          {"id": "source-scout-inserted", "view": "queue-picker", "actions": [[562, 516]], "city": 0, "project": "FORMERS", "waiting": ["SCOUT PATROL"], "focus": 2, "card": 0},
+          {"id": "source-pod-focus", "view": "queue-picker", "actions": [[376, 120]], "city": 0, "project": "FORMERS", "waiting": ["SCOUT PATROL"], "focus": 2, "card": 1},
+          {"id": "source-two-orders", "view": "queue-picker", "actions": [[562, 516]], "city": 0, "project": "FORMERS", "waiting": ["SCOUT PATROL", "COLONY POD"], "focus": 3, "card": 1},
+          {"id": "source-queue-accepted", "view": "queue-city", "actions": [[356, 516]], "city": 0, "project": "FORMERS", "waiting": ["SCOUT PATROL", "COLONY POD"], "focus": null, "active": false},
+          {"id": "source-occupied-menu", "view": "queue-context", "actions": ["queue-context"], "city": 0, "project": "FORMERS", "waiting": ["SCOUT PATROL", "COLONY POD"], "focus": 1, "occupied": true},
+          {"id": "source-save-slots", "view": "slots", "actions": [[292, 678]], "city": 0, "project": "FORMERS", "waiting": ["SCOUT PATROL", "COLONY POD"], "focus": 1, "named": false},
+          {"id": "source-template-name", "view": "name", "actions": [[229, 617]], "city": 0, "project": "FORMERS", "waiting": ["SCOUT PATROL", "COLONY POD"], "focus": 1, "typed": false},
+          {"id": "source-template-draft", "view": "name", "actions": [{"type": "Twin Queue"}], "city": 0, "project": "FORMERS", "waiting": ["SCOUT PATROL", "COLONY POD"], "focus": 1, "typed": true},
+          {"id": "source-overwrite-default", "view": "overwrite", "actions": [[344, 420]], "city": 0, "project": "FORMERS", "waiting": ["SCOUT PATROL", "COLONY POD"], "focus": 1, "affirmative": false},
+          {"id": "source-overwrite-yes", "view": "overwrite", "actions": [[230, 409]], "city": 0, "project": "FORMERS", "waiting": ["SCOUT PATROL", "COLONY POD"], "focus": 1, "affirmative": true},
+          {"id": "source-template-saved", "view": "queue-city", "actions": [[510, 439]], "city": 0, "project": "FORMERS", "waiting": ["SCOUT PATROL", "COLONY POD"], "focus": 1, "active": false},
+          {"id": "recipient-empty", "view": "queue-city", "actions": [[744, 603]], "city": 1, "project": "SCOUT PATROL", "waiting": [], "focus": 1, "active": true},
+          {"id": "recipient-formers-focus", "view": "queue-picker", "actions": [[188, 584], [510, 120]], "city": 1, "project": "SCOUT PATROL", "waiting": [], "focus": 1, "card": 2},
+          {"id": "recipient-formers-inserted", "view": "queue-picker", "actions": [[562, 516]], "city": 1, "project": "SCOUT PATROL", "waiting": ["FORMERS"], "focus": 2, "card": 2},
+          {"id": "recipient-sentinel", "view": "queue-city", "actions": [[356, 516]], "city": 1, "project": "SCOUT PATROL", "waiting": ["FORMERS"], "focus": null, "active": false},
+          {"id": "recipient-load-menu", "view": "queue-context", "actions": ["queue-context"], "city": 1, "project": "SCOUT PATROL", "waiting": ["FORMERS"], "focus": 1, "occupied": true},
+          {"id": "recipient-load-slots", "view": "slots", "actions": [[292, 697]], "city": 1, "project": "SCOUT PATROL", "waiting": ["FORMERS"], "focus": 1, "named": true},
+          {"id": "recipient-load-dismissed", "view": "queue-city", "actions": ["Escape"], "city": 1, "project": "SCOUT PATROL", "waiting": ["FORMERS"], "focus": 1, "active": false},
+          {"id": "recipient-reopen-menu", "view": "queue-context", "actions": ["queue-context"], "city": 1, "project": "SCOUT PATROL", "waiting": ["FORMERS"], "focus": 1, "occupied": true},
+          {"id": "recipient-reopen-slots", "view": "slots", "actions": [[292, 697]], "city": 1, "project": "SCOUT PATROL", "waiting": ["FORMERS"], "focus": 1, "named": true},
+          {"id": "recipient-template-applied", "view": "queue-city", "actions": [[229, 617]], "city": 1, "project": "SCOUT PATROL", "waiting": ["SCOUT PATROL", "COLONY POD"], "focus": 1, "active": false},
+          {"id": "report-after-load", "view": "report", "actions": [[650, 523], [60, 540], [25, 376], [280, 570]], "selected": [], "off": [0, 1], "projects": ["FORMERS", "FORMERS"]},
+          {"id": "recipient-reopened", "view": "queue-city", "actions": [[254, 111], [254, 111]], "city": 1, "project": "FORMERS", "waiting": ["SCOUT PATROL", "COLONY POD"], "focus": 1, "active": false},
+          {"id": "recipient-delete-menu", "view": "queue-context", "actions": ["queue-context"], "city": 1, "project": "FORMERS", "waiting": ["SCOUT PATROL", "COLONY POD"], "focus": 1, "occupied": true},
+          {"id": "recipient-first-removed", "view": "queue-city", "actions": [[250, 639]], "city": 1, "project": "FORMERS", "waiting": ["COLONY POD"], "focus": 1, "active": false},
+          {"id": "source-unchanged", "view": "queue-city", "actions": [[280, 603]], "city": 0, "project": "FORMERS", "waiting": ["SCOUT PATROL", "COLONY POD"], "focus": 1, "active": false},
+          {"id": "recipient-edit-persisted", "view": "queue-city", "actions": [[744, 603]], "city": 1, "project": "FORMERS", "waiting": ["COLONY POD"], "focus": 1, "active": false}
+        ]
+      }
+    }
+  ]
+}
