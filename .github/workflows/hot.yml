@@ -143,7 +143,8 @@ jobs:
           test_classic_advanced_governor test_workshop_deep_radar
           test_classic_hotseat_dogpile_seeded test_ai_hive_energy_gift_reference
           test_classic_governor_pod_eligibility
-          test_ai_hive_energy_loan_reference test_workshop_clean_support -v
+          test_ai_hive_energy_loan_reference test_workshop_clean_support
+          test_classic_hotseat_dogpile_believer -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v

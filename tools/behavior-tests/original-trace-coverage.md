@@ -2121,6 +2121,16 @@ resource fields agree.
 [Original Clean Reactor contract](state_trace/design-workshop-clean-support.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-clean-support.json)
 
+The original Dogpile Believer call adds six checkpoints from the seeded
+native prefix. The third option opens Miriam's intelligence profile.
+It measures nine technology and five base rows, policy and relationship
+fields, 300 energy, and 23 Council votes. Escape restores the first call
+choice. Accepting opens the Obstinate greeting. OK opens a different
+hostile reply. The original map and actor state match the seeded baseline
+through the presentation changes.
+[Original Believer profile contract](ui/classic-hotseat-dogpile-believer.md) ·
+[Original observations](ui/observations/smac-gog-classic-hotseat-dogpile-believer.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

@@ -1,0 +1,1010 @@
+{
+  "captured_at": "2026-11-29T00:43:17.778228+00:00",
+  "observations": [
+    {
+      "case_sha256": "95e7a0bc6a3b9429cfe41f5363d4258386557cab07d628a94424f3dd9214f9b1",
+      "id": "classic-hotseat-dogpile-believer-profile-and-reply",
+      "output": {
+        "native_map_and_actors_unchanged": true,
+        "prefix": "classic-hotseat-dogpile-believers-seed-1",
+        "scenario_sha256": "06cc06f60f3e411cf8df91d15e8c6bb2eda5b316f79382f721a6c2b77734df44",
+        "trace": [
+          {
+            "id": "invitation-default",
+            "locations": {
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    852,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      832,
+                      743,
+                      852,
+                      752
+                    ],
+                    "label": "449"
+                  },
+                  "label": "ENERGY: 449"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2252"
+                }
+              },
+              "choices": [
+                {
+                  "bounds": [
+                    183,
+                    414,
+                    838,
+                    433
+                  ],
+                  "glyph_bounds": [
+                    186,
+                    418,
+                    406,
+                    432
+                  ],
+                  "label": "YES, SWITCH TO MAIN VIEWSCREEN.",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    183,
+                    436,
+                    838,
+                    455
+                  ],
+                  "glyph_bounds": [
+                    187,
+                    440,
+                    340,
+                    454
+                  ],
+                  "label": "NO, CLOSE THE CHANNEL.",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    183,
+                    458,
+                    838,
+                    477
+                  ],
+                  "glyph_bounds": [
+                    187,
+                    462,
+                    388,
+                    476
+                  ],
+                  "label": "DISPLAY FACTION LEADER PROFILE.",
+                  "selected": false
+                }
+              ],
+              "message_prefix_bounds": [
+                321,
+                250,
+                653,
+                262
+              ],
+              "ok": {
+                "bounds": [
+                  183,
+                  488,
+                  838,
+                  508
+                ],
+                "glyph": {
+                  "bounds": [
+                    501,
+                    492,
+                    520,
+                    504
+                  ],
+                  "label": "OK"
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            }
+          },
+          {
+            "id": "profile-option-selected",
+            "locations": {
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    852,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      832,
+                      743,
+                      852,
+                      752
+                    ],
+                    "label": "449"
+                  },
+                  "label": "ENERGY: 449"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2252"
+                }
+              },
+              "choices": [
+                {
+                  "bounds": [
+                    183,
+                    414,
+                    838,
+                    433
+                  ],
+                  "glyph_bounds": [
+                    186,
+                    418,
+                    406,
+                    432
+                  ],
+                  "label": "YES, SWITCH TO MAIN VIEWSCREEN.",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    183,
+                    436,
+                    838,
+                    455
+                  ],
+                  "glyph_bounds": [
+                    187,
+                    440,
+                    340,
+                    454
+                  ],
+                  "label": "NO, CLOSE THE CHANNEL.",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    183,
+                    458,
+                    838,
+                    477
+                  ],
+                  "glyph_bounds": [
+                    187,
+                    462,
+                    388,
+                    476
+                  ],
+                  "label": "DISPLAY FACTION LEADER PROFILE.",
+                  "selected": true
+                }
+              ],
+              "message_prefix_bounds": [
+                321,
+                250,
+                653,
+                262
+              ],
+              "ok": {
+                "bounds": [
+                  183,
+                  488,
+                  838,
+                  508
+                ],
+                "glyph": {
+                  "bounds": [
+                    501,
+                    492,
+                    520,
+                    504
+                  ],
+                  "label": "OK"
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            }
+          },
+          {
+            "id": "profile-open",
+            "locations": {
+              "base_heading": {
+                "bounds": [
+                  878,
+                  577,
+                  921,
+                  588
+                ],
+                "label": "BASES"
+              },
+              "bases": [
+                {
+                  "name": {
+                    "bounds": [
+                      790,
+                      599,
+                      875,
+                      608
+                    ],
+                    "label": "NEW JERUSALEM"
+                  },
+                  "population": 7,
+                  "population_bounds": [
+                    1004,
+                    599,
+                    1009,
+                    608
+                  ],
+                  "selected": true,
+                  "tile_xy": [
+                    22,
+                    26
+                  ]
+                },
+                {
+                  "name": {
+                    "bounds": [
+                      790,
+                      616,
+                      865,
+                      626
+                    ],
+                    "label": "FROM ON HIGH"
+                  },
+                  "population": 5,
+                  "population_bounds": [
+                    1004,
+                    616,
+                    1009,
+                    625
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    27,
+                    25
+                  ]
+                },
+                {
+                  "name": {
+                    "bounds": [
+                      790,
+                      633,
+                      900,
+                      643
+                    ],
+                    "label": "RIGHTEOUS SENTENCE"
+                  },
+                  "population": 3,
+                  "population_bounds": [
+                    1004,
+                    633,
+                    1009,
+                    642
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    31,
+                    29
+                  ]
+                },
+                {
+                  "name": {
+                    "bounds": [
+                      789,
+                      650,
+                      881,
+                      659
+                    ],
+                    "label": "THE HAND OF GOD"
+                  },
+                  "population": 5,
+                  "population_bounds": [
+                    1004,
+                    650,
+                    1009,
+                    659
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    15,
+                    29
+                  ]
+                },
+                {
+                  "name": {
+                    "bounds": [
+                      789,
+                      667,
+                      879,
+                      677
+                    ],
+                    "label": "THE GLORY OF GOD"
+                  },
+                  "population": 3,
+                  "population_bounds": [
+                    1004,
+                    667,
+                    1009,
+                    676
+                  ],
+                  "selected": false,
+                  "tile_xy": [
+                    7,
+                    31
+                  ]
+                }
+              ],
+              "filing_date": {
+                "bounds": [
+                  430,
+                  587,
+                  670,
+                  600
+                ],
+                "label": "HIVE INTELLIGENCE FILES, M.Y. 2252"
+              },
+              "frame": [
+                6,
+                3,
+                1020,
+                761
+              ],
+              "leader": {
+                "bounds": [
+                  356,
+                  35,
+                  585,
+                  46
+                ],
+                "label": "SISTER MIRIAM OF THE BELIEVERS"
+              },
+              "overview": [
+                {
+                  "field": {
+                    "bounds": [
+                      356,
+                      63,
+                      495,
+                      74
+                    ],
+                    "label": "DIPLOMATIC STATUS:"
+                  },
+                  "value": {
+                    "bounds": [
+                      507,
+                      65,
+                      569,
+                      74
+                    ],
+                    "label": "VENDETTA"
+                  }
+                },
+                {
+                  "field": {
+                    "bounds": [
+                      356,
+                      77,
+                      399,
+                      88
+                    ],
+                    "label": "MOOD:"
+                  },
+                  "value": {
+                    "bounds": [
+                      411,
+                      79,
+                      483,
+                      88
+                    ],
+                    "label": "AMBIVALENT"
+                  }
+                },
+                {
+                  "field": {
+                    "bounds": [
+                      356,
+                      91,
+                      450,
+                      102
+                    ],
+                    "label": "PERSONALITY:"
+                  },
+                  "value": {
+                    "bounds": [
+                      463,
+                      93,
+                      538,
+                      102
+                    ],
+                    "label": "AGGRESSIVE"
+                  }
+                },
+                {
+                  "field": {
+                    "bounds": [
+                      356,
+                      105,
+                      432,
+                      116
+                    ],
+                    "label": "INTERESTS:"
+                  },
+                  "value": {
+                    "bounds": [
+                      446,
+                      107,
+                      568,
+                      117
+                    ],
+                    "label": "EXPLORE, CONQUER"
+                  }
+                },
+                {
+                  "field": {
+                    "bounds": [
+                      355,
+                      119,
+                      413,
+                      130
+                    ],
+                    "label": "AGENDA:"
+                  },
+                  "value": {
+                    "bounds": [
+                      427,
+                      116,
+                      592,
+                      130
+                    ],
+                    "label": "POLITICS: FUNDAMENTALIST"
+                  }
+                },
+                {
+                  "field": {
+                    "bounds": [
+                      356,
+                      133,
+                      466,
+                      145
+                    ],
+                    "label": "HEADQUARTERS:"
+                  },
+                  "value": {
+                    "bounds": [
+                      480,
+                      135,
+                      580,
+                      144
+                    ],
+                    "label": "NEW JERUSALEM"
+                  }
+                },
+                {
+                  "field": {
+                    "bounds": [
+                      356,
+                      144,
+                      488,
+                      158
+                    ],
+                    "label": "ENERGY RESERVES:"
+                  },
+                  "value": {
+                    "bounds": [
+                      503,
+                      149,
+                      523,
+                      158
+                    ],
+                    "value": 300
+                  }
+                },
+                {
+                  "field": {
+                    "bounds": [
+                      356,
+                      161,
+                      545,
+                      172
+                    ],
+                    "label": "PLANETARY COUNCIL VOTES:"
+                  },
+                  "value": {
+                    "bounds": [
+                      560,
+                      163,
+                      572,
+                      172
+                    ],
+                    "value": 23
+                  }
+                }
+              ],
+              "policies": [
+                {
+                  "field": {
+                    "bounds": [
+                      218,
+                      195,
+                      280,
+                      206
+                    ],
+                    "label": "POLITICS:"
+                  },
+                  "value": {
+                    "bounds": [
+                      294,
+                      197,
+                      399,
+                      206
+                    ],
+                    "label": "FUNDAMENTALIST"
+                  }
+                },
+                {
+                  "field": {
+                    "bounds": [
+                      218,
+                      209,
+                      301,
+                      220
+                    ],
+                    "label": "ECONOMICS:"
+                  },
+                  "value": {
+                    "bounds": [
+                      314,
+                      211,
+                      369,
+                      220
+                    ],
+                    "label": "PLANNED"
+                  }
+                },
+                {
+                  "field": {
+                    "bounds": [
+                      217,
+                      223,
+                      271,
+                      234
+                    ],
+                    "label": "VALUES:"
+                  },
+                  "value": {
+                    "bounds": [
+                      286,
+                      225,
+                      329,
+                      234
+                    ],
+                    "label": "POWER"
+                  }
+                },
+                {
+                  "field": {
+                    "bounds": [
+                      218,
+                      237,
+                      334,
+                      248
+                    ],
+                    "label": "FUTURE SOCIETY:"
+                  },
+                  "value": {
+                    "bounds": [
+                      348,
+                      239,
+                      381,
+                      248
+                    ],
+                    "label": "NONE"
+                  }
+                }
+              ],
+              "relationships": [
+                {
+                  "bounds": [
+                    480,
+                    197,
+                    707,
+                    208
+                  ],
+                  "label": "VENDETTA ON CHAIRMAN YANG OF THE HIVE"
+                },
+                {
+                  "bounds": [
+                    480,
+                    206,
+                    730,
+                    222
+                  ],
+                  "label": "TRUCE WITH COLONEL SANTIAGO OF THE SPARTANS"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "technologies": [
+                {
+                  "bounds": [
+                    15,
+                    599,
+                    78,
+                    609
+                  ],
+                  "label": "BIOGENETICS"
+                },
+                {
+                  "bounds": [
+                    15,
+                    616,
+                    96,
+                    625
+                  ],
+                  "label": "INDUSTRIAL BASE"
+                },
+                {
+                  "bounds": [
+                    15,
+                    633,
+                    130,
+                    642
+                  ],
+                  "label": "INFORMATION NETWORKS"
+                },
+                {
+                  "bounds": [
+                    14,
+                    650,
+                    100,
+                    660
+                  ],
+                  "label": "APPLIED PHYSICS"
+                },
+                {
+                  "bounds": [
+                    15,
+                    667,
+                    83,
+                    677
+                  ],
+                  "label": "SOCIAL PSYCH"
+                },
+                {
+                  "bounds": [
+                    15,
+                    684,
+                    106,
+                    694
+                  ],
+                  "label": "DOCTRINE: MOBILITY"
+                },
+                {
+                  "bounds": [
+                    15,
+                    701,
+                    107,
+                    711
+                  ],
+                  "label": "CENTAURI ECOLOGY"
+                },
+                {
+                  "bounds": [
+                    15,
+                    718,
+                    116,
+                    728
+                  ],
+                  "label": "SUPERCONDUCTOR (*)"
+                },
+                {
+                  "bounds": [
+                    15,
+                    735,
+                    140,
+                    744
+                  ],
+                  "label": "NONLINEAR MATHEMATICS"
+                }
+              ],
+              "technology_heading": {
+                "bounds": [
+                  79,
+                  577,
+                  168,
+                  588
+                ],
+                "label": "TECHNOLOGY"
+              },
+              "title": {
+                "bounds": [
+                  428,
+                  13,
+                  595,
+                  24
+                ],
+                "label": "HIVE INTELLIGENCE FILES"
+              },
+              "view": "intelligence-profile"
+            }
+          },
+          {
+            "id": "profile-closed",
+            "locations": {
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    852,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      832,
+                      743,
+                      852,
+                      752
+                    ],
+                    "label": "449"
+                  },
+                  "label": "ENERGY: 449"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2252"
+                }
+              },
+              "choices": [
+                {
+                  "bounds": [
+                    183,
+                    414,
+                    838,
+                    433
+                  ],
+                  "glyph_bounds": [
+                    186,
+                    418,
+                    406,
+                    432
+                  ],
+                  "label": "YES, SWITCH TO MAIN VIEWSCREEN.",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    183,
+                    436,
+                    838,
+                    455
+                  ],
+                  "glyph_bounds": [
+                    187,
+                    440,
+                    340,
+                    454
+                  ],
+                  "label": "NO, CLOSE THE CHANNEL.",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    183,
+                    458,
+                    838,
+                    477
+                  ],
+                  "glyph_bounds": [
+                    187,
+                    462,
+                    388,
+                    476
+                  ],
+                  "label": "DISPLAY FACTION LEADER PROFILE.",
+                  "selected": false
+                }
+              ],
+              "message_prefix_bounds": [
+                321,
+                250,
+                653,
+                262
+              ],
+              "ok": {
+                "bounds": [
+                  183,
+                  488,
+                  838,
+                  508
+                ],
+                "glyph": {
+                  "bounds": [
+                    501,
+                    492,
+                    520,
+                    504
+                  ],
+                  "label": "OK"
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            }
+          },
+          {
+            "id": "greeting",
+            "locations": {
+              "ok": {
+                "bounds": [
+                  211,
+                  505,
+                  811,
+                  525
+                ],
+                "glyph": {
+                  "bounds": [
+                    501,
+                    509,
+                    520,
+                    521
+                  ],
+                  "label": "OK"
+                }
+              },
+              "opening_phrase": "GREETINGS TO YOU",
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "text_bounds": [
+                [
+                  347,
+                  143,
+                  837,
+                  159
+                ],
+                [
+                  347,
+                  163,
+                  837,
+                  178
+                ],
+                [
+                  347,
+                  183,
+                  555,
+                  198
+                ]
+              ],
+              "title": {
+                "bounds": [
+                  427,
+                  116,
+                  593,
+                  126
+                ],
+                "label": "BELIEVERS - OBSTINATE"
+              },
+              "view": "greeting"
+            }
+          },
+          {
+            "id": "hostile-reply",
+            "locations": {
+              "ok": {
+                "bounds": [
+                  211,
+                  505,
+                  811,
+                  525
+                ],
+                "glyph": {
+                  "bounds": [
+                    501,
+                    509,
+                    520,
+                    521
+                  ],
+                  "label": "OK"
+                }
+              },
+              "opening_phrase": "NOTHING PERSONAL",
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "text_bounds": [
+                [
+                  347,
+                  143,
+                  837,
+                  159
+                ],
+                [
+                  346,
+                  163,
+                  837,
+                  178
+                ],
+                [
+                  347,
+                  183,
+                  756,
+                  198
+                ]
+              ],
+              "title": {
+                "bounds": [
+                  427,
+                  116,
+                  593,
+                  126
+                ],
+                "label": "BELIEVERS - OBSTINATE"
+              },
+              "view": "hostile-reply"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "e564d9c958ca20df88d9c7d57db97a8f5c2a3c748450abcff196abe340842e82",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "classic-hotseat-dogpile-believer-v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "0a61eb3642df750c0d5e516c3e3efeb4ad5ae7e1ce3163617759449327952a01",
+    "kind": "original-executable",
+    "name": "smac-classic-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "c568c3bc5a0e42c98a0454400810bb93c9f9f567eb97fcf29ca74b23ce37e86a",
+  "version": 1
+}
