@@ -3154,6 +3154,16 @@ positions after OK from Map restores both preferences.
 [Alien Crossfire 800×600 Game and Map contract](ui/crossfire-game-map-preferences.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-game-map-preferences.json)
 
+The original Alien Crossfire compact Datalinks sweep adds nineteen
+checkpoints with 1,134 viewport rectangles, 336 original local and 336
+registry rectangles, and fourteen actor points. Each of the sixteen
+category buttons opens an observed article title matching the 1024×768
+sweep. The original keeps twenty row slots even for the four-entry
+Reactor Types list, where it shows no scrollbar. The trace records the
+native library capacity, widget registrations, painted catalog and Exit.
+[Alien Crossfire compact category sweep](ui/crossfire-datalinks-compact-sweep.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-datalinks-compact-sweep.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
