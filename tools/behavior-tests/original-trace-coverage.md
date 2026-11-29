@@ -2092,6 +2092,55 @@ and visible option locations are measured.
 [Original energy gift contract](state_trace/ai-hive-energy-gift-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-energy-gift.json)
 
+The original classic Governor Colony Pod permission adds 25 checkpoints.
+Cancel preserves the permission and original Formers stock. Confirming
+the denied permission leaves Formers active until Explore is selected.
+Explore chooses Scout Patrol with the permission off. Reallowing Colony
+Pods and confirming immediately selects Colony Pod. The original City
+screen preserves the Explore highlight and MY2101. The nineteen original
+settings controls and independent city and report locations are measured.
+[Original Pod eligibility contract](ui/classic-governor-pod-eligibility.md) ·
+[Original observations](ui/observations/smac-gog-classic-governor-pod-eligibility.json)
+
+The original Hive energy loan adds twelve all-player checkpoints. The
+declared Hive treasury change enables an original 83-credit offer after
+Treaty. Choosing Accept holds reserves until confirmation. Confirming
+moves Gaia/Hive from 11/250 to 94/167 and raises Hive-to-Gaia patience
+from zero to one. The original contract displays two credits per year
+for 100 years. The two balances and Treaty persist on the map.
+[Original energy loan contract](state_trace/ai-hive-energy-loan-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-energy-loan.json)
+
+The original Clean Reactor pair adds 32 measured checkpoints with
+the same two stock homed Scouts and a third ordinary or Clean unit.
+The original editor places each, then is disabled. Mineral intake stays
+one, support changes from one to zero, and the surplus changes from zero
+to one. All three Forces Supported sprites stay at the same locations,
+while the original paid-support mark disappears. Native and painted
+resource fields agree.
+[Original Clean Reactor contract](state_trace/design-workshop-clean-support.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-clean-support.json)
+
+The original Dogpile Believer call adds six checkpoints from the seeded
+native prefix. The third option opens Miriam's intelligence profile.
+It measures nine technology and five base rows, policy and relationship
+fields, 300 energy, and 23 Council votes. Escape restores the first call
+choice. Accepting opens the Obstinate greeting. OK opens a different
+hostile reply. The original map and actor state match the seeded baseline
+through the presentation changes.
+[Original Believer profile contract](ui/classic-hotseat-dogpile-believer.md) ·
+[Original observations](ui/observations/smac-gog-classic-hotseat-dogpile-believer.json)
+
+The original Hive technology gift and Pact adds nineteen checkpoints.
+Giving research changes the native Centauri Ecology ownership mask from
+two to six. The original subsequent Pact sets both directed relationship
+bits while Gaia and the Hive each still know 21 tiles. Acknowledging it
+adds 21 known tiles for each ally. The other five factions stay at 21.
+The original map-upload notice, Pact summary, Cancel Pact row, and map
+return have measured locations and preserve the final state.
+[Original technology gift and Pact contract](state_trace/ai-hive-gift-pact-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-gift-pact.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "name": "Classic original Governor Colony Pod production permission and Explore",
+  "cases": [
+    {
+      "id": "classic-governor-explore-colony-pod-eligibility",
+      "algorithm": "ui.classic_governor_pod_eligibility.v1",
+      "input": {
+        "executable": "terran.exe",
+        "settings_prefix": "classic-gaian-advanced-governor-multiple-priorities",
+        "steps": [
+          {"id": "city-tour", "view": "city-tour", "actions": ["Enter"]},
+          {"id": "default-city", "view": "city", "actions": [[472, 735]], "active": true, "project": "FORMERS"},
+          {"id": "stock-map", "view": "map", "actions": [[650, 523]]},
+          {"id": "starting-report", "view": "report", "actions": [[60, 540], [25, 376], [280, 570]], "selected": false, "project": "FORMERS"},
+          {"id": "selected-report", "view": "report", "actions": [[120, 612]], "project": "FORMERS"},
+          {"id": "advanced-baseline", "view": "settings", "actions": [[121, 722]], "project": "FORMERS"},
+          {"id": "pod-deny-draft", "view": "settings", "actions": [[194, 515]], "project": "FORMERS", "pods_allowed": false},
+          {"id": "cancelled-report", "view": "report", "actions": [[676, 616]], "project": "FORMERS"},
+          {"id": "cancel-reread", "view": "settings", "actions": [[121, 722]], "project": "FORMERS"},
+          {"id": "pod-deny-draft-again", "view": "settings", "actions": [[194, 515]], "project": "FORMERS", "pods_allowed": false},
+          {"id": "denied-report", "view": "report", "actions": [[343, 616]], "project": "FORMERS"},
+          {"id": "denied-map", "view": "map", "actions": [[635, 521]]},
+          {"id": "denied-city", "view": "eligibility-city", "actions": ["Enter"], "project": "FORMERS"},
+          {"id": "denied-explore", "view": "eligibility-city", "actions": [[235, 82]], "project": "SCOUT PATROL", "explore": true},
+          {"id": "denied-explore-map", "view": "map", "actions": [[650, 523]]},
+          {"id": "denied-explore-report", "view": "report", "actions": [[60, 540], [25, 376], [280, 570]], "project": "SCOUT PATROL"},
+          {"id": "denied-explore-selected", "view": "report", "actions": [[120, 612]], "project": "SCOUT PATROL"},
+          {"id": "denied-reread", "view": "settings", "actions": [[121, 722]], "project": "SCOUT PATROL", "pods_allowed": false},
+          {"id": "pod-allowed-draft", "view": "settings", "actions": [[194, 515]], "project": "SCOUT PATROL"},
+          {"id": "restored-report", "view": "report", "actions": [[343, 616]], "project": "COLONY POD"},
+          {"id": "restored-reread", "view": "settings", "actions": [[121, 722]], "project": "COLONY POD"},
+          {"id": "restored-done", "view": "report", "actions": [[676, 616]], "project": "COLONY POD"},
+          {"id": "restored-map", "view": "map", "actions": [[635, 521]]},
+          {"id": "restored-explore-city", "view": "eligibility-city", "actions": ["Enter"], "project": "COLONY POD", "explore": true},
+          {"id": "restored-map-closed", "view": "map", "actions": [[650, 523]]}
+        ]
+      }
+    }
+  ]
+}
