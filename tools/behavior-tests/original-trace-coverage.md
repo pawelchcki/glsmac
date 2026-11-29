@@ -3067,6 +3067,16 @@ Psych click displays 30/20/50, which persists after OK and reopening.
 [Classic 800×600 Social Engineering contract](ui/classic-social-viewport.md) ·
 [Original observations](ui/observations/smac-gog-classic-social-viewport.json)
 
+The original Alien Crossfire Datalinks at 800×600 adds eight
+checkpoints, 635 viewport rectangles and fourteen native actor locations.
+Sixteen category controls retain the recorded labels, order and selection
+from the 1024×768 trace. The smaller capture shows 20 visible list slots,
+while the earlier one shows 26. The original Tech Advances arrows scroll
+the list down and up. Selecting Adaptive Economics opens its article,
+Back restores Adaptive Doctrine, and Exit returns to the map.
+[Alien Crossfire 800×600 Datalinks contract](ui/crossfire-datalinks-viewport.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-datalinks-viewport.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
