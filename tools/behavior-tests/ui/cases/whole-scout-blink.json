@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "Original Whole Unit Blinks preference and selected Scout animation",
+  "cases": [
+    {
+      "id": "original-selected-scout-animation-whole-unit-blinks",
+      "algorithm": "ui.whole_scout_blink.v1",
+      "input": {
+        "reference_rng_seed": 1,
+        "selected_tile": [19, 67],
+        "sample_seconds": 4,
+        "checkpoints": [
+          "stock-map",
+          "open-preferences",
+          "enable-whole-unit",
+          "apply-on",
+          "enabled-map",
+          "reopen-enabled",
+          "disable-whole-unit",
+          "apply-off",
+          "restored-map"
+        ]
+      }
+    }
+  ]
+}
