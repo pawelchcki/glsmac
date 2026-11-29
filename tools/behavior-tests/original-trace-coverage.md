@@ -2367,6 +2367,47 @@ are observed independently throughout navigation.
 [Original Datalinks widget contract](ui/datalinks-widget-tree.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-datalinks-widget-tree.json)
 
+The original Classic queue prerequisite trace adds 52 checkpoints.
+Revoking Biogenetics removes Recycling Tanks from the original picker
+while its waiting row stays visible. The ordinary Scout completion
+then reports one item left and activates Formers at 2/20 minerals. All
+eight waiting rows are empty. The earlier eligible route independently
+promotes Recycling Tanks in the same fixture. The trace measures the
+technology editor, available cards, queue order, news and city controls.
+[Original queue prerequisite contract](ui/classic-queue-tech-invalidation.md) ·
+[Original observations](ui/observations/smac-gog-classic-queue-tech-invalidation.json)
+
+The original Air Superiority pair adds twelve action checkpoints. A
+regular Gun Needlejet receives the original airborne-target refusal.
+The original Workshop's Gun Tactical reaches the same Hive aircraft at
+(20, 68) and shows 28:7 odds, Air-to-Air +100%, and strength 3.50
+against 0.87. The Hive aircraft is removed. Gun Tactical survives at
+Gaia's Landing with two damage and spent 24. The Workshop, refusal,
+battle, and promotion locations are recorded.
+[Original Air Superiority contract](state_trace/design-workshop-air-superiority.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-air-superiority.json)
+
+The original incoming technology demand adds 23 checkpoints. After the
+declared reciprocal Vendetta, Yang offers peace for Centauri Ecology.
+Transmitting the technology gives it to the Hive while Vendetta remains.
+Blood Truce takes effect through a separate original reply. Declining
+the demand leads to a free Blood Truce offer and leaves the technology
+with Gaia. Both routes close with original Commlink Truce after the
+subsequent Treaty is declined. The choices, native relationship words,
+technology ownership and all seven actors are recorded.
+[Original technology-for-truce contract](state_trace/first-contact-tech-for-truce.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-first-contact-tech-for-truce.json)
+
+The original Datalinks sweep adds eighteen checkpoints and selects all
+sixteen category controls. All observed lists reserve 26 visible row
+slots. The 25-entry Terraforming list hides the scrollbar, and the
+27-entry Special Abilities list shows it. The trace records the first
+article, original selection, list, scrollbar and painted positions for
+each category. The location index also carries the existing source
+element's visibility and selection fields when observed.
+[Original Datalinks category contract](ui/datalinks-category-sweep.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-datalinks-category-sweep.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

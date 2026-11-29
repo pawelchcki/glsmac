@@ -43,6 +43,7 @@ TILE_FIELDS = {
 }
 ACTOR_GROUPS = {'bases', 'units'}
 TILE_TABLES = {'tiles', 'changed_tiles_before', 'changed_tiles_after'}
+ELEMENT_FLAGS = ('local_visible', 'subtree_visible', 'visible', 'selected', 'highlighted', 'checked', 'focused')
 # These older record fields have a verified source space outside their JSON node.
 OLDER_RECTANGLE_SPACES = {
     ('map_reserves_before', 'bounds'): VIEWPORT_SPACE,
@@ -168,6 +169,18 @@ def walk_rectangles(node):
         yield tuple(rectangle)
 
 
+def element_flags(output, path):
+    owner = output
+    node = output
+    for part in path:
+        if isinstance(node, dict):
+            owner = node
+        node = node[part]
+    if isinstance(node, dict):
+        owner = node
+    return {key: owner[key] for key in ELEMENT_FLAGS if type(owner.get(key)) is bool}
+
+
 def locations(directory, kinds=('rectangle',)):
     for domain in ('ui', 'state_trace'):
         for source in sorted((directory / domain / 'observations').glob('smac*.json')):
@@ -186,6 +199,8 @@ def locations(directory, kinds=('rectangle',)):
                              'repeat': data['repeat'], 'case': observation['id'], 'checkpoint': checkpoint,
                              'label': label, 'space': space, 'kind': kind,
                              ('bounds' if kind == 'rectangle' else 'point'): value}
+                    if flags := element_flags(output, path):
+                        entry['element_state'] = flags
                     if kind == 'point' and len(path) >= 2:
                         if type(path[-1]) is int and path[-2] in TILE_TABLES:
                             table = output
