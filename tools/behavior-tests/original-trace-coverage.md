@@ -2668,6 +2668,16 @@ MY2170, with both Gaian targets retained.
 [Original time-limit defeat contract](ui/classic-conquer-time-limit.md) ·
 [Original observations](ui/observations/smac-gog-classic-conquer-time-limit.json)
 
+The original Polymorphic Encryption pair adds 28 checkpoints across
+Workshop authoring and a field Probe Team operation. The original
+quotes and charges seven credits for stock and 14 for Secure, with
+the same displayed success and escape odds. The real Abort leaves
+both actors in place. Paying transfers the same Scout to the Gaians,
+assigns its home and brings the Probe Team onto its tile. The trace
+locates the original offers, controls and native actors.
+[Original Polymorphic Encryption contract](state_trace/design-workshop-polymorphic-encryption.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-polymorphic-encryption.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
