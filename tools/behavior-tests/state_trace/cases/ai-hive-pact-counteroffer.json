@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-original-hive-pact-goodwill",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "original-hive-pact-counteroffer-after-treaty",
+          "profile": "ai-hive-pact-counteroffer-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "contact_words": [
+            8,
+            8
+          ],
+          "offer": "goodwill"
+        },
+        "actions": [
+          {
+            "id": "initial-known-contact",
+            "kind": "stage-known-hive-contact"
+          },
+          {
+            "id": "treaty-further-business",
+            "kind": "replay-original-treaty-acceptance"
+          },
+          {
+            "id": "proposal-selected",
+            "kind": "select-make-proposal"
+          },
+          {
+            "id": "proposal-menu",
+            "kind": "open-proposal-menu"
+          },
+          {
+            "id": "pact-selected",
+            "kind": "select-pact-of-brotherhood"
+          },
+          {
+            "id": "counteroffer-open",
+            "kind": "request-pact"
+          },
+          {
+            "id": "goodwill-selected",
+            "kind": "select-goodwill"
+          },
+          {
+            "id": "goodwill-response",
+            "kind": "offer-goodwill"
+          },
+          {
+            "id": "goodwill-further-business",
+            "kind": "acknowledge-hive-reply"
+          },
+          {
+            "id": "returned-to-map",
+            "kind": "return-to-original-map"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "initial-known-contact",
+            "after_action": "initial-known-contact"
+          },
+          {
+            "id": "treaty-further-business",
+            "after_action": "treaty-further-business"
+          },
+          {
+            "id": "proposal-selected",
+            "after_action": "proposal-selected"
+          },
+          {
+            "id": "proposal-menu",
+            "after_action": "proposal-menu"
+          },
+          {
+            "id": "pact-selected",
+            "after_action": "pact-selected"
+          },
+          {
+            "id": "counteroffer-open",
+            "after_action": "counteroffer-open"
+          },
+          {
+            "id": "goodwill-selected",
+            "after_action": "goodwill-selected"
+          },
+          {
+            "id": "goodwill-response",
+            "after_action": "goodwill-response"
+          },
+          {
+            "id": "goodwill-further-business",
+            "after_action": "goodwill-further-business"
+          },
+          {
+            "id": "returned-to-map",
+            "after_action": "returned-to-map"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gaian-original-hive-pact-threat",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "original-hive-pact-counteroffer-after-treaty",
+          "profile": "ai-hive-pact-counteroffer-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "contact_words": [
+            8,
+            8
+          ],
+          "offer": "threat"
+        },
+        "actions": [
+          {
+            "id": "initial-known-contact",
+            "kind": "stage-known-hive-contact"
+          },
+          {
+            "id": "treaty-further-business",
+            "kind": "replay-original-treaty-acceptance"
+          },
+          {
+            "id": "proposal-selected",
+            "kind": "select-make-proposal"
+          },
+          {
+            "id": "proposal-menu",
+            "kind": "open-proposal-menu"
+          },
+          {
+            "id": "pact-selected",
+            "kind": "select-pact-of-brotherhood"
+          },
+          {
+            "id": "counteroffer-open",
+            "kind": "request-pact"
+          },
+          {
+            "id": "threat-selected",
+            "kind": "select-threat"
+          },
+          {
+            "id": "threat-response",
+            "kind": "offer-threat"
+          },
+          {
+            "id": "threat-farewell",
+            "kind": "acknowledge-hive-reply"
+          },
+          {
+            "id": "returned-to-map",
+            "kind": "return-to-original-map"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "initial-known-contact",
+            "after_action": "initial-known-contact"
+          },
+          {
+            "id": "treaty-further-business",
+            "after_action": "treaty-further-business"
+          },
+          {
+            "id": "proposal-selected",
+            "after_action": "proposal-selected"
+          },
+          {
+            "id": "proposal-menu",
+            "after_action": "proposal-menu"
+          },
+          {
+            "id": "pact-selected",
+            "after_action": "pact-selected"
+          },
+          {
+            "id": "counteroffer-open",
+            "after_action": "counteroffer-open"
+          },
+          {
+            "id": "threat-selected",
+            "after_action": "threat-selected"
+          },
+          {
+            "id": "threat-response",
+            "after_action": "threat-response"
+          },
+          {
+            "id": "threat-farewell",
+            "after_action": "threat-farewell"
+          },
+          {
+            "id": "returned-to-map",
+            "after_action": "returned-to-map"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -8,7 +8,8 @@ Use the original location index to find recorded element rectangles and points
 by edition, case, checkpoint, label or coordinate space. Each JSONL line includes the exact observation
 file and JSON Pointer, original executable checksum, repeat count, case,
 checkpoint when present, coordinate space and recorded coordinates. Base and
-unit points identify the two coordinate fields in the referenced actor record.
+unit points identify the coordinate fields in the referenced actor record.
+Tile points identify the coordinate columns in the corresponding map row.
 
 ```sh
 python3 tools/behavior-tests/original_locations.py --edition classic --match 'Zoom to Base'
