@@ -2522,6 +2522,15 @@ native outcome.
 [Original 20–7 Supreme Leader contract](ui/planetary-supreme-leader-below-threshold.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-planetary-supreme-leader-below-threshold.json)
 
+The original Classic rehoming trace adds 24 checkpoints after a
+verified 12-checkpoint founding prefix. The independent Scout first
+sets Gaia’s Landing as home. Set Home Base disappears in the field
+and reappears when the Scout reaches Test Grove through normal
+movement. The order transfers the support slot between the cities
+without another move or a change in the observed mineral stocks.
+[Original rehoming contract](ui/classic-home-transfer.md) ·
+[Original observations](ui/observations/smac-gog-classic-home-transfer.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
