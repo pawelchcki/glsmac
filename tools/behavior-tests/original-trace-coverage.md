@@ -2755,6 +2755,16 @@ positions and state for all seven factions.
 [Original Soporific Gas contract](state_trace/design-workshop-soporific-gas.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-soporific-gas.json)
 
+The original Ascent partial-payment case adds eight checkpoints after the
+24-checkpoint seeded Voice and Ascent quote prefix. The original field
+shows a selection of 12,466 within a 0–12,466 range. The typed value 13,000
+stays visible until confirmation. The game charges 12,466 and takes the
+city from one to 390 minerals. A new quote asks 9,680 with zero reserves.
+Selecting another partial payment that turn opens the original one-payment
+warning. Acknowledging it leaves the same recorded city and diplomacy.
+[Original Ascent partial payment contract](ui/transcendence-partial-payment.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-transcendence-partial-payment.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

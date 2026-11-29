@@ -175,7 +175,8 @@ jobs:
           test_workshop_polymorphic_encryption test_transcendence_projects
           test_workshop_dissociative_wave test_opening_movie_request
           test_classic_conquer_save_resume test_planetary_council_elapsed
-          test_classic_coastal_elevation test_workshop_soporific_gas -v
+          test_classic_coastal_elevation test_workshop_soporific_gas
+          test_transcendence_partial_payment -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v
