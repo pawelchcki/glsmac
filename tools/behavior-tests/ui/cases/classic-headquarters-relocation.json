@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "name": "Original Classic Headquarters relocation from Gaia’s Landing to Test Grove",
+  "cases": [
+    {
+      "id": "classic-gaian-relocate-headquarters-to-test-grove",
+      "algorithm": "ui.classic_headquarters_relocation.v1",
+      "input": {
+        "executable": "terran.exe",
+        "founding_prefix": "classic-gaian-two-base-advanced-governor-scope",
+        "steps": [
+          {"id": "gaia-original-hq", "view": "city", "actions": [[280, 603]], "city": 0, "hq": true, "active": true, "project": "FORMERS", "stock": 12},
+          {"id": "gaia-governor-off", "view": "city", "actions": [[512, 82]], "city": 0, "hq": true, "project": "FORMERS", "stock": 12},
+          {"id": "grove-without-hq", "view": "city", "actions": [[744, 603]], "city": 1, "hq": false, "active": true, "project": "SCOUT PATROL"},
+          {"id": "change-project", "view": "picker", "actions": [[188, 723]], "focus": 0},
+          {"id": "relocate-highlighted", "view": "picker", "actions": [[645, 120]], "focus": 3},
+          {"id": "grove-building-hq", "view": "city", "actions": [[561, 515]], "city": 1, "hq": false, "project": "HEADQUARTERS"},
+          {"id": "both-map-before", "view": "map", "actions": [[650, 523]], "projects": ["FORMERS", "HEADQUARTERS"]},
+          {"id": "editor-active", "view": "map", "actions": ["ctrl+k"], "projects": ["FORMERS", "HEADQUARTERS"], "editor": true},
+          {"id": "starting-stocks", "view": "report", "actions": [[60, 540], [25, 376], [280, 570]], "projects": ["FORMERS", "HEADQUARTERS"], "stocks": [12, 10]},
+          {"id": "edit-grove-city", "view": "city", "actions": [[254, 111], [254, 111]], "city": 1, "hq": false, "editor": true, "project": "HEADQUARTERS"},
+          {"id": "mineral-opening", "view": "mineral-field", "actions": [[780, 307], [600, 578]], "amount": "10"},
+          {"id": "mineral-draft", "view": "mineral-field", "actions": [[271, 380], "BackSpace", "BackSpace", "5", "1"], "amount": "51", "draft": true},
+          {"id": "mineral-confirmed", "view": "city", "actions": [[344, 419]], "city": 1, "hq": false, "editor": true, "project": "HEADQUARTERS"},
+          {"id": "mineral-reread", "view": "mineral-field", "actions": [[780, 307], [600, 578]], "amount": "51"},
+          {"id": "threshold-grove", "view": "city", "actions": [[677, 419]], "city": 1, "hq": false, "editor": true, "project": "HEADQUARTERS"},
+          {"id": "ready-while-editing", "view": "report", "actions": [[650, 523]], "projects": ["FORMERS", "HEADQUARTERS"], "stocks": [12, 51], "selected": 1},
+          {"id": "release-report", "view": "map", "actions": [[635, 521]], "projects": ["FORMERS", "HEADQUARTERS"], "editor": true},
+          {"id": "editor-off", "view": "map", "actions": ["ctrl+k"], "projects": ["FORMERS", "HEADQUARTERS"], "off_notice": true},
+          {"id": "both-ready-report", "view": "report", "actions": [[60, 540], [25, 376], [280, 570]], "projects": ["FORMERS", "HEADQUARTERS"], "stocks": [12, 51], "selected": 1},
+          {"id": "turn-ready-map", "view": "map", "actions": [[635, 521]], "projects": ["FORMERS", "HEADQUARTERS"]},
+          {"id": "warning", "view": "warning", "actions": [[893, 583]]},
+          {"id": "confirm-turn-focus", "view": "warning", "actions": [[470, 372]], "yes": true},
+          {"id": "hq-completion", "view": "completion", "actions": [[510, 402]], "after_turn": true, "year": 2102},
+          {"id": "first-facility-detail", "view": "archives", "actions": ["Enter"], "button": "BACK", "after_turn": true, "year": 2102},
+          {"id": "first-facility-overview", "view": "archives", "actions": [[924, 756]], "button": "CLOSE", "after_turn": true, "year": 2102},
+          {"id": "grove-during-upkeep", "view": "city", "actions": [[924, 756]], "city": 1, "hq": true, "project": "STOCKPILE ENERGY", "after_turn": true, "year": 2102},
+          {"id": "after-upkeep-map", "view": "map", "actions": ["Escape"], "projects": ["FORMERS", "STOCKPILE ENERGY"], "notice": true, "after_turn": true, "year": 2102},
+          {"id": "both-after-report", "view": "report", "actions": [[60, 540], [25, 376], [280, 570]], "projects": ["FORMERS", "STOCKPILE ENERGY"], "stocks": [14, 0], "selected": 1, "after_turn": true, "year": 2102},
+          {"id": "gaia-without-hq", "view": "city", "actions": [[254, 69], [254, 69]], "city": 0, "hq": false, "project": "FORMERS", "stock": 14, "after_turn": true, "year": 2102},
+          {"id": "grove-reopened-hq", "view": "city", "actions": [[744, 603]], "city": 1, "hq": true, "project": "STOCKPILE ENERGY", "after_turn": true, "year": 2102},
+          {"id": "report-reread", "view": "report", "actions": [[650, 523]], "projects": ["FORMERS", "STOCKPILE ENERGY"], "stocks": [14, 0], "selected": 0, "after_turn": true, "year": 2102},
+          {"id": "back-on-map", "view": "map", "actions": [[635, 521]], "projects": ["FORMERS", "STOCKPILE ENERGY"], "after_turn": true, "year": 2102}
+        ]
+      }
+    }
+  ]
+}

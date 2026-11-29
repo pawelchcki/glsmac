@@ -2428,6 +2428,16 @@ the birth, city stock, odds, morale lines, and map actor positions.
 [Original High Morale contract](state_trace/design-workshop-high-morale.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-high-morale.json)
 
+The original Classic Headquarters relocation adds 44 checkpoints. The
+ordinary turn to MY2102 completes Headquarters in Test Grove. The
+original completion notice, first-facility Archives, Facilities panes,
+and Base Operations confirm both sides of the transfer. Gaia's Landing
+loses Headquarters and advances Formers to 14/20. Test Grove gains
+Headquarters and advances to Stockpile Energy at 0/0. The trace records
+both city labels, map anchors and original action controls.
+[Original Headquarters relocation contract](ui/classic-headquarters-relocation.md) ·
+[Original observations](ui/observations/smac-gog-classic-headquarters-relocation.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
