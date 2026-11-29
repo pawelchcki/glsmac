@@ -2160,6 +2160,26 @@ notice and both decision buttons have measured viewport locations.
 [Original Cancel Pact contract](state_trace/ai-hive-cancel-pact-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-cancel-pact.json)
 
+The original two-city Governor case adds 35 checkpoints. An original
+editor-placed Colony Pod founds Test Grove through the ordinary Build
+Base command after the editor is disabled. A single-city report edit
+affects Test Grove. Select All highlights both rows and applies its
+settings to both, even though the original dialog title names Gaia's
+Landing. Original city arrows and individual report rows independently
+verify the result. The game remains in MY2101.
+[Original Governor scope contract](ui/classic-governor-base-scope.md) ·
+[Original observations](ui/observations/smac-gog-classic-governor-base-scope.json)
+
+The original Believer intelligence lists add 19 checkpoints and
+measure all 35 displayed technologies as well as five base rows. Base
+and technology clicks change separate highlights. The recorded Arrow
+Down, End and Home actions leave the active selections unchanged.
+Mouse-wheel scrolling moves the selected technology out of view and
+clamps at Optical Computers. Returning to the top restores the prior
+highlight. The same seeded original map and all actor records persist.
+[Original intelligence scrolling contract](ui/classic-hotseat-dogpile-intelligence.md) ·
+[Original observations](ui/observations/smac-gog-classic-hotseat-dogpile-intelligence.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
