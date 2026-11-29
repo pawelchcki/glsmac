@@ -1,0 +1,766 @@
+{
+  "version": 1,
+  "name": "Original Workshop bulk Upgrade across two units and two city production queues",
+  "cases": [
+    {
+      "id": "workshop-upgrade-two-built-laser-infantry-and-city-queues",
+      "algorithm": "ui.workshop_two_base_upgrade.v1",
+      "input": {
+        "starting_bonus": 100,
+        "steps": [
+          {
+            "id": "original-born",
+            "screen": "map",
+            "turn": 4,
+            "controls": [],
+            "park": true,
+            "camera": [
+              19,
+              67
+            ],
+            "unit": [
+              7,
+              66,
+              0
+            ],
+            "editor": false
+          },
+          {
+            "id": "first-city-queue",
+            "screen": "city",
+            "turn": 4,
+            "controls": [
+              "Return",
+              [
+                188,
+                584
+              ],
+              [
+                241,
+                120
+              ],
+              [
+                562,
+                516
+              ],
+              [
+                646,
+                120
+              ],
+              [
+                562,
+                516
+              ],
+              [
+                241,
+                120
+              ],
+              [
+                562,
+                516
+              ],
+              [
+                356,
+                516
+              ]
+            ],
+            "park": true,
+            "city": 0,
+            "editor": false
+          },
+          {
+            "id": "choose-founding-site",
+            "screen": "map",
+            "turn": 4,
+            "controls": [
+              "Escape",
+              "v",
+              [
+                719,
+                311
+              ]
+            ],
+            "park": true,
+            "camera": [
+              23,
+              67
+            ],
+            "editor": false
+          },
+          {
+            "id": "authorize-editor",
+            "screen": "setup",
+            "turn": 4,
+            "controls": [
+              "ctrl+k"
+            ],
+            "park": true,
+            "editor": false,
+            "marker": {
+              "label": "SCENARIO EDITOR",
+              "bounds": [
+                410,
+                259,
+                614,
+                281
+              ],
+              "ink": [
+                92,
+                124,
+                188
+              ]
+            },
+            "buttons": [
+              [
+                "editor-ok",
+                "OK",
+                [
+                  211,
+                  392,
+                  810,
+                  411
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "choose-colony-pod",
+            "screen": "setup",
+            "turn": 4,
+            "controls": [
+              [
+                229,
+                373
+              ],
+              [
+                510,
+                402
+              ],
+              [
+                24,
+                538
+              ],
+              [
+                26,
+                466
+              ],
+              [
+                192,
+                70
+              ]
+            ],
+            "park": true,
+            "editor": true,
+            "marker": {
+              "label": "SELECT TYPE OF UNIT TO CREATE",
+              "bounds": [
+                367,
+                238,
+                670,
+                258
+              ],
+              "ink": [
+                92,
+                124,
+                188
+              ]
+            },
+            "buttons": [
+              [
+                "create-ok",
+                "OK",
+                [
+                  582,
+                  509,
+                  716,
+                  532
+                ]
+              ],
+              [
+                "create-cancel",
+                "CANCEL",
+                [
+                  719,
+                  509,
+                  852,
+                  532
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "name-new-city",
+            "screen": "setup",
+            "turn": 4,
+            "controls": [
+              [
+                654,
+                520
+              ],
+              "v",
+              "b"
+            ],
+            "park": true,
+            "unit": [
+              8,
+              0,
+              0
+            ],
+            "editor": true,
+            "marker": {
+              "label": "ENTER A NAME FOR YOUR NEW BASE.",
+              "bounds": [
+                323,
+                259,
+                699,
+                283
+              ],
+              "ink": [
+                92,
+                124,
+                188
+              ]
+            },
+            "buttons": [
+              [
+                "found-ok",
+                "OK",
+                [
+                  268,
+                  331,
+                  511,
+                  357
+                ]
+              ],
+              [
+                "found-cancel",
+                "CANCEL",
+                [
+                  511,
+                  331,
+                  754,
+                  357
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "first-base-event",
+            "screen": "setup",
+            "turn": 4,
+            "controls": [
+              "Return"
+            ],
+            "park": true,
+            "editor": true,
+            "marker": {
+              "label": "BACK",
+              "bounds": [
+                881,
+                749,
+                969,
+                766
+              ],
+              "ink": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "id": "return-from-base-event",
+            "screen": "setup",
+            "turn": 4,
+            "controls": [
+              [
+                926,
+                758
+              ]
+            ],
+            "park": true,
+            "editor": true,
+            "marker": {
+              "label": "CLOSE",
+              "bounds": [
+                880,
+                749,
+                968,
+                766
+              ],
+              "ink": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "id": "founding-acknowledgment",
+            "screen": "setup",
+            "turn": 4,
+            "controls": [
+              [
+                926,
+                758
+              ]
+            ],
+            "park": true,
+            "editor": true,
+            "marker": {
+              "label": "CHIEF LIBRARIAN",
+              "bounds": [
+                423,
+                260,
+                602,
+                280
+              ],
+              "ink": [
+                92,
+                124,
+                188
+              ]
+            },
+            "buttons": [
+              [
+                "found-notice-ok",
+                "OK",
+                [
+                  180,
+                  419,
+                  843,
+                  445
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "new-born-city",
+            "screen": "city",
+            "turn": 4,
+            "controls": [
+              [
+                510,
+                432
+              ]
+            ],
+            "park": true,
+            "city": 7,
+            "minerals": [
+              7,
+              10
+            ],
+            "editor": true
+          },
+          {
+            "id": "second-production-chooser",
+            "screen": "change",
+            "turn": 4,
+            "controls": [
+              [
+                188,
+                724
+              ]
+            ],
+            "park": true,
+            "city": 7,
+            "editor": true
+          },
+          {
+            "id": "select-second-laser-project",
+            "screen": "change",
+            "turn": 4,
+            "controls": [
+              [
+                241,
+                120
+              ]
+            ],
+            "park": true,
+            "city": 7,
+            "editor": true
+          },
+          {
+            "id": "commit-second-laser-project",
+            "screen": "city",
+            "turn": 4,
+            "controls": [
+              [
+                562,
+                516
+              ]
+            ],
+            "park": true,
+            "city": 7,
+            "minerals": [
+              7,
+              10
+            ],
+            "editor": true
+          },
+          {
+            "id": "open-mineral-input",
+            "screen": "setup",
+            "turn": 4,
+            "controls": [
+              [
+                777,
+                306
+              ],
+              [
+                553,
+                579
+              ]
+            ],
+            "park": true,
+            "editor": true,
+            "minerals": [
+              7,
+              10
+            ],
+            "marker": {
+              "label": "SET MINERALS ACCUMULATED",
+              "bounds": [
+                390,
+                335,
+                631,
+                358
+              ],
+              "ink": [
+                92,
+                124,
+                188
+              ]
+            },
+            "buttons": [
+              [
+                "minerals-ok",
+                "OK",
+                [
+                  178,
+                  408,
+                  509,
+                  432
+                ]
+              ],
+              [
+                "minerals-cancel",
+                "CANCEL",
+                [
+                  511,
+                  408,
+                  843,
+                  432
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "set-mineral-input",
+            "screen": "city",
+            "turn": 4,
+            "controls": [
+              "1",
+              "5",
+              "Return"
+            ],
+            "park": true,
+            "city": 7,
+            "minerals": [
+              7,
+              15
+            ],
+            "editor": true
+          },
+          {
+            "id": "editor-off",
+            "screen": "map",
+            "turn": 4,
+            "controls": [
+              "Escape",
+              "ctrl+k"
+            ],
+            "park": true,
+            "editor": false
+          },
+          {
+            "id": "hold-first-unit",
+            "screen": "map",
+            "turn": 4,
+            "controls": [
+              "h"
+            ],
+            "park": true,
+            "editor": false
+          },
+          {
+            "id": "next-turn-research",
+            "screen": "research",
+            "turn": 5,
+            "controls": [
+              [
+                893,
+                584
+              ]
+            ],
+            "park": true,
+            "editor": false
+          },
+          {
+            "id": "second-unit-born",
+            "screen": "map",
+            "turn": 5,
+            "controls": [
+              [
+                510,
+                446
+              ]
+            ],
+            "park": true,
+            "unit": [
+              8,
+              66,
+              7
+            ],
+            "editor": false
+          },
+          {
+            "id": "second-city",
+            "screen": "city",
+            "turn": 5,
+            "controls": [
+              "Return"
+            ],
+            "park": true,
+            "city": 7,
+            "minerals": [
+              7,
+              0
+            ]
+          },
+          {
+            "id": "open-second-waiting-queue",
+            "screen": "queue",
+            "turn": 5,
+            "controls": [
+              [
+                188,
+                584
+              ]
+            ],
+            "park": true,
+            "city": 7
+          },
+          {
+            "id": "insert-second-city-rows",
+            "screen": "queue",
+            "turn": 5,
+            "controls": [
+              [
+                646,
+                120
+              ],
+              [
+                562,
+                516
+              ],
+              [
+                241,
+                120
+              ],
+              [
+                562,
+                516
+              ],
+              [
+                376,
+                120
+              ],
+              [
+                562,
+                516
+              ]
+            ],
+            "park": true,
+            "city": 7
+          },
+          {
+            "id": "store-second-city-rows",
+            "screen": "city",
+            "turn": 5,
+            "controls": [
+              [
+                356,
+                516
+              ]
+            ],
+            "park": true,
+            "city": 7
+          },
+          {
+            "id": "workshop-from-two-cities",
+            "screen": "workshop",
+            "turn": 5,
+            "controls": [
+              "Escape",
+              "u"
+            ],
+            "park": true
+          },
+          {
+            "id": "select-built-source",
+            "screen": "workshop",
+            "turn": 5,
+            "controls": [
+              [
+                349,
+                728
+              ]
+            ],
+            "park": true,
+            "usage": true
+          },
+          {
+            "id": "request-upgrade",
+            "screen": "quote",
+            "turn": 5,
+            "controls": [
+              [
+                615,
+                524
+              ]
+            ],
+            "park": true,
+            "selected": 0,
+            "background": "select-built-source"
+          },
+          {
+            "id": "decline-upgrade",
+            "screen": "workshop",
+            "turn": 5,
+            "controls": [
+              "Return"
+            ],
+            "park": true,
+            "usage": true
+          },
+          {
+            "id": "reopen-upgrade",
+            "screen": "quote",
+            "turn": 5,
+            "controls": [
+              [
+                615,
+                524
+              ]
+            ],
+            "park": true,
+            "selected": 0,
+            "background": "decline-upgrade"
+          },
+          {
+            "id": "select-confirm",
+            "screen": "quote",
+            "turn": 5,
+            "controls": [
+              "Down"
+            ],
+            "park": true,
+            "selected": 1,
+            "background": "decline-upgrade"
+          },
+          {
+            "id": "confirm-upgrade",
+            "screen": "workshop",
+            "turn": 5,
+            "controls": [
+              "Return"
+            ],
+            "park": true,
+            "usage": true
+          },
+          {
+            "id": "done-both-upgraded",
+            "screen": "map",
+            "turn": 5,
+            "controls": [
+              [
+                295,
+                524
+              ]
+            ],
+            "park": true,
+            "editor": false
+          },
+          {
+            "id": "reopen-second-city",
+            "screen": "city",
+            "turn": 5,
+            "controls": [
+              "Return"
+            ],
+            "park": true,
+            "city": 7
+          },
+          {
+            "id": "inspect-second-waiting-queue",
+            "screen": "queue",
+            "turn": 5,
+            "controls": [
+              [
+                188,
+                584
+              ]
+            ],
+            "park": true,
+            "city": 7
+          },
+          {
+            "id": "navigate-to-first-city",
+            "screen": "city",
+            "turn": 5,
+            "controls": [
+              [
+                768,
+                516
+              ],
+              [
+                279,
+                601
+              ]
+            ],
+            "park": true,
+            "city": 0
+          },
+          {
+            "id": "inspect-first-waiting-queue",
+            "screen": "queue",
+            "turn": 5,
+            "controls": [
+              [
+                188,
+                584
+              ]
+            ],
+            "park": true,
+            "city": 0
+          },
+          {
+            "id": "final-map",
+            "screen": "map",
+            "turn": 5,
+            "controls": [
+              [
+                768,
+                516
+              ],
+              "Escape"
+            ],
+            "park": true,
+            "editor": false
+          }
+        ]
+      }
+    }
+  ]
+}

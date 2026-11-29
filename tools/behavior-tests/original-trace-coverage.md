@@ -1753,6 +1753,66 @@ The HQ route restores the root gameplay menu before Menu returns to the map.
 [Original stock Scenario contract](ui/classic-stock-scenario.md) ·
 [Original observations](ui/observations/smac-gog-classic-stock-scenario.json)
 
+The original Workshop queued upgrade shortfall case records 23 checkpoints.
+At 14 energy the original 40-energy upgrade opens an Operations Director
+notice with one OK control. Down preserves the notice. Enter and pointer OK
+both return to the selected design. The fielded unit, active project,
+waiting queue, offers and treasury stay the same when the city reopens.
+[Original queued upgrade shortfall contract](ui/design-workshop-queued-upgrade-shortfall.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-queued-upgrade-shortfall.json)
+
+The classic owner transfer case records 32 checkpoints with a second Gaian
+unit. Assigning the Scout to Hive repaints its map and city flags blue and
+switches active selection to Formers. View mode makes the foreign Scout
+available in the original unit picker. Restoring Gaian ownership returns its
+green flag and Independent HUD. The support roster and visible minerals are
+preserved throughout this Mission Year 2101 route.
+[Original unit ownership contract](ui/classic-scenario-edit-owner.md) ·
+[Original observations](ui/observations/smac-gog-classic-scenario-edit-owner.json)
+
+The paired loaded-Transport sea-fall cases record eleven all-player
+checkpoints and nine native events. The original removes the Transport
+before the occupied shelf becomes land. The surviving Scout clears its
+boarding order while its raw transport link still reads seven. The control
+keeps both actors and the original Sentry/Board readout. A warning and the
+two contrasting original tile and unit readouts have measured locations.
+[Original cargo sea-fall contract](state_trace/cargo-sea-fall-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-cargo-sea-fall.json)
+
+The stock Explore & Expand turn case adds fifteen checkpoints after its
+independently verified launch. The unspent-moves warning defaults to
+Cancel. Confirmed turns advance to Mission Years 2113 and 2114. Sparta
+Command's Colony Pod completes on the second turn. Its original Resource
+and Support panels show one citizen and two stationed units. The trace
+measures the warning panels, camera shifts and city mineral grid.
+[Original stock turn contract](ui/classic-stock-scenario-turn.md) ·
+[Original observations](ui/observations/smac-gog-classic-stock-scenario-turn.json)
+
+The original two-city Workshop upgrade case records 36 checkpoints. An
+ordinary turn completes the second Laser Infantry in the editor-assisted
+fixture. One 80-energy confirmation then upgrades both units and both
+active projects, replacing three matching waiting orders in place. Both
+reopened city queues preserve unrelated slots. The original Workshop
+shows two active units and one in production immediately afterward.
+[Original two-city upgrade contract](ui/design-workshop-two-base-upgrade.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-design-workshop-two-base-upgrade.json)
+
+The classic Scout Objective case records thirty checkpoints. Setting the
+victory target to two exposes the original objectives panel. Confirming
+the Scout's Objective flag raises the achieved count from zero to one.
+Clearing it restores zero. Restoring the target to 9999 also restores
+the opening response to the review key. The route stays in MY2101.
+[Original unit objective contract](ui/classic-scenario-unit-objective.md) ·
+[Original observations](ui/observations/smac-gog-classic-scenario-unit-objective.json)
+
+The paired post-fall cargo cases add four checkpoints beyond the matched
+parent traces. The same west command leaves the control's loaded Scout
+unchanged and moves the formerly boarded Scout onto Gaia's Landing in the
+emerged case. It spends three movement thirds and retains raw link seven.
+The camera stays in place and the mapped shore HUD loses the Scout labels.
+[Original post-fall movement contract](state_trace/cargo-post-sea-fall-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-cargo-post-sea-fall.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-original-loaded-transport-sea-fall-below-threshold",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "seeded-scheduled-fall-under-loaded-transport",
+          "profile": "cargo-sea-fall-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid-gaian-coastal-shelf",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "shore_tile": [
+            21,
+            67
+          ],
+          "contour_before": 50,
+          "contour_prepared": 59,
+          "schedule": {
+            "step": 1,
+            "threshold": 20,
+            "pending": -1
+          },
+          "initial_progress": 18
+        },
+        "actions": [
+          {
+            "id": "launch-loaded",
+            "kind": "build-board-and-move-original-transport"
+          },
+          {
+            "id": "hold-loaded",
+            "kind": "hold-transport"
+          },
+          {
+            "id": "prepared",
+            "kind": "stage-shelf-contour-and-climate-schedule"
+          },
+          {
+            "id": "end-turn",
+            "kind": "end-turn"
+          },
+          {
+            "id": "picked-shore",
+            "kind": "inspect-original-shore-tile"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "launch-loaded",
+            "after_action": "launch-loaded"
+          },
+          {
+            "id": "hold-loaded",
+            "after_action": "hold-loaded"
+          },
+          {
+            "id": "prepared",
+            "after_action": "prepared"
+          },
+          {
+            "id": "settled-map",
+            "after_action": "end-turn"
+          },
+          {
+            "id": "picked-shore",
+            "after_action": "picked-shore"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gaian-original-loaded-transport-sea-fall-fall",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "seeded-scheduled-fall-under-loaded-transport",
+          "profile": "cargo-sea-fall-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid-gaian-coastal-shelf",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "shore_tile": [
+            21,
+            67
+          ],
+          "contour_before": 50,
+          "contour_prepared": 59,
+          "schedule": {
+            "step": 1,
+            "threshold": 20,
+            "pending": -1
+          },
+          "initial_progress": 19
+        },
+        "actions": [
+          {
+            "id": "launch-loaded",
+            "kind": "build-board-and-move-original-transport"
+          },
+          {
+            "id": "hold-loaded",
+            "kind": "hold-transport"
+          },
+          {
+            "id": "prepared",
+            "kind": "stage-shelf-contour-and-climate-schedule"
+          },
+          {
+            "id": "end-turn",
+            "kind": "end-turn"
+          },
+          {
+            "id": "acknowledge",
+            "kind": "acknowledge-warning"
+          },
+          {
+            "id": "picked-shore",
+            "kind": "inspect-original-shore-tile"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "launch-loaded",
+            "after_action": "launch-loaded"
+          },
+          {
+            "id": "hold-loaded",
+            "after_action": "hold-loaded"
+          },
+          {
+            "id": "prepared",
+            "after_action": "prepared"
+          },
+          {
+            "id": "sea-fall-warning",
+            "after_action": "end-turn"
+          },
+          {
+            "id": "settled-map",
+            "after_action": "acknowledge"
+          },
+          {
+            "id": "picked-shore",
+            "after_action": "picked-shore"
+          }
+        ]
+      }
+    }
+  ]
+}

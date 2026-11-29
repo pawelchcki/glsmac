@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-original-scout-post-sea-fall-west-below-threshold",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "seeded-scheduled-fall-under-loaded-transport",
+          "profile": "cargo-post-sea-fall-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid-gaian-coastal-shelf",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "shore_tile": [
+            21,
+            67
+          ],
+          "contour_before": 50,
+          "contour_prepared": 59,
+          "schedule": {
+            "step": 1,
+            "threshold": 20,
+            "pending": -1
+          },
+          "initial_progress": 18,
+          "prefix_case": "gaian-original-loaded-transport-sea-fall-below-threshold",
+          "command": "KP_Left"
+        },
+        "actions": [
+          {
+            "id": "selected-shore",
+            "kind": "replay-original-loaded-transport-sea-fall-and-inspect"
+          },
+          {
+            "id": "west",
+            "kind": "original-keypad-west"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "selected-shore",
+            "after_action": "selected-shore"
+          },
+          {
+            "id": "after-west",
+            "after_action": "west"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gaian-original-scout-post-sea-fall-west-fall",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "seeded-scheduled-fall-under-loaded-transport",
+          "profile": "cargo-post-sea-fall-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid-gaian-coastal-shelf",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "shore_tile": [
+            21,
+            67
+          ],
+          "contour_before": 50,
+          "contour_prepared": 59,
+          "schedule": {
+            "step": 1,
+            "threshold": 20,
+            "pending": -1
+          },
+          "initial_progress": 19,
+          "prefix_case": "gaian-original-loaded-transport-sea-fall-fall",
+          "command": "KP_Left"
+        },
+        "actions": [
+          {
+            "id": "selected-shore",
+            "kind": "replay-original-loaded-transport-sea-fall-and-inspect"
+          },
+          {
+            "id": "west",
+            "kind": "original-keypad-west"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "selected-shore",
+            "after_action": "selected-shore"
+          },
+          {
+            "id": "after-west",
+            "after_action": "west"
+          }
+        ]
+      }
+    }
+  ]
+}
