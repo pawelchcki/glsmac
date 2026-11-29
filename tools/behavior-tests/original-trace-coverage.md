@@ -2784,7 +2784,7 @@ native (19,67). Releasing moves it to (18,66). Ordinary Turn Complete
 reaches (17,65) in MY2102, (18,66) in MY2103 and the original home tile
 in MY2104. The native order field is 24 on both legs and 0 at both
 endpoints. The index preserves the preview's viewport endpoints and
-all native actor tiles. The paired waypoint case below records a separate route. Enemy interruption remains open.
+all native actor tiles. The paired waypoint case below records a separate route. The separate Hive encounter below covers interruption.
 [Original Scout Patrol contract](ui/scout-patrol-locations.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-scout-patrol-locations.json)
 
@@ -2835,6 +2835,18 @@ stays fixed. The trace captures the checkbox, Pod notice, Mind Worm tutorial
 Close, selector and all seven player slots.
 [Classic autosave contract](ui/classic-autosave.md) ·
 [Original observations](ui/observations/smac-gog-classic-autosave.json)
+
+The seeded original Scout Patrol encounter adds eight checkpoints. The drag
+points toward (23,71), then the Scout moves to (19,69), spends its movement
+and has native order field 0 when Yang calls. Declining keeps that position
+and order. The original Hive Scout enters Gaia's Landing at (19,67) during
+Turn Complete. The Security Chief reports seizure and five lost credits.
+Acknowledging the notice removes the remaining Gaian Scout and marks its
+player slot eliminated. Wine reports an unhandled page fault immediately
+afterward. The trace records the original order preview, call and notice
+controls and all seven native player slots through the compatibility boundary.
+[Original Patrol encounter contract](ui/scout-patrol-encounter.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-scout-patrol-encounter.json)
 
 ## Other gameplay and presentation domains
 
