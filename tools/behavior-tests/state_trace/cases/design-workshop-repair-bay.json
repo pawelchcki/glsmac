@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "name": "Original Repair Bay and shallow-water cargo recovery",
+  "cases": [
+    {
+      "id": "workshop-repair-bay-transport-foil",
+      "algorithm": "reference.workshop_repair_bay.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "map": "40x80 arid with coastal shallows",
+          "reference_rng_seed": 1,
+          "gaian_added_technologies": [
+            "DocFlex",
+            "Metal"
+          ],
+          "route": [
+            [
+              19,
+              67
+            ],
+            [
+              20,
+              66
+            ],
+            [
+              22,
+              66
+            ],
+            [
+              24,
+              66
+            ]
+          ],
+          "passenger_damage": 6
+        },
+        "workshop_controls": [
+          "u",
+          [
+            132,
+            731
+          ],
+          [
+            727,
+            309
+          ],
+          "Down",
+          "Down",
+          "Down",
+          "Return",
+          [
+            295,
+            500
+          ]
+        ],
+        "ship_prototype": 3,
+        "sea_keys": [
+          "KP_Prior",
+          "KP_Right",
+          "KP_Right"
+        ]
+      }
+    },
+    {
+      "id": "workshop-repair-bay-repair-transport",
+      "algorithm": "reference.workshop_repair_bay.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "map": "40x80 arid with coastal shallows",
+          "reference_rng_seed": 1,
+          "gaian_added_technologies": [
+            "DocFlex",
+            "Metal"
+          ],
+          "route": [
+            [
+              19,
+              67
+            ],
+            [
+              20,
+              66
+            ],
+            [
+              22,
+              66
+            ],
+            [
+              24,
+              66
+            ]
+          ],
+          "passenger_damage": 6
+        },
+        "workshop_controls": [
+          "u",
+          [
+            132,
+            731
+          ],
+          [
+            727,
+            309
+          ],
+          "Down",
+          "Down",
+          "Down",
+          "Return",
+          [
+            295,
+            500
+          ]
+        ],
+        "ship_prototype": 127,
+        "sea_keys": [
+          "KP_Prior",
+          "KP_Right",
+          "KP_Right"
+        ]
+      }
+    }
+  ]
+}

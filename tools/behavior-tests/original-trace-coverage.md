@@ -3003,6 +3003,16 @@ all seven factions and the native Scout states.
 [Original guarded Probe contract](state_trace/ai-hive-probe-guard-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-probe-guard.json)
 
+The original Repair Bay pair adds 50 action checkpoints and 1,482
+measured rectangles. Each original Foil boards the damaged Scout through
+its ordinary cargo controls and sails to (24,66). After the MY2101–2102
+turn the carried Scout's damage falls from 6 to 5 aboard either transport.
+The native cargo link and unit order persist, and both ships paint
+Cargo 1/2. The record covers the matched one-year route and all seven
+player slots.
+[Original Repair Bay contract](state_trace/design-workshop-repair-bay.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-repair-bay.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
