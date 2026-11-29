@@ -2224,6 +2224,59 @@ positions and boarding links.
 [Original Amphibious Pods contract](state_trace/design-workshop-amphibious-assault.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-amphibious-assault.json)
 
+The original Hive joint attack negotiation adds 13 checkpoints. In a
+declared Gaia–University Vendetta, the original Joint Attack menu offers
+University as its target. Asking the price opens a Centauri Ecology
+counteroffer. Confirming transfers that technology and starts the Hive's
+Vendetta against University in both directed relationship words. The
+original Further Business menu gains Coordinate Battle Plans. Actor and
+tile states stay settled. The target list, OK and Cancel controls, terms,
+and return-to-map Commlink have measured positions.
+[Original joint attack contract](state_trace/ai-hive-joint-attack-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-joint-attack.json)
+
+The original Applied Physics Voice pair adds 37 checkpoints. In both
+branches the original awards Applied Physics in MY2105 and offers the same
+next research goals and Monuments controls. The Voice-on branch measures
+audio at the breakthrough and across the next-goal observation, after
+Music and SFX are disabled. The Voice-off branch stays silent in the same
+windows. Both preserve the original seven-player world and previously
+measured research screen locations.
+[Original technology Voice contract](ui/technology-voice.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-technology-voice.json)
+
+The original Classic queue persistence case adds 45 checkpoints. The
+earlier original save restores the default template slot when loaded in
+the same process. A later save created after naming Twin Queue and
+clearing the city queue restores the named template in a fresh original
+process. Applying it restores Scout Patrol and Colony Pod to the empty
+queue. Both originals stay in MY2101. The trace measures the save, load,
+Quit, template, and city controls, and verifies both original files remain
+byte-identical after writing.
+[Original queue persistence contract](ui/classic-queue-persistence.md) ·
+[Original observations](ui/observations/smac-gog-classic-queue-persistence.json)
+
+The original Battle Plans path after the joint agreement adds ten
+checkpoints. The original asks to exchange maps. Saying Yes gives Gaia
+and the Hive 21 new known tiles each and records shared capital
+knowledge. Yang then defers the briefing without offering a target.
+After the ordinary MY2102 turn, the two opposing Scouts are at their
+capitals, the shared map persists, and the observed Hive-to-University
+counter moves from 50 to 49. The trace locates the map exchange controls,
+briefing, Turn Complete, and the independent movement warning.
+[Original Battle Plans contract](state_trace/ai-hive-battle-plans-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-battle-plans.json)
+
+The original AAA Tracking pair adds 16 action checkpoints. The same Gun
+Needlejet attacks the declared defender tile (20, 68). The stock Scout
+has displayed defense 0.87 and yields 14:7 odds. The AAA design shows
+Tracking +100%, defense 1.75, and 7:7 odds. Both defenders are removed.
+The surviving Needlejet returns to Gaia's Landing with two damage
+against stock and seven against AAA. The original editor, Workshop,
+odds, faction cards, promotion and gallery locations are recorded.
+[Original AAA Tracking contract](state_trace/design-workshop-aaa-tracking.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-aaa-tracking.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

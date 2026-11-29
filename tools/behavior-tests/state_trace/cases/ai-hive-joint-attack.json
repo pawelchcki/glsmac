@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-original-hive-joint-attack-for-ecology",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "original-hive-joint-attack-for-exchanged-research",
+          "profile": "ai-hive-joint-attack-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "contact_words": [
+            8,
+            8
+          ],
+          "target": "player:3",
+          "third_party_relations": [
+            {
+              "from": 1,
+              "to": 3,
+              "prior_status": 0,
+              "initial_status": 24
+            },
+            {
+              "from": 3,
+              "to": 1,
+              "prior_status": 0,
+              "initial_status": 24
+            },
+            {
+              "from": 2,
+              "to": 3,
+              "prior_status": 0,
+              "initial_status": 8
+            },
+            {
+              "from": 3,
+              "to": 2,
+              "prior_status": 0,
+              "initial_status": 8
+            }
+          ]
+        },
+        "actions": [
+          {
+            "id": "treaty-further-business",
+            "kind": "replay-original-treaty-acceptance"
+          },
+          {
+            "id": "third-party-readback",
+            "kind": "declare-and-verify-third-faction-relationships"
+          },
+          {
+            "id": "proposal-selected",
+            "kind": "select-make-proposal"
+          },
+          {
+            "id": "proposal-menu",
+            "kind": "open-original-proposal-slate"
+          },
+          {
+            "id": "joint-selected",
+            "kind": "select-original-joint-attack-proposal"
+          },
+          {
+            "id": "target-list",
+            "kind": "open-original-attack-target-list"
+          },
+          {
+            "id": "counteroffer-open",
+            "kind": "confirm-university-target"
+          },
+          {
+            "id": "price-selected",
+            "kind": "select-name-your-price"
+          },
+          {
+            "id": "research-price",
+            "kind": "request-original-hive-price"
+          },
+          {
+            "id": "transmit-selected",
+            "kind": "select-original-research-transmission"
+          },
+          {
+            "id": "hive-accepts-request",
+            "kind": "confirm-original-technology-payment"
+          },
+          {
+            "id": "joint-further-business",
+            "kind": "acknowledge-original-hive-reply"
+          },
+          {
+            "id": "returned-to-map",
+            "kind": "end-original-conversation"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "treaty-further-business",
+            "after_action": "treaty-further-business"
+          },
+          {
+            "id": "third-party-readback",
+            "after_action": "third-party-readback"
+          },
+          {
+            "id": "proposal-selected",
+            "after_action": "proposal-selected"
+          },
+          {
+            "id": "proposal-menu",
+            "after_action": "proposal-menu"
+          },
+          {
+            "id": "joint-selected",
+            "after_action": "joint-selected"
+          },
+          {
+            "id": "target-list",
+            "after_action": "target-list"
+          },
+          {
+            "id": "counteroffer-open",
+            "after_action": "counteroffer-open"
+          },
+          {
+            "id": "price-selected",
+            "after_action": "price-selected"
+          },
+          {
+            "id": "research-price",
+            "after_action": "research-price"
+          },
+          {
+            "id": "transmit-selected",
+            "after_action": "transmit-selected"
+          },
+          {
+            "id": "hive-accepts-request",
+            "after_action": "hive-accepts-request"
+          },
+          {
+            "id": "joint-further-business",
+            "after_action": "joint-further-business"
+          },
+          {
+            "id": "returned-to-map",
+            "after_action": "returned-to-map"
+          }
+        ]
+      }
+    }
+  ]
+}

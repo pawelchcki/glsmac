@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "name": "Original Applied Physics breakthrough Voice output",
+  "cases": [
+    {
+      "id": "original-applied-physics-voice-on",
+      "algorithm": "ui.technology_voice.v1",
+      "input": {
+        "voice_enabled": true,
+        "research_case": "workshop-applied-physics-and-mobility-auto-design",
+        "audio": {
+          "rate": 44100,
+          "channels": 2,
+          "format": "s16le"
+        },
+        "checkpoints": [
+          "audio-open",
+          "music-off",
+          "sfx-off",
+          "apply-audio",
+          "stock-auto-settings",
+          "pause-for-turns",
+          "disable-tutorials",
+          "accept-settings",
+          "research-goals",
+          "choose-physics",
+          "end-turn-to-2",
+          "end-turn-to-3",
+          "end-turn-to-4",
+          "ready-for-breakthrough",
+          "physics-breakthrough",
+          "next-goals",
+          "choose-mobility",
+          "monument-gallery"
+        ]
+      }
+    },
+    {
+      "id": "original-applied-physics-voice-off",
+      "algorithm": "ui.technology_voice.v1",
+      "input": {
+        "voice_enabled": false,
+        "research_case": "workshop-applied-physics-and-mobility-auto-design",
+        "audio": {
+          "rate": 44100,
+          "channels": 2,
+          "format": "s16le"
+        },
+        "checkpoints": [
+          "audio-open",
+          "music-off",
+          "sfx-off",
+          "voice-off",
+          "apply-audio",
+          "stock-auto-settings",
+          "pause-for-turns",
+          "disable-tutorials",
+          "accept-settings",
+          "research-goals",
+          "choose-physics",
+          "end-turn-to-2",
+          "end-turn-to-3",
+          "end-turn-to-4",
+          "ready-for-breakthrough",
+          "physics-breakthrough",
+          "next-goals",
+          "choose-mobility",
+          "monument-gallery"
+        ]
+      }
+    }
+  ]
+}
