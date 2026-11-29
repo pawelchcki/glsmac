@@ -2919,6 +2919,16 @@ tracks actor-marker locations, map labels and all seven player slots.
 [Original Antigrav Struts contract](state_trace/design-workshop-antigrav-struts.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-antigrav-struts.json)
 
+The original Hive Commlink frequency offer adds 27 checkpoints across
+purchase and refusal. In this declared first-contact fixture Yang offers
+Zakharov's frequency for 10 credits. Buying moves the Gaian and Hive
+treasuries from 11/10 to 1/20, sets reciprocal Gaian–University contact
+and adds the measured Zakharov row to the map Commlink. Refusal keeps the
+earlier treasuries and contact list. Both branches close the encounter
+and retain the measured seven-player world and 1,600 tiles.
+[Original Commlink frequency contract](state_trace/first-contact-frequency-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-first-contact-frequency.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

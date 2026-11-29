@@ -183,7 +183,7 @@ jobs:
           test_workshop_marine_detachment test_classic_autosave_slots
           test_planetary_governor_charter_choice test_classic_menu_viewport
           test_classic_to_crossfire_load test_crossfire_to_classic_load
-          test_workshop_antigrav_struts -v
+          test_workshop_antigrav_struts test_first_contact_frequency_reference -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v
