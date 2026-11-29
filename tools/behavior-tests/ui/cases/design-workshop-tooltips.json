@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire stock Workshop tooltip sweep and isolated Cancel hover audio",
+  "cases": [
+    {
+      "id": "workshop-root-controls-tooltip-and-hover-audio",
+      "algorithm": "ui.workshop_tooltips.v1",
+      "input": {
+        "fixture": "stock seeded Gaian/Citizen root Workshop, new Scout Infantry draft",
+        "seed": 1,
+        "viewport": [1024, 768],
+        "settling_samples": {"count": 8, "initial_wait_ms": 200, "between_samples_ms": 250},
+        "audio": {"main": true, "sfx": true, "voice": false, "music": false, "window_ms": 2650},
+        "neutral": [10, 10]
+      }
+    }
+  ]
+}

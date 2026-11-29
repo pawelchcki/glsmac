@@ -1,0 +1,4149 @@
+{
+  "captured_at": "2026-11-28T21:25:53.382732+00:00",
+  "observations": [
+    {
+      "case_sha256": "ba24a5dc05a9a510fab357d39d7043cae59854a7514ffa82813eb16f3a341e96",
+      "id": "workshop-root-controls-tooltip-and-hover-audio",
+      "output": {
+        "audio": [
+          {
+            "classified_pcm": "silence",
+            "id": "neutral",
+            "playback_streams": 1,
+            "pointer_after": null
+          },
+          {
+            "classified_pcm": "signal",
+            "id": "enter-cancel",
+            "playback_streams": 1,
+            "pointer_after": [
+              727,
+              525
+            ]
+          },
+          {
+            "classified_pcm": "silence",
+            "id": "leave-cancel",
+            "playback_streams": 1,
+            "pointer_after": [
+              10,
+              10
+            ]
+          }
+        ],
+        "audio_controls": {
+          "elements": [
+            {
+              "bounds": [
+                421,
+                440,
+                541,
+                460
+              ],
+              "id": "main",
+              "label": "MAIN ON",
+              "measurement": "native-state-and-painted-control",
+              "parent": null,
+              "role": "audio-toggle",
+              "selected": true
+            },
+            {
+              "bounds": [
+                421,
+                484,
+                541,
+                504
+              ],
+              "id": "sfx",
+              "label": "SFX ON",
+              "measurement": "native-state-and-painted-control",
+              "parent": null,
+              "role": "audio-toggle",
+              "selected": true
+            },
+            {
+              "bounds": [
+                421,
+                462,
+                541,
+                482
+              ],
+              "id": "voice",
+              "label": "VOICE OFF",
+              "measurement": "native-state-and-painted-control",
+              "parent": null,
+              "role": "audio-toggle",
+              "selected": false
+            },
+            {
+              "bounds": [
+                421,
+                506,
+                541,
+                526
+              ],
+              "id": "music",
+              "label": "MUSIC OFF",
+              "measurement": "native-state-and-painted-control",
+              "parent": null,
+              "role": "audio-toggle",
+              "selected": false
+            }
+          ],
+          "size": [
+            1024,
+            768
+          ],
+          "space": "viewport-pixels-top-left"
+        },
+        "closed": {
+          "control": [
+            727,
+            525
+          ],
+          "locations": {
+            "elements": [
+              {
+                "bounds": [
+                  488,
+                  331,
+                  569,
+                  342
+                ],
+                "id": "map-city",
+                "label": "GAIA'S LANDING",
+                "measurement": "glyph-pixels",
+                "parent": null,
+                "role": "text"
+              },
+              {
+                "bounds": [
+                  790,
+                  579,
+                  1007,
+                  595
+                ],
+                "id": "turn-complete-label",
+                "label": "TURN COMPLETE",
+                "measurement": "glyph-pixels",
+                "parent": null,
+                "role": "text"
+              }
+            ],
+            "size": [
+              1024,
+              768
+            ],
+            "space": "viewport-pixels-top-left"
+          },
+          "screen": "map",
+          "tooltip": null
+        },
+        "draft": {
+          "ability_flags": 0,
+          "armor_id": 0,
+          "chassis_id": 0,
+          "custom_name": "",
+          "reactor_id": 1,
+          "slot": 64,
+          "weapon_id": 0
+        },
+        "initial_locations": {
+          "elements": [
+            {
+              "bounds": [
+                216,
+                168,
+                839,
+                555
+              ],
+              "id": "workshop",
+              "label": "Design Workshop",
+              "measurement": "native-rect",
+              "parent": null,
+              "role": "window"
+            },
+            {
+              "bounds": [
+                243,
+                172,
+                348,
+                263
+              ],
+              "id": "chassis",
+              "label": "CHASSIS",
+              "measurement": "native-rect-and-paint",
+              "parent": "workshop",
+              "role": "option"
+            },
+            {
+              "bounds": [
+                243,
+                266,
+                348,
+                357
+              ],
+              "id": "weapon-slot",
+              "label": "WEAPON SLOT",
+              "measurement": "native-rect-and-paint",
+              "parent": "workshop",
+              "role": "option"
+            },
+            {
+              "bounds": [
+                243,
+                360,
+                348,
+                451
+              ],
+              "id": "armor",
+              "label": "ARMOR",
+              "measurement": "native-rect-and-paint",
+              "parent": "workshop",
+              "role": "option"
+            },
+            {
+              "bounds": [
+                675,
+                172,
+                780,
+                263
+              ],
+              "id": "reactor",
+              "label": "REACTOR",
+              "measurement": "native-rect-and-paint",
+              "parent": "workshop",
+              "role": "option"
+            },
+            {
+              "bounds": [
+                675,
+                266,
+                780,
+                357
+              ],
+              "id": "ability-1",
+              "label": "ABILITY 1",
+              "measurement": "native-rect-and-paint",
+              "parent": "workshop",
+              "role": "option"
+            },
+            {
+              "bounds": [
+                675,
+                360,
+                780,
+                451
+              ],
+              "id": "ability-2",
+              "label": "ABILITY 2",
+              "measurement": "native-rect-and-paint",
+              "parent": "workshop",
+              "role": "option"
+            },
+            {
+              "bounds": [
+                703,
+                494,
+                751,
+                504
+              ],
+              "id": "retire-label",
+              "label": "RETIRE",
+              "measurement": "glyph-pixels",
+              "parent": "retire",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                675,
+                489,
+                780,
+                509
+              ],
+              "id": "retire",
+              "label": "RETIRE",
+              "measurement": "native-rect-and-paint",
+              "parent": "workshop",
+              "role": "button"
+            },
+            {
+              "bounds": [
+                272,
+                494,
+                316,
+                504
+              ],
+              "id": "apply-label",
+              "label": "APPLY",
+              "measurement": "glyph-pixels",
+              "parent": "apply",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                243,
+                489,
+                348,
+                509
+              ],
+              "id": "apply",
+              "label": "APPLY",
+              "measurement": "native-rect-and-paint",
+              "parent": "workshop",
+              "role": "button"
+            },
+            {
+              "bounds": [
+                276,
+                520,
+                314,
+                530
+              ],
+              "id": "done-label",
+              "label": "DONE",
+              "measurement": "glyph-pixels",
+              "parent": "done",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                243,
+                515,
+                348,
+                535
+              ],
+              "id": "done",
+              "label": "DONE",
+              "measurement": "native-rect-and-paint",
+              "parent": "workshop",
+              "role": "button"
+            },
+            {
+              "bounds": [
+                374,
+                520,
+                432,
+                530
+              ],
+              "id": "rename-label",
+              "label": "RENAME",
+              "measurement": "glyph-pixels",
+              "parent": "rename",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                351,
+                515,
+                456,
+                535
+              ],
+              "id": "rename",
+              "label": "RENAME",
+              "measurement": "native-rect-and-paint",
+              "parent": "workshop",
+              "role": "button"
+            },
+            {
+              "bounds": [
+                474,
+                520,
+                547,
+                530
+              ],
+              "id": "obsolete-label",
+              "label": "OBSOLETE",
+              "measurement": "glyph-pixels",
+              "parent": "obsolete",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                459,
+                515,
+                564,
+                535
+              ],
+              "id": "obsolete",
+              "label": "OBSOLETE",
+              "measurement": "native-rect-and-paint",
+              "parent": "workshop",
+              "role": "button"
+            },
+            {
+              "bounds": [
+                586,
+                520,
+                652,
+                530
+              ],
+              "id": "upgrade-label",
+              "label": "UPGRADE",
+              "measurement": "glyph-pixels",
+              "parent": "upgrade",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                567,
+                515,
+                672,
+                535
+              ],
+              "id": "upgrade",
+              "label": "UPGRADE",
+              "measurement": "native-rect-and-paint",
+              "parent": "workshop",
+              "role": "button"
+            },
+            {
+              "bounds": [
+                699,
+                520,
+                754,
+                530
+              ],
+              "id": "cancel-label",
+              "label": "CANCEL",
+              "measurement": "glyph-pixels",
+              "parent": "cancel",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                675,
+                515,
+                780,
+                535
+              ],
+              "id": "cancel",
+              "label": "CANCEL",
+              "measurement": "native-rect-and-paint",
+              "parent": "workshop",
+              "role": "button"
+            },
+            {
+              "bounds": [
+                440,
+                209,
+                581,
+                221
+              ],
+              "id": "draft-name",
+              "label": "SCOUT INFANTRY",
+              "measurement": "glyph-pixels",
+              "parent": "workshop",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                486,
+                229,
+                536,
+                238
+              ],
+              "id": "draft-cost",
+              "label": "COST: &",
+              "measurement": "glyph-pixels",
+              "parent": "workshop",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                492,
+                426,
+                528,
+                438
+              ],
+              "id": "draft-stats",
+              "label": "1-1-1",
+              "measurement": "glyph-pixels",
+              "parent": "workshop",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                422,
+                592,
+                602,
+                604
+              ],
+              "id": "workshop-caption",
+              "label": "DESIGN WORKSHOP",
+              "measurement": "glyph-pixels",
+              "parent": null,
+              "role": "text"
+            },
+            {
+              "bounds": [
+                371,
+                653,
+                654,
+                670
+              ],
+              "id": "draft-status",
+              "label": "DESIGNING NEW UNIT (SLOT #1)",
+              "measurement": "glyph-pixels",
+              "parent": null,
+              "role": "text"
+            },
+            {
+              "bounds": [
+                13,
+                712,
+                24,
+                749
+              ],
+              "id": "roster-scroll-left",
+              "label": null,
+              "measurement": "painted-control",
+              "parent": null,
+              "role": "button"
+            },
+            {
+              "bounds": [
+                748,
+                712,
+                759,
+                750
+              ],
+              "id": "roster-scroll-right",
+              "label": null,
+              "measurement": "painted-control",
+              "parent": null,
+              "role": "button"
+            },
+            {
+              "bounds": [
+                27,
+                706,
+                97,
+                756
+              ],
+              "id": "roster-0",
+              "label": null,
+              "measurement": "painted-frame",
+              "occupied": false,
+              "parent": null,
+              "role": "option",
+              "selected": false
+            },
+            {
+              "bounds": [
+                36,
+                709,
+                87,
+                727
+              ],
+              "id": "roster-0-label",
+              "label": null,
+              "measurement": "glyph-pixels",
+              "parent": "roster-0",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                99,
+                706,
+                169,
+                756
+              ],
+              "id": "roster-1",
+              "label": null,
+              "measurement": "painted-frame",
+              "occupied": false,
+              "parent": null,
+              "role": "option",
+              "selected": false
+            },
+            {
+              "bounds": [
+                108,
+                709,
+                159,
+                727
+              ],
+              "id": "roster-1-label",
+              "label": null,
+              "measurement": "glyph-pixels",
+              "parent": "roster-1",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                194,
+                745,
+                217,
+                752
+              ],
+              "id": "roster-2-stats",
+              "label": null,
+              "measurement": "glyph-pixels",
+              "parent": "roster-2",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                171,
+                706,
+                241,
+                756
+              ],
+              "id": "roster-2",
+              "label": "* COLONY",
+              "measurement": "painted-frame",
+              "occupied": true,
+              "parent": null,
+              "role": "option",
+              "selected": false
+            },
+            {
+              "bounds": [
+                176,
+                710,
+                216,
+                719
+              ],
+              "id": "roster-2-label",
+              "label": "* COLONY",
+              "measurement": "glyph-pixels",
+              "parent": "roster-2",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                266,
+                745,
+                289,
+                752
+              ],
+              "id": "roster-3-stats",
+              "label": null,
+              "measurement": "glyph-pixels",
+              "parent": "roster-3",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                243,
+                706,
+                313,
+                756
+              ],
+              "id": "roster-3",
+              "label": "* FORMERS",
+              "measurement": "painted-frame",
+              "occupied": true,
+              "parent": null,
+              "role": "option",
+              "selected": false
+            },
+            {
+              "bounds": [
+                248,
+                710,
+                292,
+                717
+              ],
+              "id": "roster-3-label",
+              "label": "* FORMERS",
+              "measurement": "glyph-pixels",
+              "parent": "roster-3",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                339,
+                745,
+                361,
+                752
+              ],
+              "id": "roster-4-stats",
+              "label": null,
+              "measurement": "glyph-pixels",
+              "parent": "roster-4",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                315,
+                706,
+                385,
+                756
+              ],
+              "id": "roster-4",
+              "label": "* SCOUT",
+              "measurement": "painted-frame",
+              "occupied": true,
+              "parent": null,
+              "role": "option",
+              "selected": false
+            },
+            {
+              "bounds": [
+                320,
+                710,
+                355,
+                717
+              ],
+              "id": "roster-4-label",
+              "label": "* SCOUT",
+              "measurement": "glyph-pixels",
+              "parent": "roster-4",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                387,
+                706,
+                457,
+                756
+              ],
+              "id": "roster-5",
+              "label": null,
+              "measurement": "painted-frame",
+              "occupied": false,
+              "parent": null,
+              "role": "option",
+              "selected": true
+            },
+            {
+              "bounds": [
+                390,
+                709,
+                454,
+                718
+              ],
+              "id": "roster-5-label",
+              "label": null,
+              "measurement": "glyph-pixels",
+              "parent": "roster-5",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                459,
+                706,
+                529,
+                756
+              ],
+              "id": "roster-6",
+              "label": null,
+              "measurement": "painted-frame",
+              "occupied": false,
+              "parent": null,
+              "role": "option",
+              "selected": false
+            },
+            {
+              "bounds": [
+                462,
+                709,
+                526,
+                718
+              ],
+              "id": "roster-6-label",
+              "label": null,
+              "measurement": "glyph-pixels",
+              "parent": "roster-6",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                531,
+                706,
+                601,
+                756
+              ],
+              "id": "roster-7",
+              "label": null,
+              "measurement": "painted-frame",
+              "occupied": false,
+              "parent": null,
+              "role": "option",
+              "selected": false
+            },
+            {
+              "bounds": [
+                534,
+                709,
+                598,
+                718
+              ],
+              "id": "roster-7-label",
+              "label": null,
+              "measurement": "glyph-pixels",
+              "parent": "roster-7",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                603,
+                706,
+                673,
+                756
+              ],
+              "id": "roster-8",
+              "label": null,
+              "measurement": "painted-frame",
+              "occupied": false,
+              "parent": null,
+              "role": "option",
+              "selected": false
+            },
+            {
+              "bounds": [
+                606,
+                709,
+                670,
+                718
+              ],
+              "id": "roster-8-label",
+              "label": null,
+              "measurement": "glyph-pixels",
+              "parent": "roster-8",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                675,
+                706,
+                745,
+                756
+              ],
+              "id": "roster-9",
+              "label": null,
+              "measurement": "painted-frame",
+              "occupied": false,
+              "parent": null,
+              "role": "option",
+              "selected": false
+            },
+            {
+              "bounds": [
+                678,
+                709,
+                742,
+                718
+              ],
+              "id": "roster-9-label",
+              "label": null,
+              "measurement": "glyph-pixels",
+              "parent": "roster-9",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                786,
+                598,
+                898,
+                619
+              ],
+              "id": "preset-0-0",
+              "label": "GARRISON",
+              "measurement": "painted-control",
+              "parent": null,
+              "role": "button"
+            },
+            {
+              "bounds": [
+                805,
+                604,
+                877,
+                614
+              ],
+              "id": "preset-0-0-label",
+              "label": "GARRISON",
+              "measurement": "glyph-pixels",
+              "parent": "preset-0-0",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                901,
+                598,
+                1013,
+                619
+              ],
+              "id": "preset-0-1",
+              "label": "AIR ASSAULT",
+              "measurement": "painted-control",
+              "parent": null,
+              "role": "button"
+            },
+            {
+              "bounds": [
+                910,
+                604,
+                999,
+                614
+              ],
+              "id": "preset-0-1-label",
+              "label": "AIR ASSAULT",
+              "measurement": "glyph-pixels",
+              "parent": "preset-0-1",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                786,
+                621,
+                898,
+                642
+              ],
+              "id": "preset-1-0",
+              "label": "INFANTRY",
+              "measurement": "painted-control",
+              "parent": null,
+              "role": "button"
+            },
+            {
+              "bounds": [
+                807,
+                627,
+                875,
+                637
+              ],
+              "id": "preset-1-0-label",
+              "label": "INFANTRY",
+              "measurement": "glyph-pixels",
+              "parent": "preset-1-0",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                901,
+                621,
+                1013,
+                642
+              ],
+              "id": "preset-1-1",
+              "label": "AIR DEFENSE",
+              "measurement": "painted-control",
+              "parent": null,
+              "role": "button"
+            },
+            {
+              "bounds": [
+                910,
+                627,
+                1001,
+                637
+              ],
+              "id": "preset-1-1-label",
+              "label": "AIR DEFENSE",
+              "measurement": "glyph-pixels",
+              "parent": "preset-1-1",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                786,
+                644,
+                898,
+                665
+              ],
+              "id": "preset-2-0",
+              "label": "ARTILLERY",
+              "measurement": "painted-control",
+              "parent": null,
+              "role": "button"
+            },
+            {
+              "bounds": [
+                802,
+                650,
+                877,
+                660
+              ],
+              "id": "preset-2-0-label",
+              "label": "ARTILLERY",
+              "measurement": "glyph-pixels",
+              "parent": "preset-2-0",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                901,
+                644,
+                1013,
+                665
+              ],
+              "id": "preset-2-1",
+              "label": "CHOPPER",
+              "measurement": "painted-control",
+              "parent": null,
+              "role": "button"
+            },
+            {
+              "bounds": [
+                924,
+                650,
+                990,
+                660
+              ],
+              "id": "preset-2-1-label",
+              "label": "CHOPPER",
+              "measurement": "glyph-pixels",
+              "parent": "preset-2-1",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                786,
+                667,
+                898,
+                688
+              ],
+              "id": "preset-3-0",
+              "label": "TANK",
+              "measurement": "painted-control",
+              "parent": null,
+              "role": "button"
+            },
+            {
+              "bounds": [
+                822,
+                673,
+                858,
+                683
+              ],
+              "id": "preset-3-0-label",
+              "label": "TANK",
+              "measurement": "glyph-pixels",
+              "parent": "preset-3-0",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                901,
+                667,
+                1013,
+                688
+              ],
+              "id": "preset-3-1",
+              "label": "MISSILE",
+              "measurement": "painted-control",
+              "parent": null,
+              "role": "button"
+            },
+            {
+              "bounds": [
+                930,
+                673,
+                984,
+                683
+              ],
+              "id": "preset-3-1-label",
+              "label": "MISSILE",
+              "measurement": "glyph-pixels",
+              "parent": "preset-3-1",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                786,
+                690,
+                898,
+                711
+              ],
+              "id": "preset-4-0",
+              "label": "SCOUT",
+              "measurement": "painted-control",
+              "parent": null,
+              "role": "button"
+            },
+            {
+              "bounds": [
+                817,
+                696,
+                865,
+                706
+              ],
+              "id": "preset-4-0-label",
+              "label": "SCOUT",
+              "measurement": "glyph-pixels",
+              "parent": "preset-4-0",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                901,
+                690,
+                1013,
+                711
+              ],
+              "id": "preset-4-1",
+              "label": "BUSTER",
+              "measurement": "painted-control",
+              "parent": null,
+              "role": "button"
+            },
+            {
+              "bounds": [
+                929,
+                696,
+                983,
+                706
+              ],
+              "id": "preset-4-1-label",
+              "label": "BUSTER",
+              "measurement": "glyph-pixels",
+              "parent": "preset-4-1",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                786,
+                713,
+                898,
+                734
+              ],
+              "id": "preset-5-0",
+              "label": "NAVAL",
+              "measurement": "painted-control",
+              "parent": null,
+              "role": "button"
+            },
+            {
+              "bounds": [
+                819,
+                719,
+                863,
+                729
+              ],
+              "id": "preset-5-0-label",
+              "label": "NAVAL",
+              "measurement": "glyph-pixels",
+              "parent": "preset-5-0",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                901,
+                713,
+                1013,
+                734
+              ],
+              "id": "preset-5-1",
+              "label": "PARADROP",
+              "measurement": "painted-control",
+              "parent": null,
+              "role": "button"
+            },
+            {
+              "bounds": [
+                918,
+                719,
+                994,
+                729
+              ],
+              "id": "preset-5-1-label",
+              "label": "PARADROP",
+              "measurement": "glyph-pixels",
+              "parent": "preset-5-1",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                786,
+                736,
+                898,
+                757
+              ],
+              "id": "preset-6-0",
+              "label": "TRANSPORT",
+              "measurement": "painted-control",
+              "parent": null,
+              "role": "button"
+            },
+            {
+              "bounds": [
+                798,
+                742,
+                882,
+                752
+              ],
+              "id": "preset-6-0-label",
+              "label": "TRANSPORT",
+              "measurement": "glyph-pixels",
+              "parent": "preset-6-0",
+              "role": "text"
+            },
+            {
+              "bounds": [
+                901,
+                736,
+                1013,
+                757
+              ],
+              "id": "preset-6-1",
+              "label": "AMPHIBIOUS",
+              "measurement": "painted-control",
+              "parent": null,
+              "role": "button"
+            },
+            {
+              "bounds": [
+                912,
+                742,
+                1000,
+                752
+              ],
+              "id": "preset-6-1-label",
+              "label": "AMPHIBIOUS",
+              "measurement": "glyph-pixels",
+              "parent": "preset-6-1",
+              "role": "text"
+            }
+          ],
+          "size": [
+            1024,
+            768
+          ],
+          "space": "viewport-pixels-top-left"
+        },
+        "prototype_table": [
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 0,
+            "name": "Colony Pod",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 0,
+            "stored_cost": 3,
+            "weapon_id": 17
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 0,
+            "name": "Formers",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 1,
+            "stored_cost": 2,
+            "weapon_id": 18
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 0,
+            "name": "Scout Patrol",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 2,
+            "stored_cost": 1,
+            "weapon_id": 0
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 3,
+            "name": "Transport Foil",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 3,
+            "stored_cost": 3,
+            "weapon_id": 19
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 3,
+            "name": "*Sea Formers",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 4,
+            "stored_cost": 4,
+            "weapon_id": 18
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 0,
+            "name": "Supply Crawler",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 5,
+            "stored_cost": 3,
+            "weapon_id": 20
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 1,
+            "name": "Probe Team",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 6,
+            "stored_cost": 3,
+            "weapon_id": 21
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 0,
+            "name": "Alien Artifact",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 7,
+            "stored_cost": 10,
+            "weapon_id": 22
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 9,
+            "chassis_id": 0,
+            "name": "Mind Worms",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 8,
+            "stored_cost": 5,
+            "weapon_id": 15
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 9,
+            "chassis_id": 3,
+            "name": "Isle of the Deep",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 9,
+            "stored_cost": 8,
+            "weapon_id": 15
+          },
+          {
+            "ability_flags": 32,
+            "armor_id": 9,
+            "chassis_id": 7,
+            "name": "Locusts of Chiron",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 10,
+            "stored_cost": 10,
+            "weapon_id": 15
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 1,
+            "name": "Unity Rover",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 11,
+            "stored_cost": 2,
+            "weapon_id": 0
+          },
+          {
+            "ability_flags": 32,
+            "armor_id": 0,
+            "chassis_id": 6,
+            "name": "Unity Scout Chopper",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 12,
+            "stored_cost": 3,
+            "weapon_id": 0
+          },
+          {
+            "ability_flags": 8388608,
+            "armor_id": 0,
+            "chassis_id": 3,
+            "name": "Unity Foil",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 13,
+            "stored_cost": 3,
+            "weapon_id": 19
+          },
+          {
+            "ability_flags": 64,
+            "armor_id": 9,
+            "chassis_id": 3,
+            "name": "Sealurk",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 14,
+            "stored_cost": 6,
+            "weapon_id": 15
+          },
+          {
+            "ability_flags": 32768,
+            "armor_id": 9,
+            "chassis_id": 0,
+            "name": "Spore Launcher",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 15,
+            "stored_cost": 5,
+            "weapon_id": 15
+          },
+          {
+            "ability_flags": 4194304,
+            "armor_id": 11,
+            "chassis_id": 0,
+            "name": "Battle Ogre MK1",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 16,
+            "stored_cost": 10,
+            "weapon_id": 12
+          },
+          {
+            "ability_flags": 37748736,
+            "armor_id": 13,
+            "chassis_id": 0,
+            "name": "Battle Ogre MK2",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 2,
+            "slot": 17,
+            "stored_cost": 15,
+            "weapon_id": 13
+          },
+          {
+            "ability_flags": 37748736,
+            "armor_id": 8,
+            "chassis_id": 1,
+            "name": "Battle Ogre MK3",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 3,
+            "slot": 18,
+            "stored_cost": 20,
+            "weapon_id": 14
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 9,
+            "chassis_id": 0,
+            "name": "Fungal Tower",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 19,
+            "stored_cost": 11,
+            "weapon_id": 15
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 0,
+            "name": "Unity Mining Laser",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 20,
+            "stored_cost": 2,
+            "weapon_id": 1
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 3,
+            "name": "Sea Escape Pod",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 21,
+            "stored_cost": 7,
+            "weapon_id": 17
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 3,
+            "name": "Unity Gunship",
+            "obsolete_for_player": false,
+            "prototyped": false,
+            "reactor_id": 1,
+            "slot": 22,
+            "stored_cost": 2,
+            "weapon_id": 0
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 1,
+            "chassis_id": 0,
+            "name": "Synthmetal Sentinels",
+            "obsolete_for_player": false,
+            "prototyped": true,
+            "reactor_id": 1,
+            "slot": 256,
+            "stored_cost": 2,
+            "weapon_id": 0
+          },
+          {
+            "ability_flags": 0,
+            "armor_id": 0,
+            "chassis_id": 1,
+            "name": "Scout Rover",
+            "obsolete_for_player": false,
+            "prototyped": true,
+            "reactor_id": 1,
+            "slot": 320,
+            "stored_cost": 2,
+            "weapon_id": 0
+          }
+        ],
+        "queue": {
+          "current": 1,
+          "waiting": []
+        },
+        "trace": [
+          {
+            "absence": {
+              "samples": 8,
+              "stable_marker": "Design Workshop caption"
+            },
+            "id": "neutral",
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              10,
+              10
+            ],
+            "target": null
+          },
+          {
+            "absence": null,
+            "id": "hover-apply",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    169,
+                    475,
+                    422,
+                    489
+                  ],
+                  "id": "tooltip",
+                  "label": "APPLY: APPLY CHANGES BUT DO NOT EXIT SCREEN.",
+                  "measurement": "continuous-painted-border",
+                  "overlaps": [],
+                  "parent": null,
+                  "role": "tooltip",
+                  "target": "apply"
+                },
+                {
+                  "bounds": [
+                    172,
+                    478,
+                    416,
+                    488
+                  ],
+                  "id": "tooltip-line-1",
+                  "label": "APPLY: APPLY CHANGES BUT DO NOT EXIT SCREEN.",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    489,
+                    348,
+                    509
+                  ],
+                  "id": "hover-highlight",
+                  "label": "APPLY",
+                  "measurement": "painted-focus-pixels",
+                  "parent": null,
+                  "role": "selection-highlight",
+                  "selected": true,
+                  "target": "apply"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              295,
+              499
+            ],
+            "target": "apply"
+          },
+          {
+            "absence": null,
+            "id": "hover-retire",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    583,
+                    475,
+                    871,
+                    489
+                  ],
+                  "id": "tooltip",
+                  "label": "RETIRE: RETIRE THIS UNIT: DISBAND ALL UNITS OF THIS TYPE.",
+                  "measurement": "continuous-painted-border",
+                  "overlaps": [],
+                  "parent": null,
+                  "role": "tooltip",
+                  "target": "retire"
+                },
+                {
+                  "bounds": [
+                    587,
+                    478,
+                    870,
+                    488
+                  ],
+                  "id": "tooltip-line-1",
+                  "label": "RETIRE: RETIRE THIS UNIT: DISBAND ALL UNITS OF THIS TYPE.",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    675,
+                    489,
+                    780,
+                    509
+                  ],
+                  "id": "hover-highlight",
+                  "label": "RETIRE",
+                  "measurement": "painted-focus-pixels",
+                  "parent": null,
+                  "role": "selection-highlight",
+                  "selected": true,
+                  "target": "retire"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              727,
+              499
+            ],
+            "target": "retire"
+          },
+          {
+            "absence": null,
+            "id": "hover-done",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    231,
+                    501,
+                    359,
+                    515
+                  ],
+                  "id": "tooltip",
+                  "label": "ACCEPT THIS UNIT DESIGN",
+                  "measurement": "continuous-painted-border",
+                  "overlaps": [
+                    "apply"
+                  ],
+                  "parent": null,
+                  "role": "tooltip",
+                  "target": "done"
+                },
+                {
+                  "bounds": [
+                    234,
+                    504,
+                    356,
+                    514
+                  ],
+                  "id": "tooltip-line-1",
+                  "label": "ACCEPT THIS UNIT DESIGN",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    515,
+                    348,
+                    535
+                  ],
+                  "id": "hover-highlight",
+                  "label": "DONE",
+                  "measurement": "painted-focus-pixels",
+                  "parent": null,
+                  "role": "selection-highlight",
+                  "selected": true,
+                  "target": "done"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              295,
+              525
+            ],
+            "target": "done"
+          },
+          {
+            "absence": null,
+            "id": "hover-rename",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    341,
+                    501,
+                    465,
+                    515
+                  ],
+                  "id": "tooltip",
+                  "label": "RENAME THIS UNIT TYPE",
+                  "measurement": "continuous-painted-border",
+                  "overlaps": [
+                    "apply"
+                  ],
+                  "parent": null,
+                  "role": "tooltip",
+                  "target": "rename"
+                },
+                {
+                  "bounds": [
+                    345,
+                    504,
+                    462,
+                    514
+                  ],
+                  "id": "tooltip-line-1",
+                  "label": "RENAME THIS UNIT TYPE",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    351,
+                    515,
+                    456,
+                    535
+                  ],
+                  "id": "hover-highlight",
+                  "label": "RENAME",
+                  "measurement": "painted-focus-pixels",
+                  "parent": null,
+                  "role": "selection-highlight",
+                  "selected": true,
+                  "target": "rename"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              403,
+              525
+            ],
+            "target": "rename"
+          },
+          {
+            "absence": null,
+            "id": "hover-obsolete",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    418,
+                    487,
+                    605,
+                    515
+                  ],
+                  "id": "tooltip",
+                  "label": "MARK THIS UNIT DESIGN AS OBSOLETE: IT WILL NO LONGER SHOW UP ON LISTS.",
+                  "measurement": "continuous-painted-border",
+                  "overlaps": [],
+                  "parent": null,
+                  "role": "tooltip",
+                  "target": "obsolete"
+                },
+                {
+                  "bounds": [
+                    422,
+                    490,
+                    604,
+                    500
+                  ],
+                  "id": "tooltip-line-1",
+                  "label": "MARK THIS UNIT DESIGN AS OBSOLETE:",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    425,
+                    504,
+                    601,
+                    514
+                  ],
+                  "id": "tooltip-line-2",
+                  "label": "IT WILL NO LONGER SHOW UP ON LISTS.",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    459,
+                    515,
+                    564,
+                    535
+                  ],
+                  "id": "hover-highlight",
+                  "label": "OBSOLETE",
+                  "measurement": "painted-focus-pixels",
+                  "parent": null,
+                  "role": "selection-highlight",
+                  "selected": true,
+                  "target": "obsolete"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              511,
+              525
+            ],
+            "target": "obsolete"
+          },
+          {
+            "absence": null,
+            "id": "hover-upgrade",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    514,
+                    487,
+                    725,
+                    515
+                  ],
+                  "id": "tooltip",
+                  "label": "UPGRADE ALL UNITS OF THIS TYPE TO ANOTHER UNIT DESIGN YOU HAVE CREATED.",
+                  "measurement": "continuous-painted-border",
+                  "overlaps": [
+                    "retire"
+                  ],
+                  "parent": null,
+                  "role": "tooltip",
+                  "target": "upgrade"
+                },
+                {
+                  "bounds": [
+                    537,
+                    490,
+                    703,
+                    500
+                  ],
+                  "id": "tooltip-line-1",
+                  "label": "UPGRADE ALL UNITS OF THIS TYPE TO",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    518,
+                    504,
+                    720,
+                    514
+                  ],
+                  "id": "tooltip-line-2",
+                  "label": "ANOTHER UNIT DESIGN YOU HAVE CREATED.",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    567,
+                    515,
+                    672,
+                    535
+                  ],
+                  "id": "hover-highlight",
+                  "label": "UPGRADE",
+                  "measurement": "painted-focus-pixels",
+                  "parent": null,
+                  "role": "selection-highlight",
+                  "selected": true,
+                  "target": "upgrade"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              619,
+              525
+            ],
+            "target": "upgrade"
+          },
+          {
+            "absence": null,
+            "id": "hover-cancel",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    673,
+                    501,
+                    781,
+                    515
+                  ],
+                  "id": "tooltip",
+                  "label": "CANCEL UNIT DESIGN",
+                  "measurement": "continuous-painted-border",
+                  "overlaps": [
+                    "retire"
+                  ],
+                  "parent": null,
+                  "role": "tooltip",
+                  "target": "cancel"
+                },
+                {
+                  "bounds": [
+                    677,
+                    504,
+                    778,
+                    514
+                  ],
+                  "id": "tooltip-line-1",
+                  "label": "CANCEL UNIT DESIGN",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    675,
+                    515,
+                    780,
+                    535
+                  ],
+                  "id": "hover-highlight",
+                  "label": "CANCEL",
+                  "measurement": "painted-focus-pixels",
+                  "parent": null,
+                  "role": "selection-highlight",
+                  "selected": true,
+                  "target": "cancel"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              727,
+              525
+            ],
+            "target": "cancel"
+          },
+          {
+            "absence": {
+              "samples": 8,
+              "stable_marker": "Design Workshop caption"
+            },
+            "id": "hover-chassis",
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              295,
+              217
+            ],
+            "target": "chassis"
+          },
+          {
+            "absence": {
+              "samples": 8,
+              "stable_marker": "Design Workshop caption"
+            },
+            "id": "hover-weapon-slot",
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              295,
+              311
+            ],
+            "target": "weapon-slot"
+          },
+          {
+            "absence": {
+              "samples": 8,
+              "stable_marker": "Design Workshop caption"
+            },
+            "id": "hover-armor",
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              295,
+              405
+            ],
+            "target": "armor"
+          },
+          {
+            "absence": {
+              "samples": 8,
+              "stable_marker": "Design Workshop caption"
+            },
+            "id": "hover-reactor",
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              727,
+              217
+            ],
+            "target": "reactor"
+          },
+          {
+            "absence": {
+              "samples": 8,
+              "stable_marker": "Design Workshop caption"
+            },
+            "id": "hover-ability-1",
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              727,
+              311
+            ],
+            "target": "ability-1"
+          },
+          {
+            "absence": {
+              "samples": 8,
+              "stable_marker": "Design Workshop caption"
+            },
+            "id": "hover-ability-2",
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              727,
+              405
+            ],
+            "target": "ability-2"
+          },
+          {
+            "absence": null,
+            "id": "hover-preset-0-0",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    720,
+                    570,
+                    964,
+                    598
+                  ],
+                  "id": "tooltip",
+                  "label": "PRESETS: CLICK THESE BUTTONS FOR ADVICE ON HOW TO DESIGN A PARTICULAR TYPE OF UNIT.",
+                  "measurement": "continuous-painted-border",
+                  "overlaps": [],
+                  "parent": null,
+                  "role": "tooltip",
+                  "target": "preset-0-0"
+                },
+                {
+                  "bounds": [
+                    724,
+                    573,
+                    961,
+                    582
+                  ],
+                  "id": "tooltip-line-1",
+                  "label": "PRESETS: CLICK THESE BUTTONS FOR ADVICE ON",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    740,
+                    587,
+                    943,
+                    597
+                  ],
+                  "id": "tooltip-line-2",
+                  "label": "HOW TO DESIGN A PARTICULAR TYPE OF UNIT.",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    786,
+                    598,
+                    898,
+                    619
+                  ],
+                  "id": "hover-highlight",
+                  "label": "GARRISON",
+                  "measurement": "painted-focus-pixels",
+                  "parent": null,
+                  "role": "selection-highlight",
+                  "selected": true,
+                  "target": "preset-0-0"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              842,
+              608
+            ],
+            "target": "preset-0-0"
+          },
+          {
+            "absence": null,
+            "id": "hover-preset-0-1",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    780,
+                    570,
+                    1024,
+                    598
+                  ],
+                  "id": "tooltip",
+                  "label": "PRESETS: CLICK THESE BUTTONS FOR ADVICE ON HOW TO DESIGN A PARTICULAR TYPE OF UNIT.",
+                  "measurement": "continuous-painted-border",
+                  "overlaps": [],
+                  "parent": null,
+                  "role": "tooltip",
+                  "target": "preset-0-1"
+                },
+                {
+                  "bounds": [
+                    784,
+                    573,
+                    1021,
+                    582
+                  ],
+                  "id": "tooltip-line-1",
+                  "label": "PRESETS: CLICK THESE BUTTONS FOR ADVICE ON",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    800,
+                    587,
+                    1003,
+                    597
+                  ],
+                  "id": "tooltip-line-2",
+                  "label": "HOW TO DESIGN A PARTICULAR TYPE OF UNIT.",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    901,
+                    598,
+                    1013,
+                    619
+                  ],
+                  "id": "hover-highlight",
+                  "label": "AIR ASSAULT",
+                  "measurement": "painted-focus-pixels",
+                  "parent": null,
+                  "role": "selection-highlight",
+                  "selected": true,
+                  "target": "preset-0-1"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              957,
+              608
+            ],
+            "target": "preset-0-1"
+          },
+          {
+            "absence": null,
+            "id": "hover-preset-1-0",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    720,
+                    593,
+                    964,
+                    621
+                  ],
+                  "id": "tooltip",
+                  "label": "PRESETS: CLICK THESE BUTTONS FOR ADVICE ON HOW TO DESIGN A PARTICULAR TYPE OF UNIT.",
+                  "measurement": "continuous-painted-border",
+                  "overlaps": [
+                    "preset-0-0",
+                    "preset-0-1"
+                  ],
+                  "parent": null,
+                  "role": "tooltip",
+                  "target": "preset-1-0"
+                },
+                {
+                  "bounds": [
+                    724,
+                    596,
+                    961,
+                    605
+                  ],
+                  "id": "tooltip-line-1",
+                  "label": "PRESETS: CLICK THESE BUTTONS FOR ADVICE ON",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    740,
+                    610,
+                    943,
+                    620
+                  ],
+                  "id": "tooltip-line-2",
+                  "label": "HOW TO DESIGN A PARTICULAR TYPE OF UNIT.",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    786,
+                    621,
+                    898,
+                    642
+                  ],
+                  "id": "hover-highlight",
+                  "label": "INFANTRY",
+                  "measurement": "painted-focus-pixels",
+                  "parent": null,
+                  "role": "selection-highlight",
+                  "selected": true,
+                  "target": "preset-1-0"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              842,
+              631
+            ],
+            "target": "preset-1-0"
+          },
+          {
+            "absence": null,
+            "id": "hover-preset-1-1",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    780,
+                    593,
+                    1024,
+                    621
+                  ],
+                  "id": "tooltip",
+                  "label": "PRESETS: CLICK THESE BUTTONS FOR ADVICE ON HOW TO DESIGN A PARTICULAR TYPE OF UNIT.",
+                  "measurement": "continuous-painted-border",
+                  "overlaps": [
+                    "preset-0-0",
+                    "preset-0-1"
+                  ],
+                  "parent": null,
+                  "role": "tooltip",
+                  "target": "preset-1-1"
+                },
+                {
+                  "bounds": [
+                    784,
+                    596,
+                    1021,
+                    605
+                  ],
+                  "id": "tooltip-line-1",
+                  "label": "PRESETS: CLICK THESE BUTTONS FOR ADVICE ON",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    800,
+                    610,
+                    1003,
+                    620
+                  ],
+                  "id": "tooltip-line-2",
+                  "label": "HOW TO DESIGN A PARTICULAR TYPE OF UNIT.",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    901,
+                    621,
+                    1013,
+                    642
+                  ],
+                  "id": "hover-highlight",
+                  "label": "AIR DEFENSE",
+                  "measurement": "painted-focus-pixels",
+                  "parent": null,
+                  "role": "selection-highlight",
+                  "selected": true,
+                  "target": "preset-1-1"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              957,
+              631
+            ],
+            "target": "preset-1-1"
+          },
+          {
+            "absence": null,
+            "id": "hover-preset-2-0",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    720,
+                    616,
+                    964,
+                    644
+                  ],
+                  "id": "tooltip",
+                  "label": "PRESETS: CLICK THESE BUTTONS FOR ADVICE ON HOW TO DESIGN A PARTICULAR TYPE OF UNIT.",
+                  "measurement": "continuous-painted-border",
+                  "overlaps": [
+                    "preset-0-0",
+                    "preset-0-1",
+                    "preset-1-0",
+                    "preset-1-1"
+                  ],
+                  "parent": null,
+                  "role": "tooltip",
+                  "target": "preset-2-0"
+                },
+                {
+                  "bounds": [
+                    724,
+                    619,
+                    961,
+                    628
+                  ],
+                  "id": "tooltip-line-1",
+                  "label": "PRESETS: CLICK THESE BUTTONS FOR ADVICE ON",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    740,
+                    633,
+                    943,
+                    643
+                  ],
+                  "id": "tooltip-line-2",
+                  "label": "HOW TO DESIGN A PARTICULAR TYPE OF UNIT.",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    786,
+                    644,
+                    898,
+                    665
+                  ],
+                  "id": "hover-highlight",
+                  "label": "ARTILLERY",
+                  "measurement": "painted-focus-pixels",
+                  "parent": null,
+                  "role": "selection-highlight",
+                  "selected": true,
+                  "target": "preset-2-0"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              842,
+              654
+            ],
+            "target": "preset-2-0"
+          },
+          {
+            "absence": null,
+            "id": "hover-preset-2-1",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    780,
+                    616,
+                    1024,
+                    644
+                  ],
+                  "id": "tooltip",
+                  "label": "PRESETS: CLICK THESE BUTTONS FOR ADVICE ON HOW TO DESIGN A PARTICULAR TYPE OF UNIT.",
+                  "measurement": "continuous-painted-border",
+                  "overlaps": [
+                    "preset-0-0",
+                    "preset-0-1",
+                    "preset-1-0",
+                    "preset-1-1"
+                  ],
+                  "parent": null,
+                  "role": "tooltip",
+                  "target": "preset-2-1"
+                },
+                {
+                  "bounds": [
+                    784,
+                    619,
+                    1021,
+                    628
+                  ],
+                  "id": "tooltip-line-1",
+                  "label": "PRESETS: CLICK THESE BUTTONS FOR ADVICE ON",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    800,
+                    633,
+                    1003,
+                    643
+                  ],
+                  "id": "tooltip-line-2",
+                  "label": "HOW TO DESIGN A PARTICULAR TYPE OF UNIT.",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    901,
+                    644,
+                    1013,
+                    665
+                  ],
+                  "id": "hover-highlight",
+                  "label": "CHOPPER",
+                  "measurement": "painted-focus-pixels",
+                  "parent": null,
+                  "role": "selection-highlight",
+                  "selected": true,
+                  "target": "preset-2-1"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              957,
+              654
+            ],
+            "target": "preset-2-1"
+          },
+          {
+            "absence": null,
+            "id": "hover-preset-3-0",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    720,
+                    639,
+                    964,
+                    667
+                  ],
+                  "id": "tooltip",
+                  "label": "PRESETS: CLICK THESE BUTTONS FOR ADVICE ON HOW TO DESIGN A PARTICULAR TYPE OF UNIT.",
+                  "measurement": "continuous-painted-border",
+                  "overlaps": [
+                    "preset-1-0",
+                    "preset-1-1",
+                    "preset-2-0",
+                    "preset-2-1"
+                  ],
+                  "parent": null,
+                  "role": "tooltip",
+                  "target": "preset-3-0"
+                },
+                {
+                  "bounds": [
+                    724,
+                    642,
+                    961,
+                    651
+                  ],
+                  "id": "tooltip-line-1",
+                  "label": "PRESETS: CLICK THESE BUTTONS FOR ADVICE ON",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    740,
+                    656,
+                    943,
+                    666
+                  ],
+                  "id": "tooltip-line-2",
+                  "label": "HOW TO DESIGN A PARTICULAR TYPE OF UNIT.",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    786,
+                    667,
+                    898,
+                    688
+                  ],
+                  "id": "hover-highlight",
+                  "label": "TANK",
+                  "measurement": "painted-focus-pixels",
+                  "parent": null,
+                  "role": "selection-highlight",
+                  "selected": true,
+                  "target": "preset-3-0"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              842,
+              677
+            ],
+            "target": "preset-3-0"
+          },
+          {
+            "absence": null,
+            "id": "hover-preset-3-1",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    780,
+                    639,
+                    1024,
+                    667
+                  ],
+                  "id": "tooltip",
+                  "label": "PRESETS: CLICK THESE BUTTONS FOR ADVICE ON HOW TO DESIGN A PARTICULAR TYPE OF UNIT.",
+                  "measurement": "continuous-painted-border",
+                  "overlaps": [
+                    "preset-1-0",
+                    "preset-1-1",
+                    "preset-2-0",
+                    "preset-2-1"
+                  ],
+                  "parent": null,
+                  "role": "tooltip",
+                  "target": "preset-3-1"
+                },
+                {
+                  "bounds": [
+                    784,
+                    642,
+                    1021,
+                    651
+                  ],
+                  "id": "tooltip-line-1",
+                  "label": "PRESETS: CLICK THESE BUTTONS FOR ADVICE ON",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    800,
+                    656,
+                    1003,
+                    666
+                  ],
+                  "id": "tooltip-line-2",
+                  "label": "HOW TO DESIGN A PARTICULAR TYPE OF UNIT.",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    901,
+                    667,
+                    1013,
+                    688
+                  ],
+                  "id": "hover-highlight",
+                  "label": "MISSILE",
+                  "measurement": "painted-focus-pixels",
+                  "parent": null,
+                  "role": "selection-highlight",
+                  "selected": true,
+                  "target": "preset-3-1"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              957,
+              677
+            ],
+            "target": "preset-3-1"
+          },
+          {
+            "absence": null,
+            "id": "hover-preset-4-0",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    720,
+                    662,
+                    964,
+                    690
+                  ],
+                  "id": "tooltip",
+                  "label": "PRESETS: CLICK THESE BUTTONS FOR ADVICE ON HOW TO DESIGN A PARTICULAR TYPE OF UNIT.",
+                  "measurement": "continuous-painted-border",
+                  "overlaps": [
+                    "preset-2-0",
+                    "preset-2-1",
+                    "preset-3-0",
+                    "preset-3-1"
+                  ],
+                  "parent": null,
+                  "role": "tooltip",
+                  "target": "preset-4-0"
+                },
+                {
+                  "bounds": [
+                    724,
+                    665,
+                    961,
+                    674
+                  ],
+                  "id": "tooltip-line-1",
+                  "label": "PRESETS: CLICK THESE BUTTONS FOR ADVICE ON",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    740,
+                    679,
+                    943,
+                    689
+                  ],
+                  "id": "tooltip-line-2",
+                  "label": "HOW TO DESIGN A PARTICULAR TYPE OF UNIT.",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    786,
+                    690,
+                    898,
+                    711
+                  ],
+                  "id": "hover-highlight",
+                  "label": "SCOUT",
+                  "measurement": "painted-focus-pixels",
+                  "parent": null,
+                  "role": "selection-highlight",
+                  "selected": true,
+                  "target": "preset-4-0"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              842,
+              700
+            ],
+            "target": "preset-4-0"
+          },
+          {
+            "absence": null,
+            "id": "hover-preset-4-1",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    780,
+                    662,
+                    1024,
+                    690
+                  ],
+                  "id": "tooltip",
+                  "label": "PRESETS: CLICK THESE BUTTONS FOR ADVICE ON HOW TO DESIGN A PARTICULAR TYPE OF UNIT.",
+                  "measurement": "continuous-painted-border",
+                  "overlaps": [
+                    "preset-2-0",
+                    "preset-2-1",
+                    "preset-3-0",
+                    "preset-3-1"
+                  ],
+                  "parent": null,
+                  "role": "tooltip",
+                  "target": "preset-4-1"
+                },
+                {
+                  "bounds": [
+                    784,
+                    665,
+                    1021,
+                    674
+                  ],
+                  "id": "tooltip-line-1",
+                  "label": "PRESETS: CLICK THESE BUTTONS FOR ADVICE ON",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    800,
+                    679,
+                    1003,
+                    689
+                  ],
+                  "id": "tooltip-line-2",
+                  "label": "HOW TO DESIGN A PARTICULAR TYPE OF UNIT.",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    901,
+                    690,
+                    1013,
+                    711
+                  ],
+                  "id": "hover-highlight",
+                  "label": "BUSTER",
+                  "measurement": "painted-focus-pixels",
+                  "parent": null,
+                  "role": "selection-highlight",
+                  "selected": true,
+                  "target": "preset-4-1"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              957,
+              700
+            ],
+            "target": "preset-4-1"
+          },
+          {
+            "absence": null,
+            "id": "hover-preset-5-0",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    720,
+                    685,
+                    964,
+                    713
+                  ],
+                  "id": "tooltip",
+                  "label": "PRESETS: CLICK THESE BUTTONS FOR ADVICE ON HOW TO DESIGN A PARTICULAR TYPE OF UNIT.",
+                  "measurement": "continuous-painted-border",
+                  "overlaps": [
+                    "preset-3-0",
+                    "preset-3-1",
+                    "preset-4-0",
+                    "preset-4-1",
+                    "roster-9",
+                    "roster-scroll-right"
+                  ],
+                  "parent": null,
+                  "role": "tooltip",
+                  "target": "preset-5-0"
+                },
+                {
+                  "bounds": [
+                    724,
+                    688,
+                    961,
+                    697
+                  ],
+                  "id": "tooltip-line-1",
+                  "label": "PRESETS: CLICK THESE BUTTONS FOR ADVICE ON",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    740,
+                    702,
+                    943,
+                    712
+                  ],
+                  "id": "tooltip-line-2",
+                  "label": "HOW TO DESIGN A PARTICULAR TYPE OF UNIT.",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    786,
+                    713,
+                    898,
+                    734
+                  ],
+                  "id": "hover-highlight",
+                  "label": "NAVAL",
+                  "measurement": "painted-focus-pixels",
+                  "parent": null,
+                  "role": "selection-highlight",
+                  "selected": true,
+                  "target": "preset-5-0"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              842,
+              723
+            ],
+            "target": "preset-5-0"
+          },
+          {
+            "absence": null,
+            "id": "hover-preset-5-1",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    780,
+                    685,
+                    1024,
+                    713
+                  ],
+                  "id": "tooltip",
+                  "label": "PRESETS: CLICK THESE BUTTONS FOR ADVICE ON HOW TO DESIGN A PARTICULAR TYPE OF UNIT.",
+                  "measurement": "continuous-painted-border",
+                  "overlaps": [
+                    "preset-3-0",
+                    "preset-3-1",
+                    "preset-4-0",
+                    "preset-4-1"
+                  ],
+                  "parent": null,
+                  "role": "tooltip",
+                  "target": "preset-5-1"
+                },
+                {
+                  "bounds": [
+                    784,
+                    688,
+                    1021,
+                    697
+                  ],
+                  "id": "tooltip-line-1",
+                  "label": "PRESETS: CLICK THESE BUTTONS FOR ADVICE ON",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    800,
+                    702,
+                    1003,
+                    712
+                  ],
+                  "id": "tooltip-line-2",
+                  "label": "HOW TO DESIGN A PARTICULAR TYPE OF UNIT.",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    901,
+                    713,
+                    1013,
+                    734
+                  ],
+                  "id": "hover-highlight",
+                  "label": "PARADROP",
+                  "measurement": "painted-focus-pixels",
+                  "parent": null,
+                  "role": "selection-highlight",
+                  "selected": true,
+                  "target": "preset-5-1"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              957,
+              723
+            ],
+            "target": "preset-5-1"
+          },
+          {
+            "absence": null,
+            "id": "hover-preset-6-0",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    720,
+                    708,
+                    964,
+                    736
+                  ],
+                  "id": "tooltip",
+                  "label": "PRESETS: CLICK THESE BUTTONS FOR ADVICE ON HOW TO DESIGN A PARTICULAR TYPE OF UNIT.",
+                  "measurement": "continuous-painted-border",
+                  "overlaps": [
+                    "preset-4-0",
+                    "preset-4-1",
+                    "preset-5-0",
+                    "preset-5-1",
+                    "roster-9",
+                    "roster-scroll-right"
+                  ],
+                  "parent": null,
+                  "role": "tooltip",
+                  "target": "preset-6-0"
+                },
+                {
+                  "bounds": [
+                    724,
+                    711,
+                    961,
+                    720
+                  ],
+                  "id": "tooltip-line-1",
+                  "label": "PRESETS: CLICK THESE BUTTONS FOR ADVICE ON",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    740,
+                    725,
+                    943,
+                    735
+                  ],
+                  "id": "tooltip-line-2",
+                  "label": "HOW TO DESIGN A PARTICULAR TYPE OF UNIT.",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    786,
+                    736,
+                    898,
+                    757
+                  ],
+                  "id": "hover-highlight",
+                  "label": "TRANSPORT",
+                  "measurement": "painted-focus-pixels",
+                  "parent": null,
+                  "role": "selection-highlight",
+                  "selected": true,
+                  "target": "preset-6-0"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              842,
+              746
+            ],
+            "target": "preset-6-0"
+          },
+          {
+            "absence": null,
+            "id": "hover-preset-6-1",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    780,
+                    708,
+                    1024,
+                    736
+                  ],
+                  "id": "tooltip",
+                  "label": "PRESETS: CLICK THESE BUTTONS FOR ADVICE ON HOW TO DESIGN A PARTICULAR TYPE OF UNIT.",
+                  "measurement": "continuous-painted-border",
+                  "overlaps": [
+                    "preset-4-0",
+                    "preset-4-1",
+                    "preset-5-0",
+                    "preset-5-1"
+                  ],
+                  "parent": null,
+                  "role": "tooltip",
+                  "target": "preset-6-1"
+                },
+                {
+                  "bounds": [
+                    784,
+                    711,
+                    1021,
+                    720
+                  ],
+                  "id": "tooltip-line-1",
+                  "label": "PRESETS: CLICK THESE BUTTONS FOR ADVICE ON",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    800,
+                    725,
+                    1003,
+                    735
+                  ],
+                  "id": "tooltip-line-2",
+                  "label": "HOW TO DESIGN A PARTICULAR TYPE OF UNIT.",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    901,
+                    736,
+                    1013,
+                    757
+                  ],
+                  "id": "hover-highlight",
+                  "label": "AMPHIBIOUS",
+                  "measurement": "painted-focus-pixels",
+                  "parent": null,
+                  "role": "selection-highlight",
+                  "selected": true,
+                  "target": "preset-6-1"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              957,
+              746
+            ],
+            "target": "preset-6-1"
+          },
+          {
+            "absence": {
+              "samples": 8,
+              "stable_marker": "Design Workshop caption"
+            },
+            "id": "hover-roster-0",
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              62,
+              720
+            ],
+            "target": "roster-0"
+          },
+          {
+            "absence": {
+              "samples": 8,
+              "stable_marker": "Design Workshop caption"
+            },
+            "id": "hover-roster-1",
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              134,
+              720
+            ],
+            "target": "roster-1"
+          },
+          {
+            "absence": {
+              "samples": 8,
+              "stable_marker": "Design Workshop caption"
+            },
+            "id": "hover-roster-2",
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              206,
+              720
+            ],
+            "target": "roster-2"
+          },
+          {
+            "absence": {
+              "samples": 8,
+              "stable_marker": "Design Workshop caption"
+            },
+            "id": "hover-roster-3",
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              278,
+              720
+            ],
+            "target": "roster-3"
+          },
+          {
+            "absence": {
+              "samples": 8,
+              "stable_marker": "Design Workshop caption"
+            },
+            "id": "hover-roster-4",
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              350,
+              720
+            ],
+            "target": "roster-4"
+          },
+          {
+            "absence": {
+              "samples": 8,
+              "stable_marker": "Design Workshop caption"
+            },
+            "id": "hover-roster-5",
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              422,
+              720
+            ],
+            "target": "roster-5"
+          },
+          {
+            "absence": {
+              "samples": 8,
+              "stable_marker": "Design Workshop caption"
+            },
+            "id": "hover-roster-6",
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              494,
+              720
+            ],
+            "target": "roster-6"
+          },
+          {
+            "absence": {
+              "samples": 8,
+              "stable_marker": "Design Workshop caption"
+            },
+            "id": "hover-roster-7",
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              566,
+              720
+            ],
+            "target": "roster-7"
+          },
+          {
+            "absence": {
+              "samples": 8,
+              "stable_marker": "Design Workshop caption"
+            },
+            "id": "hover-roster-8",
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              638,
+              720
+            ],
+            "target": "roster-8"
+          },
+          {
+            "absence": {
+              "samples": 8,
+              "stable_marker": "Design Workshop caption"
+            },
+            "id": "hover-roster-9",
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              710,
+              720
+            ],
+            "target": "roster-9"
+          },
+          {
+            "absence": {
+              "samples": 8,
+              "stable_marker": "Design Workshop caption"
+            },
+            "id": "hover-roster-scroll-left",
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              18,
+              730
+            ],
+            "target": "roster-scroll-left"
+          },
+          {
+            "absence": {
+              "samples": 8,
+              "stable_marker": "Design Workshop caption"
+            },
+            "id": "hover-roster-scroll-right",
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              753,
+              731
+            ],
+            "target": "roster-scroll-right"
+          },
+          {
+            "absence": {
+              "samples": 8,
+              "stable_marker": "Design Workshop caption"
+            },
+            "id": "hover-draft-name",
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              510,
+              215
+            ],
+            "target": "draft-name"
+          },
+          {
+            "absence": null,
+            "id": "hover-cancel-offset",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    673,
+                    501,
+                    781,
+                    515
+                  ],
+                  "id": "tooltip",
+                  "label": "CANCEL UNIT DESIGN",
+                  "measurement": "continuous-painted-border",
+                  "overlaps": [
+                    "retire"
+                  ],
+                  "parent": null,
+                  "role": "tooltip",
+                  "target": "cancel"
+                },
+                {
+                  "bounds": [
+                    677,
+                    504,
+                    778,
+                    514
+                  ],
+                  "id": "tooltip-line-1",
+                  "label": "CANCEL UNIT DESIGN",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    675,
+                    515,
+                    780,
+                    535
+                  ],
+                  "id": "hover-highlight",
+                  "label": "CANCEL",
+                  "measurement": "painted-focus-pixels",
+                  "parent": null,
+                  "role": "selection-highlight",
+                  "selected": true,
+                  "target": "cancel"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              745,
+              528
+            ],
+            "target": "cancel"
+          },
+          {
+            "absence": null,
+            "id": "move-from-cancel-to-done",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    231,
+                    501,
+                    359,
+                    515
+                  ],
+                  "id": "tooltip",
+                  "label": "ACCEPT THIS UNIT DESIGN",
+                  "measurement": "continuous-painted-border",
+                  "overlaps": [
+                    "apply"
+                  ],
+                  "parent": null,
+                  "role": "tooltip",
+                  "target": "done"
+                },
+                {
+                  "bounds": [
+                    234,
+                    504,
+                    356,
+                    514
+                  ],
+                  "id": "tooltip-line-1",
+                  "label": "ACCEPT THIS UNIT DESIGN",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    243,
+                    515,
+                    348,
+                    535
+                  ],
+                  "id": "hover-highlight",
+                  "label": "DONE",
+                  "measurement": "painted-focus-pixels",
+                  "parent": null,
+                  "role": "selection-highlight",
+                  "selected": true,
+                  "target": "done"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              295,
+              525
+            ],
+            "target": "done"
+          },
+          {
+            "absence": {
+              "samples": 8,
+              "stable_marker": "Design Workshop caption"
+            },
+            "id": "leave-done",
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              10,
+              10
+            ],
+            "target": null
+          },
+          {
+            "absence": null,
+            "id": "hover-cancel-audio",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    673,
+                    501,
+                    781,
+                    515
+                  ],
+                  "id": "tooltip",
+                  "label": "CANCEL UNIT DESIGN",
+                  "measurement": "continuous-painted-border",
+                  "overlaps": [
+                    "retire"
+                  ],
+                  "parent": null,
+                  "role": "tooltip",
+                  "target": "cancel"
+                },
+                {
+                  "bounds": [
+                    677,
+                    504,
+                    778,
+                    514
+                  ],
+                  "id": "tooltip-line-1",
+                  "label": "CANCEL UNIT DESIGN",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    675,
+                    515,
+                    780,
+                    535
+                  ],
+                  "id": "hover-highlight",
+                  "label": "CANCEL",
+                  "measurement": "painted-focus-pixels",
+                  "parent": null,
+                  "role": "selection-highlight",
+                  "selected": true,
+                  "target": "cancel"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              727,
+              525
+            ],
+            "target": "cancel"
+          },
+          {
+            "absence": {
+              "samples": 8,
+              "stable_marker": "Design Workshop caption"
+            },
+            "id": "leave-cancel-audio",
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              10,
+              10
+            ],
+            "target": null
+          },
+          {
+            "absence": null,
+            "id": "hover-cancel-before-close",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    673,
+                    501,
+                    781,
+                    515
+                  ],
+                  "id": "tooltip",
+                  "label": "CANCEL UNIT DESIGN",
+                  "measurement": "continuous-painted-border",
+                  "overlaps": [
+                    "retire"
+                  ],
+                  "parent": null,
+                  "role": "tooltip",
+                  "target": "cancel"
+                },
+                {
+                  "bounds": [
+                    677,
+                    504,
+                    778,
+                    514
+                  ],
+                  "id": "tooltip-line-1",
+                  "label": "CANCEL UNIT DESIGN",
+                  "measurement": "glyph-pixels",
+                  "parent": "tooltip",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    675,
+                    515,
+                    780,
+                    535
+                  ],
+                  "id": "hover-highlight",
+                  "label": "CANCEL",
+                  "measurement": "painted-focus-pixels",
+                  "parent": null,
+                  "role": "selection-highlight",
+                  "selected": true,
+                  "target": "cancel"
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              727,
+              525
+            ],
+            "target": "cancel"
+          },
+          {
+            "absence": {
+              "samples": 8,
+              "stable_marker": "Design Workshop caption"
+            },
+            "id": "reopen-neutral",
+            "locations": {
+              "elements": [],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "pointer": [
+              10,
+              10
+            ],
+            "target": null
+          }
+        ],
+        "world": {
+          "bases": [
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 1,
+              "population": 1,
+              "project_id": 1,
+              "raw_minerals": 9,
+              "raw_nutrients": 0,
+              "runtime_id": 0,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 2,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 1,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 3,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 2,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 4,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 3,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 5,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 4,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 6,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 5,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 7,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 6,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 14,
+              "y": 60
+            }
+          ],
+          "map": {
+            "height": 80,
+            "width": 40
+          },
+          "players": [
+            {
+              "alive": true,
+              "faction_filename": "GAIANS",
+              "id": 1,
+              "identity": {
+                "adjective": "Gaian",
+                "formal_name": "Gaia's Stepdaughters",
+                "leader_description": "beautiful",
+                "leader_name": "Deirdre",
+                "leader_title": "Lady",
+                "noun": "Gaians"
+              },
+              "is_human": true,
+              "owned_tech_ids": [
+                6
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "HIVE",
+              "id": 2,
+              "identity": {
+                "adjective": "Hive",
+                "formal_name": "Human Hive",
+                "leader_description": "ruthless",
+                "leader_name": "Yang",
+                "leader_title": "Chairman",
+                "noun": "Hive"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                43
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "UNIV",
+              "id": 3,
+              "identity": {
+                "adjective": "University",
+                "formal_name": "University of Planet",
+                "leader_description": "brilliant",
+                "leader_name": "Zakharov",
+                "leader_title": "Provost",
+                "noun": "University"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                2
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "MORGAN",
+              "id": 4,
+              "identity": {
+                "adjective": "Morganic",
+                "formal_name": "Morgan Industries",
+                "leader_description": "shrewd",
+                "leader_name": "Morgan",
+                "leader_title": "CEO",
+                "noun": "Morganites"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                1
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "SPARTANS",
+              "id": 5,
+              "identity": {
+                "adjective": "Spartan",
+                "formal_name": "Spartan Federation",
+                "leader_description": "vigilant",
+                "leader_name": "Santiago",
+                "leader_title": "Colonel",
+                "noun": "Spartans"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                5
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "BELIEVE",
+              "id": 6,
+              "identity": {
+                "adjective": "Believing",
+                "formal_name": "The Lord's Believers",
+                "leader_description": "pious",
+                "leader_name": "Miriam",
+                "leader_title": "Sister",
+                "noun": "Believers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                4
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "PEACE",
+              "id": 7,
+              "identity": {
+                "adjective": "Peacekeeper",
+                "formal_name": "Peacekeeping Forces",
+                "leader_description": "humane",
+                "leader_name": "Lal",
+                "leader_title": "Brother",
+                "noun": "Peacekeepers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                0
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            }
+          ],
+          "turn": 1,
+          "units": [
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 1,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 0,
+              "work": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 2,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 1,
+              "work": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 3,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 2,
+              "work": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 4,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 3,
+              "work": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 5,
+              "prototype_id": 320,
+              "prototype_name": "Scout Rover",
+              "runtime_id": 4,
+              "work": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 6,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 5,
+              "work": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 7,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 6,
+              "work": 0,
+              "x": 14,
+              "y": 60
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "935f1c64d4749c33e4b9f55e0c5ca3c80998ee16ffed24fff023d2f2016e7354",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "audio_channels": 2,
+    "audio_format": "s16le",
+    "audio_sample_rate": 44100,
+    "contract": "ui.workshop_tooltips.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "map_sha256": "b561f828c7bb1108cb02732d2e9ffcfcc9e920f93e48356dcca7ec85e37c7628",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "b86f33fbc39a1bdde7a4b8210488bfcd5592e4452724a0e978fd3f7b1f16aaab",
+  "version": 1
+}
