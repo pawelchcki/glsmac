@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "name": "Original Fuel Nanocells and off-base Needlejet fuel",
+  "cases": [
+    {
+      "id": "workshop-fuel-nanocells-stock-needlejet",
+      "algorithm": "reference.workshop_fuel_nanocells.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "map": "40x80 flat arid",
+          "reference_rng_seed": 1,
+          "gaian_added_technologies": [
+            "DocAir",
+            "MatComp"
+          ],
+          "route": [
+            [
+              19,
+              67
+            ],
+            [
+              21,
+              67
+            ]
+          ]
+        },
+        "workshop_controls": [
+          "u",
+          [
+            350,
+            731
+          ],
+          [
+            727,
+            309
+          ],
+          "Down",
+          "Down",
+          "Return",
+          [
+            295,
+            500
+          ]
+        ],
+        "aircraft_prototype": 65,
+        "move_key": "KP_Right"
+      }
+    },
+    {
+      "id": "workshop-fuel-nanocells-nanocell-needlejet",
+      "algorithm": "reference.workshop_fuel_nanocells.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "map": "40x80 flat arid",
+          "reference_rng_seed": 1,
+          "gaian_added_technologies": [
+            "DocAir",
+            "MatComp"
+          ],
+          "route": [
+            [
+              19,
+              67
+            ],
+            [
+              21,
+              67
+            ]
+          ]
+        },
+        "workshop_controls": [
+          "u",
+          [
+            350,
+            731
+          ],
+          [
+            727,
+            309
+          ],
+          "Down",
+          "Down",
+          "Return",
+          [
+            295,
+            500
+          ]
+        ],
+        "aircraft_prototype": 66,
+        "move_key": "KP_Right"
+      }
+    }
+  ]
+}

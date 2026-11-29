@@ -3087,6 +3087,17 @@ then Energy Banks preserves both report states, and Close returns to MY2169.
 [Classic 800×600 Headquarters contract](ui/classic-reports-viewport.md) ·
 [Original observations](ui/observations/smac-gog-classic-reports-viewport.json)
 
+The original Fuel Nanocells pair adds 44 measured layouts and 1,375
+rectangles. The original Workshop offers the ability with both aircraft
+technologies available, and the authored Needlejet quote rises from 16
+to 24 minerals. At home the matched aircraft display 20/20 and 24/24 fuel.
+One east move displays 19/20 and 23/24. The first accepted off-base turn
+action displays 10/20 and 12/24 in MY2101. Both aircraft are absent by
+settled MY2102 after the next original confirmations. The record covers
+the visible warnings, original UI and all player slots at each boundary.
+[Original Fuel Nanocells contract](state_trace/design-workshop-fuel-nanocells.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-fuel-nanocells.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
