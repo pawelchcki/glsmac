@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-original-cargo-slot-reuse-natural-stock",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "original-replacement-transport-after-fall",
+          "profile": "cargo-slot-reuse-v1",
+          "prefix_case": "gaian-original-scout-post-sea-fall-west-fall",
+          "city": [
+            19,
+            67
+          ],
+          "project_id": 68,
+          "initial_turn": 3,
+          "next_turn": 4,
+          "natural_minerals": 1,
+          "declared_minerals": 1
+        },
+        "actions": [
+          {
+            "id": "after-west",
+            "kind": "replay-original-fall-and-scout-move"
+          },
+          {
+            "id": "prepared",
+            "kind": "read-back-mineral-fixture"
+          },
+          {
+            "id": "new-round",
+            "kind": "end-turn"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "after-west",
+            "after_action": "after-west"
+          },
+          {
+            "id": "prepared",
+            "after_action": "prepared"
+          },
+          {
+            "id": "new-round",
+            "after_action": "new-round"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gaian-original-cargo-slot-reuse-replacement",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "original-replacement-transport-after-fall",
+          "profile": "cargo-slot-reuse-v1",
+          "prefix_case": "gaian-original-scout-post-sea-fall-west-fall",
+          "city": [
+            19,
+            67
+          ],
+          "project_id": 68,
+          "initial_turn": 3,
+          "next_turn": 4,
+          "natural_minerals": 1,
+          "declared_minerals": 31
+        },
+        "actions": [
+          {
+            "id": "after-west",
+            "kind": "replay-original-fall-and-scout-move"
+          },
+          {
+            "id": "prepared",
+            "kind": "read-back-mineral-fixture"
+          },
+          {
+            "id": "new-round",
+            "kind": "end-turn"
+          },
+          {
+            "id": "inspect-empty",
+            "kind": "inspect-replacement-stack-card"
+          },
+          {
+            "id": "action-main",
+            "kind": "select-scout-and-open-map-menu"
+          },
+          {
+            "id": "action-menu",
+            "kind": "open-original-action-submenu"
+          },
+          {
+            "id": "board-scout",
+            "kind": "click-sentry-board-control"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "after-west",
+            "after_action": "after-west"
+          },
+          {
+            "id": "prepared",
+            "after_action": "prepared"
+          },
+          {
+            "id": "new-round",
+            "after_action": "new-round"
+          },
+          {
+            "id": "inspect-empty",
+            "after_action": "inspect-empty"
+          },
+          {
+            "id": "action-main",
+            "after_action": "action-main"
+          },
+          {
+            "id": "action-menu",
+            "after_action": "action-menu"
+          },
+          {
+            "id": "board-scout",
+            "after_action": "board-scout"
+          }
+        ]
+      }
+    }
+  ]
+}

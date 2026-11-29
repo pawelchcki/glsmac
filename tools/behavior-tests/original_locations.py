@@ -56,6 +56,7 @@ def rectangle_field(key):
             (key in GEOMETRY_FIELDS or key == 'bounds' or key.endswith((
                 '_bounds', '_frame', '-frame', '_rect', '_rectangle', '_outline',
                 '_paint', '_arrow', '-arrow', '_glyphs', '-glyphs', '_button', '-control', '_pane',
+                '_panel', '_sprite', '_icon', '_plate',
             ))))
 
 

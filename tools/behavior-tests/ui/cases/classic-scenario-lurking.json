@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "name": "Classic original Scenario Editor Scout Lurker and expiry readback across one turn",
+  "cases": [
+    {
+      "id": "classic-scout-lurker-flag-and-year-readback",
+      "algorithm": "ui.classic_scenario_lurking.v1",
+      "input": {
+        "executable": "terran.exe",
+        "editor_prefix": "classic-edit-scout-individual-morale",
+        "steps": [
+          {"id": "scenario-disabled", "view": "scenario", "actions": [[25, 538], [25, 466]]},
+          {"id": "editor-warning", "view": "warning", "actions": [[233, 11]], "choice": 0},
+          {"id": "enable-focused", "view": "warning", "actions": [[229, 373]], "choice": 1},
+          {"id": "scenario-enabled", "view": "scenario", "actions": [[510, 402], [25, 466]], "active": true},
+          {"id": "unit-original", "view": "edit", "actions": [[285, 91]], "title": "EDITING UNIT (GAIA'S LANDING)"},
+          {"id": "flag-cancel-draft", "view": "edit", "actions": [[164, 391]], "title": "EDITING UNIT (GAIA'S LANDING)", "marked": true},
+          {"id": "flag-cancel", "view": "opened-map", "actions": [[812, 471]]},
+          {"id": "flag-cancel-reread", "view": "edit", "actions": [[25, 466], [285, 91]], "title": "EDITING UNIT (GAIA'S LANDING)"},
+          {"id": "flag-confirm-draft", "view": "edit", "actions": [[164, 391]], "title": "EDITING UNIT (GAIA'S LANDING)", "marked": true},
+          {"id": "flag-confirm", "view": "opened-map", "actions": [[691, 471]]},
+          {"id": "flag-confirm-reread", "view": "edit", "actions": [[25, 466], [285, 91]], "title": "EDITING UNIT (GAIA'S LANDING)", "marked": true},
+          {"id": "data-original", "view": "data", "actions": [[329, 471]], "expiry": "0"},
+          {"id": "expiry-draft", "view": "data", "actions": [[434, 350], "BackSpace", "2", "1", "0", "2"], "expiry": "2102", "draft": true},
+          {"id": "expiry-confirmed", "view": "opened-map", "actions": [[359, 390]]},
+          {"id": "flag-before-turn", "view": "edit", "actions": [[25, 466], [285, 91]], "title": "EDITING UNIT (0)", "marked": true},
+          {"id": "expiry-before-turn", "view": "data", "actions": [[329, 471]], "expiry": "54"},
+          {"id": "data-closed-for-turn", "view": "opened-map", "actions": [[662, 391]]},
+          {"id": "editor-disabled-for-turn", "view": "editor-disabled", "actions": [[25, 466], [233, 11]]},
+          {"id": "scout-before-turn", "view": "closed-map", "actions": [[25, 538]]},
+          {"id": "normal-turn-warning", "view": "turn-warning", "actions": [[893, 583]], "affirmative": false},
+          {"id": "normal-turn-accept-focused", "view": "turn-warning", "actions": [[470, 372]], "affirmative": true},
+          {"id": "scout-after-normal-turn", "view": "closed-map", "actions": [[510, 402]], "year": 2102},
+          {"id": "editor-reenabled", "view": "scenario", "actions": [[25, 538], [25, 466], [233, 11], [25, 466]], "year": 2102},
+          {"id": "flag-after-turn", "view": "edit", "actions": [[285, 91]], "marked": true, "year": 2102},
+          {"id": "expiry-after-turn", "view": "data", "actions": [[329, 471]], "expiry": "53", "year": 2102},
+          {"id": "expiry-restore-draft", "view": "data", "actions": [[444, 350], "BackSpace", "BackSpace", "0"], "expiry": "0", "draft": true, "year": 2102},
+          {"id": "expiry-restore-confirm", "view": "opened-map", "actions": [[359, 390]], "year": 2102},
+          {"id": "flag-before-restore", "view": "edit", "actions": [[25, 466], [285, 91]], "marked": true, "year": 2102},
+          {"id": "flag-restore-draft", "view": "edit", "actions": [[164, 391]], "year": 2102},
+          {"id": "flag-restore-confirm", "view": "opened-map", "actions": [[691, 471]], "year": 2102},
+          {"id": "flag-restored-reread", "view": "edit", "actions": [[25, 466], [285, 91]], "year": 2102},
+          {"id": "expiry-restored-reread", "view": "data", "actions": [[329, 471]], "expiry": "0", "year": 2102},
+          {"id": "scout-after-restoration", "view": "closed-map", "actions": [[662, 391], [25, 538]], "year": 2102}
+        ]
+      }
+    },
+    {
+      "id": "classic-scout-lurker-expiry-at-zero",
+      "algorithm": "ui.classic_scenario_lurking.v1",
+      "input": {
+        "executable": "terran.exe",
+        "editor_prefix": "classic-edit-scout-individual-morale",
+        "steps": [
+          {"id": "scenario-disabled", "view": "scenario", "actions": [[25, 538], [25, 466]]},
+          {"id": "editor-warning", "view": "warning", "actions": [[233, 11]], "choice": 0},
+          {"id": "enable-focused", "view": "warning", "actions": [[229, 373]], "choice": 1},
+          {"id": "scenario-enabled", "view": "scenario", "actions": [[510, 402], [25, 466]], "active": true},
+          {"id": "unit-original", "view": "edit", "actions": [[285, 91]], "title": "EDITING UNIT (GAIA'S LANDING)"},
+          {"id": "flag-cancel-draft", "view": "edit", "actions": [[164, 391]], "title": "EDITING UNIT (GAIA'S LANDING)", "marked": true},
+          {"id": "flag-cancel", "view": "opened-map", "actions": [[812, 471]]},
+          {"id": "flag-cancel-reread", "view": "edit", "actions": [[25, 466], [285, 91]], "title": "EDITING UNIT (GAIA'S LANDING)"},
+          {"id": "flag-confirm-draft", "view": "edit", "actions": [[164, 391]], "title": "EDITING UNIT (GAIA'S LANDING)", "marked": true},
+          {"id": "flag-confirm", "view": "opened-map", "actions": [[691, 471]]},
+          {"id": "flag-confirm-reread", "view": "edit", "actions": [[25, 466], [285, 91]], "title": "EDITING UNIT (GAIA'S LANDING)", "marked": true},
+          {"id": "data-original", "view": "data", "actions": [[329, 471]], "expiry": "0"},
+          {"id": "expiry-draft", "view": "data", "actions": [[434, 350], "BackSpace", "1"], "expiry": "1", "draft": true},
+          {"id": "expiry-confirmed", "view": "opened-map", "actions": [[359, 390]]},
+          {"id": "flag-before-turn", "view": "edit", "actions": [[25, 466], [285, 91]], "title": "EDITING UNIT (0)", "marked": true},
+          {"id": "expiry-before-turn", "view": "data", "actions": [[329, 471]], "expiry": "1"},
+          {"id": "data-closed-for-turn", "view": "opened-map", "actions": [[662, 391]]},
+          {"id": "editor-disabled-for-turn", "view": "editor-disabled", "actions": [[25, 466], [233, 11]]},
+          {"id": "scout-before-turn", "view": "closed-map", "actions": [[25, 538]]},
+          {"id": "normal-turn-warning", "view": "turn-warning", "actions": [[893, 583]], "affirmative": false},
+          {"id": "normal-turn-accept-focused", "view": "turn-warning", "actions": [[470, 372]], "affirmative": true},
+          {"id": "scout-after-normal-turn", "view": "closed-map", "actions": [[510, 402]], "year": 2102},
+          {"id": "editor-reenabled", "view": "scenario", "actions": [[25, 538], [25, 466], [233, 11], [25, 466]], "year": 2102},
+          {"id": "flag-expired-after-turn", "view": "edit", "actions": [[285, 91]], "year": 2102},
+          {"id": "expiry-after-turn", "view": "data", "actions": [[329, 471]], "expiry": "0", "year": 2102},
+          {"id": "scout-after-expiry", "view": "closed-map", "actions": [[662, 391], [25, 538]], "year": 2102}
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,966 @@
+{
+  "captured_at": "2026-11-28T22:52:51.590147+00:00",
+  "observations": [
+    {
+      "case_sha256": "7fe708684d79a3453e5493562eec71e3cec1972e66c7643be8b5255d4e0cef07",
+      "id": "classic-stock-colony-pod-guide-close-and-disable",
+      "output": {
+        "prefix": "classic-stock-explore-first-colony-pod-production",
+        "prefix_checkpoints": 15,
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "id": "ready-rover",
+            "locations": {
+              "base": {
+                "project": {
+                  "bounds": [
+                    479,
+                    345,
+                    575,
+                    356
+                  ],
+                  "label": "(GOV: COLONY POD)"
+                },
+                "sprite": [
+                  509,
+                  297,
+                  548,
+                  312
+                ],
+                "title": {
+                  "bounds": [
+                    481,
+                    331,
+                    577,
+                    342
+                  ],
+                  "label": "SPARTA COMMAND"
+                }
+              },
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    852,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      833,
+                      743,
+                      852,
+                      752
+                    ],
+                    "label": "122"
+                  },
+                  "label": "ENERGY: 122"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    890,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2114"
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "tile": {
+                "bounds": [
+                  189,
+                  681,
+                  232,
+                  692
+                ],
+                "label": "(24,24)"
+              },
+              "turn_complete": [
+                783,
+                572,
+                1016,
+                595
+              ],
+              "unit": {
+                "home": {
+                  "bounds": [
+                    15,
+                    679,
+                    111,
+                    695
+                  ],
+                  "label": "SPARTA COMMAND"
+                },
+                "moves": {
+                  "bounds": [
+                    15,
+                    694,
+                    61,
+                    707
+                  ],
+                  "label": "MOVES: 2"
+                },
+                "orders": {
+                  "bounds": [
+                    15,
+                    712,
+                    70,
+                    721
+                  ],
+                  "label": "NO ORDERS"
+                }
+              },
+              "view": "gameplay"
+            }
+          },
+          {
+            "id": "first-guide",
+            "locations": {
+              "buttons": {
+                "close": {
+                  "bounds": [
+                    327,
+                    725,
+                    624,
+                    745
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      457,
+                      729,
+                      495,
+                      741
+                    ],
+                    "label": "CLOSE"
+                  }
+                },
+                "disable": {
+                  "bounds": [
+                    24,
+                    725,
+                    321,
+                    745
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      105,
+                      729,
+                      251,
+                      746
+                    ],
+                    "label": "DON'T SHOW AGAIN"
+                  }
+                }
+              },
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    852,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      833,
+                      743,
+                      852,
+                      752
+                    ],
+                    "label": "122"
+                  },
+                  "label": "ENERGY: 122"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    890,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2114"
+                }
+              },
+              "connector": {
+                "bounds": [
+                  324,
+                  311,
+                  529,
+                  630
+                ],
+                "painted_pixels": 1044,
+                "panel_end_bounds": [
+                  324,
+                  629,
+                  327,
+                  630
+                ],
+                "unit_end_bounds": [
+                  527,
+                  311,
+                  529,
+                  312
+                ]
+              },
+              "frame": [
+                18,
+                650,
+                632,
+                719
+              ],
+              "highlight": {
+                "bounds": [
+                  284,
+                  656,
+                  363,
+                  671
+                ],
+                "label": "COLONY POD"
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "text_bounds": [
+                [
+                  25,
+                  656,
+                  619,
+                  671
+                ],
+                [
+                  25,
+                  676,
+                  576,
+                  691
+                ],
+                [
+                  25,
+                  696,
+                  523,
+                  711
+                ]
+              ],
+              "view": "colony-pod-guide"
+            }
+          },
+          {
+            "id": "closed-guide",
+            "locations": {
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    852,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      833,
+                      743,
+                      852,
+                      752
+                    ],
+                    "label": "122"
+                  },
+                  "label": "ENERGY: 122"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    890,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2114"
+                }
+              },
+              "home": {
+                "bounds": [
+                  15,
+                  670,
+                  111,
+                  680
+                ],
+                "label": "SPARTA COMMAND"
+              },
+              "moves": {
+                "bounds": [
+                  15,
+                  684,
+                  61,
+                  693
+                ],
+                "label": "MOVES: 1"
+              },
+              "name": {
+                "bounds": [
+                  39,
+                  642,
+                  101,
+                  653
+                ],
+                "label": "COLONY POD"
+              },
+              "orders": {
+                "bounds": [
+                  15,
+                  698,
+                  70,
+                  707
+                ],
+                "label": "NO ORDERS"
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "stack_panel": [
+                139,
+                703,
+                764,
+                759
+              ],
+              "strength": {
+                "bounds": [
+                  54,
+                  656,
+                  89,
+                  665
+                ],
+                "label": "(0-1-1)"
+              },
+              "tile": {
+                "bounds": [
+                  189,
+                  681,
+                  232,
+                  692
+                ],
+                "label": "(22,26)"
+              },
+              "tile_panel": [
+                140,
+                571,
+                241,
+                700
+              ],
+              "unit_panel": [
+                8,
+                571,
+                136,
+                759
+              ],
+              "view": "colony-pod-on-map"
+            }
+          },
+          {
+            "id": "rover-after-close",
+            "locations": {
+              "base": {
+                "project": {
+                  "bounds": [
+                    479,
+                    345,
+                    575,
+                    356
+                  ],
+                  "label": "(GOV: COLONY POD)"
+                },
+                "sprite": [
+                  509,
+                  297,
+                  548,
+                  312
+                ],
+                "title": {
+                  "bounds": [
+                    481,
+                    331,
+                    577,
+                    342
+                  ],
+                  "label": "SPARTA COMMAND"
+                }
+              },
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    852,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      833,
+                      743,
+                      852,
+                      752
+                    ],
+                    "label": "122"
+                  },
+                  "label": "ENERGY: 122"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    890,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2114"
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "tile": {
+                "bounds": [
+                  189,
+                  681,
+                  232,
+                  692
+                ],
+                "label": "(24,24)"
+              },
+              "turn_complete": [
+                783,
+                572,
+                1016,
+                595
+              ],
+              "unit": {
+                "home": {
+                  "bounds": [
+                    15,
+                    679,
+                    111,
+                    695
+                  ],
+                  "label": "SPARTA COMMAND"
+                },
+                "moves": {
+                  "bounds": [
+                    15,
+                    694,
+                    61,
+                    707
+                  ],
+                  "label": "MOVES: 2"
+                },
+                "orders": {
+                  "bounds": [
+                    15,
+                    712,
+                    70,
+                    721
+                  ],
+                  "label": "NO ORDERS"
+                }
+              },
+              "view": "gameplay"
+            }
+          },
+          {
+            "id": "guide-reopened",
+            "locations": {
+              "buttons": {
+                "close": {
+                  "bounds": [
+                    327,
+                    725,
+                    624,
+                    745
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      457,
+                      729,
+                      495,
+                      741
+                    ],
+                    "label": "CLOSE"
+                  }
+                },
+                "disable": {
+                  "bounds": [
+                    24,
+                    725,
+                    321,
+                    745
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      105,
+                      729,
+                      251,
+                      746
+                    ],
+                    "label": "DON'T SHOW AGAIN"
+                  }
+                }
+              },
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    852,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      833,
+                      743,
+                      852,
+                      752
+                    ],
+                    "label": "122"
+                  },
+                  "label": "ENERGY: 122"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    890,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2114"
+                }
+              },
+              "connector": {
+                "bounds": [
+                  324,
+                  311,
+                  529,
+                  630
+                ],
+                "painted_pixels": 1044,
+                "panel_end_bounds": [
+                  324,
+                  629,
+                  327,
+                  630
+                ],
+                "unit_end_bounds": [
+                  527,
+                  311,
+                  529,
+                  312
+                ]
+              },
+              "frame": [
+                18,
+                650,
+                632,
+                719
+              ],
+              "highlight": {
+                "bounds": [
+                  284,
+                  656,
+                  363,
+                  671
+                ],
+                "label": "COLONY POD"
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "text_bounds": [
+                [
+                  25,
+                  656,
+                  619,
+                  671
+                ],
+                [
+                  25,
+                  676,
+                  576,
+                  691
+                ],
+                [
+                  25,
+                  696,
+                  523,
+                  711
+                ]
+              ],
+              "view": "colony-pod-guide"
+            }
+          },
+          {
+            "id": "disabled-guide",
+            "locations": {
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    852,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      833,
+                      743,
+                      852,
+                      752
+                    ],
+                    "label": "122"
+                  },
+                  "label": "ENERGY: 122"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    890,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2114"
+                }
+              },
+              "home": {
+                "bounds": [
+                  15,
+                  670,
+                  111,
+                  680
+                ],
+                "label": "SPARTA COMMAND"
+              },
+              "moves": {
+                "bounds": [
+                  15,
+                  684,
+                  61,
+                  693
+                ],
+                "label": "MOVES: 1"
+              },
+              "name": {
+                "bounds": [
+                  39,
+                  642,
+                  101,
+                  653
+                ],
+                "label": "COLONY POD"
+              },
+              "orders": {
+                "bounds": [
+                  15,
+                  698,
+                  70,
+                  707
+                ],
+                "label": "NO ORDERS"
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "stack_panel": [
+                139,
+                703,
+                764,
+                759
+              ],
+              "strength": {
+                "bounds": [
+                  54,
+                  656,
+                  89,
+                  665
+                ],
+                "label": "(0-1-1)"
+              },
+              "tile": {
+                "bounds": [
+                  189,
+                  681,
+                  232,
+                  692
+                ],
+                "label": "(22,26)"
+              },
+              "tile_panel": [
+                140,
+                571,
+                241,
+                700
+              ],
+              "unit_panel": [
+                8,
+                571,
+                136,
+                759
+              ],
+              "view": "colony-pod-on-map"
+            }
+          },
+          {
+            "id": "rover-after-disable",
+            "locations": {
+              "base": {
+                "project": {
+                  "bounds": [
+                    479,
+                    345,
+                    575,
+                    356
+                  ],
+                  "label": "(GOV: COLONY POD)"
+                },
+                "sprite": [
+                  509,
+                  297,
+                  548,
+                  312
+                ],
+                "title": {
+                  "bounds": [
+                    481,
+                    331,
+                    577,
+                    342
+                  ],
+                  "label": "SPARTA COMMAND"
+                }
+              },
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    852,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      833,
+                      743,
+                      852,
+                      752
+                    ],
+                    "label": "122"
+                  },
+                  "label": "ENERGY: 122"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    890,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2114"
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "tile": {
+                "bounds": [
+                  189,
+                  681,
+                  232,
+                  692
+                ],
+                "label": "(24,24)"
+              },
+              "turn_complete": [
+                783,
+                572,
+                1016,
+                595
+              ],
+              "unit": {
+                "home": {
+                  "bounds": [
+                    15,
+                    679,
+                    111,
+                    695
+                  ],
+                  "label": "SPARTA COMMAND"
+                },
+                "moves": {
+                  "bounds": [
+                    15,
+                    694,
+                    61,
+                    707
+                  ],
+                  "label": "MOVES: 2"
+                },
+                "orders": {
+                  "bounds": [
+                    15,
+                    712,
+                    70,
+                    721
+                  ],
+                  "label": "NO ORDERS"
+                }
+              },
+              "view": "gameplay"
+            }
+          },
+          {
+            "id": "pod-reselected-guide-suppressed",
+            "locations": {
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    852,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      833,
+                      743,
+                      852,
+                      752
+                    ],
+                    "label": "122"
+                  },
+                  "label": "ENERGY: 122"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    890,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2114"
+                }
+              },
+              "home": {
+                "bounds": [
+                  15,
+                  670,
+                  111,
+                  680
+                ],
+                "label": "SPARTA COMMAND"
+              },
+              "moves": {
+                "bounds": [
+                  15,
+                  684,
+                  61,
+                  693
+                ],
+                "label": "MOVES: 1"
+              },
+              "name": {
+                "bounds": [
+                  39,
+                  642,
+                  101,
+                  653
+                ],
+                "label": "COLONY POD"
+              },
+              "orders": {
+                "bounds": [
+                  15,
+                  698,
+                  70,
+                  707
+                ],
+                "label": "NO ORDERS"
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "stack_panel": [
+                139,
+                703,
+                764,
+                759
+              ],
+              "strength": {
+                "bounds": [
+                  54,
+                  656,
+                  89,
+                  665
+                ],
+                "label": "(0-1-1)"
+              },
+              "tile": {
+                "bounds": [
+                  189,
+                  681,
+                  232,
+                  692
+                ],
+                "label": "(22,26)"
+              },
+              "tile_panel": [
+                140,
+                571,
+                241,
+                700
+              ],
+              "unit_panel": [
+                8,
+                571,
+                136,
+                759
+              ],
+              "view": "colony-pod-on-map"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "eb1d8f1d858b2e8c3f606a72281438bca6869f4699860a84d80bff283563a344",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "classic-stock-pod-guide-v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "0a61eb3642df750c0d5e516c3e3efeb4ad5ae7e1ce3163617759449327952a01",
+    "kind": "original-executable",
+    "name": "smac-classic-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "e75a0c4dc7697804caf0f348d55cc2372ce44bc98f45638215459d46f2a3bc09",
+  "version": 1
+}

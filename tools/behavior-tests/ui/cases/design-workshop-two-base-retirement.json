@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "name": "Original Workshop Retire with two built units and two city production queues",
+  "cases": [
+    {
+      "id": "workshop-retire-one-design-in-two-cities",
+      "algorithm": "ui.workshop_two_base_retirement.v1",
+      "input": {
+        "start_checkpoint": "select-built-source",
+        "steps": [
+          {
+            "id": "request-retire",
+            "screen": "dialog",
+            "controls": [
+              [
+                728,
+                501
+              ]
+            ],
+            "selected": "decline"
+          },
+          {
+            "id": "decline-retire",
+            "screen": "workshop",
+            "controls": [
+              "Return"
+            ],
+            "usage": true
+          },
+          {
+            "id": "reopen-retire",
+            "screen": "dialog",
+            "controls": [
+              [
+                728,
+                501
+              ]
+            ],
+            "selected": "decline"
+          },
+          {
+            "id": "select-confirmation",
+            "screen": "dialog",
+            "controls": [
+              "Down"
+            ],
+            "selected": "confirm"
+          },
+          {
+            "id": "confirm-retire",
+            "screen": "workshop",
+            "controls": [
+              "Return"
+            ],
+            "vacated": true
+          },
+          {
+            "id": "immediate-map",
+            "screen": "map",
+            "controls": [
+              [
+                295,
+                524
+              ]
+            ]
+          },
+          {
+            "id": "open-garden",
+            "screen": "city",
+            "controls": [
+              [
+                528,
+                205
+              ]
+            ],
+            "city": 7
+          },
+          {
+            "id": "inspect-garden-queue",
+            "screen": "queue",
+            "controls": [
+              [
+                188,
+                584
+              ]
+            ],
+            "city": 7
+          },
+          {
+            "id": "navigate-to-landing",
+            "screen": "city",
+            "controls": [
+              [
+                768,
+                516
+              ],
+              [
+                279,
+                601
+              ]
+            ],
+            "city": 0
+          },
+          {
+            "id": "inspect-landing-queue",
+            "screen": "queue",
+            "controls": [
+              [
+                188,
+                584
+              ]
+            ],
+            "city": 0
+          },
+          {
+            "id": "return-to-map",
+            "screen": "map",
+            "controls": [
+              [
+                768,
+                516
+              ],
+              "Escape"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
