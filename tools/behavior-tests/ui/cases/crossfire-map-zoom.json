@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire compact Map zoom and empty viewport tile picking",
+  "cases": [
+    {
+      "id": "crossfire-map-zoom-800",
+      "algorithm": "ui.crossfire_map_zoom.v1",
+      "input": {
+        "viewport": [800, 600],
+        "video_mode": 800,
+        "seed": 1,
+        "steps": [
+          {"id": "map", "view": "map", "zoom": 0, "target": [19, 67], "mode": 1},
+          {"id": "menu", "view": "menu", "control": "menu", "zoom": 0, "target": [19, 67], "mode": 1},
+          {"id": "map-menu", "view": "map-menu", "control": "map", "zoom": 0, "target": [19, 67], "mode": 1},
+          {"id": "zoom-in", "view": "menu", "control": "zoom-in", "zoom": 2, "target": [19, 67], "mode": 1},
+          {"id": "map-menu-at-zoom", "view": "map-menu", "control": "map", "zoom": 2, "target": [19, 67], "mode": 1},
+          {"id": "zoom-zero", "view": "menu", "control": "zoom-out", "zoom": 0, "target": [19, 67], "mode": 1},
+          {"id": "menu-closed", "view": "map", "control": "menu", "zoom": 0, "target": [19, 67], "mode": 1},
+          {"id": "zoom-out", "view": "map", "key": "x", "zoom": -2, "target": [19, 67], "mode": 1},
+          {"id": "zoom-restored", "view": "map", "key": "z", "zoom": 0, "target": [19, 67], "mode": 1},
+          {"id": "east-picked", "view": "map", "pointer": [528, 216], "zoom": 0, "target": [21, 67], "mode": 1},
+          {"id": "previous-cursor", "view": "map", "key": "BackSpace", "zoom": 0, "target": [21, 67], "mode": 0},
+          {"id": "centered", "view": "map", "key": "c", "zoom": 0, "target": [19, 67], "mode": 0}
+        ]
+      }
+    }
+  ]
+}

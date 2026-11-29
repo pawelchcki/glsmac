@@ -3415,6 +3415,18 @@ HUD while the Crawler remains offscreen.
 [Original Hive Crawler mineral convoy](state_trace/ai-crawler-minerals-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-crawler-minerals.json)
 
+The original compact Map zoom and viewport pick adds twelve
+checkpoints and 325 painted rectangles. The Map submenu records all
+six zoom rows and their shortcut glyphs. The relative Zoom In and
+Out clicks close the submenu and keep its parent open. Clicks and
+shortcuts sample native zoom 2, 0 and -2, with corresponding tile
+pitches and the moving Scout highlight and city caption. Clicking the
+empty east tile centers (21,67) while the world stays fixed.
+Backspace changes to View mode and C restores (19,67), with lit
+view-cursor bounds at both positions.
+[Alien Crossfire compact Map zoom and pick](ui/crossfire-map-zoom.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-map-zoom.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
