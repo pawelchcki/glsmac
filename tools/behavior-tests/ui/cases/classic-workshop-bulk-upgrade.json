@@ -1,0 +1,306 @@
+{
+  "version": 1,
+  "name": "Classic Workshop bulk replacement of two Scout Patrols",
+  "cases": [
+    {
+      "id": "classic-workshop-bulk-two-scout-patrols-to-laser",
+      "algorithm": "ui.classic_workshop_bulk_upgrade.v1",
+      "input": {
+        "executable": "terran.exe",
+        "viewport": [
+          1024,
+          768
+        ],
+        "energy_bonus": 200,
+        "production_prefix": "classic-laser-squad-first-prototype-from-gaia-landing",
+        "steps": [
+          {
+            "id": "select-basic-scout",
+            "input": [
+              277,
+              731
+            ],
+            "target": "roster-3",
+            "screen": "scout",
+            "usage": [
+              1,
+              0
+            ]
+          },
+          {
+            "id": "upgrade-scout",
+            "input": [
+              615,
+              524
+            ],
+            "target": "upgrade",
+            "screen": "upgrade",
+            "count": 1,
+            "focus": 0
+          },
+          {
+            "id": "cancel-single",
+            "input": "Enter",
+            "screen": "scout",
+            "usage": [
+              1,
+              0
+            ]
+          },
+          {
+            "id": "close-workshop",
+            "input": [
+              289,
+              523
+            ],
+            "target": "done",
+            "screen": "first-laser"
+          },
+          {
+            "id": "reopen-city",
+            "input": "Enter",
+            "screen": "city",
+            "project": "LASER SQUAD",
+            "estimate": 10
+          },
+          {
+            "id": "change-scout",
+            "input": [
+              180,
+              722
+            ],
+            "target": "change-production",
+            "screen": "picker"
+          },
+          {
+            "id": "focus-scout",
+            "input": [
+              377,
+              118
+            ],
+            "target": "scout-recipe",
+            "screen": "scout-picker"
+          },
+          {
+            "id": "confirm-scout",
+            "input": [
+              561,
+              515
+            ],
+            "target": "ok",
+            "screen": "city",
+            "project": "SCOUT PATROL",
+            "estimate": 5
+          },
+          {
+            "id": "hurry-scout",
+            "input": [
+              185,
+              746
+            ],
+            "target": "hurry-production",
+            "screen": "hurry",
+            "focus": 0
+          },
+          {
+            "id": "choose-hurry",
+            "input": [
+              512,
+              409
+            ],
+            "target": "confirm",
+            "screen": "hurry",
+            "focus": 1
+          },
+          {
+            "id": "pay-hurry",
+            "input": [
+              510,
+              460
+            ],
+            "target": "ok",
+            "screen": "city",
+            "project": "SCOUT PATROL",
+            "estimate": 0,
+            "spend": 44
+          },
+          {
+            "id": "leave-city",
+            "input": [
+              649,
+              523
+            ],
+            "target": "ok",
+            "screen": "map-hurried"
+          },
+          {
+            "id": "turn-warning",
+            "input": [
+              903,
+              586
+            ],
+            "target": "turn-complete",
+            "screen": "turn"
+          },
+          {
+            "id": "turn-yes",
+            "input": [
+              506,
+              372
+            ],
+            "target": "yes",
+            "screen": "turn",
+            "affirmative": true
+          },
+          {
+            "id": "advance-my2104",
+            "input": [
+              506,
+              402
+            ],
+            "target": "ok",
+            "screen": "scout-born"
+          },
+          {
+            "id": "workshop-two",
+            "input": "u",
+            "screen": "reopened"
+          },
+          {
+            "id": "select-two-scouts",
+            "input": [
+              277,
+              732
+            ],
+            "target": "roster-3",
+            "screen": "scout",
+            "usage": [
+              2,
+              1
+            ]
+          },
+          {
+            "id": "quote-two",
+            "input": [
+              615,
+              524
+            ],
+            "target": "upgrade",
+            "screen": "upgrade",
+            "count": 2,
+            "focus": 0
+          },
+          {
+            "id": "cancel-two",
+            "input": "Enter",
+            "screen": "scout",
+            "usage": [
+              2,
+              1
+            ]
+          },
+          {
+            "id": "requote-two",
+            "input": [
+              615,
+              524
+            ],
+            "target": "upgrade",
+            "screen": "upgrade",
+            "count": 2,
+            "focus": 0
+          },
+          {
+            "id": "choose-upgrade",
+            "input": [
+              510,
+              459
+            ],
+            "target": "confirm",
+            "screen": "upgrade",
+            "count": 2,
+            "focus": 1
+          },
+          {
+            "id": "pay-upgrade",
+            "input": [
+              510,
+              489
+            ],
+            "target": "ok",
+            "screen": "laser",
+            "usage": [
+              3,
+              0
+            ],
+            "roster": "applied",
+            "spend": 60
+          },
+          {
+            "id": "done-bulk",
+            "input": [
+              289,
+              523
+            ],
+            "target": "done",
+            "screen": "three-lasers"
+          },
+          {
+            "id": "city-after-bulk",
+            "input": "Enter",
+            "screen": "city",
+            "project": "LASER SQUAD",
+            "estimate": 9
+          },
+          {
+            "id": "picker-after-bulk",
+            "input": [
+              180,
+              722
+            ],
+            "target": "change-production",
+            "screen": "picker"
+          },
+          {
+            "id": "cancel-picker",
+            "input": [
+              668,
+              514
+            ],
+            "target": "cancel",
+            "screen": "city",
+            "project": "LASER SQUAD",
+            "estimate": 9
+          },
+          {
+            "id": "close-final-city",
+            "input": [
+              649,
+              523
+            ],
+            "target": "ok",
+            "screen": "three-lasers"
+          },
+          {
+            "id": "reopen-final-workshop",
+            "input": "u",
+            "screen": "reopened"
+          },
+          {
+            "id": "inspect-final-design",
+            "input": [
+              347,
+              734
+            ],
+            "target": "roster-4",
+            "screen": "laser",
+            "usage": [
+              3,
+              0
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

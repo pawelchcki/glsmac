@@ -1,0 +1,181 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-first-city-ecology-damage-0",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "seeded-first-city-ecology-entry-context",
+          "profile": "ecology-bloom-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "base_tile": [
+            19,
+            67
+          ],
+          "visible_tile": [
+            20,
+            62
+          ],
+          "ecological_damage_input": 0
+        },
+        "actions": [
+          {
+            "id": "held",
+            "kind": "hold"
+          },
+          {
+            "id": "end-turn",
+            "kind": "end-turn",
+            "args": {
+              "click": [
+                890,
+                584
+              ]
+            }
+          },
+          {
+            "id": "provide-entry-input",
+            "kind": "stage-ecology-at-entry"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "held",
+            "after_action": "held"
+          },
+          {
+            "id": "eco-entry",
+            "after_action": "end-turn"
+          },
+          {
+            "id": "eco-input",
+            "after_action": "provide-entry-input"
+          },
+          {
+            "id": "eco-return",
+            "after_action": "provide-entry-input"
+          },
+          {
+            "id": "resolved",
+            "after_action": "provide-entry-input"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gaian-first-city-ecology-damage-200",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "seeded-first-city-ecology-entry-context",
+          "profile": "ecology-bloom-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "base_tile": [
+            19,
+            67
+          ],
+          "visible_tile": [
+            20,
+            62
+          ],
+          "ecological_damage_input": 200
+        },
+        "actions": [
+          {
+            "id": "held",
+            "kind": "hold"
+          },
+          {
+            "id": "end-turn",
+            "kind": "end-turn",
+            "args": {
+              "click": [
+                890,
+                584
+              ]
+            }
+          },
+          {
+            "id": "provide-entry-input",
+            "kind": "stage-ecology-at-entry"
+          },
+          {
+            "id": "acknowledge-interlude-cover",
+            "kind": "acknowledge",
+            "args": {
+              "click": [
+                510,
+                492
+              ]
+            }
+          },
+          {
+            "id": "acknowledge-interlude-story",
+            "kind": "acknowledge",
+            "args": {
+              "click": [
+                314,
+                326
+              ]
+            }
+          },
+          {
+            "id": "acknowledge-fungus-warning",
+            "kind": "acknowledge",
+            "args": {
+              "click": [
+                510,
+                431
+              ]
+            }
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "held",
+            "after_action": "held"
+          },
+          {
+            "id": "eco-entry",
+            "after_action": "end-turn"
+          },
+          {
+            "id": "eco-input",
+            "after_action": "provide-entry-input"
+          },
+          {
+            "id": "interlude-cover",
+            "after_action": "provide-entry-input"
+          },
+          {
+            "id": "interlude-story",
+            "after_action": "acknowledge-interlude-cover"
+          },
+          {
+            "id": "fungus-warning",
+            "after_action": "acknowledge-interlude-story"
+          },
+          {
+            "id": "eco-return",
+            "after_action": "acknowledge-fungus-warning"
+          },
+          {
+            "id": "resolved",
+            "after_action": "acknowledge-fungus-warning"
+          }
+        ]
+      }
+    }
+  ]
+}

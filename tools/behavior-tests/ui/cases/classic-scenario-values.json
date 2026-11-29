@@ -1,0 +1,453 @@
+{
+  "version": 1,
+  "name": "Classic original Scenario Editor numeric controls",
+  "cases": [
+    {
+      "id": "classic-editor-reserve-and-mission-year-cancel-and-commit",
+      "algorithm": "ui.classic_scenario_values.v1",
+      "input": {
+        "landing_prefix": "classic-gaian-planetfall-first-base-and-tour-close",
+        "viewport": [
+          1024,
+          768
+        ],
+        "actions": [
+          {
+            "id": "menu",
+            "control": "menu",
+            "click": [
+              25,
+              538
+            ],
+            "observe": {
+              "view": "root"
+            }
+          },
+          {
+            "id": "scenario",
+            "control": "header:SCENARIO",
+            "click": [
+              25,
+              466
+            ],
+            "observe": {
+              "view": "scenario",
+              "active": false
+            }
+          },
+          {
+            "id": "activate",
+            "control": "command:ACTIVATE SCENARIO EDITOR",
+            "click": [
+              233,
+              11
+            ],
+            "observe": {
+              "view": "warning",
+              "choice": 0
+            }
+          },
+          {
+            "id": "yes-selected",
+            "control": "choice:yes",
+            "click": [
+              229,
+              373
+            ],
+            "observe": {
+              "view": "warning",
+              "choice": 1
+            }
+          },
+          {
+            "id": "enable",
+            "control": "button:ok",
+            "click": [
+              510,
+              402
+            ],
+            "observe": {
+              "view": "root"
+            }
+          },
+          {
+            "id": "active",
+            "control": "header:SCENARIO",
+            "click": [
+              25,
+              466
+            ],
+            "observe": {
+              "view": "scenario",
+              "active": true
+            }
+          },
+          {
+            "id": "energy",
+            "control": "command:SET ENERGY RESERVES...",
+            "click": [
+              238,
+              211
+            ],
+            "observe": {
+              "view": "faction",
+              "choice": 0
+            }
+          },
+          {
+            "id": "energy-gaia",
+            "control": "button:ok",
+            "click": [
+              355,
+              484
+            ],
+            "observe": {
+              "view": "energy",
+              "selected": true,
+              "faction": "GAIAN"
+            }
+          },
+          {
+            "id": "gaia-draft",
+            "type": "42",
+            "observe": {
+              "view": "energy",
+              "selected": false,
+              "value": 42,
+              "faction": "GAIAN"
+            }
+          },
+          {
+            "id": "gaia-cancel",
+            "control": "button:cancel",
+            "click": [
+              675,
+              364
+            ],
+            "observe": {
+              "view": "root"
+            }
+          },
+          {
+            "id": "energy-again-menu",
+            "control": "header:SCENARIO",
+            "click": [
+              25,
+              466
+            ],
+            "observe": {
+              "view": "scenario",
+              "active": true
+            }
+          },
+          {
+            "id": "energy-again",
+            "control": "command:SET ENERGY RESERVES...",
+            "click": [
+              238,
+              211
+            ],
+            "observe": {
+              "view": "faction",
+              "choice": 0
+            }
+          },
+          {
+            "id": "energy-again-gaia",
+            "control": "button:ok",
+            "click": [
+              355,
+              484
+            ],
+            "observe": {
+              "view": "energy",
+              "selected": true,
+              "faction": "GAIAN"
+            }
+          },
+          {
+            "id": "gaia-commit-draft",
+            "type": "42",
+            "observe": {
+              "view": "energy",
+              "selected": false,
+              "value": 42,
+              "faction": "GAIAN"
+            }
+          },
+          {
+            "id": "gaia-ok",
+            "control": "button:ok",
+            "click": [
+              344,
+              364
+            ],
+            "observe": {
+              "view": "root",
+              "reserve": 42
+            }
+          },
+          {
+            "id": "energy-hive-menu",
+            "control": "header:SCENARIO",
+            "click": [
+              25,
+              466
+            ],
+            "observe": {
+              "view": "scenario",
+              "active": true,
+              "reserve": 42
+            }
+          },
+          {
+            "id": "energy-hive",
+            "control": "command:SET ENERGY RESERVES...",
+            "click": [
+              238,
+              211
+            ],
+            "observe": {
+              "view": "faction",
+              "choice": 0,
+              "reserve": 42
+            }
+          },
+          {
+            "id": "hive-faction",
+            "control": "choice:HIVE",
+            "click": [
+              242,
+              338
+            ],
+            "observe": {
+              "view": "faction",
+              "choice": 1,
+              "reserve": 42
+            }
+          },
+          {
+            "id": "energy-pick-hive",
+            "control": "button:ok",
+            "click": [
+              355,
+              484
+            ],
+            "observe": {
+              "view": "energy",
+              "selected": true,
+              "faction": "HIVE",
+              "value": 10,
+              "reserve": 42
+            }
+          },
+          {
+            "id": "hive-draft",
+            "type": "31",
+            "observe": {
+              "view": "energy",
+              "selected": false,
+              "value": 31,
+              "faction": "HIVE",
+              "reserve": 42
+            }
+          },
+          {
+            "id": "hive-ok",
+            "control": "button:ok",
+            "click": [
+              344,
+              364
+            ],
+            "observe": {
+              "view": "root",
+              "reserve": 42
+            }
+          },
+          {
+            "id": "energy-final-menu",
+            "control": "header:SCENARIO",
+            "click": [
+              25,
+              466
+            ],
+            "observe": {
+              "view": "scenario",
+              "active": true,
+              "reserve": 42
+            }
+          },
+          {
+            "id": "energy-final",
+            "control": "command:SET ENERGY RESERVES...",
+            "click": [
+              238,
+              211
+            ],
+            "observe": {
+              "view": "faction",
+              "choice": 0,
+              "reserve": 42
+            }
+          },
+          {
+            "id": "energy-final-gaia",
+            "control": "button:ok",
+            "click": [
+              355,
+              484
+            ],
+            "observe": {
+              "view": "energy",
+              "selected": true,
+              "faction": "GAIAN",
+              "value": 42,
+              "reserve": 42,
+              "hive": 31
+            }
+          },
+          {
+            "id": "energy-final-cancel",
+            "control": "button:cancel",
+            "click": [
+              675,
+              364
+            ],
+            "observe": {
+              "view": "root",
+              "reserve": 42
+            }
+          },
+          {
+            "id": "year-menu",
+            "control": "header:SCENARIO",
+            "click": [
+              25,
+              466
+            ],
+            "observe": {
+              "view": "scenario",
+              "active": true,
+              "reserve": 42
+            }
+          },
+          {
+            "id": "year",
+            "control": "command:SET MISSION YEAR...",
+            "click": [
+              238,
+              231
+            ],
+            "observe": {
+              "view": "year",
+              "selected": true,
+              "value": 2101,
+              "reserve": 42
+            }
+          },
+          {
+            "id": "year-draft",
+            "type": "2117",
+            "observe": {
+              "view": "year",
+              "selected": false,
+              "value": 2117,
+              "reserve": 42
+            }
+          },
+          {
+            "id": "year-cancel",
+            "control": "button:cancel",
+            "click": [
+              675,
+              344
+            ],
+            "observe": {
+              "view": "root",
+              "reserve": 42
+            }
+          },
+          {
+            "id": "year-again-menu",
+            "control": "header:SCENARIO",
+            "click": [
+              25,
+              466
+            ],
+            "observe": {
+              "view": "scenario",
+              "active": true,
+              "reserve": 42
+            }
+          },
+          {
+            "id": "year-again",
+            "control": "command:SET MISSION YEAR...",
+            "click": [
+              238,
+              231
+            ],
+            "observe": {
+              "view": "year",
+              "selected": true,
+              "value": 2101,
+              "reserve": 42
+            }
+          },
+          {
+            "id": "year-again-draft",
+            "type": "2117",
+            "observe": {
+              "view": "year",
+              "selected": false,
+              "value": 2117,
+              "reserve": 42
+            }
+          },
+          {
+            "id": "year-ok",
+            "control": "button:ok",
+            "click": [
+              344,
+              345
+            ],
+            "observe": {
+              "view": "root",
+              "reserve": 42,
+              "year": 2117
+            }
+          },
+          {
+            "id": "year-final-menu",
+            "control": "header:SCENARIO",
+            "click": [
+              25,
+              466
+            ],
+            "observe": {
+              "view": "scenario",
+              "active": true,
+              "reserve": 42,
+              "year": 2117
+            }
+          },
+          {
+            "id": "year-final",
+            "control": "command:SET MISSION YEAR...",
+            "click": [
+              238,
+              231
+            ],
+            "observe": {
+              "view": "year",
+              "selected": true,
+              "value": 2117,
+              "reserve": 42,
+              "year": 2117
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1393,10 +1393,18 @@ The classic Hotseat trace records 25 new checkpoints after reproducing the
 classic main menu. It measures the full transport chooser, two local players,
 the duplicate-faction warning, two real Hold orders, and the covered handoff
 screens for Gaians MY2101, Hive MY2101 and Gaians MY2102. The black map,
-password entry field and two handoff controls are measured. Online play,
-password behavior and interrupted-session recovery remain open.
+password entry field and two handoff controls are measured. Online play remains open.
 [Classic Hotseat first-round contract](ui/classic-hotseat-first-round.md) ·
 [Original observations](ui/observations/smac-gog-classic-hotseat-first-round.json)
+
+The protected classic Hotseat save/resume route adds 27 checkpoints after the
+matched opening. Save and Exit writes a private original save and terminates
+the original process. A fresh load restores Deirdre's covered MY2102 screen.
+Wrong input leaves the cover up and reselects the masked field. Correct input
+reveals Gaia. Both Scouts retain their Hold orders after the reload. The
+cover, selectors and HUD geometry are measured.
+[Classic Hotseat save/resume contract](ui/classic-hotseat-save-resume.md) ·
+[Original observations](ui/observations/smac-gog-classic-hotseat-save-resume.json)
 
 Two classic individual upgrade cases record 27 checkpoints. The 30-credit
 Scout-to-Laser quote offers only acknowledgment when underfunded. With the
@@ -1406,6 +1414,61 @@ original upgrade guide. The same city project and empty waiting queue persist.
 The Workshop displays two active units and one in production.
 [Classic individual upgrade contract](ui/classic-workshop-individual-upgrade.md) ·
 [Original observations](ui/observations/smac-gog-classic-workshop-individual-upgrade.json)
+
+The original Hive capture trace records seven all-player checkpoints and 16
+native events through MY2103. University Base changes owner at `(12,8)` and
+its population drops from two to one. The Headquarters disappears and the
+Network Node remains. Hive credits rise by 20 during the transfer. The
+Security Chief notice and all four respawned University units are observed
+before the capture returns. Defended capture and the credit breakdown remain open.
+[Hive capture and University restart contract](state_trace/ai-base-capture-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-base-capture.json)
+
+The paired Do or Die capture adds seven all-player checkpoints and 14 native
+events. The original Custom Rules control changes one rule. The Hive still
+captures the same base and receives the same credits during transfer. The
+University gets no replacement units or turns and remains inactive at MY2103.
+The Security Chief's changed two-line message is measured against its fixed
+caption, illustration and OK button.
+[Original Do or Die capture contract](state_trace/ai-base-capture-elimination-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-base-capture-elimination.json)
+
+The classic Scenario Editor value trace records 35 checkpoints and every
+faction selection and treasury summary rectangle. The Gaians keep their
+startup reserve after Cancel, gain the declared value 42 after OK, and
+retain it while the Hive is independently set to 31. The other five
+readbacks stay fixed. Mission year stays 2101 after Cancel and reads 2117
+in the HUD and reopened editor after OK.
+[Classic Scenario Editor numeric contract](ui/classic-scenario-values.md) ·
+[Original observations](ui/observations/smac-gog-classic-scenario-values.json)
+
+The classic bulk Workshop upgrade records 30 checkpoints. A normal build
+and original Hurry create a second Scout Patrol. The Workshop quote scales
+from 30 for one Scout to 60 for two. Declining preserves the two units, and
+confirming charges exactly 60. The stack shows three Laser Squads. The city
+shows a new Laser Squad project with an empty waiting queue, and the reopened
+Workshop independently displays three active and zero in production.
+[Classic bulk upgrade contract](ui/classic-workshop-bulk-upgrade.md) ·
+[Original observations](ui/observations/smac-gog-classic-workshop-bulk-upgrade.json)
+
+The classic map file trace records 23 checkpoints. It measures the Windows
+Save Map dialog and classic in-game Load Map selector. Cancel leaves both
+private file state and the selected Scout unchanged. Saving produces a
+private original map. Loading clears the unit and occupant paints at
+MY2101. The original resave differs as a complete file and preserves the
+first four bytes of each of the 3,200 recorded tile records.
+[Classic map file contract](ui/classic-map-file.md) ·
+[Original observations](ui/observations/smac-gog-classic-map-file.json)
+
+The paired original ecology trace records 13 all-player checkpoints and
+20 native events. Both cases share the same revealed tile. A declared
+high-damage input to the original MY2102 ecology step grows fungus on one
+of 1,600 cells at `(20,62)`. The zero-damage control grows none. The original
+Book of Planet cover and story, Operations Director warning, map banner and
+Xenofungus tile label have measured locations. Natural damage calculation,
+wildlife spawning and audio remain open.
+[Original ecology bloom contract](state_trace/ecology-bloom-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ecology-bloom.json)
 
 ## Other gameplay and presentation domains
 

@@ -1,0 +1,307 @@
+{
+  "version": 1,
+  "name": "Original classic Scenario Editor map Save, Load and resave",
+  "cases": [
+    {
+      "id": "classic-editor-map-file-save-load-and-resave",
+      "algorithm": "ui.classic_map_file.v1",
+      "input": {
+        "landing_prefix": "classic-gaian-planetfall-first-base-and-tour-close",
+        "viewport": [
+          1024,
+          768
+        ],
+        "actions": [
+          {
+            "id": "menu",
+            "control": "menu",
+            "click": [
+              25,
+              538
+            ],
+            "observe": {
+              "view": "root"
+            }
+          },
+          {
+            "id": "scenario",
+            "control": "header:SCENARIO",
+            "click": [
+              25,
+              466
+            ],
+            "observe": {
+              "view": "scenario",
+              "active": false
+            }
+          },
+          {
+            "id": "activate",
+            "control": "command:ACTIVATE SCENARIO EDITOR",
+            "click": [
+              233,
+              11
+            ],
+            "observe": {
+              "view": "warning",
+              "choice": 0
+            }
+          },
+          {
+            "id": "yes-selected",
+            "control": "choice:yes",
+            "click": [
+              229,
+              373
+            ],
+            "observe": {
+              "view": "warning",
+              "choice": 1
+            }
+          },
+          {
+            "id": "enable",
+            "control": "button:ok",
+            "click": [
+              510,
+              402
+            ],
+            "observe": {
+              "view": "root",
+              "active_unit": true
+            },
+            "files": []
+          },
+          {
+            "id": "editmap",
+            "control": "header:EDIT MAP",
+            "click": [
+              25,
+              484
+            ],
+            "observe": {
+              "view": "edit-map",
+              "active": true
+            }
+          },
+          {
+            "id": "save-map",
+            "control": "command:SAVE MAP",
+            "click": [
+              227,
+              11
+            ],
+            "observe": {
+              "view": "save",
+              "filename": "UNTITLED.MP",
+              "selected": true,
+              "has_saved": false
+            }
+          },
+          {
+            "id": "save-draft",
+            "type": "TRCLOC.MP",
+            "observe": {
+              "view": "save",
+              "filename": "TRCLOC.MP",
+              "selected": false,
+              "has_saved": false
+            }
+          },
+          {
+            "id": "save-cancel",
+            "control": "button:cancel",
+            "click": [
+              378,
+              249
+            ],
+            "observe": {
+              "view": "root",
+              "active_unit": true
+            },
+            "files": []
+          },
+          {
+            "id": "editmap2",
+            "control": "header:EDIT MAP",
+            "click": [
+              25,
+              484
+            ],
+            "observe": {
+              "view": "edit-map",
+              "active": true
+            }
+          },
+          {
+            "id": "save-map2",
+            "control": "command:SAVE MAP",
+            "click": [
+              227,
+              11
+            ],
+            "observe": {
+              "view": "save",
+              "filename": "UNTITLED.MP",
+              "selected": true,
+              "has_saved": false
+            }
+          },
+          {
+            "id": "save-draft2",
+            "type": "TRCLOC.MP",
+            "observe": {
+              "view": "save",
+              "filename": "TRCLOC.MP",
+              "selected": false,
+              "has_saved": false
+            }
+          },
+          {
+            "id": "save-ok",
+            "control": "button:save",
+            "click": [
+              377,
+              219
+            ],
+            "observe": {
+              "view": "root",
+              "active_unit": true
+            },
+            "files": [
+              "TRCLOC.MP"
+            ]
+          },
+          {
+            "id": "editmap3",
+            "control": "header:EDIT MAP",
+            "click": [
+              25,
+              484
+            ],
+            "observe": {
+              "view": "edit-map",
+              "active": true
+            }
+          },
+          {
+            "id": "load-map",
+            "control": "command:LOAD MAP",
+            "click": [
+              230,
+              31
+            ],
+            "observe": {
+              "view": "load"
+            }
+          },
+          {
+            "id": "load-cancel",
+            "control": "button:cancel",
+            "click": [
+              581,
+              512
+            ],
+            "observe": {
+              "view": "root",
+              "active_unit": true
+            },
+            "files": [
+              "TRCLOC.MP"
+            ]
+          },
+          {
+            "id": "editmap4",
+            "control": "header:EDIT MAP",
+            "click": [
+              25,
+              484
+            ],
+            "observe": {
+              "view": "edit-map",
+              "active": true
+            }
+          },
+          {
+            "id": "load-map2",
+            "control": "command:LOAD MAP",
+            "click": [
+              230,
+              31
+            ],
+            "observe": {
+              "view": "load"
+            }
+          },
+          {
+            "id": "load-ok",
+            "control": "button:ok",
+            "click": [
+              436,
+              512
+            ],
+            "observe": {
+              "view": "root",
+              "active_unit": false
+            },
+            "files": [
+              "TRCLOC.MP"
+            ]
+          },
+          {
+            "id": "editmap5",
+            "control": "header:EDIT MAP",
+            "click": [
+              25,
+              484
+            ],
+            "observe": {
+              "view": "edit-map",
+              "active": true
+            }
+          },
+          {
+            "id": "resave",
+            "control": "command:SAVE MAP",
+            "click": [
+              227,
+              11
+            ],
+            "observe": {
+              "view": "save",
+              "filename": "UNTITLED.MP",
+              "selected": true,
+              "has_saved": true
+            }
+          },
+          {
+            "id": "resave-name",
+            "type": "TRCLOC2.MP",
+            "observe": {
+              "view": "save",
+              "filename": "TRCLOC2.MP",
+              "selected": false,
+              "has_saved": true
+            }
+          },
+          {
+            "id": "resave-ok",
+            "control": "button:save",
+            "click": [
+              377,
+              219
+            ],
+            "observe": {
+              "view": "root",
+              "active_unit": false
+            },
+            "files": [
+              "TRCLOC.MP",
+              "TRCLOC2.MP"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
