@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "name": "Original Classic Conquer last Gaian city, eradication and scenario victory",
+  "cases": [
+    {
+      "id": "classic-conquer-virgin-soil-and-gaian-eradication",
+      "algorithm": "ui.classic_conquer_eradication.v1",
+      "input": {
+        "prefix": "classic-conquer-high-garden-land-capture",
+        "scenario_text_sha256": "123a3f9f3c7cdbdce3ab9dbbe229617048bf50d34e5f195290b0c42e448e1809",
+        "seed": 1,
+        "steps": [
+          {"id":"objectives-after-first-capture","view":"objectives","actions":["equal"]},
+          {"id":"objectives-acknowledged","view":"first-map","actions":[[510,412]]},
+          {"id":"presentation-preferences-open","view":"preferences","actions":["ctrl+p"],"tab":"basic"},
+          {"id":"audio-visual-settings","view":"preferences","actions":[[305,258]],"tab":"audio-visual","presentation":true},
+          {"id":"presentation-disabled","view":"preferences","actions":[[426,195],[426,219]],"tab":"audio-visual","presentation":false},
+          {"id":"presentation-committed","view":"first-map","actions":[[300,498]]},
+          {"id":"presentation-verified","view":"preferences","actions":["ctrl+p",[305,258]],"tab":"audio-visual","presentation":false},
+          {"id":"presentation-review-closed","view":"first-map","actions":[[300,520]]},
+          {"id":"editor-reenabled","view":"editor","actions":["ctrl+k"]},
+          {"id":"water-approach-surveyed","view":"water","actions":["v","KP_Left","KP_Left","KP_Down"]},
+          {"id":"adjacent-dry-approach","view":"ground","actions":["KP_Up"]},
+          {"id":"second-unit-chooser","view":"design","actions":[[25,538],[25,466],[285,71]],"selected":"UNITY ROVER"},
+          {"id":"second-rover-selected","view":"design","actions":[[310,487]],"selected":"UNITY ROVER"},
+          {"id":"second-morale-open","view":"morale","actions":[[510,519]],"selected":"ELITE"},
+          {"id":"second-elite-selected","view":"morale","actions":[[371,441]],"selected":"ELITE"},
+          {"id":"second-elite-rover-ready","view":"design","actions":[[510,473]],"selected":"UNITY ROVER"},
+          {"id":"second-rover-created","view":"contact","actions":[[647,520]]},
+          {"id":"second-close-channel-focused","view":"contact","actions":[[325,447]],"close":true},
+          {"id":"second-gaian-response","view":"hostile","actions":[[510,499]]},
+          {"id":"editor-back-off","view":"editor-off","actions":[[510,470],"ctrl+k"]},
+          {"id":"defender-surveyed","view":"defender","actions":["KP_End"]},
+          {"id":"second-attack-ready","view":"ready","actions":[[339,306],"a"]},
+          {"id":"virgin-soil-defender-defeated","view":"combat","actions":["KP_End"],"seed_before":true},
+          {"id":"virgin-soil-captured","view":"capture","actions":["KP_End"]},
+          {"id":"gaian-eradication-announced","view":"eradication","actions":[[510,433]]},
+          {"id":"captured-virgin-soil-support","view":"city","actions":[[510,433]],"tab":"support"},
+          {"id":"captured-virgin-soil-resource","view":"city","actions":[[380,309]],"tab":"resource"},
+          {"id":"captured-virgin-soil-closed","view":"last-map","actions":[[648,523]]},
+          {"id":"objectives-after-last-capture","view":"objectives","actions":["equal"]},
+          {"id":"final-objectives-acknowledged","view":"last-map","actions":[[510,410]]},
+          {"id":"victory-turn-warning","view":"turn-warning","actions":[[895,583]],"affirmative":false},
+          {"id":"victory-turn-yes","view":"turn-warning","actions":[[470,372]],"affirmative":true},
+          {"id":"scenario-victory","view":"victory","actions":[[510,402]]}
+        ]
+      }
+    }
+  ]
+}

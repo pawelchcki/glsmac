@@ -2621,6 +2621,25 @@ The trace preserves the distinct viewport and registry locations.
 [Original Score Datalinks contract](ui/score-datalinks.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-score-datalinks.json)
 
+The original Repeal U.N. Charter ballot adds eight checkpoints.
+The original counts four Yea factions against three Nay factions
+when their native vote weights total four each. After acknowledging
+passage, reopening the same-year agenda offers Reinstate at the
+same row. The trace preserves the visible and native outcome across
+all seven factions and locates the agenda, seat and result controls.
+[Original Charter vote contract](ui/planetary-charter-vote.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-planetary-charter-vote.json)
+
+The original Classic Conquer Victory adds 33 checkpoints after
+the accepted first-capture prefix. A separate attack and entry take
+Virgin Soil and remove the remaining Gaian actors. The original
+Review Objectives count rises from two to three. The next normal
+turn opens the original Victory notice in MY2170. The case uses
+the original Audio/Visual preference controls and locates both
+captures, the city readbacks, objective controls and result.
+[Original Classic Conquer Victory contract](ui/classic-conquer-eradication.md) ·
+[Original observations](ui/observations/smac-gog-classic-conquer-eradication.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
