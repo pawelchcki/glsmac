@@ -2595,6 +2595,23 @@ selected. All seven menu labels have measured bounds and focus.
 [Original title credits contract](ui/title-credits.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-title-credits.json)
 
+The original Blink Displacer pair adds 24 checkpoints across authoring
+and combat. The original preview keeps the attacker at 1.87 strength,
+changes the defender from 1.75 to 0.87, and changes the odds from
+15:14 to 15:7 while the base retains Perimeter Defense. Cancel restores
+the preview’s movement charge. The capture measures the painted
+modifiers and retains one unexplained post-contact tile flag difference.
+[Original Blink Displacer contract](state_trace/design-workshop-blink-displacer.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-blink-displacer.json)
+
+The original Council cooldown adds four checkpoints after the frozen
+seven-point Global Trade vote. In MY2101 the original agenda reopens.
+Selecting the same motion opens the notice announcing 20 years for
+ordinary votes and 10 for Governor. Original OK restores Commlink and
+Detail Map focus with the earlier tally and native actors unchanged.
+[Original Council cooldown contract](ui/planetary-council-cooldown.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-planetary-council-cooldown.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

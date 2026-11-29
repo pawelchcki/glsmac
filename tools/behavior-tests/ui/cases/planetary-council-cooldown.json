@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "original-council-same-year-trade-pact-cooldown",
+      "algorithm": "ui.planetary_council_cooldown.v1",
+      "input": {
+        "fixture": {
+          "council_reference": "original-council-all-gaian-contacts-agenda",
+          "gaian_known_contacts": [2, 3, 4, 5, 6, 7],
+          "gaian_added_technology": "PlaEcon"
+        },
+        "actions": [
+          "initial",
+          "open-commlink",
+          "open-agenda",
+          "highlight-trade-pact",
+          "open-ballot",
+          "cast-yea",
+          "close-result",
+          "reopen-agenda",
+          "highlight-repeated-trade-pact",
+          "select-blocked-trade-pact",
+          "close-cooldown-notice"
+        ]
+      }
+    }
+  ]
+}
