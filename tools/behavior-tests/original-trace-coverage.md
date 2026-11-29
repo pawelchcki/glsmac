@@ -2131,6 +2131,16 @@ through the presentation changes.
 [Original Believer profile contract](ui/classic-hotseat-dogpile-believer.md) ·
 [Original observations](ui/observations/smac-gog-classic-hotseat-dogpile-believer.json)
 
+The original Hive technology gift and Pact adds nineteen checkpoints.
+Giving research changes the native Centauri Ecology ownership mask from
+two to six. The original subsequent Pact sets both directed relationship
+bits while Gaia and the Hive each still know 21 tiles. Acknowledging it
+adds 21 known tiles for each ally. The other five factions stay at 21.
+The original map-upload notice, Pact summary, Cancel Pact row, and map
+return have measured locations and preserve the final state.
+[Original technology gift and Pact contract](state_trace/ai-hive-gift-pact-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-gift-pact.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
