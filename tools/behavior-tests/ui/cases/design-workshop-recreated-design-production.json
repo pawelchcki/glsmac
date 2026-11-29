@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "name": "Original production after recreation of a retired Workshop design",
+  "cases": [
+    {
+      "id": "workshop-produce-recreated-laser-infantry",
+      "algorithm": "ui.workshop_recreated_design_production.v1",
+      "input": {
+        "start_checkpoint": "done",
+        "steps": [
+          {
+            "id": "open-landing",
+            "screen": "city",
+            "turn": 5,
+            "controls": [
+              [
+                336,
+                302
+              ]
+            ],
+            "city": 0
+          },
+          {
+            "id": "open-change",
+            "screen": "change",
+            "turn": 5,
+            "controls": [
+              [
+                188,
+                724
+              ]
+            ],
+            "city": 0
+          },
+          {
+            "id": "select-recreated-laser",
+            "screen": "change",
+            "turn": 5,
+            "controls": [
+              [
+                241,
+                120
+              ]
+            ],
+            "city": 0
+          },
+          {
+            "id": "set-laser-project",
+            "screen": "city",
+            "turn": 5,
+            "controls": [
+              [
+                562,
+                516
+              ]
+            ],
+            "city": 0
+          },
+          {
+            "id": "request-hurry",
+            "screen": "hurry",
+            "turn": 5,
+            "controls": [
+              [
+                188,
+                745
+              ]
+            ],
+            "city": 0,
+            "choice": 0
+          },
+          {
+            "id": "decline-hurry",
+            "screen": "city",
+            "turn": 5,
+            "controls": [
+              "Return"
+            ],
+            "city": 0
+          },
+          {
+            "id": "reopen-hurry",
+            "screen": "hurry",
+            "turn": 5,
+            "controls": [
+              [
+                188,
+                745
+              ]
+            ],
+            "city": 0,
+            "choice": 0
+          },
+          {
+            "id": "select-full-hurry",
+            "screen": "hurry",
+            "turn": 5,
+            "controls": [
+              "Down"
+            ],
+            "city": 0,
+            "choice": 1
+          },
+          {
+            "id": "pay-full-hurry",
+            "screen": "city",
+            "turn": 5,
+            "controls": [
+              "Return"
+            ],
+            "city": 0
+          },
+          {
+            "id": "funded-map",
+            "screen": "map",
+            "turn": 5,
+            "controls": [
+              "Escape"
+            ]
+          },
+          {
+            "id": "complete-original-turn",
+            "screen": "map",
+            "turn": 6,
+            "controls": [
+              [
+                893,
+                584
+              ]
+            ],
+            "unit_hud": true,
+            "notice": true
+          },
+          {
+            "id": "open-city-after-birth",
+            "screen": "city",
+            "turn": 6,
+            "controls": [
+              "Return"
+            ],
+            "city": 0
+          },
+          {
+            "id": "open-offers-after-birth",
+            "screen": "change",
+            "turn": 6,
+            "controls": [
+              [
+                188,
+                724
+              ]
+            ],
+            "city": 0
+          },
+          {
+            "id": "cancel-offers",
+            "screen": "city",
+            "turn": 6,
+            "controls": [
+              [
+                668,
+                515
+              ]
+            ],
+            "city": 0
+          },
+          {
+            "id": "finish-map",
+            "screen": "map",
+            "turn": 6,
+            "controls": [
+              "Escape"
+            ],
+            "unit_hud": true
+          }
+        ]
+      }
+    }
+  ]
+}

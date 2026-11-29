@@ -1,0 +1,3686 @@
+{
+  "captured_at": "2026-11-28T23:41:59.733772+00:00",
+  "observations": [
+    {
+      "case_sha256": "72ce24747d07c61b72f1246bc0775470564d091c16f170777037671a655b9b3e",
+      "id": "classic-hotseat-dogpile-scenario-hive-start",
+      "output": {
+        "prefix": "classic-hotseat-gaians-and-hive-first-round",
+        "prefix_checkpoints": 4,
+        "scenario_sha256": "06cc06f60f3e411cf8df91d15e8c6bb2eda5b316f79382f721a6c2b77734df44",
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "id": "scenario-load",
+            "locations": {
+              "cancel": {
+                "bounds": [
+                  522,
+                  511,
+                  669,
+                  531
+                ],
+                "glyph": {
+                  "bounds": [
+                    567,
+                    517,
+                    622,
+                    527
+                  ],
+                  "label": "CANCEL"
+                }
+              },
+              "filename_field": {
+                "bounds": [
+                  371,
+                  485,
+                  671,
+                  505
+                ],
+                "selection": null
+              },
+              "frame": [
+                361,
+                160,
+                681,
+                541
+              ],
+              "list_frame": [
+                366,
+                188,
+                676,
+                486
+              ],
+              "ok": {
+                "bounds": [
+                  373,
+                  511,
+                  519,
+                  531
+                ],
+                "glyph": {
+                  "bounds": [
+                    436,
+                    517,
+                    455,
+                    527
+                  ],
+                  "label": "OK"
+                }
+              },
+              "rows": [
+                {
+                  "bounds": [
+                    368,
+                    195,
+                    673,
+                    211
+                  ],
+                  "glyph_bounds": [
+                    394,
+                    207,
+                    398,
+                    208
+                  ],
+                  "icon": [
+                    374,
+                    198,
+                    387,
+                    209
+                  ],
+                  "label": "..",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    374,
+                    220,
+                    532,
+                    232
+                  ],
+                  "glyph_bounds": [
+                    393,
+                    221,
+                    532,
+                    232
+                  ],
+                  "icon": [
+                    374,
+                    220,
+                    387,
+                    231
+                  ],
+                  "label": "ALPHA CENTAURI SCENARIOS",
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "bounds": [
+                  504,
+                  172,
+                  537,
+                  183
+                ],
+                "label": "LOAD"
+              },
+              "view": "root"
+            }
+          },
+          {
+            "id": "stock-scenario-folders",
+            "locations": {
+              "cancel": {
+                "bounds": [
+                  522,
+                  511,
+                  669,
+                  531
+                ],
+                "glyph": {
+                  "bounds": [
+                    567,
+                    517,
+                    622,
+                    527
+                  ],
+                  "label": "CANCEL"
+                }
+              },
+              "filename_field": {
+                "bounds": [
+                  371,
+                  485,
+                  671,
+                  505
+                ],
+                "label": "1EXPLORE",
+                "paint_phases": [
+                  {
+                    "glyph_bounds": [
+                      376,
+                      491,
+                      422,
+                      502
+                    ],
+                    "selection": [
+                      375,
+                      488,
+                      424,
+                      502
+                    ]
+                  },
+                  {
+                    "glyph_bounds": [
+                      375,
+                      491,
+                      424,
+                      503
+                    ],
+                    "selection": [
+                      375,
+                      488,
+                      425,
+                      503
+                    ]
+                  }
+                ]
+              },
+              "frame": [
+                361,
+                160,
+                681,
+                541
+              ],
+              "list_frame": [
+                366,
+                188,
+                676,
+                486
+              ],
+              "ok": {
+                "bounds": [
+                  373,
+                  511,
+                  519,
+                  531
+                ],
+                "glyph": {
+                  "bounds": [
+                    436,
+                    517,
+                    455,
+                    527
+                  ],
+                  "label": "OK"
+                }
+              },
+              "rows": [
+                {
+                  "bounds": [
+                    374,
+                    198,
+                    398,
+                    209
+                  ],
+                  "glyph_bounds": [
+                    394,
+                    207,
+                    398,
+                    208
+                  ],
+                  "icon": [
+                    374,
+                    198,
+                    387,
+                    209
+                  ],
+                  "label": "..",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    368,
+                    217,
+                    673,
+                    233
+                  ],
+                  "glyph_bounds": [
+                    394,
+                    221,
+                    440,
+                    232
+                  ],
+                  "icon": [
+                    374,
+                    220,
+                    387,
+                    231
+                  ],
+                  "label": "1EXPLORE",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    374,
+                    242,
+                    427,
+                    253
+                  ],
+                  "glyph_bounds": [
+                    394,
+                    243,
+                    427,
+                    252
+                  ],
+                  "icon": [
+                    374,
+                    242,
+                    387,
+                    253
+                  ],
+                  "label": "2BUILD",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    374,
+                    264,
+                    448,
+                    276
+                  ],
+                  "glyph_bounds": [
+                    394,
+                    265,
+                    448,
+                    276
+                  ],
+                  "icon": [
+                    374,
+                    264,
+                    387,
+                    275
+                  ],
+                  "label": "3CONQUER",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    374,
+                    286,
+                    442,
+                    297
+                  ],
+                  "glyph_bounds": [
+                    394,
+                    287,
+                    442,
+                    296
+                  ],
+                  "icon": [
+                    374,
+                    286,
+                    387,
+                    297
+                  ],
+                  "label": "BOREHOLE",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    374,
+                    308,
+                    448,
+                    319
+                  ],
+                  "glyph_bounds": [
+                    394,
+                    309,
+                    448,
+                    318
+                  ],
+                  "icon": [
+                    374,
+                    308,
+                    387,
+                    319
+                  ],
+                  "label": "BOREHOLE2",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    374,
+                    330,
+                    483,
+                    341
+                  ],
+                  "glyph_bounds": [
+                    394,
+                    331,
+                    483,
+                    340
+                  ],
+                  "icon": [
+                    374,
+                    330,
+                    387,
+                    341
+                  ],
+                  "label": "FACTION V FACTION",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    374,
+                    352,
+                    469,
+                    364
+                  ],
+                  "glyph_bounds": [
+                    394,
+                    353,
+                    469,
+                    364
+                  ],
+                  "icon": [
+                    374,
+                    352,
+                    387,
+                    363
+                  ],
+                  "label": "MP--2 PLAYERA",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    374,
+                    374,
+                    469,
+                    386
+                  ],
+                  "glyph_bounds": [
+                    394,
+                    375,
+                    469,
+                    386
+                  ],
+                  "icon": [
+                    374,
+                    374,
+                    387,
+                    385
+                  ],
+                  "label": "MP--4 PLAYERA",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    374,
+                    396,
+                    469,
+                    408
+                  ],
+                  "glyph_bounds": [
+                    394,
+                    397,
+                    469,
+                    408
+                  ],
+                  "icon": [
+                    374,
+                    396,
+                    387,
+                    407
+                  ],
+                  "label": "MP--4 PLAYERB",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    374,
+                    418,
+                    468,
+                    430
+                  ],
+                  "glyph_bounds": [
+                    394,
+                    419,
+                    468,
+                    430
+                  ],
+                  "icon": [
+                    374,
+                    418,
+                    387,
+                    429
+                  ],
+                  "label": "SP--7 PLAYERA",
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "bounds": [
+                  504,
+                  172,
+                  537,
+                  183
+                ],
+                "label": "LOAD"
+              },
+              "view": "stock"
+            }
+          },
+          {
+            "id": "dogpile-selected",
+            "locations": {
+              "cancel": {
+                "bounds": [
+                  522,
+                  511,
+                  669,
+                  531
+                ],
+                "glyph": {
+                  "bounds": [
+                    567,
+                    517,
+                    622,
+                    527
+                  ],
+                  "label": "CANCEL"
+                }
+              },
+              "filename_field": {
+                "bounds": [
+                  371,
+                  485,
+                  671,
+                  505
+                ],
+                "glyph_bounds": [
+                  375,
+                  491,
+                  433,
+                  503
+                ],
+                "label": "DOGPILE.SC",
+                "selection": [
+                  375,
+                  488,
+                  434,
+                  503
+                ]
+              },
+              "frame": [
+                361,
+                160,
+                681,
+                541
+              ],
+              "list_frame": [
+                366,
+                188,
+                676,
+                486
+              ],
+              "ok": {
+                "bounds": [
+                  373,
+                  511,
+                  519,
+                  531
+                ],
+                "glyph": {
+                  "bounds": [
+                    436,
+                    517,
+                    455,
+                    527
+                  ],
+                  "label": "OK"
+                }
+              },
+              "rows": [
+                {
+                  "bounds": [
+                    374,
+                    198,
+                    398,
+                    209
+                  ],
+                  "glyph_bounds": [
+                    394,
+                    207,
+                    398,
+                    208
+                  ],
+                  "icon": [
+                    374,
+                    198,
+                    387,
+                    209
+                  ],
+                  "label": "..",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    368,
+                    217,
+                    673,
+                    233
+                  ],
+                  "glyph_bounds": [
+                    394,
+                    221,
+                    452,
+                    232
+                  ],
+                  "icon": [
+                    375,
+                    221,
+                    386,
+                    227
+                  ],
+                  "label": "DOGPILE.SC",
+                  "selected": true
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "bounds": [
+                  504,
+                  172,
+                  537,
+                  183
+                ],
+                "label": "LOAD"
+              },
+              "view": "dogpile"
+            }
+          },
+          {
+            "id": "difficulty",
+            "locations": {
+              "paint": {
+                "buttons": [
+                  {
+                    "glyph_bounds": [
+                      801,
+                      357,
+                      868,
+                      369
+                    ],
+                    "glyph_measurement": "palette-glyph-pixels",
+                    "label": "CITIZEN",
+                    "plate_bounds": [
+                      684,
+                      344,
+                      971,
+                      378
+                    ],
+                    "plate_measurement": "palette-fill-pixels",
+                    "selected": true
+                  },
+                  {
+                    "glyph_bounds": [
+                      783,
+                      432,
+                      888,
+                      444
+                    ],
+                    "glyph_measurement": "palette-glyph-pixels",
+                    "label": "SPECIALIST",
+                    "plate_bounds": [
+                      684,
+                      419,
+                      971,
+                      453
+                    ],
+                    "plate_measurement": "palette-fill-pixels",
+                    "selected": false
+                  },
+                  {
+                    "glyph_bounds": [
+                      800,
+                      507,
+                      871,
+                      519
+                    ],
+                    "glyph_measurement": "palette-glyph-pixels",
+                    "label": "TALENT",
+                    "plate_bounds": [
+                      684,
+                      494,
+                      971,
+                      528
+                    ],
+                    "plate_measurement": "palette-fill-pixels",
+                    "selected": false
+                  },
+                  {
+                    "glyph_bounds": [
+                      787,
+                      582,
+                      884,
+                      594
+                    ],
+                    "glyph_measurement": "palette-glyph-pixels",
+                    "label": "LIBRARIAN",
+                    "plate_bounds": [
+                      684,
+                      569,
+                      971,
+                      603
+                    ],
+                    "plate_measurement": "palette-fill-pixels",
+                    "selected": false
+                  },
+                  {
+                    "glyph_bounds": [
+                      795,
+                      657,
+                      874,
+                      669
+                    ],
+                    "glyph_measurement": "palette-glyph-pixels",
+                    "label": "THINKER",
+                    "plate_bounds": [
+                      684,
+                      644,
+                      971,
+                      678
+                    ],
+                    "plate_measurement": "palette-fill-pixels",
+                    "selected": false
+                  },
+                  {
+                    "glyph_bounds": [
+                      779,
+                      732,
+                      891,
+                      744
+                    ],
+                    "glyph_measurement": "palette-glyph-pixels",
+                    "label": "TRANSCEND",
+                    "plate_bounds": [
+                      684,
+                      719,
+                      971,
+                      753
+                    ],
+                    "plate_measurement": "palette-fill-pixels",
+                    "selected": false
+                  }
+                ],
+                "caption": {
+                  "bounds": [
+                    711,
+                    262,
+                    945,
+                    274
+                  ],
+                  "label": "PICK A DIFFICULTY LEVEL"
+                },
+                "caption_plate": [
+                  689,
+                  256,
+                  966,
+                  278
+                ],
+                "size": [
+                  1024,
+                  768
+                ],
+                "space": "viewport-pixels-top-left"
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            }
+          },
+          {
+            "id": "scenario-factions",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    543,
+                    732,
+                    591,
+                    744
+                  ],
+                  "label": "OTHER",
+                  "plate_bounds": [
+                    482,
+                    728,
+                    653,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    735,
+                    732,
+                    754,
+                    744
+                  ],
+                  "label": "OK",
+                  "plate_bounds": [
+                    659,
+                    728,
+                    830,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    893,
+                    732,
+                    950,
+                    744
+                  ],
+                  "label": "CANCEL",
+                  "plate_bounds": [
+                    836,
+                    728,
+                    1007,
+                    748
+                  ]
+                }
+              ],
+              "frame": [
+                472,
+                621,
+                1019,
+                763
+              ],
+              "profile": {
+                "frame": [
+                  50,
+                  50,
+                  703,
+                  243
+                ],
+                "portrait_frame": [
+                  55,
+                  62,
+                  186,
+                  219
+                ],
+                "text_glyph_bounds": [
+                  195,
+                  68,
+                  694,
+                  203
+                ]
+              },
+              "rows": [
+                {
+                  "bounds": [
+                    482,
+                    659,
+                    1007,
+                    675
+                  ],
+                  "epithet_bounds": [
+                    918,
+                    661,
+                    1007,
+                    675
+                  ],
+                  "label": "HUMAN HIVE",
+                  "name_bounds": [
+                    489,
+                    661,
+                    569,
+                    673
+                  ],
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    482,
+                    678,
+                    1007,
+                    694
+                  ],
+                  "epithet_bounds": [
+                    893,
+                    680,
+                    1002,
+                    694
+                  ],
+                  "label": "SPARTAN FEDERATION",
+                  "name_bounds": [
+                    489,
+                    680,
+                    618,
+                    694
+                  ],
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    482,
+                    697,
+                    1007,
+                    713
+                  ],
+                  "epithet_bounds": [
+                    862,
+                    699,
+                    1007,
+                    713
+                  ],
+                  "label": "THE LORD'S BELIEVERS",
+                  "name_bounds": [
+                    488,
+                    699,
+                    631,
+                    711
+                  ],
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "glyph_bounds": [
+                  676,
+                  632,
+                  812,
+                  642
+                ],
+                "label": "CHOOSE A FACTION"
+              },
+              "view": "scenario-roster"
+            }
+          },
+          {
+            "id": "customize-defaults",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    399,
+                    732,
+                    511,
+                    744
+                  ],
+                  "label": "RESTORE DEFAULTS",
+                  "plate_bounds": [
+                    347,
+                    728,
+                    563,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    667,
+                    732,
+                    686,
+                    744
+                  ],
+                  "label": "OK",
+                  "plate_bounds": [
+                    569,
+                    728,
+                    785,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    871,
+                    732,
+                    928,
+                    744
+                  ],
+                  "label": "CANCEL",
+                  "plate_bounds": [
+                    791,
+                    728,
+                    1007,
+                    748
+                  ]
+                }
+              ],
+              "fields": [
+                {
+                  "label": "NAME",
+                  "label_bounds": [
+                    351,
+                    554,
+                    392,
+                    566
+                  ],
+                  "selection": [
+                    432,
+                    550,
+                    491,
+                    570
+                  ],
+                  "value": {
+                    "bounds": [
+                      433,
+                      554,
+                      491,
+                      568
+                    ],
+                    "label": "SANTIAGO"
+                  }
+                },
+                {
+                  "label": "FORMAL",
+                  "label_bounds": [
+                    351,
+                    577,
+                    400,
+                    589
+                  ],
+                  "selection": [
+                    432,
+                    573,
+                    560,
+                    593
+                  ],
+                  "value": {
+                    "bounds": [
+                      433,
+                      577,
+                      560,
+                      591
+                    ],
+                    "label": "SPARTAN FEDERATION"
+                  }
+                },
+                {
+                  "label": "NOUN",
+                  "label_bounds": [
+                    351,
+                    600,
+                    388,
+                    612
+                  ],
+                  "selection": [
+                    432,
+                    596,
+                    492,
+                    616
+                  ],
+                  "value": {
+                    "bounds": [
+                      433,
+                      600,
+                      491,
+                      614
+                    ],
+                    "label": "SPARTANS"
+                  }
+                },
+                {
+                  "label": "ADJECTIVE",
+                  "label_bounds": [
+                    350,
+                    623,
+                    418,
+                    638
+                  ],
+                  "selection": [
+                    432,
+                    619,
+                    484,
+                    639
+                  ],
+                  "value": {
+                    "bounds": [
+                      433,
+                      623,
+                      483,
+                      637
+                    ],
+                    "label": "SPARTAN"
+                  }
+                },
+                {
+                  "label": "TITLE",
+                  "label_bounds": [
+                    350,
+                    646,
+                    378,
+                    658
+                  ],
+                  "selection": [
+                    432,
+                    642,
+                    482,
+                    662
+                  ],
+                  "value": {
+                    "bounds": [
+                      433,
+                      646,
+                      480,
+                      658
+                    ],
+                    "label": "COLONEL"
+                  }
+                },
+                {
+                  "label": "DESCRIPTION",
+                  "label_bounds": [
+                    351,
+                    669,
+                    427,
+                    684
+                  ],
+                  "selection": [
+                    432,
+                    665,
+                    481,
+                    685
+                  ],
+                  "value": {
+                    "bounds": [
+                      432,
+                      669,
+                      481,
+                      683
+                    ],
+                    "label": "VIGILANT"
+                  }
+                },
+                {
+                  "label": "GENDER",
+                  "label_bounds": [
+                    351,
+                    692,
+                    401,
+                    704
+                  ],
+                  "selection": [
+                    432,
+                    688,
+                    481,
+                    708
+                  ],
+                  "value": {
+                    "bounds": [
+                      433,
+                      692,
+                      481,
+                      704
+                    ],
+                    "label": "FEMALE"
+                  }
+                }
+              ],
+              "fields_frame": [
+                344,
+                546,
+                1010,
+                716
+              ],
+              "frame": [
+                337,
+                511,
+                1019,
+                763
+              ],
+              "profile": {
+                "frame": [
+                  50,
+                  50,
+                  703,
+                  243
+                ],
+                "portrait_frame": [
+                  55,
+                  62,
+                  186,
+                  219
+                ],
+                "text_glyph_bounds": [
+                  195,
+                  68,
+                  694,
+                  203
+                ]
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "glyph_bounds": [
+                  582,
+                  522,
+                  772,
+                  532
+                ],
+                "label": "CUSTOMIZE YOUR FACTION"
+              },
+              "view": "customize-faction"
+            }
+          },
+          {
+            "id": "custom-name-draft",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    399,
+                    732,
+                    511,
+                    744
+                  ],
+                  "label": "RESTORE DEFAULTS",
+                  "plate_bounds": [
+                    347,
+                    728,
+                    563,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    667,
+                    732,
+                    686,
+                    744
+                  ],
+                  "label": "OK",
+                  "plate_bounds": [
+                    569,
+                    728,
+                    785,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    871,
+                    732,
+                    928,
+                    744
+                  ],
+                  "label": "CANCEL",
+                  "plate_bounds": [
+                    791,
+                    728,
+                    1007,
+                    748
+                  ]
+                }
+              ],
+              "caret_phases": [
+                {
+                  "label": "Name insertion caret",
+                  "visible": false
+                },
+                {
+                  "bounds": [
+                    481,
+                    552,
+                    482,
+                    570
+                  ],
+                  "label": "Name insertion caret",
+                  "visible": true
+                }
+              ],
+              "fields": [
+                {
+                  "label": "NAME",
+                  "label_bounds": [
+                    351,
+                    554,
+                    392,
+                    566
+                  ],
+                  "selection": null,
+                  "value": {
+                    "bounds": [
+                      432,
+                      554,
+                      479,
+                      566
+                    ],
+                    "label": "TRACE"
+                  }
+                },
+                {
+                  "label": "FORMAL",
+                  "label_bounds": [
+                    351,
+                    577,
+                    400,
+                    589
+                  ],
+                  "selection": [
+                    432,
+                    573,
+                    560,
+                    593
+                  ],
+                  "value": {
+                    "bounds": [
+                      433,
+                      577,
+                      560,
+                      591
+                    ],
+                    "label": "SPARTAN FEDERATION"
+                  }
+                },
+                {
+                  "label": "NOUN",
+                  "label_bounds": [
+                    351,
+                    600,
+                    388,
+                    612
+                  ],
+                  "selection": [
+                    432,
+                    596,
+                    492,
+                    616
+                  ],
+                  "value": {
+                    "bounds": [
+                      433,
+                      600,
+                      491,
+                      614
+                    ],
+                    "label": "SPARTANS"
+                  }
+                },
+                {
+                  "label": "ADJECTIVE",
+                  "label_bounds": [
+                    350,
+                    623,
+                    418,
+                    638
+                  ],
+                  "selection": [
+                    432,
+                    619,
+                    484,
+                    639
+                  ],
+                  "value": {
+                    "bounds": [
+                      433,
+                      623,
+                      483,
+                      637
+                    ],
+                    "label": "SPARTAN"
+                  }
+                },
+                {
+                  "label": "TITLE",
+                  "label_bounds": [
+                    350,
+                    646,
+                    378,
+                    658
+                  ],
+                  "selection": [
+                    432,
+                    642,
+                    482,
+                    662
+                  ],
+                  "value": {
+                    "bounds": [
+                      433,
+                      646,
+                      480,
+                      658
+                    ],
+                    "label": "COLONEL"
+                  }
+                },
+                {
+                  "label": "DESCRIPTION",
+                  "label_bounds": [
+                    351,
+                    669,
+                    427,
+                    684
+                  ],
+                  "selection": [
+                    432,
+                    665,
+                    481,
+                    685
+                  ],
+                  "value": {
+                    "bounds": [
+                      432,
+                      669,
+                      481,
+                      683
+                    ],
+                    "label": "VIGILANT"
+                  }
+                },
+                {
+                  "label": "GENDER",
+                  "label_bounds": [
+                    351,
+                    692,
+                    401,
+                    704
+                  ],
+                  "selection": [
+                    432,
+                    688,
+                    481,
+                    708
+                  ],
+                  "value": {
+                    "bounds": [
+                      433,
+                      692,
+                      481,
+                      704
+                    ],
+                    "label": "FEMALE"
+                  }
+                }
+              ],
+              "fields_frame": [
+                344,
+                546,
+                1010,
+                716
+              ],
+              "frame": [
+                337,
+                511,
+                1019,
+                763
+              ],
+              "profile": {
+                "frame": [
+                  50,
+                  50,
+                  703,
+                  243
+                ],
+                "portrait_frame": [
+                  55,
+                  62,
+                  186,
+                  219
+                ],
+                "text_glyph_bounds": [
+                  195,
+                  68,
+                  694,
+                  203
+                ]
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "glyph_bounds": [
+                  582,
+                  522,
+                  772,
+                  532
+                ],
+                "label": "CUSTOMIZE YOUR FACTION"
+              },
+              "view": "customize-faction"
+            }
+          },
+          {
+            "id": "custom-restored",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    399,
+                    732,
+                    511,
+                    744
+                  ],
+                  "label": "RESTORE DEFAULTS",
+                  "plate_bounds": [
+                    347,
+                    728,
+                    563,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    667,
+                    732,
+                    686,
+                    744
+                  ],
+                  "label": "OK",
+                  "plate_bounds": [
+                    569,
+                    728,
+                    785,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    871,
+                    732,
+                    928,
+                    744
+                  ],
+                  "label": "CANCEL",
+                  "plate_bounds": [
+                    791,
+                    728,
+                    1007,
+                    748
+                  ]
+                }
+              ],
+              "fields": [
+                {
+                  "label": "NAME",
+                  "label_bounds": [
+                    351,
+                    554,
+                    392,
+                    566
+                  ],
+                  "selection": [
+                    432,
+                    550,
+                    491,
+                    570
+                  ],
+                  "value": {
+                    "bounds": [
+                      433,
+                      554,
+                      491,
+                      568
+                    ],
+                    "label": "SANTIAGO"
+                  }
+                },
+                {
+                  "label": "FORMAL",
+                  "label_bounds": [
+                    351,
+                    577,
+                    400,
+                    589
+                  ],
+                  "selection": [
+                    432,
+                    573,
+                    560,
+                    593
+                  ],
+                  "value": {
+                    "bounds": [
+                      433,
+                      577,
+                      560,
+                      591
+                    ],
+                    "label": "SPARTAN FEDERATION"
+                  }
+                },
+                {
+                  "label": "NOUN",
+                  "label_bounds": [
+                    351,
+                    600,
+                    388,
+                    612
+                  ],
+                  "selection": [
+                    432,
+                    596,
+                    492,
+                    616
+                  ],
+                  "value": {
+                    "bounds": [
+                      433,
+                      600,
+                      491,
+                      614
+                    ],
+                    "label": "SPARTANS"
+                  }
+                },
+                {
+                  "label": "ADJECTIVE",
+                  "label_bounds": [
+                    350,
+                    623,
+                    418,
+                    638
+                  ],
+                  "selection": [
+                    432,
+                    619,
+                    484,
+                    639
+                  ],
+                  "value": {
+                    "bounds": [
+                      433,
+                      623,
+                      483,
+                      637
+                    ],
+                    "label": "SPARTAN"
+                  }
+                },
+                {
+                  "label": "TITLE",
+                  "label_bounds": [
+                    350,
+                    646,
+                    378,
+                    658
+                  ],
+                  "selection": [
+                    432,
+                    642,
+                    482,
+                    662
+                  ],
+                  "value": {
+                    "bounds": [
+                      433,
+                      646,
+                      480,
+                      658
+                    ],
+                    "label": "COLONEL"
+                  }
+                },
+                {
+                  "label": "DESCRIPTION",
+                  "label_bounds": [
+                    351,
+                    669,
+                    427,
+                    684
+                  ],
+                  "selection": [
+                    432,
+                    665,
+                    481,
+                    685
+                  ],
+                  "value": {
+                    "bounds": [
+                      432,
+                      669,
+                      481,
+                      683
+                    ],
+                    "label": "VIGILANT"
+                  }
+                },
+                {
+                  "label": "GENDER",
+                  "label_bounds": [
+                    351,
+                    692,
+                    401,
+                    704
+                  ],
+                  "selection": [
+                    432,
+                    688,
+                    481,
+                    708
+                  ],
+                  "value": {
+                    "bounds": [
+                      433,
+                      692,
+                      481,
+                      704
+                    ],
+                    "label": "FEMALE"
+                  }
+                }
+              ],
+              "fields_frame": [
+                344,
+                546,
+                1010,
+                716
+              ],
+              "frame": [
+                337,
+                511,
+                1019,
+                763
+              ],
+              "profile": null,
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "glyph_bounds": [
+                  582,
+                  522,
+                  772,
+                  532
+                ],
+                "label": "CUSTOMIZE YOUR FACTION"
+              },
+              "view": "customize-faction"
+            }
+          },
+          {
+            "id": "custom-canceled",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    543,
+                    732,
+                    591,
+                    744
+                  ],
+                  "label": "OTHER",
+                  "plate_bounds": [
+                    482,
+                    728,
+                    653,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    735,
+                    732,
+                    754,
+                    744
+                  ],
+                  "label": "OK",
+                  "plate_bounds": [
+                    659,
+                    728,
+                    830,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    893,
+                    732,
+                    950,
+                    744
+                  ],
+                  "label": "CANCEL",
+                  "plate_bounds": [
+                    836,
+                    728,
+                    1007,
+                    748
+                  ]
+                }
+              ],
+              "frame": [
+                472,
+                621,
+                1019,
+                763
+              ],
+              "profile": {
+                "frame": [
+                  50,
+                  50,
+                  703,
+                  243
+                ],
+                "portrait_frame": [
+                  55,
+                  62,
+                  186,
+                  219
+                ],
+                "text_glyph_bounds": [
+                  195,
+                  68,
+                  694,
+                  203
+                ]
+              },
+              "rows": [
+                {
+                  "bounds": [
+                    482,
+                    659,
+                    1007,
+                    675
+                  ],
+                  "epithet_bounds": [
+                    918,
+                    661,
+                    1007,
+                    675
+                  ],
+                  "label": "HUMAN HIVE",
+                  "name_bounds": [
+                    489,
+                    661,
+                    569,
+                    673
+                  ],
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    482,
+                    678,
+                    1007,
+                    694
+                  ],
+                  "epithet_bounds": [
+                    893,
+                    680,
+                    1002,
+                    694
+                  ],
+                  "label": "SPARTAN FEDERATION",
+                  "name_bounds": [
+                    489,
+                    680,
+                    618,
+                    694
+                  ],
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    482,
+                    697,
+                    1007,
+                    713
+                  ],
+                  "epithet_bounds": [
+                    862,
+                    699,
+                    1007,
+                    713
+                  ],
+                  "label": "THE LORD'S BELIEVERS",
+                  "name_bounds": [
+                    488,
+                    699,
+                    631,
+                    711
+                  ],
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "glyph_bounds": [
+                  676,
+                  632,
+                  812,
+                  642
+                ],
+                "label": "CHOOSE A FACTION"
+              },
+              "view": "scenario-roster"
+            }
+          },
+          {
+            "id": "santiago-name",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    404,
+                    732,
+                    511,
+                    745
+                  ],
+                  "label": "CHANGE GENDER",
+                  "plate_bounds": [
+                    347,
+                    728,
+                    563,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    667,
+                    732,
+                    686,
+                    744
+                  ],
+                  "label": "OK",
+                  "plate_bounds": [
+                    569,
+                    728,
+                    785,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    871,
+                    732,
+                    928,
+                    744
+                  ],
+                  "label": "CANCEL",
+                  "plate_bounds": [
+                    791,
+                    728,
+                    1007,
+                    748
+                  ]
+                }
+              ],
+              "field_outline": [
+                344,
+                684,
+                1010,
+                716
+              ],
+              "frame": [
+                337,
+                649,
+                1019,
+                763
+              ],
+              "name": {
+                "bounds": [
+                  464,
+                  692,
+                  522,
+                  707
+                ],
+                "label": "SANTIAGO"
+              },
+              "name_selection_bounds": [
+                463,
+                688,
+                522,
+                708
+              ],
+              "profile": {
+                "frame": [
+                  50,
+                  50,
+                  703,
+                  243
+                ],
+                "portrait_frame": [
+                  55,
+                  62,
+                  186,
+                  219
+                ],
+                "text_glyph_bounds": [
+                  195,
+                  68,
+                  694,
+                  203
+                ]
+              },
+              "prompt": {
+                "bounds": [
+                  351,
+                  692,
+                  458,
+                  707
+                ],
+                "label": "NAME (FEMALE):"
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "glyph_bounds": [
+                  611,
+                  660,
+                  745,
+                  670
+                ],
+                "label": "ENTER YOUR NAME"
+              },
+              "view": "name"
+            }
+          },
+          {
+            "id": "one-human",
+            "locations": {
+              "buttons": [
+                {
+                  "bounds": [
+                    198,
+                    465,
+                    508,
+                    485
+                  ],
+                  "glyph_bounds": [
+                    343,
+                    469,
+                    362,
+                    481
+                  ],
+                  "label": "OK"
+                },
+                {
+                  "bounds": [
+                    514,
+                    465,
+                    824,
+                    485
+                  ],
+                  "glyph_bounds": [
+                    641,
+                    469,
+                    698,
+                    481
+                  ],
+                  "label": "CANCEL"
+                }
+              ],
+              "choices": [
+                {
+                  "bounds": [
+                    197,
+                    413,
+                    824,
+                    433
+                  ],
+                  "glyph_bounds": [
+                    201,
+                    417,
+                    218,
+                    429
+                  ],
+                  "label": "NO",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    197,
+                    435,
+                    824,
+                    455
+                  ],
+                  "glyph_bounds": [
+                    200,
+                    439,
+                    226,
+                    451
+                  ],
+                  "label": "YES",
+                  "selected": false
+                }
+              ],
+              "frame": [
+                187,
+                268,
+                836,
+                500
+              ],
+              "heading": {
+                "bounds": [
+                  198,
+                  306,
+                  502,
+                  321
+                ],
+                "label": "HUMAN-CONTROLLED FACTIONS CURRENTLY IN GAME:"
+              },
+              "leaders": [
+                {
+                  "bounds": [
+                    198,
+                    346,
+                    423,
+                    361
+                  ],
+                  "label": "COLONEL SANTIAGO OF THE SPARTANS"
+                }
+              ],
+              "prompt": {
+                "bounds": [
+                  198,
+                  386,
+                  580,
+                  401
+                ],
+                "label": "DO YOU WISH TO ADD ANOTHER HUMAN PLAYER TO THIS GAME?"
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "bounds": [
+                  432,
+                  279,
+                  587,
+                  289
+                ],
+                "label": "HOTSEAT/EMAIL GAME"
+              },
+              "view": "participants"
+            }
+          },
+          {
+            "id": "add-human",
+            "locations": {
+              "buttons": [
+                {
+                  "bounds": [
+                    198,
+                    465,
+                    508,
+                    485
+                  ],
+                  "glyph_bounds": [
+                    343,
+                    469,
+                    362,
+                    481
+                  ],
+                  "label": "OK"
+                },
+                {
+                  "bounds": [
+                    514,
+                    465,
+                    824,
+                    485
+                  ],
+                  "glyph_bounds": [
+                    641,
+                    469,
+                    698,
+                    481
+                  ],
+                  "label": "CANCEL"
+                }
+              ],
+              "choices": [
+                {
+                  "bounds": [
+                    197,
+                    413,
+                    824,
+                    433
+                  ],
+                  "glyph_bounds": [
+                    201,
+                    417,
+                    218,
+                    429
+                  ],
+                  "label": "NO",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    197,
+                    435,
+                    824,
+                    455
+                  ],
+                  "glyph_bounds": [
+                    200,
+                    439,
+                    226,
+                    451
+                  ],
+                  "label": "YES",
+                  "selected": true
+                }
+              ],
+              "frame": [
+                187,
+                268,
+                836,
+                500
+              ],
+              "heading": {
+                "bounds": [
+                  198,
+                  306,
+                  502,
+                  321
+                ],
+                "label": "HUMAN-CONTROLLED FACTIONS CURRENTLY IN GAME:"
+              },
+              "leaders": [
+                {
+                  "bounds": [
+                    198,
+                    346,
+                    423,
+                    361
+                  ],
+                  "label": "COLONEL SANTIAGO OF THE SPARTANS"
+                }
+              ],
+              "prompt": {
+                "bounds": [
+                  198,
+                  386,
+                  580,
+                  401
+                ],
+                "label": "DO YOU WISH TO ADD ANOTHER HUMAN PLAYER TO THIS GAME?"
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "bounds": [
+                  432,
+                  279,
+                  587,
+                  289
+                ],
+                "label": "HOTSEAT/EMAIL GAME"
+              },
+              "view": "participants"
+            }
+          },
+          {
+            "id": "second-human-roster",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    543,
+                    732,
+                    591,
+                    744
+                  ],
+                  "label": "OTHER",
+                  "plate_bounds": [
+                    482,
+                    728,
+                    653,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    735,
+                    732,
+                    754,
+                    744
+                  ],
+                  "label": "OK",
+                  "plate_bounds": [
+                    659,
+                    728,
+                    830,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    893,
+                    732,
+                    950,
+                    744
+                  ],
+                  "label": "CANCEL",
+                  "plate_bounds": [
+                    836,
+                    728,
+                    1007,
+                    748
+                  ]
+                }
+              ],
+              "frame": [
+                472,
+                621,
+                1019,
+                763
+              ],
+              "profile": {
+                "frame": [
+                  50,
+                  50,
+                  703,
+                  243
+                ],
+                "portrait_frame": [
+                  55,
+                  62,
+                  186,
+                  219
+                ],
+                "text_glyph_bounds": [
+                  195,
+                  68,
+                  694,
+                  203
+                ]
+              },
+              "rows": [
+                {
+                  "bounds": [
+                    482,
+                    659,
+                    1007,
+                    675
+                  ],
+                  "epithet_bounds": [
+                    918,
+                    661,
+                    1007,
+                    675
+                  ],
+                  "label": "HUMAN HIVE",
+                  "name_bounds": [
+                    489,
+                    661,
+                    569,
+                    673
+                  ],
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    482,
+                    678,
+                    1007,
+                    694
+                  ],
+                  "epithet_bounds": [
+                    893,
+                    680,
+                    1002,
+                    694
+                  ],
+                  "label": "SPARTAN FEDERATION",
+                  "name_bounds": [
+                    489,
+                    680,
+                    618,
+                    694
+                  ],
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    482,
+                    697,
+                    1007,
+                    713
+                  ],
+                  "epithet_bounds": [
+                    862,
+                    699,
+                    1007,
+                    713
+                  ],
+                  "label": "THE LORD'S BELIEVERS",
+                  "name_bounds": [
+                    488,
+                    699,
+                    631,
+                    711
+                  ],
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "glyph_bounds": [
+                  676,
+                  632,
+                  812,
+                  642
+                ],
+                "label": "CHOOSE A FACTION"
+              },
+              "view": "scenario-roster"
+            }
+          },
+          {
+            "id": "hive-selected",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    543,
+                    732,
+                    591,
+                    744
+                  ],
+                  "label": "OTHER",
+                  "plate_bounds": [
+                    482,
+                    728,
+                    653,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    735,
+                    732,
+                    754,
+                    744
+                  ],
+                  "label": "OK",
+                  "plate_bounds": [
+                    659,
+                    728,
+                    830,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    893,
+                    732,
+                    950,
+                    744
+                  ],
+                  "label": "CANCEL",
+                  "plate_bounds": [
+                    836,
+                    728,
+                    1007,
+                    748
+                  ]
+                }
+              ],
+              "frame": [
+                472,
+                621,
+                1019,
+                763
+              ],
+              "profile": {
+                "frame": [
+                  50,
+                  50,
+                  703,
+                  246
+                ],
+                "portrait_frame": [
+                  55,
+                  62,
+                  186,
+                  219
+                ],
+                "text_glyph_bounds": [
+                  195,
+                  68,
+                  695,
+                  223
+                ]
+              },
+              "rows": [
+                {
+                  "bounds": [
+                    482,
+                    659,
+                    1007,
+                    675
+                  ],
+                  "epithet_bounds": [
+                    918,
+                    661,
+                    1007,
+                    675
+                  ],
+                  "label": "HUMAN HIVE",
+                  "name_bounds": [
+                    489,
+                    661,
+                    569,
+                    673
+                  ],
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    482,
+                    678,
+                    1007,
+                    694
+                  ],
+                  "epithet_bounds": [
+                    893,
+                    680,
+                    1002,
+                    694
+                  ],
+                  "label": "SPARTAN FEDERATION",
+                  "name_bounds": [
+                    489,
+                    680,
+                    618,
+                    694
+                  ],
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    482,
+                    697,
+                    1007,
+                    713
+                  ],
+                  "epithet_bounds": [
+                    862,
+                    699,
+                    1007,
+                    713
+                  ],
+                  "label": "THE LORD'S BELIEVERS",
+                  "name_bounds": [
+                    488,
+                    699,
+                    631,
+                    711
+                  ],
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "glyph_bounds": [
+                  676,
+                  632,
+                  812,
+                  642
+                ],
+                "label": "CHOOSE A FACTION"
+              },
+              "view": "scenario-roster"
+            }
+          },
+          {
+            "id": "yang-name",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    404,
+                    732,
+                    511,
+                    745
+                  ],
+                  "label": "CHANGE GENDER",
+                  "plate_bounds": [
+                    347,
+                    728,
+                    563,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    667,
+                    732,
+                    686,
+                    744
+                  ],
+                  "label": "OK",
+                  "plate_bounds": [
+                    569,
+                    728,
+                    785,
+                    748
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    871,
+                    732,
+                    928,
+                    744
+                  ],
+                  "label": "CANCEL",
+                  "plate_bounds": [
+                    791,
+                    728,
+                    1007,
+                    748
+                  ]
+                }
+              ],
+              "field_outline": [
+                344,
+                684,
+                1010,
+                716
+              ],
+              "frame": [
+                337,
+                649,
+                1019,
+                763
+              ],
+              "name": {
+                "bounds": [
+                  446,
+                  692,
+                  480,
+                  707
+                ],
+                "label": "YANG"
+              },
+              "name_selection_bounds": [
+                446,
+                688,
+                480,
+                708
+              ],
+              "profile": {
+                "frame": [
+                  50,
+                  50,
+                  703,
+                  246
+                ],
+                "portrait_frame": [
+                  55,
+                  62,
+                  186,
+                  219
+                ],
+                "text_glyph_bounds": [
+                  195,
+                  68,
+                  695,
+                  223
+                ]
+              },
+              "prompt": {
+                "bounds": [
+                  351,
+                  692,
+                  440,
+                  707
+                ],
+                "label": "NAME (MALE):"
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "glyph_bounds": [
+                  611,
+                  660,
+                  745,
+                  670
+                ],
+                "label": "ENTER YOUR NAME"
+              },
+              "view": "name"
+            }
+          },
+          {
+            "id": "two-humans",
+            "locations": {
+              "buttons": [
+                {
+                  "bounds": [
+                    198,
+                    475,
+                    508,
+                    495
+                  ],
+                  "glyph_bounds": [
+                    343,
+                    479,
+                    362,
+                    491
+                  ],
+                  "label": "OK"
+                },
+                {
+                  "bounds": [
+                    514,
+                    475,
+                    824,
+                    495
+                  ],
+                  "glyph_bounds": [
+                    641,
+                    479,
+                    698,
+                    491
+                  ],
+                  "label": "CANCEL"
+                }
+              ],
+              "choices": [
+                {
+                  "bounds": [
+                    197,
+                    423,
+                    824,
+                    443
+                  ],
+                  "glyph_bounds": [
+                    201,
+                    427,
+                    218,
+                    439
+                  ],
+                  "label": "NO",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    197,
+                    445,
+                    824,
+                    465
+                  ],
+                  "glyph_bounds": [
+                    200,
+                    449,
+                    226,
+                    461
+                  ],
+                  "label": "YES",
+                  "selected": false
+                }
+              ],
+              "frame": [
+                187,
+                258,
+                836,
+                510
+              ],
+              "heading": {
+                "bounds": [
+                  198,
+                  296,
+                  502,
+                  311
+                ],
+                "label": "HUMAN-CONTROLLED FACTIONS CURRENTLY IN GAME:"
+              },
+              "leaders": [
+                {
+                  "bounds": [
+                    198,
+                    336,
+                    379,
+                    351
+                  ],
+                  "label": "CHAIRMAN YANG OF THE HIVE"
+                },
+                {
+                  "bounds": [
+                    198,
+                    356,
+                    423,
+                    371
+                  ],
+                  "label": "COLONEL SANTIAGO OF THE SPARTANS"
+                }
+              ],
+              "prompt": {
+                "bounds": [
+                  198,
+                  396,
+                  580,
+                  411
+                ],
+                "label": "DO YOU WISH TO ADD ANOTHER HUMAN PLAYER TO THIS GAME?"
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "bounds": [
+                  432,
+                  269,
+                  587,
+                  279
+                ],
+                "label": "HOTSEAT/EMAIL GAME"
+              },
+              "view": "participants"
+            }
+          },
+          {
+            "id": "hive-briefing",
+            "locations": {
+              "frame": [
+                265,
+                285,
+                759,
+                474
+              ],
+              "ok": {
+                "bounds": [
+                  271,
+                  480,
+                  751,
+                  500
+                ],
+                "glyph": {
+                  "bounds": [
+                    501,
+                    484,
+                    520,
+                    496
+                  ],
+                  "label": "OK"
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "text_bounds": [
+                [
+                  272,
+                  311,
+                  754,
+                  326
+                ],
+                [
+                  272,
+                  331,
+                  754,
+                  346
+                ],
+                [
+                  271,
+                  351,
+                  734,
+                  366
+                ],
+                [
+                  271,
+                  371,
+                  754,
+                  386
+                ],
+                [
+                  271,
+                  391,
+                  721,
+                  406
+                ],
+                [
+                  272,
+                  411,
+                  479,
+                  423
+                ]
+              ],
+              "title": {
+                "bounds": [
+                  435,
+                  264,
+                  587,
+                  274
+                ],
+                "label": "DOGPILE ON THE HIVE"
+              },
+              "view": "briefing"
+            }
+          },
+          {
+            "id": "covered-hive-handoff",
+            "locations": {
+              "buttons": [
+                {
+                  "bounds": [
+                    181,
+                    474,
+                    508,
+                    494
+                  ],
+                  "glyph_bounds": [
+                    288,
+                    478,
+                    398,
+                    490
+                  ],
+                  "label": "SAVE AND EXIT"
+                },
+                {
+                  "bounds": [
+                    514,
+                    474,
+                    841,
+                    494
+                  ],
+                  "glyph_bounds": [
+                    668,
+                    478,
+                    687,
+                    490
+                  ],
+                  "label": "OK"
+                }
+              ],
+              "campaign_values_hidden": true,
+              "covered_regions": [
+                [
+                  0,
+                  0,
+                  1024,
+                  253
+                ],
+                [
+                  0,
+                  254,
+                  146,
+                  508
+                ],
+                [
+                  877,
+                  254,
+                  1024,
+                  508
+                ]
+              ],
+              "frame": [
+                175,
+                259,
+                849,
+                468
+              ],
+              "heading": {
+                "bounds": [
+                  439,
+                  313,
+                  580,
+                  325
+                ],
+                "label": "NEXT PLAYER TURN"
+              },
+              "hud": {
+                "controls": {
+                  "commlink": {
+                    "bounds": [
+                      908,
+                      533,
+                      1014,
+                      547
+                    ],
+                    "label": {
+                      "bounds": [
+                        923,
+                        535,
+                        1000,
+                        545
+                      ],
+                      "label": "COMMLINK"
+                    }
+                  },
+                  "globe": {
+                    "bounds": [
+                      904,
+                      726,
+                      961,
+                      757
+                    ]
+                  },
+                  "information": {
+                    "bounds": [
+                      734,
+                      654,
+                      754,
+                      674
+                    ],
+                    "label": {
+                      "bounds": [
+                        743,
+                        659,
+                        745,
+                        669
+                      ],
+                      "label": "I"
+                    }
+                  },
+                  "map-display": {
+                    "bounds": [
+                      957,
+                      726,
+                      1014,
+                      757
+                    ]
+                  },
+                  "menu": {
+                    "bounds": [
+                      11,
+                      531,
+                      117,
+                      545
+                    ],
+                    "label": {
+                      "bounds": [
+                        44,
+                        533,
+                        84,
+                        543
+                      ],
+                      "label": "MENU"
+                    }
+                  },
+                  "messages": {
+                    "bounds": [
+                      734,
+                      586,
+                      754,
+                      606
+                    ],
+                    "label": {
+                      "bounds": [
+                        739,
+                        591,
+                        750,
+                        601
+                      ],
+                      "label": "M"
+                    }
+                  },
+                  "turn-complete": {
+                    "bounds": [
+                      783,
+                      572,
+                      1016,
+                      595
+                    ],
+                    "label": {
+                      "bounds": [
+                        839,
+                        579,
+                        957,
+                        589
+                      ],
+                      "label": "TURN COMPLETE"
+                    }
+                  }
+                },
+                "panes": {
+                  "campaign": [
+                    785,
+                    725,
+                    901,
+                    757
+                  ],
+                  "central": [
+                    269,
+                    584,
+                    724,
+                    676
+                  ],
+                  "covered-info": [
+                    272,
+                    587,
+                    721,
+                    673
+                  ],
+                  "occupants": [
+                    139,
+                    703,
+                    764,
+                    759
+                  ],
+                  "overview": [
+                    780,
+                    599,
+                    1019,
+                    718
+                  ],
+                  "tile": [
+                    140,
+                    571,
+                    241,
+                    700
+                  ],
+                  "unit": [
+                    8,
+                    571,
+                    136,
+                    759
+                  ]
+                }
+              },
+              "leader": {
+                "bounds": [
+                  421,
+                  353,
+                  602,
+                  368
+                ],
+                "label": "CHAIRMAN YANG OF THE HIVE"
+              },
+              "password": {
+                "entered": false,
+                "entry_bounds": [
+                  405,
+                  441,
+                  841,
+                  460
+                ],
+                "prompt": {
+                  "bounds": [
+                    185,
+                    444,
+                    399,
+                    456
+                  ],
+                  "label": "SET PASSWORD OR PRESS ENTER:"
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "bounds": [
+                  403,
+                  266,
+                  614,
+                  276
+                ],
+                "label": "HOTSEAT/EMAIL MULTIPLAYER"
+              },
+              "year": {
+                "bounds": [
+                  461,
+                  393,
+                  562,
+                  405
+                ],
+                "label": "MISSION YEAR 0"
+              }
+            }
+          },
+          {
+            "id": "first-hive-turn",
+            "locations": {
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "vendetta": {
+                "frame": [
+                  177,
+                  267,
+                  849,
+                  356
+                ],
+                "ok": {
+                  "bounds": [
+                    181,
+                    362,
+                    841,
+                    382
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      501,
+                      366,
+                      520,
+                      378
+                    ],
+                    "label": "OK"
+                  }
+                },
+                "text_bounds": [
+                  [
+                    182,
+                    273,
+                    809,
+                    288
+                  ],
+                  [
+                    182,
+                    293,
+                    779,
+                    308
+                  ],
+                  [
+                    182,
+                    313,
+                    837,
+                    328
+                  ],
+                  [
+                    182,
+                    333,
+                    509,
+                    348
+                  ]
+                ],
+                "view": "vendetta",
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2251"
+                }
+              },
+              "welcome": {
+                "buttons": [
+                  {
+                    "glyph_bounds": [
+                      118,
+                      732,
+                      154,
+                      741
+                    ],
+                    "label": "TOUR",
+                    "plate_bounds": [
+                      24,
+                      725,
+                      246,
+                      745
+                    ]
+                  },
+                  {
+                    "glyph_bounds": [
+                      345,
+                      732,
+                      383,
+                      741
+                    ],
+                    "label": "CLOSE",
+                    "plate_bounds": [
+                      252,
+                      725,
+                      474,
+                      745
+                    ]
+                  }
+                ],
+                "connector_bounds": [
+                  249,
+                  310,
+                  529,
+                  550
+                ],
+                "frame": [
+                  12,
+                  556,
+                  493,
+                  755
+                ],
+                "message_glyph_bounds": [
+                  24,
+                  576,
+                  471,
+                  710
+                ],
+                "view": "map-guide"
+              }
+            }
+          },
+          {
+            "id": "tour-guide-alone",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    118,
+                    732,
+                    154,
+                    741
+                  ],
+                  "label": "TOUR",
+                  "plate_bounds": [
+                    24,
+                    725,
+                    246,
+                    745
+                  ]
+                },
+                {
+                  "glyph_bounds": [
+                    345,
+                    732,
+                    383,
+                    741
+                  ],
+                  "label": "CLOSE",
+                  "plate_bounds": [
+                    252,
+                    725,
+                    474,
+                    745
+                  ]
+                }
+              ],
+              "connector_bounds": [
+                249,
+                310,
+                529,
+                550
+              ],
+              "frame": [
+                12,
+                556,
+                493,
+                755
+              ],
+              "message_glyph_bounds": [
+                24,
+                576,
+                471,
+                710
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "view": "map-guide"
+            }
+          },
+          {
+            "id": "hive-map-ready",
+            "locations": {
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    852,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      832,
+                      743,
+                      852,
+                      752
+                    ],
+                    "label": "449"
+                  },
+                  "label": "ENERGY: 449"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2251"
+                }
+              },
+              "hud": {
+                "controls": {
+                  "commlink": {
+                    "bounds": [
+                      908,
+                      533,
+                      1014,
+                      547
+                    ],
+                    "label": {
+                      "bounds": [
+                        923,
+                        535,
+                        1000,
+                        545
+                      ],
+                      "label": "COMMLINK"
+                    }
+                  },
+                  "globe": {
+                    "bounds": [
+                      904,
+                      725,
+                      958,
+                      757
+                    ]
+                  },
+                  "information": {
+                    "bounds": [
+                      734,
+                      654,
+                      754,
+                      674
+                    ],
+                    "label": {
+                      "bounds": [
+                        743,
+                        659,
+                        745,
+                        669
+                      ],
+                      "label": "I"
+                    }
+                  },
+                  "map-display": {
+                    "bounds": [
+                      960,
+                      726,
+                      1014,
+                      757
+                    ]
+                  },
+                  "menu": {
+                    "bounds": [
+                      11,
+                      531,
+                      117,
+                      545
+                    ],
+                    "label": {
+                      "bounds": [
+                        44,
+                        533,
+                        84,
+                        543
+                      ],
+                      "label": "MENU"
+                    }
+                  },
+                  "messages": {
+                    "bounds": [
+                      734,
+                      586,
+                      754,
+                      606
+                    ],
+                    "label": {
+                      "bounds": [
+                        739,
+                        591,
+                        750,
+                        601
+                      ],
+                      "label": "M"
+                    }
+                  },
+                  "turn-complete": {
+                    "bounds": [
+                      783,
+                      572,
+                      1016,
+                      595
+                    ],
+                    "label": {
+                      "bounds": [
+                        839,
+                        579,
+                        957,
+                        589
+                      ],
+                      "label": "TURN COMPLETE"
+                    }
+                  }
+                },
+                "panes": {
+                  "campaign": [
+                    785,
+                    725,
+                    901,
+                    757
+                  ],
+                  "central": [
+                    266,
+                    581,
+                    759,
+                    679
+                  ],
+                  "occupants": [
+                    139,
+                    703,
+                    764,
+                    759
+                  ],
+                  "tile": [
+                    140,
+                    571,
+                    241,
+                    700
+                  ],
+                  "unit": [
+                    8,
+                    571,
+                    136,
+                    759
+                  ]
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "tile": {
+                "bounds": [
+                  189,
+                  681,
+                  232,
+                  692
+                ],
+                "label": "(20,42)"
+              },
+              "unit_home": {
+                "bounds": [
+                  15,
+                  684,
+                  106,
+                  695
+                ],
+                "label": "DISCIPLINE TUBES"
+              },
+              "unit_moves": {
+                "bounds": [
+                  15,
+                  698,
+                  61,
+                  707
+                ],
+                "label": "MOVES: 2"
+              },
+              "unit_name": {
+                "bounds": [
+                  38,
+                  642,
+                  105,
+                  651
+                ],
+                "label": "PROBE TEAM"
+              },
+              "unit_orders": {
+                "bounds": [
+                  15,
+                  712,
+                  70,
+                  721
+                ],
+                "label": "NO ORDERS"
+              },
+              "view": "first-hive-map",
+              "visible_base_labels": [
+                {
+                  "bounds": [
+                    242,
+                    13,
+                    334,
+                    22
+                  ],
+                  "label": "THE HAND OF GOD"
+                },
+                {
+                  "bounds": [
+                    739,
+                    60,
+                    796,
+                    69
+                  ],
+                  "label": "PLEX ANTHILL"
+                },
+                {
+                  "bounds": [
+                    246,
+                    162,
+                    334,
+                    173
+                  ],
+                  "label": "DEEP PASSAGES"
+                },
+                {
+                  "bounds": [
+                    478,
+                    186,
+                    577,
+                    197
+                  ],
+                  "label": "WORKING MAN HOLD"
+                },
+                {
+                  "bounds": [
+                    696,
+                    229,
+                    743,
+                    238
+                  ],
+                  "label": "THE HIVE"
+                },
+                {
+                  "bounds": [
+                    205,
+                    324,
+                    273,
+                    335
+                  ],
+                  "label": "FACTORY MAZE"
+                },
+                {
+                  "bounds": [
+                    484,
+                    330,
+                    575,
+                    341
+                  ],
+                  "label": "DISCIPLINE TUBES"
+                },
+                {
+                  "bounds": [
+                    683,
+                    427,
+                    760,
+                    436
+                  ],
+                  "label": "WORKER'S NEST"
+                },
+                {
+                  "bounds": [
+                    313,
+                    523,
+                    370,
+                    538
+                  ],
+                  "label": "IRONHOLM"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "a980d82d5c2e7258a5c92c1032e1c7adfb5e4c1b75d94636f4acb9f57ae6df7f",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "classic-hotseat-dogpile-v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "0a61eb3642df750c0d5e516c3e3efeb4ad5ae7e1ce3163617759449327952a01",
+    "kind": "original-executable",
+    "name": "smac-classic-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "1a933d956637dcf0a1c4df8ef53f5ec528ff19f87613505456c634628c30dbe5",
+  "version": 1
+}
