@@ -93,6 +93,13 @@ def point_space(key, parent_key, node, value):
     return None
 
 
+def tile_coordinate_columns(table):
+    columns = table.get('tile_columns')
+    if isinstance(columns, list) and columns.count('x') == columns.count('y') == 1:
+        return [columns.index('x'), columns.index('y')]
+    return None
+
+
 def walk_geometry(node, kinds, path=(), space=UNSPECIFIED, label=None, checkpoint=None):
     parent_key = path[-1] if path else ''
     if isinstance(node, dict):
@@ -123,6 +130,14 @@ def walk_geometry(node, kinds, path=(), space=UNSPECIFIED, label=None, checkpoin
                 yield 'rectangle', child_path, label, checkpoint, entry_space, value
             elif recorded_points and (position := point_space(key, parent_key, node, value)):
                 yield 'point', child_path, label, checkpoint, position, value
+            elif recorded_points and key == 'tiles' and isinstance(value, list) and (columns := tile_coordinate_columns(node)):
+                for index, row in enumerate(value):
+                    if not isinstance(row, list) or len(row) <= max(columns):
+                        continue
+                    coordinates = [row[column] for column in columns]
+                    if all(type(n) is int and n >= 0 for n in coordinates):
+                        x, y = coordinates
+                        yield 'point', (*child_path, index), f'Tile ({x},{y})', checkpoint, MAP_TILE, coordinates
             else:
                 yield from walk_geometry(value, kinds, child_path, entry_space, label, checkpoint)
     elif isinstance(node, list):
@@ -151,14 +166,21 @@ def locations(directory, kinds=('rectangle',)):
                 continue
             source_name = source.relative_to(directory).as_posix()
             for index, observation in enumerate(data['observations']):
-                for kind, path, label, checkpoint, space, value in walk_geometry(observation.get('output'), kinds):
+                output = observation.get('output')
+                for kind, path, label, checkpoint, space, value in walk_geometry(output, kinds):
                     entry = {'source': source_name, 'pointer': json_pointer(('observations', index, 'output', *path)),
                              'edition': ORIGINALS[executable], 'executable_sha256': executable,
                              'repeat': data['repeat'], 'case': observation['id'], 'checkpoint': checkpoint,
                              'label': label, 'space': space, 'kind': kind,
                              ('bounds' if kind == 'rectangle' else 'point'): value}
                     if kind == 'point' and type(path[-1]) is int:
-                        entry['fields'] = ['x', 'y']
+                        if path[-2] == 'tiles':
+                            table = output
+                            for part in path[:-2]:
+                                table = table[part]
+                            entry['fields'] = tile_coordinate_columns(table)
+                        else:
+                            entry['fields'] = ['x', 'y']
                     yield entry
 
 

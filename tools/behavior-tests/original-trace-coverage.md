@@ -2015,6 +2015,45 @@ caption are measured, and entity locations retain native visibility.
 [Original Hive reinforcement contract](state_trace/ai-hive-reinforcement-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-reinforcement.json)
 
+The classic Dogpile native case adds two all-actor and map checkpoints.
+Both human seats match every original position for 21 bases, 64 units and
+2,048 tiles on a 64 by 64 map. The independent native map flags agree on
+each occupied tile. After the original Believer turn, the native comparison
+retains unchanged bases and human positions, with a difference in Believer
+movement and roster across early runs. The complete varying world is
+retained in each run's private evidence. The location index exposes the
+actor fields and tile-row coordinate columns.
+[Original Dogpile native location contract](ui/classic-hotseat-dogpile-world.md) ·
+[Original observations](ui/observations/smac-gog-classic-hotseat-dogpile-world.json)
+
+The Empath Song pair adds 28 original checkpoints and twelve native
+events. In the declared player-initiated fight the original Workshop
+design raises the displayed odds from 6 to 2 to 9 to 2. Actual psi
+offense rises from 633 to 950 against the same 448 defense. Both units
+win and reach Green. Their final damage is four for the Scout and six
+for the Empath design. The original picker, odds, Proceed choice and
+post-battle controls have measured locations.
+[Original Empath Song contract](state_trace/design-workshop-empath-psi.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-empath-psi.json)
+
+The paired classic Governor turn adds 72 checkpoints. Both Conquer
+branches stage 11 minerals through the original editor, switch editing
+off and build one Scout Patrol on the ordinary turn into MY2102. Leaving
+Conquer active starts a Colony Pod. Turning automation off keeps Scout
+Patrol next. The two original notices and the updated city inventory,
+Support and Base Operations each have measured locations.
+[Original Governor turn contract](ui/classic-city-governor-turn.md) ·
+[Original observations](ui/observations/smac-gog-classic-city-governor-turn.json)
+
+The original Hive Pact counteroffer pair adds 20 all-player
+checkpoints with the same actual Treaty prefix. Yang rejects goodwill
+and offers further business. The threat changes the displayed stance
+to Ambivalent, raises Hive friction and patience, and ends the call.
+Both routes return with exactly the same bilateral Treaty fields.
+The original choices, focus, replies and Commlink have measured geometry.
+[Original Pact counteroffer contract](state_trace/ai-hive-pact-counteroffer-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-pact-counteroffer.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

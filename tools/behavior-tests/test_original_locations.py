@@ -120,6 +120,17 @@ class OriginalLocationsTests(unittest.TestCase):
         self.assertEqual(entry['bounds'], [481, 552, 482, 570])
         self.assertEqual(entry['space'], VIEWPORT_SPACE)
 
+    def test_original_tile_table_point_has_the_recorded_column_indices(self):
+        entry = next(row for row in locations(ROOT, ('point',))
+                     if row['label'] == 'Tile (1,3)' and row['source'].endswith('world-locations.json'))
+        self.assertEqual(entry['space'], MAP_TILE)
+        self.assertEqual(entry['point'], [1, 3])
+        self.assertEqual(entry['fields'], [1, 2])
+        table_row = json.loads((ROOT / entry['source']).read_text())
+        for part in entry['pointer'].split('/')[1:]:
+            table_row = table_row[int(part)] if isinstance(table_row, list) else table_row[part]
+        self.assertEqual([table_row[index] for index in entry['fields']], [1, 3])
+
     def test_original_actor_points_follow_slotted_coordinates_for_every_owner(self):
         rows = [row for row in locations(ROOT, ('point',))
                 if row['case'] == 'gaian-citizen-two-opponent-rounds' and row['checkpoint'] == 'first-city'
