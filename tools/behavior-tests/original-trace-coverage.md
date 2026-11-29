@@ -2448,6 +2448,16 @@ registered voting controls and result OK are measured.
 [Original Supreme Leader contract](ui/planetary-supreme-leader-vote.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-planetary-supreme-leader-vote.json)
 
+The original Economic Victory command adds fourteen checkpoints. With
+the declared Planetary Economics grant and 999 credits, the original
+shortcut stays on the map. At 1,000 credits the Chief Economist quotes
+1,000. Declining preserves the treasury. Approving spends it and schedules
+MY2121. The original deadline and stake persist through ordinary MY2102.
+The trace locates the economist dialog, separate decision controls and
+map HUD, alongside the native fields for all seven factions.
+[Original Economic Victory initiation contract](ui/energy-market.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-energy-market.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
