@@ -2005,6 +2005,16 @@ promotion and milestone controls, and the settled map for both routes.
 [Original Trance psi defense contract](state_trace/design-workshop-trance-psi.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-trance-psi.json)
 
+The Hive reinforcement case adds two all-player checkpoints and nine
+original native events. In the declared Vendetta opening, the Hive capital
+builds Scout Patrol, appends the new unit at (1, 3) with the capital as its
+home, and selects Colony Pod. The newly built Scout acts before the resident
+Scout in the same original turn. Both finish at the capital with order 2
+and three movement thirds spent. The original human turn controls and map
+caption are measured, and entity locations retain native visibility.
+[Original Hive reinforcement contract](state_trace/ai-hive-reinforcement-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-reinforcement.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
