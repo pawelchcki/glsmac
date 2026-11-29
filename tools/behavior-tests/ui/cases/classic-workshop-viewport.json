@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "Original Classic smaller viewport Workshop controls",
+  "cases": [
+    {
+      "id": "classic-workshop-colony-module-and-cancel-800-by-600",
+      "algorithm": "ui.classic_workshop_viewport.v1",
+      "input": {
+        "viewport_size": [800, 600],
+        "original_video_mode": 800,
+        "steps": [
+          {"id": "tour-offer", "action": "u", "view": "tour"},
+          {"id": "continue-to-workshop", "action": [323, 568], "view": "workshop"},
+          {"id": "open-weapon", "action": [184, 139], "view": "weapons"},
+          {"id": "escape-weapon", "action": "Escape", "view": "workshop"},
+          {"id": "reopen-weapon", "action": [184, 139], "view": "weapons"},
+          {"id": "hover-colony-module", "action": ["move", 616, 234], "view": "weapons-hover"},
+          {"id": "select-colony-module", "action": [615, 240], "view": "colony"},
+          {"id": "cancel-draft", "action": [617, 358], "view": "map"},
+          {"id": "reopen-after-cancel", "action": "u", "view": "workshop"},
+          {"id": "done", "action": [177, 357], "view": "map"}
+        ]
+      }
+    }
+  ]
+}

@@ -57,6 +57,7 @@ class ClassicMenuViewportTests(unittest.TestCase):
         output = StringIO()
         with redirect_stdout(output):
             self.assertEqual(main(["--edition", "classic", "--viewport", "800x600",
+                                   "--case", "classic-title-and-map-type-800-by-600",
                                    "--checkpoint", "map-type"]), 0)
         rows = [json.loads(line) for line in output.getvalue().splitlines()]
         self.assertEqual(len(rows), 10)

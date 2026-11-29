@@ -2929,6 +2929,16 @@ and retain the measured seven-player world and 1,600 tiles.
 [Original Commlink frequency contract](state_trace/first-contact-frequency-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-first-contact-frequency.json)
 
+The original Classic Workshop at 800×600 adds 21 checkpoints and 988
+measured rectangles. It follows the first-base confirmation and tour,
+then records the Workshop draft, Weapon picker, hover, Colony Module
+selection, Cancel, reopen and Done. The center anchors shift 112 pixels
+left and 168 pixels up from the 1024×768 recording. The roster pitch
+changes from 72 to 49 pixels, and the original painted action and picker
+edges keep their measured one- and five-pixel differences.
+[Classic 800×600 Workshop contract](ui/classic-workshop-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-workshop-viewport.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
