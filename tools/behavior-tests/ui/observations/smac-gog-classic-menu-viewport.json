@@ -1,0 +1,620 @@
+{
+  "captured_at": "2026-11-29T06:01:03.424768+00:00",
+  "observations": [
+    {
+      "case_sha256": "9794edf17e124f257294e9be08a562896aab4e66cf6cc2b29225d410fdbabea4",
+      "id": "classic-title-and-map-type-800-by-600",
+      "output": {
+        "size": [
+          800,
+          600
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "id": "main",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    553,
+                    114,
+                    670,
+                    126
+                  ],
+                  "label": "START GAME",
+                  "plate_bounds": [
+                    460,
+                    101,
+                    747,
+                    135
+                  ],
+                  "selected": true
+                },
+                {
+                  "glyph_bounds": [
+                    551,
+                    189,
+                    673,
+                    204
+                  ],
+                  "label": "QUICK START",
+                  "plate_bounds": [
+                    460,
+                    176,
+                    747,
+                    210
+                  ],
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    565,
+                    264,
+                    658,
+                    276
+                  ],
+                  "label": "SCENARIO",
+                  "plate_bounds": [
+                    460,
+                    251,
+                    747,
+                    285
+                  ],
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    557,
+                    339,
+                    665,
+                    351
+                  ],
+                  "label": "LOAD GAME",
+                  "plate_bounds": [
+                    460,
+                    326,
+                    747,
+                    360
+                  ],
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    548,
+                    414,
+                    675,
+                    426
+                  ],
+                  "label": "MULTIPLAYER",
+                  "plate_bounds": [
+                    460,
+                    401,
+                    747,
+                    435
+                  ],
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    546,
+                    489,
+                    676,
+                    501
+                  ],
+                  "label": "VIEW CREDITS",
+                  "plate_bounds": [
+                    460,
+                    476,
+                    747,
+                    510
+                  ],
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    563,
+                    564,
+                    660,
+                    576
+                  ],
+                  "label": "EXIT GAME",
+                  "plate_bounds": [
+                    460,
+                    551,
+                    747,
+                    585
+                  ],
+                  "selected": false
+                }
+              ],
+              "size": [
+                800,
+                600
+              ],
+              "space": "viewport-pixels-top-left"
+            }
+          },
+          {
+            "id": "quick-start-focused",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    553,
+                    114,
+                    670,
+                    126
+                  ],
+                  "label": "START GAME",
+                  "plate_bounds": [
+                    460,
+                    101,
+                    747,
+                    135
+                  ],
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    551,
+                    189,
+                    673,
+                    204
+                  ],
+                  "label": "QUICK START",
+                  "plate_bounds": [
+                    460,
+                    176,
+                    747,
+                    210
+                  ],
+                  "selected": true
+                },
+                {
+                  "glyph_bounds": [
+                    565,
+                    264,
+                    658,
+                    276
+                  ],
+                  "label": "SCENARIO",
+                  "plate_bounds": [
+                    460,
+                    251,
+                    747,
+                    285
+                  ],
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    557,
+                    339,
+                    665,
+                    351
+                  ],
+                  "label": "LOAD GAME",
+                  "plate_bounds": [
+                    460,
+                    326,
+                    747,
+                    360
+                  ],
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    548,
+                    414,
+                    675,
+                    426
+                  ],
+                  "label": "MULTIPLAYER",
+                  "plate_bounds": [
+                    460,
+                    401,
+                    747,
+                    435
+                  ],
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    546,
+                    489,
+                    676,
+                    501
+                  ],
+                  "label": "VIEW CREDITS",
+                  "plate_bounds": [
+                    460,
+                    476,
+                    747,
+                    510
+                  ],
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    563,
+                    564,
+                    660,
+                    576
+                  ],
+                  "label": "EXIT GAME",
+                  "plate_bounds": [
+                    460,
+                    551,
+                    747,
+                    585
+                  ],
+                  "selected": false
+                }
+              ],
+              "size": [
+                800,
+                600
+              ],
+              "space": "viewport-pixels-top-left"
+            }
+          },
+          {
+            "id": "start-game-focused",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    553,
+                    114,
+                    670,
+                    126
+                  ],
+                  "label": "START GAME",
+                  "plate_bounds": [
+                    460,
+                    101,
+                    747,
+                    135
+                  ],
+                  "selected": true
+                },
+                {
+                  "glyph_bounds": [
+                    551,
+                    189,
+                    673,
+                    204
+                  ],
+                  "label": "QUICK START",
+                  "plate_bounds": [
+                    460,
+                    176,
+                    747,
+                    210
+                  ],
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    565,
+                    264,
+                    658,
+                    276
+                  ],
+                  "label": "SCENARIO",
+                  "plate_bounds": [
+                    460,
+                    251,
+                    747,
+                    285
+                  ],
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    557,
+                    339,
+                    665,
+                    351
+                  ],
+                  "label": "LOAD GAME",
+                  "plate_bounds": [
+                    460,
+                    326,
+                    747,
+                    360
+                  ],
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    548,
+                    414,
+                    675,
+                    426
+                  ],
+                  "label": "MULTIPLAYER",
+                  "plate_bounds": [
+                    460,
+                    401,
+                    747,
+                    435
+                  ],
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    546,
+                    489,
+                    676,
+                    501
+                  ],
+                  "label": "VIEW CREDITS",
+                  "plate_bounds": [
+                    460,
+                    476,
+                    747,
+                    510
+                  ],
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    563,
+                    564,
+                    660,
+                    576
+                  ],
+                  "label": "EXIT GAME",
+                  "plate_bounds": [
+                    460,
+                    551,
+                    747,
+                    585
+                  ],
+                  "selected": false
+                }
+              ],
+              "size": [
+                800,
+                600
+              ],
+              "space": "viewport-pixels-top-left"
+            }
+          },
+          {
+            "id": "map-type",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    520,
+                    264,
+                    702,
+                    276
+                  ],
+                  "label": "MAKE RANDOM MAP",
+                  "plate_bounds": [
+                    460,
+                    251,
+                    747,
+                    285
+                  ],
+                  "selected": true
+                },
+                {
+                  "glyph_bounds": [
+                    494,
+                    339,
+                    728,
+                    351
+                  ],
+                  "label": "CUSTOMIZE RANDOM MAP",
+                  "plate_bounds": [
+                    460,
+                    326,
+                    747,
+                    360
+                  ],
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    517,
+                    414,
+                    705,
+                    426
+                  ],
+                  "label": "THE MAP OF PLANET",
+                  "plate_bounds": [
+                    460,
+                    401,
+                    747,
+                    435
+                  ],
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    510,
+                    489,
+                    713,
+                    501
+                  ],
+                  "label": "HUGE MAP OF PLANET",
+                  "plate_bounds": [
+                    460,
+                    476,
+                    747,
+                    510
+                  ],
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    542,
+                    564,
+                    680,
+                    576
+                  ],
+                  "label": "LOAD MAP FILE",
+                  "plate_bounds": [
+                    460,
+                    551,
+                    747,
+                    585
+                  ],
+                  "selected": false
+                }
+              ],
+              "size": [
+                800,
+                600
+              ],
+              "space": "viewport-pixels-top-left"
+            }
+          },
+          {
+            "id": "returned-main",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    553,
+                    114,
+                    670,
+                    126
+                  ],
+                  "label": "START GAME",
+                  "plate_bounds": [
+                    460,
+                    101,
+                    747,
+                    135
+                  ],
+                  "selected": true
+                },
+                {
+                  "glyph_bounds": [
+                    551,
+                    189,
+                    673,
+                    204
+                  ],
+                  "label": "QUICK START",
+                  "plate_bounds": [
+                    460,
+                    176,
+                    747,
+                    210
+                  ],
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    565,
+                    264,
+                    658,
+                    276
+                  ],
+                  "label": "SCENARIO",
+                  "plate_bounds": [
+                    460,
+                    251,
+                    747,
+                    285
+                  ],
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    557,
+                    339,
+                    665,
+                    351
+                  ],
+                  "label": "LOAD GAME",
+                  "plate_bounds": [
+                    460,
+                    326,
+                    747,
+                    360
+                  ],
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    548,
+                    414,
+                    675,
+                    426
+                  ],
+                  "label": "MULTIPLAYER",
+                  "plate_bounds": [
+                    460,
+                    401,
+                    747,
+                    435
+                  ],
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    546,
+                    489,
+                    676,
+                    501
+                  ],
+                  "label": "VIEW CREDITS",
+                  "plate_bounds": [
+                    460,
+                    476,
+                    747,
+                    510
+                  ],
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    563,
+                    564,
+                    660,
+                    576
+                  ],
+                  "label": "EXIT GAME",
+                  "plate_bounds": [
+                    460,
+                    551,
+                    747,
+                    585
+                  ],
+                  "selected": false
+                }
+              ],
+              "size": [
+                800,
+                600
+              ],
+              "space": "viewport-pixels-top-left"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "1074ebe4f1cd7838e09d1c50d1044fe40ef4a6fa9c46aa01b6fb91b4be95f61a",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.classic_menu_viewport.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "0a61eb3642df750c0d5e516c3e3efeb4ad5ae7e1ce3163617759449327952a01",
+    "kind": "original-executable",
+    "name": "smac-classic-original-ui"
+  },
+  "repeat": 2,
+  "suite_sha256": "bca88b00fa51668889fef18202fc62ddaccc98205b28a2c196842c0ccb9143c9",
+  "version": 1
+}

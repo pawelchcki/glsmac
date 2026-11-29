@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "name": "Original Classic smaller viewport menu locations",
+  "cases": [
+    {
+      "id": "classic-title-and-map-type-800-by-600",
+      "algorithm": "ui.classic_menu_viewport.v1",
+      "input": {
+        "viewport_size": [800, 600],
+        "original_video_mode": 800,
+        "sequence": ["title", "ArrowDown", "ArrowUp", "Enter", "Escape"]
+      }
+    }
+  ]
+}

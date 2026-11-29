@@ -2885,6 +2885,15 @@ and report text bands, city stock cells, map thumbnails, Datalinks content,
 covered Hotseat regions, and native terrain edits and tile readbacks. Each
 entry points to its original observed field and retains its coordinate space.
 
+The original Classic 800×600 viewport adds five title and map-menu
+checkpoints. Fresh original processes capture all 33 labels and button
+plates, including the Down, Up, Enter and Escape focus changes. Each
+measured glyph and plate matches the 1024×768 dimensions and shifts 224
+pixels left and 168 pixels up. The index contains the 66 measured
+rectangles in their original viewport coordinates.
+[Classic 800×600 menu contract](ui/classic-menu-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-menu-viewport.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
