@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "Original Scout Patrol command, preview and round trip",
+  "cases": [
+    {
+      "id": "original-scout-patrol-round-trip",
+      "algorithm": "ui.scout_patrol_locations.v1",
+      "input": {
+        "seed": 1,
+        "origin_tile": [19, 67],
+        "destination_tile": [17, 65],
+        "midpoint_tile": [18, 66]
+      }
+    }
+  ]
+}

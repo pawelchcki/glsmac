@@ -2777,6 +2777,17 @@ units across all seven player slots.
 [Classic natural landmark contract](ui/classic-natural-landmark.md) ·
 [Original observations](ui/observations/smac-gog-classic-natural-landmark.json)
 
+The original Scout Patrol adds seven measured checkpoints. The Action menu
+opens Patrol, and the left-button drag shows a green preview within
+[433,264,529,313] viewport pixels while the Scout remains selected at
+native (19,67). Releasing moves it to (18,66). Ordinary Turn Complete
+reaches (17,65) in MY2102, (18,66) in MY2103 and the original home tile
+in MY2104. The native order field is 24 on both legs and 0 at both
+endpoints. The index preserves the preview's viewport endpoints and
+all native actor tiles. Waypoints and enemy interruption remain open.
+[Original Scout Patrol contract](ui/scout-patrol-locations.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-scout-patrol-locations.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

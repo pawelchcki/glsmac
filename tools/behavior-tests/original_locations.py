@@ -115,7 +115,8 @@ def known_space(key, parent_key, inherited):
 def point_space(key, parent_key, node, value):
     if not isinstance(value, list) or len(value) != 2 or any(type(n) is not int for n in value):
         return None
-    if key in ('asset_origin', 'forecast_marker_start') or (key == 'xy' and 'gray' in node):
+    if (key in ('asset_origin', 'forecast_marker_start') or key.endswith('_viewport_point')
+            or (key == 'xy' and 'gray' in node)):
         return VIEWPORT_SPACE
     if ((key == 'projected_center' and 'tile_xy' in node and 'after_terrain_pixels' in node)
             or (key == 'selection_origin' and parent_key == 'initial_name')):
