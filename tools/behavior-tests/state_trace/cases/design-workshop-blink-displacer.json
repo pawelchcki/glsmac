@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "name": "Original Workshop Blink Displacer against the starting Hive Perimeter Defense",
+  "cases": [
+    {
+      "id": "workshop-blink-displacer-stock-scout",
+      "algorithm": "reference.workshop_blink_displacer.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "map": "40x80 flat arid",
+          "reference_rng_seed": 1,
+          "gaian_added_technologies": [
+            "Matter"
+          ],
+          "home": [
+            19,
+            67
+          ],
+          "approach": [
+            1,
+            5
+          ],
+          "target_base": [
+            1,
+            3
+          ],
+          "target_owner": 2,
+          "target_facility_id": 4,
+          "added_relationship_flags": 24
+        },
+        "workshop_controls": [
+          "u",
+          [
+            727,
+            309
+          ],
+          "Down",
+          "Return",
+          [
+            295,
+            500
+          ]
+        ],
+        "attacker_design": 2,
+        "attack_command": "KP_Up"
+      }
+    },
+    {
+      "id": "workshop-blink-displacer-blink-scout",
+      "algorithm": "reference.workshop_blink_displacer.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "map": "40x80 flat arid",
+          "reference_rng_seed": 1,
+          "gaian_added_technologies": [
+            "Matter"
+          ],
+          "home": [
+            19,
+            67
+          ],
+          "approach": [
+            1,
+            5
+          ],
+          "target_base": [
+            1,
+            3
+          ],
+          "target_owner": 2,
+          "target_facility_id": 4,
+          "added_relationship_flags": 24
+        },
+        "workshop_controls": [
+          "u",
+          [
+            727,
+            309
+          ],
+          "Down",
+          "Return",
+          [
+            295,
+            500
+          ]
+        ],
+        "attacker_design": 64,
+        "attack_command": "KP_Up"
+      }
+    }
+  ]
+}
