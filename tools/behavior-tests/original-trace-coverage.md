@@ -2870,6 +2870,16 @@ Capacity and expiration beyond the two writes remain open.
 [Classic autosave slots contract](ui/classic-autosave-slots.md) ·
 [Original observations](ui/observations/smac-gog-classic-autosave-slots.json)
 
+The original Governor Charter decision pair adds six checkpoints after
+the same verified MY2111 pre-vote state. Yea passes Repeal 4–2 and the
+reopened agenda offers Reinstate U.N. Charter. Veto adds an actual Nay,
+ties the vote 3–3 and shows the original Measure Fails. The reopened
+agenda still offers Repeal. Both branches return to MY2111. The trace
+measures the decision, acknowledgment and reintroduced agenda, with all
+seven factions and the 1,600-tile state checked through both decisions.
+[Original Governor Charter decision contract](ui/planetary-governor-charter-choice.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-planetary-governor-charter-choice.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
