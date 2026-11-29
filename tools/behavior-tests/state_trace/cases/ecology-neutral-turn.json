@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-outbreak-neutral-worms-and-tower-through-2104",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "seeded-first-city-ecology-history",
+          "profile": "ecology-neutral-turn-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "base_tile": [
+            19,
+            67
+          ],
+          "visible_tile": [
+            20,
+            62
+          ],
+          "ecological_damage_input": 200,
+          "clean_minerals_input": 6,
+          "follow_up_turns": [
+            3,
+            4
+          ]
+        },
+        "actions": [
+          {
+            "id": "reproduce-outbreak",
+            "kind": "repeat-declared-outbreak"
+          },
+          {
+            "id": "year-2103",
+            "kind": "hold-human-and-end-turn"
+          },
+          {
+            "id": "year-2104",
+            "kind": "hold-human-and-end-turn"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "outbreak-2102",
+            "after_action": "reproduce-outbreak"
+          },
+          {
+            "id": "year-2103",
+            "after_action": "year-2103"
+          },
+          {
+            "id": "year-2104",
+            "after_action": "year-2104"
+          }
+        ]
+      }
+    }
+  ]
+}

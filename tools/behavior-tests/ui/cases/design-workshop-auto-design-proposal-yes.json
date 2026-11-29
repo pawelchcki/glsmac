@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire Operations Director automatic designs proposal acceptance",
+  "cases": [
+    {
+      "id": "workshop-accept-automatic-design-proposal",
+      "algorithm": "ui.workshop_auto_design_proposal_yes.v1",
+      "input": {
+        "paired_case": "workshop-applied-physics-and-mobility-auto-design",
+        "diverge_after": "focus-show-proposals"
+      }
+    }
+  ]
+}

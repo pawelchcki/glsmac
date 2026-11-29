@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "name": "Classic original Hive Faction Personality and Strategy editors",
+  "cases": [
+    {
+      "id": "classic-hive-personality-and-strategy-reversible-edits",
+      "algorithm": "ui.classic_faction_personality_strategy.v1",
+      "input": {
+        "executable": "terran.exe",
+        "landing_prefix": "classic-gaian-planetfall-first-base-and-tour-close",
+        "steps": [
+          {"id": "menu", "view": "root", "click": [25, 538]},
+          {"id": "scenario-disabled", "view": "scenario", "click": [25, 466]},
+          {"id": "editor-warning", "view": "warning", "choice": 0, "click": [233, 11]},
+          {"id": "enable-focused", "view": "warning", "choice": 1, "click": [229, 373]},
+          {"id": "editor-enabled", "view": "root", "active": true, "click": [510, 402]},
+          {"id": "scenario-enabled", "view": "scenario", "active": true, "click": [25, 466]},
+          {"id": "personality-chooser", "view": "chooser", "actor": "GAIANS", "click": [290, 451]},
+          {"id": "personality-hive-focus", "view": "chooser", "actor": "HIVE", "click": [241, 336]},
+          {"id": "personality-open", "view": "personality", "checked": [2, 3, 4], "click": [360, 484]},
+          {"id": "personality-draft", "view": "personality", "checked": [0, 2, 3, 4], "click": [224, 241]},
+          {"id": "personality-cancel", "view": "root", "active": true, "click": [663, 499]},
+          {"id": "personality-cancel-reread", "view": "personality", "checked": [2, 3, 4], "clicks": [[25, 466], [290, 451], [241, 336], [360, 484]]},
+          {"id": "personality-redraft", "view": "personality", "checked": [0, 2, 3, 4], "click": [224, 241]},
+          {"id": "personality-apply", "view": "root", "active": true, "click": [359, 499]},
+          {"id": "personality-saved-reread", "view": "personality", "checked": [0, 2, 3, 4], "clicks": [[25, 466], [290, 451], [241, 336], [360, 484]]},
+          {"id": "personality-restore-draft", "view": "personality", "checked": [2, 3, 4], "click": [224, 241]},
+          {"id": "personality-restore-ok", "view": "root", "active": true, "click": [359, 499]},
+          {"id": "personality-baseline-reread", "view": "personality", "checked": [2, 3, 4], "clicks": [[25, 466], [290, 451], [241, 336], [360, 484]]},
+          {"id": "personality-close", "view": "root", "active": true, "click": [663, 499]},
+          {"id": "strategy-chooser", "view": "chooser", "actor": "GAIANS", "clicks": [[25, 466], [290, 471]]},
+          {"id": "strategy-hive-focus", "view": "chooser", "actor": "HIVE", "click": [241, 336]},
+          {"id": "strategy-open", "view": "strategy", "checked": [], "click": [360, 484]},
+          {"id": "strategy-draft", "view": "strategy", "checked": [8], "click": [224, 373]},
+          {"id": "strategy-cancel", "view": "root", "active": true, "click": [663, 499]},
+          {"id": "strategy-cancel-reread", "view": "strategy", "checked": [], "clicks": [[25, 466], [290, 471], [241, 336], [360, 484]]},
+          {"id": "strategy-redraft", "view": "strategy", "checked": [8], "click": [224, 373]},
+          {"id": "strategy-apply", "view": "root", "active": true, "click": [359, 499]},
+          {"id": "strategy-saved-reread", "view": "strategy", "checked": [8], "clicks": [[25, 466], [290, 471], [241, 336], [360, 484]]},
+          {"id": "strategy-restore-draft", "view": "strategy", "checked": [], "click": [224, 373]},
+          {"id": "strategy-restore-ok", "view": "root", "active": true, "click": [359, 499]},
+          {"id": "strategy-baseline-reread", "view": "strategy", "checked": [], "clicks": [[25, 466], [290, 471], [241, 336], [360, 484]]},
+          {"id": "strategy-close", "view": "root", "active": true, "click": [663, 499]},
+          {"id": "editor-map-restored", "view": "editor-map", "click": [25, 538]}
+        ]
+      }
+    }
+  ]
+}

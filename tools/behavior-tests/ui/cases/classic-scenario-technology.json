@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "name": "Classic original Scenario Editor technologies and Applied Physics Workshop readback",
+  "cases": [
+    {
+      "id": "classic-edit-applied-physics-and-read-workshop",
+      "algorithm": "ui.classic_scenario_technology.v1",
+      "input": {
+        "executable": "terran.exe",
+        "landing_prefix": "classic-gaian-planetfall-first-base-and-tour-close",
+        "steps": [
+          {"id": "workshop-tour", "view": "tour", "actions": ["u"]},
+          {"id": "baseline-draft", "view": "draft", "actions": [[479, 733]]},
+          {"id": "baseline-weapons", "view": "weapon", "actions": [[296, 307]]},
+          {"id": "baseline-weapon-close", "view": "draft", "actions": ["Escape"]},
+          {"id": "baseline-map", "view": "map", "actions": [[729, 525]]},
+          {"id": "scenario-disabled", "view": "scenario", "actions": [[25, 538], [25, 466]]},
+          {"id": "editor-warning", "view": "warning", "actions": [[233, 11]], "choice": 0},
+          {"id": "enable-focused", "view": "warning", "actions": [[229, 373]], "choice": 1},
+          {"id": "scenario-enabled", "view": "scenario", "actions": [[510, 402], [25, 466]], "active": true},
+          {"id": "gaian-inventory", "view": "inventory", "actions": [[289, 131]], "focus": "ADV. ECOLOGICAL ENGINEERING"},
+          {"id": "player-chooser", "view": "chooser", "actions": [[253, 520]], "focus": "GAIANS"},
+          {"id": "hive-cancel-focus", "view": "chooser", "actions": [[231, 336]], "focus": "HIVE"},
+          {"id": "player-canceled", "view": "inventory", "actions": [[654, 483]], "focus": "ADV. ECOLOGICAL ENGINEERING"},
+          {"id": "player-reopen", "view": "chooser", "actions": [[253, 520]], "focus": "GAIANS"},
+          {"id": "hive-confirm-focus", "view": "chooser", "actions": [[231, 336]], "focus": "HIVE"},
+          {"id": "hive-inventory", "view": "inventory", "actions": [[360, 484]], "focus": "ADV. ECOLOGICAL ENGINEERING", "faction": "HIVE"},
+          {"id": "hive-player-chooser", "view": "chooser", "actions": [[253, 520]], "focus": "HIVE"},
+          {"id": "gaian-confirm-focus", "view": "chooser", "actions": [[232, 312]], "focus": "GAIANS"},
+          {"id": "gaian-inventory-return", "view": "inventory", "actions": [[360, 484]], "focus": "ADV. ECOLOGICAL ENGINEERING"},
+          {"id": "page-down", "view": "inventory", "actions": [[886, 457]], "skip": 11},
+          {"id": "line-up", "view": "inventory", "actions": [[886, 282]], "skip": 10},
+          {"id": "page-up", "view": "inventory", "actions": [[886, 300]], "focus": "ADV. ECOLOGICAL ENGINEERING"},
+          {"id": "physics-focused", "view": "inventory", "actions": [[225, 373]], "focus": "APPLIED PHYSICS"},
+          {"id": "physics-granted", "view": "breakthrough", "actions": [[511, 521]]},
+          {"id": "grant-acknowledged", "view": "inventory", "actions": [[509, 659]], "focus": "APPLIED PHYSICS", "physics": true},
+          {"id": "relativity-focused", "view": "inventory", "actions": [[511, 402]], "focus": "APPLIED RELATIVITY", "physics": true},
+          {"id": "granted-editor-closed", "view": "root", "actions": [[770, 520]], "active": true},
+          {"id": "grant-reread", "view": "inventory", "actions": [[25, 466], [289, 131]], "focus": "APPLIED PHYSICS", "physics": true},
+          {"id": "grant-reread-closed", "view": "root", "actions": [[770, 520]], "active": true},
+          {"id": "granted-map", "view": "map", "actions": [[25, 538]], "active": true},
+          {"id": "granted-draft", "view": "draft", "actions": ["u"], "physics": true},
+          {"id": "granted-weapons", "view": "weapon", "actions": [[296, 307]], "physics": true},
+          {"id": "granted-weapon-close", "view": "draft", "actions": ["Escape"], "physics": true},
+          {"id": "granted-workshop-closed", "view": "map", "actions": [[729, 525]], "active": true},
+          {"id": "physics-open-for-restore", "view": "inventory", "actions": [[25, 538], [25, 466], [289, 131]], "focus": "APPLIED PHYSICS", "physics": true},
+          {"id": "physics-focused-for-restore", "view": "inventory", "actions": [[225, 373]], "focus": "APPLIED PHYSICS", "physics": true},
+          {"id": "physics-revoked", "view": "inventory", "actions": [[511, 521]], "focus": "APPLIED PHYSICS"},
+          {"id": "revoked-editor-closed", "view": "root", "actions": [[770, 520]], "active": true},
+          {"id": "revoked-reread", "view": "inventory", "actions": [[25, 466], [289, 131]], "focus": "APPLIED PHYSICS"},
+          {"id": "revoked-reread-closed", "view": "root", "actions": [[770, 520]], "active": true},
+          {"id": "revoked-map", "view": "map", "actions": [[25, 538]], "active": true},
+          {"id": "revoked-draft", "view": "draft", "actions": ["u"]},
+          {"id": "revoked-weapons", "view": "weapon", "actions": [[296, 307]]},
+          {"id": "revoked-weapon-close", "view": "draft", "actions": ["Escape"]},
+          {"id": "editor-map-restored", "view": "map", "actions": [[729, 525]], "active": true}
+        ]
+      }
+    }
+  ]
+}
