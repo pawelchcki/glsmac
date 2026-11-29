@@ -2703,6 +2703,15 @@ Workshop card, live map actors, attack focus and modifier rows.
 [Original Dissociative Wave contract](state_trace/design-workshop-dissociative-wave.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-dissociative-wave.json)
 
+Two original Alien Crossfire startup routes add four bounded checkpoints.
+With the opening movie enabled, Wine file diagnostics record the original
+lookup and discovery of `movies/openingx.wve`, then the same thread's Wine
+read fault. The disabled branch reaches the seven located title options
+with Start Game focused and no opening-file lookup. File opening, movie
+frames, audio output and skip remain unverified.
+[Original opening movie request contract](ui/opening-movie-request.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-opening-movie-request.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
