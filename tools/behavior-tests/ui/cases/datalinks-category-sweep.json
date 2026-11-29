@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "All original Datalinks category controls and list geometry",
+  "cases": [
+    {
+      "id": "original-datalinks-all-categories",
+      "algorithm": "ui.datalinks_category_sweep.v1",
+      "input": {
+        "seed": 1,
+        "categories": [
+          "BASIC CONCEPTS",
+          "ADVANCED CONCEPTS",
+          "ALL CATEGORIES",
+          "BASIC UNIT TYPES",
+          "CHASSIS TYPES",
+          "REACTOR TYPES",
+          "WEAPONS AND MODULES",
+          "ARMOR TYPES",
+          "FACTION PROFILES",
+          "TECH ADVANCES",
+          "SOCIETY EFFECTS",
+          "SOCIETY MODELS",
+          "SECRET PROJECTS",
+          "BASE FACILITIES",
+          "TERRAFORMING",
+          "SPECIAL ABILITIES"
+        ]
+      }
+    }
+  ]
+}

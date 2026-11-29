@@ -10,6 +10,8 @@ file and JSON Pointer, original executable checksum, repeat count, case,
 checkpoint when present, coordinate space and recorded coordinates. Base and
 unit points identify the coordinate fields in the referenced actor record.
 Tile points identify the coordinate columns in the corresponding map row.
+When the source element records visibility, selection, highlight, check state
+or focus, the JSONL line includes those boolean fields in `element_state`.
 
 ```sh
 python3 tools/behavior-tests/original_locations.py --edition classic --match 'Zoom to Base'

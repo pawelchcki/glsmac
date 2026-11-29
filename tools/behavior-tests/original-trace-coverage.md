@@ -2398,6 +2398,16 @@ technology ownership and all seven actors are recorded.
 [Original technology-for-truce contract](state_trace/first-contact-tech-for-truce.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-first-contact-tech-for-truce.json)
 
+The original Datalinks sweep adds eighteen checkpoints and selects all
+sixteen category controls. All observed lists reserve 26 visible row
+slots. The 25-entry Terraforming list hides the scrollbar, and the
+27-entry Special Abilities list shows it. The trace records the first
+article, original selection, list, scrollbar and painted positions for
+each category. The location index also carries the existing source
+element's visibility and selection fields when observed.
+[Original Datalinks category contract](ui/datalinks-category-sweep.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-datalinks-category-sweep.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
