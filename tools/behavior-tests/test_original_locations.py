@@ -5,7 +5,7 @@ from pathlib import Path
 import unittest
 
 from original_locations import CAMERA_PIXEL, HUD_LOCAL, LOCAL, MAP_TILE, NATIVE, ROOT, UNSPECIFIED, VIEWPORT_SPACE
-from original_locations import json_pointer, locations, main, walk_geometry, walk_rectangles
+from original_locations import actor_details, json_pointer, locations, main, walk_geometry, walk_rectangles
 
 
 class OriginalLocationsTests(unittest.TestCase):
@@ -188,6 +188,13 @@ class OriginalLocationsTests(unittest.TestCase):
                                           'prototype_name': 'Scout Patrol'})
         self.assertEqual((entry['point'], entry['fields']), ([19, 67], ['x', 'y']))
         self.assertTrue(entry['pointer'].endswith('/units/0'))
+
+    def test_original_actor_details_follow_native_xy_arrays(self):
+        observed = {'bases': [{'owner': 5, 'slot': 2, 'xy': [28, 12]}]}
+        (kind, path, _, _, space, point), = walk_geometry(observed, ('point',))
+        self.assertEqual((kind, space, point), ('point', MAP_TILE, [28, 12]))
+        self.assertEqual(path, ('bases', 0, 'xy'))
+        self.assertEqual(actor_details(observed, path), {'kind': 'base', 'native_slot': 2, 'owner_slot': 5})
 
     def test_original_location_includes_visibility_and_selection_of_its_widget(self):
         source = 'original-datalinks-content-and-hud-registry'

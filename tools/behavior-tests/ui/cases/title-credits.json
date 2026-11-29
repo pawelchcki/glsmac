@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "original-title-credits-escape",
+      "algorithm": "ui.title_credits.v1",
+      "input": {
+        "dismiss": "escape",
+        "checkpoints": [
+          "title",
+          "credits-motion",
+          "return-to-title"
+        ],
+        "heading_bands": [
+          [
+            568,
+            601
+          ],
+          [
+            530,
+            567
+          ]
+        ]
+      }
+    },
+    {
+      "id": "original-title-credits-mouse",
+      "algorithm": "ui.title_credits.v1",
+      "input": {
+        "dismiss": "mouse",
+        "checkpoints": [
+          "title",
+          "credits-motion",
+          "return-to-title"
+        ],
+        "heading_bands": [
+          [
+            568,
+            601
+          ],
+          [
+            530,
+            567
+          ]
+        ]
+      }
+    }
+  ]
+}
