@@ -3108,6 +3108,20 @@ the native aircraft positions and settled map HUD.
 [Original Hive Chopper contract](state_trace/ai-hive-chopper-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-chopper.json)
 
+The original Alien Crossfire Audio/Visual Preferences at 800×600 adds
+twelve checkpoints with 444 viewport rectangles, 224 native logical
+rectangles and fourteen native points. The trace measures fourteen button
+faces, eight checkboxes, four sliders and their arrows. Cancel discards
+the Whole Unit Blinks draft. The original OK commits the bit and a second
+OK clears it. Both outcomes remain visible on reopening.
+[Alien Crossfire 800×600 Audio/Visual contract](ui/crossfire-audio-visual-viewport.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-audio-visual-viewport.json)
+
+The Original Locations index adds the verified 1024×768 frame dimensions
+to the Hunter-Seeker editor and diplomacy measurements. Its map tiles
+retain native map coordinates.
+[Original location index](original_locations.py)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

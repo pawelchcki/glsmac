@@ -73,6 +73,17 @@ class OriginalLocationsTests(unittest.TestCase):
         self.assertEqual(element_metadata({'size': [20, 15], 'bounds': [1, 2, 21, 17]},
                                           ('bounds',), VIEWPORT_SPACE), {})
 
+    def test_hunter_seeker_editor_picklist_uses_captured_viewport_size(self):
+        case = 'original-hunter-seeker-capital-rival-probe-route'
+        rows = [row for row in locations(ROOT, ('rectangle', 'point')) if row['case'] == case]
+        picker = next(row for row in rows if row['pointer'].endswith('/6/state/presentation/rows/0/bounds'))
+        self.assertEqual(picker['bounds'], [201, 270, 801, 286])
+        self.assertEqual(picker['space'], VIEWPORT_SPACE)
+        self.assertEqual(picker['viewport_size'], [1024, 768])
+        self.assertFalse(any(row['space'] == UNSPECIFIED for row in rows if row['kind'] == 'rectangle'))
+        native_tile = next(row for row in rows if row['space'] == MAP_TILE)
+        self.assertNotIn('viewport_size', native_tile)
+
     def test_lookup_preserves_original_lock_availability_and_clipping(self):
         output = {
             'space': VIEWPORT_SPACE, 'size': [800, 600],
