@@ -1,10 +1,13 @@
 """Verify original Classic menu geometry across two physical viewports."""
 
+from contextlib import redirect_stdout
+from io import StringIO
+import json
 from pathlib import Path
 import unittest
 
 from compare import read_json, validate_observations
-from original_locations import VIEWPORT_SPACE, walk_geometry
+from original_locations import VIEWPORT_SPACE, main, walk_geometry
 from ui.classic_menu_locations_original import CLASSIC_SHA256
 
 
@@ -49,3 +52,13 @@ class ClassicMenuViewportTests(unittest.TestCase):
         self.assertEqual(len(indexed), 66)
         self.assertTrue(all(row[4] == VIEWPORT_SPACE and row[5][2] <= 800 and row[5][3] <= 600 for row in indexed))
         self.assertTrue(any(row[2:] == ("START GAME", "main", VIEWPORT_SPACE, [460, 101, 747, 135]) for row in indexed))
+
+    def test_index_filters_actual_viewports_and_preserves_size_on_rows(self):
+        output = StringIO()
+        with redirect_stdout(output):
+            self.assertEqual(main(["--edition", "classic", "--viewport", "800x600",
+                                   "--checkpoint", "map-type"]), 0)
+        rows = [json.loads(line) for line in output.getvalue().splitlines()]
+        self.assertEqual(len(rows), 10)
+        self.assertTrue(all(row["case"] == "classic-title-and-map-type-800-by-600" and
+                            row["viewport_size"] == [800, 600] for row in rows))
