@@ -1,0 +1,3430 @@
+{
+  "captured_at": "2026-11-29T06:35:25.844890+00:00",
+  "observations": [
+    {
+      "case_sha256": "76f62192b02527a1af18e48fdca0d615273489671c1bc1bbcca0c2c4c9ac29cd",
+      "id": "classic-dogpile-home-slots-opening",
+      "output": {
+        "checkpoints": [
+          {
+            "changed_units": 63,
+            "corrected_world_sha256": "f91108ea969a6b5ca3d05b567198537dfba692d6194061367e020f1b5a7961fc",
+            "id": "hive-map-ready",
+            "legacy_state_pointer": "/observations/0/output/checkpoints/0/state",
+            "legacy_world_sha256": "4ebf0f917c28ebd393ca315f33713ff7e6da03cffd7d6977b92a2f6a980e83ef",
+            "units": [
+              {
+                "home_base": {
+                  "id": "classic-base:16",
+                  "name": "New Jerusalem"
+                },
+                "home_slot": 16,
+                "legacy_byte_12": 0,
+                "native_slot": 0,
+                "unit_id": "classic-unit:0"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:17",
+                  "name": "From On High"
+                },
+                "home_slot": 17,
+                "legacy_byte_12": 0,
+                "native_slot": 1,
+                "unit_id": "classic-unit:1"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:18",
+                  "name": "Righteous Sentence"
+                },
+                "home_slot": 18,
+                "legacy_byte_12": 0,
+                "native_slot": 2,
+                "unit_id": "classic-unit:2"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:19",
+                  "name": "The Hand of God"
+                },
+                "home_slot": 19,
+                "legacy_byte_12": 0,
+                "native_slot": 3,
+                "unit_id": "classic-unit:3"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:20",
+                  "name": "The Glory of God"
+                },
+                "home_slot": 20,
+                "legacy_byte_12": 0,
+                "native_slot": 4,
+                "unit_id": "classic-unit:4"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:19",
+                  "name": "The Hand of God"
+                },
+                "home_slot": 19,
+                "legacy_byte_12": 0,
+                "native_slot": 5,
+                "unit_id": "classic-unit:5"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:11",
+                  "name": "Assassin's Redoubt"
+                },
+                "home_slot": 11,
+                "legacy_byte_12": 0,
+                "native_slot": 6,
+                "unit_id": "classic-unit:6"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:12",
+                  "name": "Ironholm"
+                },
+                "home_slot": 12,
+                "legacy_byte_12": 0,
+                "native_slot": 7,
+                "unit_id": "classic-unit:7"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:13",
+                  "name": "Sparta Command"
+                },
+                "home_slot": 13,
+                "legacy_byte_12": 0,
+                "native_slot": 8,
+                "unit_id": "classic-unit:8"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:14",
+                  "name": "Parade Ground"
+                },
+                "home_slot": 14,
+                "legacy_byte_12": 0,
+                "native_slot": 9,
+                "unit_id": "classic-unit:9"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:15",
+                  "name": "Fort Superiority"
+                },
+                "home_slot": 15,
+                "legacy_byte_12": 0,
+                "native_slot": 10,
+                "unit_id": "classic-unit:10"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:14",
+                  "name": "Parade Ground"
+                },
+                "home_slot": 14,
+                "legacy_byte_12": 0,
+                "native_slot": 11,
+                "unit_id": "classic-unit:11"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:0",
+                  "name": "Sheng-Ji Yang Base"
+                },
+                "home_slot": 0,
+                "legacy_byte_12": 0,
+                "native_slot": 12,
+                "unit_id": "classic-unit:12"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:1",
+                  "name": "Yang Mine"
+                },
+                "home_slot": 1,
+                "legacy_byte_12": 0,
+                "native_slot": 13,
+                "unit_id": "classic-unit:13"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:2",
+                  "name": "Deep Passages"
+                },
+                "home_slot": 2,
+                "legacy_byte_12": 0,
+                "native_slot": 14,
+                "unit_id": "classic-unit:14"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:7",
+                  "name": "The Hive"
+                },
+                "home_slot": 7,
+                "legacy_byte_12": 0,
+                "native_slot": 15,
+                "unit_id": "classic-unit:15"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:7",
+                  "name": "The Hive"
+                },
+                "home_slot": 7,
+                "legacy_byte_12": 0,
+                "native_slot": 16,
+                "unit_id": "classic-unit:16"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:8",
+                  "name": "Plex Anthill"
+                },
+                "home_slot": 8,
+                "legacy_byte_12": 0,
+                "native_slot": 17,
+                "unit_id": "classic-unit:17"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:5",
+                  "name": "Great Clustering"
+                },
+                "home_slot": 5,
+                "legacy_byte_12": 0,
+                "native_slot": 18,
+                "unit_id": "classic-unit:18"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:10",
+                  "name": "Watcher's Eye"
+                },
+                "home_slot": 10,
+                "legacy_byte_12": 0,
+                "native_slot": 19,
+                "unit_id": "classic-unit:19"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:7",
+                  "name": "The Hive"
+                },
+                "home_slot": 7,
+                "legacy_byte_12": 0,
+                "native_slot": 20,
+                "unit_id": "classic-unit:20"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:1",
+                  "name": "Yang Mine"
+                },
+                "home_slot": 1,
+                "legacy_byte_12": 0,
+                "native_slot": 21,
+                "unit_id": "classic-unit:21"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:5",
+                  "name": "Great Clustering"
+                },
+                "home_slot": 5,
+                "legacy_byte_12": 0,
+                "native_slot": 22,
+                "unit_id": "classic-unit:22"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:1",
+                  "name": "Yang Mine"
+                },
+                "home_slot": 1,
+                "legacy_byte_12": 0,
+                "native_slot": 23,
+                "unit_id": "classic-unit:23"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:7",
+                  "name": "The Hive"
+                },
+                "home_slot": 7,
+                "legacy_byte_12": 0,
+                "native_slot": 24,
+                "unit_id": "classic-unit:24"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:5",
+                  "name": "Great Clustering"
+                },
+                "home_slot": 5,
+                "legacy_byte_12": 0,
+                "native_slot": 25,
+                "unit_id": "classic-unit:25"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:3",
+                  "name": "Factory Maze"
+                },
+                "home_slot": 3,
+                "legacy_byte_12": 0,
+                "native_slot": 26,
+                "unit_id": "classic-unit:26"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:12",
+                  "name": "Ironholm"
+                },
+                "home_slot": 12,
+                "legacy_byte_12": 0,
+                "native_slot": 27,
+                "unit_id": "classic-unit:27"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:14",
+                  "name": "Parade Ground"
+                },
+                "home_slot": 14,
+                "legacy_byte_12": 0,
+                "native_slot": 28,
+                "unit_id": "classic-unit:28"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:17",
+                  "name": "From On High"
+                },
+                "home_slot": 17,
+                "legacy_byte_12": 0,
+                "native_slot": 29,
+                "unit_id": "classic-unit:29"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:19",
+                  "name": "The Hand of God"
+                },
+                "home_slot": 19,
+                "legacy_byte_12": 0,
+                "native_slot": 30,
+                "unit_id": "classic-unit:30"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:1",
+                  "name": "Yang Mine"
+                },
+                "home_slot": 1,
+                "legacy_byte_12": 0,
+                "native_slot": 31,
+                "unit_id": "classic-unit:31"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:7",
+                  "name": "The Hive"
+                },
+                "home_slot": 7,
+                "legacy_byte_12": 0,
+                "native_slot": 32,
+                "unit_id": "classic-unit:32"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:12",
+                  "name": "Ironholm"
+                },
+                "home_slot": 12,
+                "legacy_byte_12": 0,
+                "native_slot": 33,
+                "unit_id": "classic-unit:33"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:20",
+                  "name": "The Glory of God"
+                },
+                "home_slot": 20,
+                "legacy_byte_12": 0,
+                "native_slot": 34,
+                "unit_id": "classic-unit:34"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:19",
+                  "name": "The Hand of God"
+                },
+                "home_slot": 19,
+                "legacy_byte_12": 0,
+                "native_slot": 35,
+                "unit_id": "classic-unit:35"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:17",
+                  "name": "From On High"
+                },
+                "home_slot": 17,
+                "legacy_byte_12": 0,
+                "native_slot": 36,
+                "unit_id": "classic-unit:36"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:15",
+                  "name": "Fort Superiority"
+                },
+                "home_slot": 15,
+                "legacy_byte_12": 0,
+                "native_slot": 37,
+                "unit_id": "classic-unit:37"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:12",
+                  "name": "Ironholm"
+                },
+                "home_slot": 12,
+                "legacy_byte_12": 0,
+                "native_slot": 38,
+                "unit_id": "classic-unit:38"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:16",
+                  "name": "New Jerusalem"
+                },
+                "home_slot": 16,
+                "legacy_byte_12": 0,
+                "native_slot": 39,
+                "unit_id": "classic-unit:39"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:9",
+                  "name": "Working Man Hold"
+                },
+                "home_slot": 9,
+                "legacy_byte_12": 0,
+                "native_slot": 40,
+                "unit_id": "classic-unit:40"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:9",
+                  "name": "Working Man Hold"
+                },
+                "home_slot": 9,
+                "legacy_byte_12": 0,
+                "native_slot": 41,
+                "unit_id": "classic-unit:41"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:3",
+                  "name": "Factory Maze"
+                },
+                "home_slot": 3,
+                "legacy_byte_12": 0,
+                "native_slot": 42,
+                "unit_id": "classic-unit:42"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:4",
+                  "name": "Discipline Tubes"
+                },
+                "home_slot": 4,
+                "legacy_byte_12": 0,
+                "native_slot": 43,
+                "unit_id": "classic-unit:43"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:6",
+                  "name": "Worker's Nest"
+                },
+                "home_slot": 6,
+                "legacy_byte_12": 0,
+                "native_slot": 44,
+                "unit_id": "classic-unit:44"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:6",
+                  "name": "Worker's Nest"
+                },
+                "home_slot": 6,
+                "legacy_byte_12": 0,
+                "native_slot": 45,
+                "unit_id": "classic-unit:45"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:4",
+                  "name": "Discipline Tubes"
+                },
+                "home_slot": 4,
+                "legacy_byte_12": 0,
+                "native_slot": 46,
+                "unit_id": "classic-unit:46"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:13",
+                  "name": "Sparta Command"
+                },
+                "home_slot": 13,
+                "legacy_byte_12": 0,
+                "native_slot": 47,
+                "unit_id": "classic-unit:47"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:13",
+                  "name": "Sparta Command"
+                },
+                "home_slot": 13,
+                "legacy_byte_12": 0,
+                "native_slot": 48,
+                "unit_id": "classic-unit:48"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:13",
+                  "name": "Sparta Command"
+                },
+                "home_slot": 13,
+                "legacy_byte_12": 0,
+                "native_slot": 49,
+                "unit_id": "classic-unit:49"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:11",
+                  "name": "Assassin's Redoubt"
+                },
+                "home_slot": 11,
+                "legacy_byte_12": 0,
+                "native_slot": 50,
+                "unit_id": "classic-unit:50"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:14",
+                  "name": "Parade Ground"
+                },
+                "home_slot": 14,
+                "legacy_byte_12": 0,
+                "native_slot": 51,
+                "unit_id": "classic-unit:51"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:15",
+                  "name": "Fort Superiority"
+                },
+                "home_slot": 15,
+                "legacy_byte_12": 0,
+                "native_slot": 52,
+                "unit_id": "classic-unit:52"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:12",
+                  "name": "Ironholm"
+                },
+                "home_slot": 12,
+                "legacy_byte_12": 0,
+                "native_slot": 53,
+                "unit_id": "classic-unit:53"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:14",
+                  "name": "Parade Ground"
+                },
+                "home_slot": 14,
+                "legacy_byte_12": 0,
+                "native_slot": 54,
+                "unit_id": "classic-unit:54"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:12",
+                  "name": "Ironholm"
+                },
+                "home_slot": 12,
+                "legacy_byte_12": 0,
+                "native_slot": 55,
+                "unit_id": "classic-unit:55"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:16",
+                  "name": "New Jerusalem"
+                },
+                "home_slot": 16,
+                "legacy_byte_12": 0,
+                "native_slot": 56,
+                "unit_id": "classic-unit:56"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:16",
+                  "name": "New Jerusalem"
+                },
+                "home_slot": 16,
+                "legacy_byte_12": 0,
+                "native_slot": 57,
+                "unit_id": "classic-unit:57"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:16",
+                  "name": "New Jerusalem"
+                },
+                "home_slot": 16,
+                "legacy_byte_12": 0,
+                "native_slot": 58,
+                "unit_id": "classic-unit:58"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:17",
+                  "name": "From On High"
+                },
+                "home_slot": 17,
+                "legacy_byte_12": 0,
+                "native_slot": 59,
+                "unit_id": "classic-unit:59"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:17",
+                  "name": "From On High"
+                },
+                "home_slot": 17,
+                "legacy_byte_12": 0,
+                "native_slot": 60,
+                "unit_id": "classic-unit:60"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:18",
+                  "name": "Righteous Sentence"
+                },
+                "home_slot": 18,
+                "legacy_byte_12": 0,
+                "native_slot": 61,
+                "unit_id": "classic-unit:61"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:19",
+                  "name": "The Hand of God"
+                },
+                "home_slot": 19,
+                "legacy_byte_12": 0,
+                "native_slot": 62,
+                "unit_id": "classic-unit:62"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:20",
+                  "name": "The Glory of God"
+                },
+                "home_slot": 20,
+                "legacy_byte_12": 0,
+                "native_slot": 63,
+                "unit_id": "classic-unit:63"
+              }
+            ]
+          },
+          {
+            "changed_units": 63,
+            "corrected_world_sha256": "6d09a8cf79ef964a9939d97ea305f100f601a8f17562c31f900f94c3a03d4bc0",
+            "id": "spartan-objectives-closed",
+            "legacy_state_pointer": "/observations/0/output/checkpoints/1/state",
+            "legacy_world_sha256": "f9baa0fb6b157307bd489ff39f4c42e980c85f8a2402287f11d1715c1da03eaa",
+            "units": [
+              {
+                "home_base": {
+                  "id": "classic-base:16",
+                  "name": "New Jerusalem"
+                },
+                "home_slot": 16,
+                "legacy_byte_12": 0,
+                "native_slot": 0,
+                "unit_id": "classic-unit:0"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:17",
+                  "name": "From On High"
+                },
+                "home_slot": 17,
+                "legacy_byte_12": 0,
+                "native_slot": 1,
+                "unit_id": "classic-unit:1"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:18",
+                  "name": "Righteous Sentence"
+                },
+                "home_slot": 18,
+                "legacy_byte_12": 0,
+                "native_slot": 2,
+                "unit_id": "classic-unit:2"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:19",
+                  "name": "The Hand of God"
+                },
+                "home_slot": 19,
+                "legacy_byte_12": 0,
+                "native_slot": 3,
+                "unit_id": "classic-unit:3"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:20",
+                  "name": "The Glory of God"
+                },
+                "home_slot": 20,
+                "legacy_byte_12": 0,
+                "native_slot": 4,
+                "unit_id": "classic-unit:4"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:19",
+                  "name": "The Hand of God"
+                },
+                "home_slot": 19,
+                "legacy_byte_12": 0,
+                "native_slot": 5,
+                "unit_id": "classic-unit:5"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:11",
+                  "name": "Assassin's Redoubt"
+                },
+                "home_slot": 11,
+                "legacy_byte_12": 0,
+                "native_slot": 6,
+                "unit_id": "classic-unit:6"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:12",
+                  "name": "Ironholm"
+                },
+                "home_slot": 12,
+                "legacy_byte_12": 0,
+                "native_slot": 7,
+                "unit_id": "classic-unit:7"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:13",
+                  "name": "Sparta Command"
+                },
+                "home_slot": 13,
+                "legacy_byte_12": 0,
+                "native_slot": 8,
+                "unit_id": "classic-unit:8"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:14",
+                  "name": "Parade Ground"
+                },
+                "home_slot": 14,
+                "legacy_byte_12": 0,
+                "native_slot": 9,
+                "unit_id": "classic-unit:9"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:15",
+                  "name": "Fort Superiority"
+                },
+                "home_slot": 15,
+                "legacy_byte_12": 0,
+                "native_slot": 10,
+                "unit_id": "classic-unit:10"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:14",
+                  "name": "Parade Ground"
+                },
+                "home_slot": 14,
+                "legacy_byte_12": 0,
+                "native_slot": 11,
+                "unit_id": "classic-unit:11"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:0",
+                  "name": "Sheng-Ji Yang Base"
+                },
+                "home_slot": 0,
+                "legacy_byte_12": 0,
+                "native_slot": 12,
+                "unit_id": "classic-unit:12"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:1",
+                  "name": "Yang Mine"
+                },
+                "home_slot": 1,
+                "legacy_byte_12": 0,
+                "native_slot": 13,
+                "unit_id": "classic-unit:13"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:2",
+                  "name": "Deep Passages"
+                },
+                "home_slot": 2,
+                "legacy_byte_12": 0,
+                "native_slot": 14,
+                "unit_id": "classic-unit:14"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:7",
+                  "name": "The Hive"
+                },
+                "home_slot": 7,
+                "legacy_byte_12": 0,
+                "native_slot": 15,
+                "unit_id": "classic-unit:15"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:7",
+                  "name": "The Hive"
+                },
+                "home_slot": 7,
+                "legacy_byte_12": 0,
+                "native_slot": 16,
+                "unit_id": "classic-unit:16"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:8",
+                  "name": "Plex Anthill"
+                },
+                "home_slot": 8,
+                "legacy_byte_12": 0,
+                "native_slot": 17,
+                "unit_id": "classic-unit:17"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:5",
+                  "name": "Great Clustering"
+                },
+                "home_slot": 5,
+                "legacy_byte_12": 0,
+                "native_slot": 18,
+                "unit_id": "classic-unit:18"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:10",
+                  "name": "Watcher's Eye"
+                },
+                "home_slot": 10,
+                "legacy_byte_12": 0,
+                "native_slot": 19,
+                "unit_id": "classic-unit:19"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:7",
+                  "name": "The Hive"
+                },
+                "home_slot": 7,
+                "legacy_byte_12": 0,
+                "native_slot": 20,
+                "unit_id": "classic-unit:20"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:1",
+                  "name": "Yang Mine"
+                },
+                "home_slot": 1,
+                "legacy_byte_12": 0,
+                "native_slot": 21,
+                "unit_id": "classic-unit:21"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:5",
+                  "name": "Great Clustering"
+                },
+                "home_slot": 5,
+                "legacy_byte_12": 0,
+                "native_slot": 22,
+                "unit_id": "classic-unit:22"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:1",
+                  "name": "Yang Mine"
+                },
+                "home_slot": 1,
+                "legacy_byte_12": 0,
+                "native_slot": 23,
+                "unit_id": "classic-unit:23"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:7",
+                  "name": "The Hive"
+                },
+                "home_slot": 7,
+                "legacy_byte_12": 0,
+                "native_slot": 24,
+                "unit_id": "classic-unit:24"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:5",
+                  "name": "Great Clustering"
+                },
+                "home_slot": 5,
+                "legacy_byte_12": 0,
+                "native_slot": 25,
+                "unit_id": "classic-unit:25"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:3",
+                  "name": "Factory Maze"
+                },
+                "home_slot": 3,
+                "legacy_byte_12": 0,
+                "native_slot": 26,
+                "unit_id": "classic-unit:26"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:12",
+                  "name": "Ironholm"
+                },
+                "home_slot": 12,
+                "legacy_byte_12": 0,
+                "native_slot": 27,
+                "unit_id": "classic-unit:27"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:14",
+                  "name": "Parade Ground"
+                },
+                "home_slot": 14,
+                "legacy_byte_12": 0,
+                "native_slot": 28,
+                "unit_id": "classic-unit:28"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:17",
+                  "name": "From On High"
+                },
+                "home_slot": 17,
+                "legacy_byte_12": 0,
+                "native_slot": 29,
+                "unit_id": "classic-unit:29"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:19",
+                  "name": "The Hand of God"
+                },
+                "home_slot": 19,
+                "legacy_byte_12": 0,
+                "native_slot": 30,
+                "unit_id": "classic-unit:30"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:1",
+                  "name": "Yang Mine"
+                },
+                "home_slot": 1,
+                "legacy_byte_12": 0,
+                "native_slot": 31,
+                "unit_id": "classic-unit:31"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:7",
+                  "name": "The Hive"
+                },
+                "home_slot": 7,
+                "legacy_byte_12": 0,
+                "native_slot": 32,
+                "unit_id": "classic-unit:32"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:12",
+                  "name": "Ironholm"
+                },
+                "home_slot": 12,
+                "legacy_byte_12": 0,
+                "native_slot": 33,
+                "unit_id": "classic-unit:33"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:20",
+                  "name": "The Glory of God"
+                },
+                "home_slot": 20,
+                "legacy_byte_12": 0,
+                "native_slot": 34,
+                "unit_id": "classic-unit:34"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:19",
+                  "name": "The Hand of God"
+                },
+                "home_slot": 19,
+                "legacy_byte_12": 0,
+                "native_slot": 35,
+                "unit_id": "classic-unit:35"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:17",
+                  "name": "From On High"
+                },
+                "home_slot": 17,
+                "legacy_byte_12": 0,
+                "native_slot": 36,
+                "unit_id": "classic-unit:36"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:15",
+                  "name": "Fort Superiority"
+                },
+                "home_slot": 15,
+                "legacy_byte_12": 0,
+                "native_slot": 37,
+                "unit_id": "classic-unit:37"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:12",
+                  "name": "Ironholm"
+                },
+                "home_slot": 12,
+                "legacy_byte_12": 0,
+                "native_slot": 38,
+                "unit_id": "classic-unit:38"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:16",
+                  "name": "New Jerusalem"
+                },
+                "home_slot": 16,
+                "legacy_byte_12": 0,
+                "native_slot": 39,
+                "unit_id": "classic-unit:39"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:9",
+                  "name": "Working Man Hold"
+                },
+                "home_slot": 9,
+                "legacy_byte_12": 0,
+                "native_slot": 40,
+                "unit_id": "classic-unit:40"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:9",
+                  "name": "Working Man Hold"
+                },
+                "home_slot": 9,
+                "legacy_byte_12": 0,
+                "native_slot": 41,
+                "unit_id": "classic-unit:41"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:3",
+                  "name": "Factory Maze"
+                },
+                "home_slot": 3,
+                "legacy_byte_12": 0,
+                "native_slot": 42,
+                "unit_id": "classic-unit:42"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:4",
+                  "name": "Discipline Tubes"
+                },
+                "home_slot": 4,
+                "legacy_byte_12": 0,
+                "native_slot": 43,
+                "unit_id": "classic-unit:43"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:6",
+                  "name": "Worker's Nest"
+                },
+                "home_slot": 6,
+                "legacy_byte_12": 0,
+                "native_slot": 44,
+                "unit_id": "classic-unit:44"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:6",
+                  "name": "Worker's Nest"
+                },
+                "home_slot": 6,
+                "legacy_byte_12": 0,
+                "native_slot": 45,
+                "unit_id": "classic-unit:45"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:4",
+                  "name": "Discipline Tubes"
+                },
+                "home_slot": 4,
+                "legacy_byte_12": 0,
+                "native_slot": 46,
+                "unit_id": "classic-unit:46"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:13",
+                  "name": "Sparta Command"
+                },
+                "home_slot": 13,
+                "legacy_byte_12": 0,
+                "native_slot": 47,
+                "unit_id": "classic-unit:47"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:13",
+                  "name": "Sparta Command"
+                },
+                "home_slot": 13,
+                "legacy_byte_12": 0,
+                "native_slot": 48,
+                "unit_id": "classic-unit:48"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:13",
+                  "name": "Sparta Command"
+                },
+                "home_slot": 13,
+                "legacy_byte_12": 0,
+                "native_slot": 49,
+                "unit_id": "classic-unit:49"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:11",
+                  "name": "Assassin's Redoubt"
+                },
+                "home_slot": 11,
+                "legacy_byte_12": 0,
+                "native_slot": 50,
+                "unit_id": "classic-unit:50"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:14",
+                  "name": "Parade Ground"
+                },
+                "home_slot": 14,
+                "legacy_byte_12": 0,
+                "native_slot": 51,
+                "unit_id": "classic-unit:51"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:15",
+                  "name": "Fort Superiority"
+                },
+                "home_slot": 15,
+                "legacy_byte_12": 0,
+                "native_slot": 52,
+                "unit_id": "classic-unit:52"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:12",
+                  "name": "Ironholm"
+                },
+                "home_slot": 12,
+                "legacy_byte_12": 0,
+                "native_slot": 53,
+                "unit_id": "classic-unit:53"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:14",
+                  "name": "Parade Ground"
+                },
+                "home_slot": 14,
+                "legacy_byte_12": 0,
+                "native_slot": 54,
+                "unit_id": "classic-unit:54"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:12",
+                  "name": "Ironholm"
+                },
+                "home_slot": 12,
+                "legacy_byte_12": 0,
+                "native_slot": 55,
+                "unit_id": "classic-unit:55"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:16",
+                  "name": "New Jerusalem"
+                },
+                "home_slot": 16,
+                "legacy_byte_12": 0,
+                "native_slot": 56,
+                "unit_id": "classic-unit:56"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:16",
+                  "name": "New Jerusalem"
+                },
+                "home_slot": 16,
+                "legacy_byte_12": 0,
+                "native_slot": 57,
+                "unit_id": "classic-unit:57"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:16",
+                  "name": "New Jerusalem"
+                },
+                "home_slot": 16,
+                "legacy_byte_12": 0,
+                "native_slot": 58,
+                "unit_id": "classic-unit:58"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:17",
+                  "name": "From On High"
+                },
+                "home_slot": 17,
+                "legacy_byte_12": 0,
+                "native_slot": 59,
+                "unit_id": "classic-unit:59"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:17",
+                  "name": "From On High"
+                },
+                "home_slot": 17,
+                "legacy_byte_12": 0,
+                "native_slot": 60,
+                "unit_id": "classic-unit:60"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:18",
+                  "name": "Righteous Sentence"
+                },
+                "home_slot": 18,
+                "legacy_byte_12": 0,
+                "native_slot": 61,
+                "unit_id": "classic-unit:61"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:19",
+                  "name": "The Hand of God"
+                },
+                "home_slot": 19,
+                "legacy_byte_12": 0,
+                "native_slot": 62,
+                "unit_id": "classic-unit:62"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:20",
+                  "name": "The Glory of God"
+                },
+                "home_slot": 20,
+                "legacy_byte_12": 0,
+                "native_slot": 63,
+                "unit_id": "classic-unit:63"
+              }
+            ]
+          }
+        ],
+        "legacy": {
+          "case": "classic-hotseat-dogpile-all-actor-locations",
+          "file": "observations/smac-gog-classic-hotseat-dogpile-world.json",
+          "full_original_match": true,
+          "observation_sha256": "bb2275cb464adc6063bb36f7a501f89424c648c345e9ca3d7f77ea23afb4f25b"
+        },
+        "native_unit_fields": {
+          "home_slot": 46,
+          "legacy": 12
+        },
+        "painted_home_match": {
+          "checkpoint": "spartan-objectives-closed",
+          "home_slot": 11,
+          "painted_home": {
+            "bounds": [
+              14,
+              698,
+              125,
+              707
+            ],
+            "label": "ASSASSIN'S REDOUBT"
+          },
+          "unit_id": "classic-unit:50",
+          "world_tile": [
+            8,
+            48
+          ]
+        },
+        "scenario_sha256": "06cc06f60f3e411cf8df91d15e8c6bb2eda5b316f79382f721a6c2b77734df44"
+      }
+    },
+    {
+      "case_sha256": "cdf7e66ff19b0c9398fe96700009aa08241795276bd2cf16f6146a864edecb65",
+      "id": "classic-dogpile-home-slots-seed-1",
+      "output": {
+        "checkpoints": [
+          {
+            "changed_units": 62,
+            "corrected_world_sha256": "190aac6a4f118be2afef7a3185ad0da0c43628ecd552c220dc0ecb0b0cf66f66",
+            "id": "second-hive-incoming-call",
+            "legacy_state_pointer": "/observations/0/output/checkpoints/0/state",
+            "legacy_world_sha256": "7e369e2d5bf3c1d2248ba1673560d381eeb4914f5d693354b9d458b878c30f7c",
+            "units": [
+              {
+                "home_base": {
+                  "id": "classic-base:16",
+                  "name": "New Jerusalem"
+                },
+                "home_slot": 16,
+                "legacy_byte_12": 0,
+                "native_slot": 0,
+                "unit_id": "classic-unit:0"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:17",
+                  "name": "From On High"
+                },
+                "home_slot": 17,
+                "legacy_byte_12": 0,
+                "native_slot": 1,
+                "unit_id": "classic-unit:1"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:18",
+                  "name": "Righteous Sentence"
+                },
+                "home_slot": 18,
+                "legacy_byte_12": 0,
+                "native_slot": 2,
+                "unit_id": "classic-unit:2"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:19",
+                  "name": "The Hand of God"
+                },
+                "home_slot": 19,
+                "legacy_byte_12": 0,
+                "native_slot": 3,
+                "unit_id": "classic-unit:3"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:20",
+                  "name": "The Glory of God"
+                },
+                "home_slot": 20,
+                "legacy_byte_12": 0,
+                "native_slot": 4,
+                "unit_id": "classic-unit:4"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:19",
+                  "name": "The Hand of God"
+                },
+                "home_slot": 19,
+                "legacy_byte_12": 0,
+                "native_slot": 5,
+                "unit_id": "classic-unit:5"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:11",
+                  "name": "Assassin's Redoubt"
+                },
+                "home_slot": 11,
+                "legacy_byte_12": 0,
+                "native_slot": 6,
+                "unit_id": "classic-unit:6"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:12",
+                  "name": "Ironholm"
+                },
+                "home_slot": 12,
+                "legacy_byte_12": 0,
+                "native_slot": 7,
+                "unit_id": "classic-unit:7"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:13",
+                  "name": "Sparta Command"
+                },
+                "home_slot": 13,
+                "legacy_byte_12": 0,
+                "native_slot": 8,
+                "unit_id": "classic-unit:8"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:14",
+                  "name": "Parade Ground"
+                },
+                "home_slot": 14,
+                "legacy_byte_12": 0,
+                "native_slot": 9,
+                "unit_id": "classic-unit:9"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:15",
+                  "name": "Fort Superiority"
+                },
+                "home_slot": 15,
+                "legacy_byte_12": 0,
+                "native_slot": 10,
+                "unit_id": "classic-unit:10"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:14",
+                  "name": "Parade Ground"
+                },
+                "home_slot": 14,
+                "legacy_byte_12": 0,
+                "native_slot": 11,
+                "unit_id": "classic-unit:11"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:0",
+                  "name": "Sheng-Ji Yang Base"
+                },
+                "home_slot": 0,
+                "legacy_byte_12": 0,
+                "native_slot": 12,
+                "unit_id": "classic-unit:12"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:1",
+                  "name": "Yang Mine"
+                },
+                "home_slot": 1,
+                "legacy_byte_12": 0,
+                "native_slot": 13,
+                "unit_id": "classic-unit:13"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:2",
+                  "name": "Deep Passages"
+                },
+                "home_slot": 2,
+                "legacy_byte_12": 0,
+                "native_slot": 14,
+                "unit_id": "classic-unit:14"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:7",
+                  "name": "The Hive"
+                },
+                "home_slot": 7,
+                "legacy_byte_12": 0,
+                "native_slot": 15,
+                "unit_id": "classic-unit:15"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:7",
+                  "name": "The Hive"
+                },
+                "home_slot": 7,
+                "legacy_byte_12": 0,
+                "native_slot": 16,
+                "unit_id": "classic-unit:16"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:8",
+                  "name": "Plex Anthill"
+                },
+                "home_slot": 8,
+                "legacy_byte_12": 0,
+                "native_slot": 17,
+                "unit_id": "classic-unit:17"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:5",
+                  "name": "Great Clustering"
+                },
+                "home_slot": 5,
+                "legacy_byte_12": 0,
+                "native_slot": 18,
+                "unit_id": "classic-unit:18"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:10",
+                  "name": "Watcher's Eye"
+                },
+                "home_slot": 10,
+                "legacy_byte_12": 0,
+                "native_slot": 19,
+                "unit_id": "classic-unit:19"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:7",
+                  "name": "The Hive"
+                },
+                "home_slot": 7,
+                "legacy_byte_12": 0,
+                "native_slot": 20,
+                "unit_id": "classic-unit:20"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:1",
+                  "name": "Yang Mine"
+                },
+                "home_slot": 1,
+                "legacy_byte_12": 0,
+                "native_slot": 21,
+                "unit_id": "classic-unit:21"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:5",
+                  "name": "Great Clustering"
+                },
+                "home_slot": 5,
+                "legacy_byte_12": 0,
+                "native_slot": 22,
+                "unit_id": "classic-unit:22"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:1",
+                  "name": "Yang Mine"
+                },
+                "home_slot": 1,
+                "legacy_byte_12": 0,
+                "native_slot": 23,
+                "unit_id": "classic-unit:23"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:7",
+                  "name": "The Hive"
+                },
+                "home_slot": 7,
+                "legacy_byte_12": 0,
+                "native_slot": 24,
+                "unit_id": "classic-unit:24"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:5",
+                  "name": "Great Clustering"
+                },
+                "home_slot": 5,
+                "legacy_byte_12": 0,
+                "native_slot": 25,
+                "unit_id": "classic-unit:25"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:3",
+                  "name": "Factory Maze"
+                },
+                "home_slot": 3,
+                "legacy_byte_12": 0,
+                "native_slot": 26,
+                "unit_id": "classic-unit:26"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:12",
+                  "name": "Ironholm"
+                },
+                "home_slot": 12,
+                "legacy_byte_12": 0,
+                "native_slot": 27,
+                "unit_id": "classic-unit:27"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:14",
+                  "name": "Parade Ground"
+                },
+                "home_slot": 14,
+                "legacy_byte_12": 0,
+                "native_slot": 28,
+                "unit_id": "classic-unit:28"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:19",
+                  "name": "The Hand of God"
+                },
+                "home_slot": 19,
+                "legacy_byte_12": 0,
+                "native_slot": 29,
+                "unit_id": "classic-unit:29"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:1",
+                  "name": "Yang Mine"
+                },
+                "home_slot": 1,
+                "legacy_byte_12": 0,
+                "native_slot": 30,
+                "unit_id": "classic-unit:30"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:7",
+                  "name": "The Hive"
+                },
+                "home_slot": 7,
+                "legacy_byte_12": 0,
+                "native_slot": 31,
+                "unit_id": "classic-unit:31"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:12",
+                  "name": "Ironholm"
+                },
+                "home_slot": 12,
+                "legacy_byte_12": 0,
+                "native_slot": 32,
+                "unit_id": "classic-unit:32"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:20",
+                  "name": "The Glory of God"
+                },
+                "home_slot": 20,
+                "legacy_byte_12": 0,
+                "native_slot": 33,
+                "unit_id": "classic-unit:33"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:19",
+                  "name": "The Hand of God"
+                },
+                "home_slot": 19,
+                "legacy_byte_12": 0,
+                "native_slot": 34,
+                "unit_id": "classic-unit:34"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:17",
+                  "name": "From On High"
+                },
+                "home_slot": 17,
+                "legacy_byte_12": 0,
+                "native_slot": 35,
+                "unit_id": "classic-unit:35"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:15",
+                  "name": "Fort Superiority"
+                },
+                "home_slot": 15,
+                "legacy_byte_12": 0,
+                "native_slot": 36,
+                "unit_id": "classic-unit:36"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:12",
+                  "name": "Ironholm"
+                },
+                "home_slot": 12,
+                "legacy_byte_12": 0,
+                "native_slot": 37,
+                "unit_id": "classic-unit:37"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:16",
+                  "name": "New Jerusalem"
+                },
+                "home_slot": 16,
+                "legacy_byte_12": 0,
+                "native_slot": 38,
+                "unit_id": "classic-unit:38"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:9",
+                  "name": "Working Man Hold"
+                },
+                "home_slot": 9,
+                "legacy_byte_12": 0,
+                "native_slot": 39,
+                "unit_id": "classic-unit:39"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:9",
+                  "name": "Working Man Hold"
+                },
+                "home_slot": 9,
+                "legacy_byte_12": 0,
+                "native_slot": 40,
+                "unit_id": "classic-unit:40"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:3",
+                  "name": "Factory Maze"
+                },
+                "home_slot": 3,
+                "legacy_byte_12": 0,
+                "native_slot": 41,
+                "unit_id": "classic-unit:41"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:4",
+                  "name": "Discipline Tubes"
+                },
+                "home_slot": 4,
+                "legacy_byte_12": 0,
+                "native_slot": 42,
+                "unit_id": "classic-unit:42"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:6",
+                  "name": "Worker's Nest"
+                },
+                "home_slot": 6,
+                "legacy_byte_12": 0,
+                "native_slot": 43,
+                "unit_id": "classic-unit:43"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:6",
+                  "name": "Worker's Nest"
+                },
+                "home_slot": 6,
+                "legacy_byte_12": 0,
+                "native_slot": 44,
+                "unit_id": "classic-unit:44"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:4",
+                  "name": "Discipline Tubes"
+                },
+                "home_slot": 4,
+                "legacy_byte_12": 0,
+                "native_slot": 45,
+                "unit_id": "classic-unit:45"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:13",
+                  "name": "Sparta Command"
+                },
+                "home_slot": 13,
+                "legacy_byte_12": 0,
+                "native_slot": 46,
+                "unit_id": "classic-unit:46"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:13",
+                  "name": "Sparta Command"
+                },
+                "home_slot": 13,
+                "legacy_byte_12": 0,
+                "native_slot": 47,
+                "unit_id": "classic-unit:47"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:13",
+                  "name": "Sparta Command"
+                },
+                "home_slot": 13,
+                "legacy_byte_12": 0,
+                "native_slot": 48,
+                "unit_id": "classic-unit:48"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:11",
+                  "name": "Assassin's Redoubt"
+                },
+                "home_slot": 11,
+                "legacy_byte_12": 0,
+                "native_slot": 49,
+                "unit_id": "classic-unit:49"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:14",
+                  "name": "Parade Ground"
+                },
+                "home_slot": 14,
+                "legacy_byte_12": 0,
+                "native_slot": 50,
+                "unit_id": "classic-unit:50"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:15",
+                  "name": "Fort Superiority"
+                },
+                "home_slot": 15,
+                "legacy_byte_12": 0,
+                "native_slot": 51,
+                "unit_id": "classic-unit:51"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:12",
+                  "name": "Ironholm"
+                },
+                "home_slot": 12,
+                "legacy_byte_12": 0,
+                "native_slot": 52,
+                "unit_id": "classic-unit:52"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:14",
+                  "name": "Parade Ground"
+                },
+                "home_slot": 14,
+                "legacy_byte_12": 0,
+                "native_slot": 53,
+                "unit_id": "classic-unit:53"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:12",
+                  "name": "Ironholm"
+                },
+                "home_slot": 12,
+                "legacy_byte_12": 0,
+                "native_slot": 54,
+                "unit_id": "classic-unit:54"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:16",
+                  "name": "New Jerusalem"
+                },
+                "home_slot": 16,
+                "legacy_byte_12": 0,
+                "native_slot": 55,
+                "unit_id": "classic-unit:55"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:16",
+                  "name": "New Jerusalem"
+                },
+                "home_slot": 16,
+                "legacy_byte_12": 0,
+                "native_slot": 56,
+                "unit_id": "classic-unit:56"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:16",
+                  "name": "New Jerusalem"
+                },
+                "home_slot": 16,
+                "legacy_byte_12": 0,
+                "native_slot": 57,
+                "unit_id": "classic-unit:57"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:17",
+                  "name": "From On High"
+                },
+                "home_slot": 17,
+                "legacy_byte_12": 0,
+                "native_slot": 58,
+                "unit_id": "classic-unit:58"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:17",
+                  "name": "From On High"
+                },
+                "home_slot": 17,
+                "legacy_byte_12": 0,
+                "native_slot": 59,
+                "unit_id": "classic-unit:59"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:18",
+                  "name": "Righteous Sentence"
+                },
+                "home_slot": 18,
+                "legacy_byte_12": 0,
+                "native_slot": 60,
+                "unit_id": "classic-unit:60"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:19",
+                  "name": "The Hand of God"
+                },
+                "home_slot": 19,
+                "legacy_byte_12": 0,
+                "native_slot": 61,
+                "unit_id": "classic-unit:61"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:20",
+                  "name": "The Glory of God"
+                },
+                "home_slot": 20,
+                "legacy_byte_12": 0,
+                "native_slot": 62,
+                "unit_id": "classic-unit:62"
+              }
+            ]
+          }
+        ],
+        "legacy": {
+          "case": "classic-hotseat-dogpile-believers-seed-1",
+          "file": "observations/smac-gog-classic-hotseat-dogpile-seeded.json",
+          "full_original_match": true,
+          "observation_sha256": "c2f5fbadff166d7adaa1b8097df4bb281a901a08dd97f3ded0a870c4d00f8883"
+        },
+        "native_unit_fields": {
+          "home_slot": 46,
+          "legacy": 12
+        },
+        "painted_home_match": {
+          "checkpoint": "second-hive-incoming-call",
+          "home_slot": 0,
+          "painted_home": {
+            "bounds": [
+              15,
+              698,
+              125,
+              708
+            ],
+            "label": "SHENG-JI YANG BASE"
+          },
+          "unit_id": "classic-unit:12",
+          "world_tile": [
+            3,
+            39
+          ]
+        },
+        "scenario_sha256": "06cc06f60f3e411cf8df91d15e8c6bb2eda5b316f79382f721a6c2b77734df44",
+        "seed_readback": {
+          "crt": 1,
+          "game": 1
+        }
+      }
+    },
+    {
+      "case_sha256": "00c7d634cf41f281cae09407dc4e709f2b02fa8a00886c21b3c7cb75a1694c76",
+      "id": "classic-dogpile-home-slots-seed-2",
+      "output": {
+        "checkpoints": [
+          {
+            "changed_units": 63,
+            "corrected_world_sha256": "b0e599dd92f00352ddc448df53c64f6abe6b163089db154fdde47bba22ad7192",
+            "id": "second-hive-incoming-call",
+            "legacy_state_pointer": "/observations/1/output/checkpoints/0/state",
+            "legacy_world_sha256": "73bad4beb2a54d87f9362ba0f5b709534e43754ca46417d6c7ad45472150f3b6",
+            "units": [
+              {
+                "home_base": {
+                  "id": "classic-base:16",
+                  "name": "New Jerusalem"
+                },
+                "home_slot": 16,
+                "legacy_byte_12": 0,
+                "native_slot": 0,
+                "unit_id": "classic-unit:0"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:17",
+                  "name": "From On High"
+                },
+                "home_slot": 17,
+                "legacy_byte_12": 0,
+                "native_slot": 1,
+                "unit_id": "classic-unit:1"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:18",
+                  "name": "Righteous Sentence"
+                },
+                "home_slot": 18,
+                "legacy_byte_12": 0,
+                "native_slot": 2,
+                "unit_id": "classic-unit:2"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:19",
+                  "name": "The Hand of God"
+                },
+                "home_slot": 19,
+                "legacy_byte_12": 0,
+                "native_slot": 3,
+                "unit_id": "classic-unit:3"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:20",
+                  "name": "The Glory of God"
+                },
+                "home_slot": 20,
+                "legacy_byte_12": 0,
+                "native_slot": 4,
+                "unit_id": "classic-unit:4"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:19",
+                  "name": "The Hand of God"
+                },
+                "home_slot": 19,
+                "legacy_byte_12": 0,
+                "native_slot": 5,
+                "unit_id": "classic-unit:5"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:11",
+                  "name": "Assassin's Redoubt"
+                },
+                "home_slot": 11,
+                "legacy_byte_12": 0,
+                "native_slot": 6,
+                "unit_id": "classic-unit:6"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:12",
+                  "name": "Ironholm"
+                },
+                "home_slot": 12,
+                "legacy_byte_12": 0,
+                "native_slot": 7,
+                "unit_id": "classic-unit:7"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:13",
+                  "name": "Sparta Command"
+                },
+                "home_slot": 13,
+                "legacy_byte_12": 0,
+                "native_slot": 8,
+                "unit_id": "classic-unit:8"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:14",
+                  "name": "Parade Ground"
+                },
+                "home_slot": 14,
+                "legacy_byte_12": 0,
+                "native_slot": 9,
+                "unit_id": "classic-unit:9"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:15",
+                  "name": "Fort Superiority"
+                },
+                "home_slot": 15,
+                "legacy_byte_12": 0,
+                "native_slot": 10,
+                "unit_id": "classic-unit:10"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:14",
+                  "name": "Parade Ground"
+                },
+                "home_slot": 14,
+                "legacy_byte_12": 0,
+                "native_slot": 11,
+                "unit_id": "classic-unit:11"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:0",
+                  "name": "Sheng-Ji Yang Base"
+                },
+                "home_slot": 0,
+                "legacy_byte_12": 0,
+                "native_slot": 12,
+                "unit_id": "classic-unit:12"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:1",
+                  "name": "Yang Mine"
+                },
+                "home_slot": 1,
+                "legacy_byte_12": 0,
+                "native_slot": 13,
+                "unit_id": "classic-unit:13"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:2",
+                  "name": "Deep Passages"
+                },
+                "home_slot": 2,
+                "legacy_byte_12": 0,
+                "native_slot": 14,
+                "unit_id": "classic-unit:14"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:7",
+                  "name": "The Hive"
+                },
+                "home_slot": 7,
+                "legacy_byte_12": 0,
+                "native_slot": 15,
+                "unit_id": "classic-unit:15"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:7",
+                  "name": "The Hive"
+                },
+                "home_slot": 7,
+                "legacy_byte_12": 0,
+                "native_slot": 16,
+                "unit_id": "classic-unit:16"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:8",
+                  "name": "Plex Anthill"
+                },
+                "home_slot": 8,
+                "legacy_byte_12": 0,
+                "native_slot": 17,
+                "unit_id": "classic-unit:17"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:5",
+                  "name": "Great Clustering"
+                },
+                "home_slot": 5,
+                "legacy_byte_12": 0,
+                "native_slot": 18,
+                "unit_id": "classic-unit:18"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:10",
+                  "name": "Watcher's Eye"
+                },
+                "home_slot": 10,
+                "legacy_byte_12": 0,
+                "native_slot": 19,
+                "unit_id": "classic-unit:19"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:7",
+                  "name": "The Hive"
+                },
+                "home_slot": 7,
+                "legacy_byte_12": 0,
+                "native_slot": 20,
+                "unit_id": "classic-unit:20"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:1",
+                  "name": "Yang Mine"
+                },
+                "home_slot": 1,
+                "legacy_byte_12": 0,
+                "native_slot": 21,
+                "unit_id": "classic-unit:21"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:5",
+                  "name": "Great Clustering"
+                },
+                "home_slot": 5,
+                "legacy_byte_12": 0,
+                "native_slot": 22,
+                "unit_id": "classic-unit:22"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:1",
+                  "name": "Yang Mine"
+                },
+                "home_slot": 1,
+                "legacy_byte_12": 0,
+                "native_slot": 23,
+                "unit_id": "classic-unit:23"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:7",
+                  "name": "The Hive"
+                },
+                "home_slot": 7,
+                "legacy_byte_12": 0,
+                "native_slot": 24,
+                "unit_id": "classic-unit:24"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:5",
+                  "name": "Great Clustering"
+                },
+                "home_slot": 5,
+                "legacy_byte_12": 0,
+                "native_slot": 25,
+                "unit_id": "classic-unit:25"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:3",
+                  "name": "Factory Maze"
+                },
+                "home_slot": 3,
+                "legacy_byte_12": 0,
+                "native_slot": 26,
+                "unit_id": "classic-unit:26"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:12",
+                  "name": "Ironholm"
+                },
+                "home_slot": 12,
+                "legacy_byte_12": 0,
+                "native_slot": 27,
+                "unit_id": "classic-unit:27"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:14",
+                  "name": "Parade Ground"
+                },
+                "home_slot": 14,
+                "legacy_byte_12": 0,
+                "native_slot": 28,
+                "unit_id": "classic-unit:28"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:17",
+                  "name": "From On High"
+                },
+                "home_slot": 17,
+                "legacy_byte_12": 0,
+                "native_slot": 29,
+                "unit_id": "classic-unit:29"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:19",
+                  "name": "The Hand of God"
+                },
+                "home_slot": 19,
+                "legacy_byte_12": 0,
+                "native_slot": 30,
+                "unit_id": "classic-unit:30"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:1",
+                  "name": "Yang Mine"
+                },
+                "home_slot": 1,
+                "legacy_byte_12": 0,
+                "native_slot": 31,
+                "unit_id": "classic-unit:31"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:7",
+                  "name": "The Hive"
+                },
+                "home_slot": 7,
+                "legacy_byte_12": 0,
+                "native_slot": 32,
+                "unit_id": "classic-unit:32"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:12",
+                  "name": "Ironholm"
+                },
+                "home_slot": 12,
+                "legacy_byte_12": 0,
+                "native_slot": 33,
+                "unit_id": "classic-unit:33"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:20",
+                  "name": "The Glory of God"
+                },
+                "home_slot": 20,
+                "legacy_byte_12": 0,
+                "native_slot": 34,
+                "unit_id": "classic-unit:34"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:19",
+                  "name": "The Hand of God"
+                },
+                "home_slot": 19,
+                "legacy_byte_12": 0,
+                "native_slot": 35,
+                "unit_id": "classic-unit:35"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:17",
+                  "name": "From On High"
+                },
+                "home_slot": 17,
+                "legacy_byte_12": 0,
+                "native_slot": 36,
+                "unit_id": "classic-unit:36"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:15",
+                  "name": "Fort Superiority"
+                },
+                "home_slot": 15,
+                "legacy_byte_12": 0,
+                "native_slot": 37,
+                "unit_id": "classic-unit:37"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:12",
+                  "name": "Ironholm"
+                },
+                "home_slot": 12,
+                "legacy_byte_12": 0,
+                "native_slot": 38,
+                "unit_id": "classic-unit:38"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:16",
+                  "name": "New Jerusalem"
+                },
+                "home_slot": 16,
+                "legacy_byte_12": 0,
+                "native_slot": 39,
+                "unit_id": "classic-unit:39"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:9",
+                  "name": "Working Man Hold"
+                },
+                "home_slot": 9,
+                "legacy_byte_12": 0,
+                "native_slot": 40,
+                "unit_id": "classic-unit:40"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:9",
+                  "name": "Working Man Hold"
+                },
+                "home_slot": 9,
+                "legacy_byte_12": 0,
+                "native_slot": 41,
+                "unit_id": "classic-unit:41"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:3",
+                  "name": "Factory Maze"
+                },
+                "home_slot": 3,
+                "legacy_byte_12": 0,
+                "native_slot": 42,
+                "unit_id": "classic-unit:42"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:4",
+                  "name": "Discipline Tubes"
+                },
+                "home_slot": 4,
+                "legacy_byte_12": 0,
+                "native_slot": 43,
+                "unit_id": "classic-unit:43"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:6",
+                  "name": "Worker's Nest"
+                },
+                "home_slot": 6,
+                "legacy_byte_12": 0,
+                "native_slot": 44,
+                "unit_id": "classic-unit:44"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:6",
+                  "name": "Worker's Nest"
+                },
+                "home_slot": 6,
+                "legacy_byte_12": 0,
+                "native_slot": 45,
+                "unit_id": "classic-unit:45"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:4",
+                  "name": "Discipline Tubes"
+                },
+                "home_slot": 4,
+                "legacy_byte_12": 0,
+                "native_slot": 46,
+                "unit_id": "classic-unit:46"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:13",
+                  "name": "Sparta Command"
+                },
+                "home_slot": 13,
+                "legacy_byte_12": 0,
+                "native_slot": 47,
+                "unit_id": "classic-unit:47"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:13",
+                  "name": "Sparta Command"
+                },
+                "home_slot": 13,
+                "legacy_byte_12": 0,
+                "native_slot": 48,
+                "unit_id": "classic-unit:48"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:13",
+                  "name": "Sparta Command"
+                },
+                "home_slot": 13,
+                "legacy_byte_12": 0,
+                "native_slot": 49,
+                "unit_id": "classic-unit:49"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:11",
+                  "name": "Assassin's Redoubt"
+                },
+                "home_slot": 11,
+                "legacy_byte_12": 0,
+                "native_slot": 50,
+                "unit_id": "classic-unit:50"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:14",
+                  "name": "Parade Ground"
+                },
+                "home_slot": 14,
+                "legacy_byte_12": 0,
+                "native_slot": 51,
+                "unit_id": "classic-unit:51"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:15",
+                  "name": "Fort Superiority"
+                },
+                "home_slot": 15,
+                "legacy_byte_12": 0,
+                "native_slot": 52,
+                "unit_id": "classic-unit:52"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:12",
+                  "name": "Ironholm"
+                },
+                "home_slot": 12,
+                "legacy_byte_12": 0,
+                "native_slot": 53,
+                "unit_id": "classic-unit:53"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:14",
+                  "name": "Parade Ground"
+                },
+                "home_slot": 14,
+                "legacy_byte_12": 0,
+                "native_slot": 54,
+                "unit_id": "classic-unit:54"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:12",
+                  "name": "Ironholm"
+                },
+                "home_slot": 12,
+                "legacy_byte_12": 0,
+                "native_slot": 55,
+                "unit_id": "classic-unit:55"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:16",
+                  "name": "New Jerusalem"
+                },
+                "home_slot": 16,
+                "legacy_byte_12": 0,
+                "native_slot": 56,
+                "unit_id": "classic-unit:56"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:16",
+                  "name": "New Jerusalem"
+                },
+                "home_slot": 16,
+                "legacy_byte_12": 0,
+                "native_slot": 57,
+                "unit_id": "classic-unit:57"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:16",
+                  "name": "New Jerusalem"
+                },
+                "home_slot": 16,
+                "legacy_byte_12": 0,
+                "native_slot": 58,
+                "unit_id": "classic-unit:58"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:17",
+                  "name": "From On High"
+                },
+                "home_slot": 17,
+                "legacy_byte_12": 0,
+                "native_slot": 59,
+                "unit_id": "classic-unit:59"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:17",
+                  "name": "From On High"
+                },
+                "home_slot": 17,
+                "legacy_byte_12": 0,
+                "native_slot": 60,
+                "unit_id": "classic-unit:60"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:18",
+                  "name": "Righteous Sentence"
+                },
+                "home_slot": 18,
+                "legacy_byte_12": 0,
+                "native_slot": 61,
+                "unit_id": "classic-unit:61"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:19",
+                  "name": "The Hand of God"
+                },
+                "home_slot": 19,
+                "legacy_byte_12": 0,
+                "native_slot": 62,
+                "unit_id": "classic-unit:62"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:20",
+                  "name": "The Glory of God"
+                },
+                "home_slot": 20,
+                "legacy_byte_12": 0,
+                "native_slot": 63,
+                "unit_id": "classic-unit:63"
+              }
+            ]
+          }
+        ],
+        "legacy": {
+          "case": "classic-hotseat-dogpile-believers-seed-2",
+          "file": "observations/smac-gog-classic-hotseat-dogpile-seeded.json",
+          "full_original_match": true,
+          "observation_sha256": "c2f5fbadff166d7adaa1b8097df4bb281a901a08dd97f3ded0a870c4d00f8883"
+        },
+        "native_unit_fields": {
+          "home_slot": 46,
+          "legacy": 12
+        },
+        "painted_home_match": {
+          "checkpoint": "second-hive-incoming-call",
+          "home_slot": 0,
+          "painted_home": {
+            "bounds": [
+              15,
+              698,
+              125,
+              708
+            ],
+            "label": "SHENG-JI YANG BASE"
+          },
+          "unit_id": "classic-unit:12",
+          "world_tile": [
+            3,
+            39
+          ]
+        },
+        "scenario_sha256": "06cc06f60f3e411cf8df91d15e8c6bb2eda5b316f79382f721a6c2b77734df44",
+        "seed_readback": {
+          "crt": 2,
+          "game": 2
+        }
+      }
+    },
+    {
+      "case_sha256": "f3ff3b6ef06ec53c8aeecdba9d064e322fa8c6bc621ff57ce953f19d88d8efba",
+      "id": "classic-dogpile-home-slots-seed-3",
+      "output": {
+        "checkpoints": [
+          {
+            "changed_units": 65,
+            "corrected_world_sha256": "70b9fb5a5822374e4659017ae52163418e1ada088305ac92de2ad7a6a794930d",
+            "id": "second-hive-incoming-call",
+            "legacy_state_pointer": "/observations/2/output/checkpoints/0/state",
+            "legacy_world_sha256": "5e6869e46d40965b9d6ea196c86d955c4377b7ec3a8156ee9bb4a484c2cfcaea",
+            "units": [
+              {
+                "home_base": {
+                  "id": "classic-base:16",
+                  "name": "New Jerusalem"
+                },
+                "home_slot": 16,
+                "legacy_byte_12": 0,
+                "native_slot": 0,
+                "unit_id": "classic-unit:0"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:17",
+                  "name": "From On High"
+                },
+                "home_slot": 17,
+                "legacy_byte_12": 0,
+                "native_slot": 1,
+                "unit_id": "classic-unit:1"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:18",
+                  "name": "Righteous Sentence"
+                },
+                "home_slot": 18,
+                "legacy_byte_12": 0,
+                "native_slot": 2,
+                "unit_id": "classic-unit:2"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:19",
+                  "name": "The Hand of God"
+                },
+                "home_slot": 19,
+                "legacy_byte_12": 0,
+                "native_slot": 3,
+                "unit_id": "classic-unit:3"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:20",
+                  "name": "The Glory of God"
+                },
+                "home_slot": 20,
+                "legacy_byte_12": 0,
+                "native_slot": 4,
+                "unit_id": "classic-unit:4"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:19",
+                  "name": "The Hand of God"
+                },
+                "home_slot": 19,
+                "legacy_byte_12": 0,
+                "native_slot": 5,
+                "unit_id": "classic-unit:5"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:11",
+                  "name": "Assassin's Redoubt"
+                },
+                "home_slot": 11,
+                "legacy_byte_12": 0,
+                "native_slot": 6,
+                "unit_id": "classic-unit:6"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:12",
+                  "name": "Ironholm"
+                },
+                "home_slot": 12,
+                "legacy_byte_12": 0,
+                "native_slot": 7,
+                "unit_id": "classic-unit:7"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:13",
+                  "name": "Sparta Command"
+                },
+                "home_slot": 13,
+                "legacy_byte_12": 0,
+                "native_slot": 8,
+                "unit_id": "classic-unit:8"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:14",
+                  "name": "Parade Ground"
+                },
+                "home_slot": 14,
+                "legacy_byte_12": 0,
+                "native_slot": 9,
+                "unit_id": "classic-unit:9"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:15",
+                  "name": "Fort Superiority"
+                },
+                "home_slot": 15,
+                "legacy_byte_12": 0,
+                "native_slot": 10,
+                "unit_id": "classic-unit:10"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:14",
+                  "name": "Parade Ground"
+                },
+                "home_slot": 14,
+                "legacy_byte_12": 0,
+                "native_slot": 11,
+                "unit_id": "classic-unit:11"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:0",
+                  "name": "Sheng-Ji Yang Base"
+                },
+                "home_slot": 0,
+                "legacy_byte_12": 0,
+                "native_slot": 12,
+                "unit_id": "classic-unit:12"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:1",
+                  "name": "Yang Mine"
+                },
+                "home_slot": 1,
+                "legacy_byte_12": 0,
+                "native_slot": 13,
+                "unit_id": "classic-unit:13"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:2",
+                  "name": "Deep Passages"
+                },
+                "home_slot": 2,
+                "legacy_byte_12": 0,
+                "native_slot": 14,
+                "unit_id": "classic-unit:14"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:7",
+                  "name": "The Hive"
+                },
+                "home_slot": 7,
+                "legacy_byte_12": 0,
+                "native_slot": 15,
+                "unit_id": "classic-unit:15"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:7",
+                  "name": "The Hive"
+                },
+                "home_slot": 7,
+                "legacy_byte_12": 0,
+                "native_slot": 16,
+                "unit_id": "classic-unit:16"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:8",
+                  "name": "Plex Anthill"
+                },
+                "home_slot": 8,
+                "legacy_byte_12": 0,
+                "native_slot": 17,
+                "unit_id": "classic-unit:17"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:5",
+                  "name": "Great Clustering"
+                },
+                "home_slot": 5,
+                "legacy_byte_12": 0,
+                "native_slot": 18,
+                "unit_id": "classic-unit:18"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:10",
+                  "name": "Watcher's Eye"
+                },
+                "home_slot": 10,
+                "legacy_byte_12": 0,
+                "native_slot": 19,
+                "unit_id": "classic-unit:19"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:7",
+                  "name": "The Hive"
+                },
+                "home_slot": 7,
+                "legacy_byte_12": 0,
+                "native_slot": 20,
+                "unit_id": "classic-unit:20"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:1",
+                  "name": "Yang Mine"
+                },
+                "home_slot": 1,
+                "legacy_byte_12": 0,
+                "native_slot": 21,
+                "unit_id": "classic-unit:21"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:5",
+                  "name": "Great Clustering"
+                },
+                "home_slot": 5,
+                "legacy_byte_12": 0,
+                "native_slot": 22,
+                "unit_id": "classic-unit:22"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:1",
+                  "name": "Yang Mine"
+                },
+                "home_slot": 1,
+                "legacy_byte_12": 0,
+                "native_slot": 23,
+                "unit_id": "classic-unit:23"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:7",
+                  "name": "The Hive"
+                },
+                "home_slot": 7,
+                "legacy_byte_12": 0,
+                "native_slot": 24,
+                "unit_id": "classic-unit:24"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:5",
+                  "name": "Great Clustering"
+                },
+                "home_slot": 5,
+                "legacy_byte_12": 0,
+                "native_slot": 25,
+                "unit_id": "classic-unit:25"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:3",
+                  "name": "Factory Maze"
+                },
+                "home_slot": 3,
+                "legacy_byte_12": 0,
+                "native_slot": 26,
+                "unit_id": "classic-unit:26"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:12",
+                  "name": "Ironholm"
+                },
+                "home_slot": 12,
+                "legacy_byte_12": 0,
+                "native_slot": 27,
+                "unit_id": "classic-unit:27"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:14",
+                  "name": "Parade Ground"
+                },
+                "home_slot": 14,
+                "legacy_byte_12": 0,
+                "native_slot": 28,
+                "unit_id": "classic-unit:28"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:17",
+                  "name": "From On High"
+                },
+                "home_slot": 17,
+                "legacy_byte_12": 0,
+                "native_slot": 29,
+                "unit_id": "classic-unit:29"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:19",
+                  "name": "The Hand of God"
+                },
+                "home_slot": 19,
+                "legacy_byte_12": 0,
+                "native_slot": 30,
+                "unit_id": "classic-unit:30"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:1",
+                  "name": "Yang Mine"
+                },
+                "home_slot": 1,
+                "legacy_byte_12": 0,
+                "native_slot": 31,
+                "unit_id": "classic-unit:31"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:7",
+                  "name": "The Hive"
+                },
+                "home_slot": 7,
+                "legacy_byte_12": 0,
+                "native_slot": 32,
+                "unit_id": "classic-unit:32"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:12",
+                  "name": "Ironholm"
+                },
+                "home_slot": 12,
+                "legacy_byte_12": 0,
+                "native_slot": 33,
+                "unit_id": "classic-unit:33"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:20",
+                  "name": "The Glory of God"
+                },
+                "home_slot": 20,
+                "legacy_byte_12": 0,
+                "native_slot": 34,
+                "unit_id": "classic-unit:34"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:19",
+                  "name": "The Hand of God"
+                },
+                "home_slot": 19,
+                "legacy_byte_12": 0,
+                "native_slot": 35,
+                "unit_id": "classic-unit:35"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:17",
+                  "name": "From On High"
+                },
+                "home_slot": 17,
+                "legacy_byte_12": 0,
+                "native_slot": 36,
+                "unit_id": "classic-unit:36"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:15",
+                  "name": "Fort Superiority"
+                },
+                "home_slot": 15,
+                "legacy_byte_12": 0,
+                "native_slot": 37,
+                "unit_id": "classic-unit:37"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:12",
+                  "name": "Ironholm"
+                },
+                "home_slot": 12,
+                "legacy_byte_12": 0,
+                "native_slot": 38,
+                "unit_id": "classic-unit:38"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:16",
+                  "name": "New Jerusalem"
+                },
+                "home_slot": 16,
+                "legacy_byte_12": 0,
+                "native_slot": 39,
+                "unit_id": "classic-unit:39"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:9",
+                  "name": "Working Man Hold"
+                },
+                "home_slot": 9,
+                "legacy_byte_12": 0,
+                "native_slot": 40,
+                "unit_id": "classic-unit:40"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:9",
+                  "name": "Working Man Hold"
+                },
+                "home_slot": 9,
+                "legacy_byte_12": 0,
+                "native_slot": 41,
+                "unit_id": "classic-unit:41"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:3",
+                  "name": "Factory Maze"
+                },
+                "home_slot": 3,
+                "legacy_byte_12": 0,
+                "native_slot": 42,
+                "unit_id": "classic-unit:42"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:4",
+                  "name": "Discipline Tubes"
+                },
+                "home_slot": 4,
+                "legacy_byte_12": 0,
+                "native_slot": 43,
+                "unit_id": "classic-unit:43"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:6",
+                  "name": "Worker's Nest"
+                },
+                "home_slot": 6,
+                "legacy_byte_12": 0,
+                "native_slot": 44,
+                "unit_id": "classic-unit:44"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:6",
+                  "name": "Worker's Nest"
+                },
+                "home_slot": 6,
+                "legacy_byte_12": 0,
+                "native_slot": 45,
+                "unit_id": "classic-unit:45"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:4",
+                  "name": "Discipline Tubes"
+                },
+                "home_slot": 4,
+                "legacy_byte_12": 0,
+                "native_slot": 46,
+                "unit_id": "classic-unit:46"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:13",
+                  "name": "Sparta Command"
+                },
+                "home_slot": 13,
+                "legacy_byte_12": 0,
+                "native_slot": 47,
+                "unit_id": "classic-unit:47"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:13",
+                  "name": "Sparta Command"
+                },
+                "home_slot": 13,
+                "legacy_byte_12": 0,
+                "native_slot": 48,
+                "unit_id": "classic-unit:48"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:13",
+                  "name": "Sparta Command"
+                },
+                "home_slot": 13,
+                "legacy_byte_12": 0,
+                "native_slot": 49,
+                "unit_id": "classic-unit:49"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:11",
+                  "name": "Assassin's Redoubt"
+                },
+                "home_slot": 11,
+                "legacy_byte_12": 0,
+                "native_slot": 50,
+                "unit_id": "classic-unit:50"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:14",
+                  "name": "Parade Ground"
+                },
+                "home_slot": 14,
+                "legacy_byte_12": 0,
+                "native_slot": 51,
+                "unit_id": "classic-unit:51"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:15",
+                  "name": "Fort Superiority"
+                },
+                "home_slot": 15,
+                "legacy_byte_12": 0,
+                "native_slot": 52,
+                "unit_id": "classic-unit:52"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:12",
+                  "name": "Ironholm"
+                },
+                "home_slot": 12,
+                "legacy_byte_12": 0,
+                "native_slot": 53,
+                "unit_id": "classic-unit:53"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:14",
+                  "name": "Parade Ground"
+                },
+                "home_slot": 14,
+                "legacy_byte_12": 0,
+                "native_slot": 54,
+                "unit_id": "classic-unit:54"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:12",
+                  "name": "Ironholm"
+                },
+                "home_slot": 12,
+                "legacy_byte_12": 0,
+                "native_slot": 55,
+                "unit_id": "classic-unit:55"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:16",
+                  "name": "New Jerusalem"
+                },
+                "home_slot": 16,
+                "legacy_byte_12": 0,
+                "native_slot": 56,
+                "unit_id": "classic-unit:56"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:16",
+                  "name": "New Jerusalem"
+                },
+                "home_slot": 16,
+                "legacy_byte_12": 0,
+                "native_slot": 57,
+                "unit_id": "classic-unit:57"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:16",
+                  "name": "New Jerusalem"
+                },
+                "home_slot": 16,
+                "legacy_byte_12": 0,
+                "native_slot": 58,
+                "unit_id": "classic-unit:58"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:17",
+                  "name": "From On High"
+                },
+                "home_slot": 17,
+                "legacy_byte_12": 0,
+                "native_slot": 59,
+                "unit_id": "classic-unit:59"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:17",
+                  "name": "From On High"
+                },
+                "home_slot": 17,
+                "legacy_byte_12": 0,
+                "native_slot": 60,
+                "unit_id": "classic-unit:60"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:18",
+                  "name": "Righteous Sentence"
+                },
+                "home_slot": 18,
+                "legacy_byte_12": 0,
+                "native_slot": 61,
+                "unit_id": "classic-unit:61"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:19",
+                  "name": "The Hand of God"
+                },
+                "home_slot": 19,
+                "legacy_byte_12": 0,
+                "native_slot": 62,
+                "unit_id": "classic-unit:62"
+              },
+              {
+                "home_base": {
+                  "id": "classic-base:20",
+                  "name": "The Glory of God"
+                },
+                "home_slot": 20,
+                "legacy_byte_12": 0,
+                "native_slot": 63,
+                "unit_id": "classic-unit:63"
+              },
+              {
+                "home_base": null,
+                "home_slot": -1,
+                "legacy_byte_12": 0,
+                "native_slot": 64,
+                "unit_id": "classic-unit:64"
+              },
+              {
+                "home_base": null,
+                "home_slot": -1,
+                "legacy_byte_12": 0,
+                "native_slot": 65,
+                "unit_id": "classic-unit:65"
+              }
+            ]
+          }
+        ],
+        "legacy": {
+          "case": "classic-hotseat-dogpile-believers-seed-3",
+          "file": "observations/smac-gog-classic-hotseat-dogpile-seeded.json",
+          "full_original_match": true,
+          "observation_sha256": "c2f5fbadff166d7adaa1b8097df4bb281a901a08dd97f3ded0a870c4d00f8883"
+        },
+        "native_unit_fields": {
+          "home_slot": 46,
+          "legacy": 12
+        },
+        "painted_home_match": {
+          "checkpoint": "second-hive-incoming-call",
+          "home_slot": 0,
+          "painted_home": {
+            "bounds": [
+              15,
+              698,
+              125,
+              708
+            ],
+            "label": "SHENG-JI YANG BASE"
+          },
+          "unit_id": "classic-unit:12",
+          "world_tile": [
+            3,
+            39
+          ]
+        },
+        "scenario_sha256": "06cc06f60f3e411cf8df91d15e8c6bb2eda5b316f79382f721a6c2b77734df44",
+        "seed_readback": {
+          "crt": 3,
+          "game": 3
+        }
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "2c2f39e1fd6d31543b3a773e378e5dd81782e102694b011b8252cb3072e8fc93",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.classic_dogpile_home_slots.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "0a61eb3642df750c0d5e516c3e3efeb4ad5ae7e1ce3163617759449327952a01",
+    "kind": "original-executable",
+    "name": "smac-classic-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "19e9f6caf18b7073e86685acc49719e7732a33e81fb6a9fe6f208f02e73bedd8",
+  "version": 1
+}

@@ -2983,6 +2983,16 @@ control, all player slots and original map positions through MY2102.
 [Original Hive Probe Team contract](state_trace/ai-hive-probe-theft-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-probe-theft.json)
 
+The original Classic Dogpile home correction binds the existing world
+and seeded records to five fresh native checkpoints. Direct signed
+shorts at byte 46 resolve the original unit home in all 321 unit rows.
+The older observer's byte-12 value differs for 316 rows. The original
+Speeder and Hive Garrison home captions confirm the corrected base names.
+The correction preserves the historical evidence and old replay hashes,
+and the location index retains each painted home and the selected unit tile.
+[Classic Dogpile home-slot contract](ui/classic-dogpile-home-slots.md) ·
+[Original observations](ui/observations/smac-gog-classic-dogpile-home-slots.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

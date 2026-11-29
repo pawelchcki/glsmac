@@ -1,5 +1,9 @@
 # Classic Dogpile native map and actor locations
 
+> The historical `home_slot` field records the signed short at byte 12. Use the
+> [verified home-slot correction](classic-dogpile-home-slots.md) for the original
+> unit home at byte 46.
+
 The original Classic observer repeats the entire
 [Dogpile first-round route](classic-hotseat-dogpile-round.md). It reads
 the settled game states when the Hive map first opens and when the
@@ -11,7 +15,7 @@ map, 21 bases and 64 vehicles. The Hive owns 11 bases and 24 units.
 The Spartans and Believers each own five bases and 20 units. The record
 retains actor lists for all seven faction slots, including empty slots.
 It records original actor slots, names, owners and positions, plus each
-unit's prototype, home slot, and raw damage, order and movement fields.
+unit's prototype and raw damage, order and movement fields.
 
 The viewport trace independently measures the Hive Probe Team at (20, 42)
 and the Spartan Trained Chaos Speeder at (8, 48). The native records resolve

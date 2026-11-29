@@ -81,8 +81,8 @@ TILE_TABLES = {'tiles', 'changed_tiles_before', 'changed_tiles_after'}
 TILE_POINT_LISTS = {('events', 'tiles'), ('initial_tile_census', 'mineral_sites_xy'), ('terrain', 'fungus_tiles'),
                    ('terrain', 'land_to_water'), ('terrain', 'water_to_land')}
 ELEMENT_FLAGS = ('local_visible', 'subtree_visible', 'visible', 'selected', 'highlighted', 'checked', 'focused')
-# These older record fields have a verified source space outside their JSON node.
-OLDER_RECTANGLE_SPACES = {
+# The record adapters establish these spaces outside the geometry node.
+RECTANGLE_SOURCE_SPACES = {
     ('map_reserves_before', 'bounds'): VIEWPORT_SPACE,
     ('obsolete_banner', 'visible_bounds'): VIEWPORT_SPACE,
     ('initial_mineral_income', 'bounds'): VIEWPORT_SPACE,
@@ -90,6 +90,7 @@ OLDER_RECTANGLE_SPACES = {
     ('remove_fungus', 'glyph_bounds'): VIEWPORT_SPACE,
     ('remove_fungus', 'right_glyph_bounds'): VIEWPORT_SPACE,
     ('commlink_window', 'bounds'): NATIVE,
+    ('painted_home', 'bounds'): VIEWPORT_SPACE,
 }
 
 
@@ -121,7 +122,7 @@ def known_space(key, parent_key, inherited):
     if parent_key == 'battle_rectangles':
         return HUD_LOCAL
     if inherited == UNSPECIFIED:
-        return OLDER_RECTANGLE_SPACES.get((parent_key, key), inherited)
+        return RECTANGLE_SOURCE_SPACES.get((parent_key, key), inherited)
     return inherited
 
 
@@ -136,7 +137,7 @@ def point_space(key, parent_key, node, value):
         return VIEWPORT_SPACE
     if key in TILE_FIELDS or (key == 'cursor' and parent_key == 'native'):
         return None if key == 'native_encounter_xy' and value == [-1, -1] else MAP_TILE
-    if ((parent_key, key) == ('tile', 'coordinates')
+    if ((parent_key, key) in (('tile', 'coordinates'), ('painted_home_match', 'world_tile'))
             or (parent_key == 'battle_plans' and key in ('hive_scout_position', 'university_scout_position'))
             or (parent_key == 'pact_withdrawal' and key in ('position_before', 'position_after'))
             or (parent_key == 'cargo_post_sea_fall_trace' and key in ('scout_start', 'scout_end'))):
@@ -181,6 +182,8 @@ def walk_geometry(node, kinds, path=(), space=UNSPECIFIED, label=None, checkpoin
                 phase = f"MY{node['year']}"
         if isinstance(phase, str) and (is_checkpoint or 'locations' in node or 'state' in node):
             checkpoint = phase
+        if parent_key == 'painted_home_match' and isinstance(node.get('checkpoint'), str):
+            checkpoint = node['checkpoint']
         recorded_points = 'point' in kinds and not any(part in ('action', 'input', 'fixture') for part in path)
         slotted_actor = len(path) >= 2 and path[-2] in ACTOR_GROUPS and 'owner' in node
         native_tile = len(path) >= 2 and path[-2] == 'tiles' and type(node.get('address_offset_bytes')) is int

@@ -131,6 +131,10 @@ class OriginalLocationsTests(unittest.TestCase):
                 ('point', MAP_TILE, [1, 3]),
             ('smacx-gog-2.0-cargo-post-sea-fall.json', '/checkpoints/1/state/cargo_post_sea_fall_trace/scout_start'):
                 ('point', MAP_TILE, [21, 67]),
+            ('smac-gog-classic-dogpile-home-slots.json', '/painted_home_match/painted_home/bounds'):
+                ('rectangle', VIEWPORT_SPACE, [14, 698, 125, 707]),
+            ('smac-gog-classic-dogpile-home-slots.json', '/painted_home_match/world_tile'):
+                ('point', MAP_TILE, [8, 48]),
         }
         for entry in locations(ROOT, ('rectangle', 'point')):
             _, _, suffix = entry['pointer'].partition('/output')
