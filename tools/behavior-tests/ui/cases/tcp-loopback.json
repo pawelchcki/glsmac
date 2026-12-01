@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire TCP/IP Host and Join on loopback",
+  "cases": [
+    {
+      "id": "tcp-loopback-host-join",
+      "algorithm": "ui.tcp_loopback.v1",
+      "input": {
+        "network": {
+          "hostname": "localhost",
+          "ipv4_cidr": "127.0.0.1/8",
+          "ipv6_cidr": "::1/128"
+        },
+        "host": {
+          "game_name": "Trace Session",
+          "player_name": "Trace Host",
+          "game_name_field": [470, 363],
+          "player_name_field": [475, 386]
+        },
+        "join": {
+          "player_name": "Trace Guest",
+          "player_name_field": [475, 377]
+        }
+      }
+    }
+  ]
+}
