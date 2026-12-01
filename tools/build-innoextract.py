@@ -16,7 +16,7 @@ import urllib.request
 SOURCES = [
     (
         "innoextract-1.9.tar.gz", "innoextract-1.9",
-        "https://constexpr.org/innoextract/files/innoextract-1.9.tar.gz",
+        "https://github.com/dscharrer/innoextract/releases/download/1.9/innoextract-1.9.tar.gz",
         "6344a69fc1ed847d4ed3e272e0da5998948c6b828cb7af39c6321aba6cf88126",
     ),
     (
