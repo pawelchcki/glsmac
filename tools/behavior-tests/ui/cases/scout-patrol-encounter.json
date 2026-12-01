@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "Original Scout Patrol interruption and Hive capital seizure",
+  "cases": [
+    {
+      "id": "original-scout-patrol-hive-interruption",
+      "algorithm": "ui.scout_patrol_encounter.v1",
+      "input": {
+        "seed": 1,
+        "home": [19, 67],
+        "defender_tile": [20, 68],
+        "added_relationship_flags": 24,
+        "destination_tile": [23, 71]
+      }
+    }
+  ]
+}

@@ -30,6 +30,8 @@ GEOMETRY_FIELDS = {
     'increase', 'pane', 'panel', 'portrait', 'right_connector', 'sprite', 'up',
     'scroll_up', 'scroll_down', 'scroll_thumb', 'left_controls', 'right_controls',
     'unselected_glyph_lines', 'selected_rows', 'card_paint_lines', 'text_lines', 'quote_lines', 'glyph_lines',
+    'effect_lines', 'detail_lines', 'message_lines', 'reason_lines', 'content_bands', 'covered_regions',
+    'supported_icons', 'thumbnail', 'minus_glyph',
 }
 GEOMETRY_GROUPS = {
     'panes', 'pane_bounds', 'controls', 'side_buttons', 'buttons', 'rectangles',
@@ -41,9 +43,13 @@ MEASURED_FIELDS = {
     'art': {'book', 'divider'},
     'breakthrough': {'illustration'},
     'commlink': {'council'},
+    'commlink_paint': {'council'},
     'content': {'green_marker'},
+    'defense_pods': {'lines'},
+    'description': {'lines'},
     'dialog': {'filename_field', 'filename_selection', 'illustration'},
-    'locations': {'pointer', 'turn_complete'},
+    'locations': {'description', 'illustration', 'pointer', 'turn_complete'},
+    'main_paint': {'vote'},
     'orbital_view': {'globe'},
     'paint': {
         'base_flag', 'cancel', 'category_separator', 'change-production', 'city-name', 'council',
@@ -57,8 +63,11 @@ MEASURED_FIELDS = {
     'rover': {'turn_complete'},
     'row': {'citizen_portrait'},
     'rows': {'selection_edge', 'separator'},
+    'satellite_summary': {'lines'},
     'scout': {'faction_flag'},
     'seats': {'emblem'},
+    'stock_grid': {'cells'},
+    'world_map': {'green_marker'},
 }
 SPACE_FIELDS = ('coordinate_space', 'bounds_space', 'pixel_space', 'space')
 TILE_FIELDS = {
@@ -67,6 +76,8 @@ TILE_FIELDS = {
 }
 ACTOR_GROUPS = {'bases': 'base', 'units': 'unit'}
 TILE_TABLES = {'tiles', 'changed_tiles_before', 'changed_tiles_after'}
+TILE_POINT_LISTS = {('events', 'tiles'), ('terrain', 'fungus_tiles'),
+                   ('terrain', 'land_to_water'), ('terrain', 'water_to_land')}
 ELEMENT_FLAGS = ('local_visible', 'subtree_visible', 'visible', 'selected', 'highlighted', 'checked', 'focused')
 # These older record fields have a verified source space outside their JSON node.
 OLDER_RECTANGLE_SPACES = {
@@ -123,6 +134,10 @@ def point_space(key, parent_key, node, value):
         return VIEWPORT_SPACE
     if key in TILE_FIELDS or (key == 'cursor' and parent_key == 'native'):
         return None if key == 'native_encounter_xy' and value == [-1, -1] else MAP_TILE
+    if ((parent_key, key) == ('tile', 'coordinates')
+            or (parent_key == 'battle_plans' and key in ('hive_scout_position', 'university_scout_position'))
+            or (parent_key == 'pact_withdrawal' and key in ('position_before', 'position_after'))):
+        return MAP_TILE
     if key == 'position' and type(node.get('owner_slot')) is int and type(node.get('slot')) is int:
         return MAP_TILE
     if key == 'pixel_origin_xy' or (key == 'pixel_origin' and parent_key == 'camera' and 'target_tile' in node):
@@ -156,7 +171,7 @@ def walk_geometry(node, kinds, path=(), space=UNSPECIFIED, label=None, checkpoin
         action = node.get('action')
         phase = action.get('id', node.get('id')) if isinstance(action, dict) else node.get('id')
         series = path[-2] if len(path) >= 2 and type(parent_key) is int else None
-        is_checkpoint = series in ('trace', 'checkpoints', 'boundary', 'calendar')
+        is_checkpoint = series in ('trace', 'checkpoints', 'setup', 'boundary', 'calendar')
         if is_checkpoint and phase is None:
             phase = node.get('phase', node.get('after_action'))
             if series == 'calendar' and type(node.get('year')) is int:
@@ -193,12 +208,20 @@ def walk_geometry(node, kinds, path=(), space=UNSPECIFIED, label=None, checkpoin
             else:
                 yield from walk_geometry(value, kinds, child_path, entry_space, label, checkpoint)
     elif isinstance(node, list):
-        container_key = next((part for part in reversed(path) if isinstance(part, str)), '')
+        names = (part for part in reversed(path) if isinstance(part, str))
+        container_key, parent_key = next(names, ''), next(names, '')
+        measured = MEASURED_FIELDS.get(parent_key, ())
+        tile_points = ('point' in kinds and (parent_key, container_key) in TILE_POINT_LISTS
+                       and not any(part in ('action', 'input', 'fixture') for part in path))
         for index, item in enumerate(node):
             child_path = (*path, index)
-            if ('rectangle' in kinds and (container_key in GEOMETRY_GROUPS or rectangle_field(container_key))
+            if ('rectangle' in kinds and (container_key in GEOMETRY_GROUPS or rectangle_field(container_key)
+                                          or container_key in measured)
                     and is_rectangle(item)):
                 yield 'rectangle', child_path, label, checkpoint, space, item
+            elif (tile_points and isinstance(item, list) and len(item) == 2
+                  and all(type(n) is int and n >= 0 for n in item)):
+                yield 'point', child_path, f'Tile ({item[0]},{item[1]})', checkpoint, MAP_TILE, item
             else:
                 yield from walk_geometry(item, kinds, child_path, space, label, checkpoint)
 
@@ -273,7 +296,9 @@ def locations(directory, kinds=('rectangle',)):
                         if actor := actor_details(output, path):
                             entry['actor'] = actor
                         if type(path[-1]) is int and path[-2] in TILE_TABLES:
-                            entry['fields'] = tile_coordinate_columns(at_path(output, path[:-2]))
+                            columns = tile_coordinate_columns(at_path(output, path[:-2]))
+                            if columns is not None:
+                                entry['fields'] = columns
                         elif path[-2] in ACTOR_GROUPS or path[-2] == 'tiles':
                             entry['fields'] = ['x', 'y']
                     yield entry

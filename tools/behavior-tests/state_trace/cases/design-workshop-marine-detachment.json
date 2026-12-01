@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "name": "Original Marine Detachment against a damaged Transport Foil",
+  "cases": [
+    {
+      "id": "workshop-marine-detachment-gun-foil",
+      "algorithm": "reference.workshop_marine_detachment.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "map": "40x80 arid with coastal shallows",
+          "reference_rng_seed": 1,
+          "gaian_added_technologies": [
+            "DocFlex",
+            "AdapDoc"
+          ],
+          "home": [
+            19,
+            67
+          ],
+          "water": [
+            20,
+            66
+          ],
+          "defender_tile": [
+            21,
+            67
+          ],
+          "defender_origin": [
+            1,
+            3
+          ],
+          "added_relationship_flags": 24,
+          "defender_damage": 8
+        },
+        "workshop_controls": [
+          "u",
+          [
+            55,
+            728
+          ],
+          [
+            727,
+            309
+          ],
+          "Escape",
+          [
+            204,
+            729
+          ],
+          [
+            727,
+            309
+          ],
+          "Down",
+          "Return",
+          [
+            295,
+            500
+          ]
+        ],
+        "attacker_prototype": 65,
+        "launch_key": "KP_Prior",
+        "attack_key": "KP_Next"
+      }
+    },
+    {
+      "id": "workshop-marine-detachment-marine-gun-foil",
+      "algorithm": "reference.workshop_marine_detachment.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "map": "40x80 arid with coastal shallows",
+          "reference_rng_seed": 1,
+          "gaian_added_technologies": [
+            "DocFlex",
+            "AdapDoc"
+          ],
+          "home": [
+            19,
+            67
+          ],
+          "water": [
+            20,
+            66
+          ],
+          "defender_tile": [
+            21,
+            67
+          ],
+          "defender_origin": [
+            1,
+            3
+          ],
+          "added_relationship_flags": 24,
+          "defender_damage": 8
+        },
+        "workshop_controls": [
+          "u",
+          [
+            55,
+            728
+          ],
+          [
+            727,
+            309
+          ],
+          "Escape",
+          [
+            204,
+            729
+          ],
+          [
+            727,
+            309
+          ],
+          "Down",
+          "Return",
+          [
+            295,
+            500
+          ]
+        ],
+        "attacker_prototype": 68,
+        "launch_key": "KP_Prior",
+        "attack_key": "KP_Next"
+      }
+    }
+  ]
+}

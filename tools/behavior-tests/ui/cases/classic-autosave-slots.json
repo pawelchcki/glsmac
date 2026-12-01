@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "name": "Original Classic consecutive automatic saves and fresh slot Loads",
+  "cases": [
+    {
+      "id": "classic-explore-consecutive-autosave-slots",
+      "algorithm": "ui.classic_autosave_slots.v1",
+      "input": {
+        "launch_case": "classic-stock-explore-and-expand-objectives",
+        "first_save_case": "classic-explore-autosave-fresh-load",
+        "first_save_checkpoints": 7,
+        "viewport": [1024, 768],
+        "turn_seed": 1,
+        "filenames": [
+          "Alpha Centauri Autosave 1.SAV",
+          "Alpha Centauri Autosave 2.SAV"
+        ],
+        "steps": [
+          {"id":"opening-map","view":"map","actions":[],"year":2112,"energy":120},
+          {"id":"default-autosave-enabled","view":"preferences","actions":["ctrl+p"],"enabled":true},
+          {"id":"settings-closed","view":"map","actions":[[300,520]],"year":2112,"energy":120},
+          {"id":"enabled-turn-warning","view":"turn-warning","actions":[[899,582]],"yes":false},
+          {"id":"enabled-turn-confirmation","view":"turn-warning","actions":[[470,372]],"yes":true},
+          {"id":"auto-written","view":"map","actions":[[510,402]],"year":2113,"energy":121,"seed_before":true,"writes_year":2113},
+          {"id":"settings-reopened","view":"preferences","actions":["ctrl+p"],"enabled":true},
+          {"id":"settings-closed-after-first-write","view":"map","actions":[[300,520]],"year":2113,"energy":121},
+          {"id":"second-turn-warning","view":"turn-warning","actions":[[899,582]],"yes":false},
+          {"id":"second-turn-confirmation","view":"turn-warning","actions":[[470,372]],"yes":true},
+          {"id":"second-autosave-written","view":"native-tutorial","actions":[[510,402]],"year":2114,"energy":122,"seed_before":true,"writes_year":2114},
+          {"id":"second-turn-tutorial-closed","view":"map","actions":[[350,736]],"year":2114,"energy":122,"built":true},
+          {"id":"after-second-write-quit","view":"quit","actions":["Escape"],"choice":0},
+          {"id":"after-second-write-quit-yes","view":"quit","actions":[[329,453]],"choice":1},
+          {"id":"fresh-title-newest-load","view":"title","actions":[[510,483]],"restart":true},
+          {"id":"newest-load-parent-folder","view":"load","actions":[[826,513]],"folder":"saves"},
+          {"id":"newest-slot-default","view":"load-slots","actions":[{"double":[409,226]}],"selected":1},
+          {"id":"newest-slot-loaded-tutorial","view":"recovered-tutorial","actions":[[446,522]],"year":2114,"energy":122},
+          {"id":"newest-slot-loaded","view":"map","actions":[[350,736]],"year":2114,"energy":122},
+          {"id":"after-newest-load-quit","view":"quit","actions":["Escape"],"choice":0},
+          {"id":"after-newest-load-quit-yes","view":"quit","actions":[[329,453]],"choice":1},
+          {"id":"fresh-title-older-load","view":"title","actions":[[510,483]],"restart":true},
+          {"id":"older-load-parent-folder","view":"load","actions":[[826,513]],"folder":"saves"},
+          {"id":"older-load-folder-default","view":"load-slots","actions":[{"double":[409,226]}],"selected":1},
+          {"id":"older-slot-selected","view":"load-slots","actions":[[465,247]],"selected":2},
+          {"id":"older-slot-loaded","view":"map","actions":[[446,522]],"year":2113,"energy":121}
+        ]
+      }
+    }
+  ]
+}
