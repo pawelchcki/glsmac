@@ -2951,6 +2951,48 @@ Speeder. The file transfer is local and its source bytes stay unchanged.
 [Classic Play-by-Email contract](ui/classic-pbem-transfer.md) ·
 [Original observations](ui/observations/smac-gog-classic-pbem-transfer.json)
 
+The original Deep Pressure Hull comparison adds 30 Workshop and map
+checkpoints. The original Foil transport can apply the ability and changes
+its quote from 24 to 32 minerals. The matched Infantry transport picker
+omits it. Both observer Foils reach (22,66) and reveal the target tile at
+(24,66). The surface target gains Gaian visibility, opens communications
+and paints a measured badge. The Sub Transport remains hidden on that
+visible tile. Original terrain occupancy and the all-player native state
+are recorded in both routes.
+[Original Deep Pressure Hull contract](state_trace/design-workshop-deep-pressure-hull.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-deep-pressure-hull.json)
+
+The original Classic Conquer map at 800×600 adds seven checkpoints and
+170 measured rectangles. It loads an original Classic save generated during
+each run. Z moves Bunker 118's painted label right 32 pixels and down 2.
+X restores the city labels and controls, with a separate one-pixel change
+in the minimap water edges. All six cities, nine units and seven player
+slots retain their native state through zoom. A west step then spends the
+Unity Rover's saved move and selects the Scout Patrol.
+[Classic 800×600 map contract](ui/classic-map-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-map-viewport.json)
+
+The original Hive Probe Team theft adds four checkpoints and fifteen scoped
+events. The ordinary original MY2101 AI turn enters the Probe routine first
+with the Gaian Scout target and again with Gaia's Landing. The Operations
+Director displays the Centauri Ecology download notice while its ownership
+mask is still Gaian-only. After acknowledgment the native mask adds Hive
+ownership with Hive still active. The original Probe returns to (1,3) and
+its morale field rises from 1 to 2. The trace measures the notice and OK
+control, all player slots and original map positions through MY2102.
+[Original Hive Probe Team contract](state_trace/ai-hive-probe-theft-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-probe-theft.json)
+
+The original Classic Dogpile home correction binds the existing world
+and seeded records to five fresh native checkpoints. Direct signed
+shorts at byte 46 resolve the original unit home in all 321 unit rows.
+The older observer's byte-12 value differs for 316 rows. The original
+Speeder and Hive Garrison home captions confirm the corrected base names.
+The correction preserves the historical evidence and old replay hashes,
+and the location index retains each painted home and the selected unit tile.
+[Classic Dogpile home-slot contract](ui/classic-dogpile-home-slots.md) ·
+[Original observations](ui/observations/smac-gog-classic-dogpile-home-slots.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
@@ -2963,9 +3005,9 @@ Speeder. The file transfer is local and its source bytes stay unchanged.
 | Bases, citizens and production | Bounded founding, joining, rename, first-city HUD and citizen choice locations, starvation, startup stocks, switch loss, Choose Production focus, waiting-queue insert and delete, confirmed partial and full Hurry payments and actual Workshop unit births. [UI inventory](ui/README.md) · [Economy](economy/README.md) · [Startup production](ui/initial-production-controls-contract.md) | Multi-city navigation, growth and starvation across conditions, drones/talents/specialists, further allocation and Governor contexts, remaining queue and Hurry branches, facility and Secret Project lifecycles, capture, relocation and loss. |
 | Research, economy, social policies and reports | Technology helpers, early progress and two original AI research completions, Laboratory Summary, Datalinks history, Energy Banks and first-turn reserve change, Base Operations and Politics preview, queueing and first-next-turn activation. [Helper contracts](contracts.md) · [Early science](ui/early-science-variants-contract.md) · [Base Operations](state_trace/base-operations-contract.md) | Additional research and unlock paths, policies and cost variants, policy application in other years and factions, Energy/Labs/Psych edits, commerce and inefficiency, maintenance cases, further Datalinks routes, and other reports. |
 | Diplomacy, probes, council and endings | First contact, Truce and Treaty, Pact formation and cancellation, trade and borrowing, Probe Team infiltration, Governor and Supreme Leader, Global Trade and Unity salvage. The Economic Victory reaches score, Replay, world exit or continued play. Classic Conquer reaches separate victory and time-limit defeat reports. Transcendence reaches the project chronicle, credits and score. [Trade](ui/planetary-global-trade-vote.md) · [Economic ending](ui/energy-market-ending.md) · [Classic victory](ui/classic-conquer-eradication.md) · [Transcendence](ui/transcendence-projects.md) | Remaining first-contact and negotiation branches, probe missions and counters, further Council outcomes and the Governor call interval, alternate victory and defeat paths, score variants and other post-victory controls. |
-| Save/load, settings, maps and scenarios | First-city Save, Cancel and same-process Load, painted selector geometry, and restoration of a retired Workshop design are recorded. One Audio/Visual preference edit covers Cancel and reopening. A fresh Classic single-player Load restores a saved scenario Rover, its remaining movement and all six cities and nine units, with a measured camera recenter. [Classic fresh load](ui/classic-conquer-save-resume.md) · [Saved-fixture scope](ui/reference-archives/unit-menu-context-saved-v26/README.md) | Other save phases, additional autosave slots and overwrite variants and invalid saves, setup changes and persistent preferences, additional scenario-editor tool branches, map exchange across editions and classic/expansion compatibility. |
-| Multiplayer | TCP/IP and Hotseat setup menus, both human handoffs, a protected save and fresh resume, and complete native actors and tiles in the Classic Dogpile views. [Protected save and resume](ui/classic-hotseat-save-resume.md) · [Dogpile world](ui/classic-hotseat-dogpile-world.md) | Further rounds and faction combinations, play-by-email transfer, host and join sessions, lobby and role setup, chat, reconnect, network synchronization and failures. |
-| Presentation and accessibility | Bounded menu text and ordering, selected HUD values, sampled backdrop/landing visuals. Separate original telemetry proves constructor, destructor and focus/modal writes in an intro-disabled prefix. Repeat-backed captures enumerate the upper map and lower HUD registries, including Preferences, Workshop, Social Engineering and the first-city picker transition. Additional captures measure gameplay menus, Datalinks, reports, prompts, first-city tooltips and world anchors. The original Main audio control has a paired virtual PCM capture. The startup movie asset lookup is repeat-verified up to the Wine fault. [Opening movie lookup](ui/opening-movie-request.md) · [Opening art](ui/opening-art-contract.md) · [Pod landing](ui/pod-landing-contract.md) · [Presentation capability record](state_trace/presentation-original-capability-v1.json) | Other native roots, unregistered paint, intermediate lifecycle and focus timing, resize and scaling, more tooltips and their timing, typography, animation frame pacing, video, sound and music requests, individual playback, physical devices and timing. Record audio requests and actual playback separately. |
+| Save/load, settings, maps and scenarios | First-city Save, Cancel and same-process Load, painted selector geometry, and restoration of a retired Workshop design are recorded. One Audio/Visual preference edit covers Cancel and reopening. A fresh Classic single-player Load restores a saved scenario Rover, its remaining movement and all six cities and nine units, with a measured camera recenter. The two cross-edition cases cover acceptance of the tested Classic save in Alien Crossfire and Classic's Load Error for the tested Alien Crossfire save. [Classic fresh load](ui/classic-conquer-save-resume.md) · [Cross-edition load](ui/classic-to-crossfire-load.md) · [Saved-fixture scope](ui/reference-archives/unit-menu-context-saved-v26/README.md) | Other save phases, additional autosave slots and overwrite variants, invalid saves, setup changes and persistent preferences, additional scenario-editor tool branches, map exchange and other save versions across editions. |
+| Multiplayer | TCP/IP and Hotseat setup menus, both human handoffs, a protected save and fresh resume, and complete native actors and tiles in the Classic Dogpile views. A protected Play-by-Email save also transfers between private original installations. [Protected save and resume](ui/classic-hotseat-save-resume.md) · [Dogpile world](ui/classic-hotseat-dogpile-world.md) · [Play-by-Email transfer](ui/classic-pbem-transfer.md) | Further rounds and faction combinations, additional Play-by-Email turns, host and join sessions, lobby and role setup, chat, reconnect, network synchronization and failures. |
+| Presentation and accessibility | Bounded menu text and ordering, selected HUD values, sampled backdrop/landing visuals. Separate original telemetry proves constructor, destructor and focus/modal writes in an intro-disabled prefix. Repeat-backed captures enumerate the upper map and lower HUD registries, including Preferences, Workshop, Social Engineering and the first-city picker transition. Additional captures measure gameplay menus, Datalinks, reports, prompts, first-city tooltips and world anchors. The Classic title, map menus and Workshop have paired 800×600 and 1024×768 location records. The original Main audio control has a paired virtual PCM capture. The startup movie asset lookup is repeat-verified up to the Wine fault. [Opening movie lookup](ui/opening-movie-request.md) · [Opening art](ui/opening-art-contract.md) · [Pod landing](ui/pod-landing-contract.md) · [Presentation capability record](state_trace/presentation-original-capability-v1.json) | Other native roots, unregistered paint, intermediate lifecycle and focus timing, additional viewport sizes and live resize, more tooltips and their timing, typography, animation frame pacing, video, sound and music requests, individual playback, physical devices and timing. Record audio requests and actual playback separately. |
 | Installed data and customization | Declared edits to source labels, faction data, rules and production inputs, with corresponding observed changes. [Installed-data and UI scope](README.md) | Broader rule tables, alternate language/encoding, data precedence and invalid inputs, user scenarios/custom factions, prerequisites, and source-dependent presentation or side effects. |
 
 ## Capturing the remaining scenarios

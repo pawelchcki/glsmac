@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "name": "Original Classic Dogpile corrected home-slot readbacks",
+  "cases": [
+    {
+      "id": "classic-dogpile-home-slots-opening",
+      "algorithm": "ui.classic_dogpile_home_slots.v1",
+      "input": {
+        "legacy_case": "classic-hotseat-dogpile-all-actor-locations",
+        "checkpoints": ["hive-map-ready", "spartan-objectives-closed"]
+      }
+    },
+    {
+      "id": "classic-dogpile-home-slots-seed-1",
+      "algorithm": "ui.classic_dogpile_home_slots.v1",
+      "input": {
+        "legacy_case": "classic-hotseat-dogpile-believers-seed-1",
+        "seed": 1,
+        "checkpoints": ["second-hive-incoming-call"]
+      }
+    },
+    {
+      "id": "classic-dogpile-home-slots-seed-2",
+      "algorithm": "ui.classic_dogpile_home_slots.v1",
+      "input": {
+        "legacy_case": "classic-hotseat-dogpile-believers-seed-2",
+        "seed": 2,
+        "checkpoints": ["second-hive-incoming-call"]
+      }
+    },
+    {
+      "id": "classic-dogpile-home-slots-seed-3",
+      "algorithm": "ui.classic_dogpile_home_slots.v1",
+      "input": {
+        "legacy_case": "classic-hotseat-dogpile-believers-seed-3",
+        "seed": 3,
+        "checkpoints": ["second-hive-incoming-call"]
+      }
+    }
+  ]
+}

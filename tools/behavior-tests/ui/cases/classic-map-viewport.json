@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "Original Classic saved map at the 800×600 viewport",
+  "cases": [
+    {
+      "id": "classic-conquer-map-zoom-and-rover-at-800-by-600",
+      "algorithm": "ui.classic_map_viewport.v1",
+      "input": {
+        "viewport": [800, 600],
+        "source_case": "classic-conquer-rover-fresh-save-resume",
+        "source_checkpoints": 5,
+        "target_steps": [
+          {"id": "map-loaded", "key": "Enter"},
+          {"id": "zoom-in", "key": "z", "zoomed": true},
+          {"id": "zoom-out", "key": "x"},
+          {"id": "rover-moved", "key": "KP_Left", "moved": true}
+        ]
+      }
+    }
+  ]
+}

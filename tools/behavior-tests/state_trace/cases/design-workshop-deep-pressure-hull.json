@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "name": "Original Deep Pressure Hull and adjacent naval detection",
+  "cases": [
+    {
+      "id": "workshop-deep-pressure-hull-surface-target",
+      "algorithm": "reference.workshop_deep_pressure_hull.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "map": "40x80 arid with coastal shallows",
+          "reference_rng_seed": 1,
+          "gaian_added_technologies": [
+            "DocFlex",
+            "Metal"
+          ],
+          "home": [
+            19,
+            67
+          ],
+          "hive_home": [
+            1,
+            3
+          ],
+          "water": [
+            20,
+            66
+          ],
+          "approach": [
+            22,
+            66
+          ],
+          "target": [
+            24,
+            66
+          ],
+          "contact_and_vendetta": 24
+        },
+        "workshop_controls": [
+          "u",
+          [
+            132,
+            731
+          ],
+          [
+            295,
+            215
+          ],
+          [
+            295,
+            219
+          ],
+          [
+            727,
+            309
+          ],
+          "Escape",
+          [
+            132,
+            731
+          ],
+          [
+            727,
+            309
+          ],
+          "Down",
+          "Return",
+          [
+            295,
+            500
+          ]
+        ],
+        "target_prototype": 3,
+        "launch_key": "KP_Prior",
+        "approach_key": "KP_Right"
+      }
+    },
+    {
+      "id": "workshop-deep-pressure-hull-sub-target",
+      "algorithm": "reference.workshop_deep_pressure_hull.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "map": "40x80 arid with coastal shallows",
+          "reference_rng_seed": 1,
+          "gaian_added_technologies": [
+            "DocFlex",
+            "Metal"
+          ],
+          "home": [
+            19,
+            67
+          ],
+          "hive_home": [
+            1,
+            3
+          ],
+          "water": [
+            20,
+            66
+          ],
+          "approach": [
+            22,
+            66
+          ],
+          "target": [
+            24,
+            66
+          ],
+          "contact_and_vendetta": 24
+        },
+        "workshop_controls": [
+          "u",
+          [
+            132,
+            731
+          ],
+          [
+            295,
+            215
+          ],
+          [
+            295,
+            219
+          ],
+          [
+            727,
+            309
+          ],
+          "Escape",
+          [
+            132,
+            731
+          ],
+          [
+            727,
+            309
+          ],
+          "Down",
+          "Return",
+          [
+            295,
+            500
+          ]
+        ],
+        "target_prototype": 127,
+        "launch_key": "KP_Prior",
+        "approach_key": "KP_Right"
+      }
+    }
+  ]
+}

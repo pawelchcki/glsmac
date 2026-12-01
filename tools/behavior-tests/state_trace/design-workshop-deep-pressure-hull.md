@@ -1,0 +1,9 @@
+# Original Deep Pressure Hull and adjacent naval detection
+
+Both original Alien Crossfire GOG 2.0 cases use Citizen, seed 1 and the established 40 × 80 arid map with coastal shallows. A private copy of the Gaian faction source adds Doctrine: Flexibility and Nanometallurgy. The original Workshop changes the stock Transport Foil draft to Infantry while retaining its troop transport equipment, armor and reactor. The Infantry ability picker offers No Special Ability and Repair Bay. The Foil picker also offers Deep Pressure Hull and Carrier Deck. Applying Deep Pressure Hull creates Sub Transport in slot 127 with the same naval recipe and raises the quote from 24 to 32 minerals.
+
+The declared private fixture binds the opening Gaian Scout to the original Gun Foil design and places the opening Hive Scout at (24,66) with the matched Transport Foil or Sub Transport prototype. The Hive owner, both ships’ starting damage and orders, and the other five factions match. The fixture updates the target tile occupancy and matching contact and vendetta flags. Actual original movement launches the Gaian foil from (19,67) to (20,66), then approaches at (22,66).
+
+The surface Transport Foil gains Gaian visibility bit 2 on the second input. The original Communications Officer offers to put Chairman Yang through, and closing the channel exposes a painted Hive vessel badge at the target tile. The Sub Transport stays at visibility mask 0 through the same approach, with no communications modal or blue badge. The Gaian observer gains the Hive visibility bit 4 in both cases and shows two moves remaining at the same coordinates. These observations cover the sampled stock naval observer and this shallow-water route.
+
+The trace stores all seven players’ native state, the guarded ship bindings, displayed terrain and inspected coordinates, original Workshop and communications choices, and measured viewport locations. Right and bottom pixel bounds are exclusive.
