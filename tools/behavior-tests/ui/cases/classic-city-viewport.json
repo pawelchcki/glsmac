@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "Original Classic city tabs and production choices at 800×600",
+  "cases": [
+    {
+      "id": "classic-bunker-118-city-tabs-and-cancel-at-800-by-600",
+      "algorithm": "ui.classic_city_viewport.v1",
+      "input": {
+        "viewport": [800, 600],
+        "source_case": "classic-conquer-rover-fresh-save-resume",
+        "source_checkpoints": 5,
+        "steps": [
+          {"id": "map-loaded", "view": "map", "action": "Enter"},
+          {"id": "city-open", "view": "city", "tab": "RESOURCE", "action": {"double": [528, 163]}},
+          {"id": "city-support", "view": "city", "tab": "SUPPORT", "action": [405, 239]},
+          {"id": "city-psych", "view": "city", "tab": "PSYCH", "action": [510, 239]},
+          {"id": "city-resource", "view": "city", "tab": "RESOURCE", "action": [265, 239]},
+          {"id": "production-open", "view": "picker", "selected_index": 0, "action": [186, 556]},
+          {"id": "production-key-right", "view": "picker", "selected_index": 1, "action": "Right"},
+          {"id": "production-canceled", "view": "city", "tab": "RESOURCE", "action": [551, 342]},
+          {"id": "city-closed", "view": "map", "action": [498, 364]}
+        ]
+      }
+    }
+  ]
+}

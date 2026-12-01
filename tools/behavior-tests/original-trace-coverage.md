@@ -2993,6 +2993,48 @@ and the location index retains each painted home and the selected unit tile.
 [Classic Dogpile home-slot contract](ui/classic-dogpile-home-slots.md) ·
 [Original observations](ui/observations/smac-gog-classic-dogpile-home-slots.json)
 
+The original guarded-capital Probe case adds four checkpoints and
+fourteen scoped events. The Gaian Scout uses Hold on Gaia's Landing.
+The Hive skips the moved Scout's separate target call, enters the base
+mission and shows the same Centauri Ecology download notice. After OK
+it gains the technology and the original Probe returns to (1,3), as in
+the unguarded trace. The record checks notice geometry, both maps,
+all seven factions and the native Scout states.
+[Original guarded Probe contract](state_trace/ai-hive-probe-guard-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-probe-guard.json)
+
+The original Repair Bay pair adds 50 action checkpoints and 1,482
+measured rectangles. Each original Foil boards the damaged Scout through
+its ordinary cargo controls and sails to (24,66). After the MY2101–2102
+turn the carried Scout's damage falls from 6 to 5 aboard either transport.
+The native cargo link and unit order persist, and both ships paint
+Cargo 1/2. The record covers the matched one-year route and all seven
+player slots.
+[Original Repair Bay contract](state_trace/design-workshop-repair-bay.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-repair-bay.json)
+
+The original Alien Crossfire TCP/IP route adds sixteen checkpoints and
+145 measured rectangles across two fresh pairs on private loopback.
+The real Host and Join forms accept typed names. Host returns to the
+Multiplayer title focus, with Wine 11.20 reporting unsupported DirectPlay
+session creation. The original Join error includes Try Again and OK.
+Retry issues another enumeration and the same Game Not Found dialog.
+The trace records the forms, focus, error, retry and return. A successful
+session, lobby and connected turns remain open.
+[Original TCP/IP loopback contract](ui/tcp-loopback.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-tcp-loopback.json)
+
+The original Classic Bunker 118 city at 800×600 adds nine checkpoints
+and 295 measured rectangles. Double-click opens the city. The Resource,
+Support and Psych tabs retain their measured focus, and the queue
+paints eight waiting rows at a twelve-pixel pitch. Choose Production
+shows fifteen card slots and seven named projects. Right moves the
+white outline from Scout Patrol to Colony Pod. Cancel returns to the
+original Scout Patrol project, then OK returns to the map. All six
+cities, nine units and seven player slots match the saved state.
+[Classic 800×600 city contract](ui/classic-city-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-city-viewport.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
