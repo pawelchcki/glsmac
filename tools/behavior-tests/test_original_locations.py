@@ -94,6 +94,26 @@ class OriginalLocationsTests(unittest.TestCase):
         self.assertEqual(rows[0]['kind'], 'point')
         self.assertTrue(rows[0]['pointer'].endswith('/ecology_trace/bloom_tile'))
 
+    def test_index_includes_measured_groups_and_direct_native_tile_pairs(self):
+        expected = {
+            ('smac-gog-classic-social-locations.json', '/trace/1/locations/lower_panel/effect_lines/0'):
+                ('rectangle', VIEWPORT_SPACE, [795, 605, 915, 615]),
+            ('smac-gog-classic-home-transfer.json', '/trace/27/paint/stock_grid/cells/0'):
+                ('rectangle', VIEWPORT_SPACE, [18, 659, 27, 689]),
+            ('smac-gog-classic-coastal-elevation.json', '/trace/1/locations/tile/coordinates'):
+                ('point', MAP_TILE, [24, 14]),
+            ('smacx-gog-2.0-cargo-post-sea-fall.json', '/checkpoints/0/state/cargo_sea_fall_trace/events/0/tiles/0'):
+                ('point', MAP_TILE, [72, 50]),
+        }
+        for entry in locations(ROOT, ('rectangle', 'point')):
+            _, _, suffix = entry['pointer'].partition('/output')
+            key = (Path(entry['source']).name, suffix)
+            if key in expected:
+                kind, space, coordinates = expected.pop(key)
+                self.assertEqual((entry['kind'], entry['space']), (kind, space))
+                self.assertEqual(entry['bounds' if kind == 'rectangle' else 'point'], coordinates)
+        self.assertEqual(expected, {})
+
     def test_original_palette_and_native_window_use_verified_older_spaces(self):
         sources = {
             'map_reserves_before': ('bounds', VIEWPORT_SPACE),

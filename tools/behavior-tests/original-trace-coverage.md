@@ -2729,7 +2729,7 @@ original 20-year restriction notice and names MY2101 as the last call.
 A normal turn to MY2121 opens the ballot. Lal stays Governor, Morgan votes
 Yea, five other rivals vote Nay, and the human ballot stays uncast.
 The location index accepts `2120-notice`, `2121-ballot`, and annual keys
-such as `MY2120`. The Governor's separate 10-year boundary remains open.
+such as `MY2120`. The separate original Governor case below covers the 10-year boundary.
 [Original elapsed Council contract](ui/planetary-council-elapsed.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-planetary-council-elapsed.json)
 
@@ -2784,9 +2784,106 @@ native (19,67). Releasing moves it to (18,66). Ordinary Turn Complete
 reaches (17,65) in MY2102, (18,66) in MY2103 and the original home tile
 in MY2104. The native order field is 24 on both legs and 0 at both
 endpoints. The index preserves the preview's viewport endpoints and
-all native actor tiles. Waypoints and enemy interruption remain open.
+all native actor tiles. The paired waypoint case below records a separate route. The separate Hive encounter below covers interruption.
 [Original Scout Patrol contract](ui/scout-patrol-locations.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-scout-patrol-locations.json)
+
+The original Governor route adds 45 checkpoints including all ten ordinary
+mission years and the editor, election and Council windows. Deirdre wins the
+real election 3–2 and the original welcome appears before the first Trade Pact
+call. On that already-opposed ballot, Veto registers Nay and fails 0–6. Repeal
+U.N. Charter is refused in MY2110 and opens uncast in MY2111. Retrying the
+old Trade Pact in MY2111 still shows its distinct 20-year same-proposal notice.
+The final ballot indexes 52 measured viewport rectangles. The observer records
+screen and native state from all factions and the paired calendar readbacks.
+[Original Governor interval contract](ui/planetary-governor-cooldown.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-planetary-governor-cooldown.json)
+
+The original Classic Save overwrite adds 20 checkpoints after the five
+recorded first-save checkpoints. Real Cancel preserves the selected Save
+row and private file bytes. Fresh original Load restores the Unity Rover
+at (28,22) with native movement spent 3. A second warning accepted with OK
+replaces the file. Another fresh original Load restores the Rover at
+(26,22), movement spent 9, and selects the adjacent Scout at (25,23).
+The observed warning and both wide action buttons are indexed. Tab leaves
+both buttons' paint unchanged. The Bunker caption shifts 144 pixels right
+and 24 up with the native base tile unchanged. All seven player slots,
+six bases and nine units are covered.
+[Classic Save overwrite contract](ui/classic-save-overwrite.md) ·
+[Original observations](ui/observations/smac-gog-classic-save-overwrite.json)
+
+The original Scout Patrol waypoint pair records 16 checkpoints across
+two routes to (15,67). The direct Scout arrives in MY2102. Pressing Space
+while holding the drag at (17,65) adds two measured connecting segments
+and brings the Scout through that waypoint in MY2102, then to the common
+endpoint in MY2104. The original next turn resumes the outward route
+from native order field 0 at the intermediate waypoint. The preview's
+native and viewport endpoints are indexed separately, alongside both
+routes' seven-player world and diplomacy readbacks.
+[Original Patrol waypoint contract](ui/scout-patrol-waypoint.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-scout-patrol-waypoint.json)
+
+The original Classic autosave case adds 19 checkpoints after 17 previously
+recorded launcher steps. The enabled MY2113 turn creates one actual autosave.
+The player clears the measured Preferences checkbox before MY2114. Sparta
+Command completes a Colony Pod and changes its population and mineral
+stock. The automatic save bytes remain unchanged. A fresh original Load
+selects the auto directory and restores MY2113, 121 credits, two bases and
+four units, including both Mind Worm tiles and the earlier city state.
+The original camera changes the city caption position while the native tile
+stays fixed. The trace captures the checkbox, Pod notice, Mind Worm tutorial
+Close, selector and all seven player slots.
+[Classic autosave contract](ui/classic-autosave.md) ·
+[Original observations](ui/observations/smac-gog-classic-autosave.json)
+
+The seeded original Scout Patrol encounter adds eight checkpoints. The drag
+points toward (23,71), then the Scout moves to (19,69), spends its movement
+and has native order field 0 when Yang calls. Declining keeps that position
+and order. The original Hive Scout enters Gaia's Landing at (19,67) during
+Turn Complete. The Security Chief reports seizure and five lost credits.
+Acknowledging the notice removes the remaining Gaian Scout and marks its
+player slot eliminated. Wine reports an unhandled page fault immediately
+afterward. The trace records the original order preview, call and notice
+controls and all seven native player slots through the compatibility boundary.
+[Original Patrol encounter contract](ui/scout-patrol-encounter.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-scout-patrol-encounter.json)
+
+The original Marine Detachment pair records 40 Workshop and naval layouts.
+The Transport Foil picker offers the original No Special Ability row. The
+Gun Foil offers Marine Detachment, raises its quote from 16 to 24 minerals
+and applies the variant while keeping the stock design. Both original boats
+launch to (20,66) and show 120:7 against the matched damaged Hive Transport
+at (21,67). Both seeded attacks sink it, after the measured promotion and
+damage readbacks. The map clears the actual vehicle-presence flag at the
+sinking. A successful boarding outcome remains open.
+[Original Marine Detachment contract](state_trace/design-workshop-marine-detachment.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-marine-detachment.json)
+
+The original Classic autosave rotation adds 19 checkpoints after the seven
+recorded first-autosave checkpoints. Enabled MY2113 writes slot 1. Enabled
+MY2114 writes the new state to slot 1 and moves the original bytes to slot 2.
+Independent original Loads restore the two respective years, city stocks,
+four and five units, and both Mind Worm routes. The newest entry opens the
+original Mind Worm tutorial and recenters its map pointer. The measured
+selector, notices, player slots and city and unit tiles are all preserved.
+Capacity and expiration beyond the two writes remain open.
+[Classic autosave slots contract](ui/classic-autosave-slots.md) ·
+[Original observations](ui/observations/smac-gog-classic-autosave-slots.json)
+
+The original Governor Charter decision pair adds six checkpoints after
+the same verified MY2111 pre-vote state. Yea passes Repeal 4–2 and the
+reopened agenda offers Reinstate U.N. Charter. Veto adds an actual Nay,
+ties the vote 3–3 and shows the original Measure Fails. The reopened
+agenda still offers Repeal. Both branches return to MY2111. The trace
+measures the decision, acknowledgment and reintroduced agenda, with all
+seven factions and the 1,600-tile state checked through both decisions.
+[Original Governor Charter decision contract](ui/planetary-governor-charter-choice.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-planetary-governor-charter-choice.json)
+
+The location index also exposes previously recorded Social Engineering
+and report text bands, city stock cells, map thumbnails, Datalinks content,
+covered Hotseat regions, and native terrain edits and tile readbacks. Each
+entry points to its original observed field and retains its coordinate space.
 
 ## Other gameplay and presentation domains
 
@@ -2800,7 +2897,7 @@ all native actor tiles. Waypoints and enemy interruption remain open.
 | Bases, citizens and production | Bounded founding, joining, rename, first-city HUD and citizen choice locations, starvation, startup stocks, switch loss, Choose Production focus, waiting-queue insert and delete, confirmed partial and full Hurry payments and actual Workshop unit births. [UI inventory](ui/README.md) · [Economy](economy/README.md) · [Startup production](ui/initial-production-controls-contract.md) | Multi-city navigation, growth and starvation across conditions, drones/talents/specialists, further allocation and Governor contexts, remaining queue and Hurry branches, facility and Secret Project lifecycles, capture, relocation and loss. |
 | Research, economy, social policies and reports | Technology helpers, early progress and two original AI research completions, Laboratory Summary, Datalinks history, Energy Banks and first-turn reserve change, Base Operations and Politics preview, queueing and first-next-turn activation. [Helper contracts](contracts.md) · [Early science](ui/early-science-variants-contract.md) · [Base Operations](state_trace/base-operations-contract.md) | Additional research and unlock paths, policies and cost variants, policy application in other years and factions, Energy/Labs/Psych edits, commerce and inefficiency, maintenance cases, further Datalinks routes, and other reports. |
 | Diplomacy, probes, council and endings | First contact, Truce and Treaty, Pact formation and cancellation, trade and borrowing, Probe Team infiltration, Governor and Supreme Leader, Global Trade and Unity salvage. The Economic Victory reaches score, Replay, world exit or continued play. Classic Conquer reaches separate victory and time-limit defeat reports. Transcendence reaches the project chronicle, credits and score. [Trade](ui/planetary-global-trade-vote.md) · [Economic ending](ui/energy-market-ending.md) · [Classic victory](ui/classic-conquer-eradication.md) · [Transcendence](ui/transcendence-projects.md) | Remaining first-contact and negotiation branches, probe missions and counters, further Council outcomes and the Governor call interval, alternate victory and defeat paths, score variants and other post-victory controls. |
-| Save/load, settings, maps and scenarios | First-city Save, Cancel and same-process Load, painted selector geometry, and restoration of a retired Workshop design are recorded. One Audio/Visual preference edit covers Cancel and reopening. A fresh Classic single-player Load restores a saved scenario Rover, its remaining movement and all six cities and nine units, with a measured camera recenter. [Classic fresh load](ui/classic-conquer-save-resume.md) · [Saved-fixture scope](ui/reference-archives/unit-menu-context-saved-v26/README.md) | Other save phases, autosaves, overwrite and invalid saves, setup changes and persistent preferences, additional scenario-editor tool branches, map exchange across editions and classic/expansion compatibility. |
+| Save/load, settings, maps and scenarios | First-city Save, Cancel and same-process Load, painted selector geometry, and restoration of a retired Workshop design are recorded. One Audio/Visual preference edit covers Cancel and reopening. A fresh Classic single-player Load restores a saved scenario Rover, its remaining movement and all six cities and nine units, with a measured camera recenter. [Classic fresh load](ui/classic-conquer-save-resume.md) · [Saved-fixture scope](ui/reference-archives/unit-menu-context-saved-v26/README.md) | Other save phases, additional autosave slots and overwrite variants and invalid saves, setup changes and persistent preferences, additional scenario-editor tool branches, map exchange across editions and classic/expansion compatibility. |
 | Multiplayer | TCP/IP and Hotseat setup menus, both human handoffs, a protected save and fresh resume, and complete native actors and tiles in the Classic Dogpile views. [Protected save and resume](ui/classic-hotseat-save-resume.md) · [Dogpile world](ui/classic-hotseat-dogpile-world.md) | Further rounds and faction combinations, play-by-email transfer, host and join sessions, lobby and role setup, chat, reconnect, network synchronization and failures. |
 | Presentation and accessibility | Bounded menu text and ordering, selected HUD values, sampled backdrop/landing visuals. Separate original telemetry proves constructor, destructor and focus/modal writes in an intro-disabled prefix. Repeat-backed captures enumerate the upper map and lower HUD registries, including Preferences, Workshop, Social Engineering and the first-city picker transition. Additional captures measure gameplay menus, Datalinks, reports, prompts, first-city tooltips and world anchors. The original Main audio control has a paired virtual PCM capture. The startup movie asset lookup is repeat-verified up to the Wine fault. [Opening movie lookup](ui/opening-movie-request.md) · [Opening art](ui/opening-art-contract.md) · [Pod landing](ui/pod-landing-contract.md) · [Presentation capability record](state_trace/presentation-original-capability-v1.json) | Other native roots, unregistered paint, intermediate lifecycle and focus timing, resize and scaling, more tooltips and their timing, typography, animation frame pacing, video, sound and music requests, individual playback, physical devices and timing. Record audio requests and actual playback separately. |
 | Installed data and customization | Declared edits to source labels, faction data, rules and production inputs, with corresponding observed changes. [Installed-data and UI scope](README.md) | Broader rule tables, alternate language/encoding, data precedence and invalid inputs, user scenarios/custom factions, prerequisites, and source-dependent presentation or side effects. |

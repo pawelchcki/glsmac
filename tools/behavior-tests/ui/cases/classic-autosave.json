@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "name": "Original Classic automatic save through a turn and fresh recovery",
+  "cases": [
+    {
+      "id": "classic-explore-autosave-fresh-load",
+      "algorithm": "ui.classic_autosave.v1",
+      "input": {
+        "launch_case": "classic-stock-explore-and-expand-objectives",
+        "viewport": [1024, 768],
+        "turn_seed": 1,
+        "filename": "Alpha Centauri Autosave 1.SAV",
+        "steps": [
+          {"id":"opening-map","view":"map","actions":[],"year":2112,"energy":120},
+          {"id":"default-autosave-enabled","view":"preferences","actions":["ctrl+p"],"enabled":true},
+          {"id":"settings-closed","view":"map","actions":[[300,520]],"year":2112,"energy":120},
+          {"id":"enabled-turn-warning","view":"turn-warning","actions":[[899,582]],"yes":false},
+          {"id":"enabled-turn-confirmation","view":"turn-warning","actions":[[470,372]],"yes":true},
+          {"id":"auto-written","view":"map","actions":[[510,402]],"year":2113,"energy":121,"creates":true,"seed_before":true},
+          {"id":"settings-reopened","view":"preferences","actions":["ctrl+p"],"enabled":true},
+          {"id":"autosave-off-preview","view":"preferences","actions":[[426,267]],"enabled":false},
+          {"id":"autosave-off-committed","view":"map","actions":[[301,496]],"year":2113,"energy":121},
+          {"id":"disabled-turn-warning","view":"turn-warning","actions":[[899,582]],"yes":false},
+          {"id":"disabled-turn-confirmation","view":"turn-warning","actions":[[470,372]],"yes":true},
+          {"id":"disabled-year-native-tutorial","view":"native-tutorial","actions":[[510,402]],"year":2114,"energy":122,"seed_before":true},
+          {"id":"turn-with-autosave-off","view":"map","actions":[[350,736]],"year":2114,"energy":122,"built":true},
+          {"id":"quit-default","view":"quit","actions":["Escape"],"choice":0},
+          {"id":"quit-confirmation","view":"quit","actions":[[329,453]],"choice":1},
+          {"id":"fresh-original-title","view":"title","actions":[[510,483]],"restart":true},
+          {"id":"fresh-load-saves","view":"load","actions":[[826,513]],"folder":"saves"},
+          {"id":"fresh-load-auto-selected","view":"load","actions":[{"double":[409,226]}],"folder":"auto"},
+          {"id":"autosave-loaded","view":"map","actions":[[446,522]],"year":2113,"energy":121}
+        ]
+      }
+    }
+  ]
+}

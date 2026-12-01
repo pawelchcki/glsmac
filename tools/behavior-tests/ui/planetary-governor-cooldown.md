@@ -1,0 +1,17 @@
+# Original Governor Council eligibility after nine and ten years
+
+The original Alien Crossfire 2.0 uses the [frozen Council arid map and reciprocal stock Gaian contacts](planetary-global-trade-vote.md) and the original Planetary Economics starting grant. The copied Gaian source also grants Advanced Military Algorithms, which exposes [Repeal U.N. Charter](planetary-charter-vote.md). Native human technology readback is [6,17,61]. The original Scenario Editor raises Gaia's Landing from one citizen to two and then three at map tile (19,67), using the [verified population controls](planetary-supreme-leader-success.md). The editor is turned off before the Council opens. No later change is made through the editor.
+
+The original Governor ballot gives Deirdre three votes, Lal two and each other faction one. Five rivals abstain. The picker contains Abstain, Deirdre and Lal. Down selects Deirdre, then the original OK elects her 3–2. Native Governor changes from -1 to 1. The original result OK opens the Planetary Governor welcome with its displayed benefits. Its own OK returns to the Commlink in MY2101.
+
+Deirdre opens Global Trade Pact in that same year. The original shows Yea, Veto and Abstain. Choosing Veto on the already-opposed measure increments the painted Nay faction count from five to six and paints Deirdre's seat Nay. Native vote changes from 0 to -2 and outcome from 0 to -1. The original displays Measure Fails and its OK returns to the map. This case exercises the Veto control on a measure that already has five Nay votes.
+
+Ten ordinary turns reach MY2111. The original starvation notices in MY2102 and MY2103 are acknowledged through Proceed, with native population settling at two and then one. The original research priorities and MY2108 Biogenetics screens are acknowledged through their measured controls. The calendar records each settled native date, the painted HUD, all seven factions' actor counts and an all-player state digest. The treasury HUD is synchronized with native energy before recording the date.
+
+At MY2110 Repeal U.N. Charter is still in the third agenda row. Selecting it produces the general Council cooldown notice naming MY2101 as the last call. Its OK restores the Commlink. After an ordinary turn reaches MY2111, selecting the old Global Trade Pact produces the separate 20-year same-proposal notice naming MY2101. Its actual OK restores the Commlink. The same Repeal U.N. Charter row then opens proposal 8 in MY2111 with Governor 1, native votes [0,-1,-3,-2,-1,-1,-2] and a displayed 3–2 tally. The human vote remains unset.
+
+The trace measures the editor controls, election and policy seats, all visible candidate rows, welcome, agenda controls, both refusal notices, acknowledgments and the open Charter ballot. Rectangles are half-open 1024×768 viewport pixels. The opening and policy checkpoints include seven-faction native world, directed diplomacy, actor positions, research and the 1,600-tile census. Commlink focus is recorded when it binds to an enumerated Commlink control. The trace observes the two gates separately at this boundary. The final Charter vote, the Veto effect on an otherwise passing measure and other Governors' election routes remain open.
+
+## Repeat the original capture
+
+Use the [original capture dependencies](../state_trace/ai-opening-contract.md#capture) and `compare.py record` with `ui/cases/planetary-governor-cooldown.json`. The reference command uses `-m ui.planetary_governor_cooldown_original` with a fresh private artifact directory. Two independent runs must agree.

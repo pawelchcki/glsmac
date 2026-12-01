@@ -1,0 +1,6381 @@
+{
+  "captured_at": "2026-11-29T05:50:47.804794+00:00",
+  "observations": [
+    {
+      "case_sha256": "c3a4454f2fcddfe9a7a6c81a4baefdc74fc464124c0f9367ea6a4444d54880f1",
+      "id": "classic-explore-consecutive-autosave-slots",
+      "output": {
+        "autosaves": {
+          "confirmed_quit_statuses": [
+            1,
+            1
+          ],
+          "filenames": [
+            "Alpha Centauri Autosave 1.SAV",
+            "Alpha Centauri Autosave 2.SAV"
+          ],
+          "fresh_loads": 2,
+          "older_bytes_retained": true
+        },
+        "first_save": {
+          "case": "classic-explore-autosave-fresh-load",
+          "checkpoints": 7,
+          "observation_sha256": "56a8988f5664b24526e355b8dc3450153d1c02c53ef8b23cf0f89cf1a2757726"
+        },
+        "launch": {
+          "case": "classic-stock-explore-and-expand-objectives",
+          "checkpoints": 17,
+          "observation_sha256": "1c745b5cdd83b07073746b66dbf495df84b13d95a5af590f8d232a88df45d056"
+        },
+        "size": [
+          1024,
+          768
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "id": "opening-map",
+            "locations": {
+              "base": {
+                "project": {
+                  "bounds": [
+                    383,
+                    393,
+                    479,
+                    404
+                  ],
+                  "label": "(GOV: COLONY POD)"
+                },
+                "sprite": [
+                  413,
+                  345,
+                  452,
+                  360
+                ],
+                "title": {
+                  "bounds": [
+                    385,
+                    379,
+                    481,
+                    390
+                  ],
+                  "label": "SPARTA COMMAND"
+                }
+              },
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    853,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      833,
+                      743,
+                      853,
+                      752
+                    ],
+                    "label": "120"
+                  },
+                  "label": "ENERGY: 120"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2112"
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "tile": {
+                "bounds": [
+                  189,
+                  681,
+                  232,
+                  692
+                ],
+                "label": "(24,24)"
+              },
+              "turn_complete": [
+                783,
+                572,
+                1016,
+                595
+              ],
+              "unit": {
+                "home": {
+                  "bounds": [
+                    15,
+                    679,
+                    111,
+                    695
+                  ],
+                  "label": "SPARTA COMMAND"
+                },
+                "moves": {
+                  "bounds": [
+                    15,
+                    694,
+                    61,
+                    707
+                  ],
+                  "label": "MOVES: 2"
+                },
+                "orders": {
+                  "bounds": [
+                    15,
+                    712,
+                    70,
+                    721
+                  ],
+                  "label": "NO ORDERS"
+                }
+              },
+              "view": "gameplay"
+            },
+            "saved_paths": [],
+            "slot_years": [
+              null,
+              null
+            ],
+            "view": "map",
+            "world": {
+              "bases": [
+                {
+                  "name": "Sparta Command",
+                  "owner": 5,
+                  "population": 2,
+                  "production": {
+                    "design_name": "Colony Pod",
+                    "minerals": 22,
+                    "project": 0,
+                    "waiting_count": 0
+                  },
+                  "slot": 0,
+                  "supported_unit_slots": [
+                    0,
+                    1
+                  ],
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "name": "Gaia's High Garden",
+                  "owner": 1,
+                  "population": 1,
+                  "production": {
+                    "design_name": "Formers",
+                    "minerals": 0,
+                    "project": 1,
+                    "waiting_count": 0
+                  },
+                  "slot": 1,
+                  "supported_unit_slots": [],
+                  "tile_offset_bytes": 13288,
+                  "x": 28,
+                  "y": 12
+                }
+              ],
+              "map_dimensions": [
+                48,
+                48
+              ],
+              "native_unit_slots": [
+                2,
+                3
+              ],
+              "players": [
+                {
+                  "bases": [
+                    1
+                  ],
+                  "slot": 1,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 2,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 3,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 4,
+                  "units": []
+                },
+                {
+                  "bases": [
+                    0
+                  ],
+                  "slot": 5,
+                  "units": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "bases": [],
+                  "slot": 6,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 7,
+                  "units": []
+                }
+              ],
+              "units": [
+                {
+                  "damage": 0,
+                  "design": 2,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": "Scout Patrol",
+                  "order": 2,
+                  "owner": 5,
+                  "slot": 0,
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "damage": 0,
+                  "design": 320,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": null,
+                  "order": 0,
+                  "owner": 5,
+                  "slot": 1,
+                  "tile_offset_bytes": 25872,
+                  "x": 24,
+                  "y": 24
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 0,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 2,
+                  "tile_offset_bytes": 22792,
+                  "x": 29,
+                  "y": 21
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 0,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 3,
+                  "tile_offset_bytes": 19536,
+                  "x": 24,
+                  "y": 18
+                }
+              ]
+            }
+          },
+          {
+            "id": "default-autosave-enabled",
+            "locations": {
+              "controls": {
+                "ADV. PREFERENCES": {
+                  "highlighted": false,
+                  "painted_bounds": [
+                    195,
+                    182,
+                    409,
+                    202
+                  ]
+                },
+                "AUDIO/VISUAL PREFERENCES": {
+                  "highlighted": false,
+                  "painted_bounds": [
+                    195,
+                    248,
+                    409,
+                    268
+                  ]
+                },
+                "AUTOMATION PREFERENCES": {
+                  "highlighted": false,
+                  "painted_bounds": [
+                    195,
+                    226,
+                    409,
+                    246
+                  ]
+                },
+                "CANCEL": {
+                  "highlighted": false,
+                  "painted_bounds": [
+                    195,
+                    510,
+                    409,
+                    530
+                  ]
+                },
+                "GAMMA CORRECTION": {
+                  "highlighted": false,
+                  "painted_bounds": [
+                    195,
+                    314,
+                    409,
+                    334
+                  ]
+                },
+                "MAP PREFERENCES": {
+                  "highlighted": false,
+                  "painted_bounds": [
+                    195,
+                    270,
+                    409,
+                    290
+                  ]
+                },
+                "OK": {
+                  "highlighted": false,
+                  "painted_bounds": [
+                    195,
+                    487,
+                    409,
+                    507
+                  ]
+                },
+                "PREFERENCES": {
+                  "highlighted": true,
+                  "painted_bounds": [
+                    195,
+                    160,
+                    409,
+                    180
+                  ]
+                },
+                "RESTORE DEFAULTS": {
+                  "highlighted": false,
+                  "painted_bounds": [
+                    195,
+                    464,
+                    409,
+                    484
+                  ]
+                },
+                "WARNING PREFERENCES": {
+                  "highlighted": false,
+                  "painted_bounds": [
+                    195,
+                    204,
+                    409,
+                    224
+                  ]
+                }
+              },
+              "frame": [
+                185,
+                150,
+                885,
+                540
+              ],
+              "rows": [
+                {
+                  "checkbox_bounds": [
+                    418,
+                    163,
+                    436,
+                    181
+                  ],
+                  "checked": true,
+                  "label": "TUTORIAL MESSAGES.",
+                  "label_bounds": [
+                    441,
+                    167,
+                    570,
+                    182
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    418,
+                    187,
+                    436,
+                    205
+                  ],
+                  "checked": true,
+                  "label": "DESIGN UNITS AUTOMATICALLY.",
+                  "label_bounds": [
+                    442,
+                    191,
+                    623,
+                    206
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    418,
+                    211,
+                    436,
+                    229
+                  ],
+                  "checked": true,
+                  "label": "AUTO-PRUNE OBSOLETE UNITS (RECOMMENDED).",
+                  "label_bounds": [
+                    441,
+                    215,
+                    736,
+                    230
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    418,
+                    235,
+                    436,
+                    253
+                  ],
+                  "checked": true,
+                  "label": "MOUSE AT EDGE SCROLLS VIEW.",
+                  "label_bounds": [
+                    442,
+                    239,
+                    635,
+                    254
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    418,
+                    259,
+                    436,
+                    277
+                  ],
+                  "checked": true,
+                  "label": "AUTOSAVE EACH TURN.",
+                  "label_bounds": [
+                    441,
+                    263,
+                    576,
+                    275
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    419,
+                    284,
+                    435,
+                    300
+                  ],
+                  "checked": false,
+                  "label": "PAUSE AT END OF TURN.",
+                  "label_bounds": [
+                    442,
+                    287,
+                    583,
+                    299
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    419,
+                    308,
+                    435,
+                    324
+                  ],
+                  "checked": false,
+                  "label": "MOVE ENEMY/NEUTRAL PIECES QUICKLY.",
+                  "label_bounds": [
+                    442,
+                    311,
+                    690,
+                    326
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    419,
+                    332,
+                    435,
+                    348
+                  ],
+                  "checked": false,
+                  "label": "MOVE ALLIED PIECES QUICKLY.",
+                  "label_bounds": [
+                    442,
+                    335,
+                    631,
+                    350
+                  ]
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "view": "basic"
+            },
+            "saved_paths": [],
+            "slot_years": [
+              null,
+              null
+            ],
+            "view": "preferences",
+            "world": {
+              "bases": [
+                {
+                  "name": "Sparta Command",
+                  "owner": 5,
+                  "population": 2,
+                  "production": {
+                    "design_name": "Colony Pod",
+                    "minerals": 22,
+                    "project": 0,
+                    "waiting_count": 0
+                  },
+                  "slot": 0,
+                  "supported_unit_slots": [
+                    0,
+                    1
+                  ],
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "name": "Gaia's High Garden",
+                  "owner": 1,
+                  "population": 1,
+                  "production": {
+                    "design_name": "Formers",
+                    "minerals": 0,
+                    "project": 1,
+                    "waiting_count": 0
+                  },
+                  "slot": 1,
+                  "supported_unit_slots": [],
+                  "tile_offset_bytes": 13288,
+                  "x": 28,
+                  "y": 12
+                }
+              ],
+              "map_dimensions": [
+                48,
+                48
+              ],
+              "native_unit_slots": [
+                2,
+                3
+              ],
+              "players": [
+                {
+                  "bases": [
+                    1
+                  ],
+                  "slot": 1,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 2,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 3,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 4,
+                  "units": []
+                },
+                {
+                  "bases": [
+                    0
+                  ],
+                  "slot": 5,
+                  "units": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "bases": [],
+                  "slot": 6,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 7,
+                  "units": []
+                }
+              ],
+              "units": [
+                {
+                  "damage": 0,
+                  "design": 2,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": "Scout Patrol",
+                  "order": 2,
+                  "owner": 5,
+                  "slot": 0,
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "damage": 0,
+                  "design": 320,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": null,
+                  "order": 0,
+                  "owner": 5,
+                  "slot": 1,
+                  "tile_offset_bytes": 25872,
+                  "x": 24,
+                  "y": 24
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 0,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 2,
+                  "tile_offset_bytes": 22792,
+                  "x": 29,
+                  "y": 21
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 0,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 3,
+                  "tile_offset_bytes": 19536,
+                  "x": 24,
+                  "y": 18
+                }
+              ]
+            }
+          },
+          {
+            "id": "settings-closed",
+            "locations": {
+              "base": {
+                "project": {
+                  "bounds": [
+                    383,
+                    393,
+                    479,
+                    404
+                  ],
+                  "label": "(GOV: COLONY POD)"
+                },
+                "sprite": [
+                  413,
+                  345,
+                  452,
+                  360
+                ],
+                "title": {
+                  "bounds": [
+                    385,
+                    379,
+                    481,
+                    390
+                  ],
+                  "label": "SPARTA COMMAND"
+                }
+              },
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    853,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      833,
+                      743,
+                      853,
+                      752
+                    ],
+                    "label": "120"
+                  },
+                  "label": "ENERGY: 120"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2112"
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "tile": {
+                "bounds": [
+                  189,
+                  681,
+                  232,
+                  692
+                ],
+                "label": "(24,24)"
+              },
+              "turn_complete": [
+                783,
+                572,
+                1016,
+                595
+              ],
+              "unit": {
+                "home": {
+                  "bounds": [
+                    15,
+                    679,
+                    111,
+                    695
+                  ],
+                  "label": "SPARTA COMMAND"
+                },
+                "moves": {
+                  "bounds": [
+                    15,
+                    694,
+                    61,
+                    707
+                  ],
+                  "label": "MOVES: 2"
+                },
+                "orders": {
+                  "bounds": [
+                    15,
+                    712,
+                    70,
+                    721
+                  ],
+                  "label": "NO ORDERS"
+                }
+              },
+              "view": "gameplay"
+            },
+            "saved_paths": [],
+            "slot_years": [
+              null,
+              null
+            ],
+            "view": "map",
+            "world": {
+              "bases": [
+                {
+                  "name": "Sparta Command",
+                  "owner": 5,
+                  "population": 2,
+                  "production": {
+                    "design_name": "Colony Pod",
+                    "minerals": 22,
+                    "project": 0,
+                    "waiting_count": 0
+                  },
+                  "slot": 0,
+                  "supported_unit_slots": [
+                    0,
+                    1
+                  ],
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "name": "Gaia's High Garden",
+                  "owner": 1,
+                  "population": 1,
+                  "production": {
+                    "design_name": "Formers",
+                    "minerals": 0,
+                    "project": 1,
+                    "waiting_count": 0
+                  },
+                  "slot": 1,
+                  "supported_unit_slots": [],
+                  "tile_offset_bytes": 13288,
+                  "x": 28,
+                  "y": 12
+                }
+              ],
+              "map_dimensions": [
+                48,
+                48
+              ],
+              "native_unit_slots": [
+                2,
+                3
+              ],
+              "players": [
+                {
+                  "bases": [
+                    1
+                  ],
+                  "slot": 1,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 2,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 3,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 4,
+                  "units": []
+                },
+                {
+                  "bases": [
+                    0
+                  ],
+                  "slot": 5,
+                  "units": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "bases": [],
+                  "slot": 6,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 7,
+                  "units": []
+                }
+              ],
+              "units": [
+                {
+                  "damage": 0,
+                  "design": 2,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": "Scout Patrol",
+                  "order": 2,
+                  "owner": 5,
+                  "slot": 0,
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "damage": 0,
+                  "design": 320,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": null,
+                  "order": 0,
+                  "owner": 5,
+                  "slot": 1,
+                  "tile_offset_bytes": 25872,
+                  "x": 24,
+                  "y": 24
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 0,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 2,
+                  "tile_offset_bytes": 22792,
+                  "x": 29,
+                  "y": 21
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 0,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 3,
+                  "tile_offset_bytes": 19536,
+                  "x": 24,
+                  "y": 18
+                }
+              ]
+            }
+          },
+          {
+            "id": "enabled-turn-warning",
+            "locations": {
+              "choices": [
+                {
+                  "bounds": [
+                    272,
+                    340,
+                    749,
+                    360
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      276,
+                      344,
+                      325,
+                      356
+                    ],
+                    "label": "CANCEL."
+                  },
+                  "label": "CANCEL.",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    272,
+                    362,
+                    749,
+                    382
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      275,
+                      366,
+                      397,
+                      379
+                    ],
+                    "label": "YES, END THE TURN."
+                  },
+                  "label": "YES, END THE TURN.",
+                  "selected": false
+                }
+              ],
+              "content_frame": [
+                266,
+                287,
+                757,
+                386
+              ],
+              "ok": {
+                "bounds": [
+                  272,
+                  392,
+                  749,
+                  412
+                ],
+                "glyph": {
+                  "bounds": [
+                    501,
+                    396,
+                    520,
+                    408
+                  ],
+                  "label": "OK"
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "bounds": [
+                  428,
+                  266,
+                  592,
+                  276
+                ],
+                "label": "OPERATIONS DIRECTOR"
+              },
+              "title_frame": [
+                266,
+                259,
+                757,
+                283
+              ],
+              "view": "turn-warning",
+              "warning_bounds": [
+                [
+                  273,
+                  293,
+                  749,
+                  308
+                ],
+                [
+                  273,
+                  313,
+                  393,
+                  325
+                ]
+              ]
+            },
+            "saved_paths": [],
+            "slot_years": [
+              null,
+              null
+            ],
+            "view": "turn-warning",
+            "world": {
+              "bases": [
+                {
+                  "name": "Sparta Command",
+                  "owner": 5,
+                  "population": 2,
+                  "production": {
+                    "design_name": "Colony Pod",
+                    "minerals": 22,
+                    "project": 0,
+                    "waiting_count": 0
+                  },
+                  "slot": 0,
+                  "supported_unit_slots": [
+                    0,
+                    1
+                  ],
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "name": "Gaia's High Garden",
+                  "owner": 1,
+                  "population": 1,
+                  "production": {
+                    "design_name": "Formers",
+                    "minerals": 0,
+                    "project": 1,
+                    "waiting_count": 0
+                  },
+                  "slot": 1,
+                  "supported_unit_slots": [],
+                  "tile_offset_bytes": 13288,
+                  "x": 28,
+                  "y": 12
+                }
+              ],
+              "map_dimensions": [
+                48,
+                48
+              ],
+              "native_unit_slots": [
+                2,
+                3
+              ],
+              "players": [
+                {
+                  "bases": [
+                    1
+                  ],
+                  "slot": 1,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 2,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 3,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 4,
+                  "units": []
+                },
+                {
+                  "bases": [
+                    0
+                  ],
+                  "slot": 5,
+                  "units": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "bases": [],
+                  "slot": 6,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 7,
+                  "units": []
+                }
+              ],
+              "units": [
+                {
+                  "damage": 0,
+                  "design": 2,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": "Scout Patrol",
+                  "order": 2,
+                  "owner": 5,
+                  "slot": 0,
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "damage": 0,
+                  "design": 320,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": null,
+                  "order": 0,
+                  "owner": 5,
+                  "slot": 1,
+                  "tile_offset_bytes": 25872,
+                  "x": 24,
+                  "y": 24
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 0,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 2,
+                  "tile_offset_bytes": 22792,
+                  "x": 29,
+                  "y": 21
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 0,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 3,
+                  "tile_offset_bytes": 19536,
+                  "x": 24,
+                  "y": 18
+                }
+              ]
+            }
+          },
+          {
+            "id": "enabled-turn-confirmation",
+            "locations": {
+              "choices": [
+                {
+                  "bounds": [
+                    272,
+                    340,
+                    749,
+                    360
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      276,
+                      344,
+                      325,
+                      356
+                    ],
+                    "label": "CANCEL."
+                  },
+                  "label": "CANCEL.",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    272,
+                    362,
+                    749,
+                    382
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      275,
+                      366,
+                      397,
+                      379
+                    ],
+                    "label": "YES, END THE TURN."
+                  },
+                  "label": "YES, END THE TURN.",
+                  "selected": true
+                }
+              ],
+              "content_frame": [
+                266,
+                287,
+                757,
+                386
+              ],
+              "ok": {
+                "bounds": [
+                  272,
+                  392,
+                  749,
+                  412
+                ],
+                "glyph": {
+                  "bounds": [
+                    501,
+                    396,
+                    520,
+                    408
+                  ],
+                  "label": "OK"
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "bounds": [
+                  428,
+                  266,
+                  592,
+                  276
+                ],
+                "label": "OPERATIONS DIRECTOR"
+              },
+              "title_frame": [
+                266,
+                259,
+                757,
+                283
+              ],
+              "view": "turn-warning",
+              "warning_bounds": [
+                [
+                  273,
+                  293,
+                  749,
+                  308
+                ],
+                [
+                  273,
+                  313,
+                  393,
+                  325
+                ]
+              ]
+            },
+            "saved_paths": [],
+            "slot_years": [
+              null,
+              null
+            ],
+            "view": "turn-warning",
+            "world": {
+              "bases": [
+                {
+                  "name": "Sparta Command",
+                  "owner": 5,
+                  "population": 2,
+                  "production": {
+                    "design_name": "Colony Pod",
+                    "minerals": 22,
+                    "project": 0,
+                    "waiting_count": 0
+                  },
+                  "slot": 0,
+                  "supported_unit_slots": [
+                    0,
+                    1
+                  ],
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "name": "Gaia's High Garden",
+                  "owner": 1,
+                  "population": 1,
+                  "production": {
+                    "design_name": "Formers",
+                    "minerals": 0,
+                    "project": 1,
+                    "waiting_count": 0
+                  },
+                  "slot": 1,
+                  "supported_unit_slots": [],
+                  "tile_offset_bytes": 13288,
+                  "x": 28,
+                  "y": 12
+                }
+              ],
+              "map_dimensions": [
+                48,
+                48
+              ],
+              "native_unit_slots": [
+                2,
+                3
+              ],
+              "players": [
+                {
+                  "bases": [
+                    1
+                  ],
+                  "slot": 1,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 2,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 3,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 4,
+                  "units": []
+                },
+                {
+                  "bases": [
+                    0
+                  ],
+                  "slot": 5,
+                  "units": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "bases": [],
+                  "slot": 6,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 7,
+                  "units": []
+                }
+              ],
+              "units": [
+                {
+                  "damage": 0,
+                  "design": 2,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": "Scout Patrol",
+                  "order": 2,
+                  "owner": 5,
+                  "slot": 0,
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "damage": 0,
+                  "design": 320,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": null,
+                  "order": 0,
+                  "owner": 5,
+                  "slot": 1,
+                  "tile_offset_bytes": 25872,
+                  "x": 24,
+                  "y": 24
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 0,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 2,
+                  "tile_offset_bytes": 22792,
+                  "x": 29,
+                  "y": 21
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 0,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 3,
+                  "tile_offset_bytes": 19536,
+                  "x": 24,
+                  "y": 18
+                }
+              ]
+            }
+          },
+          {
+            "id": "auto-written",
+            "locations": {
+              "base": {
+                "project": {
+                  "bounds": [
+                    383,
+                    393,
+                    479,
+                    404
+                  ],
+                  "label": "(GOV: COLONY POD)"
+                },
+                "sprite": [
+                  413,
+                  345,
+                  452,
+                  360
+                ],
+                "title": {
+                  "bounds": [
+                    385,
+                    379,
+                    481,
+                    390
+                  ],
+                  "label": "SPARTA COMMAND"
+                }
+              },
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    852,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      833,
+                      743,
+                      852,
+                      752
+                    ],
+                    "label": "121"
+                  },
+                  "label": "ENERGY: 121"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2113"
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "tile": {
+                "bounds": [
+                  189,
+                  681,
+                  232,
+                  692
+                ],
+                "label": "(24,24)"
+              },
+              "turn_complete": [
+                783,
+                572,
+                1016,
+                595
+              ],
+              "unit": {
+                "home": {
+                  "bounds": [
+                    15,
+                    679,
+                    111,
+                    695
+                  ],
+                  "label": "SPARTA COMMAND"
+                },
+                "moves": {
+                  "bounds": [
+                    15,
+                    694,
+                    61,
+                    707
+                  ],
+                  "label": "MOVES: 2"
+                },
+                "orders": {
+                  "bounds": [
+                    15,
+                    712,
+                    70,
+                    721
+                  ],
+                  "label": "NO ORDERS"
+                }
+              },
+              "view": "gameplay"
+            },
+            "saved_paths": [
+              "auto/Alpha Centauri Autosave 1.SAV"
+            ],
+            "seed_readback": {
+              "crt": 1,
+              "game": 1
+            },
+            "slot_years": [
+              2113,
+              null
+            ],
+            "view": "map",
+            "world": {
+              "bases": [
+                {
+                  "name": "Sparta Command",
+                  "owner": 5,
+                  "population": 2,
+                  "production": {
+                    "design_name": "Colony Pod",
+                    "minerals": 25,
+                    "project": 0,
+                    "waiting_count": 0
+                  },
+                  "slot": 0,
+                  "supported_unit_slots": [
+                    0,
+                    1
+                  ],
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "name": "Gaia's High Garden",
+                  "owner": 1,
+                  "population": 1,
+                  "production": {
+                    "design_name": "Formers",
+                    "minerals": 0,
+                    "project": 1,
+                    "waiting_count": 0
+                  },
+                  "slot": 1,
+                  "supported_unit_slots": [],
+                  "tile_offset_bytes": 13288,
+                  "x": 28,
+                  "y": 12
+                }
+              ],
+              "map_dimensions": [
+                48,
+                48
+              ],
+              "native_unit_slots": [
+                2,
+                3
+              ],
+              "players": [
+                {
+                  "bases": [
+                    1
+                  ],
+                  "slot": 1,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 2,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 3,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 4,
+                  "units": []
+                },
+                {
+                  "bases": [
+                    0
+                  ],
+                  "slot": 5,
+                  "units": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "bases": [],
+                  "slot": 6,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 7,
+                  "units": []
+                }
+              ],
+              "units": [
+                {
+                  "damage": 0,
+                  "design": 2,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": "Scout Patrol",
+                  "order": 2,
+                  "owner": 5,
+                  "slot": 0,
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "damage": 0,
+                  "design": 320,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": null,
+                  "order": 0,
+                  "owner": 5,
+                  "slot": 1,
+                  "tile_offset_bytes": 25872,
+                  "x": 24,
+                  "y": 24
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 3,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 2,
+                  "tile_offset_bytes": 22836,
+                  "x": 31,
+                  "y": 21
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 3,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 3,
+                  "tile_offset_bytes": 21648,
+                  "x": 24,
+                  "y": 20
+                }
+              ]
+            }
+          },
+          {
+            "id": "settings-reopened",
+            "locations": {
+              "controls": {
+                "ADV. PREFERENCES": {
+                  "highlighted": false,
+                  "painted_bounds": [
+                    195,
+                    182,
+                    409,
+                    202
+                  ]
+                },
+                "AUDIO/VISUAL PREFERENCES": {
+                  "highlighted": false,
+                  "painted_bounds": [
+                    195,
+                    248,
+                    409,
+                    268
+                  ]
+                },
+                "AUTOMATION PREFERENCES": {
+                  "highlighted": false,
+                  "painted_bounds": [
+                    195,
+                    226,
+                    409,
+                    246
+                  ]
+                },
+                "CANCEL": {
+                  "highlighted": false,
+                  "painted_bounds": [
+                    195,
+                    510,
+                    409,
+                    530
+                  ]
+                },
+                "GAMMA CORRECTION": {
+                  "highlighted": false,
+                  "painted_bounds": [
+                    195,
+                    314,
+                    409,
+                    334
+                  ]
+                },
+                "MAP PREFERENCES": {
+                  "highlighted": false,
+                  "painted_bounds": [
+                    195,
+                    270,
+                    409,
+                    290
+                  ]
+                },
+                "OK": {
+                  "highlighted": false,
+                  "painted_bounds": [
+                    195,
+                    487,
+                    409,
+                    507
+                  ]
+                },
+                "PREFERENCES": {
+                  "highlighted": true,
+                  "painted_bounds": [
+                    195,
+                    160,
+                    409,
+                    180
+                  ]
+                },
+                "RESTORE DEFAULTS": {
+                  "highlighted": false,
+                  "painted_bounds": [
+                    195,
+                    464,
+                    409,
+                    484
+                  ]
+                },
+                "WARNING PREFERENCES": {
+                  "highlighted": false,
+                  "painted_bounds": [
+                    195,
+                    204,
+                    409,
+                    224
+                  ]
+                }
+              },
+              "frame": [
+                185,
+                150,
+                885,
+                540
+              ],
+              "rows": [
+                {
+                  "checkbox_bounds": [
+                    418,
+                    163,
+                    436,
+                    181
+                  ],
+                  "checked": true,
+                  "label": "TUTORIAL MESSAGES.",
+                  "label_bounds": [
+                    441,
+                    167,
+                    570,
+                    182
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    418,
+                    187,
+                    436,
+                    205
+                  ],
+                  "checked": true,
+                  "label": "DESIGN UNITS AUTOMATICALLY.",
+                  "label_bounds": [
+                    442,
+                    191,
+                    623,
+                    206
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    418,
+                    211,
+                    436,
+                    229
+                  ],
+                  "checked": true,
+                  "label": "AUTO-PRUNE OBSOLETE UNITS (RECOMMENDED).",
+                  "label_bounds": [
+                    441,
+                    215,
+                    736,
+                    230
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    418,
+                    235,
+                    436,
+                    253
+                  ],
+                  "checked": true,
+                  "label": "MOUSE AT EDGE SCROLLS VIEW.",
+                  "label_bounds": [
+                    442,
+                    239,
+                    635,
+                    254
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    418,
+                    259,
+                    436,
+                    277
+                  ],
+                  "checked": true,
+                  "label": "AUTOSAVE EACH TURN.",
+                  "label_bounds": [
+                    441,
+                    263,
+                    576,
+                    275
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    419,
+                    284,
+                    435,
+                    300
+                  ],
+                  "checked": false,
+                  "label": "PAUSE AT END OF TURN.",
+                  "label_bounds": [
+                    442,
+                    287,
+                    583,
+                    299
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    419,
+                    308,
+                    435,
+                    324
+                  ],
+                  "checked": false,
+                  "label": "MOVE ENEMY/NEUTRAL PIECES QUICKLY.",
+                  "label_bounds": [
+                    442,
+                    311,
+                    690,
+                    326
+                  ]
+                },
+                {
+                  "checkbox_bounds": [
+                    419,
+                    332,
+                    435,
+                    348
+                  ],
+                  "checked": false,
+                  "label": "MOVE ALLIED PIECES QUICKLY.",
+                  "label_bounds": [
+                    442,
+                    335,
+                    631,
+                    350
+                  ]
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "view": "basic"
+            },
+            "saved_paths": [
+              "auto/Alpha Centauri Autosave 1.SAV"
+            ],
+            "slot_years": [
+              2113,
+              null
+            ],
+            "view": "preferences",
+            "world": {
+              "bases": [
+                {
+                  "name": "Sparta Command",
+                  "owner": 5,
+                  "population": 2,
+                  "production": {
+                    "design_name": "Colony Pod",
+                    "minerals": 25,
+                    "project": 0,
+                    "waiting_count": 0
+                  },
+                  "slot": 0,
+                  "supported_unit_slots": [
+                    0,
+                    1
+                  ],
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "name": "Gaia's High Garden",
+                  "owner": 1,
+                  "population": 1,
+                  "production": {
+                    "design_name": "Formers",
+                    "minerals": 0,
+                    "project": 1,
+                    "waiting_count": 0
+                  },
+                  "slot": 1,
+                  "supported_unit_slots": [],
+                  "tile_offset_bytes": 13288,
+                  "x": 28,
+                  "y": 12
+                }
+              ],
+              "map_dimensions": [
+                48,
+                48
+              ],
+              "native_unit_slots": [
+                2,
+                3
+              ],
+              "players": [
+                {
+                  "bases": [
+                    1
+                  ],
+                  "slot": 1,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 2,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 3,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 4,
+                  "units": []
+                },
+                {
+                  "bases": [
+                    0
+                  ],
+                  "slot": 5,
+                  "units": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "bases": [],
+                  "slot": 6,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 7,
+                  "units": []
+                }
+              ],
+              "units": [
+                {
+                  "damage": 0,
+                  "design": 2,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": "Scout Patrol",
+                  "order": 2,
+                  "owner": 5,
+                  "slot": 0,
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "damage": 0,
+                  "design": 320,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": null,
+                  "order": 0,
+                  "owner": 5,
+                  "slot": 1,
+                  "tile_offset_bytes": 25872,
+                  "x": 24,
+                  "y": 24
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 3,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 2,
+                  "tile_offset_bytes": 22836,
+                  "x": 31,
+                  "y": 21
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 3,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 3,
+                  "tile_offset_bytes": 21648,
+                  "x": 24,
+                  "y": 20
+                }
+              ]
+            }
+          },
+          {
+            "id": "settings-closed-after-first-write",
+            "locations": {
+              "base": {
+                "project": {
+                  "bounds": [
+                    383,
+                    393,
+                    479,
+                    404
+                  ],
+                  "label": "(GOV: COLONY POD)"
+                },
+                "sprite": [
+                  413,
+                  345,
+                  452,
+                  360
+                ],
+                "title": {
+                  "bounds": [
+                    385,
+                    379,
+                    481,
+                    390
+                  ],
+                  "label": "SPARTA COMMAND"
+                }
+              },
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    852,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      833,
+                      743,
+                      852,
+                      752
+                    ],
+                    "label": "121"
+                  },
+                  "label": "ENERGY: 121"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2113"
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "tile": {
+                "bounds": [
+                  189,
+                  681,
+                  232,
+                  692
+                ],
+                "label": "(24,24)"
+              },
+              "turn_complete": [
+                783,
+                572,
+                1016,
+                595
+              ],
+              "unit": {
+                "home": {
+                  "bounds": [
+                    15,
+                    679,
+                    111,
+                    695
+                  ],
+                  "label": "SPARTA COMMAND"
+                },
+                "moves": {
+                  "bounds": [
+                    15,
+                    694,
+                    61,
+                    707
+                  ],
+                  "label": "MOVES: 2"
+                },
+                "orders": {
+                  "bounds": [
+                    15,
+                    712,
+                    70,
+                    721
+                  ],
+                  "label": "NO ORDERS"
+                }
+              },
+              "view": "gameplay"
+            },
+            "saved_paths": [
+              "auto/Alpha Centauri Autosave 1.SAV"
+            ],
+            "slot_years": [
+              2113,
+              null
+            ],
+            "view": "map",
+            "world": {
+              "bases": [
+                {
+                  "name": "Sparta Command",
+                  "owner": 5,
+                  "population": 2,
+                  "production": {
+                    "design_name": "Colony Pod",
+                    "minerals": 25,
+                    "project": 0,
+                    "waiting_count": 0
+                  },
+                  "slot": 0,
+                  "supported_unit_slots": [
+                    0,
+                    1
+                  ],
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "name": "Gaia's High Garden",
+                  "owner": 1,
+                  "population": 1,
+                  "production": {
+                    "design_name": "Formers",
+                    "minerals": 0,
+                    "project": 1,
+                    "waiting_count": 0
+                  },
+                  "slot": 1,
+                  "supported_unit_slots": [],
+                  "tile_offset_bytes": 13288,
+                  "x": 28,
+                  "y": 12
+                }
+              ],
+              "map_dimensions": [
+                48,
+                48
+              ],
+              "native_unit_slots": [
+                2,
+                3
+              ],
+              "players": [
+                {
+                  "bases": [
+                    1
+                  ],
+                  "slot": 1,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 2,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 3,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 4,
+                  "units": []
+                },
+                {
+                  "bases": [
+                    0
+                  ],
+                  "slot": 5,
+                  "units": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "bases": [],
+                  "slot": 6,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 7,
+                  "units": []
+                }
+              ],
+              "units": [
+                {
+                  "damage": 0,
+                  "design": 2,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": "Scout Patrol",
+                  "order": 2,
+                  "owner": 5,
+                  "slot": 0,
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "damage": 0,
+                  "design": 320,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": null,
+                  "order": 0,
+                  "owner": 5,
+                  "slot": 1,
+                  "tile_offset_bytes": 25872,
+                  "x": 24,
+                  "y": 24
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 3,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 2,
+                  "tile_offset_bytes": 22836,
+                  "x": 31,
+                  "y": 21
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 3,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 3,
+                  "tile_offset_bytes": 21648,
+                  "x": 24,
+                  "y": 20
+                }
+              ]
+            }
+          },
+          {
+            "id": "second-turn-warning",
+            "locations": {
+              "choices": [
+                {
+                  "bounds": [
+                    272,
+                    340,
+                    749,
+                    360
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      276,
+                      344,
+                      325,
+                      356
+                    ],
+                    "label": "CANCEL."
+                  },
+                  "label": "CANCEL.",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    272,
+                    362,
+                    749,
+                    382
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      275,
+                      366,
+                      397,
+                      379
+                    ],
+                    "label": "YES, END THE TURN."
+                  },
+                  "label": "YES, END THE TURN.",
+                  "selected": false
+                }
+              ],
+              "content_frame": [
+                266,
+                287,
+                757,
+                386
+              ],
+              "ok": {
+                "bounds": [
+                  272,
+                  392,
+                  749,
+                  412
+                ],
+                "glyph": {
+                  "bounds": [
+                    501,
+                    396,
+                    520,
+                    408
+                  ],
+                  "label": "OK"
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "bounds": [
+                  428,
+                  266,
+                  592,
+                  276
+                ],
+                "label": "OPERATIONS DIRECTOR"
+              },
+              "title_frame": [
+                266,
+                259,
+                757,
+                283
+              ],
+              "view": "turn-warning",
+              "warning_bounds": [
+                [
+                  273,
+                  293,
+                  749,
+                  308
+                ],
+                [
+                  273,
+                  313,
+                  393,
+                  325
+                ]
+              ]
+            },
+            "saved_paths": [
+              "auto/Alpha Centauri Autosave 1.SAV"
+            ],
+            "slot_years": [
+              2113,
+              null
+            ],
+            "view": "turn-warning",
+            "world": {
+              "bases": [
+                {
+                  "name": "Sparta Command",
+                  "owner": 5,
+                  "population": 2,
+                  "production": {
+                    "design_name": "Colony Pod",
+                    "minerals": 25,
+                    "project": 0,
+                    "waiting_count": 0
+                  },
+                  "slot": 0,
+                  "supported_unit_slots": [
+                    0,
+                    1
+                  ],
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "name": "Gaia's High Garden",
+                  "owner": 1,
+                  "population": 1,
+                  "production": {
+                    "design_name": "Formers",
+                    "minerals": 0,
+                    "project": 1,
+                    "waiting_count": 0
+                  },
+                  "slot": 1,
+                  "supported_unit_slots": [],
+                  "tile_offset_bytes": 13288,
+                  "x": 28,
+                  "y": 12
+                }
+              ],
+              "map_dimensions": [
+                48,
+                48
+              ],
+              "native_unit_slots": [
+                2,
+                3
+              ],
+              "players": [
+                {
+                  "bases": [
+                    1
+                  ],
+                  "slot": 1,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 2,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 3,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 4,
+                  "units": []
+                },
+                {
+                  "bases": [
+                    0
+                  ],
+                  "slot": 5,
+                  "units": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "bases": [],
+                  "slot": 6,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 7,
+                  "units": []
+                }
+              ],
+              "units": [
+                {
+                  "damage": 0,
+                  "design": 2,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": "Scout Patrol",
+                  "order": 2,
+                  "owner": 5,
+                  "slot": 0,
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "damage": 0,
+                  "design": 320,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": null,
+                  "order": 0,
+                  "owner": 5,
+                  "slot": 1,
+                  "tile_offset_bytes": 25872,
+                  "x": 24,
+                  "y": 24
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 3,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 2,
+                  "tile_offset_bytes": 22836,
+                  "x": 31,
+                  "y": 21
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 3,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 3,
+                  "tile_offset_bytes": 21648,
+                  "x": 24,
+                  "y": 20
+                }
+              ]
+            }
+          },
+          {
+            "id": "second-turn-confirmation",
+            "locations": {
+              "choices": [
+                {
+                  "bounds": [
+                    272,
+                    340,
+                    749,
+                    360
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      276,
+                      344,
+                      325,
+                      356
+                    ],
+                    "label": "CANCEL."
+                  },
+                  "label": "CANCEL.",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    272,
+                    362,
+                    749,
+                    382
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      275,
+                      366,
+                      397,
+                      379
+                    ],
+                    "label": "YES, END THE TURN."
+                  },
+                  "label": "YES, END THE TURN.",
+                  "selected": true
+                }
+              ],
+              "content_frame": [
+                266,
+                287,
+                757,
+                386
+              ],
+              "ok": {
+                "bounds": [
+                  272,
+                  392,
+                  749,
+                  412
+                ],
+                "glyph": {
+                  "bounds": [
+                    501,
+                    396,
+                    520,
+                    408
+                  ],
+                  "label": "OK"
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "bounds": [
+                  428,
+                  266,
+                  592,
+                  276
+                ],
+                "label": "OPERATIONS DIRECTOR"
+              },
+              "title_frame": [
+                266,
+                259,
+                757,
+                283
+              ],
+              "view": "turn-warning",
+              "warning_bounds": [
+                [
+                  273,
+                  293,
+                  749,
+                  308
+                ],
+                [
+                  273,
+                  313,
+                  393,
+                  325
+                ]
+              ]
+            },
+            "saved_paths": [
+              "auto/Alpha Centauri Autosave 1.SAV"
+            ],
+            "slot_years": [
+              2113,
+              null
+            ],
+            "view": "turn-warning",
+            "world": {
+              "bases": [
+                {
+                  "name": "Sparta Command",
+                  "owner": 5,
+                  "population": 2,
+                  "production": {
+                    "design_name": "Colony Pod",
+                    "minerals": 25,
+                    "project": 0,
+                    "waiting_count": 0
+                  },
+                  "slot": 0,
+                  "supported_unit_slots": [
+                    0,
+                    1
+                  ],
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "name": "Gaia's High Garden",
+                  "owner": 1,
+                  "population": 1,
+                  "production": {
+                    "design_name": "Formers",
+                    "minerals": 0,
+                    "project": 1,
+                    "waiting_count": 0
+                  },
+                  "slot": 1,
+                  "supported_unit_slots": [],
+                  "tile_offset_bytes": 13288,
+                  "x": 28,
+                  "y": 12
+                }
+              ],
+              "map_dimensions": [
+                48,
+                48
+              ],
+              "native_unit_slots": [
+                2,
+                3
+              ],
+              "players": [
+                {
+                  "bases": [
+                    1
+                  ],
+                  "slot": 1,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 2,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 3,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 4,
+                  "units": []
+                },
+                {
+                  "bases": [
+                    0
+                  ],
+                  "slot": 5,
+                  "units": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "bases": [],
+                  "slot": 6,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 7,
+                  "units": []
+                }
+              ],
+              "units": [
+                {
+                  "damage": 0,
+                  "design": 2,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": "Scout Patrol",
+                  "order": 2,
+                  "owner": 5,
+                  "slot": 0,
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "damage": 0,
+                  "design": 320,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": null,
+                  "order": 0,
+                  "owner": 5,
+                  "slot": 1,
+                  "tile_offset_bytes": 25872,
+                  "x": 24,
+                  "y": 24
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 3,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 2,
+                  "tile_offset_bytes": 22836,
+                  "x": 31,
+                  "y": 21
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 3,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 3,
+                  "tile_offset_bytes": 21648,
+                  "x": 24,
+                  "y": 20
+                }
+              ]
+            }
+          },
+          {
+            "id": "second-autosave-written",
+            "locations": {
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    852,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      833,
+                      743,
+                      852,
+                      752
+                    ],
+                    "label": "122"
+                  },
+                  "label": "ENERGY: 122"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    890,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2114"
+                }
+              },
+              "production_notice": {
+                "bounds": [
+                  294,
+                  589,
+                  562,
+                  599
+                ],
+                "label": "GOVERNOR OF SPARTA COMMAND BUILDS COLONY POD."
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "tutorial": {
+                "actor_flag_bounds": [
+                  501,
+                  233,
+                  517,
+                  256
+                ],
+                "close": {
+                  "bounds": [
+                    24,
+                    725,
+                    684,
+                    745
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      336,
+                      729,
+                      374,
+                      741
+                    ],
+                    "label": "CLOSE"
+                  }
+                },
+                "line_bounds": [
+                  [
+                    25,
+                    676,
+                    699,
+                    691
+                  ],
+                  [
+                    25,
+                    696,
+                    369,
+                    711
+                  ]
+                ],
+                "map_pointer_bounds": [
+                  354,
+                  260,
+                  529,
+                  650
+                ],
+                "text_frame": [
+                  18,
+                  670,
+                  692,
+                  719
+                ],
+                "topic": "Mind Worms"
+              }
+            },
+            "saved_paths": [
+              "auto/Alpha Centauri Autosave 1.SAV",
+              "auto/Alpha Centauri Autosave 2.SAV"
+            ],
+            "seed_readback": {
+              "crt": 1,
+              "game": 1
+            },
+            "slot_years": [
+              2114,
+              2113
+            ],
+            "view": "native-tutorial",
+            "world": {
+              "bases": [
+                {
+                  "name": "Sparta Command",
+                  "owner": 5,
+                  "population": 1,
+                  "production": {
+                    "design_name": "Colony Pod",
+                    "minerals": 1,
+                    "project": 0,
+                    "waiting_count": 0
+                  },
+                  "slot": 0,
+                  "supported_unit_slots": [
+                    0,
+                    1,
+                    4
+                  ],
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "name": "Gaia's High Garden",
+                  "owner": 1,
+                  "population": 1,
+                  "production": {
+                    "design_name": "Colony Pod",
+                    "minerals": 3,
+                    "project": 0,
+                    "waiting_count": 0
+                  },
+                  "slot": 1,
+                  "supported_unit_slots": [],
+                  "tile_offset_bytes": 13288,
+                  "x": 28,
+                  "y": 12
+                }
+              ],
+              "map_dimensions": [
+                48,
+                48
+              ],
+              "native_unit_slots": [
+                2,
+                3
+              ],
+              "players": [
+                {
+                  "bases": [
+                    1
+                  ],
+                  "slot": 1,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 2,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 3,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 4,
+                  "units": []
+                },
+                {
+                  "bases": [
+                    0
+                  ],
+                  "slot": 5,
+                  "units": [
+                    0,
+                    1,
+                    4
+                  ]
+                },
+                {
+                  "bases": [],
+                  "slot": 6,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 7,
+                  "units": []
+                }
+              ],
+              "units": [
+                {
+                  "damage": 0,
+                  "design": 2,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": "Scout Patrol",
+                  "order": 2,
+                  "owner": 5,
+                  "slot": 0,
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "damage": 0,
+                  "design": 320,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": null,
+                  "order": 0,
+                  "owner": 5,
+                  "slot": 1,
+                  "tile_offset_bytes": 25872,
+                  "x": 24,
+                  "y": 24
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 3,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 2,
+                  "tile_offset_bytes": 24948,
+                  "x": 31,
+                  "y": 23
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 3,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 3,
+                  "tile_offset_bytes": 23760,
+                  "x": 24,
+                  "y": 22
+                },
+                {
+                  "damage": 0,
+                  "design": 0,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": "Colony Pod",
+                  "order": 0,
+                  "owner": 5,
+                  "slot": 4,
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                }
+              ]
+            }
+          },
+          {
+            "id": "second-turn-tutorial-closed",
+            "locations": {
+              "base": {
+                "project": {
+                  "bounds": [
+                    383,
+                    393,
+                    479,
+                    404
+                  ],
+                  "label": "(GOV: COLONY POD)"
+                },
+                "sprite": [
+                  413,
+                  345,
+                  452,
+                  360
+                ],
+                "title": {
+                  "bounds": [
+                    385,
+                    379,
+                    481,
+                    390
+                  ],
+                  "label": "SPARTA COMMAND"
+                }
+              },
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    852,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      833,
+                      743,
+                      852,
+                      752
+                    ],
+                    "label": "122"
+                  },
+                  "label": "ENERGY: 122"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    890,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2114"
+                }
+              },
+              "notice": {
+                "bounds": [
+                  294,
+                  589,
+                  562,
+                  599
+                ],
+                "label": "GOVERNOR OF SPARTA COMMAND BUILDS COLONY POD."
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "tile": {
+                "bounds": [
+                  189,
+                  681,
+                  232,
+                  692
+                ],
+                "label": "(24,24)"
+              },
+              "turn_complete": [
+                783,
+                572,
+                1016,
+                595
+              ],
+              "unit": {
+                "home": {
+                  "bounds": [
+                    15,
+                    679,
+                    111,
+                    695
+                  ],
+                  "label": "SPARTA COMMAND"
+                },
+                "moves": {
+                  "bounds": [
+                    15,
+                    694,
+                    61,
+                    707
+                  ],
+                  "label": "MOVES: 2"
+                },
+                "orders": {
+                  "bounds": [
+                    15,
+                    712,
+                    70,
+                    721
+                  ],
+                  "label": "NO ORDERS"
+                }
+              },
+              "view": "gameplay"
+            },
+            "saved_paths": [
+              "auto/Alpha Centauri Autosave 1.SAV",
+              "auto/Alpha Centauri Autosave 2.SAV"
+            ],
+            "slot_years": [
+              2114,
+              2113
+            ],
+            "view": "map",
+            "world": {
+              "bases": [
+                {
+                  "name": "Sparta Command",
+                  "owner": 5,
+                  "population": 1,
+                  "production": {
+                    "design_name": "Colony Pod",
+                    "minerals": 1,
+                    "project": 0,
+                    "waiting_count": 0
+                  },
+                  "slot": 0,
+                  "supported_unit_slots": [
+                    0,
+                    1,
+                    4
+                  ],
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "name": "Gaia's High Garden",
+                  "owner": 1,
+                  "population": 1,
+                  "production": {
+                    "design_name": "Colony Pod",
+                    "minerals": 3,
+                    "project": 0,
+                    "waiting_count": 0
+                  },
+                  "slot": 1,
+                  "supported_unit_slots": [],
+                  "tile_offset_bytes": 13288,
+                  "x": 28,
+                  "y": 12
+                }
+              ],
+              "map_dimensions": [
+                48,
+                48
+              ],
+              "native_unit_slots": [
+                2,
+                3
+              ],
+              "players": [
+                {
+                  "bases": [
+                    1
+                  ],
+                  "slot": 1,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 2,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 3,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 4,
+                  "units": []
+                },
+                {
+                  "bases": [
+                    0
+                  ],
+                  "slot": 5,
+                  "units": [
+                    0,
+                    1,
+                    4
+                  ]
+                },
+                {
+                  "bases": [],
+                  "slot": 6,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 7,
+                  "units": []
+                }
+              ],
+              "units": [
+                {
+                  "damage": 0,
+                  "design": 2,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": "Scout Patrol",
+                  "order": 2,
+                  "owner": 5,
+                  "slot": 0,
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "damage": 0,
+                  "design": 320,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": null,
+                  "order": 0,
+                  "owner": 5,
+                  "slot": 1,
+                  "tile_offset_bytes": 25872,
+                  "x": 24,
+                  "y": 24
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 3,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 2,
+                  "tile_offset_bytes": 24948,
+                  "x": 31,
+                  "y": 23
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 3,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 3,
+                  "tile_offset_bytes": 23760,
+                  "x": 24,
+                  "y": 22
+                },
+                {
+                  "damage": 0,
+                  "design": 0,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": "Colony Pod",
+                  "order": 0,
+                  "owner": 5,
+                  "slot": 4,
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                }
+              ]
+            }
+          },
+          {
+            "id": "after-second-write-quit",
+            "locations": {
+              "choices": [
+                {
+                  "bounds": [
+                    183,
+                    420,
+                    838,
+                    440
+                  ],
+                  "label": {
+                    "bounds": [
+                      187,
+                      424,
+                      289,
+                      439
+                    ],
+                    "label": "OOPS, NO, WAIT!"
+                  },
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    183,
+                    442,
+                    838,
+                    462
+                  ],
+                  "label": {
+                    "bounds": [
+                      186,
+                      446,
+                      372,
+                      460
+                    ],
+                    "label": "YES, THAT\u2019S AN ORDER MISTER!"
+                  },
+                  "selected": false
+                }
+              ],
+              "frame": [
+                177,
+                259,
+                846,
+                334
+              ],
+              "illustration": [
+                178,
+                287,
+                378,
+                407
+              ],
+              "ok": {
+                "bounds": [
+                  183,
+                  472,
+                  838,
+                  492
+                ],
+                "glyph": {
+                  "bounds": [
+                    501,
+                    476,
+                    520,
+                    488
+                  ],
+                  "label": "OK"
+                }
+              },
+              "prompt": {
+                "bounds": [
+                  390,
+                  293,
+                  571,
+                  308
+                ],
+                "label": "DO YOU REALLY WANT TO QUIT?"
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "bounds": [
+                  406,
+                  266,
+                  612,
+                  276
+                ],
+                "label": "SID MEIER\u2019S ALPHA CENTAURI"
+              }
+            },
+            "saved_paths": [
+              "auto/Alpha Centauri Autosave 1.SAV",
+              "auto/Alpha Centauri Autosave 2.SAV"
+            ],
+            "slot_years": [
+              2114,
+              2113
+            ],
+            "view": "quit",
+            "world": {
+              "bases": [
+                {
+                  "name": "Sparta Command",
+                  "owner": 5,
+                  "population": 1,
+                  "production": {
+                    "design_name": "Colony Pod",
+                    "minerals": 1,
+                    "project": 0,
+                    "waiting_count": 0
+                  },
+                  "slot": 0,
+                  "supported_unit_slots": [
+                    0,
+                    1,
+                    4
+                  ],
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "name": "Gaia's High Garden",
+                  "owner": 1,
+                  "population": 1,
+                  "production": {
+                    "design_name": "Colony Pod",
+                    "minerals": 3,
+                    "project": 0,
+                    "waiting_count": 0
+                  },
+                  "slot": 1,
+                  "supported_unit_slots": [],
+                  "tile_offset_bytes": 13288,
+                  "x": 28,
+                  "y": 12
+                }
+              ],
+              "map_dimensions": [
+                48,
+                48
+              ],
+              "native_unit_slots": [
+                2,
+                3
+              ],
+              "players": [
+                {
+                  "bases": [
+                    1
+                  ],
+                  "slot": 1,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 2,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 3,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 4,
+                  "units": []
+                },
+                {
+                  "bases": [
+                    0
+                  ],
+                  "slot": 5,
+                  "units": [
+                    0,
+                    1,
+                    4
+                  ]
+                },
+                {
+                  "bases": [],
+                  "slot": 6,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 7,
+                  "units": []
+                }
+              ],
+              "units": [
+                {
+                  "damage": 0,
+                  "design": 2,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": "Scout Patrol",
+                  "order": 2,
+                  "owner": 5,
+                  "slot": 0,
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "damage": 0,
+                  "design": 320,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": null,
+                  "order": 0,
+                  "owner": 5,
+                  "slot": 1,
+                  "tile_offset_bytes": 25872,
+                  "x": 24,
+                  "y": 24
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 3,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 2,
+                  "tile_offset_bytes": 24948,
+                  "x": 31,
+                  "y": 23
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 3,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 3,
+                  "tile_offset_bytes": 23760,
+                  "x": 24,
+                  "y": 22
+                },
+                {
+                  "damage": 0,
+                  "design": 0,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": "Colony Pod",
+                  "order": 0,
+                  "owner": 5,
+                  "slot": 4,
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                }
+              ]
+            }
+          },
+          {
+            "id": "after-second-write-quit-yes",
+            "locations": {
+              "choices": [
+                {
+                  "bounds": [
+                    183,
+                    420,
+                    838,
+                    440
+                  ],
+                  "label": {
+                    "bounds": [
+                      187,
+                      424,
+                      289,
+                      439
+                    ],
+                    "label": "OOPS, NO, WAIT!"
+                  },
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    183,
+                    442,
+                    838,
+                    462
+                  ],
+                  "label": {
+                    "bounds": [
+                      186,
+                      446,
+                      372,
+                      460
+                    ],
+                    "label": "YES, THAT\u2019S AN ORDER MISTER!"
+                  },
+                  "selected": true
+                }
+              ],
+              "frame": [
+                177,
+                259,
+                846,
+                334
+              ],
+              "illustration": [
+                178,
+                287,
+                378,
+                407
+              ],
+              "ok": {
+                "bounds": [
+                  183,
+                  472,
+                  838,
+                  492
+                ],
+                "glyph": {
+                  "bounds": [
+                    501,
+                    476,
+                    520,
+                    488
+                  ],
+                  "label": "OK"
+                }
+              },
+              "prompt": {
+                "bounds": [
+                  390,
+                  293,
+                  571,
+                  308
+                ],
+                "label": "DO YOU REALLY WANT TO QUIT?"
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "bounds": [
+                  406,
+                  266,
+                  612,
+                  276
+                ],
+                "label": "SID MEIER\u2019S ALPHA CENTAURI"
+              }
+            },
+            "saved_paths": [
+              "auto/Alpha Centauri Autosave 1.SAV",
+              "auto/Alpha Centauri Autosave 2.SAV"
+            ],
+            "slot_years": [
+              2114,
+              2113
+            ],
+            "view": "quit",
+            "world": {
+              "bases": [
+                {
+                  "name": "Sparta Command",
+                  "owner": 5,
+                  "population": 1,
+                  "production": {
+                    "design_name": "Colony Pod",
+                    "minerals": 1,
+                    "project": 0,
+                    "waiting_count": 0
+                  },
+                  "slot": 0,
+                  "supported_unit_slots": [
+                    0,
+                    1,
+                    4
+                  ],
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "name": "Gaia's High Garden",
+                  "owner": 1,
+                  "population": 1,
+                  "production": {
+                    "design_name": "Colony Pod",
+                    "minerals": 3,
+                    "project": 0,
+                    "waiting_count": 0
+                  },
+                  "slot": 1,
+                  "supported_unit_slots": [],
+                  "tile_offset_bytes": 13288,
+                  "x": 28,
+                  "y": 12
+                }
+              ],
+              "map_dimensions": [
+                48,
+                48
+              ],
+              "native_unit_slots": [
+                2,
+                3
+              ],
+              "players": [
+                {
+                  "bases": [
+                    1
+                  ],
+                  "slot": 1,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 2,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 3,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 4,
+                  "units": []
+                },
+                {
+                  "bases": [
+                    0
+                  ],
+                  "slot": 5,
+                  "units": [
+                    0,
+                    1,
+                    4
+                  ]
+                },
+                {
+                  "bases": [],
+                  "slot": 6,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 7,
+                  "units": []
+                }
+              ],
+              "units": [
+                {
+                  "damage": 0,
+                  "design": 2,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": "Scout Patrol",
+                  "order": 2,
+                  "owner": 5,
+                  "slot": 0,
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "damage": 0,
+                  "design": 320,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": null,
+                  "order": 0,
+                  "owner": 5,
+                  "slot": 1,
+                  "tile_offset_bytes": 25872,
+                  "x": 24,
+                  "y": 24
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 3,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 2,
+                  "tile_offset_bytes": 24948,
+                  "x": 31,
+                  "y": 23
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 3,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 3,
+                  "tile_offset_bytes": 23760,
+                  "x": 24,
+                  "y": 22
+                },
+                {
+                  "damage": 0,
+                  "design": 0,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": "Colony Pod",
+                  "order": 0,
+                  "owner": 5,
+                  "slot": 4,
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                }
+              ]
+            }
+          },
+          {
+            "id": "fresh-title-newest-load",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    777,
+                    282,
+                    894,
+                    294
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "START GAME",
+                  "plate_bounds": [
+                    684,
+                    269,
+                    971,
+                    303
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": true
+                },
+                {
+                  "glyph_bounds": [
+                    775,
+                    357,
+                    897,
+                    372
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "QUICK START",
+                  "plate_bounds": [
+                    684,
+                    344,
+                    971,
+                    378
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    789,
+                    432,
+                    882,
+                    444
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "SCENARIO",
+                  "plate_bounds": [
+                    684,
+                    419,
+                    971,
+                    453
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    781,
+                    507,
+                    889,
+                    519
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "LOAD GAME",
+                  "plate_bounds": [
+                    684,
+                    494,
+                    971,
+                    528
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    772,
+                    582,
+                    899,
+                    594
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "MULTIPLAYER",
+                  "plate_bounds": [
+                    684,
+                    569,
+                    971,
+                    603
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    770,
+                    657,
+                    900,
+                    669
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "VIEW CREDITS",
+                  "plate_bounds": [
+                    684,
+                    644,
+                    971,
+                    678
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    787,
+                    732,
+                    884,
+                    744
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "EXIT GAME",
+                  "plate_bounds": [
+                    684,
+                    719,
+                    971,
+                    753
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "saved_paths": [
+              "auto/Alpha Centauri Autosave 1.SAV",
+              "auto/Alpha Centauri Autosave 2.SAV"
+            ],
+            "slot_years": [
+              2114,
+              2113
+            ],
+            "view": "title"
+          },
+          {
+            "id": "newest-load-parent-folder",
+            "locations": {
+              "cancel": {
+                "bounds": [
+                  522,
+                  511,
+                  669,
+                  531
+                ],
+                "glyph": {
+                  "bounds": [
+                    567,
+                    517,
+                    622,
+                    527
+                  ],
+                  "label": "CANCEL"
+                }
+              },
+              "filename_field": {
+                "bounds": [
+                  371,
+                  485,
+                  671,
+                  505
+                ],
+                "selected": false,
+                "selection": null,
+                "text": ""
+              },
+              "frame": [
+                361,
+                160,
+                681,
+                541
+              ],
+              "list_frame": [
+                366,
+                188,
+                676,
+                486
+              ],
+              "ok": {
+                "bounds": [
+                  373,
+                  511,
+                  519,
+                  531
+                ],
+                "glyph": {
+                  "bounds": [
+                    436,
+                    517,
+                    455,
+                    527
+                  ],
+                  "label": "OK"
+                }
+              },
+              "rows": [
+                {
+                  "bounds": [
+                    368,
+                    195,
+                    673,
+                    211
+                  ],
+                  "glyph_bounds": [
+                    394,
+                    207,
+                    398,
+                    208
+                  ],
+                  "icon": [
+                    374,
+                    198,
+                    387,
+                    209
+                  ],
+                  "label": "..",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    374,
+                    220,
+                    416,
+                    231
+                  ],
+                  "glyph_bounds": [
+                    394,
+                    221,
+                    416,
+                    230
+                  ],
+                  "icon": [
+                    374,
+                    220,
+                    387,
+                    231
+                  ],
+                  "label": "AUTO",
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "bounds": [
+                  504,
+                  172,
+                  537,
+                  183
+                ],
+                "label": "LOAD"
+              },
+              "view": "load"
+            },
+            "saved_paths": [
+              "auto/Alpha Centauri Autosave 1.SAV",
+              "auto/Alpha Centauri Autosave 2.SAV"
+            ],
+            "slot_years": [
+              2114,
+              2113
+            ],
+            "view": "load"
+          },
+          {
+            "id": "newest-slot-default",
+            "locations": {
+              "cancel": {
+                "bounds": [
+                  522,
+                  511,
+                  669,
+                  531
+                ],
+                "glyph": {
+                  "bounds": [
+                    567,
+                    517,
+                    622,
+                    527
+                  ],
+                  "label": "CANCEL"
+                }
+              },
+              "filename_field": {
+                "bounds": [
+                  371,
+                  485,
+                  671,
+                  505
+                ],
+                "glyph_bounds": [
+                  375,
+                  491,
+                  544,
+                  500
+                ],
+                "selected": true,
+                "selection": [
+                  375,
+                  488,
+                  548,
+                  501
+                ],
+                "text": "Alpha Centauri Autosave 1.SAV"
+              },
+              "frame": [
+                361,
+                160,
+                681,
+                541
+              ],
+              "list_frame": [
+                366,
+                188,
+                676,
+                486
+              ],
+              "ok": {
+                "bounds": [
+                  373,
+                  511,
+                  519,
+                  531
+                ],
+                "glyph": {
+                  "bounds": [
+                    436,
+                    517,
+                    455,
+                    527
+                  ],
+                  "label": "OK"
+                }
+              },
+              "rows": [
+                {
+                  "bounds": [
+                    374,
+                    198,
+                    398,
+                    209
+                  ],
+                  "glyph_bounds": [
+                    394,
+                    207,
+                    398,
+                    208
+                  ],
+                  "icon": [
+                    374,
+                    198,
+                    387,
+                    209
+                  ],
+                  "label": "..",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    368,
+                    217,
+                    673,
+                    233
+                  ],
+                  "glyph_bounds": [
+                    393,
+                    221,
+                    562,
+                    231
+                  ],
+                  "icon": [
+                    375,
+                    221,
+                    386,
+                    227
+                  ],
+                  "label": "Alpha Centauri Autosave 1.SAV",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    375,
+                    243,
+                    562,
+                    253
+                  ],
+                  "glyph_bounds": [
+                    393,
+                    243,
+                    562,
+                    253
+                  ],
+                  "icon": [
+                    375,
+                    243,
+                    386,
+                    249
+                  ],
+                  "label": "Alpha Centauri Autosave 2.SAV",
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "bounds": [
+                  504,
+                  172,
+                  537,
+                  183
+                ],
+                "label": "LOAD"
+              }
+            },
+            "saved_paths": [
+              "auto/Alpha Centauri Autosave 1.SAV",
+              "auto/Alpha Centauri Autosave 2.SAV"
+            ],
+            "slot_years": [
+              2114,
+              2113
+            ],
+            "view": "load-slots"
+          },
+          {
+            "id": "newest-slot-loaded-tutorial",
+            "locations": {
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    852,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      833,
+                      743,
+                      852,
+                      752
+                    ],
+                    "label": "122"
+                  },
+                  "label": "ENERGY: 122"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    890,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2114"
+                }
+              },
+              "production_notice_visible": false,
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "tutorial": {
+                "actor_flag_bounds": [
+                  501,
+                  329,
+                  517,
+                  352
+                ],
+                "close": {
+                  "bounds": [
+                    24,
+                    725,
+                    684,
+                    745
+                  ],
+                  "glyph": {
+                    "bounds": [
+                      336,
+                      729,
+                      374,
+                      741
+                    ],
+                    "label": "CLOSE"
+                  }
+                },
+                "line_bounds": [
+                  [
+                    25,
+                    676,
+                    699,
+                    691
+                  ],
+                  [
+                    25,
+                    696,
+                    369,
+                    711
+                  ]
+                ],
+                "map_pointer_bounds": [
+                  354,
+                  356,
+                  529,
+                  650
+                ],
+                "text_frame": [
+                  18,
+                  670,
+                  692,
+                  719
+                ],
+                "topic": "Mind Worms"
+              }
+            },
+            "saved_paths": [
+              "auto/Alpha Centauri Autosave 1.SAV",
+              "auto/Alpha Centauri Autosave 2.SAV"
+            ],
+            "slot_years": [
+              2114,
+              2113
+            ],
+            "view": "recovered-tutorial",
+            "world": {
+              "bases": [
+                {
+                  "name": "Sparta Command",
+                  "owner": 5,
+                  "population": 1,
+                  "production": {
+                    "design_name": "Colony Pod",
+                    "minerals": 1,
+                    "project": 0,
+                    "waiting_count": 0
+                  },
+                  "slot": 0,
+                  "supported_unit_slots": [
+                    0,
+                    1,
+                    4
+                  ],
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "name": "Gaia's High Garden",
+                  "owner": 1,
+                  "population": 1,
+                  "production": {
+                    "design_name": "Colony Pod",
+                    "minerals": 3,
+                    "project": 0,
+                    "waiting_count": 0
+                  },
+                  "slot": 1,
+                  "supported_unit_slots": [],
+                  "tile_offset_bytes": 13288,
+                  "x": 28,
+                  "y": 12
+                }
+              ],
+              "map_dimensions": [
+                48,
+                48
+              ],
+              "native_unit_slots": [
+                2,
+                3
+              ],
+              "players": [
+                {
+                  "bases": [
+                    1
+                  ],
+                  "slot": 1,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 2,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 3,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 4,
+                  "units": []
+                },
+                {
+                  "bases": [
+                    0
+                  ],
+                  "slot": 5,
+                  "units": [
+                    0,
+                    1,
+                    4
+                  ]
+                },
+                {
+                  "bases": [],
+                  "slot": 6,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 7,
+                  "units": []
+                }
+              ],
+              "units": [
+                {
+                  "damage": 0,
+                  "design": 2,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": "Scout Patrol",
+                  "order": 2,
+                  "owner": 5,
+                  "slot": 0,
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "damage": 0,
+                  "design": 320,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": null,
+                  "order": 0,
+                  "owner": 5,
+                  "slot": 1,
+                  "tile_offset_bytes": 25872,
+                  "x": 24,
+                  "y": 24
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 3,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 2,
+                  "tile_offset_bytes": 24948,
+                  "x": 31,
+                  "y": 23
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 3,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 3,
+                  "tile_offset_bytes": 23760,
+                  "x": 24,
+                  "y": 22
+                },
+                {
+                  "damage": 0,
+                  "design": 0,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": "Colony Pod",
+                  "order": 0,
+                  "owner": 5,
+                  "slot": 4,
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                }
+              ]
+            }
+          },
+          {
+            "id": "newest-slot-loaded",
+            "locations": {
+              "base": {
+                "project": {
+                  "bounds": [
+                    383,
+                    489,
+                    479,
+                    500
+                  ],
+                  "label": "(GOV: COLONY POD)"
+                },
+                "sprite": [
+                  413,
+                  441,
+                  452,
+                  456
+                ],
+                "title": {
+                  "bounds": [
+                    385,
+                    475,
+                    481,
+                    486
+                  ],
+                  "label": "SPARTA COMMAND"
+                }
+              },
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    852,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      833,
+                      743,
+                      852,
+                      752
+                    ],
+                    "label": "122"
+                  },
+                  "label": "ENERGY: 122"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    890,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2114"
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "tile": {
+                "bounds": [
+                  189,
+                  681,
+                  232,
+                  692
+                ],
+                "label": "(24,24)"
+              },
+              "turn_complete": [
+                783,
+                572,
+                1016,
+                595
+              ],
+              "unit": {
+                "home": {
+                  "bounds": [
+                    15,
+                    679,
+                    111,
+                    695
+                  ],
+                  "label": "SPARTA COMMAND"
+                },
+                "moves": {
+                  "bounds": [
+                    15,
+                    694,
+                    61,
+                    707
+                  ],
+                  "label": "MOVES: 2"
+                },
+                "orders": {
+                  "bounds": [
+                    15,
+                    712,
+                    70,
+                    721
+                  ],
+                  "label": "NO ORDERS"
+                }
+              },
+              "view": "gameplay"
+            },
+            "saved_paths": [
+              "auto/Alpha Centauri Autosave 1.SAV",
+              "auto/Alpha Centauri Autosave 2.SAV"
+            ],
+            "slot_years": [
+              2114,
+              2113
+            ],
+            "view": "map",
+            "world": {
+              "bases": [
+                {
+                  "name": "Sparta Command",
+                  "owner": 5,
+                  "population": 1,
+                  "production": {
+                    "design_name": "Colony Pod",
+                    "minerals": 1,
+                    "project": 0,
+                    "waiting_count": 0
+                  },
+                  "slot": 0,
+                  "supported_unit_slots": [
+                    0,
+                    1,
+                    4
+                  ],
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "name": "Gaia's High Garden",
+                  "owner": 1,
+                  "population": 1,
+                  "production": {
+                    "design_name": "Colony Pod",
+                    "minerals": 3,
+                    "project": 0,
+                    "waiting_count": 0
+                  },
+                  "slot": 1,
+                  "supported_unit_slots": [],
+                  "tile_offset_bytes": 13288,
+                  "x": 28,
+                  "y": 12
+                }
+              ],
+              "map_dimensions": [
+                48,
+                48
+              ],
+              "native_unit_slots": [
+                2,
+                3
+              ],
+              "players": [
+                {
+                  "bases": [
+                    1
+                  ],
+                  "slot": 1,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 2,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 3,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 4,
+                  "units": []
+                },
+                {
+                  "bases": [
+                    0
+                  ],
+                  "slot": 5,
+                  "units": [
+                    0,
+                    1,
+                    4
+                  ]
+                },
+                {
+                  "bases": [],
+                  "slot": 6,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 7,
+                  "units": []
+                }
+              ],
+              "units": [
+                {
+                  "damage": 0,
+                  "design": 2,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": "Scout Patrol",
+                  "order": 2,
+                  "owner": 5,
+                  "slot": 0,
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "damage": 0,
+                  "design": 320,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": null,
+                  "order": 0,
+                  "owner": 5,
+                  "slot": 1,
+                  "tile_offset_bytes": 25872,
+                  "x": 24,
+                  "y": 24
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 3,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 2,
+                  "tile_offset_bytes": 24948,
+                  "x": 31,
+                  "y": 23
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 3,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 3,
+                  "tile_offset_bytes": 23760,
+                  "x": 24,
+                  "y": 22
+                },
+                {
+                  "damage": 0,
+                  "design": 0,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": "Colony Pod",
+                  "order": 0,
+                  "owner": 5,
+                  "slot": 4,
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                }
+              ]
+            }
+          },
+          {
+            "id": "after-newest-load-quit",
+            "locations": {
+              "choices": [
+                {
+                  "bounds": [
+                    183,
+                    420,
+                    838,
+                    440
+                  ],
+                  "label": {
+                    "bounds": [
+                      187,
+                      424,
+                      289,
+                      439
+                    ],
+                    "label": "OOPS, NO, WAIT!"
+                  },
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    183,
+                    442,
+                    838,
+                    462
+                  ],
+                  "label": {
+                    "bounds": [
+                      186,
+                      446,
+                      372,
+                      460
+                    ],
+                    "label": "YES, THAT\u2019S AN ORDER MISTER!"
+                  },
+                  "selected": false
+                }
+              ],
+              "frame": [
+                177,
+                259,
+                846,
+                334
+              ],
+              "illustration": [
+                178,
+                287,
+                378,
+                407
+              ],
+              "ok": {
+                "bounds": [
+                  183,
+                  472,
+                  838,
+                  492
+                ],
+                "glyph": {
+                  "bounds": [
+                    501,
+                    476,
+                    520,
+                    488
+                  ],
+                  "label": "OK"
+                }
+              },
+              "prompt": {
+                "bounds": [
+                  390,
+                  293,
+                  571,
+                  308
+                ],
+                "label": "DO YOU REALLY WANT TO QUIT?"
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "bounds": [
+                  406,
+                  266,
+                  612,
+                  276
+                ],
+                "label": "SID MEIER\u2019S ALPHA CENTAURI"
+              }
+            },
+            "saved_paths": [
+              "auto/Alpha Centauri Autosave 1.SAV",
+              "auto/Alpha Centauri Autosave 2.SAV"
+            ],
+            "slot_years": [
+              2114,
+              2113
+            ],
+            "view": "quit",
+            "world": {
+              "bases": [
+                {
+                  "name": "Sparta Command",
+                  "owner": 5,
+                  "population": 1,
+                  "production": {
+                    "design_name": "Colony Pod",
+                    "minerals": 1,
+                    "project": 0,
+                    "waiting_count": 0
+                  },
+                  "slot": 0,
+                  "supported_unit_slots": [
+                    0,
+                    1,
+                    4
+                  ],
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "name": "Gaia's High Garden",
+                  "owner": 1,
+                  "population": 1,
+                  "production": {
+                    "design_name": "Colony Pod",
+                    "minerals": 3,
+                    "project": 0,
+                    "waiting_count": 0
+                  },
+                  "slot": 1,
+                  "supported_unit_slots": [],
+                  "tile_offset_bytes": 13288,
+                  "x": 28,
+                  "y": 12
+                }
+              ],
+              "map_dimensions": [
+                48,
+                48
+              ],
+              "native_unit_slots": [
+                2,
+                3
+              ],
+              "players": [
+                {
+                  "bases": [
+                    1
+                  ],
+                  "slot": 1,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 2,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 3,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 4,
+                  "units": []
+                },
+                {
+                  "bases": [
+                    0
+                  ],
+                  "slot": 5,
+                  "units": [
+                    0,
+                    1,
+                    4
+                  ]
+                },
+                {
+                  "bases": [],
+                  "slot": 6,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 7,
+                  "units": []
+                }
+              ],
+              "units": [
+                {
+                  "damage": 0,
+                  "design": 2,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": "Scout Patrol",
+                  "order": 2,
+                  "owner": 5,
+                  "slot": 0,
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "damage": 0,
+                  "design": 320,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": null,
+                  "order": 0,
+                  "owner": 5,
+                  "slot": 1,
+                  "tile_offset_bytes": 25872,
+                  "x": 24,
+                  "y": 24
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 3,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 2,
+                  "tile_offset_bytes": 24948,
+                  "x": 31,
+                  "y": 23
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 3,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 3,
+                  "tile_offset_bytes": 23760,
+                  "x": 24,
+                  "y": 22
+                },
+                {
+                  "damage": 0,
+                  "design": 0,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": "Colony Pod",
+                  "order": 0,
+                  "owner": 5,
+                  "slot": 4,
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                }
+              ]
+            }
+          },
+          {
+            "id": "after-newest-load-quit-yes",
+            "locations": {
+              "choices": [
+                {
+                  "bounds": [
+                    183,
+                    420,
+                    838,
+                    440
+                  ],
+                  "label": {
+                    "bounds": [
+                      187,
+                      424,
+                      289,
+                      439
+                    ],
+                    "label": "OOPS, NO, WAIT!"
+                  },
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    183,
+                    442,
+                    838,
+                    462
+                  ],
+                  "label": {
+                    "bounds": [
+                      186,
+                      446,
+                      372,
+                      460
+                    ],
+                    "label": "YES, THAT\u2019S AN ORDER MISTER!"
+                  },
+                  "selected": true
+                }
+              ],
+              "frame": [
+                177,
+                259,
+                846,
+                334
+              ],
+              "illustration": [
+                178,
+                287,
+                378,
+                407
+              ],
+              "ok": {
+                "bounds": [
+                  183,
+                  472,
+                  838,
+                  492
+                ],
+                "glyph": {
+                  "bounds": [
+                    501,
+                    476,
+                    520,
+                    488
+                  ],
+                  "label": "OK"
+                }
+              },
+              "prompt": {
+                "bounds": [
+                  390,
+                  293,
+                  571,
+                  308
+                ],
+                "label": "DO YOU REALLY WANT TO QUIT?"
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "bounds": [
+                  406,
+                  266,
+                  612,
+                  276
+                ],
+                "label": "SID MEIER\u2019S ALPHA CENTAURI"
+              }
+            },
+            "saved_paths": [
+              "auto/Alpha Centauri Autosave 1.SAV",
+              "auto/Alpha Centauri Autosave 2.SAV"
+            ],
+            "slot_years": [
+              2114,
+              2113
+            ],
+            "view": "quit",
+            "world": {
+              "bases": [
+                {
+                  "name": "Sparta Command",
+                  "owner": 5,
+                  "population": 1,
+                  "production": {
+                    "design_name": "Colony Pod",
+                    "minerals": 1,
+                    "project": 0,
+                    "waiting_count": 0
+                  },
+                  "slot": 0,
+                  "supported_unit_slots": [
+                    0,
+                    1,
+                    4
+                  ],
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "name": "Gaia's High Garden",
+                  "owner": 1,
+                  "population": 1,
+                  "production": {
+                    "design_name": "Colony Pod",
+                    "minerals": 3,
+                    "project": 0,
+                    "waiting_count": 0
+                  },
+                  "slot": 1,
+                  "supported_unit_slots": [],
+                  "tile_offset_bytes": 13288,
+                  "x": 28,
+                  "y": 12
+                }
+              ],
+              "map_dimensions": [
+                48,
+                48
+              ],
+              "native_unit_slots": [
+                2,
+                3
+              ],
+              "players": [
+                {
+                  "bases": [
+                    1
+                  ],
+                  "slot": 1,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 2,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 3,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 4,
+                  "units": []
+                },
+                {
+                  "bases": [
+                    0
+                  ],
+                  "slot": 5,
+                  "units": [
+                    0,
+                    1,
+                    4
+                  ]
+                },
+                {
+                  "bases": [],
+                  "slot": 6,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 7,
+                  "units": []
+                }
+              ],
+              "units": [
+                {
+                  "damage": 0,
+                  "design": 2,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": "Scout Patrol",
+                  "order": 2,
+                  "owner": 5,
+                  "slot": 0,
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "damage": 0,
+                  "design": 320,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": null,
+                  "order": 0,
+                  "owner": 5,
+                  "slot": 1,
+                  "tile_offset_bytes": 25872,
+                  "x": 24,
+                  "y": 24
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 3,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 2,
+                  "tile_offset_bytes": 24948,
+                  "x": 31,
+                  "y": 23
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 3,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 3,
+                  "tile_offset_bytes": 23760,
+                  "x": 24,
+                  "y": 22
+                },
+                {
+                  "damage": 0,
+                  "design": 0,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": "Colony Pod",
+                  "order": 0,
+                  "owner": 5,
+                  "slot": 4,
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                }
+              ]
+            }
+          },
+          {
+            "id": "fresh-title-older-load",
+            "locations": {
+              "buttons": [
+                {
+                  "glyph_bounds": [
+                    777,
+                    282,
+                    894,
+                    294
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "START GAME",
+                  "plate_bounds": [
+                    684,
+                    269,
+                    971,
+                    303
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": true
+                },
+                {
+                  "glyph_bounds": [
+                    775,
+                    357,
+                    897,
+                    372
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "QUICK START",
+                  "plate_bounds": [
+                    684,
+                    344,
+                    971,
+                    378
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    789,
+                    432,
+                    882,
+                    444
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "SCENARIO",
+                  "plate_bounds": [
+                    684,
+                    419,
+                    971,
+                    453
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    781,
+                    507,
+                    889,
+                    519
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "LOAD GAME",
+                  "plate_bounds": [
+                    684,
+                    494,
+                    971,
+                    528
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    772,
+                    582,
+                    899,
+                    594
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "MULTIPLAYER",
+                  "plate_bounds": [
+                    684,
+                    569,
+                    971,
+                    603
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    770,
+                    657,
+                    900,
+                    669
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "VIEW CREDITS",
+                  "plate_bounds": [
+                    684,
+                    644,
+                    971,
+                    678
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                },
+                {
+                  "glyph_bounds": [
+                    787,
+                    732,
+                    884,
+                    744
+                  ],
+                  "glyph_measurement": "palette-glyph-pixels",
+                  "label": "EXIT GAME",
+                  "plate_bounds": [
+                    684,
+                    719,
+                    971,
+                    753
+                  ],
+                  "plate_measurement": "palette-fill-pixels",
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "saved_paths": [
+              "auto/Alpha Centauri Autosave 1.SAV",
+              "auto/Alpha Centauri Autosave 2.SAV"
+            ],
+            "slot_years": [
+              2114,
+              2113
+            ],
+            "view": "title"
+          },
+          {
+            "id": "older-load-parent-folder",
+            "locations": {
+              "cancel": {
+                "bounds": [
+                  522,
+                  511,
+                  669,
+                  531
+                ],
+                "glyph": {
+                  "bounds": [
+                    567,
+                    517,
+                    622,
+                    527
+                  ],
+                  "label": "CANCEL"
+                }
+              },
+              "filename_field": {
+                "bounds": [
+                  371,
+                  485,
+                  671,
+                  505
+                ],
+                "selected": false,
+                "selection": null,
+                "text": ""
+              },
+              "frame": [
+                361,
+                160,
+                681,
+                541
+              ],
+              "list_frame": [
+                366,
+                188,
+                676,
+                486
+              ],
+              "ok": {
+                "bounds": [
+                  373,
+                  511,
+                  519,
+                  531
+                ],
+                "glyph": {
+                  "bounds": [
+                    436,
+                    517,
+                    455,
+                    527
+                  ],
+                  "label": "OK"
+                }
+              },
+              "rows": [
+                {
+                  "bounds": [
+                    368,
+                    195,
+                    673,
+                    211
+                  ],
+                  "glyph_bounds": [
+                    394,
+                    207,
+                    398,
+                    208
+                  ],
+                  "icon": [
+                    374,
+                    198,
+                    387,
+                    209
+                  ],
+                  "label": "..",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    374,
+                    220,
+                    416,
+                    231
+                  ],
+                  "glyph_bounds": [
+                    394,
+                    221,
+                    416,
+                    230
+                  ],
+                  "icon": [
+                    374,
+                    220,
+                    387,
+                    231
+                  ],
+                  "label": "AUTO",
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "bounds": [
+                  504,
+                  172,
+                  537,
+                  183
+                ],
+                "label": "LOAD"
+              },
+              "view": "load"
+            },
+            "saved_paths": [
+              "auto/Alpha Centauri Autosave 1.SAV",
+              "auto/Alpha Centauri Autosave 2.SAV"
+            ],
+            "slot_years": [
+              2114,
+              2113
+            ],
+            "view": "load"
+          },
+          {
+            "id": "older-load-folder-default",
+            "locations": {
+              "cancel": {
+                "bounds": [
+                  522,
+                  511,
+                  669,
+                  531
+                ],
+                "glyph": {
+                  "bounds": [
+                    567,
+                    517,
+                    622,
+                    527
+                  ],
+                  "label": "CANCEL"
+                }
+              },
+              "filename_field": {
+                "bounds": [
+                  371,
+                  485,
+                  671,
+                  505
+                ],
+                "glyph_bounds": [
+                  375,
+                  491,
+                  544,
+                  500
+                ],
+                "selected": true,
+                "selection": [
+                  375,
+                  488,
+                  548,
+                  501
+                ],
+                "text": "Alpha Centauri Autosave 1.SAV"
+              },
+              "frame": [
+                361,
+                160,
+                681,
+                541
+              ],
+              "list_frame": [
+                366,
+                188,
+                676,
+                486
+              ],
+              "ok": {
+                "bounds": [
+                  373,
+                  511,
+                  519,
+                  531
+                ],
+                "glyph": {
+                  "bounds": [
+                    436,
+                    517,
+                    455,
+                    527
+                  ],
+                  "label": "OK"
+                }
+              },
+              "rows": [
+                {
+                  "bounds": [
+                    374,
+                    198,
+                    398,
+                    209
+                  ],
+                  "glyph_bounds": [
+                    394,
+                    207,
+                    398,
+                    208
+                  ],
+                  "icon": [
+                    374,
+                    198,
+                    387,
+                    209
+                  ],
+                  "label": "..",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    368,
+                    217,
+                    673,
+                    233
+                  ],
+                  "glyph_bounds": [
+                    393,
+                    221,
+                    562,
+                    231
+                  ],
+                  "icon": [
+                    375,
+                    221,
+                    386,
+                    227
+                  ],
+                  "label": "Alpha Centauri Autosave 1.SAV",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    375,
+                    243,
+                    562,
+                    253
+                  ],
+                  "glyph_bounds": [
+                    393,
+                    243,
+                    562,
+                    253
+                  ],
+                  "icon": [
+                    375,
+                    243,
+                    386,
+                    249
+                  ],
+                  "label": "Alpha Centauri Autosave 2.SAV",
+                  "selected": false
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "bounds": [
+                  504,
+                  172,
+                  537,
+                  183
+                ],
+                "label": "LOAD"
+              }
+            },
+            "saved_paths": [
+              "auto/Alpha Centauri Autosave 1.SAV",
+              "auto/Alpha Centauri Autosave 2.SAV"
+            ],
+            "slot_years": [
+              2114,
+              2113
+            ],
+            "view": "load-slots"
+          },
+          {
+            "id": "older-slot-selected",
+            "locations": {
+              "cancel": {
+                "bounds": [
+                  522,
+                  511,
+                  669,
+                  531
+                ],
+                "glyph": {
+                  "bounds": [
+                    567,
+                    517,
+                    622,
+                    527
+                  ],
+                  "label": "CANCEL"
+                }
+              },
+              "filename_field": {
+                "bounds": [
+                  371,
+                  485,
+                  671,
+                  505
+                ],
+                "glyph_bounds": [
+                  375,
+                  491,
+                  544,
+                  500
+                ],
+                "selected": true,
+                "selection": [
+                  375,
+                  488,
+                  548,
+                  501
+                ],
+                "text": "Alpha Centauri Autosave 2.SAV"
+              },
+              "frame": [
+                361,
+                160,
+                681,
+                541
+              ],
+              "list_frame": [
+                366,
+                188,
+                676,
+                486
+              ],
+              "ok": {
+                "bounds": [
+                  373,
+                  511,
+                  519,
+                  531
+                ],
+                "glyph": {
+                  "bounds": [
+                    436,
+                    517,
+                    455,
+                    527
+                  ],
+                  "label": "OK"
+                }
+              },
+              "rows": [
+                {
+                  "bounds": [
+                    374,
+                    198,
+                    398,
+                    209
+                  ],
+                  "glyph_bounds": [
+                    394,
+                    207,
+                    398,
+                    208
+                  ],
+                  "icon": [
+                    374,
+                    198,
+                    387,
+                    209
+                  ],
+                  "label": "..",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    375,
+                    221,
+                    562,
+                    231
+                  ],
+                  "glyph_bounds": [
+                    393,
+                    221,
+                    562,
+                    231
+                  ],
+                  "icon": [
+                    375,
+                    221,
+                    386,
+                    227
+                  ],
+                  "label": "Alpha Centauri Autosave 1.SAV",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    368,
+                    239,
+                    673,
+                    255
+                  ],
+                  "glyph_bounds": [
+                    393,
+                    243,
+                    562,
+                    253
+                  ],
+                  "icon": [
+                    375,
+                    243,
+                    386,
+                    249
+                  ],
+                  "label": "Alpha Centauri Autosave 2.SAV",
+                  "selected": true
+                }
+              ],
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "title": {
+                "bounds": [
+                  504,
+                  172,
+                  537,
+                  183
+                ],
+                "label": "LOAD"
+              }
+            },
+            "saved_paths": [
+              "auto/Alpha Centauri Autosave 1.SAV",
+              "auto/Alpha Centauri Autosave 2.SAV"
+            ],
+            "slot_years": [
+              2114,
+              2113
+            ],
+            "view": "load-slots"
+          },
+          {
+            "id": "older-slot-loaded",
+            "locations": {
+              "base": {
+                "project": {
+                  "bounds": [
+                    143,
+                    465,
+                    239,
+                    476
+                  ],
+                  "label": "(GOV: COLONY POD)"
+                },
+                "sprite": [
+                  173,
+                  417,
+                  212,
+                  432
+                ],
+                "title": {
+                  "bounds": [
+                    145,
+                    451,
+                    241,
+                    462
+                  ],
+                  "label": "SPARTA COMMAND"
+                }
+              },
+              "campaign": {
+                "energy": {
+                  "bounds": [
+                    789,
+                    743,
+                    852,
+                    754
+                  ],
+                  "digits": {
+                    "bounds": [
+                      833,
+                      743,
+                      852,
+                      752
+                    ],
+                    "label": "121"
+                  },
+                  "label": "ENERGY: 121"
+                },
+                "year": {
+                  "bounds": [
+                    789,
+                    729,
+                    889,
+                    738
+                  ],
+                  "label": "MISSION YEAR 2113"
+                }
+              },
+              "size": [
+                1024,
+                768
+              ],
+              "space": "viewport-pixels-top-left",
+              "tile": {
+                "bounds": [
+                  189,
+                  681,
+                  232,
+                  692
+                ],
+                "label": "(24,24)"
+              },
+              "turn_complete": [
+                783,
+                572,
+                1016,
+                595
+              ],
+              "unit": {
+                "home": {
+                  "bounds": [
+                    15,
+                    679,
+                    111,
+                    695
+                  ],
+                  "label": "SPARTA COMMAND"
+                },
+                "moves": {
+                  "bounds": [
+                    15,
+                    694,
+                    61,
+                    707
+                  ],
+                  "label": "MOVES: 2"
+                },
+                "orders": {
+                  "bounds": [
+                    15,
+                    712,
+                    70,
+                    721
+                  ],
+                  "label": "NO ORDERS"
+                }
+              },
+              "view": "gameplay"
+            },
+            "saved_paths": [
+              "auto/Alpha Centauri Autosave 1.SAV",
+              "auto/Alpha Centauri Autosave 2.SAV"
+            ],
+            "slot_years": [
+              2114,
+              2113
+            ],
+            "view": "map",
+            "world": {
+              "bases": [
+                {
+                  "name": "Sparta Command",
+                  "owner": 5,
+                  "population": 2,
+                  "production": {
+                    "design_name": "Colony Pod",
+                    "minerals": 25,
+                    "project": 0,
+                    "waiting_count": 0
+                  },
+                  "slot": 0,
+                  "supported_unit_slots": [
+                    0,
+                    1
+                  ],
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "name": "Gaia's High Garden",
+                  "owner": 1,
+                  "population": 1,
+                  "production": {
+                    "design_name": "Formers",
+                    "minerals": 0,
+                    "project": 1,
+                    "waiting_count": 0
+                  },
+                  "slot": 1,
+                  "supported_unit_slots": [],
+                  "tile_offset_bytes": 13288,
+                  "x": 28,
+                  "y": 12
+                }
+              ],
+              "map_dimensions": [
+                48,
+                48
+              ],
+              "native_unit_slots": [
+                2,
+                3
+              ],
+              "players": [
+                {
+                  "bases": [
+                    1
+                  ],
+                  "slot": 1,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 2,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 3,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 4,
+                  "units": []
+                },
+                {
+                  "bases": [
+                    0
+                  ],
+                  "slot": 5,
+                  "units": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "bases": [],
+                  "slot": 6,
+                  "units": []
+                },
+                {
+                  "bases": [],
+                  "slot": 7,
+                  "units": []
+                }
+              ],
+              "units": [
+                {
+                  "damage": 0,
+                  "design": 2,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": "Scout Patrol",
+                  "order": 2,
+                  "owner": 5,
+                  "slot": 0,
+                  "tile_offset_bytes": 27940,
+                  "x": 22,
+                  "y": 26
+                },
+                {
+                  "damage": 0,
+                  "design": 320,
+                  "home_slot": 0,
+                  "moves_spent": 0,
+                  "name": null,
+                  "order": 0,
+                  "owner": 5,
+                  "slot": 1,
+                  "tile_offset_bytes": 25872,
+                  "x": 24,
+                  "y": 24
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 3,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 2,
+                  "tile_offset_bytes": 22836,
+                  "x": 31,
+                  "y": 21
+                },
+                {
+                  "damage": 0,
+                  "design": 8,
+                  "home_slot": -1,
+                  "moves_spent": 3,
+                  "name": "Mind Worms",
+                  "order": 0,
+                  "owner": 0,
+                  "slot": 3,
+                  "tile_offset_bytes": 21648,
+                  "x": 24,
+                  "y": 20
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "f60fcc99bd8c277edd915857491a3ba40f478611ea2cf0d30686cd0f22642da3",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.classic_autosave_slots.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "0a61eb3642df750c0d5e516c3e3efeb4ad5ae7e1ce3163617759449327952a01",
+    "kind": "original-executable",
+    "name": "smac-classic-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "f5143cced70b0ea04107d77fad3c8ee87c9f9ce708ae847e027a77545f4639ac",
+  "version": 1
+}

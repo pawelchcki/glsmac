@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "name": "Original Classic same-file Save overwrite decline and acceptance with fresh Loads",
+  "cases": [
+    {
+      "id": "classic-conquer-rover-save-overwrite",
+      "algorithm": "ui.classic_save_overwrite.v1",
+      "input": {
+        "launch_prefix": "classic-conquer-high-garden-land-capture",
+        "launch_checkpoints": 7,
+        "first_save_checkpoints": 5,
+        "save": "TRACE.SAV",
+        "steps": [
+          {"id":"rover-moved-to-save-tile","view":"map","actions":["KP_Left"],"pose":"saved"},
+          {"id":"save-selector-root","view":"save","actions":["ctrl+s"],"folder":"root"},
+          {"id":"save-selector-saves","view":"save","actions":[{"double":[409,458]}],"folder":"saves"},
+          {"id":"private-filename-entered","view":"save","actions":[{"type":"TRACE.SAV"}],"folder":"saves","named":true},
+          {"id":"game-saved","view":"map","actions":[[437,513]],"pose":"saved","disk":"initial","write":true},
+          {"id":"rover-moved-again","view":"map","actions":["KP_Left"],"pose":"spent","disk":"initial"},
+          {"id":"initial-save-selected","view":"existing-save","actions":["ctrl+s"],"disk":"initial"},
+          {"id":"overwrite-warning","view":"overwrite","actions":[[437,513]],"disk":"initial"},
+          {"id":"warning-after-tab","view":"overwrite","actions":["Tab"],"disk":"initial"},
+          {"id":"overwrite-cancelled","view":"existing-save","actions":[[617,331]],"disk":"initial"},
+          {"id":"overwrite-declined","view":"map","actions":[[595,513]],"pose":"spent","disk":"initial"},
+          {"id":"quit-after-decline","view":"quit","actions":["Escape"],"choice":0,"disk":"initial"},
+          {"id":"quit-decline-yes","view":"quit","actions":[[329,453]],"choice":1,"disk":"initial"},
+          {"id":"fresh-title-after-decline","view":"title","actions":[[510,483]],"restart":true,"disk":"initial"},
+          {"id":"declined-load-selector","view":"load","actions":[[826,513]],"disk":"initial"},
+          {"id":"declined-save-loaded","view":"map","actions":[[446,522]],"pose":"loaded","disk":"initial"},
+          {"id":"replacement-rover-move","view":"map","actions":["KP_Left"],"pose":"spent","disk":"initial"},
+          {"id":"replacement-save-selected","view":"existing-save","actions":["ctrl+s"],"disk":"initial"},
+          {"id":"overwrite-warning-reopened","view":"overwrite","actions":[[437,513]],"disk":"initial"},
+          {"id":"overwrite-replaced","view":"map","actions":[[391,331]],"pose":"spent","disk":"replacement","write":true},
+          {"id":"quit-after-replacement","view":"quit","actions":["Escape"],"choice":0,"disk":"replacement"},
+          {"id":"quit-replacement-yes","view":"quit","actions":[[329,453]],"choice":1,"disk":"replacement"},
+          {"id":"fresh-title-after-replacement","view":"title","actions":[[510,483]],"restart":true,"disk":"replacement"},
+          {"id":"replacement-load-selector","view":"load","actions":[[826,513]],"disk":"replacement"},
+          {"id":"replaced-save-loaded","view":"map","actions":[[446,522]],"pose":"loaded-spent","disk":"replacement"}
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "original-deirdre-governor-charter-yea",
+      "algorithm": "ui.planetary_governor_charter_choice.v1",
+      "input": {
+        "opening_reference": "original-deirdre-governor-nine-versus-ten-years",
+        "opening_checkpoint": "2111-charter-ballot",
+        "choice": "yea",
+        "actions": ["cast", "acknowledge-result", "reopen-agenda"]
+      }
+    },
+    {
+      "id": "original-deirdre-governor-charter-veto",
+      "algorithm": "ui.planetary_governor_charter_choice.v1",
+      "input": {
+        "opening_reference": "original-deirdre-governor-nine-versus-ten-years",
+        "opening_checkpoint": "2111-charter-ballot",
+        "choice": "veto",
+        "actions": ["cast", "acknowledge-result", "reopen-agenda"]
+      }
+    }
+  ]
+}
