@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "Original Classic Headquarters and reports at 800×600",
+  "cases": [
+    {
+      "id": "classic-conquer-headquarters-and-reports-at-800-by-600",
+      "algorithm": "ui.classic_reports_viewport.v1",
+      "input": {
+        "viewport": [800, 600],
+        "source_case": "classic-conquer-rover-fresh-save-resume",
+        "source_checkpoints": 5,
+        "steps": [
+          {"id":"map-loaded","view":"map","action":"Enter"},
+          {"id":"menu","view":"menu","action":[60,372]},
+          {"id":"hq-menu","view":"hq","action":[25,208]},
+          {"id":"energy-banks","view":"budget","action":[280,318]},
+          {"id":"laboratory","view":"lab","tab":"technology","action":[276,563]},
+          {"id":"lab-bases","view":"lab","tab":"bases","action":[174,418]},
+          {"id":"lab-technology-returned","view":"lab","tab":"technology","action":[69,418]},
+          {"id":"energy-returned","view":"budget","action":[314,563]},
+          {"id":"closed-map","view":"map","action":[524,352]}
+        ]
+      }
+    }
+  ]
+}

@@ -80,7 +80,10 @@ ACTOR_GROUPS = {'bases': 'base', 'units': 'unit'}
 TILE_TABLES = {'tiles', 'changed_tiles_before', 'changed_tiles_after'}
 TILE_POINT_LISTS = {('events', 'tiles'), ('initial_tile_census', 'mineral_sites_xy'), ('terrain', 'fungus_tiles'),
                    ('terrain', 'land_to_water'), ('terrain', 'water_to_land')}
-ELEMENT_FLAGS = ('local_visible', 'subtree_visible', 'visible', 'selected', 'highlighted', 'checked', 'focused')
+ELEMENT_FLAGS = (
+    'local_visible', 'subtree_visible', 'visible', 'selected', 'highlighted', 'checked',
+    'focused', 'locked', 'enabled', 'disabled', 'clipped',
+)
 # The record adapters establish these spaces outside the geometry node.
 RECTANGLE_SOURCE_SPACES = {
     ('map_reserves_before', 'bounds'): VIEWPORT_SPACE,

@@ -1,0 +1,293 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "original-hunter-seeker-capital-rival-probe-route",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "original-scenario-editor-hunter-seeker-at-held-scout-capital",
+          "profile": "ai-hive-probe-hunter-seeker-v1",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "width": 40,
+          "height": 80,
+          "reference_rng_seed": 1,
+          "hive_source_bonus": {
+            "faction": "HIVE",
+            "prototype_id": 6
+          },
+          "directed_vendetta_words": [
+            24,
+            24
+          ],
+          "local_hive_sight_tiles": [
+            "probe_adjacent",
+            "gaia"
+          ],
+          "tiles": {
+            "hive_home": [
+              1,
+              3
+            ],
+            "probe_adjacent": [
+              19,
+              69
+            ],
+            "gaia": [
+              19,
+              67
+            ],
+            "gaian_scout": [
+              21,
+              67
+            ]
+          },
+          "held_gaian_scout_slot": 0,
+          "project": {
+            "project_index": 15,
+            "base_slot": 0,
+            "owner": "player:1",
+            "tile": [
+              19,
+              67
+            ]
+          }
+        },
+        "actions": [
+          {
+            "id": "stock-opening",
+            "kind": "observe-stock-opening",
+            "args": {
+              "controls": []
+            }
+          },
+          {
+            "id": "editor-warning",
+            "kind": "activate-original-scenario-editor",
+            "args": {
+              "controls": [
+                "ctrl+k"
+              ]
+            }
+          },
+          {
+            "id": "editor-consent",
+            "kind": "focus-editor-consent",
+            "args": {
+              "controls": [
+                "Down"
+              ]
+            }
+          },
+          {
+            "id": "editor-enabled",
+            "kind": "confirm-scenario-editor",
+            "args": {
+              "controls": [
+                "Return"
+              ]
+            }
+          },
+          {
+            "id": "editor-city",
+            "kind": "open-capital-in-editor",
+            "args": {
+              "controls": [
+                "Return"
+              ]
+            }
+          },
+          {
+            "id": "edit-project-menu",
+            "kind": "open-original-edit-base-menu",
+            "args": {
+              "controls": [
+                [
+                  780,
+                  307
+                ]
+              ]
+            }
+          },
+          {
+            "id": "project-picker",
+            "kind": "open-edit-secret-projects",
+            "args": {
+              "controls": [
+                [
+                  608,
+                  538
+                ]
+              ]
+            }
+          },
+          {
+            "id": "hunter-seeker-focused",
+            "kind": "focus-hunter-seeker-algorithm",
+            "args": {
+              "controls": [
+                "Down",
+                "Down",
+                "Down",
+                "Down",
+                "Down",
+                "Down",
+                "Down",
+                "Down",
+                "Down",
+                "Down",
+                "Down",
+                "Down",
+                "Down",
+                "Down",
+                "Down"
+              ]
+            }
+          },
+          {
+            "id": "location-picker",
+            "kind": "open-project-location-status",
+            "args": {
+              "controls": [
+                "Return"
+              ]
+            }
+          },
+          {
+            "id": "gaia-focused",
+            "kind": "focus-gaias-landing-location",
+            "args": {
+              "controls": [
+                "Down",
+                "Down"
+              ]
+            }
+          },
+          {
+            "id": "project-installed",
+            "kind": "confirm-actual-project-location",
+            "args": {
+              "controls": [
+                "Return"
+              ]
+            }
+          },
+          {
+            "id": "protected-held",
+            "kind": "exit-editor-and-hold-gaian-scout",
+            "args": {
+              "controls": [
+                "Escape",
+                "ctrl+k"
+              ]
+            }
+          },
+          {
+            "id": "probe-prepared",
+            "kind": "declare-matched-hive-probe-placement",
+            "args": {
+              "controls": []
+            }
+          },
+          {
+            "id": "incoming-call",
+            "kind": "end-turn-and-observe-hive",
+            "args": {
+              "controls": [
+                [
+                  890,
+                  584
+                ]
+              ]
+            }
+          },
+          {
+            "id": "close-channel-focused",
+            "kind": "focus-close-original-channel",
+            "args": {
+              "controls": [
+                "Down"
+              ]
+            }
+          },
+          {
+            "id": "settled",
+            "kind": "confirm-closure-and-settle-round",
+            "args": {
+              "controls": [
+                "Return"
+              ]
+            }
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "stock-opening",
+            "after_action": "stock-opening"
+          },
+          {
+            "id": "editor-warning",
+            "after_action": "editor-warning"
+          },
+          {
+            "id": "editor-consent",
+            "after_action": "editor-consent"
+          },
+          {
+            "id": "editor-enabled",
+            "after_action": "editor-enabled"
+          },
+          {
+            "id": "editor-city",
+            "after_action": "editor-city"
+          },
+          {
+            "id": "edit-project-menu",
+            "after_action": "edit-project-menu"
+          },
+          {
+            "id": "project-picker",
+            "after_action": "project-picker"
+          },
+          {
+            "id": "hunter-seeker-focused",
+            "after_action": "hunter-seeker-focused"
+          },
+          {
+            "id": "location-picker",
+            "after_action": "location-picker"
+          },
+          {
+            "id": "gaia-focused",
+            "after_action": "gaia-focused"
+          },
+          {
+            "id": "project-installed",
+            "after_action": "project-installed"
+          },
+          {
+            "id": "protected-held",
+            "after_action": "protected-held"
+          },
+          {
+            "id": "probe-prepared",
+            "after_action": "probe-prepared"
+          },
+          {
+            "id": "incoming-call",
+            "after_action": "incoming-call"
+          },
+          {
+            "id": "close-channel-focused",
+            "after_action": "close-channel-focused"
+          },
+          {
+            "id": "settled",
+            "after_action": "settled"
+          }
+        ]
+      }
+    }
+  ]
+}
