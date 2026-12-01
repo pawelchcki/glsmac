@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire compact city partial Hurry payment",
+  "cases": [
+    {
+      "id": "crossfire-city-hurry-800",
+      "algorithm": "ui.crossfire_city_hurry.v1",
+      "input": {
+        "viewport": [800, 600],
+        "video_mode": 800,
+        "seed": 1,
+        "payment": 10,
+        "steps": [
+          {"id": "map", "view": "map"},
+          {"id": "tutorial", "view": "tutorial", "key": "Return"},
+          {"id": "city", "view": "city", "control": "tutorial-close"},
+          {"id": "quote", "view": "quote", "control": "hurry", "selection": 0},
+          {"id": "dismiss-quote", "view": "city", "control": "quote-ok"},
+          {"id": "quote-again", "view": "quote", "control": "hurry", "selection": 0},
+          {"id": "partial", "view": "quote", "key": "Down", "selection": 1},
+          {"id": "amount", "view": "payment", "control": "quote-ok", "default": true},
+          {"id": "typed", "view": "payment", "type": true},
+          {"id": "cancel-amount", "view": "city", "control": "payment-cancel"},
+          {"id": "reopen-quote", "view": "quote", "control": "hurry", "selection": 0},
+          {"id": "partial-again", "view": "quote", "key": "Down", "selection": 1},
+          {"id": "amount-again", "view": "payment", "control": "quote-ok", "default": true},
+          {"id": "typed-again", "view": "payment", "type": true},
+          {"id": "paid", "view": "city", "control": "payment-ok", "paid": true},
+          {"id": "close-city", "view": "map", "control": "city-ok", "paid": true}
+        ]
+      }
+    }
+  ]
+}

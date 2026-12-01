@@ -1,0 +1,4131 @@
+{
+  "captured_at": "2026-11-29T08:21:16.993683+00:00",
+  "observations": [
+    {
+      "case_sha256": "a72e514e406ae64f2f571fd99c206775f8dbbb5de32b1ad60fc707cd7d248bfe",
+      "id": "crossfire-city-hurry-800",
+      "output": {
+        "audio_route": "private-null-sink",
+        "desktop": {
+          "current": [
+            800,
+            600
+          ],
+          "maximum": [
+            800,
+            600
+          ]
+        },
+        "initial_world": {
+          "bases": [
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 1,
+              "population": 1,
+              "project_id": 1,
+              "raw_minerals": 9,
+              "raw_nutrients": 0,
+              "runtime_id": 0,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 2,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 1,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 3,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 2,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 4,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 3,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 5,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 4,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 6,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 5,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 7,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 6,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 14,
+              "y": 60
+            }
+          ],
+          "map": {
+            "height": 80,
+            "width": 40
+          },
+          "players": [
+            {
+              "alive": true,
+              "faction_filename": "GAIANS",
+              "id": 1,
+              "identity": {
+                "adjective": "Gaian",
+                "formal_name": "Gaia's Stepdaughters",
+                "leader_description": "beautiful",
+                "leader_name": "Deirdre",
+                "leader_title": "Lady",
+                "noun": "Gaians"
+              },
+              "is_human": true,
+              "owned_tech_ids": [
+                6
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "HIVE",
+              "id": 2,
+              "identity": {
+                "adjective": "Hive",
+                "formal_name": "Human Hive",
+                "leader_description": "ruthless",
+                "leader_name": "Yang",
+                "leader_title": "Chairman",
+                "noun": "Hive"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                43
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "UNIV",
+              "id": 3,
+              "identity": {
+                "adjective": "University",
+                "formal_name": "University of Planet",
+                "leader_description": "brilliant",
+                "leader_name": "Zakharov",
+                "leader_title": "Provost",
+                "noun": "University"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                2
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "MORGAN",
+              "id": 4,
+              "identity": {
+                "adjective": "Morganic",
+                "formal_name": "Morgan Industries",
+                "leader_description": "shrewd",
+                "leader_name": "Morgan",
+                "leader_title": "CEO",
+                "noun": "Morganites"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                1
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "SPARTANS",
+              "id": 5,
+              "identity": {
+                "adjective": "Spartan",
+                "formal_name": "Spartan Federation",
+                "leader_description": "vigilant",
+                "leader_name": "Santiago",
+                "leader_title": "Colonel",
+                "noun": "Spartans"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                5
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "BELIEVE",
+              "id": 6,
+              "identity": {
+                "adjective": "Believing",
+                "formal_name": "The Lord's Believers",
+                "leader_description": "pious",
+                "leader_name": "Miriam",
+                "leader_title": "Sister",
+                "noun": "Believers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                4
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "PEACE",
+              "id": 7,
+              "identity": {
+                "adjective": "Peacekeeper",
+                "formal_name": "Peacekeeping Forces",
+                "leader_description": "humane",
+                "leader_name": "Lal",
+                "leader_title": "Brother",
+                "noun": "Peacekeepers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                0
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            }
+          ],
+          "turn": 1,
+          "units": [
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 1,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 0,
+              "work": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 2,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 1,
+              "work": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 3,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 2,
+              "work": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 4,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 3,
+              "work": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 5,
+              "prototype_id": 320,
+              "prototype_name": "Scout Rover",
+              "runtime_id": 4,
+              "work": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 6,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 5,
+              "work": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 7,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 6,
+              "work": 0,
+              "x": 14,
+              "y": 60
+            }
+          ]
+        },
+        "paid_world": {
+          "bases": [
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 1,
+              "population": 1,
+              "project_id": 1,
+              "raw_minerals": 11,
+              "raw_nutrients": 0,
+              "runtime_id": 0,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 2,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 1,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 3,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 2,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 4,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 3,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 5,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 4,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 6,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 5,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 7,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 6,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 14,
+              "y": 60
+            }
+          ],
+          "map": {
+            "height": 80,
+            "width": 40
+          },
+          "players": [
+            {
+              "alive": true,
+              "faction_filename": "GAIANS",
+              "id": 1,
+              "identity": {
+                "adjective": "Gaian",
+                "formal_name": "Gaia's Stepdaughters",
+                "leader_description": "beautiful",
+                "leader_name": "Deirdre",
+                "leader_title": "Lady",
+                "noun": "Gaians"
+              },
+              "is_human": true,
+              "owned_tech_ids": [
+                6
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "HIVE",
+              "id": 2,
+              "identity": {
+                "adjective": "Hive",
+                "formal_name": "Human Hive",
+                "leader_description": "ruthless",
+                "leader_name": "Yang",
+                "leader_title": "Chairman",
+                "noun": "Hive"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                43
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "UNIV",
+              "id": 3,
+              "identity": {
+                "adjective": "University",
+                "formal_name": "University of Planet",
+                "leader_description": "brilliant",
+                "leader_name": "Zakharov",
+                "leader_title": "Provost",
+                "noun": "University"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                2
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "MORGAN",
+              "id": 4,
+              "identity": {
+                "adjective": "Morganic",
+                "formal_name": "Morgan Industries",
+                "leader_description": "shrewd",
+                "leader_name": "Morgan",
+                "leader_title": "CEO",
+                "noun": "Morganites"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                1
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "SPARTANS",
+              "id": 5,
+              "identity": {
+                "adjective": "Spartan",
+                "formal_name": "Spartan Federation",
+                "leader_description": "vigilant",
+                "leader_name": "Santiago",
+                "leader_title": "Colonel",
+                "noun": "Spartans"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                5
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "BELIEVE",
+              "id": 6,
+              "identity": {
+                "adjective": "Believing",
+                "formal_name": "The Lord's Believers",
+                "leader_description": "pious",
+                "leader_name": "Miriam",
+                "leader_title": "Sister",
+                "noun": "Believers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                4
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "PEACE",
+              "id": 7,
+              "identity": {
+                "adjective": "Peacekeeper",
+                "formal_name": "Peacekeeping Forces",
+                "leader_description": "humane",
+                "leader_name": "Lal",
+                "leader_title": "Brother",
+                "noun": "Peacekeepers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                0
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            }
+          ],
+          "turn": 1,
+          "units": [
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 1,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 0,
+              "work": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 2,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 1,
+              "work": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 3,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 2,
+              "work": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 4,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 3,
+              "work": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 5,
+              "prototype_id": 320,
+              "prototype_name": "Scout Rover",
+              "runtime_id": 4,
+              "work": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 6,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 5,
+              "work": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 7,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 6,
+              "work": 0,
+              "x": 14,
+              "y": 60
+            }
+          ]
+        },
+        "size": [
+          800,
+          600
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "id": "map",
+            "locations": {
+              "elements": [],
+              "size": [
+                800,
+                600
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "native": {
+              "city_visible": false,
+              "energy": {
+                "1": 11,
+                "2": 10,
+                "3": 10,
+                "4": 110,
+                "5": 10,
+                "6": 10,
+                "7": 10
+              },
+              "modal_state": 0,
+              "project_id": 1,
+              "queues": {
+                "1": {
+                  "base_id": 0,
+                  "current_project": 1,
+                  "size": 0,
+                  "waiting": []
+                },
+                "2": {
+                  "base_id": 1,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "3": {
+                  "base_id": 2,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "4": {
+                  "base_id": 3,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "5": {
+                  "base_id": 4,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "6": {
+                  "base_id": 5,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "7": {
+                  "base_id": 6,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                }
+              },
+              "raw_minerals": 9
+            },
+            "render": {
+              "menu": {
+                "bounds": [
+                  43,
+                  365,
+                  83,
+                  375
+                ],
+                "label": "MENU"
+              },
+              "turn_complete": {
+                "bounds": [
+                  615,
+                  412,
+                  733,
+                  422
+                ],
+                "label": "TURN COMPLETE"
+              }
+            },
+            "tutorial": null,
+            "view": "map"
+          },
+          {
+            "id": "tutorial",
+            "locations": {
+              "elements": [],
+              "size": [
+                800,
+                600
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "native": {
+              "city_visible": true,
+              "energy": {
+                "1": 11,
+                "2": 10,
+                "3": 10,
+                "4": 110,
+                "5": 10,
+                "6": 10,
+                "7": 10
+              },
+              "modal_state": 0,
+              "project_id": 1,
+              "queues": {
+                "1": {
+                  "base_id": 0,
+                  "current_project": 1,
+                  "size": 0,
+                  "waiting": []
+                },
+                "2": {
+                  "base_id": 1,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "3": {
+                  "base_id": 2,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "4": {
+                  "base_id": 3,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "5": {
+                  "base_id": 4,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "6": {
+                  "base_id": 5,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "7": {
+                  "base_id": 6,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                }
+              },
+              "raw_minerals": 9
+            },
+            "render": null,
+            "tutorial": {
+              "controls": {
+                "tutorial-close": {
+                  "bounds": [
+                    226,
+                    557,
+                    424,
+                    577
+                  ],
+                  "glyph_bounds": [
+                    307,
+                    561,
+                    345,
+                    573
+                  ],
+                  "label": "CLOSE",
+                  "partly_covered": false
+                },
+                "tutorial-tour": {
+                  "bounds": [
+                    24,
+                    557,
+                    222,
+                    577
+                  ],
+                  "glyph_bounds": [
+                    103,
+                    561,
+                    142,
+                    573
+                  ],
+                  "label": "TOUR",
+                  "partly_covered": false
+                }
+              },
+              "frame_bounds": [
+                10,
+                474,
+                444,
+                591
+              ],
+              "message_glyphs": [
+                24,
+                499,
+                404,
+                544
+              ]
+            },
+            "view": "tutorial"
+          },
+          {
+            "id": "city",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    317,
+                    424,
+                    481,
+                    442
+                  ],
+                  "id": "base-name",
+                  "label": "GAIA'S LANDING",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    8,
+                    403,
+                    137,
+                    591
+                  ],
+                  "id": "production-pane",
+                  "label": "Production",
+                  "measurement": "painted-frame",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    43,
+                    475,
+                    98,
+                    484
+                  ],
+                  "id": "project",
+                  "label": "FORMERS",
+                  "measurement": "glyph-pixels",
+                  "parent": "production-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    47,
+                    566,
+                    84,
+                    573
+                  ],
+                  "id": "estimate-label",
+                  "label": "TURNS:",
+                  "measurement": "glyph-pixels",
+                  "parent": "production-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    92,
+                    566,
+                    96,
+                    573
+                  ],
+                  "id": "estimate",
+                  "label": "7",
+                  "measurement": "glyph-pixels",
+                  "parent": "production-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    71,
+                    318,
+                    110,
+                    329
+                  ],
+                  "id": "energy-label",
+                  "label": "ENERGY:",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    116,
+                    318,
+                    128,
+                    327
+                  ],
+                  "id": "energy-amount",
+                  "label": "11",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    17,
+                    491,
+                    127,
+                    559
+                  ],
+                  "id": "stocked-mineral-boxes",
+                  "label": "Stocked Mineral Boxes",
+                  "measurement": "measured-color-pixels",
+                  "parent": "production-pane",
+                  "role": "graphic"
+                },
+                {
+                  "bounds": [
+                    32,
+                    526,
+                    127,
+                    559
+                  ],
+                  "id": "remaining-mineral-boxes",
+                  "label": "Remaining Mineral Boxes",
+                  "measurement": "measured-color-pixels",
+                  "parent": "production-pane",
+                  "role": "graphic"
+                },
+                {
+                  "bounds": [
+                    139,
+                    568,
+                    237,
+                    588
+                  ],
+                  "id": "hurry",
+                  "label": "HURRY",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    164,
+                    573,
+                    212,
+                    583
+                  ],
+                  "id": "hurry-label",
+                  "label": "HURRY",
+                  "measurement": "glyph-pixels",
+                  "parent": "hurry",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    410,
+                    354,
+                    588,
+                    374
+                  ],
+                  "id": "city-ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    489,
+                    359,
+                    508,
+                    369
+                  ],
+                  "id": "city-ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "city-ok",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                800,
+                600
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "native": {
+              "city_visible": true,
+              "energy": {
+                "1": 11,
+                "2": 10,
+                "3": 10,
+                "4": 110,
+                "5": 10,
+                "6": 10,
+                "7": 10
+              },
+              "modal_state": 0,
+              "project_id": 1,
+              "queues": {
+                "1": {
+                  "base_id": 0,
+                  "current_project": 1,
+                  "size": 0,
+                  "waiting": []
+                },
+                "2": {
+                  "base_id": 1,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "3": {
+                  "base_id": 2,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "4": {
+                  "base_id": 3,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "5": {
+                  "base_id": 4,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "6": {
+                  "base_id": 5,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "7": {
+                  "base_id": 6,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                }
+              },
+              "raw_minerals": 9
+            },
+            "render": {
+              "base_name": "GAIA'S LANDING",
+              "credits": 11,
+              "production": "FORMERS",
+              "turns": 7
+            },
+            "tutorial": null,
+            "view": "city"
+          },
+          {
+            "id": "quote",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    181,
+                    214,
+                    618,
+                    385
+                  ],
+                  "id": "quote",
+                  "label": "OPERATIONS DIRECTOR",
+                  "measurement": "painted-difference",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    194,
+                    227,
+                    605,
+                    251
+                  ],
+                  "id": "quote-title-panel",
+                  "label": "Title panel",
+                  "measurement": "painted-frame",
+                  "parent": "quote",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    316,
+                    234,
+                    480,
+                    244
+                  ],
+                  "id": "quote-title",
+                  "label": "OPERATIONS DIRECTOR",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-title-panel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    194,
+                    255,
+                    605,
+                    346
+                  ],
+                  "id": "quote-body",
+                  "label": "Quote text and choices",
+                  "measurement": "painted-frame",
+                  "parent": "quote",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    201,
+                    261,
+                    582,
+                    275
+                  ],
+                  "id": "quote-line-1",
+                  "label": "GAIA'S LANDING CAN COMPLETE FORMERS RAPIDLY AT AN ENERGY COST OF",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-body",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    200,
+                    278,
+                    217,
+                    289
+                  ],
+                  "id": "quote-full-cost",
+                  "label": "32.",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-body",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    222,
+                    278,
+                    444,
+                    292
+                  ],
+                  "id": "quote-reserve-line",
+                  "label": "WE HAVE 11 ENERGY CREDITS IN RESERVE.",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-body",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    200,
+                    300,
+                    597,
+                    319
+                  ],
+                  "id": "quote-choice-0",
+                  "label": "NEVER MIND.",
+                  "measurement": "painted-control",
+                  "parent": "quote-body",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    204,
+                    304,
+                    273,
+                    315
+                  ],
+                  "id": "quote-choice-0-label",
+                  "label": "NEVER MIND.",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-choice-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    200,
+                    322,
+                    597,
+                    341
+                  ],
+                  "id": "quote-choice-1",
+                  "label": "MAKE PARTIAL PAYMENT.",
+                  "measurement": "painted-control",
+                  "parent": "quote-body",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    204,
+                    326,
+                    331,
+                    339
+                  ],
+                  "id": "quote-choice-1-label",
+                  "label": "MAKE PARTIAL PAYMENT.",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-choice-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    200,
+                    350,
+                    597,
+                    370
+                  ],
+                  "id": "quote-ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "quote",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    389,
+                    354,
+                    408,
+                    366
+                  ],
+                  "id": "quote-ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-ok",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                800,
+                600
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "native": {
+              "city_visible": true,
+              "energy": {
+                "1": 11,
+                "2": 10,
+                "3": 10,
+                "4": 110,
+                "5": 10,
+                "6": 10,
+                "7": 10
+              },
+              "modal_state": 1,
+              "project_id": 1,
+              "queues": {
+                "1": {
+                  "base_id": 0,
+                  "current_project": 1,
+                  "size": 0,
+                  "waiting": []
+                },
+                "2": {
+                  "base_id": 1,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "3": {
+                  "base_id": 2,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "4": {
+                  "base_id": 3,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "5": {
+                  "base_id": 4,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "6": {
+                  "base_id": 5,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "7": {
+                  "base_id": 6,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                }
+              },
+              "raw_minerals": 9
+            },
+            "render": {
+              "available_energy": 11,
+              "full_cost_energy": 32,
+              "selected": 0
+            },
+            "tutorial": null,
+            "view": "quote"
+          },
+          {
+            "id": "dismiss-quote",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    317,
+                    424,
+                    481,
+                    442
+                  ],
+                  "id": "base-name",
+                  "label": "GAIA'S LANDING",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    8,
+                    403,
+                    137,
+                    591
+                  ],
+                  "id": "production-pane",
+                  "label": "Production",
+                  "measurement": "painted-frame",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    43,
+                    475,
+                    98,
+                    484
+                  ],
+                  "id": "project",
+                  "label": "FORMERS",
+                  "measurement": "glyph-pixels",
+                  "parent": "production-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    47,
+                    566,
+                    84,
+                    573
+                  ],
+                  "id": "estimate-label",
+                  "label": "TURNS:",
+                  "measurement": "glyph-pixels",
+                  "parent": "production-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    92,
+                    566,
+                    96,
+                    573
+                  ],
+                  "id": "estimate",
+                  "label": "7",
+                  "measurement": "glyph-pixels",
+                  "parent": "production-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    71,
+                    318,
+                    110,
+                    329
+                  ],
+                  "id": "energy-label",
+                  "label": "ENERGY:",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    116,
+                    318,
+                    128,
+                    327
+                  ],
+                  "id": "energy-amount",
+                  "label": "11",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    17,
+                    491,
+                    127,
+                    559
+                  ],
+                  "id": "stocked-mineral-boxes",
+                  "label": "Stocked Mineral Boxes",
+                  "measurement": "measured-color-pixels",
+                  "parent": "production-pane",
+                  "role": "graphic"
+                },
+                {
+                  "bounds": [
+                    32,
+                    526,
+                    127,
+                    559
+                  ],
+                  "id": "remaining-mineral-boxes",
+                  "label": "Remaining Mineral Boxes",
+                  "measurement": "measured-color-pixels",
+                  "parent": "production-pane",
+                  "role": "graphic"
+                },
+                {
+                  "bounds": [
+                    139,
+                    568,
+                    237,
+                    588
+                  ],
+                  "id": "hurry",
+                  "label": "HURRY",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    164,
+                    573,
+                    212,
+                    583
+                  ],
+                  "id": "hurry-label",
+                  "label": "HURRY",
+                  "measurement": "glyph-pixels",
+                  "parent": "hurry",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    410,
+                    354,
+                    588,
+                    374
+                  ],
+                  "id": "city-ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    489,
+                    359,
+                    508,
+                    369
+                  ],
+                  "id": "city-ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "city-ok",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                800,
+                600
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "native": {
+              "city_visible": true,
+              "energy": {
+                "1": 11,
+                "2": 10,
+                "3": 10,
+                "4": 110,
+                "5": 10,
+                "6": 10,
+                "7": 10
+              },
+              "modal_state": 0,
+              "project_id": 1,
+              "queues": {
+                "1": {
+                  "base_id": 0,
+                  "current_project": 1,
+                  "size": 0,
+                  "waiting": []
+                },
+                "2": {
+                  "base_id": 1,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "3": {
+                  "base_id": 2,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "4": {
+                  "base_id": 3,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "5": {
+                  "base_id": 4,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "6": {
+                  "base_id": 5,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "7": {
+                  "base_id": 6,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                }
+              },
+              "raw_minerals": 9
+            },
+            "render": {
+              "base_name": "GAIA'S LANDING",
+              "credits": 11,
+              "production": "FORMERS",
+              "turns": 7
+            },
+            "tutorial": null,
+            "view": "city"
+          },
+          {
+            "id": "quote-again",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    181,
+                    214,
+                    618,
+                    385
+                  ],
+                  "id": "quote",
+                  "label": "OPERATIONS DIRECTOR",
+                  "measurement": "painted-difference",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    194,
+                    227,
+                    605,
+                    251
+                  ],
+                  "id": "quote-title-panel",
+                  "label": "Title panel",
+                  "measurement": "painted-frame",
+                  "parent": "quote",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    316,
+                    234,
+                    480,
+                    244
+                  ],
+                  "id": "quote-title",
+                  "label": "OPERATIONS DIRECTOR",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-title-panel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    194,
+                    255,
+                    605,
+                    346
+                  ],
+                  "id": "quote-body",
+                  "label": "Quote text and choices",
+                  "measurement": "painted-frame",
+                  "parent": "quote",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    201,
+                    261,
+                    582,
+                    275
+                  ],
+                  "id": "quote-line-1",
+                  "label": "GAIA'S LANDING CAN COMPLETE FORMERS RAPIDLY AT AN ENERGY COST OF",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-body",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    200,
+                    278,
+                    217,
+                    289
+                  ],
+                  "id": "quote-full-cost",
+                  "label": "32.",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-body",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    222,
+                    278,
+                    444,
+                    292
+                  ],
+                  "id": "quote-reserve-line",
+                  "label": "WE HAVE 11 ENERGY CREDITS IN RESERVE.",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-body",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    200,
+                    300,
+                    597,
+                    319
+                  ],
+                  "id": "quote-choice-0",
+                  "label": "NEVER MIND.",
+                  "measurement": "painted-control",
+                  "parent": "quote-body",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    204,
+                    304,
+                    273,
+                    315
+                  ],
+                  "id": "quote-choice-0-label",
+                  "label": "NEVER MIND.",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-choice-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    200,
+                    322,
+                    597,
+                    341
+                  ],
+                  "id": "quote-choice-1",
+                  "label": "MAKE PARTIAL PAYMENT.",
+                  "measurement": "painted-control",
+                  "parent": "quote-body",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    204,
+                    326,
+                    331,
+                    339
+                  ],
+                  "id": "quote-choice-1-label",
+                  "label": "MAKE PARTIAL PAYMENT.",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-choice-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    200,
+                    350,
+                    597,
+                    370
+                  ],
+                  "id": "quote-ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "quote",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    389,
+                    354,
+                    408,
+                    366
+                  ],
+                  "id": "quote-ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-ok",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                800,
+                600
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "native": {
+              "city_visible": true,
+              "energy": {
+                "1": 11,
+                "2": 10,
+                "3": 10,
+                "4": 110,
+                "5": 10,
+                "6": 10,
+                "7": 10
+              },
+              "modal_state": 1,
+              "project_id": 1,
+              "queues": {
+                "1": {
+                  "base_id": 0,
+                  "current_project": 1,
+                  "size": 0,
+                  "waiting": []
+                },
+                "2": {
+                  "base_id": 1,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "3": {
+                  "base_id": 2,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "4": {
+                  "base_id": 3,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "5": {
+                  "base_id": 4,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "6": {
+                  "base_id": 5,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "7": {
+                  "base_id": 6,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                }
+              },
+              "raw_minerals": 9
+            },
+            "render": {
+              "available_energy": 11,
+              "full_cost_energy": 32,
+              "selected": 0
+            },
+            "tutorial": null,
+            "view": "quote"
+          },
+          {
+            "id": "partial",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    181,
+                    214,
+                    618,
+                    385
+                  ],
+                  "id": "quote",
+                  "label": "OPERATIONS DIRECTOR",
+                  "measurement": "painted-difference",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    194,
+                    227,
+                    605,
+                    251
+                  ],
+                  "id": "quote-title-panel",
+                  "label": "Title panel",
+                  "measurement": "painted-frame",
+                  "parent": "quote",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    316,
+                    234,
+                    480,
+                    244
+                  ],
+                  "id": "quote-title",
+                  "label": "OPERATIONS DIRECTOR",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-title-panel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    194,
+                    255,
+                    605,
+                    346
+                  ],
+                  "id": "quote-body",
+                  "label": "Quote text and choices",
+                  "measurement": "painted-frame",
+                  "parent": "quote",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    201,
+                    261,
+                    582,
+                    275
+                  ],
+                  "id": "quote-line-1",
+                  "label": "GAIA'S LANDING CAN COMPLETE FORMERS RAPIDLY AT AN ENERGY COST OF",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-body",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    200,
+                    278,
+                    217,
+                    289
+                  ],
+                  "id": "quote-full-cost",
+                  "label": "32.",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-body",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    222,
+                    278,
+                    444,
+                    292
+                  ],
+                  "id": "quote-reserve-line",
+                  "label": "WE HAVE 11 ENERGY CREDITS IN RESERVE.",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-body",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    200,
+                    300,
+                    597,
+                    319
+                  ],
+                  "id": "quote-choice-0",
+                  "label": "NEVER MIND.",
+                  "measurement": "painted-control",
+                  "parent": "quote-body",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    204,
+                    304,
+                    273,
+                    315
+                  ],
+                  "id": "quote-choice-0-label",
+                  "label": "NEVER MIND.",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-choice-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    200,
+                    322,
+                    597,
+                    341
+                  ],
+                  "id": "quote-choice-1",
+                  "label": "MAKE PARTIAL PAYMENT.",
+                  "measurement": "painted-control",
+                  "parent": "quote-body",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    204,
+                    326,
+                    331,
+                    339
+                  ],
+                  "id": "quote-choice-1-label",
+                  "label": "MAKE PARTIAL PAYMENT.",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-choice-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    200,
+                    350,
+                    597,
+                    370
+                  ],
+                  "id": "quote-ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "quote",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    389,
+                    354,
+                    408,
+                    366
+                  ],
+                  "id": "quote-ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-ok",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                800,
+                600
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "native": {
+              "city_visible": true,
+              "energy": {
+                "1": 11,
+                "2": 10,
+                "3": 10,
+                "4": 110,
+                "5": 10,
+                "6": 10,
+                "7": 10
+              },
+              "modal_state": 1,
+              "project_id": 1,
+              "queues": {
+                "1": {
+                  "base_id": 0,
+                  "current_project": 1,
+                  "size": 0,
+                  "waiting": []
+                },
+                "2": {
+                  "base_id": 1,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "3": {
+                  "base_id": 2,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "4": {
+                  "base_id": 3,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "5": {
+                  "base_id": 4,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "6": {
+                  "base_id": 5,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "7": {
+                  "base_id": 6,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                }
+              },
+              "raw_minerals": 9
+            },
+            "render": {
+              "available_energy": 11,
+              "full_cost_energy": 32,
+              "selected": 1
+            },
+            "tutorial": null,
+            "view": "quote"
+          },
+          {
+            "id": "amount",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    180,
+                    242,
+                    620,
+                    358
+                  ],
+                  "id": "payment",
+                  "label": "ENTER PAYMENT AMOUNT (0-11)",
+                  "measurement": "painted-difference",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    193,
+                    255,
+                    607,
+                    279
+                  ],
+                  "id": "payment-title-panel",
+                  "label": "Title panel",
+                  "measurement": "painted-frame",
+                  "parent": "payment",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    287,
+                    262,
+                    511,
+                    275
+                  ],
+                  "id": "payment-title",
+                  "label": "ENTER PAYMENT AMOUNT (0-11)",
+                  "measurement": "glyph-pixels",
+                  "parent": "payment-title-panel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    196,
+                    286,
+                    602,
+                    315
+                  ],
+                  "id": "payment-field",
+                  "label": "Payment field",
+                  "measurement": "painted-frame",
+                  "parent": "payment",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    203,
+                    293,
+                    256,
+                    307
+                  ],
+                  "id": "payment-label",
+                  "label": "PAYMENT:",
+                  "measurement": "glyph-pixels",
+                  "parent": "payment-field",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    264,
+                    290,
+                    278,
+                    307
+                  ],
+                  "id": "payment-selection",
+                  "label": "Selected payment value",
+                  "measurement": "painted-highlight",
+                  "parent": "payment-field",
+                  "role": "text-selection",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    265,
+                    293,
+                    276,
+                    304
+                  ],
+                  "id": "payment-value",
+                  "label": "11",
+                  "measurement": "glyph-pixels",
+                  "parent": "payment-selection",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    199,
+                    323,
+                    397,
+                    343
+                  ],
+                  "id": "payment-ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "payment",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    288,
+                    327,
+                    307,
+                    339
+                  ],
+                  "id": "payment-ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "payment-ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    401,
+                    323,
+                    599,
+                    343
+                  ],
+                  "id": "payment-cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "payment",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    472,
+                    327,
+                    529,
+                    339
+                  ],
+                  "id": "payment-cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "payment-cancel",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                800,
+                600
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "native": {
+              "city_visible": true,
+              "energy": {
+                "1": 11,
+                "2": 10,
+                "3": 10,
+                "4": 110,
+                "5": 10,
+                "6": 10,
+                "7": 10
+              },
+              "modal_state": 1,
+              "project_id": 1,
+              "queues": {
+                "1": {
+                  "base_id": 0,
+                  "current_project": 1,
+                  "size": 0,
+                  "waiting": []
+                },
+                "2": {
+                  "base_id": 1,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "3": {
+                  "base_id": 2,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "4": {
+                  "base_id": 3,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "5": {
+                  "base_id": 4,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "6": {
+                  "base_id": 5,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "7": {
+                  "base_id": 6,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                }
+              },
+              "raw_minerals": 9
+            },
+            "render": {
+              "maximum": 11,
+              "minimum": 0,
+              "value": 11
+            },
+            "tutorial": null,
+            "view": "payment"
+          },
+          {
+            "id": "typed",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    180,
+                    242,
+                    620,
+                    358
+                  ],
+                  "id": "payment",
+                  "label": "ENTER PAYMENT AMOUNT (0-11)",
+                  "measurement": "painted-difference",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    193,
+                    255,
+                    607,
+                    279
+                  ],
+                  "id": "payment-title-panel",
+                  "label": "Title panel",
+                  "measurement": "painted-frame",
+                  "parent": "payment",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    287,
+                    262,
+                    511,
+                    275
+                  ],
+                  "id": "payment-title",
+                  "label": "ENTER PAYMENT AMOUNT (0-11)",
+                  "measurement": "glyph-pixels",
+                  "parent": "payment-title-panel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    196,
+                    286,
+                    602,
+                    315
+                  ],
+                  "id": "payment-field",
+                  "label": "Payment field",
+                  "measurement": "painted-frame",
+                  "parent": "payment",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    203,
+                    293,
+                    256,
+                    307
+                  ],
+                  "id": "payment-label",
+                  "label": "PAYMENT:",
+                  "measurement": "glyph-pixels",
+                  "parent": "payment-field",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    265,
+                    293,
+                    277,
+                    304
+                  ],
+                  "id": "payment-value",
+                  "label": "10",
+                  "measurement": "glyph-pixels",
+                  "parent": "payment-field",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    199,
+                    323,
+                    397,
+                    343
+                  ],
+                  "id": "payment-ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "payment",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    288,
+                    327,
+                    307,
+                    339
+                  ],
+                  "id": "payment-ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "payment-ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    401,
+                    323,
+                    599,
+                    343
+                  ],
+                  "id": "payment-cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "payment",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    472,
+                    327,
+                    529,
+                    339
+                  ],
+                  "id": "payment-cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "payment-cancel",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                800,
+                600
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "native": {
+              "city_visible": true,
+              "energy": {
+                "1": 11,
+                "2": 10,
+                "3": 10,
+                "4": 110,
+                "5": 10,
+                "6": 10,
+                "7": 10
+              },
+              "modal_state": 1,
+              "project_id": 1,
+              "queues": {
+                "1": {
+                  "base_id": 0,
+                  "current_project": 1,
+                  "size": 0,
+                  "waiting": []
+                },
+                "2": {
+                  "base_id": 1,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "3": {
+                  "base_id": 2,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "4": {
+                  "base_id": 3,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "5": {
+                  "base_id": 4,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "6": {
+                  "base_id": 5,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "7": {
+                  "base_id": 6,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                }
+              },
+              "raw_minerals": 9
+            },
+            "render": {
+              "maximum": 11,
+              "minimum": 0,
+              "value": 10
+            },
+            "tutorial": null,
+            "view": "payment"
+          },
+          {
+            "id": "cancel-amount",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    317,
+                    424,
+                    481,
+                    442
+                  ],
+                  "id": "base-name",
+                  "label": "GAIA'S LANDING",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    8,
+                    403,
+                    137,
+                    591
+                  ],
+                  "id": "production-pane",
+                  "label": "Production",
+                  "measurement": "painted-frame",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    43,
+                    475,
+                    98,
+                    484
+                  ],
+                  "id": "project",
+                  "label": "FORMERS",
+                  "measurement": "glyph-pixels",
+                  "parent": "production-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    47,
+                    566,
+                    84,
+                    573
+                  ],
+                  "id": "estimate-label",
+                  "label": "TURNS:",
+                  "measurement": "glyph-pixels",
+                  "parent": "production-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    92,
+                    566,
+                    96,
+                    573
+                  ],
+                  "id": "estimate",
+                  "label": "7",
+                  "measurement": "glyph-pixels",
+                  "parent": "production-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    71,
+                    318,
+                    110,
+                    329
+                  ],
+                  "id": "energy-label",
+                  "label": "ENERGY:",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    116,
+                    318,
+                    128,
+                    327
+                  ],
+                  "id": "energy-amount",
+                  "label": "11",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    17,
+                    491,
+                    127,
+                    559
+                  ],
+                  "id": "stocked-mineral-boxes",
+                  "label": "Stocked Mineral Boxes",
+                  "measurement": "measured-color-pixels",
+                  "parent": "production-pane",
+                  "role": "graphic"
+                },
+                {
+                  "bounds": [
+                    32,
+                    526,
+                    127,
+                    559
+                  ],
+                  "id": "remaining-mineral-boxes",
+                  "label": "Remaining Mineral Boxes",
+                  "measurement": "measured-color-pixels",
+                  "parent": "production-pane",
+                  "role": "graphic"
+                },
+                {
+                  "bounds": [
+                    139,
+                    568,
+                    237,
+                    588
+                  ],
+                  "id": "hurry",
+                  "label": "HURRY",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    164,
+                    573,
+                    212,
+                    583
+                  ],
+                  "id": "hurry-label",
+                  "label": "HURRY",
+                  "measurement": "glyph-pixels",
+                  "parent": "hurry",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    410,
+                    354,
+                    588,
+                    374
+                  ],
+                  "id": "city-ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    489,
+                    359,
+                    508,
+                    369
+                  ],
+                  "id": "city-ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "city-ok",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                800,
+                600
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "native": {
+              "city_visible": true,
+              "energy": {
+                "1": 11,
+                "2": 10,
+                "3": 10,
+                "4": 110,
+                "5": 10,
+                "6": 10,
+                "7": 10
+              },
+              "modal_state": 0,
+              "project_id": 1,
+              "queues": {
+                "1": {
+                  "base_id": 0,
+                  "current_project": 1,
+                  "size": 0,
+                  "waiting": []
+                },
+                "2": {
+                  "base_id": 1,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "3": {
+                  "base_id": 2,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "4": {
+                  "base_id": 3,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "5": {
+                  "base_id": 4,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "6": {
+                  "base_id": 5,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "7": {
+                  "base_id": 6,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                }
+              },
+              "raw_minerals": 9
+            },
+            "render": {
+              "base_name": "GAIA'S LANDING",
+              "credits": 11,
+              "production": "FORMERS",
+              "turns": 7
+            },
+            "tutorial": null,
+            "view": "city"
+          },
+          {
+            "id": "reopen-quote",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    181,
+                    214,
+                    618,
+                    385
+                  ],
+                  "id": "quote",
+                  "label": "OPERATIONS DIRECTOR",
+                  "measurement": "painted-difference",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    194,
+                    227,
+                    605,
+                    251
+                  ],
+                  "id": "quote-title-panel",
+                  "label": "Title panel",
+                  "measurement": "painted-frame",
+                  "parent": "quote",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    316,
+                    234,
+                    480,
+                    244
+                  ],
+                  "id": "quote-title",
+                  "label": "OPERATIONS DIRECTOR",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-title-panel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    194,
+                    255,
+                    605,
+                    346
+                  ],
+                  "id": "quote-body",
+                  "label": "Quote text and choices",
+                  "measurement": "painted-frame",
+                  "parent": "quote",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    201,
+                    261,
+                    582,
+                    275
+                  ],
+                  "id": "quote-line-1",
+                  "label": "GAIA'S LANDING CAN COMPLETE FORMERS RAPIDLY AT AN ENERGY COST OF",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-body",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    200,
+                    278,
+                    217,
+                    289
+                  ],
+                  "id": "quote-full-cost",
+                  "label": "32.",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-body",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    222,
+                    278,
+                    444,
+                    292
+                  ],
+                  "id": "quote-reserve-line",
+                  "label": "WE HAVE 11 ENERGY CREDITS IN RESERVE.",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-body",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    200,
+                    300,
+                    597,
+                    319
+                  ],
+                  "id": "quote-choice-0",
+                  "label": "NEVER MIND.",
+                  "measurement": "painted-control",
+                  "parent": "quote-body",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    204,
+                    304,
+                    273,
+                    315
+                  ],
+                  "id": "quote-choice-0-label",
+                  "label": "NEVER MIND.",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-choice-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    200,
+                    322,
+                    597,
+                    341
+                  ],
+                  "id": "quote-choice-1",
+                  "label": "MAKE PARTIAL PAYMENT.",
+                  "measurement": "painted-control",
+                  "parent": "quote-body",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    204,
+                    326,
+                    331,
+                    339
+                  ],
+                  "id": "quote-choice-1-label",
+                  "label": "MAKE PARTIAL PAYMENT.",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-choice-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    200,
+                    350,
+                    597,
+                    370
+                  ],
+                  "id": "quote-ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "quote",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    389,
+                    354,
+                    408,
+                    366
+                  ],
+                  "id": "quote-ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-ok",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                800,
+                600
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "native": {
+              "city_visible": true,
+              "energy": {
+                "1": 11,
+                "2": 10,
+                "3": 10,
+                "4": 110,
+                "5": 10,
+                "6": 10,
+                "7": 10
+              },
+              "modal_state": 1,
+              "project_id": 1,
+              "queues": {
+                "1": {
+                  "base_id": 0,
+                  "current_project": 1,
+                  "size": 0,
+                  "waiting": []
+                },
+                "2": {
+                  "base_id": 1,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "3": {
+                  "base_id": 2,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "4": {
+                  "base_id": 3,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "5": {
+                  "base_id": 4,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "6": {
+                  "base_id": 5,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "7": {
+                  "base_id": 6,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                }
+              },
+              "raw_minerals": 9
+            },
+            "render": {
+              "available_energy": 11,
+              "full_cost_energy": 32,
+              "selected": 0
+            },
+            "tutorial": null,
+            "view": "quote"
+          },
+          {
+            "id": "partial-again",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    181,
+                    214,
+                    618,
+                    385
+                  ],
+                  "id": "quote",
+                  "label": "OPERATIONS DIRECTOR",
+                  "measurement": "painted-difference",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    194,
+                    227,
+                    605,
+                    251
+                  ],
+                  "id": "quote-title-panel",
+                  "label": "Title panel",
+                  "measurement": "painted-frame",
+                  "parent": "quote",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    316,
+                    234,
+                    480,
+                    244
+                  ],
+                  "id": "quote-title",
+                  "label": "OPERATIONS DIRECTOR",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-title-panel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    194,
+                    255,
+                    605,
+                    346
+                  ],
+                  "id": "quote-body",
+                  "label": "Quote text and choices",
+                  "measurement": "painted-frame",
+                  "parent": "quote",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    201,
+                    261,
+                    582,
+                    275
+                  ],
+                  "id": "quote-line-1",
+                  "label": "GAIA'S LANDING CAN COMPLETE FORMERS RAPIDLY AT AN ENERGY COST OF",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-body",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    200,
+                    278,
+                    217,
+                    289
+                  ],
+                  "id": "quote-full-cost",
+                  "label": "32.",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-body",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    222,
+                    278,
+                    444,
+                    292
+                  ],
+                  "id": "quote-reserve-line",
+                  "label": "WE HAVE 11 ENERGY CREDITS IN RESERVE.",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-body",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    200,
+                    300,
+                    597,
+                    319
+                  ],
+                  "id": "quote-choice-0",
+                  "label": "NEVER MIND.",
+                  "measurement": "painted-control",
+                  "parent": "quote-body",
+                  "role": "option",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    204,
+                    304,
+                    273,
+                    315
+                  ],
+                  "id": "quote-choice-0-label",
+                  "label": "NEVER MIND.",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-choice-0",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    200,
+                    322,
+                    597,
+                    341
+                  ],
+                  "id": "quote-choice-1",
+                  "label": "MAKE PARTIAL PAYMENT.",
+                  "measurement": "painted-control",
+                  "parent": "quote-body",
+                  "role": "option",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    204,
+                    326,
+                    331,
+                    339
+                  ],
+                  "id": "quote-choice-1-label",
+                  "label": "MAKE PARTIAL PAYMENT.",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-choice-1",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    200,
+                    350,
+                    597,
+                    370
+                  ],
+                  "id": "quote-ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "quote",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    389,
+                    354,
+                    408,
+                    366
+                  ],
+                  "id": "quote-ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "quote-ok",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                800,
+                600
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "native": {
+              "city_visible": true,
+              "energy": {
+                "1": 11,
+                "2": 10,
+                "3": 10,
+                "4": 110,
+                "5": 10,
+                "6": 10,
+                "7": 10
+              },
+              "modal_state": 1,
+              "project_id": 1,
+              "queues": {
+                "1": {
+                  "base_id": 0,
+                  "current_project": 1,
+                  "size": 0,
+                  "waiting": []
+                },
+                "2": {
+                  "base_id": 1,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "3": {
+                  "base_id": 2,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "4": {
+                  "base_id": 3,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "5": {
+                  "base_id": 4,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "6": {
+                  "base_id": 5,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "7": {
+                  "base_id": 6,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                }
+              },
+              "raw_minerals": 9
+            },
+            "render": {
+              "available_energy": 11,
+              "full_cost_energy": 32,
+              "selected": 1
+            },
+            "tutorial": null,
+            "view": "quote"
+          },
+          {
+            "id": "amount-again",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    180,
+                    242,
+                    620,
+                    358
+                  ],
+                  "id": "payment",
+                  "label": "ENTER PAYMENT AMOUNT (0-11)",
+                  "measurement": "painted-difference",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    193,
+                    255,
+                    607,
+                    279
+                  ],
+                  "id": "payment-title-panel",
+                  "label": "Title panel",
+                  "measurement": "painted-frame",
+                  "parent": "payment",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    287,
+                    262,
+                    511,
+                    275
+                  ],
+                  "id": "payment-title",
+                  "label": "ENTER PAYMENT AMOUNT (0-11)",
+                  "measurement": "glyph-pixels",
+                  "parent": "payment-title-panel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    196,
+                    286,
+                    602,
+                    315
+                  ],
+                  "id": "payment-field",
+                  "label": "Payment field",
+                  "measurement": "painted-frame",
+                  "parent": "payment",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    203,
+                    293,
+                    256,
+                    307
+                  ],
+                  "id": "payment-label",
+                  "label": "PAYMENT:",
+                  "measurement": "glyph-pixels",
+                  "parent": "payment-field",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    264,
+                    290,
+                    278,
+                    307
+                  ],
+                  "id": "payment-selection",
+                  "label": "Selected payment value",
+                  "measurement": "painted-highlight",
+                  "parent": "payment-field",
+                  "role": "text-selection",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    265,
+                    293,
+                    276,
+                    304
+                  ],
+                  "id": "payment-value",
+                  "label": "11",
+                  "measurement": "glyph-pixels",
+                  "parent": "payment-selection",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    199,
+                    323,
+                    397,
+                    343
+                  ],
+                  "id": "payment-ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "payment",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    288,
+                    327,
+                    307,
+                    339
+                  ],
+                  "id": "payment-ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "payment-ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    401,
+                    323,
+                    599,
+                    343
+                  ],
+                  "id": "payment-cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "payment",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    472,
+                    327,
+                    529,
+                    339
+                  ],
+                  "id": "payment-cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "payment-cancel",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                800,
+                600
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "native": {
+              "city_visible": true,
+              "energy": {
+                "1": 11,
+                "2": 10,
+                "3": 10,
+                "4": 110,
+                "5": 10,
+                "6": 10,
+                "7": 10
+              },
+              "modal_state": 1,
+              "project_id": 1,
+              "queues": {
+                "1": {
+                  "base_id": 0,
+                  "current_project": 1,
+                  "size": 0,
+                  "waiting": []
+                },
+                "2": {
+                  "base_id": 1,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "3": {
+                  "base_id": 2,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "4": {
+                  "base_id": 3,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "5": {
+                  "base_id": 4,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "6": {
+                  "base_id": 5,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "7": {
+                  "base_id": 6,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                }
+              },
+              "raw_minerals": 9
+            },
+            "render": {
+              "maximum": 11,
+              "minimum": 0,
+              "value": 11
+            },
+            "tutorial": null,
+            "view": "payment"
+          },
+          {
+            "id": "typed-again",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    180,
+                    242,
+                    620,
+                    358
+                  ],
+                  "id": "payment",
+                  "label": "ENTER PAYMENT AMOUNT (0-11)",
+                  "measurement": "painted-difference",
+                  "parent": null,
+                  "role": "dialog"
+                },
+                {
+                  "bounds": [
+                    193,
+                    255,
+                    607,
+                    279
+                  ],
+                  "id": "payment-title-panel",
+                  "label": "Title panel",
+                  "measurement": "painted-frame",
+                  "parent": "payment",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    287,
+                    262,
+                    511,
+                    275
+                  ],
+                  "id": "payment-title",
+                  "label": "ENTER PAYMENT AMOUNT (0-11)",
+                  "measurement": "glyph-pixels",
+                  "parent": "payment-title-panel",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    196,
+                    286,
+                    602,
+                    315
+                  ],
+                  "id": "payment-field",
+                  "label": "Payment field",
+                  "measurement": "painted-frame",
+                  "parent": "payment",
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    203,
+                    293,
+                    256,
+                    307
+                  ],
+                  "id": "payment-label",
+                  "label": "PAYMENT:",
+                  "measurement": "glyph-pixels",
+                  "parent": "payment-field",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    265,
+                    293,
+                    277,
+                    304
+                  ],
+                  "id": "payment-value",
+                  "label": "10",
+                  "measurement": "glyph-pixels",
+                  "parent": "payment-field",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    199,
+                    323,
+                    397,
+                    343
+                  ],
+                  "id": "payment-ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": "payment",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    288,
+                    327,
+                    307,
+                    339
+                  ],
+                  "id": "payment-ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "payment-ok",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    401,
+                    323,
+                    599,
+                    343
+                  ],
+                  "id": "payment-cancel",
+                  "label": "CANCEL",
+                  "measurement": "painted-control",
+                  "parent": "payment",
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    472,
+                    327,
+                    529,
+                    339
+                  ],
+                  "id": "payment-cancel-label",
+                  "label": "CANCEL",
+                  "measurement": "glyph-pixels",
+                  "parent": "payment-cancel",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                800,
+                600
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "native": {
+              "city_visible": true,
+              "energy": {
+                "1": 11,
+                "2": 10,
+                "3": 10,
+                "4": 110,
+                "5": 10,
+                "6": 10,
+                "7": 10
+              },
+              "modal_state": 1,
+              "project_id": 1,
+              "queues": {
+                "1": {
+                  "base_id": 0,
+                  "current_project": 1,
+                  "size": 0,
+                  "waiting": []
+                },
+                "2": {
+                  "base_id": 1,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "3": {
+                  "base_id": 2,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "4": {
+                  "base_id": 3,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "5": {
+                  "base_id": 4,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "6": {
+                  "base_id": 5,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "7": {
+                  "base_id": 6,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                }
+              },
+              "raw_minerals": 9
+            },
+            "render": {
+              "maximum": 11,
+              "minimum": 0,
+              "value": 10
+            },
+            "tutorial": null,
+            "view": "payment"
+          },
+          {
+            "id": "paid",
+            "locations": {
+              "elements": [
+                {
+                  "bounds": [
+                    317,
+                    424,
+                    481,
+                    442
+                  ],
+                  "id": "base-name",
+                  "label": "GAIA'S LANDING",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    8,
+                    403,
+                    137,
+                    591
+                  ],
+                  "id": "production-pane",
+                  "label": "Production",
+                  "measurement": "painted-frame",
+                  "parent": null,
+                  "role": "panel"
+                },
+                {
+                  "bounds": [
+                    43,
+                    475,
+                    98,
+                    484
+                  ],
+                  "id": "project",
+                  "label": "FORMERS",
+                  "measurement": "glyph-pixels",
+                  "parent": "production-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    47,
+                    566,
+                    84,
+                    573
+                  ],
+                  "id": "estimate-label",
+                  "label": "TURNS:",
+                  "measurement": "glyph-pixels",
+                  "parent": "production-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    92,
+                    566,
+                    97,
+                    573
+                  ],
+                  "id": "estimate",
+                  "label": "5",
+                  "measurement": "glyph-pixels",
+                  "parent": "production-pane",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    71,
+                    318,
+                    110,
+                    329
+                  ],
+                  "id": "energy-label",
+                  "label": "ENERGY:",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    116,
+                    318,
+                    121,
+                    327
+                  ],
+                  "id": "energy-amount",
+                  "label": "1",
+                  "measurement": "glyph-pixels",
+                  "parent": null,
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    17,
+                    491,
+                    127,
+                    559
+                  ],
+                  "id": "stocked-mineral-boxes",
+                  "label": "Stocked Mineral Boxes",
+                  "measurement": "measured-color-pixels",
+                  "parent": "production-pane",
+                  "role": "graphic"
+                },
+                {
+                  "bounds": [
+                    60,
+                    526,
+                    127,
+                    559
+                  ],
+                  "id": "remaining-mineral-boxes",
+                  "label": "Remaining Mineral Boxes",
+                  "measurement": "measured-color-pixels",
+                  "parent": "production-pane",
+                  "role": "graphic"
+                },
+                {
+                  "bounds": [
+                    139,
+                    568,
+                    237,
+                    588
+                  ],
+                  "id": "hurry",
+                  "label": "HURRY",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    164,
+                    573,
+                    212,
+                    583
+                  ],
+                  "id": "hurry-label",
+                  "label": "HURRY",
+                  "measurement": "glyph-pixels",
+                  "parent": "hurry",
+                  "role": "text"
+                },
+                {
+                  "bounds": [
+                    410,
+                    354,
+                    588,
+                    374
+                  ],
+                  "id": "city-ok",
+                  "label": "OK",
+                  "measurement": "painted-control",
+                  "parent": null,
+                  "role": "button"
+                },
+                {
+                  "bounds": [
+                    489,
+                    359,
+                    508,
+                    369
+                  ],
+                  "id": "city-ok-label",
+                  "label": "OK",
+                  "measurement": "glyph-pixels",
+                  "parent": "city-ok",
+                  "role": "text"
+                }
+              ],
+              "size": [
+                800,
+                600
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "native": {
+              "city_visible": true,
+              "energy": {
+                "1": 1,
+                "2": 10,
+                "3": 10,
+                "4": 110,
+                "5": 10,
+                "6": 10,
+                "7": 10
+              },
+              "modal_state": 0,
+              "project_id": 1,
+              "queues": {
+                "1": {
+                  "base_id": 0,
+                  "current_project": 1,
+                  "size": 0,
+                  "waiting": []
+                },
+                "2": {
+                  "base_id": 1,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "3": {
+                  "base_id": 2,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "4": {
+                  "base_id": 3,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "5": {
+                  "base_id": 4,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "6": {
+                  "base_id": 5,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "7": {
+                  "base_id": 6,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                }
+              },
+              "raw_minerals": 11
+            },
+            "render": {
+              "base_name": "GAIA'S LANDING",
+              "credits": 1,
+              "production": "FORMERS",
+              "turns": 5
+            },
+            "tutorial": null,
+            "view": "city"
+          },
+          {
+            "id": "close-city",
+            "locations": {
+              "elements": [],
+              "size": [
+                800,
+                600
+              ],
+              "space": "viewport-pixels-top-left"
+            },
+            "native": {
+              "city_visible": false,
+              "energy": {
+                "1": 1,
+                "2": 10,
+                "3": 10,
+                "4": 110,
+                "5": 10,
+                "6": 10,
+                "7": 10
+              },
+              "modal_state": 0,
+              "project_id": 1,
+              "queues": {
+                "1": {
+                  "base_id": 0,
+                  "current_project": 1,
+                  "size": 0,
+                  "waiting": []
+                },
+                "2": {
+                  "base_id": 1,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "3": {
+                  "base_id": 2,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "4": {
+                  "base_id": 3,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "5": {
+                  "base_id": 4,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "6": {
+                  "base_id": 5,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                },
+                "7": {
+                  "base_id": 6,
+                  "current_project": 2,
+                  "size": 0,
+                  "waiting": []
+                }
+              },
+              "raw_minerals": 11
+            },
+            "render": {
+              "menu": {
+                "bounds": [
+                  43,
+                  365,
+                  83,
+                  375
+                ],
+                "label": "MENU"
+              },
+              "turn_complete": {
+                "bounds": [
+                  615,
+                  412,
+                  733,
+                  422
+                ],
+                "label": "TURN COMPLETE"
+              }
+            },
+            "tutorial": null,
+            "view": "map"
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "ea4f7a255f4e6296cc1f9920672bb5e4d0860cc6ef78c6917002cd0b818f1dca",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.crossfire_city_hurry.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "map_sha256": "b561f828c7bb1108cb02732d2e9ffcfcc9e920f93e48356dcca7ec85e37c7628",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "960a3769c76edf4ae8091317bcc9d61c529e6dd2f45371e00ab3c0c7e84077fd",
+  "version": 1
+}
