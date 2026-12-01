@@ -3319,6 +3319,67 @@ scope while the cargo moves outside the viewport.
 [Original Pirates cargo release](state_trace/ai-pirate-boarded-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-pirate-boarded.json)
 
+The original compact Laboratory, Base Operations and Datalinks route
+adds nineteen checkpoints and 905 viewport rectangles. Laboratory
+Bases displays Gaia's Landing lab output with the Biogenetics card.
+Base Operations exposes Citizens, Garrison and eight Best Bases
+rankings. Laboratory Datalinks opens Biogenetics. The original Gene
+Splicing link and Back change the native article from 0 to 49 to 0,
+and list top from 0 to 14 to 11. Exit restores Laboratory Technology
+selection and Close returns to MY2101 with the same observed world.
+[Alien Crossfire compact report navigation](ui/crossfire-report-navigation.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-report-navigation.json)
+
+The original compact Save and cold Load adds seventeen checkpoints,
+252 viewport rectangles, sixty native logical rectangles and fourteen
+actor points. Save writes the named original file and Quit closes the
+process. Cold Load selects the file, shows the original difficulty,
+leader and year, and restores the measured seven-player world. Show
+Base Names stays off on the restored map and in its reopened preference.
+The saved bytes remain in the private capture throughout.
+[Alien Crossfire compact Save and cold Load](ui/crossfire-compact-save-restart.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-compact-save-restart.json)
+
+The original Hive Supply Crawler comparison adds twelve checkpoints.
+Both routes move the original stock unit through (3,3) to (5,3)
+and issue the nutrient convoy order. At MY2105 the Hive capital
+has adjusted nutrient intake eight with the declared home assignment
+and five without one. Surplus and stock are six and fifteen, or three
+and twelve. Raw nutrient intake, mineral stock, worked tiles, native
+actor positions and the other factions match the recorded scope.
+[Original Hive Supply Crawler convoy](state_trace/ai-supply-crawler-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-supply-crawler.json)
+
+The original compact World and Detail Map route adds eleven checkpoints.
+It locates both original toolbar tooltips, the shared pane, viewport
+anchors and the native camera. The original starts without a painted
+overview frame. World clicks move the camera to (19,33) and (25,65).
+C restores the camera fields and the same click in Detail keeps them
+fixed. The trace measures 140 viewport rectangles, 77 native rectangles
+and all original actor and camera coordinate points in the route.
+[Alien Crossfire compact minimap](ui/crossfire-minimap-viewport.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-minimap-viewport.json)
+
+The original compact city Rename route adds twelve checkpoints, 314
+viewport rectangles, seventy native logical rectangles and fourteen
+actor points. The Chief Librarian dialog shows the original selected
+name and the entered name's insertion caret. Cancel retains Gaia's
+Landing. The second edit and OK store Trace Port, which appears on
+the city and map. Original production, nine minerals and the queues
+remain in the recorded native scope.
+[Alien Crossfire compact city Rename](ui/crossfire-city-rename.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-city-rename.json)
+
+The original compact Workshop Upgrade route adds 27 checkpoints and
+1,014 painted rectangles. The original first builds Laser Infantry
+in slot 66. Its Upgrade quote shows forty credits. Cancel preserves
+the unit, designs and treasury. The original focus moves through No
+and Yes. Confirmation changes the treasury from 112 to 72 and moves
+the same unit and the active project to slot 65. The native locations,
+Workshop usage display, and city project are measured independently.
+[Alien Crossfire compact Workshop Upgrade](ui/crossfire-workshop-upgrade.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-workshop-upgrade.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
