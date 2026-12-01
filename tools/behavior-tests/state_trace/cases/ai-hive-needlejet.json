@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-original-hive-needlejet-evaluates-scout-and-flies-west-of-vacant-capital",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "stock-hive-needlejet-recipe-with-visible-land-target",
+          "profile": "ai-hive-needlejet-vacant-capital-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "source_bonus": { "faction": "HIVE", "starting_unit_id": 2, "starting_technology": "DocAir" },
+          "aircraft_tile": [19, 69],
+          "defender_tile": [21, 67],
+          "vacant_capital_tile": [19, 67],
+          "target_actor_visibility_mask": 4,
+          "bilateral_status_word": 24
+        },
+        "actions": [
+          { "id": "held", "kind": "move-east-and-hold-original-gaian-scout" },
+          { "id": "prepared", "kind": "declare-visible-scout-and-engine-generated-hive-needlejet" },
+          { "id": "settled", "kind": "end-original-turn", "args": { "click": [890, 584] } }
+        ],
+        "checkpoints": [
+          { "id": "held", "after_action": "held" },
+          { "id": "prepared", "after_action": "prepared" },
+          { "id": "settled", "after_action": "settled" }
+        ]
+      }
+    }
+  ]
+}

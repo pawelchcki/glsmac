@@ -3098,6 +3098,94 @@ the visible warnings, original UI and all player slots at each boundary.
 [Original Fuel Nanocells contract](state_trace/design-workshop-fuel-nanocells.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-fuel-nanocells.json)
 
+The original Hive Unity Scout Chopper adds three checkpoints and 22
+events. During its ordinary turn it evaluates a visible held Gaian Scout
+at (2,6), flies from (1,5) to the Hive capital at (1,3), then writes the
+same tile with movement spent increased from 3 to 24 thirds. The watched
+battle call uses evaluation option 0. Both actors survive through
+MY2102. The trace records the actual AI order, all seven player slots,
+the native aircraft positions and settled map HUD.
+[Original Hive Chopper contract](state_trace/ai-hive-chopper-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-chopper.json)
+
+The original Alien Crossfire Audio/Visual Preferences at 800×600 adds
+twelve checkpoints with 444 viewport rectangles, 224 native logical
+rectangles and fourteen native points. The trace measures fourteen button
+faces, eight checkboxes, four sliders and their arrows. Cancel discards
+the Whole Unit Blinks draft. The original OK commits the bit and a second
+OK clears it. Both outcomes remain visible on reopening.
+[Alien Crossfire 800×600 Audio/Visual contract](ui/crossfire-audio-visual-viewport.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-audio-visual-viewport.json)
+
+The Original Locations index adds the verified 1024×768 frame dimensions
+to the Hunter-Seeker editor and diplomacy measurements. Its map tiles
+retain native map coordinates. The index also fills the fixed 1024×768
+dimensions for seven earlier original records, including the Deep Radar
+viewport projections and the Super Former and Fungicide menu locations.
+[Original location index](original_locations.py)
+
+The original Classic Headquarters icon route adds twelve checkpoints,
+277 viewport rectangles and 216 native actor points at 800×600. It
+opens all seven observed report destinations and measures the selected
+icon and report headings. Icons follow a 39-pixel horizontal pitch.
+The original Budget displays 91 energy reserves via either route, and
+Close on Score returns to the map in MY2169.
+[Classic report icon contract](ui/classic-report-icons.md) ·
+[Original observations](ui/observations/smac-gog-classic-report-icons.json)
+
+The original Hive Gun Penetrator adds three checkpoints and 113 watched
+native events. The Hive generates the standard Needlejet recipe after
+receiving its declared private Air Power fixture. In its ordinary turn,
+the aircraft evaluates six rival actor tiles, then flies west through
+ten tiles to (8,60). The native trace has zero committed battle entries.
+The visible Scout survives undamaged and the empty Gaian capital keeps
+its owner. The checkpoints measure the original city, turn and year
+glyphs, along with all-player state, camera and native actor locations.
+[Original Hive Needlejet contract](state_trace/ai-hive-needlejet-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-needlejet.json)
+
+The original Alien Crossfire Game and Map Preferences add 21 checkpoints,
+610 viewport rectangles, 192 native logical rectangles and fourteen actor
+points at 800×600. Both tabs show eight measured checkboxes. Pause at End
+retains its draft across tabs, and Cancel discards both edits. OK from
+Game commits Pause at End and clears Show Base Names. The actual Gaia's
+Landing and production captions disappear, then reappear at the same
+positions after OK from Map restores both preferences.
+[Alien Crossfire 800×600 Game and Map contract](ui/crossfire-game-map-preferences.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-game-map-preferences.json)
+
+The original Alien Crossfire compact Datalinks sweep adds nineteen
+checkpoints with 1,134 viewport rectangles, 336 original local and 336
+registry rectangles, and fourteen actor points. Each of the sixteen
+category buttons opens an observed article title matching the 1024×768
+sweep. The original keeps twenty row slots even for the four-entry
+Reactor Types list, where it shows no scrollbar. The trace records the
+native library capacity, widget registrations, painted catalog and Exit.
+[Alien Crossfire compact category sweep](ui/crossfire-datalinks-compact-sweep.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-datalinks-compact-sweep.json)
+
+The original Alien Crossfire Advanced, Warning and Automation route
+adds eighteen checkpoints and 43 checkbox rows across four pages.
+At 800×600, the native Warning More and Back registration is partly
+covered by the HUD. The original label and two visible fill bands
+remain measurable, and both clicks work. The facility-warning draft
+persists across tabs and Cancel discards it. OK clears its native bit,
+and a second OK restores it. The index records 633 viewport rectangles
+and 166 native logical rectangles for this route.
+[Alien Crossfire compact Advanced Preferences](ui/crossfire-advanced-preferences.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-advanced-preferences.json)
+
+The original Heavy Transport comparison adds three cases and 76 measured
+layouts with 2,578 rectangles. The installed rules withhold Heavy
+Transport. Two private fixtures use the same one-field prerequisite
+change and author the same original Foil with the ability. Its original
+quote rises from 24 to 32 minerals. The stock carrier takes two Scouts
+and leaves the third at the dock. Heavy Transport carries all three
+linked Scouts on the same real northeast move to (20,66). The trace
+measures the picker, original boarding control, shortcut and cargo HUD.
+[Original Heavy Transport contract](state_trace/design-workshop-heavy-transport.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-heavy-transport.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

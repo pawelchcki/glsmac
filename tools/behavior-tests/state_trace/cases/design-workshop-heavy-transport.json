@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "name": "Original Heavy Transport eligibility and matched cargo boundary",
+  "cases": [
+    {
+      "id": "workshop-heavy-transport-stock-rules-unavailable",
+      "algorithm": "reference.workshop_heavy_transport.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "map": "40x80 arid with coastal shallows",
+          "reference_rng_seed": 1,
+          "gaian_added_technologies": [
+            "DocFlex",
+            "Metal"
+          ],
+          "dock_xy": [
+            19,
+            67
+          ],
+          "heavy_transport_prerequisite": "Disable"
+        },
+        "workshop_controls": [
+          "u",
+          [
+            132,
+            731
+          ],
+          [
+            727,
+            309
+          ],
+          [
+            660,
+            441
+          ],
+          [
+            727,
+            309
+          ],
+          [
+            660,
+            441
+          ]
+        ],
+        "ship_prototype": null
+      }
+    },
+    {
+      "id": "workshop-heavy-transport-fixture-stock-foil",
+      "algorithm": "reference.workshop_heavy_transport.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "map": "40x80 arid with coastal shallows",
+          "reference_rng_seed": 1,
+          "gaian_added_technologies": [
+            "DocFlex",
+            "Metal"
+          ],
+          "dock_xy": [
+            19,
+            67
+          ],
+          "heavy_transport_prerequisite": "Metal"
+        },
+        "workshop_controls": [
+          "u",
+          [
+            132,
+            731
+          ],
+          [
+            727,
+            309
+          ],
+          "Down",
+          "Down",
+          "Down",
+          "Return",
+          [
+            295,
+            500
+          ]
+        ],
+        "ship_prototype": 3,
+        "selection_key": "Tab",
+        "board_shortcut": "l",
+        "departure": "KP_Prior"
+      }
+    },
+    {
+      "id": "workshop-heavy-transport-fixture-heavy-foil",
+      "algorithm": "reference.workshop_heavy_transport.v1",
+      "input": {
+        "fixture": {
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "map": "40x80 arid with coastal shallows",
+          "reference_rng_seed": 1,
+          "gaian_added_technologies": [
+            "DocFlex",
+            "Metal"
+          ],
+          "dock_xy": [
+            19,
+            67
+          ],
+          "heavy_transport_prerequisite": "Metal"
+        },
+        "workshop_controls": [
+          "u",
+          [
+            132,
+            731
+          ],
+          [
+            727,
+            309
+          ],
+          "Down",
+          "Down",
+          "Down",
+          "Return",
+          [
+            295,
+            500
+          ]
+        ],
+        "ship_prototype": 127,
+        "selection_key": "Tab",
+        "board_shortcut": "l",
+        "departure": "KP_Prior"
+      }
+    }
+  ]
+}

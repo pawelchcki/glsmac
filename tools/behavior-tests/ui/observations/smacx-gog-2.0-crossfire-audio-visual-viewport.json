@@ -1,0 +1,5651 @@
+{
+  "captured_at": "2026-11-29T07:24:32.407738+00:00",
+  "observations": [
+    {
+      "case_sha256": "d6527b25b01e7b38df0f46fe1ba388860f1dc31274df6f82654f115c1293d869",
+      "id": "crossfire-audio-visual-viewport-800",
+      "output": {
+        "audio_route": "private-null-sink",
+        "desktop": {
+          "current": [
+            800,
+            600
+          ],
+          "maximum": [
+            800,
+            600
+          ]
+        },
+        "size": [
+          800,
+          600
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "id": "initial",
+            "map_controls": {
+              "menu": {
+                "bounds": [
+                  43,
+                  365,
+                  83,
+                  375
+                ],
+                "label": "MENU"
+              },
+              "turn_complete": {
+                "bounds": [
+                  615,
+                  412,
+                  733,
+                  422
+                ],
+                "label": "TURN COMPLETE"
+              }
+            },
+            "native_whole_unit_blinks": false,
+            "panel": null
+          },
+          {
+            "id": "open",
+            "native_whole_unit_blinks": false,
+            "panel": {
+              "buttons": {
+                "ADV. PREFERENCES": {
+                  "glyph_bounds": [
+                    132,
+                    37,
+                    253,
+                    47
+                  ],
+                  "highlighted": false,
+                  "label": "ADV. PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    32,
+                    297,
+                    52
+                  ],
+                  "painted_bounds": [
+                    83,
+                    32,
+                    297,
+                    52
+                  ],
+                  "selected": false
+                },
+                "AUDIO/VISUAL PREFERENCES": {
+                  "glyph_bounds": [
+                    104,
+                    103,
+                    280,
+                    113
+                  ],
+                  "highlighted": true,
+                  "label": "AUDIO/VISUAL PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    98,
+                    297,
+                    118
+                  ],
+                  "painted_bounds": [
+                    83,
+                    98,
+                    297,
+                    118
+                  ],
+                  "selected": true
+                },
+                "AUTOMATION PREFERENCES": {
+                  "glyph_bounds": [
+                    107,
+                    81,
+                    276,
+                    91
+                  ],
+                  "highlighted": false,
+                  "label": "AUTOMATION PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    76,
+                    297,
+                    96
+                  ],
+                  "painted_bounds": [
+                    83,
+                    76,
+                    297,
+                    96
+                  ],
+                  "selected": false
+                },
+                "CANCEL": {
+                  "glyph_bounds": [
+                    167,
+                    315,
+                    213,
+                    325
+                  ],
+                  "highlighted": false,
+                  "label": "CANCEL",
+                  "native_bounds": [
+                    83,
+                    310,
+                    297,
+                    330
+                  ],
+                  "painted_bounds": [
+                    83,
+                    310,
+                    297,
+                    330
+                  ],
+                  "selected": false
+                },
+                "GAMMA CORRECTION": {
+                  "glyph_bounds": [
+                    127,
+                    169,
+                    255,
+                    179
+                  ],
+                  "highlighted": false,
+                  "label": "GAMMA CORRECTION",
+                  "native_bounds": [
+                    83,
+                    164,
+                    297,
+                    184
+                  ],
+                  "painted_bounds": [
+                    83,
+                    164,
+                    297,
+                    184
+                  ],
+                  "selected": false
+                },
+                "MAIN": {
+                  "glyph_bounds": [
+                    341,
+                    245,
+                    397,
+                    255
+                  ],
+                  "highlighted": true,
+                  "label": "MAIN ON",
+                  "native_bounds": [
+                    309,
+                    240,
+                    429,
+                    260
+                  ],
+                  "painted_bounds": [
+                    309,
+                    240,
+                    429,
+                    260
+                  ],
+                  "selected": true
+                },
+                "MAP PREFERENCES": {
+                  "glyph_bounds": [
+                    134,
+                    125,
+                    253,
+                    138
+                  ],
+                  "highlighted": false,
+                  "label": "MAP PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    120,
+                    297,
+                    140
+                  ],
+                  "painted_bounds": [
+                    83,
+                    120,
+                    297,
+                    140
+                  ],
+                  "selected": false
+                },
+                "MUSIC": {
+                  "glyph_bounds": [
+                    337,
+                    311,
+                    401,
+                    321
+                  ],
+                  "highlighted": true,
+                  "label": "MUSIC ON",
+                  "native_bounds": [
+                    309,
+                    306,
+                    429,
+                    326
+                  ],
+                  "painted_bounds": [
+                    309,
+                    306,
+                    429,
+                    326
+                  ],
+                  "selected": true
+                },
+                "OK": {
+                  "glyph_bounds": [
+                    180,
+                    292,
+                    199,
+                    302
+                  ],
+                  "highlighted": false,
+                  "label": "OK",
+                  "native_bounds": [
+                    83,
+                    287,
+                    297,
+                    307
+                  ],
+                  "painted_bounds": [
+                    83,
+                    287,
+                    297,
+                    307
+                  ],
+                  "selected": false
+                },
+                "PREFERENCES": {
+                  "glyph_bounds": [
+                    150,
+                    15,
+                    235,
+                    25
+                  ],
+                  "highlighted": false,
+                  "label": "PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    10,
+                    297,
+                    30
+                  ],
+                  "painted_bounds": [
+                    83,
+                    10,
+                    297,
+                    30
+                  ],
+                  "selected": false
+                },
+                "RESTORE DEFAULTS": {
+                  "glyph_bounds": [
+                    134,
+                    269,
+                    250,
+                    279
+                  ],
+                  "highlighted": false,
+                  "label": "RESTORE DEFAULTS",
+                  "native_bounds": [
+                    83,
+                    264,
+                    297,
+                    284
+                  ],
+                  "painted_bounds": [
+                    83,
+                    264,
+                    297,
+                    284
+                  ],
+                  "selected": false
+                },
+                "SFX": {
+                  "glyph_bounds": [
+                    343,
+                    289,
+                    393,
+                    299
+                  ],
+                  "highlighted": true,
+                  "label": "SFX ON",
+                  "native_bounds": [
+                    309,
+                    284,
+                    429,
+                    304
+                  ],
+                  "painted_bounds": [
+                    309,
+                    284,
+                    429,
+                    304
+                  ],
+                  "selected": true
+                },
+                "VOICE": {
+                  "glyph_bounds": [
+                    338,
+                    267,
+                    400,
+                    277
+                  ],
+                  "highlighted": true,
+                  "label": "VOICE ON",
+                  "native_bounds": [
+                    309,
+                    262,
+                    429,
+                    282
+                  ],
+                  "painted_bounds": [
+                    309,
+                    262,
+                    429,
+                    282
+                  ],
+                  "selected": true
+                },
+                "WARNING PREFERENCES": {
+                  "glyph_bounds": [
+                    119,
+                    59,
+                    267,
+                    72
+                  ],
+                  "highlighted": false,
+                  "label": "WARNING PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    54,
+                    297,
+                    74
+                  ],
+                  "painted_bounds": [
+                    83,
+                    54,
+                    297,
+                    74
+                  ],
+                  "selected": false
+                }
+              },
+              "checkbox_list": {
+                "native_bounds": [
+                  306,
+                  10,
+                  763,
+                  211
+                ],
+                "rows": [
+                  {
+                    "checkbox_paint": [
+                      306,
+                      13,
+                      324,
+                      31
+                    ],
+                    "checked": true,
+                    "label": "VOICEOVERS STOP WHEN POPUP CLOSED.",
+                    "label_glyphs": [
+                      328,
+                      16,
+                      539,
+                      30
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      37,
+                      324,
+                      55
+                    ],
+                    "checked": true,
+                    "label": "SECRET PROJECT MOVIES.",
+                    "label_glyphs": [
+                      329,
+                      40,
+                      460,
+                      54
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      61,
+                      324,
+                      79
+                    ],
+                    "checked": true,
+                    "label": "INTERLUDES.",
+                    "label_glyphs": [
+                      329,
+                      64,
+                      388,
+                      75
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      85,
+                      324,
+                      103
+                    ],
+                    "checked": true,
+                    "label": "MONUMENTS.",
+                    "label_glyphs": [
+                      329,
+                      88,
+                      399,
+                      99
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      109,
+                      324,
+                      127
+                    ],
+                    "checked": true,
+                    "label": "MAP ANIMATIONS.",
+                    "label_glyphs": [
+                      329,
+                      112,
+                      423,
+                      126
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      133,
+                      324,
+                      151
+                    ],
+                    "checked": true,
+                    "label": "SLIDING WINDOWS.",
+                    "label_glyphs": [
+                      329,
+                      136,
+                      423,
+                      150
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      157,
+                      324,
+                      175
+                    ],
+                    "checked": true,
+                    "label": "SLIDING SCROLLBARS.",
+                    "label_glyphs": [
+                      329,
+                      160,
+                      432,
+                      174
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      307,
+                      182,
+                      323,
+                      198
+                    ],
+                    "checked": false,
+                    "label": "WHOLE UNIT BLINKS.",
+                    "label_glyphs": [
+                      328,
+                      184,
+                      429,
+                      195
+                    ]
+                  }
+                ]
+              },
+              "native_window_bounds": [
+                50,
+                0,
+                828,
+                390
+              ],
+              "painted_edges": {
+                "top_frame": [
+                  66,
+                  0,
+                  778,
+                  6
+                ],
+                "volume_frame": [
+                  306,
+                  237,
+                  763,
+                  329
+                ]
+              },
+              "sliders": {
+                "MAIN": {
+                  "arrows": {
+                    "left": {
+                      "native_bounds": [
+                        432,
+                        238,
+                        452,
+                        258
+                      ],
+                      "painted_bounds": [
+                        436,
+                        240,
+                        450,
+                        256
+                      ]
+                    },
+                    "right": {
+                      "native_bounds": [
+                        740,
+                        238,
+                        760,
+                        258
+                      ],
+                      "painted_bounds": [
+                        742,
+                        240,
+                        756,
+                        256
+                      ]
+                    }
+                  },
+                  "native_bounds": [
+                    432,
+                    238,
+                    760,
+                    258
+                  ],
+                  "native_thumb_bounds": [
+                    720,
+                    238,
+                    740,
+                    258
+                  ],
+                  "painted_thumb_bounds": [
+                    721,
+                    239,
+                    739,
+                    257
+                  ],
+                  "range": [
+                    0,
+                    127
+                  ],
+                  "track_bounds": [
+                    452,
+                    238,
+                    740,
+                    258
+                  ],
+                  "value": 127
+                },
+                "MUSIC": {
+                  "arrows": {
+                    "left": {
+                      "native_bounds": [
+                        432,
+                        304,
+                        452,
+                        324
+                      ],
+                      "painted_bounds": [
+                        436,
+                        306,
+                        450,
+                        322
+                      ]
+                    },
+                    "right": {
+                      "native_bounds": [
+                        740,
+                        304,
+                        760,
+                        324
+                      ],
+                      "painted_bounds": [
+                        742,
+                        306,
+                        756,
+                        322
+                      ]
+                    }
+                  },
+                  "native_bounds": [
+                    432,
+                    304,
+                    760,
+                    324
+                  ],
+                  "native_thumb_bounds": [
+                    585,
+                    304,
+                    605,
+                    324
+                  ],
+                  "painted_thumb_bounds": [
+                    586,
+                    305,
+                    604,
+                    323
+                  ],
+                  "range": [
+                    0,
+                    127
+                  ],
+                  "track_bounds": [
+                    452,
+                    304,
+                    740,
+                    324
+                  ],
+                  "value": 63
+                },
+                "SFX": {
+                  "arrows": {
+                    "left": {
+                      "native_bounds": [
+                        432,
+                        282,
+                        452,
+                        302
+                      ],
+                      "painted_bounds": [
+                        436,
+                        284,
+                        450,
+                        300
+                      ]
+                    },
+                    "right": {
+                      "native_bounds": [
+                        740,
+                        282,
+                        760,
+                        302
+                      ],
+                      "painted_bounds": [
+                        742,
+                        284,
+                        756,
+                        300
+                      ]
+                    }
+                  },
+                  "native_bounds": [
+                    432,
+                    282,
+                    760,
+                    302
+                  ],
+                  "native_thumb_bounds": [
+                    652,
+                    282,
+                    672,
+                    302
+                  ],
+                  "painted_thumb_bounds": [
+                    653,
+                    283,
+                    671,
+                    301
+                  ],
+                  "range": [
+                    0,
+                    127
+                  ],
+                  "track_bounds": [
+                    452,
+                    282,
+                    740,
+                    302
+                  ],
+                  "value": 95
+                },
+                "VOICE": {
+                  "arrows": {
+                    "left": {
+                      "native_bounds": [
+                        432,
+                        260,
+                        452,
+                        280
+                      ],
+                      "painted_bounds": [
+                        436,
+                        262,
+                        450,
+                        278
+                      ]
+                    },
+                    "right": {
+                      "native_bounds": [
+                        740,
+                        260,
+                        760,
+                        280
+                      ],
+                      "painted_bounds": [
+                        742,
+                        262,
+                        756,
+                        278
+                      ]
+                    }
+                  },
+                  "native_bounds": [
+                    432,
+                    260,
+                    760,
+                    280
+                  ],
+                  "native_thumb_bounds": [
+                    631,
+                    260,
+                    651,
+                    280
+                  ],
+                  "painted_thumb_bounds": [
+                    632,
+                    261,
+                    650,
+                    279
+                  ],
+                  "range": [
+                    0,
+                    127
+                  ],
+                  "track_bounds": [
+                    452,
+                    260,
+                    740,
+                    280
+                  ],
+                  "value": 85
+                }
+              }
+            }
+          },
+          {
+            "id": "pending-cancel",
+            "native_whole_unit_blinks": false,
+            "panel": {
+              "buttons": {
+                "ADV. PREFERENCES": {
+                  "glyph_bounds": [
+                    132,
+                    37,
+                    253,
+                    47
+                  ],
+                  "highlighted": false,
+                  "label": "ADV. PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    32,
+                    297,
+                    52
+                  ],
+                  "painted_bounds": [
+                    83,
+                    32,
+                    297,
+                    52
+                  ],
+                  "selected": false
+                },
+                "AUDIO/VISUAL PREFERENCES": {
+                  "glyph_bounds": [
+                    104,
+                    103,
+                    280,
+                    113
+                  ],
+                  "highlighted": true,
+                  "label": "AUDIO/VISUAL PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    98,
+                    297,
+                    118
+                  ],
+                  "painted_bounds": [
+                    83,
+                    98,
+                    297,
+                    118
+                  ],
+                  "selected": true
+                },
+                "AUTOMATION PREFERENCES": {
+                  "glyph_bounds": [
+                    107,
+                    81,
+                    276,
+                    91
+                  ],
+                  "highlighted": false,
+                  "label": "AUTOMATION PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    76,
+                    297,
+                    96
+                  ],
+                  "painted_bounds": [
+                    83,
+                    76,
+                    297,
+                    96
+                  ],
+                  "selected": false
+                },
+                "CANCEL": {
+                  "glyph_bounds": [
+                    167,
+                    315,
+                    213,
+                    325
+                  ],
+                  "highlighted": false,
+                  "label": "CANCEL",
+                  "native_bounds": [
+                    83,
+                    310,
+                    297,
+                    330
+                  ],
+                  "painted_bounds": [
+                    83,
+                    310,
+                    297,
+                    330
+                  ],
+                  "selected": false
+                },
+                "GAMMA CORRECTION": {
+                  "glyph_bounds": [
+                    127,
+                    169,
+                    255,
+                    179
+                  ],
+                  "highlighted": false,
+                  "label": "GAMMA CORRECTION",
+                  "native_bounds": [
+                    83,
+                    164,
+                    297,
+                    184
+                  ],
+                  "painted_bounds": [
+                    83,
+                    164,
+                    297,
+                    184
+                  ],
+                  "selected": false
+                },
+                "MAIN": {
+                  "glyph_bounds": [
+                    341,
+                    245,
+                    397,
+                    255
+                  ],
+                  "highlighted": true,
+                  "label": "MAIN ON",
+                  "native_bounds": [
+                    309,
+                    240,
+                    429,
+                    260
+                  ],
+                  "painted_bounds": [
+                    309,
+                    240,
+                    429,
+                    260
+                  ],
+                  "selected": true
+                },
+                "MAP PREFERENCES": {
+                  "glyph_bounds": [
+                    134,
+                    125,
+                    253,
+                    138
+                  ],
+                  "highlighted": false,
+                  "label": "MAP PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    120,
+                    297,
+                    140
+                  ],
+                  "painted_bounds": [
+                    83,
+                    120,
+                    297,
+                    140
+                  ],
+                  "selected": false
+                },
+                "MUSIC": {
+                  "glyph_bounds": [
+                    337,
+                    311,
+                    401,
+                    321
+                  ],
+                  "highlighted": true,
+                  "label": "MUSIC ON",
+                  "native_bounds": [
+                    309,
+                    306,
+                    429,
+                    326
+                  ],
+                  "painted_bounds": [
+                    309,
+                    306,
+                    429,
+                    326
+                  ],
+                  "selected": true
+                },
+                "OK": {
+                  "glyph_bounds": [
+                    180,
+                    292,
+                    199,
+                    302
+                  ],
+                  "highlighted": false,
+                  "label": "OK",
+                  "native_bounds": [
+                    83,
+                    287,
+                    297,
+                    307
+                  ],
+                  "painted_bounds": [
+                    83,
+                    287,
+                    297,
+                    307
+                  ],
+                  "selected": false
+                },
+                "PREFERENCES": {
+                  "glyph_bounds": [
+                    150,
+                    15,
+                    235,
+                    25
+                  ],
+                  "highlighted": false,
+                  "label": "PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    10,
+                    297,
+                    30
+                  ],
+                  "painted_bounds": [
+                    83,
+                    10,
+                    297,
+                    30
+                  ],
+                  "selected": false
+                },
+                "RESTORE DEFAULTS": {
+                  "glyph_bounds": [
+                    134,
+                    269,
+                    250,
+                    279
+                  ],
+                  "highlighted": false,
+                  "label": "RESTORE DEFAULTS",
+                  "native_bounds": [
+                    83,
+                    264,
+                    297,
+                    284
+                  ],
+                  "painted_bounds": [
+                    83,
+                    264,
+                    297,
+                    284
+                  ],
+                  "selected": false
+                },
+                "SFX": {
+                  "glyph_bounds": [
+                    343,
+                    289,
+                    393,
+                    299
+                  ],
+                  "highlighted": true,
+                  "label": "SFX ON",
+                  "native_bounds": [
+                    309,
+                    284,
+                    429,
+                    304
+                  ],
+                  "painted_bounds": [
+                    309,
+                    284,
+                    429,
+                    304
+                  ],
+                  "selected": true
+                },
+                "VOICE": {
+                  "glyph_bounds": [
+                    338,
+                    267,
+                    400,
+                    277
+                  ],
+                  "highlighted": true,
+                  "label": "VOICE ON",
+                  "native_bounds": [
+                    309,
+                    262,
+                    429,
+                    282
+                  ],
+                  "painted_bounds": [
+                    309,
+                    262,
+                    429,
+                    282
+                  ],
+                  "selected": true
+                },
+                "WARNING PREFERENCES": {
+                  "glyph_bounds": [
+                    119,
+                    59,
+                    267,
+                    72
+                  ],
+                  "highlighted": false,
+                  "label": "WARNING PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    54,
+                    297,
+                    74
+                  ],
+                  "painted_bounds": [
+                    83,
+                    54,
+                    297,
+                    74
+                  ],
+                  "selected": false
+                }
+              },
+              "checkbox_list": {
+                "native_bounds": [
+                  306,
+                  10,
+                  763,
+                  211
+                ],
+                "rows": [
+                  {
+                    "checkbox_paint": [
+                      306,
+                      13,
+                      324,
+                      31
+                    ],
+                    "checked": true,
+                    "label": "VOICEOVERS STOP WHEN POPUP CLOSED.",
+                    "label_glyphs": [
+                      328,
+                      16,
+                      539,
+                      30
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      37,
+                      324,
+                      55
+                    ],
+                    "checked": true,
+                    "label": "SECRET PROJECT MOVIES.",
+                    "label_glyphs": [
+                      329,
+                      40,
+                      460,
+                      54
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      61,
+                      324,
+                      79
+                    ],
+                    "checked": true,
+                    "label": "INTERLUDES.",
+                    "label_glyphs": [
+                      329,
+                      64,
+                      388,
+                      75
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      85,
+                      324,
+                      103
+                    ],
+                    "checked": true,
+                    "label": "MONUMENTS.",
+                    "label_glyphs": [
+                      329,
+                      88,
+                      399,
+                      99
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      109,
+                      324,
+                      127
+                    ],
+                    "checked": true,
+                    "label": "MAP ANIMATIONS.",
+                    "label_glyphs": [
+                      329,
+                      112,
+                      423,
+                      126
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      133,
+                      324,
+                      151
+                    ],
+                    "checked": true,
+                    "label": "SLIDING WINDOWS.",
+                    "label_glyphs": [
+                      329,
+                      136,
+                      423,
+                      150
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      157,
+                      324,
+                      175
+                    ],
+                    "checked": true,
+                    "label": "SLIDING SCROLLBARS.",
+                    "label_glyphs": [
+                      329,
+                      160,
+                      432,
+                      174
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      181,
+                      324,
+                      199
+                    ],
+                    "checked": true,
+                    "label": "WHOLE UNIT BLINKS.",
+                    "label_glyphs": [
+                      328,
+                      184,
+                      429,
+                      195
+                    ]
+                  }
+                ]
+              },
+              "native_window_bounds": [
+                50,
+                0,
+                828,
+                390
+              ],
+              "painted_edges": {
+                "top_frame": [
+                  66,
+                  0,
+                  778,
+                  6
+                ],
+                "volume_frame": [
+                  306,
+                  237,
+                  763,
+                  329
+                ]
+              },
+              "sliders": {
+                "MAIN": {
+                  "arrows": {
+                    "left": {
+                      "native_bounds": [
+                        432,
+                        238,
+                        452,
+                        258
+                      ],
+                      "painted_bounds": [
+                        436,
+                        240,
+                        450,
+                        256
+                      ]
+                    },
+                    "right": {
+                      "native_bounds": [
+                        740,
+                        238,
+                        760,
+                        258
+                      ],
+                      "painted_bounds": [
+                        742,
+                        240,
+                        756,
+                        256
+                      ]
+                    }
+                  },
+                  "native_bounds": [
+                    432,
+                    238,
+                    760,
+                    258
+                  ],
+                  "native_thumb_bounds": [
+                    720,
+                    238,
+                    740,
+                    258
+                  ],
+                  "painted_thumb_bounds": [
+                    721,
+                    239,
+                    739,
+                    257
+                  ],
+                  "range": [
+                    0,
+                    127
+                  ],
+                  "track_bounds": [
+                    452,
+                    238,
+                    740,
+                    258
+                  ],
+                  "value": 127
+                },
+                "MUSIC": {
+                  "arrows": {
+                    "left": {
+                      "native_bounds": [
+                        432,
+                        304,
+                        452,
+                        324
+                      ],
+                      "painted_bounds": [
+                        436,
+                        306,
+                        450,
+                        322
+                      ]
+                    },
+                    "right": {
+                      "native_bounds": [
+                        740,
+                        304,
+                        760,
+                        324
+                      ],
+                      "painted_bounds": [
+                        742,
+                        306,
+                        756,
+                        322
+                      ]
+                    }
+                  },
+                  "native_bounds": [
+                    432,
+                    304,
+                    760,
+                    324
+                  ],
+                  "native_thumb_bounds": [
+                    585,
+                    304,
+                    605,
+                    324
+                  ],
+                  "painted_thumb_bounds": [
+                    586,
+                    305,
+                    604,
+                    323
+                  ],
+                  "range": [
+                    0,
+                    127
+                  ],
+                  "track_bounds": [
+                    452,
+                    304,
+                    740,
+                    324
+                  ],
+                  "value": 63
+                },
+                "SFX": {
+                  "arrows": {
+                    "left": {
+                      "native_bounds": [
+                        432,
+                        282,
+                        452,
+                        302
+                      ],
+                      "painted_bounds": [
+                        436,
+                        284,
+                        450,
+                        300
+                      ]
+                    },
+                    "right": {
+                      "native_bounds": [
+                        740,
+                        282,
+                        760,
+                        302
+                      ],
+                      "painted_bounds": [
+                        742,
+                        284,
+                        756,
+                        300
+                      ]
+                    }
+                  },
+                  "native_bounds": [
+                    432,
+                    282,
+                    760,
+                    302
+                  ],
+                  "native_thumb_bounds": [
+                    652,
+                    282,
+                    672,
+                    302
+                  ],
+                  "painted_thumb_bounds": [
+                    653,
+                    283,
+                    671,
+                    301
+                  ],
+                  "range": [
+                    0,
+                    127
+                  ],
+                  "track_bounds": [
+                    452,
+                    282,
+                    740,
+                    302
+                  ],
+                  "value": 95
+                },
+                "VOICE": {
+                  "arrows": {
+                    "left": {
+                      "native_bounds": [
+                        432,
+                        260,
+                        452,
+                        280
+                      ],
+                      "painted_bounds": [
+                        436,
+                        262,
+                        450,
+                        278
+                      ]
+                    },
+                    "right": {
+                      "native_bounds": [
+                        740,
+                        260,
+                        760,
+                        280
+                      ],
+                      "painted_bounds": [
+                        742,
+                        262,
+                        756,
+                        278
+                      ]
+                    }
+                  },
+                  "native_bounds": [
+                    432,
+                    260,
+                    760,
+                    280
+                  ],
+                  "native_thumb_bounds": [
+                    631,
+                    260,
+                    651,
+                    280
+                  ],
+                  "painted_thumb_bounds": [
+                    632,
+                    261,
+                    650,
+                    279
+                  ],
+                  "range": [
+                    0,
+                    127
+                  ],
+                  "track_bounds": [
+                    452,
+                    260,
+                    740,
+                    280
+                  ],
+                  "value": 85
+                }
+              }
+            }
+          },
+          {
+            "id": "cancel",
+            "map_controls": {
+              "menu": {
+                "bounds": [
+                  43,
+                  365,
+                  83,
+                  375
+                ],
+                "label": "MENU"
+              },
+              "turn_complete": {
+                "bounds": [
+                  615,
+                  412,
+                  733,
+                  422
+                ],
+                "label": "TURN COMPLETE"
+              }
+            },
+            "native_whole_unit_blinks": false,
+            "panel": null
+          },
+          {
+            "id": "reopen-canceled",
+            "native_whole_unit_blinks": false,
+            "panel": {
+              "buttons": {
+                "ADV. PREFERENCES": {
+                  "glyph_bounds": [
+                    132,
+                    37,
+                    253,
+                    47
+                  ],
+                  "highlighted": false,
+                  "label": "ADV. PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    32,
+                    297,
+                    52
+                  ],
+                  "painted_bounds": [
+                    83,
+                    32,
+                    297,
+                    52
+                  ],
+                  "selected": false
+                },
+                "AUDIO/VISUAL PREFERENCES": {
+                  "glyph_bounds": [
+                    104,
+                    103,
+                    280,
+                    113
+                  ],
+                  "highlighted": true,
+                  "label": "AUDIO/VISUAL PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    98,
+                    297,
+                    118
+                  ],
+                  "painted_bounds": [
+                    83,
+                    98,
+                    297,
+                    118
+                  ],
+                  "selected": true
+                },
+                "AUTOMATION PREFERENCES": {
+                  "glyph_bounds": [
+                    107,
+                    81,
+                    276,
+                    91
+                  ],
+                  "highlighted": false,
+                  "label": "AUTOMATION PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    76,
+                    297,
+                    96
+                  ],
+                  "painted_bounds": [
+                    83,
+                    76,
+                    297,
+                    96
+                  ],
+                  "selected": false
+                },
+                "CANCEL": {
+                  "glyph_bounds": [
+                    167,
+                    315,
+                    213,
+                    325
+                  ],
+                  "highlighted": false,
+                  "label": "CANCEL",
+                  "native_bounds": [
+                    83,
+                    310,
+                    297,
+                    330
+                  ],
+                  "painted_bounds": [
+                    83,
+                    310,
+                    297,
+                    330
+                  ],
+                  "selected": false
+                },
+                "GAMMA CORRECTION": {
+                  "glyph_bounds": [
+                    127,
+                    169,
+                    255,
+                    179
+                  ],
+                  "highlighted": false,
+                  "label": "GAMMA CORRECTION",
+                  "native_bounds": [
+                    83,
+                    164,
+                    297,
+                    184
+                  ],
+                  "painted_bounds": [
+                    83,
+                    164,
+                    297,
+                    184
+                  ],
+                  "selected": false
+                },
+                "MAIN": {
+                  "glyph_bounds": [
+                    341,
+                    245,
+                    397,
+                    255
+                  ],
+                  "highlighted": true,
+                  "label": "MAIN ON",
+                  "native_bounds": [
+                    309,
+                    240,
+                    429,
+                    260
+                  ],
+                  "painted_bounds": [
+                    309,
+                    240,
+                    429,
+                    260
+                  ],
+                  "selected": true
+                },
+                "MAP PREFERENCES": {
+                  "glyph_bounds": [
+                    134,
+                    125,
+                    253,
+                    138
+                  ],
+                  "highlighted": false,
+                  "label": "MAP PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    120,
+                    297,
+                    140
+                  ],
+                  "painted_bounds": [
+                    83,
+                    120,
+                    297,
+                    140
+                  ],
+                  "selected": false
+                },
+                "MUSIC": {
+                  "glyph_bounds": [
+                    337,
+                    311,
+                    401,
+                    321
+                  ],
+                  "highlighted": true,
+                  "label": "MUSIC ON",
+                  "native_bounds": [
+                    309,
+                    306,
+                    429,
+                    326
+                  ],
+                  "painted_bounds": [
+                    309,
+                    306,
+                    429,
+                    326
+                  ],
+                  "selected": true
+                },
+                "OK": {
+                  "glyph_bounds": [
+                    180,
+                    292,
+                    199,
+                    302
+                  ],
+                  "highlighted": false,
+                  "label": "OK",
+                  "native_bounds": [
+                    83,
+                    287,
+                    297,
+                    307
+                  ],
+                  "painted_bounds": [
+                    83,
+                    287,
+                    297,
+                    307
+                  ],
+                  "selected": false
+                },
+                "PREFERENCES": {
+                  "glyph_bounds": [
+                    150,
+                    15,
+                    235,
+                    25
+                  ],
+                  "highlighted": false,
+                  "label": "PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    10,
+                    297,
+                    30
+                  ],
+                  "painted_bounds": [
+                    83,
+                    10,
+                    297,
+                    30
+                  ],
+                  "selected": false
+                },
+                "RESTORE DEFAULTS": {
+                  "glyph_bounds": [
+                    134,
+                    269,
+                    250,
+                    279
+                  ],
+                  "highlighted": false,
+                  "label": "RESTORE DEFAULTS",
+                  "native_bounds": [
+                    83,
+                    264,
+                    297,
+                    284
+                  ],
+                  "painted_bounds": [
+                    83,
+                    264,
+                    297,
+                    284
+                  ],
+                  "selected": false
+                },
+                "SFX": {
+                  "glyph_bounds": [
+                    343,
+                    289,
+                    393,
+                    299
+                  ],
+                  "highlighted": true,
+                  "label": "SFX ON",
+                  "native_bounds": [
+                    309,
+                    284,
+                    429,
+                    304
+                  ],
+                  "painted_bounds": [
+                    309,
+                    284,
+                    429,
+                    304
+                  ],
+                  "selected": true
+                },
+                "VOICE": {
+                  "glyph_bounds": [
+                    338,
+                    267,
+                    400,
+                    277
+                  ],
+                  "highlighted": true,
+                  "label": "VOICE ON",
+                  "native_bounds": [
+                    309,
+                    262,
+                    429,
+                    282
+                  ],
+                  "painted_bounds": [
+                    309,
+                    262,
+                    429,
+                    282
+                  ],
+                  "selected": true
+                },
+                "WARNING PREFERENCES": {
+                  "glyph_bounds": [
+                    119,
+                    59,
+                    267,
+                    72
+                  ],
+                  "highlighted": false,
+                  "label": "WARNING PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    54,
+                    297,
+                    74
+                  ],
+                  "painted_bounds": [
+                    83,
+                    54,
+                    297,
+                    74
+                  ],
+                  "selected": false
+                }
+              },
+              "checkbox_list": {
+                "native_bounds": [
+                  306,
+                  10,
+                  763,
+                  211
+                ],
+                "rows": [
+                  {
+                    "checkbox_paint": [
+                      306,
+                      13,
+                      324,
+                      31
+                    ],
+                    "checked": true,
+                    "label": "VOICEOVERS STOP WHEN POPUP CLOSED.",
+                    "label_glyphs": [
+                      328,
+                      16,
+                      539,
+                      30
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      37,
+                      324,
+                      55
+                    ],
+                    "checked": true,
+                    "label": "SECRET PROJECT MOVIES.",
+                    "label_glyphs": [
+                      329,
+                      40,
+                      460,
+                      54
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      61,
+                      324,
+                      79
+                    ],
+                    "checked": true,
+                    "label": "INTERLUDES.",
+                    "label_glyphs": [
+                      329,
+                      64,
+                      388,
+                      75
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      85,
+                      324,
+                      103
+                    ],
+                    "checked": true,
+                    "label": "MONUMENTS.",
+                    "label_glyphs": [
+                      329,
+                      88,
+                      399,
+                      99
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      109,
+                      324,
+                      127
+                    ],
+                    "checked": true,
+                    "label": "MAP ANIMATIONS.",
+                    "label_glyphs": [
+                      329,
+                      112,
+                      423,
+                      126
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      133,
+                      324,
+                      151
+                    ],
+                    "checked": true,
+                    "label": "SLIDING WINDOWS.",
+                    "label_glyphs": [
+                      329,
+                      136,
+                      423,
+                      150
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      157,
+                      324,
+                      175
+                    ],
+                    "checked": true,
+                    "label": "SLIDING SCROLLBARS.",
+                    "label_glyphs": [
+                      329,
+                      160,
+                      432,
+                      174
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      307,
+                      182,
+                      323,
+                      198
+                    ],
+                    "checked": false,
+                    "label": "WHOLE UNIT BLINKS.",
+                    "label_glyphs": [
+                      328,
+                      184,
+                      429,
+                      195
+                    ]
+                  }
+                ]
+              },
+              "native_window_bounds": [
+                50,
+                0,
+                828,
+                390
+              ],
+              "painted_edges": {
+                "top_frame": [
+                  66,
+                  0,
+                  778,
+                  6
+                ],
+                "volume_frame": [
+                  306,
+                  237,
+                  763,
+                  329
+                ]
+              },
+              "sliders": {
+                "MAIN": {
+                  "arrows": {
+                    "left": {
+                      "native_bounds": [
+                        432,
+                        238,
+                        452,
+                        258
+                      ],
+                      "painted_bounds": [
+                        436,
+                        240,
+                        450,
+                        256
+                      ]
+                    },
+                    "right": {
+                      "native_bounds": [
+                        740,
+                        238,
+                        760,
+                        258
+                      ],
+                      "painted_bounds": [
+                        742,
+                        240,
+                        756,
+                        256
+                      ]
+                    }
+                  },
+                  "native_bounds": [
+                    432,
+                    238,
+                    760,
+                    258
+                  ],
+                  "native_thumb_bounds": [
+                    720,
+                    238,
+                    740,
+                    258
+                  ],
+                  "painted_thumb_bounds": [
+                    721,
+                    239,
+                    739,
+                    257
+                  ],
+                  "range": [
+                    0,
+                    127
+                  ],
+                  "track_bounds": [
+                    452,
+                    238,
+                    740,
+                    258
+                  ],
+                  "value": 127
+                },
+                "MUSIC": {
+                  "arrows": {
+                    "left": {
+                      "native_bounds": [
+                        432,
+                        304,
+                        452,
+                        324
+                      ],
+                      "painted_bounds": [
+                        436,
+                        306,
+                        450,
+                        322
+                      ]
+                    },
+                    "right": {
+                      "native_bounds": [
+                        740,
+                        304,
+                        760,
+                        324
+                      ],
+                      "painted_bounds": [
+                        742,
+                        306,
+                        756,
+                        322
+                      ]
+                    }
+                  },
+                  "native_bounds": [
+                    432,
+                    304,
+                    760,
+                    324
+                  ],
+                  "native_thumb_bounds": [
+                    585,
+                    304,
+                    605,
+                    324
+                  ],
+                  "painted_thumb_bounds": [
+                    586,
+                    305,
+                    604,
+                    323
+                  ],
+                  "range": [
+                    0,
+                    127
+                  ],
+                  "track_bounds": [
+                    452,
+                    304,
+                    740,
+                    324
+                  ],
+                  "value": 63
+                },
+                "SFX": {
+                  "arrows": {
+                    "left": {
+                      "native_bounds": [
+                        432,
+                        282,
+                        452,
+                        302
+                      ],
+                      "painted_bounds": [
+                        436,
+                        284,
+                        450,
+                        300
+                      ]
+                    },
+                    "right": {
+                      "native_bounds": [
+                        740,
+                        282,
+                        760,
+                        302
+                      ],
+                      "painted_bounds": [
+                        742,
+                        284,
+                        756,
+                        300
+                      ]
+                    }
+                  },
+                  "native_bounds": [
+                    432,
+                    282,
+                    760,
+                    302
+                  ],
+                  "native_thumb_bounds": [
+                    652,
+                    282,
+                    672,
+                    302
+                  ],
+                  "painted_thumb_bounds": [
+                    653,
+                    283,
+                    671,
+                    301
+                  ],
+                  "range": [
+                    0,
+                    127
+                  ],
+                  "track_bounds": [
+                    452,
+                    282,
+                    740,
+                    302
+                  ],
+                  "value": 95
+                },
+                "VOICE": {
+                  "arrows": {
+                    "left": {
+                      "native_bounds": [
+                        432,
+                        260,
+                        452,
+                        280
+                      ],
+                      "painted_bounds": [
+                        436,
+                        262,
+                        450,
+                        278
+                      ]
+                    },
+                    "right": {
+                      "native_bounds": [
+                        740,
+                        260,
+                        760,
+                        280
+                      ],
+                      "painted_bounds": [
+                        742,
+                        262,
+                        756,
+                        278
+                      ]
+                    }
+                  },
+                  "native_bounds": [
+                    432,
+                    260,
+                    760,
+                    280
+                  ],
+                  "native_thumb_bounds": [
+                    631,
+                    260,
+                    651,
+                    280
+                  ],
+                  "painted_thumb_bounds": [
+                    632,
+                    261,
+                    650,
+                    279
+                  ],
+                  "range": [
+                    0,
+                    127
+                  ],
+                  "track_bounds": [
+                    452,
+                    260,
+                    740,
+                    280
+                  ],
+                  "value": 85
+                }
+              }
+            }
+          },
+          {
+            "id": "pending-apply",
+            "native_whole_unit_blinks": false,
+            "panel": {
+              "buttons": {
+                "ADV. PREFERENCES": {
+                  "glyph_bounds": [
+                    132,
+                    37,
+                    253,
+                    47
+                  ],
+                  "highlighted": false,
+                  "label": "ADV. PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    32,
+                    297,
+                    52
+                  ],
+                  "painted_bounds": [
+                    83,
+                    32,
+                    297,
+                    52
+                  ],
+                  "selected": false
+                },
+                "AUDIO/VISUAL PREFERENCES": {
+                  "glyph_bounds": [
+                    104,
+                    103,
+                    280,
+                    113
+                  ],
+                  "highlighted": true,
+                  "label": "AUDIO/VISUAL PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    98,
+                    297,
+                    118
+                  ],
+                  "painted_bounds": [
+                    83,
+                    98,
+                    297,
+                    118
+                  ],
+                  "selected": true
+                },
+                "AUTOMATION PREFERENCES": {
+                  "glyph_bounds": [
+                    107,
+                    81,
+                    276,
+                    91
+                  ],
+                  "highlighted": false,
+                  "label": "AUTOMATION PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    76,
+                    297,
+                    96
+                  ],
+                  "painted_bounds": [
+                    83,
+                    76,
+                    297,
+                    96
+                  ],
+                  "selected": false
+                },
+                "CANCEL": {
+                  "glyph_bounds": [
+                    167,
+                    315,
+                    213,
+                    325
+                  ],
+                  "highlighted": false,
+                  "label": "CANCEL",
+                  "native_bounds": [
+                    83,
+                    310,
+                    297,
+                    330
+                  ],
+                  "painted_bounds": [
+                    83,
+                    310,
+                    297,
+                    330
+                  ],
+                  "selected": false
+                },
+                "GAMMA CORRECTION": {
+                  "glyph_bounds": [
+                    127,
+                    169,
+                    255,
+                    179
+                  ],
+                  "highlighted": false,
+                  "label": "GAMMA CORRECTION",
+                  "native_bounds": [
+                    83,
+                    164,
+                    297,
+                    184
+                  ],
+                  "painted_bounds": [
+                    83,
+                    164,
+                    297,
+                    184
+                  ],
+                  "selected": false
+                },
+                "MAIN": {
+                  "glyph_bounds": [
+                    341,
+                    245,
+                    397,
+                    255
+                  ],
+                  "highlighted": true,
+                  "label": "MAIN ON",
+                  "native_bounds": [
+                    309,
+                    240,
+                    429,
+                    260
+                  ],
+                  "painted_bounds": [
+                    309,
+                    240,
+                    429,
+                    260
+                  ],
+                  "selected": true
+                },
+                "MAP PREFERENCES": {
+                  "glyph_bounds": [
+                    134,
+                    125,
+                    253,
+                    138
+                  ],
+                  "highlighted": false,
+                  "label": "MAP PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    120,
+                    297,
+                    140
+                  ],
+                  "painted_bounds": [
+                    83,
+                    120,
+                    297,
+                    140
+                  ],
+                  "selected": false
+                },
+                "MUSIC": {
+                  "glyph_bounds": [
+                    337,
+                    311,
+                    401,
+                    321
+                  ],
+                  "highlighted": true,
+                  "label": "MUSIC ON",
+                  "native_bounds": [
+                    309,
+                    306,
+                    429,
+                    326
+                  ],
+                  "painted_bounds": [
+                    309,
+                    306,
+                    429,
+                    326
+                  ],
+                  "selected": true
+                },
+                "OK": {
+                  "glyph_bounds": [
+                    180,
+                    292,
+                    199,
+                    302
+                  ],
+                  "highlighted": false,
+                  "label": "OK",
+                  "native_bounds": [
+                    83,
+                    287,
+                    297,
+                    307
+                  ],
+                  "painted_bounds": [
+                    83,
+                    287,
+                    297,
+                    307
+                  ],
+                  "selected": false
+                },
+                "PREFERENCES": {
+                  "glyph_bounds": [
+                    150,
+                    15,
+                    235,
+                    25
+                  ],
+                  "highlighted": false,
+                  "label": "PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    10,
+                    297,
+                    30
+                  ],
+                  "painted_bounds": [
+                    83,
+                    10,
+                    297,
+                    30
+                  ],
+                  "selected": false
+                },
+                "RESTORE DEFAULTS": {
+                  "glyph_bounds": [
+                    134,
+                    269,
+                    250,
+                    279
+                  ],
+                  "highlighted": false,
+                  "label": "RESTORE DEFAULTS",
+                  "native_bounds": [
+                    83,
+                    264,
+                    297,
+                    284
+                  ],
+                  "painted_bounds": [
+                    83,
+                    264,
+                    297,
+                    284
+                  ],
+                  "selected": false
+                },
+                "SFX": {
+                  "glyph_bounds": [
+                    343,
+                    289,
+                    393,
+                    299
+                  ],
+                  "highlighted": true,
+                  "label": "SFX ON",
+                  "native_bounds": [
+                    309,
+                    284,
+                    429,
+                    304
+                  ],
+                  "painted_bounds": [
+                    309,
+                    284,
+                    429,
+                    304
+                  ],
+                  "selected": true
+                },
+                "VOICE": {
+                  "glyph_bounds": [
+                    338,
+                    267,
+                    400,
+                    277
+                  ],
+                  "highlighted": true,
+                  "label": "VOICE ON",
+                  "native_bounds": [
+                    309,
+                    262,
+                    429,
+                    282
+                  ],
+                  "painted_bounds": [
+                    309,
+                    262,
+                    429,
+                    282
+                  ],
+                  "selected": true
+                },
+                "WARNING PREFERENCES": {
+                  "glyph_bounds": [
+                    119,
+                    59,
+                    267,
+                    72
+                  ],
+                  "highlighted": false,
+                  "label": "WARNING PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    54,
+                    297,
+                    74
+                  ],
+                  "painted_bounds": [
+                    83,
+                    54,
+                    297,
+                    74
+                  ],
+                  "selected": false
+                }
+              },
+              "checkbox_list": {
+                "native_bounds": [
+                  306,
+                  10,
+                  763,
+                  211
+                ],
+                "rows": [
+                  {
+                    "checkbox_paint": [
+                      306,
+                      13,
+                      324,
+                      31
+                    ],
+                    "checked": true,
+                    "label": "VOICEOVERS STOP WHEN POPUP CLOSED.",
+                    "label_glyphs": [
+                      328,
+                      16,
+                      539,
+                      30
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      37,
+                      324,
+                      55
+                    ],
+                    "checked": true,
+                    "label": "SECRET PROJECT MOVIES.",
+                    "label_glyphs": [
+                      329,
+                      40,
+                      460,
+                      54
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      61,
+                      324,
+                      79
+                    ],
+                    "checked": true,
+                    "label": "INTERLUDES.",
+                    "label_glyphs": [
+                      329,
+                      64,
+                      388,
+                      75
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      85,
+                      324,
+                      103
+                    ],
+                    "checked": true,
+                    "label": "MONUMENTS.",
+                    "label_glyphs": [
+                      329,
+                      88,
+                      399,
+                      99
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      109,
+                      324,
+                      127
+                    ],
+                    "checked": true,
+                    "label": "MAP ANIMATIONS.",
+                    "label_glyphs": [
+                      329,
+                      112,
+                      423,
+                      126
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      133,
+                      324,
+                      151
+                    ],
+                    "checked": true,
+                    "label": "SLIDING WINDOWS.",
+                    "label_glyphs": [
+                      329,
+                      136,
+                      423,
+                      150
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      157,
+                      324,
+                      175
+                    ],
+                    "checked": true,
+                    "label": "SLIDING SCROLLBARS.",
+                    "label_glyphs": [
+                      329,
+                      160,
+                      432,
+                      174
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      181,
+                      324,
+                      199
+                    ],
+                    "checked": true,
+                    "label": "WHOLE UNIT BLINKS.",
+                    "label_glyphs": [
+                      328,
+                      184,
+                      429,
+                      195
+                    ]
+                  }
+                ]
+              },
+              "native_window_bounds": [
+                50,
+                0,
+                828,
+                390
+              ],
+              "painted_edges": {
+                "top_frame": [
+                  66,
+                  0,
+                  778,
+                  6
+                ],
+                "volume_frame": [
+                  306,
+                  237,
+                  763,
+                  329
+                ]
+              },
+              "sliders": {
+                "MAIN": {
+                  "arrows": {
+                    "left": {
+                      "native_bounds": [
+                        432,
+                        238,
+                        452,
+                        258
+                      ],
+                      "painted_bounds": [
+                        436,
+                        240,
+                        450,
+                        256
+                      ]
+                    },
+                    "right": {
+                      "native_bounds": [
+                        740,
+                        238,
+                        760,
+                        258
+                      ],
+                      "painted_bounds": [
+                        742,
+                        240,
+                        756,
+                        256
+                      ]
+                    }
+                  },
+                  "native_bounds": [
+                    432,
+                    238,
+                    760,
+                    258
+                  ],
+                  "native_thumb_bounds": [
+                    720,
+                    238,
+                    740,
+                    258
+                  ],
+                  "painted_thumb_bounds": [
+                    721,
+                    239,
+                    739,
+                    257
+                  ],
+                  "range": [
+                    0,
+                    127
+                  ],
+                  "track_bounds": [
+                    452,
+                    238,
+                    740,
+                    258
+                  ],
+                  "value": 127
+                },
+                "MUSIC": {
+                  "arrows": {
+                    "left": {
+                      "native_bounds": [
+                        432,
+                        304,
+                        452,
+                        324
+                      ],
+                      "painted_bounds": [
+                        436,
+                        306,
+                        450,
+                        322
+                      ]
+                    },
+                    "right": {
+                      "native_bounds": [
+                        740,
+                        304,
+                        760,
+                        324
+                      ],
+                      "painted_bounds": [
+                        742,
+                        306,
+                        756,
+                        322
+                      ]
+                    }
+                  },
+                  "native_bounds": [
+                    432,
+                    304,
+                    760,
+                    324
+                  ],
+                  "native_thumb_bounds": [
+                    585,
+                    304,
+                    605,
+                    324
+                  ],
+                  "painted_thumb_bounds": [
+                    586,
+                    305,
+                    604,
+                    323
+                  ],
+                  "range": [
+                    0,
+                    127
+                  ],
+                  "track_bounds": [
+                    452,
+                    304,
+                    740,
+                    324
+                  ],
+                  "value": 63
+                },
+                "SFX": {
+                  "arrows": {
+                    "left": {
+                      "native_bounds": [
+                        432,
+                        282,
+                        452,
+                        302
+                      ],
+                      "painted_bounds": [
+                        436,
+                        284,
+                        450,
+                        300
+                      ]
+                    },
+                    "right": {
+                      "native_bounds": [
+                        740,
+                        282,
+                        760,
+                        302
+                      ],
+                      "painted_bounds": [
+                        742,
+                        284,
+                        756,
+                        300
+                      ]
+                    }
+                  },
+                  "native_bounds": [
+                    432,
+                    282,
+                    760,
+                    302
+                  ],
+                  "native_thumb_bounds": [
+                    652,
+                    282,
+                    672,
+                    302
+                  ],
+                  "painted_thumb_bounds": [
+                    653,
+                    283,
+                    671,
+                    301
+                  ],
+                  "range": [
+                    0,
+                    127
+                  ],
+                  "track_bounds": [
+                    452,
+                    282,
+                    740,
+                    302
+                  ],
+                  "value": 95
+                },
+                "VOICE": {
+                  "arrows": {
+                    "left": {
+                      "native_bounds": [
+                        432,
+                        260,
+                        452,
+                        280
+                      ],
+                      "painted_bounds": [
+                        436,
+                        262,
+                        450,
+                        278
+                      ]
+                    },
+                    "right": {
+                      "native_bounds": [
+                        740,
+                        260,
+                        760,
+                        280
+                      ],
+                      "painted_bounds": [
+                        742,
+                        262,
+                        756,
+                        278
+                      ]
+                    }
+                  },
+                  "native_bounds": [
+                    432,
+                    260,
+                    760,
+                    280
+                  ],
+                  "native_thumb_bounds": [
+                    631,
+                    260,
+                    651,
+                    280
+                  ],
+                  "painted_thumb_bounds": [
+                    632,
+                    261,
+                    650,
+                    279
+                  ],
+                  "range": [
+                    0,
+                    127
+                  ],
+                  "track_bounds": [
+                    452,
+                    260,
+                    740,
+                    280
+                  ],
+                  "value": 85
+                }
+              }
+            }
+          },
+          {
+            "id": "apply",
+            "map_controls": {
+              "menu": {
+                "bounds": [
+                  43,
+                  365,
+                  83,
+                  375
+                ],
+                "label": "MENU"
+              },
+              "turn_complete": {
+                "bounds": [
+                  615,
+                  412,
+                  733,
+                  422
+                ],
+                "label": "TURN COMPLETE"
+              }
+            },
+            "native_whole_unit_blinks": true,
+            "panel": null
+          },
+          {
+            "id": "reopen-applied",
+            "native_whole_unit_blinks": true,
+            "panel": {
+              "buttons": {
+                "ADV. PREFERENCES": {
+                  "glyph_bounds": [
+                    132,
+                    37,
+                    253,
+                    47
+                  ],
+                  "highlighted": false,
+                  "label": "ADV. PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    32,
+                    297,
+                    52
+                  ],
+                  "painted_bounds": [
+                    83,
+                    32,
+                    297,
+                    52
+                  ],
+                  "selected": false
+                },
+                "AUDIO/VISUAL PREFERENCES": {
+                  "glyph_bounds": [
+                    104,
+                    103,
+                    280,
+                    113
+                  ],
+                  "highlighted": true,
+                  "label": "AUDIO/VISUAL PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    98,
+                    297,
+                    118
+                  ],
+                  "painted_bounds": [
+                    83,
+                    98,
+                    297,
+                    118
+                  ],
+                  "selected": true
+                },
+                "AUTOMATION PREFERENCES": {
+                  "glyph_bounds": [
+                    107,
+                    81,
+                    276,
+                    91
+                  ],
+                  "highlighted": false,
+                  "label": "AUTOMATION PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    76,
+                    297,
+                    96
+                  ],
+                  "painted_bounds": [
+                    83,
+                    76,
+                    297,
+                    96
+                  ],
+                  "selected": false
+                },
+                "CANCEL": {
+                  "glyph_bounds": [
+                    167,
+                    315,
+                    213,
+                    325
+                  ],
+                  "highlighted": false,
+                  "label": "CANCEL",
+                  "native_bounds": [
+                    83,
+                    310,
+                    297,
+                    330
+                  ],
+                  "painted_bounds": [
+                    83,
+                    310,
+                    297,
+                    330
+                  ],
+                  "selected": false
+                },
+                "GAMMA CORRECTION": {
+                  "glyph_bounds": [
+                    127,
+                    169,
+                    255,
+                    179
+                  ],
+                  "highlighted": false,
+                  "label": "GAMMA CORRECTION",
+                  "native_bounds": [
+                    83,
+                    164,
+                    297,
+                    184
+                  ],
+                  "painted_bounds": [
+                    83,
+                    164,
+                    297,
+                    184
+                  ],
+                  "selected": false
+                },
+                "MAIN": {
+                  "glyph_bounds": [
+                    341,
+                    245,
+                    397,
+                    255
+                  ],
+                  "highlighted": true,
+                  "label": "MAIN ON",
+                  "native_bounds": [
+                    309,
+                    240,
+                    429,
+                    260
+                  ],
+                  "painted_bounds": [
+                    309,
+                    240,
+                    429,
+                    260
+                  ],
+                  "selected": true
+                },
+                "MAP PREFERENCES": {
+                  "glyph_bounds": [
+                    134,
+                    125,
+                    253,
+                    138
+                  ],
+                  "highlighted": false,
+                  "label": "MAP PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    120,
+                    297,
+                    140
+                  ],
+                  "painted_bounds": [
+                    83,
+                    120,
+                    297,
+                    140
+                  ],
+                  "selected": false
+                },
+                "MUSIC": {
+                  "glyph_bounds": [
+                    337,
+                    311,
+                    401,
+                    321
+                  ],
+                  "highlighted": true,
+                  "label": "MUSIC ON",
+                  "native_bounds": [
+                    309,
+                    306,
+                    429,
+                    326
+                  ],
+                  "painted_bounds": [
+                    309,
+                    306,
+                    429,
+                    326
+                  ],
+                  "selected": true
+                },
+                "OK": {
+                  "glyph_bounds": [
+                    180,
+                    292,
+                    199,
+                    302
+                  ],
+                  "highlighted": false,
+                  "label": "OK",
+                  "native_bounds": [
+                    83,
+                    287,
+                    297,
+                    307
+                  ],
+                  "painted_bounds": [
+                    83,
+                    287,
+                    297,
+                    307
+                  ],
+                  "selected": false
+                },
+                "PREFERENCES": {
+                  "glyph_bounds": [
+                    150,
+                    15,
+                    235,
+                    25
+                  ],
+                  "highlighted": false,
+                  "label": "PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    10,
+                    297,
+                    30
+                  ],
+                  "painted_bounds": [
+                    83,
+                    10,
+                    297,
+                    30
+                  ],
+                  "selected": false
+                },
+                "RESTORE DEFAULTS": {
+                  "glyph_bounds": [
+                    134,
+                    269,
+                    250,
+                    279
+                  ],
+                  "highlighted": false,
+                  "label": "RESTORE DEFAULTS",
+                  "native_bounds": [
+                    83,
+                    264,
+                    297,
+                    284
+                  ],
+                  "painted_bounds": [
+                    83,
+                    264,
+                    297,
+                    284
+                  ],
+                  "selected": false
+                },
+                "SFX": {
+                  "glyph_bounds": [
+                    343,
+                    289,
+                    393,
+                    299
+                  ],
+                  "highlighted": true,
+                  "label": "SFX ON",
+                  "native_bounds": [
+                    309,
+                    284,
+                    429,
+                    304
+                  ],
+                  "painted_bounds": [
+                    309,
+                    284,
+                    429,
+                    304
+                  ],
+                  "selected": true
+                },
+                "VOICE": {
+                  "glyph_bounds": [
+                    338,
+                    267,
+                    400,
+                    277
+                  ],
+                  "highlighted": true,
+                  "label": "VOICE ON",
+                  "native_bounds": [
+                    309,
+                    262,
+                    429,
+                    282
+                  ],
+                  "painted_bounds": [
+                    309,
+                    262,
+                    429,
+                    282
+                  ],
+                  "selected": true
+                },
+                "WARNING PREFERENCES": {
+                  "glyph_bounds": [
+                    119,
+                    59,
+                    267,
+                    72
+                  ],
+                  "highlighted": false,
+                  "label": "WARNING PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    54,
+                    297,
+                    74
+                  ],
+                  "painted_bounds": [
+                    83,
+                    54,
+                    297,
+                    74
+                  ],
+                  "selected": false
+                }
+              },
+              "checkbox_list": {
+                "native_bounds": [
+                  306,
+                  10,
+                  763,
+                  211
+                ],
+                "rows": [
+                  {
+                    "checkbox_paint": [
+                      306,
+                      13,
+                      324,
+                      31
+                    ],
+                    "checked": true,
+                    "label": "VOICEOVERS STOP WHEN POPUP CLOSED.",
+                    "label_glyphs": [
+                      328,
+                      16,
+                      539,
+                      30
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      37,
+                      324,
+                      55
+                    ],
+                    "checked": true,
+                    "label": "SECRET PROJECT MOVIES.",
+                    "label_glyphs": [
+                      329,
+                      40,
+                      460,
+                      54
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      61,
+                      324,
+                      79
+                    ],
+                    "checked": true,
+                    "label": "INTERLUDES.",
+                    "label_glyphs": [
+                      329,
+                      64,
+                      388,
+                      75
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      85,
+                      324,
+                      103
+                    ],
+                    "checked": true,
+                    "label": "MONUMENTS.",
+                    "label_glyphs": [
+                      329,
+                      88,
+                      399,
+                      99
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      109,
+                      324,
+                      127
+                    ],
+                    "checked": true,
+                    "label": "MAP ANIMATIONS.",
+                    "label_glyphs": [
+                      329,
+                      112,
+                      423,
+                      126
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      133,
+                      324,
+                      151
+                    ],
+                    "checked": true,
+                    "label": "SLIDING WINDOWS.",
+                    "label_glyphs": [
+                      329,
+                      136,
+                      423,
+                      150
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      157,
+                      324,
+                      175
+                    ],
+                    "checked": true,
+                    "label": "SLIDING SCROLLBARS.",
+                    "label_glyphs": [
+                      329,
+                      160,
+                      432,
+                      174
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      181,
+                      324,
+                      199
+                    ],
+                    "checked": true,
+                    "label": "WHOLE UNIT BLINKS.",
+                    "label_glyphs": [
+                      328,
+                      184,
+                      429,
+                      195
+                    ]
+                  }
+                ]
+              },
+              "native_window_bounds": [
+                50,
+                0,
+                828,
+                390
+              ],
+              "painted_edges": {
+                "top_frame": [
+                  66,
+                  0,
+                  778,
+                  6
+                ],
+                "volume_frame": [
+                  306,
+                  237,
+                  763,
+                  329
+                ]
+              },
+              "sliders": {
+                "MAIN": {
+                  "arrows": {
+                    "left": {
+                      "native_bounds": [
+                        432,
+                        238,
+                        452,
+                        258
+                      ],
+                      "painted_bounds": [
+                        436,
+                        240,
+                        450,
+                        256
+                      ]
+                    },
+                    "right": {
+                      "native_bounds": [
+                        740,
+                        238,
+                        760,
+                        258
+                      ],
+                      "painted_bounds": [
+                        742,
+                        240,
+                        756,
+                        256
+                      ]
+                    }
+                  },
+                  "native_bounds": [
+                    432,
+                    238,
+                    760,
+                    258
+                  ],
+                  "native_thumb_bounds": [
+                    720,
+                    238,
+                    740,
+                    258
+                  ],
+                  "painted_thumb_bounds": [
+                    721,
+                    239,
+                    739,
+                    257
+                  ],
+                  "range": [
+                    0,
+                    127
+                  ],
+                  "track_bounds": [
+                    452,
+                    238,
+                    740,
+                    258
+                  ],
+                  "value": 127
+                },
+                "MUSIC": {
+                  "arrows": {
+                    "left": {
+                      "native_bounds": [
+                        432,
+                        304,
+                        452,
+                        324
+                      ],
+                      "painted_bounds": [
+                        436,
+                        306,
+                        450,
+                        322
+                      ]
+                    },
+                    "right": {
+                      "native_bounds": [
+                        740,
+                        304,
+                        760,
+                        324
+                      ],
+                      "painted_bounds": [
+                        742,
+                        306,
+                        756,
+                        322
+                      ]
+                    }
+                  },
+                  "native_bounds": [
+                    432,
+                    304,
+                    760,
+                    324
+                  ],
+                  "native_thumb_bounds": [
+                    585,
+                    304,
+                    605,
+                    324
+                  ],
+                  "painted_thumb_bounds": [
+                    586,
+                    305,
+                    604,
+                    323
+                  ],
+                  "range": [
+                    0,
+                    127
+                  ],
+                  "track_bounds": [
+                    452,
+                    304,
+                    740,
+                    324
+                  ],
+                  "value": 63
+                },
+                "SFX": {
+                  "arrows": {
+                    "left": {
+                      "native_bounds": [
+                        432,
+                        282,
+                        452,
+                        302
+                      ],
+                      "painted_bounds": [
+                        436,
+                        284,
+                        450,
+                        300
+                      ]
+                    },
+                    "right": {
+                      "native_bounds": [
+                        740,
+                        282,
+                        760,
+                        302
+                      ],
+                      "painted_bounds": [
+                        742,
+                        284,
+                        756,
+                        300
+                      ]
+                    }
+                  },
+                  "native_bounds": [
+                    432,
+                    282,
+                    760,
+                    302
+                  ],
+                  "native_thumb_bounds": [
+                    652,
+                    282,
+                    672,
+                    302
+                  ],
+                  "painted_thumb_bounds": [
+                    653,
+                    283,
+                    671,
+                    301
+                  ],
+                  "range": [
+                    0,
+                    127
+                  ],
+                  "track_bounds": [
+                    452,
+                    282,
+                    740,
+                    302
+                  ],
+                  "value": 95
+                },
+                "VOICE": {
+                  "arrows": {
+                    "left": {
+                      "native_bounds": [
+                        432,
+                        260,
+                        452,
+                        280
+                      ],
+                      "painted_bounds": [
+                        436,
+                        262,
+                        450,
+                        278
+                      ]
+                    },
+                    "right": {
+                      "native_bounds": [
+                        740,
+                        260,
+                        760,
+                        280
+                      ],
+                      "painted_bounds": [
+                        742,
+                        262,
+                        756,
+                        278
+                      ]
+                    }
+                  },
+                  "native_bounds": [
+                    432,
+                    260,
+                    760,
+                    280
+                  ],
+                  "native_thumb_bounds": [
+                    631,
+                    260,
+                    651,
+                    280
+                  ],
+                  "painted_thumb_bounds": [
+                    632,
+                    261,
+                    650,
+                    279
+                  ],
+                  "range": [
+                    0,
+                    127
+                  ],
+                  "track_bounds": [
+                    452,
+                    260,
+                    740,
+                    280
+                  ],
+                  "value": 85
+                }
+              }
+            }
+          },
+          {
+            "id": "pending-restore",
+            "native_whole_unit_blinks": true,
+            "panel": {
+              "buttons": {
+                "ADV. PREFERENCES": {
+                  "glyph_bounds": [
+                    132,
+                    37,
+                    253,
+                    47
+                  ],
+                  "highlighted": false,
+                  "label": "ADV. PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    32,
+                    297,
+                    52
+                  ],
+                  "painted_bounds": [
+                    83,
+                    32,
+                    297,
+                    52
+                  ],
+                  "selected": false
+                },
+                "AUDIO/VISUAL PREFERENCES": {
+                  "glyph_bounds": [
+                    104,
+                    103,
+                    280,
+                    113
+                  ],
+                  "highlighted": true,
+                  "label": "AUDIO/VISUAL PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    98,
+                    297,
+                    118
+                  ],
+                  "painted_bounds": [
+                    83,
+                    98,
+                    297,
+                    118
+                  ],
+                  "selected": true
+                },
+                "AUTOMATION PREFERENCES": {
+                  "glyph_bounds": [
+                    107,
+                    81,
+                    276,
+                    91
+                  ],
+                  "highlighted": false,
+                  "label": "AUTOMATION PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    76,
+                    297,
+                    96
+                  ],
+                  "painted_bounds": [
+                    83,
+                    76,
+                    297,
+                    96
+                  ],
+                  "selected": false
+                },
+                "CANCEL": {
+                  "glyph_bounds": [
+                    167,
+                    315,
+                    213,
+                    325
+                  ],
+                  "highlighted": false,
+                  "label": "CANCEL",
+                  "native_bounds": [
+                    83,
+                    310,
+                    297,
+                    330
+                  ],
+                  "painted_bounds": [
+                    83,
+                    310,
+                    297,
+                    330
+                  ],
+                  "selected": false
+                },
+                "GAMMA CORRECTION": {
+                  "glyph_bounds": [
+                    127,
+                    169,
+                    255,
+                    179
+                  ],
+                  "highlighted": false,
+                  "label": "GAMMA CORRECTION",
+                  "native_bounds": [
+                    83,
+                    164,
+                    297,
+                    184
+                  ],
+                  "painted_bounds": [
+                    83,
+                    164,
+                    297,
+                    184
+                  ],
+                  "selected": false
+                },
+                "MAIN": {
+                  "glyph_bounds": [
+                    341,
+                    245,
+                    397,
+                    255
+                  ],
+                  "highlighted": true,
+                  "label": "MAIN ON",
+                  "native_bounds": [
+                    309,
+                    240,
+                    429,
+                    260
+                  ],
+                  "painted_bounds": [
+                    309,
+                    240,
+                    429,
+                    260
+                  ],
+                  "selected": true
+                },
+                "MAP PREFERENCES": {
+                  "glyph_bounds": [
+                    134,
+                    125,
+                    253,
+                    138
+                  ],
+                  "highlighted": false,
+                  "label": "MAP PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    120,
+                    297,
+                    140
+                  ],
+                  "painted_bounds": [
+                    83,
+                    120,
+                    297,
+                    140
+                  ],
+                  "selected": false
+                },
+                "MUSIC": {
+                  "glyph_bounds": [
+                    337,
+                    311,
+                    401,
+                    321
+                  ],
+                  "highlighted": true,
+                  "label": "MUSIC ON",
+                  "native_bounds": [
+                    309,
+                    306,
+                    429,
+                    326
+                  ],
+                  "painted_bounds": [
+                    309,
+                    306,
+                    429,
+                    326
+                  ],
+                  "selected": true
+                },
+                "OK": {
+                  "glyph_bounds": [
+                    180,
+                    292,
+                    199,
+                    302
+                  ],
+                  "highlighted": false,
+                  "label": "OK",
+                  "native_bounds": [
+                    83,
+                    287,
+                    297,
+                    307
+                  ],
+                  "painted_bounds": [
+                    83,
+                    287,
+                    297,
+                    307
+                  ],
+                  "selected": false
+                },
+                "PREFERENCES": {
+                  "glyph_bounds": [
+                    150,
+                    15,
+                    235,
+                    25
+                  ],
+                  "highlighted": false,
+                  "label": "PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    10,
+                    297,
+                    30
+                  ],
+                  "painted_bounds": [
+                    83,
+                    10,
+                    297,
+                    30
+                  ],
+                  "selected": false
+                },
+                "RESTORE DEFAULTS": {
+                  "glyph_bounds": [
+                    134,
+                    269,
+                    250,
+                    279
+                  ],
+                  "highlighted": false,
+                  "label": "RESTORE DEFAULTS",
+                  "native_bounds": [
+                    83,
+                    264,
+                    297,
+                    284
+                  ],
+                  "painted_bounds": [
+                    83,
+                    264,
+                    297,
+                    284
+                  ],
+                  "selected": false
+                },
+                "SFX": {
+                  "glyph_bounds": [
+                    343,
+                    289,
+                    393,
+                    299
+                  ],
+                  "highlighted": true,
+                  "label": "SFX ON",
+                  "native_bounds": [
+                    309,
+                    284,
+                    429,
+                    304
+                  ],
+                  "painted_bounds": [
+                    309,
+                    284,
+                    429,
+                    304
+                  ],
+                  "selected": true
+                },
+                "VOICE": {
+                  "glyph_bounds": [
+                    338,
+                    267,
+                    400,
+                    277
+                  ],
+                  "highlighted": true,
+                  "label": "VOICE ON",
+                  "native_bounds": [
+                    309,
+                    262,
+                    429,
+                    282
+                  ],
+                  "painted_bounds": [
+                    309,
+                    262,
+                    429,
+                    282
+                  ],
+                  "selected": true
+                },
+                "WARNING PREFERENCES": {
+                  "glyph_bounds": [
+                    119,
+                    59,
+                    267,
+                    72
+                  ],
+                  "highlighted": false,
+                  "label": "WARNING PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    54,
+                    297,
+                    74
+                  ],
+                  "painted_bounds": [
+                    83,
+                    54,
+                    297,
+                    74
+                  ],
+                  "selected": false
+                }
+              },
+              "checkbox_list": {
+                "native_bounds": [
+                  306,
+                  10,
+                  763,
+                  211
+                ],
+                "rows": [
+                  {
+                    "checkbox_paint": [
+                      306,
+                      13,
+                      324,
+                      31
+                    ],
+                    "checked": true,
+                    "label": "VOICEOVERS STOP WHEN POPUP CLOSED.",
+                    "label_glyphs": [
+                      328,
+                      16,
+                      539,
+                      30
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      37,
+                      324,
+                      55
+                    ],
+                    "checked": true,
+                    "label": "SECRET PROJECT MOVIES.",
+                    "label_glyphs": [
+                      329,
+                      40,
+                      460,
+                      54
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      61,
+                      324,
+                      79
+                    ],
+                    "checked": true,
+                    "label": "INTERLUDES.",
+                    "label_glyphs": [
+                      329,
+                      64,
+                      388,
+                      75
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      85,
+                      324,
+                      103
+                    ],
+                    "checked": true,
+                    "label": "MONUMENTS.",
+                    "label_glyphs": [
+                      329,
+                      88,
+                      399,
+                      99
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      109,
+                      324,
+                      127
+                    ],
+                    "checked": true,
+                    "label": "MAP ANIMATIONS.",
+                    "label_glyphs": [
+                      329,
+                      112,
+                      423,
+                      126
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      133,
+                      324,
+                      151
+                    ],
+                    "checked": true,
+                    "label": "SLIDING WINDOWS.",
+                    "label_glyphs": [
+                      329,
+                      136,
+                      423,
+                      150
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      157,
+                      324,
+                      175
+                    ],
+                    "checked": true,
+                    "label": "SLIDING SCROLLBARS.",
+                    "label_glyphs": [
+                      329,
+                      160,
+                      432,
+                      174
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      307,
+                      182,
+                      323,
+                      198
+                    ],
+                    "checked": false,
+                    "label": "WHOLE UNIT BLINKS.",
+                    "label_glyphs": [
+                      328,
+                      184,
+                      429,
+                      195
+                    ]
+                  }
+                ]
+              },
+              "native_window_bounds": [
+                50,
+                0,
+                828,
+                390
+              ],
+              "painted_edges": {
+                "top_frame": [
+                  66,
+                  0,
+                  778,
+                  6
+                ],
+                "volume_frame": [
+                  306,
+                  237,
+                  763,
+                  329
+                ]
+              },
+              "sliders": {
+                "MAIN": {
+                  "arrows": {
+                    "left": {
+                      "native_bounds": [
+                        432,
+                        238,
+                        452,
+                        258
+                      ],
+                      "painted_bounds": [
+                        436,
+                        240,
+                        450,
+                        256
+                      ]
+                    },
+                    "right": {
+                      "native_bounds": [
+                        740,
+                        238,
+                        760,
+                        258
+                      ],
+                      "painted_bounds": [
+                        742,
+                        240,
+                        756,
+                        256
+                      ]
+                    }
+                  },
+                  "native_bounds": [
+                    432,
+                    238,
+                    760,
+                    258
+                  ],
+                  "native_thumb_bounds": [
+                    720,
+                    238,
+                    740,
+                    258
+                  ],
+                  "painted_thumb_bounds": [
+                    721,
+                    239,
+                    739,
+                    257
+                  ],
+                  "range": [
+                    0,
+                    127
+                  ],
+                  "track_bounds": [
+                    452,
+                    238,
+                    740,
+                    258
+                  ],
+                  "value": 127
+                },
+                "MUSIC": {
+                  "arrows": {
+                    "left": {
+                      "native_bounds": [
+                        432,
+                        304,
+                        452,
+                        324
+                      ],
+                      "painted_bounds": [
+                        436,
+                        306,
+                        450,
+                        322
+                      ]
+                    },
+                    "right": {
+                      "native_bounds": [
+                        740,
+                        304,
+                        760,
+                        324
+                      ],
+                      "painted_bounds": [
+                        742,
+                        306,
+                        756,
+                        322
+                      ]
+                    }
+                  },
+                  "native_bounds": [
+                    432,
+                    304,
+                    760,
+                    324
+                  ],
+                  "native_thumb_bounds": [
+                    585,
+                    304,
+                    605,
+                    324
+                  ],
+                  "painted_thumb_bounds": [
+                    586,
+                    305,
+                    604,
+                    323
+                  ],
+                  "range": [
+                    0,
+                    127
+                  ],
+                  "track_bounds": [
+                    452,
+                    304,
+                    740,
+                    324
+                  ],
+                  "value": 63
+                },
+                "SFX": {
+                  "arrows": {
+                    "left": {
+                      "native_bounds": [
+                        432,
+                        282,
+                        452,
+                        302
+                      ],
+                      "painted_bounds": [
+                        436,
+                        284,
+                        450,
+                        300
+                      ]
+                    },
+                    "right": {
+                      "native_bounds": [
+                        740,
+                        282,
+                        760,
+                        302
+                      ],
+                      "painted_bounds": [
+                        742,
+                        284,
+                        756,
+                        300
+                      ]
+                    }
+                  },
+                  "native_bounds": [
+                    432,
+                    282,
+                    760,
+                    302
+                  ],
+                  "native_thumb_bounds": [
+                    652,
+                    282,
+                    672,
+                    302
+                  ],
+                  "painted_thumb_bounds": [
+                    653,
+                    283,
+                    671,
+                    301
+                  ],
+                  "range": [
+                    0,
+                    127
+                  ],
+                  "track_bounds": [
+                    452,
+                    282,
+                    740,
+                    302
+                  ],
+                  "value": 95
+                },
+                "VOICE": {
+                  "arrows": {
+                    "left": {
+                      "native_bounds": [
+                        432,
+                        260,
+                        452,
+                        280
+                      ],
+                      "painted_bounds": [
+                        436,
+                        262,
+                        450,
+                        278
+                      ]
+                    },
+                    "right": {
+                      "native_bounds": [
+                        740,
+                        260,
+                        760,
+                        280
+                      ],
+                      "painted_bounds": [
+                        742,
+                        262,
+                        756,
+                        278
+                      ]
+                    }
+                  },
+                  "native_bounds": [
+                    432,
+                    260,
+                    760,
+                    280
+                  ],
+                  "native_thumb_bounds": [
+                    631,
+                    260,
+                    651,
+                    280
+                  ],
+                  "painted_thumb_bounds": [
+                    632,
+                    261,
+                    650,
+                    279
+                  ],
+                  "range": [
+                    0,
+                    127
+                  ],
+                  "track_bounds": [
+                    452,
+                    260,
+                    740,
+                    280
+                  ],
+                  "value": 85
+                }
+              }
+            }
+          },
+          {
+            "id": "restore",
+            "map_controls": {
+              "menu": {
+                "bounds": [
+                  43,
+                  365,
+                  83,
+                  375
+                ],
+                "label": "MENU"
+              },
+              "turn_complete": {
+                "bounds": [
+                  615,
+                  412,
+                  733,
+                  422
+                ],
+                "label": "TURN COMPLETE"
+              }
+            },
+            "native_whole_unit_blinks": false,
+            "panel": null
+          },
+          {
+            "id": "reopen-restored",
+            "native_whole_unit_blinks": false,
+            "panel": {
+              "buttons": {
+                "ADV. PREFERENCES": {
+                  "glyph_bounds": [
+                    132,
+                    37,
+                    253,
+                    47
+                  ],
+                  "highlighted": false,
+                  "label": "ADV. PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    32,
+                    297,
+                    52
+                  ],
+                  "painted_bounds": [
+                    83,
+                    32,
+                    297,
+                    52
+                  ],
+                  "selected": false
+                },
+                "AUDIO/VISUAL PREFERENCES": {
+                  "glyph_bounds": [
+                    104,
+                    103,
+                    280,
+                    113
+                  ],
+                  "highlighted": true,
+                  "label": "AUDIO/VISUAL PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    98,
+                    297,
+                    118
+                  ],
+                  "painted_bounds": [
+                    83,
+                    98,
+                    297,
+                    118
+                  ],
+                  "selected": true
+                },
+                "AUTOMATION PREFERENCES": {
+                  "glyph_bounds": [
+                    107,
+                    81,
+                    276,
+                    91
+                  ],
+                  "highlighted": false,
+                  "label": "AUTOMATION PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    76,
+                    297,
+                    96
+                  ],
+                  "painted_bounds": [
+                    83,
+                    76,
+                    297,
+                    96
+                  ],
+                  "selected": false
+                },
+                "CANCEL": {
+                  "glyph_bounds": [
+                    167,
+                    315,
+                    213,
+                    325
+                  ],
+                  "highlighted": false,
+                  "label": "CANCEL",
+                  "native_bounds": [
+                    83,
+                    310,
+                    297,
+                    330
+                  ],
+                  "painted_bounds": [
+                    83,
+                    310,
+                    297,
+                    330
+                  ],
+                  "selected": false
+                },
+                "GAMMA CORRECTION": {
+                  "glyph_bounds": [
+                    127,
+                    169,
+                    255,
+                    179
+                  ],
+                  "highlighted": false,
+                  "label": "GAMMA CORRECTION",
+                  "native_bounds": [
+                    83,
+                    164,
+                    297,
+                    184
+                  ],
+                  "painted_bounds": [
+                    83,
+                    164,
+                    297,
+                    184
+                  ],
+                  "selected": false
+                },
+                "MAIN": {
+                  "glyph_bounds": [
+                    341,
+                    245,
+                    397,
+                    255
+                  ],
+                  "highlighted": true,
+                  "label": "MAIN ON",
+                  "native_bounds": [
+                    309,
+                    240,
+                    429,
+                    260
+                  ],
+                  "painted_bounds": [
+                    309,
+                    240,
+                    429,
+                    260
+                  ],
+                  "selected": true
+                },
+                "MAP PREFERENCES": {
+                  "glyph_bounds": [
+                    134,
+                    125,
+                    253,
+                    138
+                  ],
+                  "highlighted": false,
+                  "label": "MAP PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    120,
+                    297,
+                    140
+                  ],
+                  "painted_bounds": [
+                    83,
+                    120,
+                    297,
+                    140
+                  ],
+                  "selected": false
+                },
+                "MUSIC": {
+                  "glyph_bounds": [
+                    337,
+                    311,
+                    401,
+                    321
+                  ],
+                  "highlighted": true,
+                  "label": "MUSIC ON",
+                  "native_bounds": [
+                    309,
+                    306,
+                    429,
+                    326
+                  ],
+                  "painted_bounds": [
+                    309,
+                    306,
+                    429,
+                    326
+                  ],
+                  "selected": true
+                },
+                "OK": {
+                  "glyph_bounds": [
+                    180,
+                    292,
+                    199,
+                    302
+                  ],
+                  "highlighted": false,
+                  "label": "OK",
+                  "native_bounds": [
+                    83,
+                    287,
+                    297,
+                    307
+                  ],
+                  "painted_bounds": [
+                    83,
+                    287,
+                    297,
+                    307
+                  ],
+                  "selected": false
+                },
+                "PREFERENCES": {
+                  "glyph_bounds": [
+                    150,
+                    15,
+                    235,
+                    25
+                  ],
+                  "highlighted": false,
+                  "label": "PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    10,
+                    297,
+                    30
+                  ],
+                  "painted_bounds": [
+                    83,
+                    10,
+                    297,
+                    30
+                  ],
+                  "selected": false
+                },
+                "RESTORE DEFAULTS": {
+                  "glyph_bounds": [
+                    134,
+                    269,
+                    250,
+                    279
+                  ],
+                  "highlighted": false,
+                  "label": "RESTORE DEFAULTS",
+                  "native_bounds": [
+                    83,
+                    264,
+                    297,
+                    284
+                  ],
+                  "painted_bounds": [
+                    83,
+                    264,
+                    297,
+                    284
+                  ],
+                  "selected": false
+                },
+                "SFX": {
+                  "glyph_bounds": [
+                    343,
+                    289,
+                    393,
+                    299
+                  ],
+                  "highlighted": true,
+                  "label": "SFX ON",
+                  "native_bounds": [
+                    309,
+                    284,
+                    429,
+                    304
+                  ],
+                  "painted_bounds": [
+                    309,
+                    284,
+                    429,
+                    304
+                  ],
+                  "selected": true
+                },
+                "VOICE": {
+                  "glyph_bounds": [
+                    338,
+                    267,
+                    400,
+                    277
+                  ],
+                  "highlighted": true,
+                  "label": "VOICE ON",
+                  "native_bounds": [
+                    309,
+                    262,
+                    429,
+                    282
+                  ],
+                  "painted_bounds": [
+                    309,
+                    262,
+                    429,
+                    282
+                  ],
+                  "selected": true
+                },
+                "WARNING PREFERENCES": {
+                  "glyph_bounds": [
+                    119,
+                    59,
+                    267,
+                    72
+                  ],
+                  "highlighted": false,
+                  "label": "WARNING PREFERENCES",
+                  "native_bounds": [
+                    83,
+                    54,
+                    297,
+                    74
+                  ],
+                  "painted_bounds": [
+                    83,
+                    54,
+                    297,
+                    74
+                  ],
+                  "selected": false
+                }
+              },
+              "checkbox_list": {
+                "native_bounds": [
+                  306,
+                  10,
+                  763,
+                  211
+                ],
+                "rows": [
+                  {
+                    "checkbox_paint": [
+                      306,
+                      13,
+                      324,
+                      31
+                    ],
+                    "checked": true,
+                    "label": "VOICEOVERS STOP WHEN POPUP CLOSED.",
+                    "label_glyphs": [
+                      328,
+                      16,
+                      539,
+                      30
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      37,
+                      324,
+                      55
+                    ],
+                    "checked": true,
+                    "label": "SECRET PROJECT MOVIES.",
+                    "label_glyphs": [
+                      329,
+                      40,
+                      460,
+                      54
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      61,
+                      324,
+                      79
+                    ],
+                    "checked": true,
+                    "label": "INTERLUDES.",
+                    "label_glyphs": [
+                      329,
+                      64,
+                      388,
+                      75
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      85,
+                      324,
+                      103
+                    ],
+                    "checked": true,
+                    "label": "MONUMENTS.",
+                    "label_glyphs": [
+                      329,
+                      88,
+                      399,
+                      99
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      109,
+                      324,
+                      127
+                    ],
+                    "checked": true,
+                    "label": "MAP ANIMATIONS.",
+                    "label_glyphs": [
+                      329,
+                      112,
+                      423,
+                      126
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      133,
+                      324,
+                      151
+                    ],
+                    "checked": true,
+                    "label": "SLIDING WINDOWS.",
+                    "label_glyphs": [
+                      329,
+                      136,
+                      423,
+                      150
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      306,
+                      157,
+                      324,
+                      175
+                    ],
+                    "checked": true,
+                    "label": "SLIDING SCROLLBARS.",
+                    "label_glyphs": [
+                      329,
+                      160,
+                      432,
+                      174
+                    ]
+                  },
+                  {
+                    "checkbox_paint": [
+                      307,
+                      182,
+                      323,
+                      198
+                    ],
+                    "checked": false,
+                    "label": "WHOLE UNIT BLINKS.",
+                    "label_glyphs": [
+                      328,
+                      184,
+                      429,
+                      195
+                    ]
+                  }
+                ]
+              },
+              "native_window_bounds": [
+                50,
+                0,
+                828,
+                390
+              ],
+              "painted_edges": {
+                "top_frame": [
+                  66,
+                  0,
+                  778,
+                  6
+                ],
+                "volume_frame": [
+                  306,
+                  237,
+                  763,
+                  329
+                ]
+              },
+              "sliders": {
+                "MAIN": {
+                  "arrows": {
+                    "left": {
+                      "native_bounds": [
+                        432,
+                        238,
+                        452,
+                        258
+                      ],
+                      "painted_bounds": [
+                        436,
+                        240,
+                        450,
+                        256
+                      ]
+                    },
+                    "right": {
+                      "native_bounds": [
+                        740,
+                        238,
+                        760,
+                        258
+                      ],
+                      "painted_bounds": [
+                        742,
+                        240,
+                        756,
+                        256
+                      ]
+                    }
+                  },
+                  "native_bounds": [
+                    432,
+                    238,
+                    760,
+                    258
+                  ],
+                  "native_thumb_bounds": [
+                    720,
+                    238,
+                    740,
+                    258
+                  ],
+                  "painted_thumb_bounds": [
+                    721,
+                    239,
+                    739,
+                    257
+                  ],
+                  "range": [
+                    0,
+                    127
+                  ],
+                  "track_bounds": [
+                    452,
+                    238,
+                    740,
+                    258
+                  ],
+                  "value": 127
+                },
+                "MUSIC": {
+                  "arrows": {
+                    "left": {
+                      "native_bounds": [
+                        432,
+                        304,
+                        452,
+                        324
+                      ],
+                      "painted_bounds": [
+                        436,
+                        306,
+                        450,
+                        322
+                      ]
+                    },
+                    "right": {
+                      "native_bounds": [
+                        740,
+                        304,
+                        760,
+                        324
+                      ],
+                      "painted_bounds": [
+                        742,
+                        306,
+                        756,
+                        322
+                      ]
+                    }
+                  },
+                  "native_bounds": [
+                    432,
+                    304,
+                    760,
+                    324
+                  ],
+                  "native_thumb_bounds": [
+                    585,
+                    304,
+                    605,
+                    324
+                  ],
+                  "painted_thumb_bounds": [
+                    586,
+                    305,
+                    604,
+                    323
+                  ],
+                  "range": [
+                    0,
+                    127
+                  ],
+                  "track_bounds": [
+                    452,
+                    304,
+                    740,
+                    324
+                  ],
+                  "value": 63
+                },
+                "SFX": {
+                  "arrows": {
+                    "left": {
+                      "native_bounds": [
+                        432,
+                        282,
+                        452,
+                        302
+                      ],
+                      "painted_bounds": [
+                        436,
+                        284,
+                        450,
+                        300
+                      ]
+                    },
+                    "right": {
+                      "native_bounds": [
+                        740,
+                        282,
+                        760,
+                        302
+                      ],
+                      "painted_bounds": [
+                        742,
+                        284,
+                        756,
+                        300
+                      ]
+                    }
+                  },
+                  "native_bounds": [
+                    432,
+                    282,
+                    760,
+                    302
+                  ],
+                  "native_thumb_bounds": [
+                    652,
+                    282,
+                    672,
+                    302
+                  ],
+                  "painted_thumb_bounds": [
+                    653,
+                    283,
+                    671,
+                    301
+                  ],
+                  "range": [
+                    0,
+                    127
+                  ],
+                  "track_bounds": [
+                    452,
+                    282,
+                    740,
+                    302
+                  ],
+                  "value": 95
+                },
+                "VOICE": {
+                  "arrows": {
+                    "left": {
+                      "native_bounds": [
+                        432,
+                        260,
+                        452,
+                        280
+                      ],
+                      "painted_bounds": [
+                        436,
+                        262,
+                        450,
+                        278
+                      ]
+                    },
+                    "right": {
+                      "native_bounds": [
+                        740,
+                        260,
+                        760,
+                        280
+                      ],
+                      "painted_bounds": [
+                        742,
+                        262,
+                        756,
+                        278
+                      ]
+                    }
+                  },
+                  "native_bounds": [
+                    432,
+                    260,
+                    760,
+                    280
+                  ],
+                  "native_thumb_bounds": [
+                    631,
+                    260,
+                    651,
+                    280
+                  ],
+                  "painted_thumb_bounds": [
+                    632,
+                    261,
+                    650,
+                    279
+                  ],
+                  "range": [
+                    0,
+                    127
+                  ],
+                  "track_bounds": [
+                    452,
+                    260,
+                    740,
+                    280
+                  ],
+                  "value": 85
+                }
+              }
+            }
+          },
+          {
+            "id": "close",
+            "map_controls": {
+              "menu": {
+                "bounds": [
+                  43,
+                  365,
+                  83,
+                  375
+                ],
+                "label": "MENU"
+              },
+              "turn_complete": {
+                "bounds": [
+                  615,
+                  412,
+                  733,
+                  422
+                ],
+                "label": "TURN COMPLETE"
+              }
+            },
+            "native_whole_unit_blinks": false,
+            "panel": null
+          }
+        ],
+        "world": {
+          "bases": [
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 1,
+              "population": 1,
+              "project_id": 1,
+              "raw_minerals": 9,
+              "raw_nutrients": 0,
+              "runtime_id": 0,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 2,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 1,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 3,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 2,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 4,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 3,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 5,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 4,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 6,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 5,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 7,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 6,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 14,
+              "y": 60
+            }
+          ],
+          "map": {
+            "height": 80,
+            "width": 40
+          },
+          "players": [
+            {
+              "alive": true,
+              "faction_filename": "GAIANS",
+              "id": 1,
+              "identity": {
+                "adjective": "Gaian",
+                "formal_name": "Gaia's Stepdaughters",
+                "leader_description": "beautiful",
+                "leader_name": "Deirdre",
+                "leader_title": "Lady",
+                "noun": "Gaians"
+              },
+              "is_human": true,
+              "owned_tech_ids": [
+                6
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "HIVE",
+              "id": 2,
+              "identity": {
+                "adjective": "Hive",
+                "formal_name": "Human Hive",
+                "leader_description": "ruthless",
+                "leader_name": "Yang",
+                "leader_title": "Chairman",
+                "noun": "Hive"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                43
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "UNIV",
+              "id": 3,
+              "identity": {
+                "adjective": "University",
+                "formal_name": "University of Planet",
+                "leader_description": "brilliant",
+                "leader_name": "Zakharov",
+                "leader_title": "Provost",
+                "noun": "University"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                2
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "MORGAN",
+              "id": 4,
+              "identity": {
+                "adjective": "Morganic",
+                "formal_name": "Morgan Industries",
+                "leader_description": "shrewd",
+                "leader_name": "Morgan",
+                "leader_title": "CEO",
+                "noun": "Morganites"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                1
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "SPARTANS",
+              "id": 5,
+              "identity": {
+                "adjective": "Spartan",
+                "formal_name": "Spartan Federation",
+                "leader_description": "vigilant",
+                "leader_name": "Santiago",
+                "leader_title": "Colonel",
+                "noun": "Spartans"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                5
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "BELIEVE",
+              "id": 6,
+              "identity": {
+                "adjective": "Believing",
+                "formal_name": "The Lord's Believers",
+                "leader_description": "pious",
+                "leader_name": "Miriam",
+                "leader_title": "Sister",
+                "noun": "Believers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                4
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "PEACE",
+              "id": 7,
+              "identity": {
+                "adjective": "Peacekeeper",
+                "formal_name": "Peacekeeping Forces",
+                "leader_description": "humane",
+                "leader_name": "Lal",
+                "leader_title": "Brother",
+                "noun": "Peacekeepers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                0
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            }
+          ],
+          "turn": 1,
+          "units": [
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 1,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 0,
+              "work": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 2,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 1,
+              "work": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 3,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 2,
+              "work": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 4,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 3,
+              "work": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 5,
+              "prototype_id": 320,
+              "prototype_name": "Scout Rover",
+              "runtime_id": 4,
+              "work": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 6,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 5,
+              "work": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 7,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 6,
+              "work": 0,
+              "x": 14,
+              "y": 60
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "c08b6cd0c886202b40996e477e6b475316790929ead4f6052a6a858cdb489a32",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.crossfire_audio_visual_viewport.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "map_sha256": "b561f828c7bb1108cb02732d2e9ffcfcc9e920f93e48356dcca7ec85e37c7628",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "3a8af60994a8b4da3eea9145ec1c673f6bbd1c1dcc0cd6343684e63c228547df",
+  "version": 1
+}
