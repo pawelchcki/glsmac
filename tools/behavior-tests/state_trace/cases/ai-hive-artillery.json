@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "hive-original-artillery-far-scout",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "original-artillery-visible-target-placement",
+          "profile": "ai-hive-artillery-target-position-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "source_bonus": {
+            "faction": "HIVE",
+            "starting_unit_id": 23
+          },
+          "source_unit": "Laser Artillery, Infantry, Laser, Scout, 0, 0, 0, None, -1, 00000000001000000000000000",
+          "sites": {
+            "hive": [
+              1,
+              3
+            ],
+            "gaia": [
+              19,
+              67
+            ],
+            "artillery": [
+              1,
+              5
+            ],
+            "scout": [
+              3,
+              3
+            ]
+          },
+          "target_actor_visibility_mask": 4,
+          "bilateral_status_word": 24
+        },
+        "actions": [
+          {
+            "id": "held",
+            "kind": "hold-original-gaian-scout"
+          },
+          {
+            "id": "prepared",
+            "kind": "declare-artillery-and-visible-scout-positions"
+          },
+          {
+            "id": "settled",
+            "kind": "end-original-turn",
+            "args": {
+              "click": [
+                890,
+                584
+              ]
+            }
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "held",
+            "after_action": "held"
+          },
+          {
+            "id": "prepared",
+            "after_action": "prepared"
+          },
+          {
+            "id": "settled",
+            "after_action": "settled"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hive-original-artillery-adjacent-scout",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "original-artillery-visible-target-placement",
+          "profile": "ai-hive-artillery-target-position-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "source_bonus": {
+            "faction": "HIVE",
+            "starting_unit_id": 23
+          },
+          "source_unit": "Laser Artillery, Infantry, Laser, Scout, 0, 0, 0, None, -1, 00000000001000000000000000",
+          "sites": {
+            "hive": [
+              1,
+              3
+            ],
+            "gaia": [
+              19,
+              67
+            ],
+            "artillery": [
+              1,
+              5
+            ],
+            "scout": [
+              2,
+              6
+            ]
+          },
+          "target_actor_visibility_mask": 4,
+          "bilateral_status_word": 24
+        },
+        "actions": [
+          {
+            "id": "held",
+            "kind": "hold-original-gaian-scout"
+          },
+          {
+            "id": "prepared",
+            "kind": "declare-artillery-and-visible-scout-positions"
+          },
+          {
+            "id": "settled",
+            "kind": "end-original-turn",
+            "args": {
+              "click": [
+                890,
+                584
+              ]
+            }
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "held",
+            "after_action": "held"
+          },
+          {
+            "id": "prepared",
+            "after_action": "prepared"
+          },
+          {
+            "id": "settled",
+            "after_action": "settled"
+          }
+        ]
+      }
+    }
+  ]
+}

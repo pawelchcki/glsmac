@@ -3186,6 +3186,78 @@ measures the picker, original boarding control, shortcut and cargo HUD.
 [Original Heavy Transport contract](state_trace/design-workshop-heavy-transport.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-heavy-transport.json)
 
+The original Hive Laser Artillery pair adds six checkpoints. Both cases
+use the same declared private design and capture an ordinary opponent
+turn. With the Scout at (3,3), the gun issues six option-1 battle calls,
+each returning zero, and holds at (1,5). With the Scout at (2,6), the
+gun makes one option-0 call and returns to its capital at (1,3). Both
+original defenders stay healthy. The trace measures the city, year and
+turn glyphs and verifies every faction and actor through MY2102.
+[Original Hive artillery contract](state_trace/ai-hive-artillery-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-artillery.json)
+
+The original Alien Crossfire Workshop at 800×600 adds eleven checkpoints,
+731 viewport rectangles, 234 native client and 234 local rectangles.
+The trace covers its tour, action controls, six cards and twenty visible
+Weapon picker regions. Hover highlights Colony Module in the fourth
+row and third column. The original changes the native weapon from 0
+to 17 and shows Colony Pod at 24 minerals. Cancel and reopening restore
+the Scout Infantry draft and its 8-mineral quote.
+[Alien Crossfire compact Workshop contract](ui/crossfire-workshop-viewport.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-workshop-viewport.json)
+
+The original Alien Crossfire city at 800×600 adds ten checkpoints,
+463 viewport rectangles, 98 native logical rectangles and fourteen actor
+points. Enter opens the city. Resource, Support and Psych display their
+original content and native tab values 0, 2 and 1. Queue shows fifteen
+slots with five projects. Left changes focus from Colony Pod to Scout
+Patrol, and Cancel restores the city with its eight waiting rows empty.
+OK returns to the map with the original Formers project at nine minerals.
+[Alien Crossfire compact city contract](ui/crossfire-city-viewport.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-city-viewport.json)
+
+The original compact Workshop component route adds fourteen checkpoints,
+1,052 viewport rectangles, 241 native client and 241 local rectangles.
+Chassis, Shielding and Reactor show nine, fourteen and four measured
+card frames. The first Special Ability choice shows No Special Ability.
+The second card opens the original Chief Engineer Neural Grafting
+warning with its illustration, text and OK. Each input returns to the
+same native draft after Escape, and Done returns to the map.
+[Alien Crossfire compact Workshop components](ui/crossfire-workshop-components.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-workshop-components.json)
+
+The original 800×600 queue editing route adds eighteen checkpoints,
+669 viewport rectangles and sixty native logical rectangles. Insert
+and Delete immediately change the waiting list. Cancel restores the
+previous list, while OK retains the edit. The first Insert clears the
+native Governor active bit. Cancel keeps that bit clear while the city
+button still paints selected. The later OK refreshes the style, and the
+map shows Formers without the Governor prefix. The active project, nine
+minerals and the other six cities retain their recorded state.
+[Alien Crossfire compact queue editing](ui/crossfire-city-queue.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-city-queue.json)
+
+The original Nerve Gas Pods forecast adds three cases, 33 measured
+layouts and 1,138 rectangles. The Workshop applies the ability to the
+same eight-mineral Scout recipe. The original tactical choice opens
+before movement, and the conventional choice and stock contrast show
+12:7. The armed choice shows 18:7 and paints its +50% bonus. Calling off
+each attack restores movement, preserves both units and shows the
+original queued Communications Officer prompt.
+[Original Nerve Gas Pods forecast contract](state_trace/design-workshop-nerve-gas.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-nerve-gas.json)
+
+The original Pirates Transport Foil pair adds six checkpoints and
+measures all-player state, map controls and native ship coordinates.
+The ordinary AI retains the Scout and Foil at Safe Haven in the port
+case. From the declared offshore tile (1,75), the original Foil crosses
+(39,75) and reaches Port Svensgaard at (37,75). Both cases retain the
+Scout at Safe Haven with no observed boarding. The route's named
+tile records include contours. The outside checksum covers the other
+projected native fields after a boot-varying contour byte was isolated.
+[Original Pirates Transport Foil contract](state_trace/ai-pirate-transport-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-pirate-transport.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
