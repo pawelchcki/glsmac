@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire Datalinks category, scrolling and history at 800×600",
+  "cases": [
+    {
+      "id": "crossfire-datalinks-viewport-800",
+      "algorithm": "ui.crossfire_datalinks_viewport.v1",
+      "input": {
+        "viewport": [800, 600],
+        "video_mode": 800,
+        "seed": 1,
+        "steps": [
+          {"id": "first-city-map", "reference": "first-city-map"},
+          {"id": "datalinks-open", "action": "open", "reference": "datalinks-open"},
+          {"id": "tech-advances", "action": "category", "target": "TECH ADVANCES", "reference": "tech-advances"},
+          {"id": "browse-down", "action": "scroll", "target": "down", "reference": "browse-down"},
+          {"id": "browse-up", "action": "scroll", "target": "up", "reference": "browse-up"},
+          {"id": "adaptive-economics", "action": "row", "target": "ADAPTIVE ECONOMICS", "reference": "adaptive-economics"},
+          {"id": "back-to-doctrine", "action": "footer", "target": "back", "reference": "back-to-doctrine"},
+          {"id": "datalinks-closed", "action": "footer", "target": "exit", "reference": "datalinks-closed"}
+        ]
+      }
+    }
+  ]
+}

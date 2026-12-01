@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "Original Classic smaller Social Engineering and Reset controls",
+  "cases": [
+    {
+      "id": "classic-conquer-social-reset-and-commit-at-800-by-600",
+      "algorithm": "ui.classic_social_viewport.v1",
+      "input": {
+        "viewport": [800, 600],
+        "source_case": "classic-conquer-rover-fresh-save-resume",
+        "source_checkpoints": 5,
+        "steps": [
+          {"id":"map-loaded","view":"map","action":"Enter"},
+          {"id":"social-first","view":"tour","action":"e"},
+          {"id":"social-open","view":"social","action":[323,568],"rates":[50,0,50],"labs_lock":false},
+          {"id":"labs-locked","view":"social","action":[381,578],"rates":[50,0,50],"labs_lock":true},
+          {"id":"psych-raised","view":"social","action":[347,550],"rates":[40,10,50],"labs_lock":true},
+          {"id":"social-canceled","view":"map","action":[564,356]},
+          {"id":"reopened-after-cancel","view":"social","action":"e","rates":[50,0,50],"labs_lock":true},
+          {"id":"raised-for-reset","view":"social","action":[347,550],"rates":[40,10,50],"labs_lock":true},
+          {"id":"reset","view":"social","action":[400,357],"rates":[50,0,50],"labs_lock":true},
+          {"id":"raised-after-reset","view":"social","action":[347,550],"rates":[30,20,50],"labs_lock":true},
+          {"id":"social-confirmed","view":"map","action":[235,356]},
+          {"id":"reopened-after-ok","view":"social","action":"e","rates":[30,20,50],"labs_lock":true}
+        ]
+      }
+    }
+  ]
+}

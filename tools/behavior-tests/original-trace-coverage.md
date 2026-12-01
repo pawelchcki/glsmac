@@ -3035,6 +3035,69 @@ cities, nine units and seven player slots match the saved state.
 [Classic 800×600 city contract](ui/classic-city-viewport.md) ·
 [Original observations](ui/observations/smac-gog-classic-city-viewport.json)
 
+The original Alien Crossfire multiplayer setup at 800×600 adds ten
+matching checkpoints and 119 viewport rectangles. The title and Hotseat
+glyphs translate 224 pixels left and 168 up from the 1024×768 recording
+with the same dimensions and labels. The original Multiplayer Setup
+and Host or Join windows narrow, and Host or Join wraps its question
+before One? The original Join highlight, Cancel, Hotseat and Escape
+return the declared focus to Multiplayer.
+[Alien Crossfire 800×600 menu contract](ui/crossfire-menu-viewport.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-menu-viewport.json)
+
+The original Hunter-Seeker comparison adds sixteen checkpoints. Its
+Scenario Editor assigns the project to Gaia's Landing through measured
+project and location pickers. The native table confirms entry 15 at the
+capital. On the ordinary Hive turn the Probe moves to (18,68), and Yang
+opens Channel 10. Closing the original call resumes the turn and the
+Probe finishes at (17,67). In the watched interval the records contain
+the Probe movements and the same Gaian-only Centauri Ecology ownership.
+The trace checks the protected capital, notice geometry and native actor
+state through MY2102.
+[Original Hunter-Seeker Probe contract](state_trace/ai-hive-probe-hunter-seeker-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-hive-probe-hunter-seeker.json)
+
+The original Classic Social Engineering at 800×600 adds twelve
+checkpoints, 1,105 measured rectangles and 216 native location points.
+The record follows the actual tour, four policy rows, ten Spartan ratings,
+and the three allocation controls with their lock state. With Labs
+locked at 50%, the first Psych increase displays 40/10/50. Cancel restores
+50/0/50 and retains the lock. Reset displays 50/0/50. The next original
+Psych click displays 30/20/50, which persists after OK and reopening.
+[Classic 800×600 Social Engineering contract](ui/classic-social-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-social-viewport.json)
+
+The original Alien Crossfire Datalinks at 800×600 adds eight
+checkpoints, 635 viewport rectangles and fourteen native actor locations.
+Sixteen category controls retain the recorded labels, order and selection
+from the 1024×768 trace. The smaller capture shows 20 visible list slots,
+while the earlier one shows 26. The original Tech Advances arrows scroll
+the list down and up. Selecting Adaptive Economics opens its article,
+Back restores Adaptive Doctrine, and Exit returns to the map.
+[Alien Crossfire 800×600 Datalinks contract](ui/crossfire-datalinks-viewport.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-datalinks-viewport.json)
+
+The original Classic Headquarters and reports at 800×600 add nine
+checkpoints with 258 viewport rectangles and 162 native location points.
+The complete 18-row HQ cascade uses a 14-pixel pitch, compared with 20
+pixels in the 1024×768 capture. Energy Banks displays 91 reserves.
+Laboratory shows six advances and the Biogenetics card. Bases changes
+the list to Sparta Command, Ironholm and Bunker 118. Restoring Technology
+then Energy Banks preserves both report states, and Close returns to MY2169.
+[Classic 800×600 Headquarters contract](ui/classic-reports-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-reports-viewport.json)
+
+The original Fuel Nanocells pair adds 44 measured layouts and 1,375
+rectangles. The original Workshop offers the ability with both aircraft
+technologies available, and the authored Needlejet quote rises from 16
+to 24 minerals. At home the matched aircraft display 20/20 and 24/24 fuel.
+One east move displays 19/20 and 23/24. The first accepted off-base turn
+action displays 10/20 and 12/24 in MY2101. Both aircraft are absent by
+settled MY2102 after the next original confirmations. The record covers
+the visible warnings, original UI and all player slots at each boundary.
+[Original Fuel Nanocells contract](state_trace/design-workshop-fuel-nanocells.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-fuel-nanocells.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

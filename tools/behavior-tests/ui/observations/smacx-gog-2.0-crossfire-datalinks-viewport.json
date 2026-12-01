@@ -1,0 +1,5996 @@
+{
+  "captured_at": "2026-11-29T07:15:40.011121+00:00",
+  "observations": [
+    {
+      "case_sha256": "6262e6e600a3ba9fa85c3d604683356d0ff46962d2f84513b02ee3b2621d5aa6",
+      "id": "crossfire-datalinks-viewport-800",
+      "output": {
+        "desktop": {
+          "current": [
+            800,
+            600
+          ],
+          "maximum": [
+            800,
+            600
+          ]
+        },
+        "size": [
+          800,
+          600
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "id": "first-city-map",
+            "map_controls": {
+              "menu": {
+                "bounds": [
+                  43,
+                  365,
+                  83,
+                  375
+                ],
+                "label": "MENU"
+              },
+              "turn_complete": {
+                "bounds": [
+                  615,
+                  412,
+                  733,
+                  422
+                ],
+                "label": "TURN COMPLETE"
+              }
+            },
+            "native": {
+              "visible": false
+            },
+            "panel": null
+          },
+          {
+            "id": "datalinks-open",
+            "native": {
+              "article": 34,
+              "category": 2,
+              "history": [
+                34
+              ],
+              "list": {
+                "count": 382,
+                "top": 0,
+                "visible_rows": 20
+              },
+              "list_updating": 0,
+              "visible": true
+            },
+            "panel": {
+              "article": {
+                "bounds": [
+                  236,
+                  4,
+                  773,
+                  326
+                ],
+                "diagram": null,
+                "quote_lines": [
+                  [
+                    281,
+                    586,
+                    520,
+                    589
+                  ]
+                ],
+                "text_lines": [
+                  [
+                    243,
+                    40,
+                    760,
+                    53
+                  ],
+                  [
+                    243,
+                    56,
+                    767,
+                    69
+                  ],
+                  [
+                    243,
+                    88,
+                    759,
+                    101
+                  ],
+                  [
+                    243,
+                    104,
+                    527,
+                    117
+                  ],
+                  [
+                    242,
+                    120,
+                    560,
+                    133
+                  ],
+                  [
+                    242,
+                    136,
+                    534,
+                    149
+                  ],
+                  [
+                    242,
+                    152,
+                    697,
+                    165
+                  ],
+                  [
+                    242,
+                    168,
+                    721,
+                    181
+                  ],
+                  [
+                    242,
+                    200,
+                    728,
+                    213
+                  ]
+                ],
+                "title": {
+                  "bounds": [
+                    417,
+                    15,
+                    589,
+                    27
+                  ],
+                  "label": "ZONE OF CONTROL"
+                }
+              },
+              "category_controls": [
+                {
+                  "bounds": [
+                    8,
+                    402,
+                    241,
+                    424
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    63,
+                    408,
+                    183,
+                    418
+                  ],
+                  "label": "BASIC CONCEPTS",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    426,
+                    241,
+                    448
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    45,
+                    432,
+                    200,
+                    442
+                  ],
+                  "label": "ADVANCED CONCEPTS",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    450,
+                    241,
+                    472
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    62,
+                    456,
+                    180,
+                    466
+                  ],
+                  "label": "ALL CATEGORIES",
+                  "row": 2,
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    8,
+                    474,
+                    241,
+                    496
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    61,
+                    480,
+                    186,
+                    490
+                  ],
+                  "label": "BASIC UNIT TYPES",
+                  "row": 3,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    498,
+                    241,
+                    520
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    70,
+                    504,
+                    177,
+                    514
+                  ],
+                  "label": "CHASSIS TYPES",
+                  "row": 4,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    522,
+                    241,
+                    544
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    66,
+                    528,
+                    180,
+                    538
+                  ],
+                  "label": "REACTOR TYPES",
+                  "row": 5,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    546,
+                    241,
+                    568
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    35,
+                    552,
+                    211,
+                    562
+                  ],
+                  "label": "WEAPONS AND MODULES",
+                  "row": 6,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    570,
+                    241,
+                    592
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    73,
+                    576,
+                    174,
+                    586
+                  ],
+                  "label": "ARMOR TYPES",
+                  "row": 7,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    403,
+                    792,
+                    425
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    608,
+                    409,
+                    740,
+                    419
+                  ],
+                  "label": "FACTION PROFILES",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    427,
+                    792,
+                    449
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    616,
+                    433,
+                    731,
+                    443
+                  ],
+                  "label": "TECH ADVANCES",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    451,
+                    792,
+                    473
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    611,
+                    457,
+                    738,
+                    467
+                  ],
+                  "label": "SOCIETY EFFECTS",
+                  "row": 2,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    475,
+                    792,
+                    497
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    613,
+                    481,
+                    737,
+                    491
+                  ],
+                  "label": "SOCIETY MODELS",
+                  "row": 3,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    499,
+                    792,
+                    521
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    608,
+                    505,
+                    740,
+                    515
+                  ],
+                  "label": "SECRET PROJECTS",
+                  "row": 4,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    523,
+                    792,
+                    545
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    617,
+                    529,
+                    730,
+                    539
+                  ],
+                  "label": "BASE FACILITIES",
+                  "row": 5,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    547,
+                    792,
+                    569
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    618,
+                    553,
+                    731,
+                    563
+                  ],
+                  "label": "TERRAFORMING",
+                  "row": 6,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    571,
+                    792,
+                    593
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    609,
+                    577,
+                    735,
+                    587
+                  ],
+                  "label": "SPECIAL ABILITIES",
+                  "row": 7,
+                  "selected": false
+                }
+              ],
+              "footer": {
+                "back": {
+                  "bounds": [
+                    152,
+                    334,
+                    398,
+                    354
+                  ],
+                  "glyph_bounds": [
+                    256,
+                    339,
+                    293,
+                    349
+                  ],
+                  "label": "BACK"
+                },
+                "exit": {
+                  "bounds": [
+                    402,
+                    334,
+                    648,
+                    354
+                  ],
+                  "glyph_bounds": [
+                    510,
+                    339,
+                    539,
+                    349
+                  ],
+                  "label": "EXIT"
+                }
+              },
+              "library": {
+                "bounds": [
+                  27,
+                  4,
+                  233,
+                  326
+                ],
+                "rows": [
+                  {
+                    "bounds": [
+                      34,
+                      35,
+                      104,
+                      46
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      35,
+                      104,
+                      46
+                    ],
+                    "index": 0,
+                    "label": "AAA TRACKING",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      49,
+                      128,
+                      60
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      49,
+                      128,
+                      60
+                    ],
+                    "index": 1,
+                    "label": "ADAPTIVE DOCTRINE",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      63,
+                      144,
+                      74
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      63,
+                      144,
+                      74
+                    ],
+                    "index": 2,
+                    "label": "ADAPTIVE ECONOMICS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      77,
+                      185,
+                      88
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      77,
+                      185,
+                      88
+                    ],
+                    "index": 3,
+                    "label": "ADV. ECOLOGICAL ENGINEERING",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      91,
+                      188,
+                      102
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      91,
+                      188,
+                      102
+                    ],
+                    "index": 4,
+                    "label": "ADVANCED MILITARY ALGORITHMS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      105,
+                      151,
+                      116
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      105,
+                      151,
+                      116
+                    ],
+                    "index": 5,
+                    "label": "ADVANCED SPACEFLIGHT",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      119,
+                      189,
+                      130
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      119,
+                      189,
+                      130
+                    ],
+                    "index": 6,
+                    "label": "ADVANCED SUBATOMIC THEORY",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      133,
+                      145,
+                      144
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      133,
+                      145,
+                      144
+                    ],
+                    "index": 7,
+                    "label": "AEROSPACE COMPLEX",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      147,
+                      109,
+                      158
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      147,
+                      109,
+                      158
+                    ],
+                    "index": 8,
+                    "label": "AIR SUPERIORITY",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      161,
+                      175,
+                      172
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      161,
+                      175,
+                      172
+                    ],
+                    "index": 9,
+                    "label": "ALGORITHMIC ENHANCEMENT",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      175,
+                      100,
+                      184
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      175,
+                      100,
+                      184
+                    ],
+                    "index": 10,
+                    "label": "ALIEN ARTIFACT",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      189,
+                      73,
+                      198
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      189,
+                      73,
+                      198
+                    ],
+                    "index": 11,
+                    "label": "ALTITUDE",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      203,
+                      131,
+                      214
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      203,
+                      131,
+                      214
+                    ],
+                    "index": 12,
+                    "label": "AMPHIBIOUS PODS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      217,
+                      111,
+                      228
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      217,
+                      111,
+                      228
+                    ],
+                    "index": 13,
+                    "label": "ANTIGRAY STRUTS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      231,
+                      119,
+                      240
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      231,
+                      119,
+                      240
+                    ],
+                    "index": 14,
+                    "label": "ANTIMATTER PLATE",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      245,
+                      138,
+                      256
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      245,
+                      138,
+                      256
+                    ],
+                    "index": 15,
+                    "label": "APPLIED GRAVITONICS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      259,
+                      120,
+                      270
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      259,
+                      120,
+                      270
+                    ],
+                    "index": 16,
+                    "label": "APPLIED PHYSICS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      273,
+                      126,
+                      284
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      273,
+                      126,
+                      284
+                    ],
+                    "index": 17,
+                    "label": "APPLIED RELATIVITY",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      287,
+                      86,
+                      298
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      287,
+                      86,
+                      298
+                    ],
+                    "index": 18,
+                    "label": "AQUAFARM",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      301,
+                      76,
+                      310
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      301,
+                      76,
+                      310
+                    ],
+                    "index": 19,
+                    "label": "ARTIFACTS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  }
+                ],
+                "scroll_down": [
+                  209,
+                  302,
+                  225,
+                  315
+                ],
+                "scroll_thumb": [
+                  208,
+                  54,
+                  226,
+                  72
+                ],
+                "scroll_up": [
+                  209,
+                  36,
+                  225,
+                  50
+                ],
+                "title": {
+                  "bounds": [
+                    68,
+                    12,
+                    186,
+                    22
+                  ],
+                  "label": "ALL CATEGORIES"
+                }
+              }
+            }
+          },
+          {
+            "id": "tech-advances",
+            "native": {
+              "article": 80,
+              "category": 14,
+              "history": [
+                34,
+                140080
+              ],
+              "list": {
+                "count": 86,
+                "top": 0,
+                "visible_rows": 20
+              },
+              "list_updating": 0,
+              "visible": true
+            },
+            "panel": {
+              "article": {
+                "bounds": [
+                  236,
+                  4,
+                  773,
+                  326
+                ],
+                "diagram": {
+                  "card_bounds": [
+                    416,
+                    118,
+                    592,
+                    256
+                  ],
+                  "card_paint_lines": [
+                    [
+                      427,
+                      127,
+                      576,
+                      139
+                    ],
+                    [
+                      467,
+                      147,
+                      541,
+                      159
+                    ],
+                    [
+                      483,
+                      169,
+                      531,
+                      217
+                    ],
+                    [
+                      423,
+                      223,
+                      574,
+                      234
+                    ],
+                    [
+                      422,
+                      237,
+                      578,
+                      247
+                    ]
+                  ],
+                  "links": {
+                    "left": {
+                      "buttons": [
+                        {
+                          "bounds": [
+                            247,
+                            141,
+                            397,
+                            181
+                          ],
+                          "clipped": false,
+                          "glyph_lines": [
+                            [
+                              269,
+                              148,
+                              372,
+                              158
+                            ],
+                            [
+                              282,
+                              164,
+                              359,
+                              174
+                            ]
+                          ],
+                          "label_lines": [
+                            "POLYMORPHIC",
+                            "SOFTWARE"
+                          ]
+                        },
+                        {
+                          "bounds": [
+                            247,
+                            197,
+                            397,
+                            237
+                          ],
+                          "clipped": false,
+                          "glyph_lines": [
+                            [
+                              282,
+                              204,
+                              356,
+                              214
+                            ],
+                            [
+                              280,
+                              220,
+                              361,
+                              230
+                            ]
+                          ],
+                          "label_lines": [
+                            "DOCTRINE:",
+                            "FLEXIBILITY"
+                          ]
+                        }
+                      ],
+                      "connector_bounds": [
+                        401,
+                        130,
+                        417,
+                        249
+                      ]
+                    },
+                    "right": {
+                      "buttons": [
+                        {
+                          "bounds": [
+                            612,
+                            169,
+                            762,
+                            209
+                          ],
+                          "clipped": true,
+                          "glyph_lines": [
+                            [
+                              615,
+                              184,
+                              758,
+                              194
+                            ]
+                          ],
+                          "label_lines": [
+                            "ADVANCED"
+                          ]
+                        }
+                      ],
+                      "connector_bounds": [
+                        592,
+                        169,
+                        610,
+                        210
+                      ]
+                    }
+                  }
+                },
+                "quote_lines": [
+                  [
+                    264,
+                    413,
+                    513,
+                    421
+                  ],
+                  [
+                    264,
+                    425,
+                    537,
+                    434
+                  ],
+                  [
+                    264,
+                    437,
+                    537,
+                    446
+                  ],
+                  [
+                    264,
+                    449,
+                    537,
+                    458
+                  ],
+                  [
+                    265,
+                    463,
+                    294,
+                    470
+                  ],
+                  [
+                    288,
+                    485,
+                    401,
+                    492
+                  ],
+                  [
+                    297,
+                    497,
+                    387,
+                    504
+                  ],
+                  [
+                    281,
+                    586,
+                    520,
+                    589
+                  ]
+                ],
+                "text_lines": [],
+                "title": {
+                  "bounds": [
+                    410,
+                    15,
+                    599,
+                    27
+                  ],
+                  "label": "ADAPTIVE DOCTRINE"
+                }
+              },
+              "category_controls": [
+                {
+                  "bounds": [
+                    8,
+                    402,
+                    241,
+                    424
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    63,
+                    408,
+                    183,
+                    418
+                  ],
+                  "label": "BASIC CONCEPTS",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    426,
+                    241,
+                    448
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    45,
+                    432,
+                    200,
+                    442
+                  ],
+                  "label": "ADVANCED CONCEPTS",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    450,
+                    241,
+                    472
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    62,
+                    456,
+                    180,
+                    466
+                  ],
+                  "label": "ALL CATEGORIES",
+                  "row": 2,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    474,
+                    241,
+                    496
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    61,
+                    480,
+                    186,
+                    490
+                  ],
+                  "label": "BASIC UNIT TYPES",
+                  "row": 3,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    498,
+                    241,
+                    520
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    70,
+                    504,
+                    177,
+                    514
+                  ],
+                  "label": "CHASSIS TYPES",
+                  "row": 4,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    522,
+                    241,
+                    544
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    66,
+                    528,
+                    180,
+                    538
+                  ],
+                  "label": "REACTOR TYPES",
+                  "row": 5,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    546,
+                    241,
+                    568
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    35,
+                    552,
+                    211,
+                    562
+                  ],
+                  "label": "WEAPONS AND MODULES",
+                  "row": 6,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    570,
+                    241,
+                    592
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    73,
+                    576,
+                    174,
+                    586
+                  ],
+                  "label": "ARMOR TYPES",
+                  "row": 7,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    403,
+                    792,
+                    425
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    608,
+                    409,
+                    740,
+                    419
+                  ],
+                  "label": "FACTION PROFILES",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    427,
+                    792,
+                    449
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    616,
+                    433,
+                    731,
+                    443
+                  ],
+                  "label": "TECH ADVANCES",
+                  "row": 1,
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    559,
+                    451,
+                    792,
+                    473
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    611,
+                    457,
+                    738,
+                    467
+                  ],
+                  "label": "SOCIETY EFFECTS",
+                  "row": 2,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    475,
+                    792,
+                    497
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    613,
+                    481,
+                    737,
+                    491
+                  ],
+                  "label": "SOCIETY MODELS",
+                  "row": 3,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    499,
+                    792,
+                    521
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    608,
+                    505,
+                    740,
+                    515
+                  ],
+                  "label": "SECRET PROJECTS",
+                  "row": 4,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    523,
+                    792,
+                    545
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    617,
+                    529,
+                    730,
+                    539
+                  ],
+                  "label": "BASE FACILITIES",
+                  "row": 5,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    547,
+                    792,
+                    569
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    618,
+                    553,
+                    731,
+                    563
+                  ],
+                  "label": "TERRAFORMING",
+                  "row": 6,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    571,
+                    792,
+                    593
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    609,
+                    577,
+                    735,
+                    587
+                  ],
+                  "label": "SPECIAL ABILITIES",
+                  "row": 7,
+                  "selected": false
+                }
+              ],
+              "footer": {
+                "back": {
+                  "bounds": [
+                    152,
+                    334,
+                    398,
+                    354
+                  ],
+                  "glyph_bounds": [
+                    256,
+                    339,
+                    293,
+                    349
+                  ],
+                  "label": "BACK"
+                },
+                "exit": {
+                  "bounds": [
+                    402,
+                    334,
+                    648,
+                    354
+                  ],
+                  "glyph_bounds": [
+                    510,
+                    339,
+                    539,
+                    349
+                  ],
+                  "label": "EXIT"
+                }
+              },
+              "library": {
+                "bounds": [
+                  27,
+                  4,
+                  233,
+                  326
+                ],
+                "rows": [
+                  {
+                    "bounds": [
+                      33,
+                      32,
+                      207,
+                      46
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      35,
+                      128,
+                      45
+                    ],
+                    "index": 0,
+                    "label": "ADAPTIVE DOCTRINE",
+                    "measurement": "painted-highlight",
+                    "selected": true
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      49,
+                      144,
+                      60
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      49,
+                      144,
+                      60
+                    ],
+                    "index": 1,
+                    "label": "ADAPTIVE ECONOMICS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      63,
+                      185,
+                      74
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      63,
+                      185,
+                      74
+                    ],
+                    "index": 2,
+                    "label": "ADV. ECOLOGICAL ENGINEERING",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      77,
+                      188,
+                      88
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      77,
+                      188,
+                      88
+                    ],
+                    "index": 3,
+                    "label": "ADVANCED MILITARY ALGORITHMS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      91,
+                      151,
+                      102
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      91,
+                      151,
+                      102
+                    ],
+                    "index": 4,
+                    "label": "ADVANCED SPACEFLIGHT",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      105,
+                      189,
+                      116
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      105,
+                      189,
+                      116
+                    ],
+                    "index": 5,
+                    "label": "ADVANCED SUBATOMIC THEORY",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      119,
+                      138,
+                      130
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      119,
+                      138,
+                      130
+                    ],
+                    "index": 6,
+                    "label": "APPLIED GRAVITONICS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      133,
+                      120,
+                      144
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      133,
+                      120,
+                      144
+                    ],
+                    "index": 7,
+                    "label": "APPLIED PHYSICS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      147,
+                      126,
+                      158
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      147,
+                      126,
+                      158
+                    ],
+                    "index": 8,
+                    "label": "APPLIED RELATIVITY",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      161,
+                      122,
+                      172
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      161,
+                      122,
+                      172
+                    ],
+                    "index": 9,
+                    "label": "BIO-ENGINEERING",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      175,
+                      164,
+                      186
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      175,
+                      164,
+                      186
+                    ],
+                    "index": 10,
+                    "label": "BIOADAPTIVE RESONANCE",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      189,
+                      98,
+                      200
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      189,
+                      98,
+                      200
+                    ],
+                    "index": 11,
+                    "label": "BIOGENETICS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      203,
+                      109,
+                      214
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      203,
+                      109,
+                      214
+                    ],
+                    "index": 12,
+                    "label": "BIOMACHINERY",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      217,
+                      127,
+                      228
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      217,
+                      127,
+                      228
+                    ],
+                    "index": 13,
+                    "label": "CENTAURI ECOLOGY",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      231,
+                      132,
+                      242
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      231,
+                      132,
+                      242
+                    ],
+                    "index": 14,
+                    "label": "CENTAURI EMPATHY",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      245,
+                      132,
+                      254
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      245,
+                      132,
+                      254
+                    ],
+                    "index": 15,
+                    "label": "CENTAURI GENETICS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      259,
+                      139,
+                      268
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      259,
+                      139,
+                      268
+                    ],
+                    "index": 16,
+                    "label": "CENTAURI MEDITATION",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      273,
+                      101,
+                      282
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      273,
+                      101,
+                      282
+                    ],
+                    "index": 17,
+                    "label": "CENTAURI PSI",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      287,
+                      151,
+                      298
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      287,
+                      151,
+                      298
+                    ],
+                    "index": 18,
+                    "label": "CONTROLLED SINGULARITY",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      301,
+                      98,
+                      312
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      301,
+                      98,
+                      312
+                    ],
+                    "index": 19,
+                    "label": "CYBERETHICS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  }
+                ],
+                "scroll_down": [
+                  209,
+                  302,
+                  225,
+                  315
+                ],
+                "scroll_thumb": [
+                  208,
+                  54,
+                  226,
+                  72
+                ],
+                "scroll_up": [
+                  209,
+                  36,
+                  225,
+                  50
+                ],
+                "title": {
+                  "bounds": [
+                    70,
+                    12,
+                    185,
+                    22
+                  ],
+                  "label": "TECH ADVANCES"
+                }
+              }
+            }
+          },
+          {
+            "id": "browse-down",
+            "native": {
+              "article": 80,
+              "category": 14,
+              "history": [
+                34,
+                140080
+              ],
+              "list": {
+                "count": 86,
+                "top": 1,
+                "visible_rows": 20
+              },
+              "list_updating": 0,
+              "visible": true
+            },
+            "panel": {
+              "article": {
+                "bounds": [
+                  236,
+                  4,
+                  773,
+                  326
+                ],
+                "diagram": {
+                  "card_bounds": [
+                    416,
+                    118,
+                    592,
+                    256
+                  ],
+                  "card_paint_lines": [
+                    [
+                      427,
+                      127,
+                      576,
+                      139
+                    ],
+                    [
+                      467,
+                      147,
+                      541,
+                      159
+                    ],
+                    [
+                      483,
+                      169,
+                      531,
+                      217
+                    ],
+                    [
+                      423,
+                      223,
+                      574,
+                      234
+                    ],
+                    [
+                      422,
+                      237,
+                      578,
+                      247
+                    ]
+                  ],
+                  "links": {
+                    "left": {
+                      "buttons": [
+                        {
+                          "bounds": [
+                            247,
+                            141,
+                            397,
+                            181
+                          ],
+                          "clipped": false,
+                          "glyph_lines": [
+                            [
+                              269,
+                              148,
+                              372,
+                              158
+                            ],
+                            [
+                              282,
+                              164,
+                              359,
+                              174
+                            ]
+                          ],
+                          "label_lines": [
+                            "POLYMORPHIC",
+                            "SOFTWARE"
+                          ]
+                        },
+                        {
+                          "bounds": [
+                            247,
+                            197,
+                            397,
+                            237
+                          ],
+                          "clipped": false,
+                          "glyph_lines": [
+                            [
+                              282,
+                              204,
+                              356,
+                              214
+                            ],
+                            [
+                              280,
+                              220,
+                              361,
+                              230
+                            ]
+                          ],
+                          "label_lines": [
+                            "DOCTRINE:",
+                            "FLEXIBILITY"
+                          ]
+                        }
+                      ],
+                      "connector_bounds": [
+                        401,
+                        130,
+                        417,
+                        249
+                      ]
+                    },
+                    "right": {
+                      "buttons": [
+                        {
+                          "bounds": [
+                            612,
+                            169,
+                            762,
+                            209
+                          ],
+                          "clipped": true,
+                          "glyph_lines": [
+                            [
+                              615,
+                              184,
+                              758,
+                              194
+                            ]
+                          ],
+                          "label_lines": [
+                            "ADVANCED"
+                          ]
+                        }
+                      ],
+                      "connector_bounds": [
+                        592,
+                        169,
+                        610,
+                        210
+                      ]
+                    }
+                  }
+                },
+                "quote_lines": [
+                  [
+                    264,
+                    413,
+                    513,
+                    421
+                  ],
+                  [
+                    264,
+                    425,
+                    537,
+                    434
+                  ],
+                  [
+                    264,
+                    437,
+                    537,
+                    446
+                  ],
+                  [
+                    264,
+                    449,
+                    537,
+                    458
+                  ],
+                  [
+                    265,
+                    463,
+                    294,
+                    470
+                  ],
+                  [
+                    288,
+                    485,
+                    401,
+                    492
+                  ],
+                  [
+                    297,
+                    497,
+                    387,
+                    504
+                  ],
+                  [
+                    281,
+                    586,
+                    520,
+                    589
+                  ]
+                ],
+                "text_lines": [],
+                "title": {
+                  "bounds": [
+                    410,
+                    15,
+                    599,
+                    27
+                  ],
+                  "label": "ADAPTIVE DOCTRINE"
+                }
+              },
+              "category_controls": [
+                {
+                  "bounds": [
+                    8,
+                    402,
+                    241,
+                    424
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    63,
+                    408,
+                    183,
+                    418
+                  ],
+                  "label": "BASIC CONCEPTS",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    426,
+                    241,
+                    448
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    45,
+                    432,
+                    200,
+                    442
+                  ],
+                  "label": "ADVANCED CONCEPTS",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    450,
+                    241,
+                    472
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    62,
+                    456,
+                    180,
+                    466
+                  ],
+                  "label": "ALL CATEGORIES",
+                  "row": 2,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    474,
+                    241,
+                    496
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    61,
+                    480,
+                    186,
+                    490
+                  ],
+                  "label": "BASIC UNIT TYPES",
+                  "row": 3,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    498,
+                    241,
+                    520
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    70,
+                    504,
+                    177,
+                    514
+                  ],
+                  "label": "CHASSIS TYPES",
+                  "row": 4,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    522,
+                    241,
+                    544
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    66,
+                    528,
+                    180,
+                    538
+                  ],
+                  "label": "REACTOR TYPES",
+                  "row": 5,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    546,
+                    241,
+                    568
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    35,
+                    552,
+                    211,
+                    562
+                  ],
+                  "label": "WEAPONS AND MODULES",
+                  "row": 6,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    570,
+                    241,
+                    592
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    73,
+                    576,
+                    174,
+                    586
+                  ],
+                  "label": "ARMOR TYPES",
+                  "row": 7,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    403,
+                    792,
+                    425
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    608,
+                    409,
+                    740,
+                    419
+                  ],
+                  "label": "FACTION PROFILES",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    427,
+                    792,
+                    449
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    616,
+                    433,
+                    731,
+                    443
+                  ],
+                  "label": "TECH ADVANCES",
+                  "row": 1,
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    559,
+                    451,
+                    792,
+                    473
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    611,
+                    457,
+                    738,
+                    467
+                  ],
+                  "label": "SOCIETY EFFECTS",
+                  "row": 2,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    475,
+                    792,
+                    497
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    613,
+                    481,
+                    737,
+                    491
+                  ],
+                  "label": "SOCIETY MODELS",
+                  "row": 3,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    499,
+                    792,
+                    521
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    608,
+                    505,
+                    740,
+                    515
+                  ],
+                  "label": "SECRET PROJECTS",
+                  "row": 4,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    523,
+                    792,
+                    545
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    617,
+                    529,
+                    730,
+                    539
+                  ],
+                  "label": "BASE FACILITIES",
+                  "row": 5,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    547,
+                    792,
+                    569
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    618,
+                    553,
+                    731,
+                    563
+                  ],
+                  "label": "TERRAFORMING",
+                  "row": 6,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    571,
+                    792,
+                    593
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    609,
+                    577,
+                    735,
+                    587
+                  ],
+                  "label": "SPECIAL ABILITIES",
+                  "row": 7,
+                  "selected": false
+                }
+              ],
+              "footer": {
+                "back": {
+                  "bounds": [
+                    152,
+                    334,
+                    398,
+                    354
+                  ],
+                  "glyph_bounds": [
+                    256,
+                    339,
+                    293,
+                    349
+                  ],
+                  "label": "BACK"
+                },
+                "exit": {
+                  "bounds": [
+                    402,
+                    334,
+                    648,
+                    354
+                  ],
+                  "glyph_bounds": [
+                    510,
+                    339,
+                    539,
+                    349
+                  ],
+                  "label": "EXIT"
+                }
+              },
+              "library": {
+                "bounds": [
+                  27,
+                  4,
+                  233,
+                  326
+                ],
+                "rows": [
+                  {
+                    "bounds": [
+                      34,
+                      35,
+                      144,
+                      46
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      35,
+                      144,
+                      46
+                    ],
+                    "index": 1,
+                    "label": "ADAPTIVE ECONOMICS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      49,
+                      185,
+                      60
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      49,
+                      185,
+                      60
+                    ],
+                    "index": 2,
+                    "label": "ADV. ECOLOGICAL ENGINEERING",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      63,
+                      188,
+                      74
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      63,
+                      188,
+                      74
+                    ],
+                    "index": 3,
+                    "label": "ADVANCED MILITARY ALGORITHMS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      77,
+                      151,
+                      88
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      77,
+                      151,
+                      88
+                    ],
+                    "index": 4,
+                    "label": "ADVANCED SPACEFLIGHT",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      91,
+                      189,
+                      102
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      91,
+                      189,
+                      102
+                    ],
+                    "index": 5,
+                    "label": "ADVANCED SUBATOMIC THEORY",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      105,
+                      138,
+                      116
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      105,
+                      138,
+                      116
+                    ],
+                    "index": 6,
+                    "label": "APPLIED GRAVITONICS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      119,
+                      120,
+                      130
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      119,
+                      120,
+                      130
+                    ],
+                    "index": 7,
+                    "label": "APPLIED PHYSICS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      133,
+                      126,
+                      144
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      133,
+                      126,
+                      144
+                    ],
+                    "index": 8,
+                    "label": "APPLIED RELATIVITY",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      147,
+                      122,
+                      158
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      147,
+                      122,
+                      158
+                    ],
+                    "index": 9,
+                    "label": "BIO-ENGINEERING",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      161,
+                      164,
+                      172
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      161,
+                      164,
+                      172
+                    ],
+                    "index": 10,
+                    "label": "BIOADAPTIVE RESONANCE",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      175,
+                      98,
+                      186
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      175,
+                      98,
+                      186
+                    ],
+                    "index": 11,
+                    "label": "BIOGENETICS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      189,
+                      109,
+                      200
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      189,
+                      109,
+                      200
+                    ],
+                    "index": 12,
+                    "label": "BIOMACHINERY",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      203,
+                      127,
+                      214
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      203,
+                      127,
+                      214
+                    ],
+                    "index": 13,
+                    "label": "CENTAURI ECOLOGY",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      217,
+                      132,
+                      228
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      217,
+                      132,
+                      228
+                    ],
+                    "index": 14,
+                    "label": "CENTAURI EMPATHY",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      231,
+                      132,
+                      240
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      231,
+                      132,
+                      240
+                    ],
+                    "index": 15,
+                    "label": "CENTAURI GENETICS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      245,
+                      139,
+                      254
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      245,
+                      139,
+                      254
+                    ],
+                    "index": 16,
+                    "label": "CENTAURI MEDITATION",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      259,
+                      101,
+                      268
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      259,
+                      101,
+                      268
+                    ],
+                    "index": 17,
+                    "label": "CENTAURI PSI",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      273,
+                      151,
+                      284
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      273,
+                      151,
+                      284
+                    ],
+                    "index": 18,
+                    "label": "CONTROLLED SINGULARITY",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      287,
+                      98,
+                      298
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      287,
+                      98,
+                      298
+                    ],
+                    "index": 19,
+                    "label": "CYBERETHICS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      301,
+                      126,
+                      312
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      301,
+                      126,
+                      312
+                    ],
+                    "index": 20,
+                    "label": "DIGITAL SENTIENCE",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  }
+                ],
+                "scroll_down": [
+                  209,
+                  302,
+                  225,
+                  315
+                ],
+                "scroll_thumb": [
+                  208,
+                  56,
+                  226,
+                  74
+                ],
+                "scroll_up": [
+                  209,
+                  36,
+                  225,
+                  50
+                ],
+                "title": {
+                  "bounds": [
+                    70,
+                    12,
+                    185,
+                    22
+                  ],
+                  "label": "TECH ADVANCES"
+                }
+              }
+            }
+          },
+          {
+            "id": "browse-up",
+            "native": {
+              "article": 80,
+              "category": 14,
+              "history": [
+                34,
+                140080
+              ],
+              "list": {
+                "count": 86,
+                "top": 0,
+                "visible_rows": 20
+              },
+              "list_updating": 0,
+              "visible": true
+            },
+            "panel": {
+              "article": {
+                "bounds": [
+                  236,
+                  4,
+                  773,
+                  326
+                ],
+                "diagram": {
+                  "card_bounds": [
+                    416,
+                    118,
+                    592,
+                    256
+                  ],
+                  "card_paint_lines": [
+                    [
+                      427,
+                      127,
+                      576,
+                      139
+                    ],
+                    [
+                      467,
+                      147,
+                      541,
+                      159
+                    ],
+                    [
+                      483,
+                      169,
+                      531,
+                      217
+                    ],
+                    [
+                      423,
+                      223,
+                      574,
+                      234
+                    ],
+                    [
+                      422,
+                      237,
+                      578,
+                      247
+                    ]
+                  ],
+                  "links": {
+                    "left": {
+                      "buttons": [
+                        {
+                          "bounds": [
+                            247,
+                            141,
+                            397,
+                            181
+                          ],
+                          "clipped": false,
+                          "glyph_lines": [
+                            [
+                              269,
+                              148,
+                              372,
+                              158
+                            ],
+                            [
+                              282,
+                              164,
+                              359,
+                              174
+                            ]
+                          ],
+                          "label_lines": [
+                            "POLYMORPHIC",
+                            "SOFTWARE"
+                          ]
+                        },
+                        {
+                          "bounds": [
+                            247,
+                            197,
+                            397,
+                            237
+                          ],
+                          "clipped": false,
+                          "glyph_lines": [
+                            [
+                              282,
+                              204,
+                              356,
+                              214
+                            ],
+                            [
+                              280,
+                              220,
+                              361,
+                              230
+                            ]
+                          ],
+                          "label_lines": [
+                            "DOCTRINE:",
+                            "FLEXIBILITY"
+                          ]
+                        }
+                      ],
+                      "connector_bounds": [
+                        401,
+                        130,
+                        417,
+                        249
+                      ]
+                    },
+                    "right": {
+                      "buttons": [
+                        {
+                          "bounds": [
+                            612,
+                            169,
+                            762,
+                            209
+                          ],
+                          "clipped": true,
+                          "glyph_lines": [
+                            [
+                              615,
+                              184,
+                              758,
+                              194
+                            ]
+                          ],
+                          "label_lines": [
+                            "ADVANCED"
+                          ]
+                        }
+                      ],
+                      "connector_bounds": [
+                        592,
+                        169,
+                        610,
+                        210
+                      ]
+                    }
+                  }
+                },
+                "quote_lines": [
+                  [
+                    264,
+                    413,
+                    513,
+                    421
+                  ],
+                  [
+                    264,
+                    425,
+                    537,
+                    434
+                  ],
+                  [
+                    264,
+                    437,
+                    537,
+                    446
+                  ],
+                  [
+                    264,
+                    449,
+                    537,
+                    458
+                  ],
+                  [
+                    265,
+                    463,
+                    294,
+                    470
+                  ],
+                  [
+                    288,
+                    485,
+                    401,
+                    492
+                  ],
+                  [
+                    297,
+                    497,
+                    387,
+                    504
+                  ],
+                  [
+                    281,
+                    586,
+                    520,
+                    589
+                  ]
+                ],
+                "text_lines": [],
+                "title": {
+                  "bounds": [
+                    410,
+                    15,
+                    599,
+                    27
+                  ],
+                  "label": "ADAPTIVE DOCTRINE"
+                }
+              },
+              "category_controls": [
+                {
+                  "bounds": [
+                    8,
+                    402,
+                    241,
+                    424
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    63,
+                    408,
+                    183,
+                    418
+                  ],
+                  "label": "BASIC CONCEPTS",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    426,
+                    241,
+                    448
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    45,
+                    432,
+                    200,
+                    442
+                  ],
+                  "label": "ADVANCED CONCEPTS",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    450,
+                    241,
+                    472
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    62,
+                    456,
+                    180,
+                    466
+                  ],
+                  "label": "ALL CATEGORIES",
+                  "row": 2,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    474,
+                    241,
+                    496
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    61,
+                    480,
+                    186,
+                    490
+                  ],
+                  "label": "BASIC UNIT TYPES",
+                  "row": 3,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    498,
+                    241,
+                    520
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    70,
+                    504,
+                    177,
+                    514
+                  ],
+                  "label": "CHASSIS TYPES",
+                  "row": 4,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    522,
+                    241,
+                    544
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    66,
+                    528,
+                    180,
+                    538
+                  ],
+                  "label": "REACTOR TYPES",
+                  "row": 5,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    546,
+                    241,
+                    568
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    35,
+                    552,
+                    211,
+                    562
+                  ],
+                  "label": "WEAPONS AND MODULES",
+                  "row": 6,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    570,
+                    241,
+                    592
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    73,
+                    576,
+                    174,
+                    586
+                  ],
+                  "label": "ARMOR TYPES",
+                  "row": 7,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    403,
+                    792,
+                    425
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    608,
+                    409,
+                    740,
+                    419
+                  ],
+                  "label": "FACTION PROFILES",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    427,
+                    792,
+                    449
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    616,
+                    433,
+                    731,
+                    443
+                  ],
+                  "label": "TECH ADVANCES",
+                  "row": 1,
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    559,
+                    451,
+                    792,
+                    473
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    611,
+                    457,
+                    738,
+                    467
+                  ],
+                  "label": "SOCIETY EFFECTS",
+                  "row": 2,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    475,
+                    792,
+                    497
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    613,
+                    481,
+                    737,
+                    491
+                  ],
+                  "label": "SOCIETY MODELS",
+                  "row": 3,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    499,
+                    792,
+                    521
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    608,
+                    505,
+                    740,
+                    515
+                  ],
+                  "label": "SECRET PROJECTS",
+                  "row": 4,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    523,
+                    792,
+                    545
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    617,
+                    529,
+                    730,
+                    539
+                  ],
+                  "label": "BASE FACILITIES",
+                  "row": 5,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    547,
+                    792,
+                    569
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    618,
+                    553,
+                    731,
+                    563
+                  ],
+                  "label": "TERRAFORMING",
+                  "row": 6,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    571,
+                    792,
+                    593
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    609,
+                    577,
+                    735,
+                    587
+                  ],
+                  "label": "SPECIAL ABILITIES",
+                  "row": 7,
+                  "selected": false
+                }
+              ],
+              "footer": {
+                "back": {
+                  "bounds": [
+                    152,
+                    334,
+                    398,
+                    354
+                  ],
+                  "glyph_bounds": [
+                    256,
+                    339,
+                    293,
+                    349
+                  ],
+                  "label": "BACK"
+                },
+                "exit": {
+                  "bounds": [
+                    402,
+                    334,
+                    648,
+                    354
+                  ],
+                  "glyph_bounds": [
+                    510,
+                    339,
+                    539,
+                    349
+                  ],
+                  "label": "EXIT"
+                }
+              },
+              "library": {
+                "bounds": [
+                  27,
+                  4,
+                  233,
+                  326
+                ],
+                "rows": [
+                  {
+                    "bounds": [
+                      33,
+                      32,
+                      207,
+                      46
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      35,
+                      128,
+                      45
+                    ],
+                    "index": 0,
+                    "label": "ADAPTIVE DOCTRINE",
+                    "measurement": "painted-highlight",
+                    "selected": true
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      49,
+                      144,
+                      60
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      49,
+                      144,
+                      60
+                    ],
+                    "index": 1,
+                    "label": "ADAPTIVE ECONOMICS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      63,
+                      185,
+                      74
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      63,
+                      185,
+                      74
+                    ],
+                    "index": 2,
+                    "label": "ADV. ECOLOGICAL ENGINEERING",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      77,
+                      188,
+                      88
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      77,
+                      188,
+                      88
+                    ],
+                    "index": 3,
+                    "label": "ADVANCED MILITARY ALGORITHMS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      91,
+                      151,
+                      102
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      91,
+                      151,
+                      102
+                    ],
+                    "index": 4,
+                    "label": "ADVANCED SPACEFLIGHT",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      105,
+                      189,
+                      116
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      105,
+                      189,
+                      116
+                    ],
+                    "index": 5,
+                    "label": "ADVANCED SUBATOMIC THEORY",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      119,
+                      138,
+                      130
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      119,
+                      138,
+                      130
+                    ],
+                    "index": 6,
+                    "label": "APPLIED GRAVITONICS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      133,
+                      120,
+                      144
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      133,
+                      120,
+                      144
+                    ],
+                    "index": 7,
+                    "label": "APPLIED PHYSICS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      147,
+                      126,
+                      158
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      147,
+                      126,
+                      158
+                    ],
+                    "index": 8,
+                    "label": "APPLIED RELATIVITY",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      161,
+                      122,
+                      172
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      161,
+                      122,
+                      172
+                    ],
+                    "index": 9,
+                    "label": "BIO-ENGINEERING",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      175,
+                      164,
+                      186
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      175,
+                      164,
+                      186
+                    ],
+                    "index": 10,
+                    "label": "BIOADAPTIVE RESONANCE",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      189,
+                      98,
+                      200
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      189,
+                      98,
+                      200
+                    ],
+                    "index": 11,
+                    "label": "BIOGENETICS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      203,
+                      109,
+                      214
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      203,
+                      109,
+                      214
+                    ],
+                    "index": 12,
+                    "label": "BIOMACHINERY",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      217,
+                      127,
+                      228
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      217,
+                      127,
+                      228
+                    ],
+                    "index": 13,
+                    "label": "CENTAURI ECOLOGY",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      231,
+                      132,
+                      242
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      231,
+                      132,
+                      242
+                    ],
+                    "index": 14,
+                    "label": "CENTAURI EMPATHY",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      245,
+                      132,
+                      254
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      245,
+                      132,
+                      254
+                    ],
+                    "index": 15,
+                    "label": "CENTAURI GENETICS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      259,
+                      139,
+                      268
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      259,
+                      139,
+                      268
+                    ],
+                    "index": 16,
+                    "label": "CENTAURI MEDITATION",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      273,
+                      101,
+                      282
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      273,
+                      101,
+                      282
+                    ],
+                    "index": 17,
+                    "label": "CENTAURI PSI",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      287,
+                      151,
+                      298
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      287,
+                      151,
+                      298
+                    ],
+                    "index": 18,
+                    "label": "CONTROLLED SINGULARITY",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      301,
+                      98,
+                      312
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      301,
+                      98,
+                      312
+                    ],
+                    "index": 19,
+                    "label": "CYBERETHICS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  }
+                ],
+                "scroll_down": [
+                  209,
+                  302,
+                  225,
+                  315
+                ],
+                "scroll_thumb": [
+                  208,
+                  54,
+                  226,
+                  72
+                ],
+                "scroll_up": [
+                  209,
+                  36,
+                  225,
+                  50
+                ],
+                "title": {
+                  "bounds": [
+                    70,
+                    12,
+                    185,
+                    22
+                  ],
+                  "label": "TECH ADVANCES"
+                }
+              }
+            }
+          },
+          {
+            "id": "adaptive-economics",
+            "native": {
+              "article": 81,
+              "category": 14,
+              "history": [
+                34,
+                140080,
+                140081
+              ],
+              "list": {
+                "count": 86,
+                "top": 0,
+                "visible_rows": 20
+              },
+              "list_updating": 0,
+              "visible": true
+            },
+            "panel": {
+              "article": {
+                "bounds": [
+                  236,
+                  4,
+                  773,
+                  326
+                ],
+                "diagram": {
+                  "card_bounds": [
+                    416,
+                    101,
+                    592,
+                    273
+                  ],
+                  "card_paint_lines": [
+                    [
+                      464,
+                      110,
+                      535,
+                      122
+                    ],
+                    [
+                      460,
+                      130,
+                      546,
+                      142
+                    ],
+                    [
+                      480,
+                      150,
+                      527,
+                      161
+                    ],
+                    [
+                      484,
+                      173,
+                      528,
+                      217
+                    ],
+                    [
+                      423,
+                      226,
+                      578,
+                      236
+                    ],
+                    [
+                      432,
+                      240,
+                      579,
+                      251
+                    ],
+                    [
+                      432,
+                      254,
+                      497,
+                      265
+                    ]
+                  ],
+                  "links": {
+                    "left": {
+                      "buttons": [
+                        {
+                          "bounds": [
+                            247,
+                            141,
+                            397,
+                            181
+                          ],
+                          "clipped": false,
+                          "glyph_lines": [
+                            [
+                              274,
+                              148,
+                              365,
+                              158
+                            ],
+                            [
+                              299,
+                              164,
+                              345,
+                              174
+                            ]
+                          ],
+                          "label_lines": [
+                            "PROGENITOR",
+                            "PSYCH"
+                          ]
+                        },
+                        {
+                          "bounds": [
+                            247,
+                            197,
+                            397,
+                            237
+                          ],
+                          "clipped": false,
+                          "glyph_lines": [
+                            [
+                              278,
+                              204,
+                              359,
+                              214
+                            ],
+                            [
+                              280,
+                              220,
+                              365,
+                              230
+                            ]
+                          ],
+                          "label_lines": [
+                            "INDUSTRIAL",
+                            "ECONOMICS"
+                          ]
+                        }
+                      ],
+                      "connector_bounds": [
+                        401,
+                        130,
+                        417,
+                        249
+                      ]
+                    },
+                    "right": {
+                      "buttons": [
+                        {
+                          "bounds": [
+                            612,
+                            169,
+                            762,
+                            209
+                          ],
+                          "clipped": false,
+                          "glyph_lines": [
+                            [
+                              643,
+                              176,
+                              723,
+                              186
+                            ],
+                            [
+                              645,
+                              192,
+                              730,
+                              202
+                            ]
+                          ],
+                          "label_lines": [
+                            "PLANETARY",
+                            "ECONOMICS"
+                          ]
+                        }
+                      ],
+                      "connector_bounds": [
+                        592,
+                        169,
+                        610,
+                        210
+                      ]
+                    }
+                  }
+                },
+                "quote_lines": [
+                  [
+                    265,
+                    413,
+                    506,
+                    422
+                  ],
+                  [
+                    264,
+                    425,
+                    520,
+                    434
+                  ],
+                  [
+                    265,
+                    437,
+                    537,
+                    446
+                  ],
+                  [
+                    264,
+                    449,
+                    512,
+                    458
+                  ],
+                  [
+                    265,
+                    461,
+                    495,
+                    470
+                  ],
+                  [
+                    288,
+                    485,
+                    388,
+                    494
+                  ],
+                  [
+                    297,
+                    497,
+                    378,
+                    504
+                  ],
+                  [
+                    281,
+                    586,
+                    520,
+                    589
+                  ]
+                ],
+                "text_lines": [],
+                "title": {
+                  "bounds": [
+                    402,
+                    15,
+                    608,
+                    27
+                  ],
+                  "label": "ADAPTIVE ECONOMICS"
+                }
+              },
+              "category_controls": [
+                {
+                  "bounds": [
+                    8,
+                    402,
+                    241,
+                    424
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    63,
+                    408,
+                    183,
+                    418
+                  ],
+                  "label": "BASIC CONCEPTS",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    426,
+                    241,
+                    448
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    45,
+                    432,
+                    200,
+                    442
+                  ],
+                  "label": "ADVANCED CONCEPTS",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    450,
+                    241,
+                    472
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    62,
+                    456,
+                    180,
+                    466
+                  ],
+                  "label": "ALL CATEGORIES",
+                  "row": 2,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    474,
+                    241,
+                    496
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    61,
+                    480,
+                    186,
+                    490
+                  ],
+                  "label": "BASIC UNIT TYPES",
+                  "row": 3,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    498,
+                    241,
+                    520
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    70,
+                    504,
+                    177,
+                    514
+                  ],
+                  "label": "CHASSIS TYPES",
+                  "row": 4,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    522,
+                    241,
+                    544
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    66,
+                    528,
+                    180,
+                    538
+                  ],
+                  "label": "REACTOR TYPES",
+                  "row": 5,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    546,
+                    241,
+                    568
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    35,
+                    552,
+                    211,
+                    562
+                  ],
+                  "label": "WEAPONS AND MODULES",
+                  "row": 6,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    570,
+                    241,
+                    592
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    73,
+                    576,
+                    174,
+                    586
+                  ],
+                  "label": "ARMOR TYPES",
+                  "row": 7,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    403,
+                    792,
+                    425
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    608,
+                    409,
+                    740,
+                    419
+                  ],
+                  "label": "FACTION PROFILES",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    427,
+                    792,
+                    449
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    616,
+                    433,
+                    731,
+                    443
+                  ],
+                  "label": "TECH ADVANCES",
+                  "row": 1,
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    559,
+                    451,
+                    792,
+                    473
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    611,
+                    457,
+                    738,
+                    467
+                  ],
+                  "label": "SOCIETY EFFECTS",
+                  "row": 2,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    475,
+                    792,
+                    497
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    613,
+                    481,
+                    737,
+                    491
+                  ],
+                  "label": "SOCIETY MODELS",
+                  "row": 3,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    499,
+                    792,
+                    521
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    608,
+                    505,
+                    740,
+                    515
+                  ],
+                  "label": "SECRET PROJECTS",
+                  "row": 4,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    523,
+                    792,
+                    545
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    617,
+                    529,
+                    730,
+                    539
+                  ],
+                  "label": "BASE FACILITIES",
+                  "row": 5,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    547,
+                    792,
+                    569
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    618,
+                    553,
+                    731,
+                    563
+                  ],
+                  "label": "TERRAFORMING",
+                  "row": 6,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    571,
+                    792,
+                    593
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    609,
+                    577,
+                    735,
+                    587
+                  ],
+                  "label": "SPECIAL ABILITIES",
+                  "row": 7,
+                  "selected": false
+                }
+              ],
+              "footer": {
+                "back": {
+                  "bounds": [
+                    152,
+                    334,
+                    398,
+                    354
+                  ],
+                  "glyph_bounds": [
+                    256,
+                    339,
+                    293,
+                    349
+                  ],
+                  "label": "BACK"
+                },
+                "exit": {
+                  "bounds": [
+                    402,
+                    334,
+                    648,
+                    354
+                  ],
+                  "glyph_bounds": [
+                    510,
+                    339,
+                    539,
+                    349
+                  ],
+                  "label": "EXIT"
+                }
+              },
+              "library": {
+                "bounds": [
+                  27,
+                  4,
+                  233,
+                  326
+                ],
+                "rows": [
+                  {
+                    "bounds": [
+                      34,
+                      35,
+                      128,
+                      46
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      35,
+                      128,
+                      46
+                    ],
+                    "index": 0,
+                    "label": "ADAPTIVE DOCTRINE",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      33,
+                      46,
+                      207,
+                      60
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      49,
+                      144,
+                      59
+                    ],
+                    "index": 1,
+                    "label": "ADAPTIVE ECONOMICS",
+                    "measurement": "painted-highlight",
+                    "selected": true
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      63,
+                      185,
+                      74
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      63,
+                      185,
+                      74
+                    ],
+                    "index": 2,
+                    "label": "ADV. ECOLOGICAL ENGINEERING",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      77,
+                      188,
+                      88
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      77,
+                      188,
+                      88
+                    ],
+                    "index": 3,
+                    "label": "ADVANCED MILITARY ALGORITHMS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      91,
+                      151,
+                      102
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      91,
+                      151,
+                      102
+                    ],
+                    "index": 4,
+                    "label": "ADVANCED SPACEFLIGHT",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      105,
+                      189,
+                      116
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      105,
+                      189,
+                      116
+                    ],
+                    "index": 5,
+                    "label": "ADVANCED SUBATOMIC THEORY",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      119,
+                      138,
+                      130
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      119,
+                      138,
+                      130
+                    ],
+                    "index": 6,
+                    "label": "APPLIED GRAVITONICS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      133,
+                      120,
+                      144
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      133,
+                      120,
+                      144
+                    ],
+                    "index": 7,
+                    "label": "APPLIED PHYSICS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      147,
+                      126,
+                      158
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      147,
+                      126,
+                      158
+                    ],
+                    "index": 8,
+                    "label": "APPLIED RELATIVITY",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      161,
+                      122,
+                      172
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      161,
+                      122,
+                      172
+                    ],
+                    "index": 9,
+                    "label": "BIO-ENGINEERING",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      175,
+                      164,
+                      186
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      175,
+                      164,
+                      186
+                    ],
+                    "index": 10,
+                    "label": "BIOADAPTIVE RESONANCE",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      189,
+                      98,
+                      200
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      189,
+                      98,
+                      200
+                    ],
+                    "index": 11,
+                    "label": "BIOGENETICS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      203,
+                      109,
+                      214
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      203,
+                      109,
+                      214
+                    ],
+                    "index": 12,
+                    "label": "BIOMACHINERY",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      217,
+                      127,
+                      228
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      217,
+                      127,
+                      228
+                    ],
+                    "index": 13,
+                    "label": "CENTAURI ECOLOGY",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      231,
+                      132,
+                      242
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      231,
+                      132,
+                      242
+                    ],
+                    "index": 14,
+                    "label": "CENTAURI EMPATHY",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      245,
+                      132,
+                      254
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      245,
+                      132,
+                      254
+                    ],
+                    "index": 15,
+                    "label": "CENTAURI GENETICS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      259,
+                      139,
+                      268
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      259,
+                      139,
+                      268
+                    ],
+                    "index": 16,
+                    "label": "CENTAURI MEDITATION",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      273,
+                      101,
+                      282
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      273,
+                      101,
+                      282
+                    ],
+                    "index": 17,
+                    "label": "CENTAURI PSI",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      287,
+                      151,
+                      298
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      287,
+                      151,
+                      298
+                    ],
+                    "index": 18,
+                    "label": "CONTROLLED SINGULARITY",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      301,
+                      98,
+                      312
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      301,
+                      98,
+                      312
+                    ],
+                    "index": 19,
+                    "label": "CYBERETHICS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  }
+                ],
+                "scroll_down": [
+                  209,
+                  302,
+                  225,
+                  315
+                ],
+                "scroll_thumb": [
+                  208,
+                  54,
+                  226,
+                  72
+                ],
+                "scroll_up": [
+                  209,
+                  36,
+                  225,
+                  50
+                ],
+                "title": {
+                  "bounds": [
+                    70,
+                    12,
+                    185,
+                    22
+                  ],
+                  "label": "TECH ADVANCES"
+                }
+              }
+            }
+          },
+          {
+            "id": "back-to-doctrine",
+            "native": {
+              "article": 80,
+              "category": 14,
+              "history": [
+                34,
+                140080
+              ],
+              "list": {
+                "count": 86,
+                "top": 0,
+                "visible_rows": 20
+              },
+              "list_updating": 0,
+              "visible": true
+            },
+            "panel": {
+              "article": {
+                "bounds": [
+                  236,
+                  4,
+                  773,
+                  326
+                ],
+                "diagram": {
+                  "card_bounds": [
+                    416,
+                    118,
+                    592,
+                    256
+                  ],
+                  "card_paint_lines": [
+                    [
+                      427,
+                      127,
+                      576,
+                      139
+                    ],
+                    [
+                      467,
+                      147,
+                      541,
+                      159
+                    ],
+                    [
+                      483,
+                      169,
+                      531,
+                      217
+                    ],
+                    [
+                      423,
+                      223,
+                      574,
+                      234
+                    ],
+                    [
+                      422,
+                      237,
+                      578,
+                      247
+                    ]
+                  ],
+                  "links": {
+                    "left": {
+                      "buttons": [
+                        {
+                          "bounds": [
+                            247,
+                            141,
+                            397,
+                            181
+                          ],
+                          "clipped": false,
+                          "glyph_lines": [
+                            [
+                              269,
+                              148,
+                              372,
+                              158
+                            ],
+                            [
+                              282,
+                              164,
+                              359,
+                              174
+                            ]
+                          ],
+                          "label_lines": [
+                            "POLYMORPHIC",
+                            "SOFTWARE"
+                          ]
+                        },
+                        {
+                          "bounds": [
+                            247,
+                            197,
+                            397,
+                            237
+                          ],
+                          "clipped": false,
+                          "glyph_lines": [
+                            [
+                              282,
+                              204,
+                              356,
+                              214
+                            ],
+                            [
+                              280,
+                              220,
+                              361,
+                              230
+                            ]
+                          ],
+                          "label_lines": [
+                            "DOCTRINE:",
+                            "FLEXIBILITY"
+                          ]
+                        }
+                      ],
+                      "connector_bounds": [
+                        401,
+                        130,
+                        417,
+                        249
+                      ]
+                    },
+                    "right": {
+                      "buttons": [
+                        {
+                          "bounds": [
+                            612,
+                            169,
+                            762,
+                            209
+                          ],
+                          "clipped": true,
+                          "glyph_lines": [
+                            [
+                              615,
+                              184,
+                              758,
+                              194
+                            ]
+                          ],
+                          "label_lines": [
+                            "ADVANCED"
+                          ]
+                        }
+                      ],
+                      "connector_bounds": [
+                        592,
+                        169,
+                        610,
+                        210
+                      ]
+                    }
+                  }
+                },
+                "quote_lines": [
+                  [
+                    264,
+                    413,
+                    513,
+                    421
+                  ],
+                  [
+                    264,
+                    425,
+                    537,
+                    434
+                  ],
+                  [
+                    264,
+                    437,
+                    537,
+                    446
+                  ],
+                  [
+                    264,
+                    449,
+                    537,
+                    458
+                  ],
+                  [
+                    265,
+                    463,
+                    294,
+                    470
+                  ],
+                  [
+                    288,
+                    485,
+                    401,
+                    492
+                  ],
+                  [
+                    297,
+                    497,
+                    387,
+                    504
+                  ],
+                  [
+                    281,
+                    586,
+                    520,
+                    589
+                  ]
+                ],
+                "text_lines": [],
+                "title": {
+                  "bounds": [
+                    410,
+                    15,
+                    599,
+                    27
+                  ],
+                  "label": "ADAPTIVE DOCTRINE"
+                }
+              },
+              "category_controls": [
+                {
+                  "bounds": [
+                    8,
+                    402,
+                    241,
+                    424
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    63,
+                    408,
+                    183,
+                    418
+                  ],
+                  "label": "BASIC CONCEPTS",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    426,
+                    241,
+                    448
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    45,
+                    432,
+                    200,
+                    442
+                  ],
+                  "label": "ADVANCED CONCEPTS",
+                  "row": 1,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    450,
+                    241,
+                    472
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    62,
+                    456,
+                    180,
+                    466
+                  ],
+                  "label": "ALL CATEGORIES",
+                  "row": 2,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    474,
+                    241,
+                    496
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    61,
+                    480,
+                    186,
+                    490
+                  ],
+                  "label": "BASIC UNIT TYPES",
+                  "row": 3,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    498,
+                    241,
+                    520
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    70,
+                    504,
+                    177,
+                    514
+                  ],
+                  "label": "CHASSIS TYPES",
+                  "row": 4,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    522,
+                    241,
+                    544
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    66,
+                    528,
+                    180,
+                    538
+                  ],
+                  "label": "REACTOR TYPES",
+                  "row": 5,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    546,
+                    241,
+                    568
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    35,
+                    552,
+                    211,
+                    562
+                  ],
+                  "label": "WEAPONS AND MODULES",
+                  "row": 6,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    8,
+                    570,
+                    241,
+                    592
+                  ],
+                  "column": 0,
+                  "glyph_bounds": [
+                    73,
+                    576,
+                    174,
+                    586
+                  ],
+                  "label": "ARMOR TYPES",
+                  "row": 7,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    403,
+                    792,
+                    425
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    608,
+                    409,
+                    740,
+                    419
+                  ],
+                  "label": "FACTION PROFILES",
+                  "row": 0,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    427,
+                    792,
+                    449
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    616,
+                    433,
+                    731,
+                    443
+                  ],
+                  "label": "TECH ADVANCES",
+                  "row": 1,
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    559,
+                    451,
+                    792,
+                    473
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    611,
+                    457,
+                    738,
+                    467
+                  ],
+                  "label": "SOCIETY EFFECTS",
+                  "row": 2,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    475,
+                    792,
+                    497
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    613,
+                    481,
+                    737,
+                    491
+                  ],
+                  "label": "SOCIETY MODELS",
+                  "row": 3,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    499,
+                    792,
+                    521
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    608,
+                    505,
+                    740,
+                    515
+                  ],
+                  "label": "SECRET PROJECTS",
+                  "row": 4,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    523,
+                    792,
+                    545
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    617,
+                    529,
+                    730,
+                    539
+                  ],
+                  "label": "BASE FACILITIES",
+                  "row": 5,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    547,
+                    792,
+                    569
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    618,
+                    553,
+                    731,
+                    563
+                  ],
+                  "label": "TERRAFORMING",
+                  "row": 6,
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    559,
+                    571,
+                    792,
+                    593
+                  ],
+                  "column": 1,
+                  "glyph_bounds": [
+                    609,
+                    577,
+                    735,
+                    587
+                  ],
+                  "label": "SPECIAL ABILITIES",
+                  "row": 7,
+                  "selected": false
+                }
+              ],
+              "footer": {
+                "back": {
+                  "bounds": [
+                    152,
+                    334,
+                    398,
+                    354
+                  ],
+                  "glyph_bounds": [
+                    256,
+                    339,
+                    293,
+                    349
+                  ],
+                  "label": "BACK"
+                },
+                "exit": {
+                  "bounds": [
+                    402,
+                    334,
+                    648,
+                    354
+                  ],
+                  "glyph_bounds": [
+                    510,
+                    339,
+                    539,
+                    349
+                  ],
+                  "label": "EXIT"
+                }
+              },
+              "library": {
+                "bounds": [
+                  27,
+                  4,
+                  233,
+                  326
+                ],
+                "rows": [
+                  {
+                    "bounds": [
+                      33,
+                      32,
+                      207,
+                      46
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      35,
+                      128,
+                      45
+                    ],
+                    "index": 0,
+                    "label": "ADAPTIVE DOCTRINE",
+                    "measurement": "painted-highlight",
+                    "selected": true
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      49,
+                      144,
+                      60
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      49,
+                      144,
+                      60
+                    ],
+                    "index": 1,
+                    "label": "ADAPTIVE ECONOMICS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      63,
+                      185,
+                      74
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      63,
+                      185,
+                      74
+                    ],
+                    "index": 2,
+                    "label": "ADV. ECOLOGICAL ENGINEERING",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      77,
+                      188,
+                      88
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      77,
+                      188,
+                      88
+                    ],
+                    "index": 3,
+                    "label": "ADVANCED MILITARY ALGORITHMS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      91,
+                      151,
+                      102
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      91,
+                      151,
+                      102
+                    ],
+                    "index": 4,
+                    "label": "ADVANCED SPACEFLIGHT",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      105,
+                      189,
+                      116
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      105,
+                      189,
+                      116
+                    ],
+                    "index": 5,
+                    "label": "ADVANCED SUBATOMIC THEORY",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      119,
+                      138,
+                      130
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      119,
+                      138,
+                      130
+                    ],
+                    "index": 6,
+                    "label": "APPLIED GRAVITONICS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      133,
+                      120,
+                      144
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      133,
+                      120,
+                      144
+                    ],
+                    "index": 7,
+                    "label": "APPLIED PHYSICS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      34,
+                      147,
+                      126,
+                      158
+                    ],
+                    "glyph_bounds": [
+                      34,
+                      147,
+                      126,
+                      158
+                    ],
+                    "index": 8,
+                    "label": "APPLIED RELATIVITY",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      161,
+                      122,
+                      172
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      161,
+                      122,
+                      172
+                    ],
+                    "index": 9,
+                    "label": "BIO-ENGINEERING",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      175,
+                      164,
+                      186
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      175,
+                      164,
+                      186
+                    ],
+                    "index": 10,
+                    "label": "BIOADAPTIVE RESONANCE",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      189,
+                      98,
+                      200
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      189,
+                      98,
+                      200
+                    ],
+                    "index": 11,
+                    "label": "BIOGENETICS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      203,
+                      109,
+                      214
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      203,
+                      109,
+                      214
+                    ],
+                    "index": 12,
+                    "label": "BIOMACHINERY",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      217,
+                      127,
+                      228
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      217,
+                      127,
+                      228
+                    ],
+                    "index": 13,
+                    "label": "CENTAURI ECOLOGY",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      231,
+                      132,
+                      242
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      231,
+                      132,
+                      242
+                    ],
+                    "index": 14,
+                    "label": "CENTAURI EMPATHY",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      245,
+                      132,
+                      254
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      245,
+                      132,
+                      254
+                    ],
+                    "index": 15,
+                    "label": "CENTAURI GENETICS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      259,
+                      139,
+                      268
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      259,
+                      139,
+                      268
+                    ],
+                    "index": 16,
+                    "label": "CENTAURI MEDITATION",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      273,
+                      101,
+                      282
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      273,
+                      101,
+                      282
+                    ],
+                    "index": 17,
+                    "label": "CENTAURI PSI",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      287,
+                      151,
+                      298
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      287,
+                      151,
+                      298
+                    ],
+                    "index": 18,
+                    "label": "CONTROLLED SINGULARITY",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  },
+                  {
+                    "bounds": [
+                      35,
+                      301,
+                      98,
+                      312
+                    ],
+                    "glyph_bounds": [
+                      35,
+                      301,
+                      98,
+                      312
+                    ],
+                    "index": 19,
+                    "label": "CYBERETHICS",
+                    "measurement": "glyph-pixels",
+                    "selected": false
+                  }
+                ],
+                "scroll_down": [
+                  209,
+                  302,
+                  225,
+                  315
+                ],
+                "scroll_thumb": [
+                  208,
+                  54,
+                  226,
+                  72
+                ],
+                "scroll_up": [
+                  209,
+                  36,
+                  225,
+                  50
+                ],
+                "title": {
+                  "bounds": [
+                    70,
+                    12,
+                    185,
+                    22
+                  ],
+                  "label": "TECH ADVANCES"
+                }
+              }
+            }
+          },
+          {
+            "id": "datalinks-closed",
+            "map_controls": {
+              "menu": {
+                "bounds": [
+                  43,
+                  365,
+                  83,
+                  375
+                ],
+                "label": "MENU"
+              },
+              "turn_complete": {
+                "bounds": [
+                  615,
+                  412,
+                  733,
+                  422
+                ],
+                "label": "TURN COMPLETE"
+              }
+            },
+            "native": {
+              "visible": false
+            },
+            "panel": null
+          }
+        ],
+        "world": {
+          "bases": [
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 1,
+              "population": 1,
+              "project_id": 1,
+              "raw_minerals": 9,
+              "raw_nutrients": 0,
+              "runtime_id": 0,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 2,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 1,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 3,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 2,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 4,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 3,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 5,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 4,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 6,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 5,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 7,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 6,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 14,
+              "y": 60
+            }
+          ],
+          "map": {
+            "height": 80,
+            "width": 40
+          },
+          "players": [
+            {
+              "alive": true,
+              "faction_filename": "GAIANS",
+              "id": 1,
+              "identity": {
+                "adjective": "Gaian",
+                "formal_name": "Gaia's Stepdaughters",
+                "leader_description": "beautiful",
+                "leader_name": "Deirdre",
+                "leader_title": "Lady",
+                "noun": "Gaians"
+              },
+              "is_human": true,
+              "owned_tech_ids": [
+                6
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "HIVE",
+              "id": 2,
+              "identity": {
+                "adjective": "Hive",
+                "formal_name": "Human Hive",
+                "leader_description": "ruthless",
+                "leader_name": "Yang",
+                "leader_title": "Chairman",
+                "noun": "Hive"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                43
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "UNIV",
+              "id": 3,
+              "identity": {
+                "adjective": "University",
+                "formal_name": "University of Planet",
+                "leader_description": "brilliant",
+                "leader_name": "Zakharov",
+                "leader_title": "Provost",
+                "noun": "University"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                2
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "MORGAN",
+              "id": 4,
+              "identity": {
+                "adjective": "Morganic",
+                "formal_name": "Morgan Industries",
+                "leader_description": "shrewd",
+                "leader_name": "Morgan",
+                "leader_title": "CEO",
+                "noun": "Morganites"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                1
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "SPARTANS",
+              "id": 5,
+              "identity": {
+                "adjective": "Spartan",
+                "formal_name": "Spartan Federation",
+                "leader_description": "vigilant",
+                "leader_name": "Santiago",
+                "leader_title": "Colonel",
+                "noun": "Spartans"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                5
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "BELIEVE",
+              "id": 6,
+              "identity": {
+                "adjective": "Believing",
+                "formal_name": "The Lord's Believers",
+                "leader_description": "pious",
+                "leader_name": "Miriam",
+                "leader_title": "Sister",
+                "noun": "Believers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                4
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "PEACE",
+              "id": 7,
+              "identity": {
+                "adjective": "Peacekeeper",
+                "formal_name": "Peacekeeping Forces",
+                "leader_description": "humane",
+                "leader_name": "Lal",
+                "leader_title": "Brother",
+                "noun": "Peacekeepers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                0
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            }
+          ],
+          "turn": 1,
+          "units": [
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 1,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 0,
+              "work": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 2,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 1,
+              "work": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 3,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 2,
+              "work": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 4,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 3,
+              "work": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 5,
+              "prototype_id": 320,
+              "prototype_name": "Scout Rover",
+              "runtime_id": 4,
+              "work": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 6,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 5,
+              "work": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 7,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 6,
+              "work": 0,
+              "x": 14,
+              "y": 60
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "3bac7bf2cab2096faf438b23d89cdb5c1335a97c297d248f62505e446bce1396",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.crossfire_datalinks_viewport.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "map_sha256": "b561f828c7bb1108cb02732d2e9ffcfcc9e920f93e48356dcca7ec85e37c7628",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "0f4086c9a6c31e5ac38d43dbf9f7418d76062bb8c4b37f5055ec95e3acb3c5dc",
+  "version": 1
+}
