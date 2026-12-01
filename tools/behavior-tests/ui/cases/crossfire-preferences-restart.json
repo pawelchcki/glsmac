@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "Original compact preference readback at restart and a new game",
+  "cases": [
+    {
+      "id": "crossfire-show-base-names-after-restart-and-new-game-800",
+      "algorithm": "ui.crossfire_preferences_restart.v1",
+      "input": {
+        "viewport": [800,600],
+        "seed": 1,
+        "video_mode": 800,
+        "before_quit": [
+          {"id":"initial-map"},
+          {"id":"game-preferences","action":"open","page":"game","checked":false},
+          {"id":"map-preferences","action":"map-tab","page":"map","checked":true},
+          {"id":"names-draft-off","action":"toggle-names","page":"map","checked":false},
+          {"id":"names-applied-off","action":"ok"}
+        ],
+        "after_restart": [
+          {"id":"new-game-map"},
+          {"id":"new-game-preferences","action":"open","page":"game","checked":false},
+          {"id":"new-game-map-preferences","action":"map-tab","page":"map","checked":true},
+          {"id":"closed-map","action":"escape"}
+        ]
+      }
+    }
+  ]
+}

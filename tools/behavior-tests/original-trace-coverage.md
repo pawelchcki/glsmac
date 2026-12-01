@@ -3258,6 +3258,67 @@ projected native fields after a boot-varying contour byte was isolated.
 [Original Pirates Transport Foil contract](state_trace/ai-pirate-transport-contract.md) ·
 [Original observations](state_trace/observations/smacx-gog-2.0-ai-pirate-transport.json)
 
+The original compact Workshop naming routes add 21 checkpoints.
+Rename selects the default Scout Infantry text and measures the typed
+name and insertion caret. The first Cancel rolls back the text. OK
+updates the original draft and the outer Cancel restores it. Attempting
+Apply on the renamed intrinsic recipe opens the Operations Director
+warning. OK selects the stock Scout Patrol slot 2.
+[Alien Crossfire compact Workshop rename](ui/crossfire-workshop-rename.md) ·
+[Rename observations](ui/observations/smacx-gog-2.0-crossfire-workshop-rename.json) ·
+[Original intrinsic Apply warning](ui/crossfire-workshop-duplicate-apply.md) ·
+[Apply observations](ui/observations/smacx-gog-2.0-crossfire-workshop-duplicate-apply.json)
+
+The original Alien Crossfire Hurry route at 800×600 adds sixteen
+checkpoints, 169 viewport rectangles and 28 actor points. The city
+quotes 32 energy with 11 available and opens the original partial
+payment field. Cancel leaves 11 energy and nine minerals. Confirming
+ten credits leaves one and raises minerals to eleven. The Formers
+estimate changes from seven to five turns and rival treasuries retain
+their observed values.
+[Alien Crossfire compact Hurry](ui/crossfire-city-hurry.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-city-hurry.json)
+
+The original Alien Crossfire Headquarters at 800×600 adds twelve
+checkpoints and 388 viewport rectangles. All seven icons match the
+Classic locations. Each activates its original Gaian report and
+measures the Datalinks and Close footer. The route samples eleven
+energy reserves, Centauri Ecology, Gaia's Landing operations and a
+score of two. All seven factions retain their native actor and treasury
+state through the original close and return to the map.
+[Alien Crossfire compact Headquarters reports](ui/crossfire-report-icons.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-report-icons.json)
+
+The original Show Base Names restart adds twelve checkpoints, 216
+viewport rectangles and sixty native rectangles. OK hides both map
+captions. The original Quit confirmation exits the old process. Its
+fresh title retains the native setting off. Starting the same seeded
+game returns the setting to on and restores both map caption locations.
+Reopening the original Map Preferences confirms the restored checkmark.
+[Alien Crossfire compact preference restart](ui/crossfire-preferences-restart.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-preferences-restart.json)
+
+The original compact Workshop roster and presets add fourteen checkpoints
+and 1,101 rendered rectangles. Each of two Right clicks shifts one cell.
+The first Left keeps the observed cells in place and the second shifts
+one cell back. The original Formers draft quotes sixteen minerals.
+Transport opens a technology warning, and Garrison changes the preview to
+Scout Infantry at eight. Cancel and reopen restore the opening draft.
+Two private first-tour pointer frames show different bounds. That
+animation remains open while the static route repeats exactly.
+[Alien Crossfire compact roster and presets](ui/crossfire-workshop-roster.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-workshop-roster.json)
+
+The original Pirates cargo release adds six checkpoints. At Safe
+Haven, the Foil releases the Scout on the same tile. From the declared
+offshore fixture, the Foil carries the Scout to (2,74), releases it,
+and the Scout takes its own action to land at (3,73). The trace observes
+the original native location, order and link writes at each stage.
+The seven-player world and measured Gaian HUD retain their observed
+scope while the cargo moves outside the viewport.
+[Original Pirates cargo release](state_trace/ai-pirate-boarded-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-pirate-boarded.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

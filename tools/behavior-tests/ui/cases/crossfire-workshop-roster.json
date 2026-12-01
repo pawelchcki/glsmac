@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire roster arrows and vehicle presets at 800\u00d7600",
+  "cases": [
+    {
+      "id": "crossfire-workshop-roster-and-presets-800-by-600",
+      "algorithm": "ui.crossfire_workshop_roster.v1",
+      "input": {
+        "viewport": [
+          800,
+          600
+        ],
+        "video_mode": 800,
+        "seed": 1,
+        "steps": [
+          {
+            "id": "map",
+            "view": "map"
+          },
+          {
+            "id": "tour",
+            "view": "tour",
+            "action": "u"
+          },
+          {
+            "id": "workshop",
+            "view": "workshop",
+            "action": [
+              323,
+              568
+            ],
+            "first_cell": "EMPTY SLOT #63",
+            "selected_column": 5
+          },
+          {
+            "id": "scroll-right",
+            "view": "workshop",
+            "action": [
+              529,
+              562
+            ],
+            "first_cell": "EMPTY SLOT #64",
+            "selected_column": 4
+          },
+          {
+            "id": "scroll-right-again",
+            "view": "workshop",
+            "action": [
+              529,
+              562
+            ],
+            "first_cell": "* COLON",
+            "selected_column": 3
+          },
+          {
+            "id": "left-first",
+            "view": "workshop",
+            "action": [
+              18,
+              562
+            ],
+            "first_cell": "* COLON",
+            "selected_column": 3
+          },
+          {
+            "id": "left-second",
+            "view": "workshop",
+            "action": [
+              18,
+              562
+            ],
+            "first_cell": "EMPTY SLOT #64",
+            "selected_column": 4
+          },
+          {
+            "id": "select-formers",
+            "view": "formers",
+            "action": [
+              147,
+              561
+            ],
+            "first_cell": "EMPTY SLOT #64",
+            "selected_column": 2
+          },
+          {
+            "id": "transport-warning",
+            "view": "warning",
+            "action": [
+              618,
+              580
+            ],
+            "first_cell": "EMPTY SLOT #64",
+            "selected_column": 2
+          },
+          {
+            "id": "warning-dismissed",
+            "view": "formers",
+            "action": [
+              399,
+              380
+            ],
+            "first_cell": "EMPTY SLOT #64",
+            "selected_column": 2
+          },
+          {
+            "id": "apply-garrison-preset",
+            "view": "garrison",
+            "action": [
+              617,
+              441
+            ],
+            "first_cell": "EMPTY SLOT #64",
+            "selected_column": 2
+          },
+          {
+            "id": "cancel",
+            "view": "map",
+            "action": [
+              617,
+              358
+            ]
+          },
+          {
+            "id": "reopen",
+            "view": "workshop",
+            "action": "u",
+            "first_cell": "EMPTY SLOT #63",
+            "selected_column": 5
+          },
+          {
+            "id": "done",
+            "view": "map",
+            "action": [
+              177,
+              356
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
