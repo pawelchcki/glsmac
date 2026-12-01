@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "Original compact city rename selection, canceled draft and confirmed name",
+  "cases": [
+    {
+      "id": "crossfire-city-rename-cancel-and-confirm-800",
+      "algorithm": "ui.crossfire_city_rename.v1",
+      "input": {
+        "viewport": [800, 600],
+        "seed": 1,
+        "video_mode": 800,
+        "original_name": "Gaia's Landing",
+        "typed_name": "Trace Port",
+        "steps": [
+          {"id":"map","view":"map","name":"original"},
+          {"id":"city-tutorial","view":"tutorial","name":"original","key":"Return"},
+          {"id":"city","view":"city","name":"original","control":"tutorial-close"},
+          {"id":"rename-open","view":"editor","name":"original","control":"rename"},
+          {"id":"rename-typed","view":"editor-typed","name":"original","type_name":true},
+          {"id":"rename-canceled","view":"city","name":"original","control":"cancel"},
+          {"id":"rename-reopened","view":"editor","name":"original","control":"rename"},
+          {"id":"rename-retyped","view":"editor-typed","name":"original","type_name":true},
+          {"id":"rename-confirmed","view":"city","name":"typed","control":"ok"},
+          {"id":"renamed-map","view":"map","name":"typed","control":"city-ok"},
+          {"id":"city-reopened","view":"city","name":"typed","key":"Return"},
+          {"id":"closed-city","view":"map","name":"typed","control":"city-ok"}
+        ]
+      }
+    }
+  ]
+}

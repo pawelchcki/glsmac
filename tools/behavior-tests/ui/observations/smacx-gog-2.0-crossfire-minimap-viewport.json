@@ -1,0 +1,2896 @@
+{
+  "captured_at": "2026-11-29T09:04:52.016632+00:00",
+  "observations": [
+    {
+      "case_sha256": "c683ba85b382b2ab815d8e6eb83008914771885bf725fc640fda5081c3a8045a",
+      "id": "crossfire-minimap-viewport-800",
+      "output": {
+        "audio_route": "private-null-sink",
+        "desktop": {
+          "current": [
+            800,
+            600
+          ],
+          "maximum": [
+            800,
+            600
+          ]
+        },
+        "energy_reserves": {
+          "1": 11,
+          "2": 10,
+          "3": 10,
+          "4": 110,
+          "5": 10,
+          "6": 10,
+          "7": 10
+        },
+        "native_selection": {
+          "mode": 1,
+          "unit_runtime_id": 0
+        },
+        "size": [
+          800,
+          600
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "action": null,
+            "base_label": {
+              "bounds": [
+                392,
+                235,
+                473,
+                246
+              ],
+              "id": "base:player:1:19:67:0",
+              "label": "GAIA'S LANDING",
+              "tile_offset_bytes": 59356,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "visible": true
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                10,
+                58
+              ],
+              "zoom_factor": 0
+            },
+            "controls": {
+              "detail-map-control": {
+                "bounds": [
+                  736,
+                  558,
+                  790,
+                  590
+                ],
+                "label": "DETAIL MAP",
+                "native_bounds": [
+                  736,
+                  558,
+                  790,
+                  590
+                ],
+                "selected": false
+              },
+              "world-map-control": {
+                "bounds": [
+                  680,
+                  558,
+                  734,
+                  590
+                ],
+                "label": "WORLD MAP",
+                "native_bounds": [
+                  680,
+                  558,
+                  734,
+                  590
+                ],
+                "selected": true
+              }
+            },
+            "hud": {
+              "campaign_pane": {
+                "bounds": [
+                  558,
+                  555,
+                  793,
+                  593
+                ]
+              },
+              "commlink": {
+                "bounds": [
+                  699,
+                  367,
+                  776,
+                  377
+                ],
+                "label": "COMMLINK"
+              },
+              "hud_anchor": {
+                "bounds": [
+                  194,
+                  516,
+                  232,
+                  525
+                ],
+                "label": "(19, 67)"
+              },
+              "menu": {
+                "bounds": [
+                  43,
+                  365,
+                  83,
+                  375
+                ],
+                "label": "MENU"
+              },
+              "mission_year": {
+                "bounds": [
+                  565,
+                  562,
+                  665,
+                  577
+                ],
+                "label": "MISSION YEAR 2101"
+              },
+              "turn_complete": {
+                "bounds": [
+                  615,
+                  412,
+                  733,
+                  422
+                ],
+                "label": "TURN COMPLETE"
+              },
+              "turn_complete_button": {
+                "bounds": [
+                  559,
+                  405,
+                  792,
+                  428
+                ]
+              }
+            },
+            "id": "map",
+            "production_label": {
+              "bounds": [
+                393,
+                249,
+                473,
+                260
+              ],
+              "label": "(GOV: FORMERS)"
+            },
+            "scout_highlight": {
+              "bounds": [
+                423,
+                177,
+                436,
+                204
+              ],
+              "id": "unit:player:1:scout-patrol:19:67:0",
+              "label": "Scout Patrol highlight",
+              "sampled": true,
+              "tile_offset_bytes": 59356,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "visible": true
+            },
+            "surface": {
+              "label": "WORLD MAP",
+              "marked": false,
+              "measurement": "viewport-frame-pixels",
+              "native_bounds": [
+                556,
+                432,
+                795,
+                551
+              ],
+              "painted_bounds": null,
+              "terrain_bounds": [
+                640,
+                530,
+                687,
+                541
+              ]
+            },
+            "tooltip": null,
+            "tooltip_sampled": true,
+            "widgets": {
+              "detail-map": {
+                "native_bounds": [
+                  556,
+                  432,
+                  795,
+                  551
+                ],
+                "visible": false
+              },
+              "detail-map-control": {
+                "native_bounds": [
+                  736,
+                  558,
+                  790,
+                  590
+                ],
+                "visible": true
+              },
+              "world-map": {
+                "native_bounds": [
+                  556,
+                  432,
+                  795,
+                  551
+                ],
+                "visible": true
+              },
+              "world-map-control": {
+                "native_bounds": [
+                  680,
+                  558,
+                  734,
+                  590
+                ],
+                "visible": true
+              }
+            }
+          },
+          {
+            "action": {
+              "pointer": [
+                707,
+                574
+              ],
+              "target": "world-map-control"
+            },
+            "base_label": {
+              "bounds": [
+                392,
+                235,
+                473,
+                246
+              ],
+              "id": "base:player:1:19:67:0",
+              "label": "GAIA'S LANDING",
+              "tile_offset_bytes": 59356,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "visible": true
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                10,
+                58
+              ],
+              "zoom_factor": 0
+            },
+            "controls": {
+              "detail-map-control": {
+                "bounds": [
+                  736,
+                  558,
+                  790,
+                  590
+                ],
+                "label": "DETAIL MAP",
+                "native_bounds": [
+                  736,
+                  558,
+                  790,
+                  590
+                ],
+                "selected": false
+              },
+              "world-map-control": {
+                "bounds": [
+                  680,
+                  558,
+                  734,
+                  590
+                ],
+                "label": "WORLD MAP",
+                "native_bounds": [
+                  680,
+                  558,
+                  734,
+                  590
+                ],
+                "selected": true
+              }
+            },
+            "hud": {
+              "campaign_pane": null,
+              "commlink": {
+                "bounds": [
+                  699,
+                  367,
+                  776,
+                  377
+                ],
+                "label": "COMMLINK"
+              },
+              "hud_anchor": {
+                "bounds": [
+                  194,
+                  516,
+                  232,
+                  525
+                ],
+                "label": "(19, 67)"
+              },
+              "menu": {
+                "bounds": [
+                  43,
+                  365,
+                  83,
+                  375
+                ],
+                "label": "MENU"
+              },
+              "mission_year": {
+                "bounds": [
+                  565,
+                  562,
+                  665,
+                  577
+                ],
+                "label": "MISSION YEAR 2101"
+              },
+              "turn_complete": {
+                "bounds": [
+                  615,
+                  412,
+                  733,
+                  422
+                ],
+                "label": "TURN COMPLETE"
+              },
+              "turn_complete_button": {
+                "bounds": [
+                  559,
+                  405,
+                  792,
+                  428
+                ]
+              }
+            },
+            "id": "world-tooltip",
+            "production_label": {
+              "bounds": [
+                393,
+                249,
+                473,
+                260
+              ],
+              "label": "(GOV: FORMERS)"
+            },
+            "scout_highlight": {
+              "bounds": null,
+              "id": "unit:player:1:scout-patrol:19:67:0",
+              "label": "Scout Patrol highlight",
+              "sampled": false,
+              "tile_offset_bytes": 59356,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "visible": null
+            },
+            "surface": {
+              "label": "WORLD MAP",
+              "marked": null,
+              "measurement": null,
+              "native_bounds": [
+                556,
+                432,
+                795,
+                551
+              ],
+              "painted_bounds": null,
+              "terrain_bounds": [
+                640,
+                530,
+                687,
+                541
+              ]
+            },
+            "tooltip": {
+              "bounds": [
+                674,
+                544,
+                739,
+                558
+              ],
+              "control": "world-map-control",
+              "label": "WORLD MAP"
+            },
+            "tooltip_sampled": true,
+            "widgets": {
+              "detail-map": {
+                "native_bounds": [
+                  556,
+                  432,
+                  795,
+                  551
+                ],
+                "visible": false
+              },
+              "detail-map-control": {
+                "native_bounds": [
+                  736,
+                  558,
+                  790,
+                  590
+                ],
+                "visible": true
+              },
+              "world-map": {
+                "native_bounds": [
+                  556,
+                  432,
+                  795,
+                  551
+                ],
+                "visible": true
+              },
+              "world-map-control": {
+                "native_bounds": [
+                  680,
+                  558,
+                  734,
+                  590
+                ],
+                "visible": true
+              }
+            }
+          },
+          {
+            "action": {
+              "pointer": [
+                400,
+                30
+              ]
+            },
+            "base_label": {
+              "bounds": [
+                392,
+                235,
+                473,
+                246
+              ],
+              "id": "base:player:1:19:67:0",
+              "label": "GAIA'S LANDING",
+              "tile_offset_bytes": 59356,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "visible": true
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                10,
+                58
+              ],
+              "zoom_factor": 0
+            },
+            "controls": {
+              "detail-map-control": {
+                "bounds": [
+                  736,
+                  558,
+                  790,
+                  590
+                ],
+                "label": "DETAIL MAP",
+                "native_bounds": [
+                  736,
+                  558,
+                  790,
+                  590
+                ],
+                "selected": false
+              },
+              "world-map-control": {
+                "bounds": [
+                  680,
+                  558,
+                  734,
+                  590
+                ],
+                "label": "WORLD MAP",
+                "native_bounds": [
+                  680,
+                  558,
+                  734,
+                  590
+                ],
+                "selected": true
+              }
+            },
+            "hud": {
+              "campaign_pane": {
+                "bounds": [
+                  558,
+                  555,
+                  793,
+                  593
+                ]
+              },
+              "commlink": {
+                "bounds": [
+                  699,
+                  367,
+                  776,
+                  377
+                ],
+                "label": "COMMLINK"
+              },
+              "hud_anchor": {
+                "bounds": [
+                  194,
+                  516,
+                  232,
+                  525
+                ],
+                "label": "(19, 67)"
+              },
+              "menu": {
+                "bounds": [
+                  43,
+                  365,
+                  83,
+                  375
+                ],
+                "label": "MENU"
+              },
+              "mission_year": {
+                "bounds": [
+                  565,
+                  562,
+                  665,
+                  577
+                ],
+                "label": "MISSION YEAR 2101"
+              },
+              "turn_complete": {
+                "bounds": [
+                  615,
+                  412,
+                  733,
+                  422
+                ],
+                "label": "TURN COMPLETE"
+              },
+              "turn_complete_button": {
+                "bounds": [
+                  559,
+                  405,
+                  792,
+                  428
+                ]
+              }
+            },
+            "id": "world-tooltip-cleared",
+            "production_label": {
+              "bounds": [
+                393,
+                249,
+                473,
+                260
+              ],
+              "label": "(GOV: FORMERS)"
+            },
+            "scout_highlight": {
+              "bounds": [
+                423,
+                177,
+                436,
+                204
+              ],
+              "id": "unit:player:1:scout-patrol:19:67:0",
+              "label": "Scout Patrol highlight",
+              "sampled": true,
+              "tile_offset_bytes": 59356,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "visible": true
+            },
+            "surface": {
+              "label": "WORLD MAP",
+              "marked": false,
+              "measurement": "viewport-frame-pixels",
+              "native_bounds": [
+                556,
+                432,
+                795,
+                551
+              ],
+              "painted_bounds": null,
+              "terrain_bounds": [
+                640,
+                530,
+                687,
+                541
+              ]
+            },
+            "tooltip": null,
+            "tooltip_sampled": true,
+            "widgets": {
+              "detail-map": {
+                "native_bounds": [
+                  556,
+                  432,
+                  795,
+                  551
+                ],
+                "visible": false
+              },
+              "detail-map-control": {
+                "native_bounds": [
+                  736,
+                  558,
+                  790,
+                  590
+                ],
+                "visible": true
+              },
+              "world-map": {
+                "native_bounds": [
+                  556,
+                  432,
+                  795,
+                  551
+                ],
+                "visible": true
+              },
+              "world-map-control": {
+                "native_bounds": [
+                  680,
+                  558,
+                  734,
+                  590
+                ],
+                "visible": true
+              }
+            }
+          },
+          {
+            "action": {
+              "click": [
+                671,
+                482
+              ],
+              "target": "WORLD MAP"
+            },
+            "base_label": {
+              "bounds": null,
+              "id": "base:player:1:19:67:0",
+              "label": "GAIA'S LANDING",
+              "tile_offset_bytes": 59356,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "visible": false
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                33
+              ],
+              "top_left_tile_xy": [
+                10,
+                24
+              ],
+              "zoom_factor": 0
+            },
+            "controls": {
+              "detail-map-control": {
+                "bounds": [
+                  736,
+                  558,
+                  790,
+                  590
+                ],
+                "label": "DETAIL MAP",
+                "native_bounds": [
+                  736,
+                  558,
+                  790,
+                  590
+                ],
+                "selected": false
+              },
+              "world-map-control": {
+                "bounds": [
+                  680,
+                  558,
+                  734,
+                  590
+                ],
+                "label": "WORLD MAP",
+                "native_bounds": [
+                  680,
+                  558,
+                  734,
+                  590
+                ],
+                "selected": true
+              }
+            },
+            "hud": {
+              "campaign_pane": {
+                "bounds": [
+                  558,
+                  555,
+                  793,
+                  593
+                ]
+              },
+              "commlink": {
+                "bounds": [
+                  699,
+                  367,
+                  776,
+                  377
+                ],
+                "label": "COMMLINK"
+              },
+              "hud_anchor": {
+                "bounds": [
+                  194,
+                  516,
+                  232,
+                  525
+                ],
+                "label": "(19, 67)"
+              },
+              "menu": {
+                "bounds": [
+                  43,
+                  365,
+                  83,
+                  375
+                ],
+                "label": "MENU"
+              },
+              "mission_year": {
+                "bounds": [
+                  565,
+                  562,
+                  665,
+                  577
+                ],
+                "label": "MISSION YEAR 2101"
+              },
+              "turn_complete": {
+                "bounds": [
+                  615,
+                  412,
+                  733,
+                  422
+                ],
+                "label": "TURN COMPLETE"
+              },
+              "turn_complete_button": {
+                "bounds": [
+                  559,
+                  405,
+                  792,
+                  428
+                ]
+              }
+            },
+            "id": "world-north",
+            "production_label": null,
+            "scout_highlight": {
+              "bounds": null,
+              "id": "unit:player:1:scout-patrol:19:67:0",
+              "label": "Scout Patrol highlight",
+              "sampled": true,
+              "tile_offset_bytes": 59356,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "visible": false
+            },
+            "surface": {
+              "label": "WORLD MAP",
+              "marked": true,
+              "measurement": "viewport-frame-pixels",
+              "native_bounds": [
+                556,
+                432,
+                795,
+                551
+              ],
+              "painted_bounds": [
+                615,
+                467,
+                723,
+                494
+              ],
+              "terrain_bounds": [
+                640,
+                530,
+                687,
+                541
+              ]
+            },
+            "tooltip": null,
+            "tooltip_sampled": true,
+            "widgets": {
+              "detail-map": {
+                "native_bounds": [
+                  556,
+                  432,
+                  795,
+                  551
+                ],
+                "visible": false
+              },
+              "detail-map-control": {
+                "native_bounds": [
+                  736,
+                  558,
+                  790,
+                  590
+                ],
+                "visible": true
+              },
+              "world-map": {
+                "native_bounds": [
+                  556,
+                  432,
+                  795,
+                  551
+                ],
+                "visible": true
+              },
+              "world-map-control": {
+                "native_bounds": [
+                  680,
+                  558,
+                  734,
+                  590
+                ],
+                "visible": true
+              }
+            }
+          },
+          {
+            "action": {
+              "key": "c"
+            },
+            "base_label": {
+              "bounds": [
+                392,
+                235,
+                473,
+                246
+              ],
+              "id": "base:player:1:19:67:0",
+              "label": "GAIA'S LANDING",
+              "tile_offset_bytes": 59356,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "visible": true
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                10,
+                58
+              ],
+              "zoom_factor": 0
+            },
+            "controls": {
+              "detail-map-control": {
+                "bounds": [
+                  736,
+                  558,
+                  790,
+                  590
+                ],
+                "label": "DETAIL MAP",
+                "native_bounds": [
+                  736,
+                  558,
+                  790,
+                  590
+                ],
+                "selected": false
+              },
+              "world-map-control": {
+                "bounds": [
+                  680,
+                  558,
+                  734,
+                  590
+                ],
+                "label": "WORLD MAP",
+                "native_bounds": [
+                  680,
+                  558,
+                  734,
+                  590
+                ],
+                "selected": true
+              }
+            },
+            "hud": {
+              "campaign_pane": {
+                "bounds": [
+                  558,
+                  555,
+                  793,
+                  593
+                ]
+              },
+              "commlink": {
+                "bounds": [
+                  699,
+                  367,
+                  776,
+                  377
+                ],
+                "label": "COMMLINK"
+              },
+              "hud_anchor": {
+                "bounds": [
+                  194,
+                  516,
+                  232,
+                  525
+                ],
+                "label": "(19, 67)"
+              },
+              "menu": {
+                "bounds": [
+                  43,
+                  365,
+                  83,
+                  375
+                ],
+                "label": "MENU"
+              },
+              "mission_year": {
+                "bounds": [
+                  565,
+                  562,
+                  665,
+                  577
+                ],
+                "label": "MISSION YEAR 2101"
+              },
+              "turn_complete": {
+                "bounds": [
+                  615,
+                  412,
+                  733,
+                  422
+                ],
+                "label": "TURN COMPLETE"
+              },
+              "turn_complete_button": {
+                "bounds": [
+                  559,
+                  405,
+                  792,
+                  428
+                ]
+              }
+            },
+            "id": "north-centered",
+            "production_label": {
+              "bounds": [
+                393,
+                249,
+                473,
+                260
+              ],
+              "label": "(GOV: FORMERS)"
+            },
+            "scout_highlight": {
+              "bounds": [
+                423,
+                177,
+                436,
+                204
+              ],
+              "id": "unit:player:1:scout-patrol:19:67:0",
+              "label": "Scout Patrol highlight",
+              "sampled": true,
+              "tile_offset_bytes": 59356,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "visible": true
+            },
+            "surface": {
+              "label": "WORLD MAP",
+              "marked": true,
+              "measurement": "viewport-frame-pixels",
+              "native_bounds": [
+                556,
+                432,
+                795,
+                551
+              ],
+              "painted_bounds": [
+                615,
+                518,
+                723,
+                545
+              ],
+              "terrain_bounds": [
+                640,
+                530,
+                687,
+                541
+              ]
+            },
+            "tooltip": null,
+            "tooltip_sampled": true,
+            "widgets": {
+              "detail-map": {
+                "native_bounds": [
+                  556,
+                  432,
+                  795,
+                  551
+                ],
+                "visible": false
+              },
+              "detail-map-control": {
+                "native_bounds": [
+                  736,
+                  558,
+                  790,
+                  590
+                ],
+                "visible": true
+              },
+              "world-map": {
+                "native_bounds": [
+                  556,
+                  432,
+                  795,
+                  551
+                ],
+                "visible": true
+              },
+              "world-map-control": {
+                "native_bounds": [
+                  680,
+                  558,
+                  734,
+                  590
+                ],
+                "visible": true
+              }
+            }
+          },
+          {
+            "action": {
+              "click": [
+                711,
+                528
+              ],
+              "target": "WORLD MAP"
+            },
+            "base_label": {
+              "bounds": [
+                104,
+                283,
+                185,
+                294
+              ],
+              "id": "base:player:1:19:67:0",
+              "label": "GAIA'S LANDING",
+              "tile_offset_bytes": 59356,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "visible": true
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                25,
+                65
+              ],
+              "top_left_tile_xy": [
+                16,
+                56
+              ],
+              "zoom_factor": 0
+            },
+            "controls": {
+              "detail-map-control": {
+                "bounds": [
+                  736,
+                  558,
+                  790,
+                  590
+                ],
+                "label": "DETAIL MAP",
+                "native_bounds": [
+                  736,
+                  558,
+                  790,
+                  590
+                ],
+                "selected": false
+              },
+              "world-map-control": {
+                "bounds": [
+                  680,
+                  558,
+                  734,
+                  590
+                ],
+                "label": "WORLD MAP",
+                "native_bounds": [
+                  680,
+                  558,
+                  734,
+                  590
+                ],
+                "selected": true
+              }
+            },
+            "hud": {
+              "campaign_pane": {
+                "bounds": [
+                  558,
+                  555,
+                  793,
+                  593
+                ]
+              },
+              "commlink": {
+                "bounds": [
+                  699,
+                  367,
+                  776,
+                  377
+                ],
+                "label": "COMMLINK"
+              },
+              "hud_anchor": {
+                "bounds": [
+                  194,
+                  516,
+                  232,
+                  525
+                ],
+                "label": "(19, 67)"
+              },
+              "menu": {
+                "bounds": [
+                  43,
+                  365,
+                  83,
+                  375
+                ],
+                "label": "MENU"
+              },
+              "mission_year": {
+                "bounds": [
+                  565,
+                  562,
+                  665,
+                  577
+                ],
+                "label": "MISSION YEAR 2101"
+              },
+              "turn_complete": {
+                "bounds": [
+                  615,
+                  412,
+                  733,
+                  422
+                ],
+                "label": "TURN COMPLETE"
+              },
+              "turn_complete_button": {
+                "bounds": [
+                  559,
+                  405,
+                  792,
+                  428
+                ]
+              }
+            },
+            "id": "world-east",
+            "production_label": {
+              "bounds": [
+                105,
+                297,
+                185,
+                308
+              ],
+              "label": "(GOV: FORMERS)"
+            },
+            "scout_highlight": {
+              "bounds": [
+                135,
+                225,
+                148,
+                252
+              ],
+              "id": "unit:player:1:scout-patrol:19:67:0",
+              "label": "Scout Patrol highlight",
+              "sampled": true,
+              "tile_offset_bytes": 59356,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "visible": true
+            },
+            "surface": {
+              "label": "WORLD MAP",
+              "marked": true,
+              "measurement": "viewport-frame-pixels",
+              "native_bounds": [
+                556,
+                432,
+                795,
+                551
+              ],
+              "painted_bounds": [
+                651,
+                515,
+                759,
+                542
+              ],
+              "terrain_bounds": [
+                640,
+                530,
+                687,
+                541
+              ]
+            },
+            "tooltip": null,
+            "tooltip_sampled": true,
+            "widgets": {
+              "detail-map": {
+                "native_bounds": [
+                  556,
+                  432,
+                  795,
+                  551
+                ],
+                "visible": false
+              },
+              "detail-map-control": {
+                "native_bounds": [
+                  736,
+                  558,
+                  790,
+                  590
+                ],
+                "visible": true
+              },
+              "world-map": {
+                "native_bounds": [
+                  556,
+                  432,
+                  795,
+                  551
+                ],
+                "visible": true
+              },
+              "world-map-control": {
+                "native_bounds": [
+                  680,
+                  558,
+                  734,
+                  590
+                ],
+                "visible": true
+              }
+            }
+          },
+          {
+            "action": {
+              "key": "c"
+            },
+            "base_label": {
+              "bounds": [
+                392,
+                235,
+                473,
+                246
+              ],
+              "id": "base:player:1:19:67:0",
+              "label": "GAIA'S LANDING",
+              "tile_offset_bytes": 59356,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "visible": true
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                10,
+                58
+              ],
+              "zoom_factor": 0
+            },
+            "controls": {
+              "detail-map-control": {
+                "bounds": [
+                  736,
+                  558,
+                  790,
+                  590
+                ],
+                "label": "DETAIL MAP",
+                "native_bounds": [
+                  736,
+                  558,
+                  790,
+                  590
+                ],
+                "selected": false
+              },
+              "world-map-control": {
+                "bounds": [
+                  680,
+                  558,
+                  734,
+                  590
+                ],
+                "label": "WORLD MAP",
+                "native_bounds": [
+                  680,
+                  558,
+                  734,
+                  590
+                ],
+                "selected": true
+              }
+            },
+            "hud": {
+              "campaign_pane": {
+                "bounds": [
+                  558,
+                  555,
+                  793,
+                  593
+                ]
+              },
+              "commlink": {
+                "bounds": [
+                  699,
+                  367,
+                  776,
+                  377
+                ],
+                "label": "COMMLINK"
+              },
+              "hud_anchor": {
+                "bounds": [
+                  194,
+                  516,
+                  232,
+                  525
+                ],
+                "label": "(19, 67)"
+              },
+              "menu": {
+                "bounds": [
+                  43,
+                  365,
+                  83,
+                  375
+                ],
+                "label": "MENU"
+              },
+              "mission_year": {
+                "bounds": [
+                  565,
+                  562,
+                  665,
+                  577
+                ],
+                "label": "MISSION YEAR 2101"
+              },
+              "turn_complete": {
+                "bounds": [
+                  615,
+                  412,
+                  733,
+                  422
+                ],
+                "label": "TURN COMPLETE"
+              },
+              "turn_complete_button": {
+                "bounds": [
+                  559,
+                  405,
+                  792,
+                  428
+                ]
+              }
+            },
+            "id": "east-centered",
+            "production_label": {
+              "bounds": [
+                393,
+                249,
+                473,
+                260
+              ],
+              "label": "(GOV: FORMERS)"
+            },
+            "scout_highlight": {
+              "bounds": [
+                423,
+                177,
+                436,
+                204
+              ],
+              "id": "unit:player:1:scout-patrol:19:67:0",
+              "label": "Scout Patrol highlight",
+              "sampled": true,
+              "tile_offset_bytes": 59356,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "visible": true
+            },
+            "surface": {
+              "label": "WORLD MAP",
+              "marked": true,
+              "measurement": "viewport-frame-pixels",
+              "native_bounds": [
+                556,
+                432,
+                795,
+                551
+              ],
+              "painted_bounds": [
+                615,
+                518,
+                723,
+                545
+              ],
+              "terrain_bounds": [
+                640,
+                530,
+                687,
+                541
+              ]
+            },
+            "tooltip": null,
+            "tooltip_sampled": true,
+            "widgets": {
+              "detail-map": {
+                "native_bounds": [
+                  556,
+                  432,
+                  795,
+                  551
+                ],
+                "visible": false
+              },
+              "detail-map-control": {
+                "native_bounds": [
+                  736,
+                  558,
+                  790,
+                  590
+                ],
+                "visible": true
+              },
+              "world-map": {
+                "native_bounds": [
+                  556,
+                  432,
+                  795,
+                  551
+                ],
+                "visible": true
+              },
+              "world-map-control": {
+                "native_bounds": [
+                  680,
+                  558,
+                  734,
+                  590
+                ],
+                "visible": true
+              }
+            }
+          },
+          {
+            "action": {
+              "click": [
+                763,
+                574
+              ],
+              "target": "detail-map-control"
+            },
+            "base_label": {
+              "bounds": [
+                392,
+                235,
+                473,
+                246
+              ],
+              "id": "base:player:1:19:67:0",
+              "label": "GAIA'S LANDING",
+              "tile_offset_bytes": 59356,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "visible": true
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                10,
+                58
+              ],
+              "zoom_factor": 0
+            },
+            "controls": {
+              "detail-map-control": {
+                "bounds": [
+                  736,
+                  558,
+                  790,
+                  590
+                ],
+                "label": "DETAIL MAP",
+                "native_bounds": [
+                  736,
+                  558,
+                  790,
+                  590
+                ],
+                "selected": true
+              },
+              "world-map-control": {
+                "bounds": [
+                  680,
+                  558,
+                  734,
+                  590
+                ],
+                "label": "WORLD MAP",
+                "native_bounds": [
+                  680,
+                  558,
+                  734,
+                  590
+                ],
+                "selected": false
+              }
+            },
+            "hud": {
+              "campaign_pane": null,
+              "commlink": {
+                "bounds": [
+                  699,
+                  367,
+                  776,
+                  377
+                ],
+                "label": "COMMLINK"
+              },
+              "hud_anchor": {
+                "bounds": [
+                  194,
+                  516,
+                  232,
+                  525
+                ],
+                "label": "(19, 67)"
+              },
+              "menu": {
+                "bounds": [
+                  43,
+                  365,
+                  83,
+                  375
+                ],
+                "label": "MENU"
+              },
+              "mission_year": {
+                "bounds": [
+                  565,
+                  562,
+                  665,
+                  577
+                ],
+                "label": "MISSION YEAR 2101"
+              },
+              "turn_complete": {
+                "bounds": [
+                  615,
+                  412,
+                  733,
+                  422
+                ],
+                "label": "TURN COMPLETE"
+              },
+              "turn_complete_button": {
+                "bounds": [
+                  559,
+                  405,
+                  792,
+                  428
+                ]
+              }
+            },
+            "id": "detail-map",
+            "production_label": {
+              "bounds": [
+                393,
+                249,
+                473,
+                260
+              ],
+              "label": "(GOV: FORMERS)"
+            },
+            "scout_highlight": {
+              "bounds": [
+                423,
+                177,
+                436,
+                204
+              ],
+              "id": "unit:player:1:scout-patrol:19:67:0",
+              "label": "Scout Patrol highlight",
+              "sampled": true,
+              "tile_offset_bytes": 59356,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "visible": true
+            },
+            "surface": {
+              "label": "DETAIL MAP",
+              "marked": true,
+              "measurement": "grid-line-pixels",
+              "native_bounds": [
+                556,
+                432,
+                795,
+                551
+              ],
+              "painted_bounds": [
+                556,
+                432,
+                795,
+                551
+              ],
+              "terrain_bounds": null
+            },
+            "tooltip": null,
+            "tooltip_sampled": false,
+            "widgets": {
+              "detail-map": {
+                "native_bounds": [
+                  556,
+                  432,
+                  795,
+                  551
+                ],
+                "visible": true
+              },
+              "detail-map-control": {
+                "native_bounds": [
+                  736,
+                  558,
+                  790,
+                  590
+                ],
+                "visible": true
+              },
+              "world-map": {
+                "native_bounds": [
+                  556,
+                  432,
+                  795,
+                  551
+                ],
+                "visible": false
+              },
+              "world-map-control": {
+                "native_bounds": [
+                  680,
+                  558,
+                  734,
+                  590
+                ],
+                "visible": true
+              }
+            }
+          },
+          {
+            "action": {
+              "pointer": [
+                763,
+                574
+              ],
+              "target": "detail-map-control"
+            },
+            "base_label": {
+              "bounds": [
+                392,
+                235,
+                473,
+                246
+              ],
+              "id": "base:player:1:19:67:0",
+              "label": "GAIA'S LANDING",
+              "tile_offset_bytes": 59356,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "visible": true
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                10,
+                58
+              ],
+              "zoom_factor": 0
+            },
+            "controls": {
+              "detail-map-control": {
+                "bounds": [
+                  736,
+                  558,
+                  790,
+                  590
+                ],
+                "label": "DETAIL MAP",
+                "native_bounds": [
+                  736,
+                  558,
+                  790,
+                  590
+                ],
+                "selected": true
+              },
+              "world-map-control": {
+                "bounds": [
+                  680,
+                  558,
+                  734,
+                  590
+                ],
+                "label": "WORLD MAP",
+                "native_bounds": [
+                  680,
+                  558,
+                  734,
+                  590
+                ],
+                "selected": false
+              }
+            },
+            "hud": {
+              "campaign_pane": null,
+              "commlink": {
+                "bounds": [
+                  699,
+                  367,
+                  776,
+                  377
+                ],
+                "label": "COMMLINK"
+              },
+              "hud_anchor": {
+                "bounds": [
+                  194,
+                  516,
+                  232,
+                  525
+                ],
+                "label": "(19, 67)"
+              },
+              "menu": {
+                "bounds": [
+                  43,
+                  365,
+                  83,
+                  375
+                ],
+                "label": "MENU"
+              },
+              "mission_year": {
+                "bounds": [
+                  565,
+                  562,
+                  665,
+                  577
+                ],
+                "label": "MISSION YEAR 2101"
+              },
+              "turn_complete": {
+                "bounds": [
+                  615,
+                  412,
+                  733,
+                  422
+                ],
+                "label": "TURN COMPLETE"
+              },
+              "turn_complete_button": {
+                "bounds": [
+                  559,
+                  405,
+                  792,
+                  428
+                ]
+              }
+            },
+            "id": "detail-tooltip",
+            "production_label": {
+              "bounds": [
+                393,
+                249,
+                473,
+                260
+              ],
+              "label": "(GOV: FORMERS)"
+            },
+            "scout_highlight": {
+              "bounds": null,
+              "id": "unit:player:1:scout-patrol:19:67:0",
+              "label": "Scout Patrol highlight",
+              "sampled": false,
+              "tile_offset_bytes": 59356,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "visible": null
+            },
+            "surface": {
+              "label": "DETAIL MAP",
+              "marked": true,
+              "measurement": "grid-line-pixels",
+              "native_bounds": [
+                556,
+                432,
+                795,
+                551
+              ],
+              "painted_bounds": [
+                556,
+                432,
+                795,
+                551
+              ],
+              "terrain_bounds": null
+            },
+            "tooltip": {
+              "bounds": [
+                730,
+                544,
+                795,
+                558
+              ],
+              "control": "detail-map-control",
+              "label": "DETAIL MAP"
+            },
+            "tooltip_sampled": true,
+            "widgets": {
+              "detail-map": {
+                "native_bounds": [
+                  556,
+                  432,
+                  795,
+                  551
+                ],
+                "visible": true
+              },
+              "detail-map-control": {
+                "native_bounds": [
+                  736,
+                  558,
+                  790,
+                  590
+                ],
+                "visible": true
+              },
+              "world-map": {
+                "native_bounds": [
+                  556,
+                  432,
+                  795,
+                  551
+                ],
+                "visible": false
+              },
+              "world-map-control": {
+                "native_bounds": [
+                  680,
+                  558,
+                  734,
+                  590
+                ],
+                "visible": true
+              }
+            }
+          },
+          {
+            "action": {
+              "click": [
+                671,
+                482
+              ],
+              "target": "DETAIL MAP"
+            },
+            "base_label": {
+              "bounds": [
+                392,
+                235,
+                473,
+                246
+              ],
+              "id": "base:player:1:19:67:0",
+              "label": "GAIA'S LANDING",
+              "tile_offset_bytes": 59356,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "visible": true
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                10,
+                58
+              ],
+              "zoom_factor": 0
+            },
+            "controls": {
+              "detail-map-control": {
+                "bounds": [
+                  736,
+                  558,
+                  790,
+                  590
+                ],
+                "label": "DETAIL MAP",
+                "native_bounds": [
+                  736,
+                  558,
+                  790,
+                  590
+                ],
+                "selected": true
+              },
+              "world-map-control": {
+                "bounds": [
+                  680,
+                  558,
+                  734,
+                  590
+                ],
+                "label": "WORLD MAP",
+                "native_bounds": [
+                  680,
+                  558,
+                  734,
+                  590
+                ],
+                "selected": false
+              }
+            },
+            "hud": {
+              "campaign_pane": null,
+              "commlink": {
+                "bounds": [
+                  699,
+                  367,
+                  776,
+                  377
+                ],
+                "label": "COMMLINK"
+              },
+              "hud_anchor": {
+                "bounds": [
+                  194,
+                  516,
+                  232,
+                  525
+                ],
+                "label": "(19, 67)"
+              },
+              "menu": {
+                "bounds": [
+                  43,
+                  365,
+                  83,
+                  375
+                ],
+                "label": "MENU"
+              },
+              "mission_year": {
+                "bounds": [
+                  565,
+                  562,
+                  665,
+                  577
+                ],
+                "label": "MISSION YEAR 2101"
+              },
+              "turn_complete": {
+                "bounds": [
+                  615,
+                  412,
+                  733,
+                  422
+                ],
+                "label": "TURN COMPLETE"
+              },
+              "turn_complete_button": {
+                "bounds": [
+                  559,
+                  405,
+                  792,
+                  428
+                ]
+              }
+            },
+            "id": "detail-north",
+            "production_label": {
+              "bounds": [
+                393,
+                249,
+                473,
+                260
+              ],
+              "label": "(GOV: FORMERS)"
+            },
+            "scout_highlight": {
+              "bounds": [
+                423,
+                177,
+                436,
+                204
+              ],
+              "id": "unit:player:1:scout-patrol:19:67:0",
+              "label": "Scout Patrol highlight",
+              "sampled": true,
+              "tile_offset_bytes": 59356,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "visible": true
+            },
+            "surface": {
+              "label": "DETAIL MAP",
+              "marked": true,
+              "measurement": "grid-line-pixels",
+              "native_bounds": [
+                556,
+                432,
+                795,
+                551
+              ],
+              "painted_bounds": [
+                556,
+                432,
+                795,
+                551
+              ],
+              "terrain_bounds": null
+            },
+            "tooltip": null,
+            "tooltip_sampled": false,
+            "widgets": {
+              "detail-map": {
+                "native_bounds": [
+                  556,
+                  432,
+                  795,
+                  551
+                ],
+                "visible": true
+              },
+              "detail-map-control": {
+                "native_bounds": [
+                  736,
+                  558,
+                  790,
+                  590
+                ],
+                "visible": true
+              },
+              "world-map": {
+                "native_bounds": [
+                  556,
+                  432,
+                  795,
+                  551
+                ],
+                "visible": false
+              },
+              "world-map-control": {
+                "native_bounds": [
+                  680,
+                  558,
+                  734,
+                  590
+                ],
+                "visible": true
+              }
+            }
+          },
+          {
+            "action": {
+              "click": [
+                707,
+                574
+              ],
+              "target": "world-map-control"
+            },
+            "base_label": {
+              "bounds": [
+                392,
+                235,
+                473,
+                246
+              ],
+              "id": "base:player:1:19:67:0",
+              "label": "GAIA'S LANDING",
+              "tile_offset_bytes": 59356,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "visible": true
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                10,
+                58
+              ],
+              "zoom_factor": 0
+            },
+            "controls": {
+              "detail-map-control": {
+                "bounds": [
+                  736,
+                  558,
+                  790,
+                  590
+                ],
+                "label": "DETAIL MAP",
+                "native_bounds": [
+                  736,
+                  558,
+                  790,
+                  590
+                ],
+                "selected": false
+              },
+              "world-map-control": {
+                "bounds": [
+                  680,
+                  558,
+                  734,
+                  590
+                ],
+                "label": "WORLD MAP",
+                "native_bounds": [
+                  680,
+                  558,
+                  734,
+                  590
+                ],
+                "selected": true
+              }
+            },
+            "hud": {
+              "campaign_pane": null,
+              "commlink": {
+                "bounds": [
+                  699,
+                  367,
+                  776,
+                  377
+                ],
+                "label": "COMMLINK"
+              },
+              "hud_anchor": {
+                "bounds": [
+                  194,
+                  516,
+                  232,
+                  525
+                ],
+                "label": "(19, 67)"
+              },
+              "menu": {
+                "bounds": [
+                  43,
+                  365,
+                  83,
+                  375
+                ],
+                "label": "MENU"
+              },
+              "mission_year": {
+                "bounds": [
+                  565,
+                  562,
+                  665,
+                  577
+                ],
+                "label": "MISSION YEAR 2101"
+              },
+              "turn_complete": {
+                "bounds": [
+                  615,
+                  412,
+                  733,
+                  422
+                ],
+                "label": "TURN COMPLETE"
+              },
+              "turn_complete_button": {
+                "bounds": [
+                  559,
+                  405,
+                  792,
+                  428
+                ]
+              }
+            },
+            "id": "world-restored",
+            "production_label": {
+              "bounds": [
+                393,
+                249,
+                473,
+                260
+              ],
+              "label": "(GOV: FORMERS)"
+            },
+            "scout_highlight": {
+              "bounds": [
+                423,
+                177,
+                436,
+                204
+              ],
+              "id": "unit:player:1:scout-patrol:19:67:0",
+              "label": "Scout Patrol highlight",
+              "sampled": true,
+              "tile_offset_bytes": 59356,
+              "tile_xy": [
+                19,
+                67
+              ],
+              "visible": true
+            },
+            "surface": {
+              "label": "WORLD MAP",
+              "marked": true,
+              "measurement": "viewport-frame-pixels",
+              "native_bounds": [
+                556,
+                432,
+                795,
+                551
+              ],
+              "painted_bounds": [
+                615,
+                518,
+                723,
+                545
+              ],
+              "terrain_bounds": [
+                640,
+                530,
+                687,
+                541
+              ]
+            },
+            "tooltip": null,
+            "tooltip_sampled": false,
+            "widgets": {
+              "detail-map": {
+                "native_bounds": [
+                  556,
+                  432,
+                  795,
+                  551
+                ],
+                "visible": false
+              },
+              "detail-map-control": {
+                "native_bounds": [
+                  736,
+                  558,
+                  790,
+                  590
+                ],
+                "visible": true
+              },
+              "world-map": {
+                "native_bounds": [
+                  556,
+                  432,
+                  795,
+                  551
+                ],
+                "visible": true
+              },
+              "world-map-control": {
+                "native_bounds": [
+                  680,
+                  558,
+                  734,
+                  590
+                ],
+                "visible": true
+              }
+            }
+          }
+        ],
+        "world": {
+          "bases": [
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 1,
+              "population": 1,
+              "project_id": 1,
+              "raw_minerals": 9,
+              "raw_nutrients": 0,
+              "runtime_id": 0,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 2,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 1,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 3,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 2,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 4,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 3,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 5,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 4,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 6,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 5,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 7,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 6,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 14,
+              "y": 60
+            }
+          ],
+          "map": {
+            "height": 80,
+            "width": 40
+          },
+          "players": [
+            {
+              "alive": true,
+              "faction_filename": "GAIANS",
+              "id": 1,
+              "identity": {
+                "adjective": "Gaian",
+                "formal_name": "Gaia's Stepdaughters",
+                "leader_description": "beautiful",
+                "leader_name": "Deirdre",
+                "leader_title": "Lady",
+                "noun": "Gaians"
+              },
+              "is_human": true,
+              "owned_tech_ids": [
+                6
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "HIVE",
+              "id": 2,
+              "identity": {
+                "adjective": "Hive",
+                "formal_name": "Human Hive",
+                "leader_description": "ruthless",
+                "leader_name": "Yang",
+                "leader_title": "Chairman",
+                "noun": "Hive"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                43
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "UNIV",
+              "id": 3,
+              "identity": {
+                "adjective": "University",
+                "formal_name": "University of Planet",
+                "leader_description": "brilliant",
+                "leader_name": "Zakharov",
+                "leader_title": "Provost",
+                "noun": "University"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                2
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "MORGAN",
+              "id": 4,
+              "identity": {
+                "adjective": "Morganic",
+                "formal_name": "Morgan Industries",
+                "leader_description": "shrewd",
+                "leader_name": "Morgan",
+                "leader_title": "CEO",
+                "noun": "Morganites"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                1
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "SPARTANS",
+              "id": 5,
+              "identity": {
+                "adjective": "Spartan",
+                "formal_name": "Spartan Federation",
+                "leader_description": "vigilant",
+                "leader_name": "Santiago",
+                "leader_title": "Colonel",
+                "noun": "Spartans"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                5
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "BELIEVE",
+              "id": 6,
+              "identity": {
+                "adjective": "Believing",
+                "formal_name": "The Lord's Believers",
+                "leader_description": "pious",
+                "leader_name": "Miriam",
+                "leader_title": "Sister",
+                "noun": "Believers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                4
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "PEACE",
+              "id": 7,
+              "identity": {
+                "adjective": "Peacekeeper",
+                "formal_name": "Peacekeeping Forces",
+                "leader_description": "humane",
+                "leader_name": "Lal",
+                "leader_title": "Brother",
+                "noun": "Peacekeepers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                0
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            }
+          ],
+          "turn": 1,
+          "units": [
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 1,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 0,
+              "work": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 2,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 1,
+              "work": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 3,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 2,
+              "work": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 4,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 3,
+              "work": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 5,
+              "prototype_id": 320,
+              "prototype_name": "Scout Rover",
+              "runtime_id": 4,
+              "work": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 6,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 5,
+              "work": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 7,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 6,
+              "work": 0,
+              "x": 14,
+              "y": 60
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "cb43517ec28a5cf318b09c9539140130f0114d9f3ee7c2e3f481eb2970226a91",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.crossfire_minimap_viewport.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "map_sha256": "b561f828c7bb1108cb02732d2e9ffcfcc9e920f93e48356dcca7ec85e37c7628",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "226102c242be2f44aa8feefe048667d8dc5da54602a1c9d725c986d5c1e9b3ef",
+  "version": 1
+}

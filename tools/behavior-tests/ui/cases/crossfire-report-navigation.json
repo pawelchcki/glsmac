@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire compact Laboratory and Base Operations tab navigation and contextual Datalinks",
+  "cases": [
+    {
+      "id": "crossfire-report-navigation-800",
+      "algorithm": "ui.crossfire_report_navigation.v1",
+      "input": {
+        "viewport": [800, 600],
+        "video_mode": 800,
+        "seed": 1,
+        "steps": [
+          {"id": "map", "view": "map"},
+          {"id": "menu", "view": "menu", "control": "menu"},
+          {"id": "headquarters", "view": "hq", "control": "hq"},
+          {"id": "lab", "view": "lab", "control": "laboratories", "tab": "technology"},
+          {"id": "lab-bases", "view": "lab", "control": "bases", "tab": "bases"},
+          {"id": "lab-tech", "view": "lab", "control": "technology", "tab": "technology"},
+          {"id": "base-production", "view": "base", "icon": 2, "tab": "production", "lower": "governor"},
+          {"id": "base-citizens", "view": "base", "control": "citizens", "tab": "citizens", "lower": "governor"},
+          {"id": "base-garrison", "view": "base", "control": "garrison", "tab": "garrison", "lower": "governor"},
+          {"id": "base-best", "view": "base", "control": "best-bases", "tab": "garrison", "lower": "best-bases"},
+          {"id": "base-governor", "view": "base", "control": "governor", "tab": "garrison", "lower": "governor"},
+          {"id": "base-production-return", "view": "base", "control": "production", "tab": "production", "lower": "governor"},
+          {"id": "lab-after-base", "view": "lab", "icon": 0, "tab": "technology"},
+          {"id": "lab-bases-for-datalinks", "view": "lab", "control": "bases", "tab": "bases"},
+          {"id": "biogenetics-in-datalinks", "view": "datalinks", "control": "datalinks", "article": "BIOGENETICS", "article-id": 0, "history": [140000], "list-top": 0},
+          {"id": "gene-splicing", "view": "datalinks", "datalinks-control": "gene-splicing", "article": "GENE SPLICING", "article-id": 49, "history": [140000, 140049], "list-top": 14},
+          {"id": "back-to-biogenetics", "view": "datalinks", "datalinks-control": "back", "article": "BIOGENETICS", "article-id": 0, "history": [140000], "list-top": 11},
+          {"id": "exit-to-lab", "view": "lab", "datalinks-control": "exit", "tab": "technology"},
+          {"id": "map-return", "view": "map", "control": "close"}
+        ]
+      }
+    }
+  ]
+}
