@@ -1,0 +1,5426 @@
+{
+  "captured_at": "2026-11-29T07:36:03.261917+00:00",
+  "observations": [
+    {
+      "case_sha256": "352f0b2aff7952afc99a24a86e8291c5768b1851669584246025a5680cddd8fe",
+      "id": "gaian-original-hive-needlejet-evaluates-scout-and-flies-west-of-vacant-capital",
+      "output": {
+        "checkpoints": [
+          {
+            "after_action": "held",
+            "id": "held",
+            "state": {
+              "bases": [
+                {
+                  "id": "base:player:1:19:67:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Gaia's Landing",
+                  "native_slot": 0,
+                  "owner": "player:1",
+                  "population": 1,
+                  "project": {
+                    "id": 1,
+                    "name": "formers"
+                  },
+                  "resources": {
+                    "minerals": 9,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "id": "base:player:2:1:3:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "The Hive",
+                  "native_slot": 1,
+                  "owner": "player:2",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "id": "base:player:3:12:8:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "University Base",
+                  "native_slot": 2,
+                  "owner": "player:3",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "id": "base:player:4:37:53:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Morgan Industries",
+                  "native_slot": 3,
+                  "owner": "player:4",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "id": "base:player:5:32:20:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Sparta Command",
+                  "native_slot": 4,
+                  "owner": "player:5",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "id": "base:player:6:9:13:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "New Jerusalem",
+                  "native_slot": 5,
+                  "owner": "player:6",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "id": "base:player:7:14:60:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "U.N. Headquarters",
+                  "native_slot": 6,
+                  "owner": "player:7",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "design": {
+                "abilities": 0,
+                "chassis_speed": 8,
+                "components": [
+                  5,
+                  0,
+                  0,
+                  1
+                ],
+                "domain": 2,
+                "id": 128,
+                "name": "Gun Penetrator"
+              },
+              "diplomacy": {
+                "commlink": 0,
+                "modal": 0,
+                "peer_slot": 0,
+                "relationships": {
+                  "player:1": {
+                    "agenda": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      512,
+                      0,
+                      0,
+                      0
+                    ],
+                    "energy": 11,
+                    "friction": [
+                      6,
+                      4,
+                      1,
+                      4,
+                      6,
+                      6,
+                      2,
+                      1
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:2": {
+                    "agenda": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      512,
+                      0
+                    ],
+                    "energy": 10,
+                    "friction": [
+                      4,
+                      7,
+                      5,
+                      1,
+                      6,
+                      4,
+                      1,
+                      7
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:3": {
+                    "agenda": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      512,
+                      0
+                    ],
+                    "energy": 10,
+                    "friction": [
+                      1,
+                      7,
+                      1,
+                      4,
+                      2,
+                      7,
+                      3,
+                      5
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:4": {
+                    "agenda": [
+                      0,
+                      512,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "energy": 110,
+                    "friction": [
+                      4,
+                      1,
+                      1,
+                      6,
+                      2,
+                      1,
+                      7,
+                      4
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:5": {
+                    "agenda": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      512
+                    ],
+                    "energy": 10,
+                    "friction": [
+                      1,
+                      1,
+                      4,
+                      1,
+                      3,
+                      7,
+                      2,
+                      7
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:6": {
+                    "agenda": [
+                      0,
+                      0,
+                      512,
+                      512,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "energy": 10,
+                    "friction": [
+                      3,
+                      2,
+                      1,
+                      5,
+                      1,
+                      1,
+                      3,
+                      1
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:7": {
+                    "agenda": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      512,
+                      0,
+                      0
+                    ],
+                    "energy": 10,
+                    "friction": [
+                      2,
+                      1,
+                      5,
+                      5,
+                      7,
+                      7,
+                      2,
+                      2
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                },
+                "session": 0
+              },
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "faction": "GAIANS",
+                  "id": "player:1",
+                  "is_human": true
+                },
+                {
+                  "faction": "HIVE",
+                  "id": "player:2",
+                  "is_human": false
+                },
+                {
+                  "faction": "UNIV",
+                  "id": "player:3",
+                  "is_human": false
+                },
+                {
+                  "faction": "MORGAN",
+                  "id": "player:4",
+                  "is_human": false
+                },
+                {
+                  "faction": "SPARTANS",
+                  "id": "player:5",
+                  "is_human": false
+                },
+                {
+                  "faction": "BELIEVE",
+                  "id": "player:6",
+                  "is_human": false
+                },
+                {
+                  "faction": "PEACE",
+                  "id": "player:7",
+                  "is_human": false
+                }
+              ],
+              "presentation": {
+                "native": {
+                  "battle_rectangles": {},
+                  "camera": [
+                    0,
+                    19,
+                    67,
+                    8,
+                    54,
+                    0,
+                    0,
+                    96,
+                    48,
+                    48,
+                    24
+                  ],
+                  "hud_mode": 0,
+                  "modal_state": 0
+                },
+                "paint": {
+                  "elements": {
+                    "gaia-city": {
+                      "bounds": [
+                        488,
+                        331,
+                        569,
+                        342
+                      ],
+                      "label": "GAIA'S LANDING",
+                      "measurement": "glyph-pixels"
+                    },
+                    "mission-year": {
+                      "bounds": [
+                        789,
+                        729,
+                        889,
+                        738
+                      ],
+                      "label": "MISSION YEAR 2101",
+                      "measurement": "glyph-pixels"
+                    },
+                    "turn-complete": {
+                      "bounds": [
+                        839,
+                        579,
+                        957,
+                        589
+                      ],
+                      "label": "TURN COMPLETE",
+                      "measurement": "glyph-pixels"
+                    }
+                  },
+                  "size": [
+                    1024,
+                    768
+                  ],
+                  "space": "viewport-pixels-top-left"
+                }
+              },
+              "research": {
+                "player:1": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "target_id": -1
+                },
+                "player:2": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    39,
+                    43
+                  ],
+                  "target_id": -1
+                },
+                "player:3": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    2
+                  ],
+                  "target_id": -1
+                },
+                "player:4": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "target_id": -1
+                },
+                "player:5": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "target_id": -1
+                },
+                "player:6": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "target_id": -1
+                },
+                "player:7": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "target_id": -1
+                }
+              },
+              "terrain": {
+                "base_visibility": [
+                  {
+                    "base": "base:player:1:19:67:0",
+                    "mask": 2,
+                    "owner": "player:1",
+                    "reported_population_bytes": [
+                      0,
+                      1,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "base": "base:player:2:1:3:0",
+                    "mask": 4,
+                    "owner": "player:2",
+                    "reported_population_bytes": [
+                      0,
+                      0,
+                      1,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "base": "base:player:3:12:8:0",
+                    "mask": 8,
+                    "owner": "player:3",
+                    "reported_population_bytes": [
+                      0,
+                      0,
+                      0,
+                      1,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "base": "base:player:4:37:53:0",
+                    "mask": 16,
+                    "owner": "player:4",
+                    "reported_population_bytes": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      1,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "base": "base:player:5:32:20:0",
+                    "mask": 32,
+                    "owner": "player:5",
+                    "reported_population_bytes": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      1,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "base": "base:player:6:9:13:0",
+                    "mask": 64,
+                    "owner": "player:6",
+                    "reported_population_bytes": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      1,
+                      0
+                    ]
+                  },
+                  {
+                    "base": "base:player:7:14:60:0",
+                    "mask": 128,
+                    "owner": "player:7",
+                    "reported_population_bytes": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      1
+                    ]
+                  }
+                ],
+                "outside_sites_sha256": "cb4d4807ce4a79a0120e23d15289260ac332267f57f5e7056b54549281e25331",
+                "sites": {
+                  "air": [
+                    61116,
+                    19,
+                    69,
+                    96,
+                    64,
+                    1,
+                    2,
+                    1,
+                    0,
+                    4096,
+                    4194304
+                  ],
+                  "gaia": [
+                    59356,
+                    19,
+                    67,
+                    96,
+                    64,
+                    1,
+                    2,
+                    1,
+                    1,
+                    1052673,
+                    4194304
+                  ],
+                  "hive": [
+                    2640,
+                    1,
+                    3,
+                    96,
+                    64,
+                    1,
+                    4,
+                    2,
+                    2,
+                    1052675,
+                    4194304
+                  ],
+                  "scout": [
+                    59400,
+                    21,
+                    67,
+                    96,
+                    64,
+                    1,
+                    2,
+                    1,
+                    1,
+                    1052674,
+                    4194304
+                  ]
+                },
+                "tile_count": 1600
+              },
+              "turn": 1,
+              "units": [
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:0",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 0,
+                  "order_code": 0,
+                  "owner": "player:1",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "visibility_mask": 0,
+                  "x": 21,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:1",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 1,
+                  "order_code": 0,
+                  "owner": "player:2",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "visibility_mask": 0,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:2",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 2,
+                  "order_code": 0,
+                  "owner": "player:2",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "visibility_mask": 0,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:3",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 3,
+                  "order_code": 0,
+                  "owner": "player:3",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "visibility_mask": 0,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:4",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 4,
+                  "order_code": 0,
+                  "owner": "player:4",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "visibility_mask": 0,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:5",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 5,
+                  "order_code": 0,
+                  "owner": "player:5",
+                  "prototype": "scout-rover",
+                  "prototype_id": 320,
+                  "visibility_mask": 0,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:6",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 6,
+                  "order_code": 0,
+                  "owner": "player:6",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "visibility_mask": 0,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:7",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 7,
+                  "order_code": 0,
+                  "owner": "player:7",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "visibility_mask": 0,
+                  "x": 14,
+                  "y": 60
+                }
+              ]
+            }
+          },
+          {
+            "after_action": "prepared",
+            "id": "prepared",
+            "state": {
+              "bases": [
+                {
+                  "id": "base:player:1:19:67:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Gaia's Landing",
+                  "native_slot": 0,
+                  "owner": "player:1",
+                  "population": 1,
+                  "project": {
+                    "id": 1,
+                    "name": "formers"
+                  },
+                  "resources": {
+                    "minerals": 9,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "id": "base:player:2:1:3:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "The Hive",
+                  "native_slot": 1,
+                  "owner": "player:2",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "id": "base:player:3:12:8:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "University Base",
+                  "native_slot": 2,
+                  "owner": "player:3",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "id": "base:player:4:37:53:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Morgan Industries",
+                  "native_slot": 3,
+                  "owner": "player:4",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "id": "base:player:5:32:20:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Sparta Command",
+                  "native_slot": 4,
+                  "owner": "player:5",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "id": "base:player:6:9:13:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "New Jerusalem",
+                  "native_slot": 5,
+                  "owner": "player:6",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "id": "base:player:7:14:60:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "U.N. Headquarters",
+                  "native_slot": 6,
+                  "owner": "player:7",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 5,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "design": {
+                "abilities": 0,
+                "chassis_speed": 8,
+                "components": [
+                  5,
+                  0,
+                  0,
+                  1
+                ],
+                "domain": 2,
+                "id": 128,
+                "name": "Gun Penetrator"
+              },
+              "diplomacy": {
+                "commlink": 0,
+                "modal": 0,
+                "peer_slot": 0,
+                "relationships": {
+                  "player:1": {
+                    "agenda": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      512,
+                      0,
+                      0,
+                      0
+                    ],
+                    "energy": 11,
+                    "friction": [
+                      6,
+                      4,
+                      1,
+                      4,
+                      6,
+                      6,
+                      2,
+                      1
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      24,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:2": {
+                    "agenda": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      512,
+                      0
+                    ],
+                    "energy": 10,
+                    "friction": [
+                      4,
+                      7,
+                      5,
+                      1,
+                      6,
+                      4,
+                      1,
+                      7
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      24,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:3": {
+                    "agenda": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      512,
+                      0
+                    ],
+                    "energy": 10,
+                    "friction": [
+                      1,
+                      7,
+                      1,
+                      4,
+                      2,
+                      7,
+                      3,
+                      5
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:4": {
+                    "agenda": [
+                      0,
+                      512,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "energy": 110,
+                    "friction": [
+                      4,
+                      1,
+                      1,
+                      6,
+                      2,
+                      1,
+                      7,
+                      4
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:5": {
+                    "agenda": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      512
+                    ],
+                    "energy": 10,
+                    "friction": [
+                      1,
+                      1,
+                      4,
+                      1,
+                      3,
+                      7,
+                      2,
+                      7
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:6": {
+                    "agenda": [
+                      0,
+                      0,
+                      512,
+                      512,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "energy": 10,
+                    "friction": [
+                      3,
+                      2,
+                      1,
+                      5,
+                      1,
+                      1,
+                      3,
+                      1
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:7": {
+                    "agenda": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      512,
+                      0,
+                      0
+                    ],
+                    "energy": 10,
+                    "friction": [
+                      2,
+                      1,
+                      5,
+                      5,
+                      7,
+                      7,
+                      2,
+                      2
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                },
+                "session": 0
+              },
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "players": [
+                {
+                  "faction": "GAIANS",
+                  "id": "player:1",
+                  "is_human": true
+                },
+                {
+                  "faction": "HIVE",
+                  "id": "player:2",
+                  "is_human": false
+                },
+                {
+                  "faction": "UNIV",
+                  "id": "player:3",
+                  "is_human": false
+                },
+                {
+                  "faction": "MORGAN",
+                  "id": "player:4",
+                  "is_human": false
+                },
+                {
+                  "faction": "SPARTANS",
+                  "id": "player:5",
+                  "is_human": false
+                },
+                {
+                  "faction": "BELIEVE",
+                  "id": "player:6",
+                  "is_human": false
+                },
+                {
+                  "faction": "PEACE",
+                  "id": "player:7",
+                  "is_human": false
+                }
+              ],
+              "presentation": {
+                "native": {
+                  "battle_rectangles": {},
+                  "camera": [
+                    0,
+                    19,
+                    67,
+                    8,
+                    54,
+                    0,
+                    0,
+                    96,
+                    48,
+                    48,
+                    24
+                  ],
+                  "hud_mode": 0,
+                  "modal_state": 0
+                },
+                "paint": {
+                  "elements": {
+                    "gaia-city": {
+                      "bounds": [
+                        488,
+                        331,
+                        569,
+                        342
+                      ],
+                      "label": "GAIA'S LANDING",
+                      "measurement": "glyph-pixels"
+                    },
+                    "mission-year": {
+                      "bounds": [
+                        789,
+                        729,
+                        889,
+                        738
+                      ],
+                      "label": "MISSION YEAR 2101",
+                      "measurement": "glyph-pixels"
+                    },
+                    "turn-complete": {
+                      "bounds": [
+                        839,
+                        579,
+                        957,
+                        589
+                      ],
+                      "label": "TURN COMPLETE",
+                      "measurement": "glyph-pixels"
+                    }
+                  },
+                  "size": [
+                    1024,
+                    768
+                  ],
+                  "space": "viewport-pixels-top-left"
+                }
+              },
+              "research": {
+                "player:1": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "target_id": -1
+                },
+                "player:2": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    39,
+                    43
+                  ],
+                  "target_id": -1
+                },
+                "player:3": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    2
+                  ],
+                  "target_id": -1
+                },
+                "player:4": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "target_id": -1
+                },
+                "player:5": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "target_id": -1
+                },
+                "player:6": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "target_id": -1
+                },
+                "player:7": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "target_id": -1
+                }
+              },
+              "terrain": {
+                "base_visibility": [
+                  {
+                    "base": "base:player:1:19:67:0",
+                    "mask": 6,
+                    "owner": "player:1",
+                    "reported_population_bytes": [
+                      0,
+                      1,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "base": "base:player:2:1:3:0",
+                    "mask": 4,
+                    "owner": "player:2",
+                    "reported_population_bytes": [
+                      0,
+                      0,
+                      1,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "base": "base:player:3:12:8:0",
+                    "mask": 8,
+                    "owner": "player:3",
+                    "reported_population_bytes": [
+                      0,
+                      0,
+                      0,
+                      1,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "base": "base:player:4:37:53:0",
+                    "mask": 16,
+                    "owner": "player:4",
+                    "reported_population_bytes": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      1,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "base": "base:player:5:32:20:0",
+                    "mask": 32,
+                    "owner": "player:5",
+                    "reported_population_bytes": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      1,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "base": "base:player:6:9:13:0",
+                    "mask": 64,
+                    "owner": "player:6",
+                    "reported_population_bytes": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      1,
+                      0
+                    ]
+                  },
+                  {
+                    "base": "base:player:7:14:60:0",
+                    "mask": 128,
+                    "owner": "player:7",
+                    "reported_population_bytes": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      1
+                    ]
+                  }
+                ],
+                "outside_sites_sha256": "cb4d4807ce4a79a0120e23d15289260ac332267f57f5e7056b54549281e25331",
+                "sites": {
+                  "air": [
+                    61116,
+                    19,
+                    69,
+                    96,
+                    64,
+                    1,
+                    6,
+                    1,
+                    2,
+                    4098,
+                    4194304
+                  ],
+                  "gaia": [
+                    59356,
+                    19,
+                    67,
+                    96,
+                    64,
+                    1,
+                    6,
+                    1,
+                    1,
+                    1052673,
+                    4194304
+                  ],
+                  "hive": [
+                    2640,
+                    1,
+                    3,
+                    96,
+                    64,
+                    1,
+                    4,
+                    2,
+                    2,
+                    1052675,
+                    4194304
+                  ],
+                  "scout": [
+                    59400,
+                    21,
+                    67,
+                    96,
+                    64,
+                    1,
+                    6,
+                    1,
+                    1,
+                    1052674,
+                    4194304
+                  ]
+                },
+                "tile_count": 1600
+              },
+              "turn": 1,
+              "units": [
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:0",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 0,
+                  "order_code": 0,
+                  "owner": "player:1",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "visibility_mask": 4,
+                  "x": 21,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:1",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 1,
+                  "order_code": 0,
+                  "owner": "player:2",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "visibility_mask": 0,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:2",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 2,
+                  "order_code": 0,
+                  "owner": "player:2",
+                  "prototype": "gun-penetrator",
+                  "prototype_id": 128,
+                  "visibility_mask": 0,
+                  "x": 19,
+                  "y": 69
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:3",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 3,
+                  "order_code": 0,
+                  "owner": "player:3",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "visibility_mask": 0,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:4",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 4,
+                  "order_code": 0,
+                  "owner": "player:4",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "visibility_mask": 0,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:5",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 5,
+                  "order_code": 0,
+                  "owner": "player:5",
+                  "prototype": "scout-rover",
+                  "prototype_id": 320,
+                  "visibility_mask": 0,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:6",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 6,
+                  "order_code": 0,
+                  "owner": "player:6",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "visibility_mask": 0,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:7",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 7,
+                  "order_code": 0,
+                  "owner": "player:7",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "visibility_mask": 0,
+                  "x": 14,
+                  "y": 60
+                }
+              ]
+            }
+          },
+          {
+            "after_action": "settled",
+            "id": "settled",
+            "state": {
+              "bases": [
+                {
+                  "id": "base:player:1:19:67:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Gaia's Landing",
+                  "native_slot": 0,
+                  "owner": "player:1",
+                  "population": 1,
+                  "project": {
+                    "id": 1,
+                    "name": "formers"
+                  },
+                  "resources": {
+                    "minerals": 10,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 19,
+                  "y": 67
+                },
+                {
+                  "id": "base:player:2:1:3:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "The Hive",
+                  "native_slot": 1,
+                  "owner": "player:2",
+                  "population": 1,
+                  "project": {
+                    "id": 2,
+                    "name": "scout-patrol"
+                  },
+                  "resources": {
+                    "minerals": 6,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "id": "base:player:3:12:8:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "University Base",
+                  "native_slot": 2,
+                  "owner": "player:3",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 6,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "id": "base:player:4:37:53:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Morgan Industries",
+                  "native_slot": 3,
+                  "owner": "player:4",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 6,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 37,
+                  "y": 53
+                },
+                {
+                  "id": "base:player:5:32:20:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "Sparta Command",
+                  "native_slot": 4,
+                  "owner": "player:5",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 6,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 32,
+                  "y": 20
+                },
+                {
+                  "id": "base:player:6:9:13:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "New Jerusalem",
+                  "native_slot": 5,
+                  "owner": "player:6",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 6,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 9,
+                  "y": 13
+                },
+                {
+                  "id": "base:player:7:14:60:0",
+                  "jobs": {
+                    "specialist_codes": [
+                      1
+                    ],
+                    "workers": 0
+                  },
+                  "name": "U.N. Headquarters",
+                  "native_slot": 6,
+                  "owner": "player:7",
+                  "population": 1,
+                  "project": {
+                    "id": 0,
+                    "name": "colony-pod"
+                  },
+                  "resources": {
+                    "minerals": 6,
+                    "nutrients": 0
+                  },
+                  "worked_tile_mask": 1,
+                  "x": 14,
+                  "y": 60
+                }
+              ],
+              "design": {
+                "abilities": 0,
+                "chassis_speed": 8,
+                "components": [
+                  5,
+                  0,
+                  0,
+                  1
+                ],
+                "domain": 2,
+                "id": 128,
+                "name": "Gun Penetrator"
+              },
+              "diplomacy": {
+                "commlink": 0,
+                "modal": 0,
+                "peer_slot": 7,
+                "relationships": {
+                  "player:1": {
+                    "agenda": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      512,
+                      0,
+                      0,
+                      0
+                    ],
+                    "energy": 12,
+                    "friction": [
+                      6,
+                      4,
+                      1,
+                      4,
+                      6,
+                      6,
+                      2,
+                      1
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      24,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:2": {
+                    "agenda": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      512,
+                      0
+                    ],
+                    "energy": 10,
+                    "friction": [
+                      4,
+                      7,
+                      5,
+                      1,
+                      6,
+                      4,
+                      1,
+                      7
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      24,
+                      0,
+                      0,
+                      0,
+                      2147483648,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:3": {
+                    "agenda": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      512,
+                      0
+                    ],
+                    "energy": 11,
+                    "friction": [
+                      1,
+                      7,
+                      1,
+                      4,
+                      2,
+                      7,
+                      3,
+                      5
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      2147483648,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:4": {
+                    "agenda": [
+                      0,
+                      512,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "energy": 111,
+                    "friction": [
+                      4,
+                      1,
+                      1,
+                      6,
+                      2,
+                      1,
+                      7,
+                      4
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      0,
+                      2147483648,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:5": {
+                    "agenda": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      512
+                    ],
+                    "energy": 11,
+                    "friction": [
+                      1,
+                      1,
+                      4,
+                      1,
+                      3,
+                      7,
+                      2,
+                      7
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      2147483648,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:6": {
+                    "agenda": [
+                      0,
+                      0,
+                      512,
+                      512,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "energy": 11,
+                    "friction": [
+                      3,
+                      2,
+                      1,
+                      5,
+                      1,
+                      1,
+                      3,
+                      1
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "player:7": {
+                    "agenda": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      512,
+                      0,
+                      0
+                    ],
+                    "energy": 11,
+                    "friction": [
+                      2,
+                      1,
+                      5,
+                      5,
+                      7,
+                      7,
+                      2,
+                      2
+                    ],
+                    "last_spoke": [
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1,
+                      -1
+                    ],
+                    "native_counter": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "patience": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "status": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                },
+                "session": 0
+              },
+              "map": {
+                "height": 80,
+                "width": 40
+              },
+              "needlejet_route": {
+                "aircraft_owner": "player:2",
+                "aircraft_slot": 2,
+                "commit_entries": 0,
+                "evaluated_targets": [
+                  {
+                    "event_index": 2,
+                    "owner": "player:1",
+                    "slot": 0,
+                    "tile": [
+                      21,
+                      67
+                    ]
+                  },
+                  {
+                    "event_index": 3,
+                    "owner": "player:3",
+                    "slot": 3,
+                    "tile": [
+                      12,
+                      8
+                    ]
+                  },
+                  {
+                    "event_index": 4,
+                    "owner": "player:4",
+                    "slot": 4,
+                    "tile": [
+                      37,
+                      53
+                    ]
+                  },
+                  {
+                    "event_index": 5,
+                    "owner": "player:5",
+                    "slot": 5,
+                    "tile": [
+                      32,
+                      20
+                    ]
+                  },
+                  {
+                    "event_index": 6,
+                    "owner": "player:6",
+                    "slot": 6,
+                    "tile": [
+                      9,
+                      13
+                    ]
+                  },
+                  {
+                    "event_index": 7,
+                    "owner": "player:7",
+                    "slot": 7,
+                    "tile": [
+                      14,
+                      60
+                    ]
+                  }
+                ],
+                "events": [
+                  {
+                    "active": 2,
+                    "base_count": 7,
+                    "faction": 2,
+                    "kind": "enemy-turn",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 0,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 0,
+                      "x": 19,
+                      "y": 69
+                    },
+                    "base_count": 7,
+                    "kind": "air-action-entry",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "attacker": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 0,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "x": 19,
+                      "y": 69
+                    },
+                    "base_count": 7,
+                    "kind": "battle-fight",
+                    "offset": 0,
+                    "option": 0,
+                    "table_offset": 0,
+                    "target": [
+                      21,
+                      67
+                    ],
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "attacker": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 0,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "x": 19,
+                      "y": 69
+                    },
+                    "base_count": 7,
+                    "kind": "battle-fight",
+                    "offset": 0,
+                    "option": 0,
+                    "table_offset": 0,
+                    "target": [
+                      12,
+                      8
+                    ],
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "attacker": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 0,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "x": 19,
+                      "y": 69
+                    },
+                    "base_count": 7,
+                    "kind": "battle-fight",
+                    "offset": 0,
+                    "option": 0,
+                    "table_offset": 0,
+                    "target": [
+                      37,
+                      53
+                    ],
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "attacker": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 0,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "x": 19,
+                      "y": 69
+                    },
+                    "base_count": 7,
+                    "kind": "battle-fight",
+                    "offset": 0,
+                    "option": 0,
+                    "table_offset": 0,
+                    "target": [
+                      32,
+                      20
+                    ],
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "attacker": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 0,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "x": 19,
+                      "y": 69
+                    },
+                    "base_count": 7,
+                    "kind": "battle-fight",
+                    "offset": 0,
+                    "option": 0,
+                    "table_offset": 0,
+                    "target": [
+                      9,
+                      13
+                    ],
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "attacker": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 0,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "x": 19,
+                      "y": 69
+                    },
+                    "base_count": 7,
+                    "kind": "battle-fight",
+                    "offset": 0,
+                    "option": 0,
+                    "table_offset": 0,
+                    "target": [
+                      14,
+                      60
+                    ],
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 3,
+                      "x": -1,
+                      "y": 69
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 3,
+                      "x": -1,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 3,
+                      "x": -2,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 3,
+                      "x": -2,
+                      "y": -2
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 3,
+                      "x": -1,
+                      "y": -2
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 3,
+                      "x": -1,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 3,
+                      "x": 17,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 3,
+                      "x": 17,
+                      "y": 69
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 3,
+                      "x": 17,
+                      "y": 69
+                    },
+                    "base_count": 7,
+                    "kind": "air-action-return",
+                    "result": 0,
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 3,
+                      "x": 17,
+                      "y": 69
+                    },
+                    "base_count": 7,
+                    "kind": "air-action-entry",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 6,
+                      "x": -1,
+                      "y": 69
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 6,
+                      "x": -1,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 6,
+                      "x": -2,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 6,
+                      "x": -2,
+                      "y": -2
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 6,
+                      "x": -1,
+                      "y": -2
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 6,
+                      "x": -1,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 6,
+                      "x": 16,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 6,
+                      "x": 16,
+                      "y": 68
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 6,
+                      "x": 16,
+                      "y": 68
+                    },
+                    "base_count": 7,
+                    "kind": "air-action-return",
+                    "result": 0,
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 6,
+                      "x": 16,
+                      "y": 68
+                    },
+                    "base_count": 7,
+                    "kind": "air-action-entry",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 9,
+                      "x": -1,
+                      "y": 68
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 9,
+                      "x": -1,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 9,
+                      "x": -2,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 9,
+                      "x": -2,
+                      "y": -2
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 9,
+                      "x": -1,
+                      "y": -2
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 9,
+                      "x": -1,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 9,
+                      "x": 15,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 9,
+                      "x": 15,
+                      "y": 67
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 9,
+                      "x": 15,
+                      "y": 67
+                    },
+                    "base_count": 7,
+                    "kind": "air-action-return",
+                    "result": 0,
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 9,
+                      "x": 15,
+                      "y": 67
+                    },
+                    "base_count": 7,
+                    "kind": "air-action-entry",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 12,
+                      "x": -1,
+                      "y": 67
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 12,
+                      "x": -1,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 12,
+                      "x": -2,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 12,
+                      "x": -2,
+                      "y": -2
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 12,
+                      "x": -1,
+                      "y": -2
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 12,
+                      "x": -1,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 12,
+                      "x": 14,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 12,
+                      "x": 14,
+                      "y": 66
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 12,
+                      "x": 14,
+                      "y": 66
+                    },
+                    "base_count": 7,
+                    "kind": "air-action-return",
+                    "result": 0,
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 12,
+                      "x": 14,
+                      "y": 66
+                    },
+                    "base_count": 7,
+                    "kind": "air-action-entry",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 15,
+                      "x": -1,
+                      "y": 66
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 15,
+                      "x": -1,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 15,
+                      "x": -2,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 15,
+                      "x": -2,
+                      "y": -2
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 15,
+                      "x": -1,
+                      "y": -2
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 15,
+                      "x": -1,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 15,
+                      "x": 13,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 15,
+                      "x": 13,
+                      "y": 65
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 15,
+                      "x": 13,
+                      "y": 65
+                    },
+                    "base_count": 7,
+                    "kind": "air-action-return",
+                    "result": 0,
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 15,
+                      "x": 13,
+                      "y": 65
+                    },
+                    "base_count": 7,
+                    "kind": "air-action-entry",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 18,
+                      "x": -1,
+                      "y": 65
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 18,
+                      "x": -1,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 18,
+                      "x": -2,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 18,
+                      "x": -2,
+                      "y": -2
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 18,
+                      "x": -1,
+                      "y": -2
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 18,
+                      "x": -1,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 18,
+                      "x": 12,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 18,
+                      "x": 12,
+                      "y": 64
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 18,
+                      "x": 12,
+                      "y": 64
+                    },
+                    "base_count": 7,
+                    "kind": "air-action-return",
+                    "result": 0,
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 18,
+                      "x": 12,
+                      "y": 64
+                    },
+                    "base_count": 7,
+                    "kind": "air-action-entry",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 21,
+                      "x": -1,
+                      "y": 64
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 21,
+                      "x": -1,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 21,
+                      "x": -2,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 21,
+                      "x": -2,
+                      "y": -2
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 21,
+                      "x": -1,
+                      "y": -2
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 21,
+                      "x": -1,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 21,
+                      "x": 11,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 21,
+                      "x": 11,
+                      "y": 63
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 21,
+                      "x": 11,
+                      "y": 63
+                    },
+                    "base_count": 7,
+                    "kind": "air-action-return",
+                    "result": 0,
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 21,
+                      "x": 11,
+                      "y": 63
+                    },
+                    "base_count": 7,
+                    "kind": "air-action-entry",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 24,
+                      "x": -1,
+                      "y": 63
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 24,
+                      "x": -1,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 24,
+                      "x": -2,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 24,
+                      "x": -2,
+                      "y": -2
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 24,
+                      "x": -1,
+                      "y": -2
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 24,
+                      "x": -1,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 24,
+                      "x": 10,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 24,
+                      "x": 10,
+                      "y": 62
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 24,
+                      "x": 10,
+                      "y": 62
+                    },
+                    "base_count": 7,
+                    "kind": "air-action-return",
+                    "result": 0,
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 24,
+                      "x": 10,
+                      "y": 62
+                    },
+                    "base_count": 7,
+                    "kind": "air-action-entry",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 27,
+                      "x": -1,
+                      "y": 62
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 27,
+                      "x": -1,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 27,
+                      "x": -2,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 27,
+                      "x": -2,
+                      "y": -2
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 27,
+                      "x": -1,
+                      "y": -2
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 27,
+                      "x": -1,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 27,
+                      "x": 9,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 27,
+                      "x": 9,
+                      "y": 61
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 27,
+                      "x": 9,
+                      "y": 61
+                    },
+                    "base_count": 7,
+                    "kind": "air-action-return",
+                    "result": 0,
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 27,
+                      "x": 9,
+                      "y": 61
+                    },
+                    "base_count": 7,
+                    "kind": "air-action-entry",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 30,
+                      "x": -1,
+                      "y": 61
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 30,
+                      "x": -1,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 30,
+                      "x": -2,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 30,
+                      "x": -2,
+                      "y": -2
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 30,
+                      "x": -1,
+                      "y": -2
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 30,
+                      "x": -1,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 30,
+                      "x": 8,
+                      "y": -1
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 30,
+                      "x": 8,
+                      "y": 60
+                    },
+                    "base_count": 7,
+                    "kind": "air-position-write",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 2,
+                    "actor": {
+                      "damage": 0,
+                      "morale": 1,
+                      "order": 24,
+                      "owner": 2,
+                      "prototype_id": 128,
+                      "slot": 2,
+                      "spent": 30,
+                      "x": 8,
+                      "y": 60
+                    },
+                    "base_count": 7,
+                    "kind": "air-action-return",
+                    "result": 0,
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 3,
+                    "base_count": 7,
+                    "faction": 3,
+                    "kind": "enemy-turn",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 4,
+                    "base_count": 7,
+                    "faction": 4,
+                    "kind": "enemy-turn",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 5,
+                    "base_count": 7,
+                    "faction": 5,
+                    "kind": "enemy-turn",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 6,
+                    "base_count": 7,
+                    "faction": 6,
+                    "kind": "enemy-turn",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 7,
+                    "base_count": 7,
+                    "faction": 7,
+                    "kind": "enemy-turn",
+                    "turn": 1,
+                    "unit_count": 8
+                  },
+                  {
+                    "active": 0,
+                    "base_count": 7,
+                    "faction": 0,
+                    "kind": "enemy-turn",
+                    "turn": 2,
+                    "unit_count": 8
+                  }
+                ],
+                "flight": [
+                  {
+                    "event_index": 15,
+                    "movement_spent_thirds": 3,
+                    "tile": [
+                      17,
+                      69
+                    ]
+                  },
+                  {
+                    "event_index": 25,
+                    "movement_spent_thirds": 6,
+                    "tile": [
+                      16,
+                      68
+                    ]
+                  },
+                  {
+                    "event_index": 35,
+                    "movement_spent_thirds": 9,
+                    "tile": [
+                      15,
+                      67
+                    ]
+                  },
+                  {
+                    "event_index": 45,
+                    "movement_spent_thirds": 12,
+                    "tile": [
+                      14,
+                      66
+                    ]
+                  },
+                  {
+                    "event_index": 55,
+                    "movement_spent_thirds": 15,
+                    "tile": [
+                      13,
+                      65
+                    ]
+                  },
+                  {
+                    "event_index": 65,
+                    "movement_spent_thirds": 18,
+                    "tile": [
+                      12,
+                      64
+                    ]
+                  },
+                  {
+                    "event_index": 75,
+                    "movement_spent_thirds": 21,
+                    "tile": [
+                      11,
+                      63
+                    ]
+                  },
+                  {
+                    "event_index": 85,
+                    "movement_spent_thirds": 24,
+                    "tile": [
+                      10,
+                      62
+                    ]
+                  },
+                  {
+                    "event_index": 95,
+                    "movement_spent_thirds": 27,
+                    "tile": [
+                      9,
+                      61
+                    ]
+                  },
+                  {
+                    "event_index": 105,
+                    "movement_spent_thirds": 30,
+                    "tile": [
+                      8,
+                      60
+                    ]
+                  }
+                ],
+                "vacant_capital_tile": [
+                  19,
+                  67
+                ]
+              },
+              "players": [
+                {
+                  "faction": "GAIANS",
+                  "id": "player:1",
+                  "is_human": true
+                },
+                {
+                  "faction": "HIVE",
+                  "id": "player:2",
+                  "is_human": false
+                },
+                {
+                  "faction": "UNIV",
+                  "id": "player:3",
+                  "is_human": false
+                },
+                {
+                  "faction": "MORGAN",
+                  "id": "player:4",
+                  "is_human": false
+                },
+                {
+                  "faction": "SPARTANS",
+                  "id": "player:5",
+                  "is_human": false
+                },
+                {
+                  "faction": "BELIEVE",
+                  "id": "player:6",
+                  "is_human": false
+                },
+                {
+                  "faction": "PEACE",
+                  "id": "player:7",
+                  "is_human": false
+                }
+              ],
+              "presentation": {
+                "native": {
+                  "battle_rectangles": {},
+                  "camera": [
+                    0,
+                    19,
+                    67,
+                    8,
+                    54,
+                    0,
+                    0,
+                    96,
+                    48,
+                    48,
+                    24
+                  ],
+                  "hud_mode": 0,
+                  "modal_state": 0
+                },
+                "paint": {
+                  "elements": {
+                    "gaia-city": {
+                      "bounds": [
+                        488,
+                        331,
+                        569,
+                        342
+                      ],
+                      "label": "GAIA'S LANDING",
+                      "measurement": "glyph-pixels"
+                    },
+                    "mission-year": {
+                      "bounds": [
+                        789,
+                        729,
+                        889,
+                        738
+                      ],
+                      "label": "MISSION YEAR 2102",
+                      "measurement": "glyph-pixels"
+                    },
+                    "turn-complete": {
+                      "bounds": [
+                        839,
+                        579,
+                        957,
+                        589
+                      ],
+                      "label": "TURN COMPLETE",
+                      "measurement": "glyph-pixels"
+                    }
+                  },
+                  "size": [
+                    1024,
+                    768
+                  ],
+                  "space": "viewport-pixels-top-left"
+                }
+              },
+              "research": {
+                "player:1": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    6
+                  ],
+                  "target_id": -1
+                },
+                "player:2": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    39,
+                    43
+                  ],
+                  "target_id": -1
+                },
+                "player:3": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    0,
+                    2
+                  ],
+                  "target_id": -1
+                },
+                "player:4": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    1
+                  ],
+                  "target_id": -1
+                },
+                "player:5": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    5
+                  ],
+                  "target_id": -1
+                },
+                "player:6": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    4
+                  ],
+                  "target_id": -1
+                },
+                "player:7": {
+                  "accumulated": 0,
+                  "owned_tech_ids": [
+                    0
+                  ],
+                  "target_id": -1
+                }
+              },
+              "terrain": {
+                "base_visibility": [
+                  {
+                    "base": "base:player:1:19:67:0",
+                    "mask": 6,
+                    "owner": "player:1",
+                    "reported_population_bytes": [
+                      0,
+                      1,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "base": "base:player:2:1:3:0",
+                    "mask": 4,
+                    "owner": "player:2",
+                    "reported_population_bytes": [
+                      0,
+                      0,
+                      1,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "base": "base:player:3:12:8:0",
+                    "mask": 8,
+                    "owner": "player:3",
+                    "reported_population_bytes": [
+                      0,
+                      0,
+                      0,
+                      1,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "base": "base:player:4:37:53:0",
+                    "mask": 16,
+                    "owner": "player:4",
+                    "reported_population_bytes": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      1,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "base": "base:player:5:32:20:0",
+                    "mask": 32,
+                    "owner": "player:5",
+                    "reported_population_bytes": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      1,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "base": "base:player:6:9:13:0",
+                    "mask": 64,
+                    "owner": "player:6",
+                    "reported_population_bytes": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      1,
+                      0
+                    ]
+                  },
+                  {
+                    "base": "base:player:7:14:60:0",
+                    "mask": 128,
+                    "owner": "player:7",
+                    "reported_population_bytes": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      1
+                    ]
+                  }
+                ],
+                "outside_sites_sha256": "efbc57a85ab86d90e4c084ddabc5914b505703f96fb95607c6285c0fd992af7f",
+                "sites": {
+                  "air": [
+                    61116,
+                    19,
+                    69,
+                    96,
+                    64,
+                    1,
+                    6,
+                    1,
+                    2,
+                    4096,
+                    4194304
+                  ],
+                  "gaia": [
+                    59356,
+                    19,
+                    67,
+                    96,
+                    64,
+                    1,
+                    6,
+                    1,
+                    1,
+                    1052673,
+                    4194304
+                  ],
+                  "hive": [
+                    2640,
+                    1,
+                    3,
+                    96,
+                    64,
+                    1,
+                    4,
+                    2,
+                    2,
+                    1052675,
+                    4194304
+                  ],
+                  "scout": [
+                    59400,
+                    21,
+                    67,
+                    96,
+                    64,
+                    1,
+                    6,
+                    1,
+                    1,
+                    1052674,
+                    4194304
+                  ]
+                },
+                "tile_count": 1600
+              },
+              "turn": 2,
+              "units": [
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:0",
+                  "movement_spent_thirds": 0,
+                  "native_slot": 0,
+                  "order_code": 0,
+                  "owner": "player:1",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "visibility_mask": 4,
+                  "x": 21,
+                  "y": 67
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:1",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 1,
+                  "order_code": 2,
+                  "owner": "player:2",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "visibility_mask": 0,
+                  "x": 1,
+                  "y": 3
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:2",
+                  "movement_spent_thirds": 30,
+                  "native_slot": 2,
+                  "order_code": 24,
+                  "owner": "player:2",
+                  "prototype": "gun-penetrator",
+                  "prototype_id": 128,
+                  "visibility_mask": 0,
+                  "x": 8,
+                  "y": 60
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:3",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 3,
+                  "order_code": 0,
+                  "owner": "player:3",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "visibility_mask": 0,
+                  "x": 14,
+                  "y": 8
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:4",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 4,
+                  "order_code": 0,
+                  "owner": "player:4",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "visibility_mask": 0,
+                  "x": 39,
+                  "y": 53
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:5",
+                  "movement_spent_thirds": 6,
+                  "native_slot": 5,
+                  "order_code": 0,
+                  "owner": "player:5",
+                  "prototype": "scout-rover",
+                  "prototype_id": 320,
+                  "visibility_mask": 0,
+                  "x": 35,
+                  "y": 19
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:6",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 6,
+                  "order_code": 0,
+                  "owner": "player:6",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "visibility_mask": 0,
+                  "x": 11,
+                  "y": 13
+                },
+                {
+                  "damage": 0,
+                  "home_base": null,
+                  "home_native_slot": -1,
+                  "id": "unit-slot:7",
+                  "movement_spent_thirds": 3,
+                  "native_slot": 7,
+                  "order_code": 0,
+                  "owner": "player:7",
+                  "prototype": "scout-patrol",
+                  "prototype_id": 2,
+                  "visibility_mask": 0,
+                  "x": 16,
+                  "y": 60
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "0a26c862f0a421b5ac04d0a63b8eb92f6532d92017ec81ca586e2e58c16f7aa4",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "game.state_trace.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "hive_source_sha256": "12b70b4af3d02aed573b5d470be1badb18c56d82750b309f82d52813b1e126a0",
+    "kind": "original-executable",
+    "map_sha256": "b561f828c7bb1108cb02732d2e9ffcfcc9e920f93e48356dcca7ec85e37c7628",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2",
+    "profile": "ai-hive-needlejet-vacant-capital-v1"
+  },
+  "repeat": 2,
+  "suite_sha256": "a2df43ce8ed4d98c8d1fcee071e90dc6bed241571ee42d1b2010858c408b352f",
+  "version": 1
+}

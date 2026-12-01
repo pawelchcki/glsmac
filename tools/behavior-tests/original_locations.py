@@ -97,6 +97,24 @@ RECTANGLE_SOURCE_SPACES = {
 }
 
 
+# These original capture adapters use a fixed 1024×768 display.
+FIXED_VIEWPORT_CONTRACTS = {
+    'reference.workshop_deep_radar.v1',
+    'reference.workshop_fungicide_tanks.v1',
+    'reference.workshop_super_former.v1',
+    'ui.classic_dogpile_home_slots.v1',
+    'ui.classic_hq_reports.v1',
+    'ui.classic_workshop_laser_obsolete.v1',
+    'ui.classic_workshop_laser_production.v1',
+}
+
+
+# This adapter checks every captured presentation frame before measuring it.
+RECORDED_PRESENTATION_VIEWPORTS = {
+    ('ai-hive-probe-hunter-seeker-v1', 'original-hunter-seeker-capital-rival-probe-route'): (1024, 768),
+}
+
+
 def is_rectangle(value):
     return (isinstance(value, list) and len(value) == 4 and all(type(n) is int for n in value)
             and value[0] < value[2] and value[1] < value[3])
@@ -312,15 +330,26 @@ def locations(directory, kinds=('rectangle',)):
                     or data.get('version') != 1 or not 2 <= data.get('repeat', 0) <= 10):
                 continue
             source_name = source.relative_to(directory).as_posix()
+            fixed_viewport = reference.get('contract') in FIXED_VIEWPORT_CONTRACTS
             for index, observation in enumerate(data['observations']):
                 output = observation.get('output')
+                presentation_viewport = RECORDED_PRESENTATION_VIEWPORTS.get((reference.get('profile'), observation['id']))
                 for kind, path, label, checkpoint, space, value in walk_geometry(output, kinds):
+                    presentation_frame = (presentation_viewport and len(path) >= 5 and path[0] == 'checkpoints'
+                                          and type(path[1]) is int and path[2:4] == ('state', 'presentation'))
+                    if presentation_frame and kind == 'rectangle' and space == UNSPECIFIED:
+                        space = VIEWPORT_SPACE
                     entry = {'source': source_name, 'pointer': json_pointer(('observations', index, 'output', *path)),
                              'edition': ORIGINALS[executable], 'executable_sha256': executable,
                              'repeat': data['repeat'], 'case': observation['id'], 'checkpoint': checkpoint,
                              'label': label, 'space': space, 'kind': kind,
                              ('bounds' if kind == 'rectangle' else 'point'): value}
                     entry.update(element_metadata(output, path, space))
+                    if space == VIEWPORT_SPACE:
+                        if presentation_frame:
+                            entry.setdefault('viewport_size', list(presentation_viewport))
+                        elif fixed_viewport:
+                            entry.setdefault('viewport_size', [1024, 768])
                     if kind == 'point' and space == MAP_TILE and len(path) >= 2:
                         if actor := actor_details(output, path):
                             entry['actor'] = actor
