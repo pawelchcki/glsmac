@@ -1,5 +1,9 @@
 # Original Classic Dogpile Believer turn with declared RNG inputs
 
+> The historical `home_slot` field records the signed short at byte 12. Use the
+> [verified home-slot correction](classic-dogpile-home-slots.md) for the original
+> unit home at byte 46.
+
 The paired original
 [Dogpile native trace](classic-hotseat-dogpile-world.md) found identical
 positions for all Classic actors while both humans played MY2251.

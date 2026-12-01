@@ -121,6 +121,20 @@ class OriginalLocationsTests(unittest.TestCase):
                 ('point', MAP_TILE, [24, 14]),
             ('smacx-gog-2.0-cargo-post-sea-fall.json', '/checkpoints/0/state/cargo_sea_fall_trace/events/0/tiles/0'):
                 ('point', MAP_TILE, [72, 50]),
+            ('smacx-gog-2.0-first-contact.json', '/checkpoints/5/state/contact_ui/council'):
+                ('rectangle', VIEWPORT_SPACE, [896, 474, 1017, 492]),
+            ('smacx-gog-2.0-planetary-incoming-governor.json', '/trace/3/paint/vote'):
+                ('rectangle', VIEWPORT_SPACE, [269, 656, 756, 676]),
+            ('smacx-gog-2.0-planetary-council-elapsed.json', '/calendar/16/prompts/1/paint/second_row'):
+                ('rectangle', VIEWPORT_SPACE, [182, 362, 839, 382]),
+            ('smacx-gog-2.0-ai-city-growth.json', '/checkpoints/0/state/initial_tile_census/mineral_sites_xy/0'):
+                ('point', MAP_TILE, [1, 3]),
+            ('smacx-gog-2.0-cargo-post-sea-fall.json', '/checkpoints/1/state/cargo_post_sea_fall_trace/scout_start'):
+                ('point', MAP_TILE, [21, 67]),
+            ('smac-gog-classic-dogpile-home-slots.json', '/painted_home_match/painted_home/bounds'):
+                ('rectangle', VIEWPORT_SPACE, [14, 698, 125, 707]),
+            ('smac-gog-classic-dogpile-home-slots.json', '/painted_home_match/world_tile'):
+                ('point', MAP_TILE, [8, 48]),
         }
         for entry in locations(ROOT, ('rectangle', 'point')):
             _, _, suffix = entry['pointer'].partition('/output')
