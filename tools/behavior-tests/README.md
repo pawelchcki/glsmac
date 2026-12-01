@@ -14,11 +14,13 @@ ID or native slot. A native slot can be reused after an actor disappears.
 Tile points identify the coordinate columns in the corresponding map row.
 When the source element records visibility, selection, highlight, check state
 or focus, the JSONL line includes those boolean fields in `element_state`.
+Viewport entries include `viewport_size` when the source declares the dimensions.
 
 ```sh
 python3 tools/behavior-tests/original_locations.py --edition classic --match 'Zoom to Base'
 python3 tools/behavior-tests/original_locations.py --checkpoint custom-name-draft --match caret
 python3 tools/behavior-tests/original_locations.py --space viewport-pixels-top-left --summary
+python3 tools/behavior-tests/original_locations.py --edition classic --viewport 800x600 --summary
 python3 tools/behavior-tests/original_locations.py --kind point --space original-map-tile --match bloom_tile
 python3 tools/behavior-tests/original_locations.py --kind point --actor-kind unit --owner-slot 2 --checkpoint first-city
 ```

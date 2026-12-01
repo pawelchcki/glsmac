@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire Save refused by the original Classic title Load",
+  "cases": [
+    {
+      "id": "alien-crossfire-first-city-save-to-classic",
+      "algorithm": "ui.crossfire_to_classic_load.v1",
+      "input": {
+        "source_case": "first-city-save-cancel-hold-and-restore",
+        "source_checkpoints": 6,
+        "viewport": [1024, 768],
+        "target_steps": [
+          {"id":"classic-title","view":"title","actions":[],"focus":0},
+          {"id":"classic-load-selected","view":"load","actions":[[826,513]]},
+          {"id":"classic-load-error","view":"error","actions":[[446,522]]},
+          {"id":"classic-error-dismissed","view":"title","actions":[[512,449]],"focus":3},
+          {"id":"classic-load-reopened","view":"load","actions":[[826,513]]}
+        ]
+      }
+    }
+  ]
+}

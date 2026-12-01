@@ -5,6 +5,7 @@ import argparse
 from collections import Counter
 import json
 from pathlib import Path
+import re
 import sys
 
 from compare import read_json
@@ -231,16 +232,37 @@ def walk_rectangles(node):
         yield tuple(rectangle)
 
 
-def element_flags(output, path):
+def recorded_viewport_size(node):
+    keys = ('viewport_size', 'viewport')
+    if 'size' in node and any(node.get(field) == VIEWPORT_SPACE for field in SPACE_FIELDS):
+        keys = (*keys, 'size')
+    for key in keys:
+        size = node.get(key)
+        if isinstance(size, list) and len(size) == 2 and all(type(value) is int and value > 0 for value in size):
+            return size
+    return None
+
+
+def element_metadata(output, path, space):
     owner = output
     node = output
+    viewport_size = None
     for part in path:
         if isinstance(node, dict):
             owner = node
+            if space == VIEWPORT_SPACE:
+                viewport_size = recorded_viewport_size(node) or viewport_size
         node = node[part]
     if isinstance(node, dict):
         owner = node
-    return {key: owner[key] for key in ELEMENT_FLAGS if type(owner.get(key)) is bool}
+        if space == VIEWPORT_SPACE:
+            viewport_size = recorded_viewport_size(node) or viewport_size
+    metadata = {}
+    if flags := {key: owner[key] for key in ELEMENT_FLAGS if type(owner.get(key)) is bool}:
+        metadata['element_state'] = flags
+    if viewport_size:
+        metadata['viewport_size'] = viewport_size
+    return metadata
 
 
 def at_path(output, path):
@@ -290,8 +312,7 @@ def locations(directory, kinds=('rectangle',)):
                              'repeat': data['repeat'], 'case': observation['id'], 'checkpoint': checkpoint,
                              'label': label, 'space': space, 'kind': kind,
                              ('bounds' if kind == 'rectangle' else 'point'): value}
-                    if flags := element_flags(output, path):
-                        entry['element_state'] = flags
+                    entry.update(element_metadata(output, path, space))
                     if kind == 'point' and space == MAP_TILE and len(path) >= 2:
                         if actor := actor_details(output, path):
                             entry['actor'] = actor
@@ -304,12 +325,21 @@ def locations(directory, kinds=('rectangle',)):
                     yield entry
 
 
+def parse_viewport_size(value):
+    match = re.fullmatch(r'([1-9][0-9]*)[x×]([1-9][0-9]*)', value)
+    if not match:
+        raise argparse.ArgumentTypeError('expected WIDTHxHEIGHT in pixels')
+    return [int(dimension) for dimension in match.groups()]
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--edition', choices=tuple(ORIGINALS.values()))
     parser.add_argument('--case', help='exact recorded case ID')
     parser.add_argument('--checkpoint', help='exact checkpoint ID or calendar year such as MY2120')
     parser.add_argument('--space', help='exact recorded coordinate-space name')
+    parser.add_argument('--viewport', type=parse_viewport_size, metavar='WIDTHxHEIGHT',
+                        help='filter viewport pixels by recorded frame dimensions')
     parser.add_argument('--match', help='case-insensitive search across labels and source paths')
     parser.add_argument('--actor-kind', choices=tuple(ACTOR_GROUPS.values()), help='filter recorded base or unit points')
     parser.add_argument('--owner-slot', type=int, choices=range(8), help='filter original actor points by owner')
@@ -328,7 +358,8 @@ def main(argv=None):
             continue
         if ((args.edition and entry['edition'] != args.edition) or (args.case and entry['case'] != args.case)
                 or (args.checkpoint and entry['checkpoint'] != args.checkpoint)
-                or (args.space and entry['space'] != args.space)):
+                or (args.space and entry['space'] != args.space)
+                or (args.viewport and entry.get('viewport_size') != args.viewport)):
             continue
         if search and search not in ' '.join(entry[key] or '' for key in ('label', 'case', 'checkpoint', 'pointer', 'source')).casefold():
             continue
