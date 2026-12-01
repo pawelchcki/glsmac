@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "name": "Original Classic Play-by-Email local turn-file transfer",
+  "cases": [
+    {
+      "id": "classic-dogpile-pbem-hive-to-spartan",
+      "algorithm": "ui.classic_pbem_transfer.v1",
+      "input": {
+        "setup_case": "classic-hotseat-dogpile-scenario-hive-start",
+        "round_case": "classic-hotseat-dogpile-first-local-round",
+        "filename": "PBEM.SAV",
+        "viewport": [1024, 768],
+        "sender_steps": [
+          {"id":"sender-hive-map","view":"hive-map","actions":[],"world":true},
+          {"id":"sender-turn-warning","view":"turn-warning","actions":[[899,582]],"yes":false,"matches_round":"hive-warning-default"},
+          {"id":"sender-turn-warning-yes","view":"turn-warning","actions":[[470,372]],"yes":true,"matches_round":"hive-warning-yes"},
+          {"id":"sender-spartan-covered","view":"covered","actions":[[510,402]],"world":true,"matches_round":"spartan-covered"},
+          {"id":"sender-save-root","view":"save","actions":[[345,484]],"folder":"root"},
+          {"id":"sender-save-cancelled","view":"covered","actions":[[583,513]],"world":true},
+          {"id":"sender-save-root-reopened","view":"save","actions":[[345,484]],"folder":"root"},
+          {"id":"sender-save-folder","view":"save","actions":[{"double":[409,458]}],"folder":"saves"},
+          {"id":"sender-save-named","view":"save","actions":[],"folder":"saves","named":true,"type_filename":true},
+          {"id":"sender-save-and-exit","view":"exit","actions":[[438,513]],"writes":true}
+        ],
+        "recipient_steps": [
+          {"id":"recipient-title","view":"main","actions":[]},
+          {"id":"recipient-multiplayer","view":"transport","actions":[[835,588]],"selected":"INTERNET TCP/IP CONNECTION FOR DIRECTPLAY"},
+          {"id":"recipient-pbem-selected","view":"transport","actions":[[480,431]],"selected":"HOTSEAT/PLAY-BY-EMAIL"},
+          {"id":"recipient-hotseat-menu","view":"hotseat-menu","actions":[[389,459]]},
+          {"id":"recipient-load-selected","view":"load","actions":[[830,738]]},
+          {"id":"recipient-spartan-covered","view":"covered","actions":[[445,521]],"world":true},
+          {"id":"recipient-spartan-guide","view":"spartan-guide","actions":[[680,484]]},
+          {"id":"recipient-spartan-map","view":"spartan-map","actions":[[325,735]],"world":true}
+        ]
+      }
+    }
+  ]
+}

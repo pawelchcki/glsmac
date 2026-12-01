@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "name": "Original Classic Save loaded by the original Alien Crossfire",
+  "cases": [
+    {
+      "id": "classic-conquer-save-to-alien-crossfire",
+      "algorithm": "ui.classic_to_crossfire_load.v1",
+      "input": {
+        "source_case": "classic-conquer-rover-fresh-save-resume",
+        "source_checkpoints": 5,
+        "viewport": [1024, 768],
+        "target_steps": [
+          {"id":"crossfire-title","view":"title","actions":[],"focus":"START GAME"},
+          {"id":"crossfire-load-selected","view":"load","actions":[[826,513]]},
+          {"id":"crossfire-load-cancelled","view":"title","actions":[[593,522]],"focus":"LOAD GAME"},
+          {"id":"crossfire-load-reopened","view":"load","actions":[[826,513]]},
+          {"id":"crossfire-loaded","view":"map","actions":[[446,522]]},
+          {"id":"rover-moved-after-crossfire-load","view":"map","actions":["KP_Left"],"spent":true}
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,414 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "gaian-incoming-hive-frequency-accept",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "natural-startup-with-hidden-rival-placement",
+          "profile": "first-contact-hive-frequency-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "human_origin": [
+            19,
+            67
+          ],
+          "human_step": [
+            19,
+            69
+          ],
+          "rival_origin": [
+            1,
+            3
+          ],
+          "hidden_rival_tile": [
+            19,
+            71
+          ],
+          "hive_university_contact": [
+            {
+              "from": 2,
+              "to": 3,
+              "prior_status": 0,
+              "initial_status": 8
+            },
+            {
+              "from": 3,
+              "to": 2,
+              "prior_status": 0,
+              "initial_status": 8
+            }
+          ],
+          "reply": "accept"
+        },
+        "actions": [
+          {
+            "id": "natural-start",
+            "kind": "snapshot",
+            "args": {
+              "view": "map"
+            }
+          },
+          {
+            "id": "hidden-hive-scout",
+            "kind": "stage-foreign-placement",
+            "args": {
+              "view": "map"
+            }
+          },
+          {
+            "id": "introducer-contacts",
+            "kind": "declare-verified-third-faction-contacts",
+            "args": {
+              "view": "map"
+            }
+          },
+          {
+            "id": "incoming-contact",
+            "kind": "move-human-scout",
+            "args": {
+              "view": "incoming",
+              "key": "KP_Down",
+              "selection": 0
+            }
+          },
+          {
+            "id": "hive-greeting",
+            "kind": "switch-to-original-main-viewscreen",
+            "args": {
+              "key": "Return"
+            }
+          },
+          {
+            "id": "ai-frequency-offer",
+            "kind": "acknowledge-hive-greeting",
+            "args": {
+              "key": "Return"
+            }
+          },
+          {
+            "id": "acceptance-highlighted",
+            "kind": "focus-buy-university-frequency",
+            "args": {
+              "key": "Down"
+            }
+          },
+          {
+            "id": "accepted-frequency",
+            "kind": "confirm-accept-frequency-offer",
+            "args": {
+              "key": "Return"
+            }
+          },
+          {
+            "id": "tech-appeal",
+            "kind": "decline-separate-technology-exchange",
+            "args": {
+              "key": "Return"
+            }
+          },
+          {
+            "id": "treaty-offer",
+            "kind": "decline-technology-appeal",
+            "args": {
+              "key": "Return"
+            }
+          },
+          {
+            "id": "treaty-refusal-highlighted",
+            "kind": "focus-treaty-refusal",
+            "args": {
+              "key": "Down"
+            }
+          },
+          {
+            "id": "further-business",
+            "kind": "decline-separate-treaty-offer",
+            "args": {
+              "key": "Return"
+            }
+          },
+          {
+            "id": "returned-to-map",
+            "kind": "close-hive-channel",
+            "args": {
+              "key": "Return"
+            }
+          },
+          {
+            "id": "commlink-open",
+            "kind": "reopen-original-commlink",
+            "args": {
+              "click": [
+                957,
+                540
+              ]
+            }
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "natural-start",
+            "after_action": "natural-start"
+          },
+          {
+            "id": "hidden-hive-scout",
+            "after_action": "hidden-hive-scout"
+          },
+          {
+            "id": "introducer-contacts",
+            "after_action": "introducer-contacts"
+          },
+          {
+            "id": "incoming-contact",
+            "after_action": "incoming-contact"
+          },
+          {
+            "id": "hive-greeting",
+            "after_action": "hive-greeting"
+          },
+          {
+            "id": "ai-frequency-offer",
+            "after_action": "ai-frequency-offer"
+          },
+          {
+            "id": "acceptance-highlighted",
+            "after_action": "acceptance-highlighted"
+          },
+          {
+            "id": "accepted-frequency",
+            "after_action": "accepted-frequency"
+          },
+          {
+            "id": "tech-appeal",
+            "after_action": "tech-appeal"
+          },
+          {
+            "id": "treaty-offer",
+            "after_action": "treaty-offer"
+          },
+          {
+            "id": "treaty-refusal-highlighted",
+            "after_action": "treaty-refusal-highlighted"
+          },
+          {
+            "id": "further-business",
+            "after_action": "further-business"
+          },
+          {
+            "id": "returned-to-map",
+            "after_action": "returned-to-map"
+          },
+          {
+            "id": "commlink-open",
+            "after_action": "commlink-open"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gaian-incoming-hive-frequency-decline",
+      "algorithm": "game.state_trace.v1",
+      "input": {
+        "fixture": {
+          "kind": "natural-startup-with-hidden-rival-placement",
+          "profile": "first-contact-hive-frequency-v1",
+          "width": 40,
+          "height": 80,
+          "terrain": "flat-arid",
+          "faction": "GAIANS",
+          "difficulty": "Citizen",
+          "reference_rng_seed": 1,
+          "human_origin": [
+            19,
+            67
+          ],
+          "human_step": [
+            19,
+            69
+          ],
+          "rival_origin": [
+            1,
+            3
+          ],
+          "hidden_rival_tile": [
+            19,
+            71
+          ],
+          "hive_university_contact": [
+            {
+              "from": 2,
+              "to": 3,
+              "prior_status": 0,
+              "initial_status": 8
+            },
+            {
+              "from": 3,
+              "to": 2,
+              "prior_status": 0,
+              "initial_status": 8
+            }
+          ],
+          "reply": "decline"
+        },
+        "actions": [
+          {
+            "id": "natural-start",
+            "kind": "snapshot",
+            "args": {
+              "view": "map"
+            }
+          },
+          {
+            "id": "hidden-hive-scout",
+            "kind": "stage-foreign-placement",
+            "args": {
+              "view": "map"
+            }
+          },
+          {
+            "id": "introducer-contacts",
+            "kind": "declare-verified-third-faction-contacts",
+            "args": {
+              "view": "map"
+            }
+          },
+          {
+            "id": "incoming-contact",
+            "kind": "move-human-scout",
+            "args": {
+              "view": "incoming",
+              "key": "KP_Down",
+              "selection": 0
+            }
+          },
+          {
+            "id": "hive-greeting",
+            "kind": "switch-to-original-main-viewscreen",
+            "args": {
+              "key": "Return"
+            }
+          },
+          {
+            "id": "ai-frequency-offer",
+            "kind": "acknowledge-hive-greeting",
+            "args": {
+              "key": "Return"
+            }
+          },
+          {
+            "id": "declined-frequency",
+            "kind": "confirm-decline-frequency-offer",
+            "args": {
+              "key": "Return"
+            }
+          },
+          {
+            "id": "tech-appeal",
+            "kind": "decline-separate-technology-exchange",
+            "args": {
+              "key": "Return"
+            }
+          },
+          {
+            "id": "treaty-offer",
+            "kind": "decline-technology-appeal",
+            "args": {
+              "key": "Return"
+            }
+          },
+          {
+            "id": "treaty-refusal-highlighted",
+            "kind": "focus-treaty-refusal",
+            "args": {
+              "key": "Down"
+            }
+          },
+          {
+            "id": "further-business",
+            "kind": "decline-separate-treaty-offer",
+            "args": {
+              "key": "Return"
+            }
+          },
+          {
+            "id": "returned-to-map",
+            "kind": "close-hive-channel",
+            "args": {
+              "key": "Return"
+            }
+          },
+          {
+            "id": "commlink-open",
+            "kind": "reopen-original-commlink",
+            "args": {
+              "click": [
+                957,
+                540
+              ]
+            }
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "natural-start",
+            "after_action": "natural-start"
+          },
+          {
+            "id": "hidden-hive-scout",
+            "after_action": "hidden-hive-scout"
+          },
+          {
+            "id": "introducer-contacts",
+            "after_action": "introducer-contacts"
+          },
+          {
+            "id": "incoming-contact",
+            "after_action": "incoming-contact"
+          },
+          {
+            "id": "hive-greeting",
+            "after_action": "hive-greeting"
+          },
+          {
+            "id": "ai-frequency-offer",
+            "after_action": "ai-frequency-offer"
+          },
+          {
+            "id": "declined-frequency",
+            "after_action": "declined-frequency"
+          },
+          {
+            "id": "tech-appeal",
+            "after_action": "tech-appeal"
+          },
+          {
+            "id": "treaty-offer",
+            "after_action": "treaty-offer"
+          },
+          {
+            "id": "treaty-refusal-highlighted",
+            "after_action": "treaty-refusal-highlighted"
+          },
+          {
+            "id": "further-business",
+            "after_action": "further-business"
+          },
+          {
+            "id": "returned-to-map",
+            "after_action": "returned-to-map"
+          },
+          {
+            "id": "commlink-open",
+            "after_action": "commlink-open"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -5,7 +5,7 @@ from pathlib import Path
 import unittest
 
 from original_locations import CAMERA_PIXEL, HUD_LOCAL, LOCAL, MAP_TILE, NATIVE, ROOT, UNSPECIFIED, VIEWPORT_SPACE
-from original_locations import actor_details, json_pointer, locations, main, walk_geometry, walk_rectangles
+from original_locations import actor_details, element_metadata, json_pointer, locations, main, walk_geometry, walk_rectangles
 
 
 class OriginalLocationsTests(unittest.TestCase):
@@ -55,6 +55,23 @@ class OriginalLocationsTests(unittest.TestCase):
         result = json.loads(output.getvalue())
         self.assertGreater(result['rectangles'], 0)
         self.assertEqual(result['spaces'], {'context-menu-origin-top-left': result['rectangles']})
+
+    def test_viewport_size_uses_explicit_ancestor_frame_dimensions(self):
+        output = {
+            'space': VIEWPORT_SPACE, 'size': [1024, 768],
+            'trace': [{'locations': {
+                'viewport_size': [800, 600],
+                'controls': [{'size': [20, 15], 'selected': True,
+                              'bounds': [1, 2, 21, 17], 'local_bounds': [0, 0, 20, 15]}],
+            }}],
+        }
+        path = ('trace', 0, 'locations', 'controls', 0)
+        state = {'element_state': {'selected': True}}
+        self.assertEqual(element_metadata(output, (*path, 'bounds'), VIEWPORT_SPACE),
+                         dict(state, viewport_size=[800, 600]))
+        self.assertEqual(element_metadata(output, (*path, 'local_bounds'), LOCAL), state)
+        self.assertEqual(element_metadata({'size': [20, 15], 'bounds': [1, 2, 21, 17]},
+                                          ('bounds',), VIEWPORT_SPACE), {})
 
     def test_paint_and_state_checkpoints_keep_their_own_coordinate_spaces(self):
         data = {'trace': [{'id': 'original-frame', 'paint': {

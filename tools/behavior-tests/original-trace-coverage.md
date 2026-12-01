@@ -2885,6 +2885,72 @@ and report text bands, city stock cells, map thumbnails, Datalinks content,
 covered Hotseat regions, and native terrain edits and tile readbacks. Each
 entry points to its original observed field and retains its coordinate space.
 
+The original Classic 800×600 viewport adds five title and map-menu
+checkpoints. Fresh original processes capture all 33 labels and button
+plates, including the Down, Up, Enter and Escape focus changes. Each
+measured glyph and plate matches the 1024×768 dimensions and shifts 224
+pixels left and 168 pixels up. The index contains the 66 measured
+rectangles in their original viewport coordinates.
+[Classic 800×600 menu contract](ui/classic-menu-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-menu-viewport.json)
+
+The original cross-edition Save and Load pair covers two different genuine
+files. Alien Crossfire opens the Classic Conquer MY2169 save and restores
+the measured seven player slots, six bases and nine units. The original
+Unity Rover spends its remaining move to reach (26,22). Classic shows its
+original Load Error for the seeded first-city Alien Crossfire save. Error
+OK returns to Load Game and the same file still appears selected when the
+selector reopens. Both routes cover the measured selectors, controls and
+transferred actor positions. Each transfer preserves its source bytes.
+[Classic to Alien Crossfire contract](ui/classic-to-crossfire-load.md) ·
+[Alien Crossfire to Classic contract](ui/crossfire-to-classic-load.md) ·
+[Original Alien Crossfire observations](ui/observations/smacx-gog-2.0-classic-to-crossfire-load.json) ·
+[Original Classic observations](ui/observations/smac-gog-classic-crossfire-to-classic-load.json)
+
+The original Antigrav Struts comparison adds 22 measured Workshop and map
+layouts. Both branches remove and reselect the ability and apply the
+8-mineral slot 65 design. The first eastward move costs three native movement
+units in both cases. Stock leaves selection at (21,67), while the Struts
+Scout stays selected with one move remaining. The next input moves the Struts
+Scout to (23,67), spending six in total. A third input places the tile inspector
+at (23,67) in both branches. Native unit position and occupancy identify
+which tile contains each Scout independently of the inspector. The trace
+tracks actor-marker locations, map labels and all seven player slots.
+[Original Antigrav Struts contract](state_trace/design-workshop-antigrav-struts.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-design-workshop-antigrav-struts.json)
+
+The original Hive Commlink frequency offer adds 27 checkpoints across
+purchase and refusal. In this declared first-contact fixture Yang offers
+Zakharov's frequency for 10 credits. Buying moves the Gaian and Hive
+treasuries from 11/10 to 1/20, sets reciprocal Gaian–University contact
+and adds the measured Zakharov row to the map Commlink. Refusal keeps the
+earlier treasuries and contact list. Both branches close the encounter
+and retain the measured seven-player world and 1,600 tiles.
+[Original Commlink frequency contract](state_trace/first-contact-frequency-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-first-contact-frequency.json)
+
+The original Classic Workshop at 800×600 adds 21 checkpoints and 988
+measured rectangles. It follows the first-base confirmation and tour,
+then records the Workshop draft, Weapon picker, hover, Colony Module
+selection, Cancel, reopen and Done. The center anchors shift 112 pixels
+left and 168 pixels up from the 1024×768 recording. The roster pitch
+changes from 72 to 49 pixels, and the original painted action and picker
+edges keep their measured one- and five-pixel differences.
+[Classic 800×600 Workshop contract](ui/classic-workshop-viewport.md) ·
+[Original observations](ui/observations/smac-gog-classic-workshop-viewport.json)
+
+The original Classic Play-by-Email handoff adds 18 checkpoints across
+two separate private Classic installations. The Hive sends a protected
+Spartan turn through the Save and Exit selector. The recipient uses the
+original Hotseat/Play-by-Email Load Multiplayer Game route and restores
+all 21 cities and 64 units before opening the turn. Opening shows MY2251
+and 486 credits. Three Spartan unit counters and one unit order change
+during activation, and all actor tiles stay fixed. The original home
+readback matches the painted Assassin's Redoubt label for the selected
+Speeder. The file transfer is local and its source bytes stay unchanged.
+[Classic Play-by-Email contract](ui/classic-pbem-transfer.md) ·
+[Original observations](ui/observations/smac-gog-classic-pbem-transfer.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
