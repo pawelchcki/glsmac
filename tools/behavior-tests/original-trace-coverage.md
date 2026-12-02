@@ -3380,6 +3380,53 @@ Workshop usage display, and city project are measured independently.
 [Alien Crossfire compact Workshop Upgrade](ui/crossfire-workshop-upgrade.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-workshop-upgrade.json)
 
+The original compact Alien Crossfire Social Engineering route adds
+thirteen checkpoints, 1,097 painted viewport rectangles, 504 registered
+client and local rectangles and fourteen native actor points. The tour,
+four policy rows, ten painted society ratings, effects, three allocation
+controls and footer are measured. Cancel restores the original 50/0/50
+rates and retains the Labs lock. Reset also shows 50/0/50. The next Psych
+increase displays 30/20/50. OK keeps those rates through reopening.
+Native allocations, lock bits, draft ratings and original paint are sampled
+independently, with all seven players' allocation values and actor state.
+[Alien Crossfire compact Social Engineering](ui/crossfire-social-viewport.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-social-viewport.json)
+
+The original compact Workshop Upgrade shortfall adds eleven checkpoints,
+377 viewport rectangles, 84 native and local rectangles and 164 actor
+points. In the matched setup without the declared 100-credit bonus, the
+original quotes forty credits while the treasury holds twelve. The notice
+has one OK response. Down leaves it in place, and Return and a later OK
+click each dismiss it. The existing unit, designs, active project and
+queues stay in their observed state. The city still offers both tested
+designs.
+[Alien Crossfire compact Workshop shortfall](ui/crossfire-workshop-upgrade-insufficient.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-workshop-upgrade-insufficient.json)
+
+The original Hive Crawler mineral convoy adds seven checkpoints. A
+declared tile change on arrival at (5,3) preserves the Farm and adds a
+Mine and mineral bonus in place of the nutrient bonus. The original AI
+writes order 3. The action's return also reads native resource selector
+1, independently corroborated through the original human Convoy
+dialog. The next upkeep records adjusted mineral intake and surplus of
+six and stock of twenty. The prior matched nutrient route has three
+and seventeen. The capture samples all seven factions and the Gaian
+HUD while the Crawler remains offscreen.
+[Original Hive Crawler mineral convoy](state_trace/ai-crawler-minerals-contract.md) ·
+[Original observations](state_trace/observations/smacx-gog-2.0-ai-crawler-minerals.json)
+
+The original compact Map zoom and viewport pick adds twelve
+checkpoints and 325 painted rectangles. The Map submenu records all
+six zoom rows and their shortcut glyphs. The relative Zoom In and
+Out clicks close the submenu and keep its parent open. Clicks and
+shortcuts sample native zoom 2, 0 and -2, with corresponding tile
+pitches and the moving Scout highlight and city caption. Clicking the
+empty east tile centers (21,67) while the world stays fixed.
+Backspace changes to View mode and C restores (19,67), with lit
+view-cursor bounds at both positions.
+[Alien Crossfire compact Map zoom and pick](ui/crossfire-map-zoom.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-map-zoom.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |

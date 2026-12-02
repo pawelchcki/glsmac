@@ -206,7 +206,9 @@ jobs:
           test_ai_pirate_boarded_reference test_crossfire_report_navigation
           test_crossfire_compact_save_restart test_ai_supply_crawler_reference
           test_crossfire_minimap_viewport test_crossfire_city_rename
-          test_crossfire_workshop_upgrade -v
+          test_crossfire_workshop_upgrade test_crossfire_social_viewport
+          test_crossfire_workshop_upgrade_insufficient test_ai_crawler_minerals_reference
+          test_crossfire_map_zoom -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v
