@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire compact Workshop Upgrade with insufficient treasury",
+  "cases": [
+    {
+      "id": "crossfire-workshop-upgrade-insufficient-800",
+      "algorithm": "ui.crossfire_workshop_upgrade_insufficient.v1",
+      "input": {
+        "matched_fixture": {
+          "viewport": [800, 600],
+          "video_mode": 800,
+          "seed": 1,
+          "pointer_park": [20, 20],
+          "starting_stock": {"base": 0, "project": 66, "before": 13, "after": 15}
+        },
+        "opening_energy_bonus": 0,
+        "prefix_through": "built-design",
+        "steps": [
+          {"id": "shortfall", "view": "notice", "turn": 2, "action": [509, 357]},
+          {"id": "down", "view": "notice", "turn": 2, "action": "Down"},
+          {"id": "dismiss", "view": "workshop", "turn": 2, "action": "Return", "draft": [66, 1, 0], "name": "LASER INFANTRY"},
+          {"id": "reopen-shortfall", "view": "notice", "turn": 2, "action": [509, 357]},
+          {"id": "dismiss-again", "view": "workshop", "turn": 2, "action": "notice-ok", "draft": [66, 1, 0], "name": "LASER INFANTRY"},
+          {"id": "return-map", "view": "map", "turn": 2, "action": [177, 356]},
+          {"id": "city-after-failure", "view": "city", "turn": 2, "action": "Return", "name": "LASER INFANTRY"},
+          {"id": "offers-after-failure", "view": "production", "turn": 2, "action": [189, 555], "selected": 0}
+        ]
+      }
+    }
+  ]
+}
