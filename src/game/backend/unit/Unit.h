@@ -65,6 +65,9 @@ public:
 	const bool NeedsOrders() const;
 	order_t GetOrder() const;
 	void SetOrder( order_t order );
+	bool CanTransfer() const;
+	int64_t GetTerraformHome() const { return m_terraform_home; }
+	void Transfer( GSE_CALLABLE, slot::Slot* recipient );
 	void SetTerraformHomeFromProduction( const base::Base* base );
 	struct height_payment_t {
 		std::string policy, fee_policy, terrain_identity;

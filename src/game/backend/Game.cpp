@@ -522,6 +522,8 @@ WRAPIMPL_BEGIN( Game )
 			RollbackJoinBase( GSE_CALL, token, id );
 			return VALUE( gse::value::Undefined );
 		} ) },
+		{ "diplomacy", m_diplomacy.Wrap( GSE_CALL, *this ) },
+		{ "council", council::Wrap( GSE_CALL, m_council, *this ) },
 		{ "technologies", technology::WrapTable( GSE_CALL, m_technologies, this ) },
 		{ "get_research_state", NATIVE_CALL( this ) { N_EXPECT_ARGS( 1 ); N_GETVALUE( player, 0, Int ); return GetResearchState( GSE_CALL, player ); } ) },
 		{ "get_research_science", NATIVE_CALL( this ) { N_EXPECT_ARGS( 1 ); N_GETVALUE( player, 0, Int ); return GetResearchScience( GSE_CALL, player ); } ) },
@@ -609,7 +611,11 @@ WRAPIMPL_BEGIN( Game )
 		{ "get_contacts", NATIVE_CALL( this ) {
 			N_EXPECT_ARGS( 0 );
 			gse::value::array_elements_t contacts;
-			for ( const auto id : m_contacts.at( m_slot_num ) ) { contacts.push_back( VALUE( gse::value::Int,, id ) ); }
+			for ( int id = 0; m_slot_num < 7 && id < 7; ++id ) {
+				if ( m_diplomacy.state.Query( m_slot_num, id, diplomacy::State::COMMLINK ) && id != int(m_slot_num) ) {
+					contacts.push_back( VALUE( gse::value::Int,, id ) );
+				}
+			}
 			return VALUE( gse::value::Array,, contacts );
 		} ) },
 		{ "get_opening_state", NATIVE_CALL( this ) { N_EXPECT_ARGS( 0 ); return GetOpeningState( GSE_CALL ); } ) },
@@ -1268,6 +1274,9 @@ const bool Game::IsTurnChecksumValid( const util::crc32::crc_t checksum ) const 
 }
 
 bool Game::HasPendingActions( const size_t owner_id ) {
+	const auto& channel = m_diplomacy.state.Current();
+	if ( channel.actor == int64_t(owner_id) && channel.stage != "closed" ) { return true; }
+	if ( m_council.state.winner >= 0 || m_council.state.phase != "idle" ) { return true; }
 	if ( !m_um ) { return false; }
 	if ( m_um->HasPendingMovement( owner_id ) ) { return true; }
 	if ( !m_um->HasNamedHandlers( "automation_step_pending" ) ) { return false; }
@@ -1334,6 +1343,12 @@ void Game::AdvanceTurn( const size_t turn_id ) {
 	for ( size_t owner = 0; owner < m_state->m_slots->GetSlots().size(); ++owner ) {
 		if ( HasPendingActions( owner ) ) { THROW( "Wait for pending unit actions before advancing the turn" ); }
 	}
+	if ( m_current_turn.GetId() > 0 && turn_id > m_current_turn.GetId() ) { m_diplomacy.Advance(); }
+	if ( turn_id == 1 && !m_has_started_turn && !m_state->m_connection ) {
+		for ( auto& slot : m_state->m_slots->GetSlots() ) {
+			if ( slot.GetState() == slot::Slot::SS_PLAYER && slot.GetIndex() < 7 && slot.GetPlayer()->GetFaction() && slot.GetPlayer()->GetFaction()->m_id == "HIVE" ) { m_diplomacy.state.SetPersonality( slot.GetIndex(), 28 ); }
+		}
+	}
 	m_has_started_turn = true;
 	m_current_turn.AdvanceTurn( turn_id );
 	m_is_turn_complete = false;
@@ -1362,6 +1377,7 @@ void Game::AdvanceTurn( const size_t turn_id ) {
 			m_state->TriggerObject( m_um, "unit_turn_ready", ARGS_F( &unit ) {
 				{ "unit", unit->Wrap( GSE_CALL ) },
 			}; } );
+			if ( GetTurnId() > 1 ) { m_diplomacy.ActAtCapital( GSE_CALL, *this, *unit ); }
 			m_um->RefreshUnit( GSE_CALL, unit );
 		}
 
@@ -1619,6 +1635,9 @@ gse::Value* Game::ApplyEventWithContext( const event::Event* event, const std::f
 
 void Game::FinalizeAcceptedEvent( const event::Event* event, gse::Value* applied ) {
 	FinalizeUnitDisbandEvent( event, applied );
+	m_diplomacy.Accept( event->GetId() );
+	if ( ( event->GetEventName() == "council_action" || event->GetEventName() == "complete_turn" ) && applied && applied->type == gse::VT_INT &&
+		m_council.receipt.token == static_cast<gse::value::Int*>(applied)->value ) { m_council.receipt = {}; }
 	// The whole parent Apply has succeeded, including inline turn-ready work.
 	// Pending optimistic events do not reach this boundary before acceptance.
 	if ( m_tm ) { m_tm->FinalizeAcceptedTerrain( event->GetId() ); }
@@ -1957,6 +1976,8 @@ void Game::InitGame( MT_Response& response, const bool interactive_opening, MT_C
 					MTModule::Log( "Sending turn ID: " + std::to_string( m_current_turn.GetId() ) );
 					buf.WriteInt( m_current_turn.GetId() );
 					buf.WriteString( m_research.Serialize().ToString() );
+					buf.WriteString( m_diplomacy.Serialize().ToString() );
+					buf.WriteString( m_council.Serialize().ToString() );
 
 					return buf.ToString();
 				};
@@ -2198,7 +2219,11 @@ void Game::InitGame( MT_Response& response, const bool interactive_opening, MT_C
 								const auto turn_id = buf.ReadInt();
 								technology::Research research;
 								if ( buf.lenr != buf.lenw ) { research.Deserialize( types::Buffer( buf.ReadString() ) ); }
-								if ( buf.lenr != buf.lenw ) { THROW( "Trailing world research snapshot data" ); }
+								diplomacy::World diplomacy;
+								council::Council council;
+								if ( buf.lenr != buf.lenw ) { diplomacy.Deserialize( buf.ReadString(), m_map->GetWidth(), m_map->GetHeight() ); }
+								if ( buf.lenr != buf.lenw ) { council.Deserialize( buf.ReadString() ); }
+								if ( buf.lenr != buf.lenw ) { THROW( "Trailing world snapshot data" ); }
 								for ( size_t player = 0; player < technology::Research::PLAYERS; ++player ) {
 									if ( research.Get( player ).income_turn > turn_id ) { THROW( "Future research credit in world snapshot" ); }
 								}
@@ -2211,6 +2236,8 @@ void Game::InitGame( MT_Response& response, const bool interactive_opening, MT_C
 									MTModule::Log( "Received turn ID: " + std::to_string( turn_id ) );
 									AdvanceTurn( turn_id );
 								}
+								m_diplomacy = std::move( diplomacy );
+								m_council = std::move( council );
 
 								m_game_state = GS_INITIALIZING;
 
@@ -2255,7 +2282,8 @@ void Game::ResetGame() {
 	{ std::lock_guard guard( m_energy_views_mutex ); m_pending_energy_views.clear(); }
 	std::lock_guard startup_guard( m_startup_mutex );
 	++m_startup_generation;
-	for ( auto& contacts : m_contacts ) { contacts.clear(); }
+	m_diplomacy.Clear();
+	m_council.Clear();
 	m_technologies.Clear();
 	m_research.Clear();
 	for ( auto& receipt : m_research_receipts ) { receipt.reset(); }

@@ -12,6 +12,12 @@ return {
 	apply: (e) => {
 		if (starvation.pending(e.game)) { throw Error('Confirm pending starvation before completing turn'); }
 		if (e.game.has_pending_actions(e.caller)) { throw Error('Wait for accepted unit actions to finish'); }
+		if (#is_defined(e.game.council)) {
+			const call = e.game.council.interrupt(e.caller);
+			if (#is_defined(call) && e.game.diplomacy.view(e.caller).sunspots != true) {
+				return e.game.council.apply(e.caller, e.game.get_turn(), call.revision, 'summon', call.incoming_convener);
+			}
+		}
 		e.game.complete_turn(e.caller);
 		if (e.game.is_master()) {
 			let everybody_completed_turn = true;
@@ -32,7 +38,8 @@ return {
 	},
 
 	rollback: (e) => {
-		e.game.uncomplete_turn(e.caller);
+		if (#typeof(e.applied) == 'Int') { e.game.council.rollback(e.applied); }
+		else { e.game.uncomplete_turn(e.caller); }
 	},
 
 };

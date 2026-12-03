@@ -1,0 +1,24 @@
+{
+  "version": "1",
+  "mutable": [],
+  "types": {
+    "DiplomacyPolicyInput": {
+      "schema": "version",
+      "friction": "int64",
+      "personality": "int64",
+      "strategy": "int64",
+      "status": "int64"
+    },
+    "DiplomacyPolicyResult": {
+      "accept_goodwill": "bool",
+      "disposition": "string",
+      "guard_capital": "bool"
+    }
+  },
+  "entrypoints": {
+    "game/diplomacy:policy": {
+      "input": "DiplomacyPolicyInput",
+      "output": "DiplomacyPolicyResult"
+    }
+  }
+}

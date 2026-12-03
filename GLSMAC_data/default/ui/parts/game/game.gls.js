@@ -78,6 +78,7 @@ return (m) => {
 			p.modules.research.init(p);
 			p.modules.base_operations = #include('base_operations');
 			p.modules.base_operations.init(p);
+			if (#is_defined(p.game.diplomacy) && #is_defined(p.game.council)) { #include('commlink')(p); }
 
 			m.root.on('keydown', (e) => {
 				if (e.code == 'TAB' && (e.modifiers == {} || e.modifiers == {shift: true}) &&

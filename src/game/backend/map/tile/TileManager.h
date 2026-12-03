@@ -32,6 +32,8 @@ public:
 	TileManager( Game* game );
 	~TileManager();
 	// Internal event acceptance only; direct raw API receipts retain their undo.
+	int64_t ApplyCouncilClimate( GSE_CALLABLE, bool rising );
+	void RollbackCouncilClimate( GSE_CALLABLE, int64_t receipt );
 	void FinalizeAcceptedTerrain( const std::string& event_id );
 
 	typedef std::function< void() > cb_oncomplete;
@@ -58,7 +60,7 @@ private:
 	gse::Value* GetTerrainState( GSE_CALLABLE, int64_t x, int64_t y ) const;
 	gse::Value* GetTerrainGeometry( GSE_CALLABLE, int64_t x, int64_t y ) const;
 	static constexpr size_t MAX_TERRAIN_PATCHES = 4096;
-	int64_t ApplyTerrain( GSE_CALLABLE, const std::vector< gse::Value* >& patches, const std::vector< gse::Value* >& workers, bool apply = true );
+	int64_t ApplyTerrain( GSE_CALLABLE, const std::vector< gse::Value* >& patches, const std::vector< gse::Value* >& workers, bool apply = true, bool whole_planet = false );
 	void RollbackTerrain( GSE_CALLABLE, int64_t receipt );
 	struct TerrainRecord {
 		struct Entry {

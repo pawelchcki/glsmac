@@ -131,7 +131,7 @@ return {
 			text: 'COMMLINK',
 		});
 		btn_right_menu.on('click', (e) => {
-			if (!btn_right_menu.active) {
+			if (!p.modules.menu.menus.right_menu.is_open) {
 				btn_right_menu.active = true;
 				p.modules.menu.show_commlink();
 			} else {

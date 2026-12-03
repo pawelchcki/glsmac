@@ -7,6 +7,7 @@
 #include "PrototypeCost.h"
 
 #include "game/backend/Game.h"
+#include "game/backend/map/Map.h"
 #include "game/backend/animation/AnimationManager.h"
 #include "game/backend/State.h"
 #include "game/backend/Bindings.h"
@@ -131,6 +132,7 @@ void UnitManager::SpawnUnit( GSE_CALLABLE, Unit* unit ) {
 	m_units.insert_or_assign( unit->m_id, unit );
 
 	QueueUnitUpdate( unit, UUO_SPAWN );
+	m_game->m_diplomacy.knowledge.Reveal( unit->m_owner->GetIndex(), tile->coord.x, tile->coord.y, GetMap()->GetWidth(), GetMap()->GetHeight(), false );
 
 	auto* state = m_game->GetState();
 	if ( state->IsMaster() ) {
@@ -225,6 +227,18 @@ bool UnitManager::HasReadyUnit( const size_t owner_id ) const {
 		if ( entry.second->m_owner->GetIndex() == owner_id && entry.second->NeedsOrders() ) { return true; }
 	}
 	return false;
+}
+
+void UnitManager::RecreateView( const Unit* object ) {
+	// Update owner badges, selection membership and position as one replacement.
+	const auto pending = m_unit_updates.find( object->m_id );
+	if ( pending == m_unit_updates.end() || !(pending->second.ops & UUO_SPAWN) ) {
+		FrontendRequest remove( FrontendRequest::FR_UNIT_DESPAWN );
+		remove.data.unit_despawn.unit_id = object->m_id;
+		m_game->AddFrontendRequest( remove );
+	}
+	QueueUnitUpdate( object, UUO_SPAWN );
+	QueueUnitUpdate( object, UUO_REFRESH );
 }
 
 void UnitManager::PushUpdates() {
@@ -766,6 +780,7 @@ const std::string* UnitManager::MoveUnitToTile( GSE_CALLABLE, Unit* unit, map::t
 				tm->UnlockTiles( m_game->GetSlotNum(), tiles_to_lock );
 				gse::ExecutionPointer ep2 = ep;
 				unit->SetTile( gc_space, ctx, si, ep2 , dst_tile );
+				m_game->m_diplomacy.Discover( gc_space, ctx, si, ep2, *m_game, *unit );
 				on_complete();
 			} catch ( ... ) { finish(); throw; }
 			// after_move enqueues the next real step synchronously inside on_complete.

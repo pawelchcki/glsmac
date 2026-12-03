@@ -148,6 +148,18 @@ const std::string& Unit::GetMoraleString() const {
 	return m_def->m_moraleset->m_morale_values.at( m_morale ).m_name;
 }
 
+bool Unit::CanTransfer() const {
+	return !m_animation_id && m_tile && !m_tile->IsLocked() && m_automation.command.empty() &&
+		m_work.action.empty() && !m_terraform_home;
+}
+
+void Unit::Transfer( GSE_CALLABLE, slot::Slot* recipient ) {
+	if ( !CanTransfer() ) { GSE_ERROR( gse::EC.GAME_ERROR, "Unit has an active order or support commitment" ); }
+	auto* id = VALUE( gse::value::Int,, recipient->GetIndex() );
+	m_owner = recipient;
+	for ( auto* wrapper : m_wrapobjs ) { wrapper->Assign( "owner", id ); }
+}
+
 void Unit::SetTile( GSE_CALLABLE, map::tile::Tile* tile ) {
 	if ( m_tile && m_tile != tile ) {
 		// Moving deliberately abandons paid or cooperative location-bound work.

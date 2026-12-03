@@ -11,6 +11,7 @@ return {
 		'research',
 		'laboratories',
 		'starvation',
+		'commlink',
 	],
 
 	no_sliding: false, // disable sliding until more optimizations

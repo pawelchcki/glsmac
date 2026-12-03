@@ -248,6 +248,7 @@ return (game) => {
 			result.ENERGY = result.ENERGY + r.ENERGY;
 		};
 
+		if (#is_defined(game.diplomacy)) { result.ENERGY = game.diplomacy.commerce(e.base.id); }
 		f_add_tile(e.base.get_tile());
 		for (tile of e.base.get_worked_tiles()) {
 			f_add_tile(tile);

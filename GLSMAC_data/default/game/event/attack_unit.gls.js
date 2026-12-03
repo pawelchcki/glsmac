@@ -162,6 +162,10 @@ return {
 			},
 		};
 
+		if (#is_defined(e.game.diplomacy) && attacker.owner >= 0 && attacker.owner < 7 &&
+			defender.owner >= 0 && defender.owner < 7 && attacker.owner != defender.owner) {
+			applied.diplomacy = e.game.diplomacy.engage(attacker.owner, defender.owner);
+		}
 		attacker.movement = 0.0; // TODO: rovers etc
 
 		let animations = [];
@@ -227,6 +231,7 @@ return {
 	rollback: (e) => {
 		// TODO: test in multiplayer
 		const a = e.applied;
+		if (#is_defined(a.diplomacy) && a.diplomacy > 0) { e.game.diplomacy.rollback(a.diplomacy); }
 		e.game.am.stop_animations(a.animations_id);
 		if (#is_defined(a.backup.attacker)) {
 			a.backup.attacker.owner = e.game.get_player(a.backup.attacker.owner);

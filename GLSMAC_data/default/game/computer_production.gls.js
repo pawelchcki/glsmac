@@ -13,6 +13,27 @@ const proposal = (game, player) => {
 	if (player.type != 'computer' || !offline(game) || game.get('technologies_initialized') != true) { return null; }
 	const rules = game.get('starting_unit_rules'); const technologies = game.get('technology_rules');
 	if (!#is_defined(rules) || !#is_defined(technologies)) { return null; }
+	// The contact-only opening switches Scout to Colony Pod after mineral
+	// production. A Vendetta garrison retains the Scout queue at its capital.
+	if (#is_defined(game.diplomacy)) {
+		let has_contact = false; let guard = false;
+		for (peer of game.get_players()) {
+			if (peer.id != player.id && peer.id < 7 && player.id < 7) {
+				const input = game.diplomacy.policy_input(peer.id, player.id);
+				if ((input.status / 8) % 2 == 1) { has_contact = true; }
+				if ((input.status / 16) % 2 == 1 || (input.strategy / 16) % 2 == 1) { guard = true; }
+			}
+		}
+		if (guard) { return null; }
+		if (has_contact && game.get_turn() == 2) {
+			for (city of game.get_bm().get_bases()) {
+				if (city.get_owner().id == player.id && city.has_facility('HEADQUARTERS') && city.get_production().choice_id == 'SCOUT_PATROL' &&
+					city.get_production().minerals <= 10 && choice(player,'COLONY_POD') != null) {
+					const result = {add_choice: false, rule: {choice: 'COLONY_POD'}}; result.base = city; return result;
+				}
+			}
+		}
+	}
 	let former = null;
 	for (rule of rules) { if (rule.id == 'Formers') { former = rule; } }
 	if (former == null || former.prerequisite == 'Disable') { return null; }

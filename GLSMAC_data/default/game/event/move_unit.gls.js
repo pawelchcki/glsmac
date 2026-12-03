@@ -3,9 +3,10 @@ const evaluate_cost = cost_policy.evaluate;
 
 // Installed manual p102 describes ships in bases as in port. This bounded
 // noncombat entry uses actual owned coastal bases; it cannot cross inland.
-const owned_port = (actor, tile) => {
+const friendly = #include('../pact').friendly;
+const owned_port = (game, actor, tile) => {
  const base = tile.get_base();
- if (base == null || base.get_owner().id != actor.owner) { return false; }
+ if (base == null || !friendly(game, actor.owner, base.get_owner().id)) { return false; }
  const neighbors = tile.get_surrounding_tiles();
  for (neighbor of neighbors) { if (neighbor.is_water) { return true; } }
  return false;
@@ -18,20 +19,20 @@ const validate_tiles = (actor, src_tile, dst_tile) => {
  if (dst_tile.is_locked()) { return 'Destination tile is locked'; }
  if (actor.is_immovable) { return 'Unit is immovable'; }
 };
-const validate_edge = (actor, src_tile, dst_tile) => {
+const validate_edge = (game, actor, src_tile, dst_tile) => {
  if (!src_tile.is_adjactent_to(dst_tile)) { return 'Destination tile is not adjactent to source tile'; }
  if (actor.is_land && dst_tile.is_water) { return 'Land units can\'t move to water tile'; }
  if (actor.is_water && dst_tile.is_land) {
-  if (!owned_port(actor,dst_tile) || (!src_tile.is_water && !owned_port(actor,src_tile))) { return 'Water units can\'t move to land tile'; }
+  if (!owned_port(game,actor,dst_tile) || (!src_tile.is_water && !owned_port(game,actor,src_tile))) { return 'Water units can\'t move to land tile'; }
  }
  for (occupant of dst_tile.get_units()) {
-  if (occupant.owner != actor.owner) { return 'Destination tile contains foreign units (combat not implemented yet)'; }
+  if (!friendly(game, actor.owner, occupant.owner)) { return 'Destination tile contains foreign units (combat not implemented yet)'; }
  }
 };
 const validate_at = (game, actor, src_tile, dst_tile) => {
  const error = validate_tiles(actor,src_tile,dst_tile);
  if (#is_defined(error)) { return error; }
- return validate_edge(actor,src_tile,dst_tile);
+ return validate_edge(game,actor,src_tile,dst_tile);
 };
 
 const validate_rollback = (e) => {
@@ -62,7 +63,7 @@ return {
 			if (#typeof(e.data.automation_epoch) != 'Int' || #typeof(e.data.automation_cursor) != 'Int' || plan.command == '' ||
 				e.data.automation_epoch != plan.epoch || e.data.automation_cursor != plan.cursor + 1) { return 'Automation movement intent is stale'; }
 		}
-		return validate_edge(e.data.unit,source,e.data.tile);
+		return validate_edge(e.game,e.data.unit,source,e.data.tile);
 	},
 
 	resolve: (e) => {

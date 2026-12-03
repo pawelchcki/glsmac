@@ -22,6 +22,8 @@
 #include "game/backend/turn/Turn.h"
 #include "game/backend/technology/Table.h"
 #include "game/backend/technology/Research.h"
+#include "game/backend/diplomacy/World.h"
+#include "game/backend/council/Council.h"
 #include "game/backend/base/ProductionState.h"
 
 // TODO: remove those
@@ -386,6 +388,10 @@ public:
 
 	gc::Space* const GetGCSpace() const;
 
+	diplomacy::State& GetDiplomacy() { return m_diplomacy.state; }
+	int64_t& GetDiplomacyRevision() { return m_diplomacy.revision; }
+	bool CanUseCouncil() const { return IsRunning() && GetTurnId() > 0 && !IsOpeningPending(); }
+	const council::State& GetCouncilState() const { return m_council.state; }
 	void CheckRW( GSE_CALLABLE ) const;
 	void QueueEnergyChanged( const std::shared_ptr< Player* >& player );
 	void FlushEnergyChanges();
@@ -403,9 +409,8 @@ private:
 	animation::AnimationManager* m_am = nullptr;
 	technology::Table m_technologies;
 	technology::Research m_research;
-	// Established contacts are separate from participant membership. Discovery
-	// and diplomacy are not implemented; new sessions begin with none.
-	std::array< std::unordered_set< size_t >, technology::Research::PLAYERS > m_contacts = {};
+	diplomacy::World m_diplomacy;
+	council::Council m_council;
 	struct research_receipt_t {
 		int64_t token;
 		size_t turn;
@@ -559,6 +564,7 @@ private:
 	friend struct gse::tests::mocks::ProductionFixture;
 	friend class map::tile::TileManager;
 	friend class Player;
+	friend class diplomacy::World;
 	friend class map::Map;
 	friend class resource::ResourceManager;
 	friend class unit::UnitManager;

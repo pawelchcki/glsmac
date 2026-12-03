@@ -1,0 +1,210 @@
+#!/usr/bin/env python3
+"""Replay the recorded Council policy projections on a native or WASM game.
+
+The fixture authors the seven capitals, research, commlinks, treasuries and
+elapsed date/population. It exercises normal Council events, persisted votes,
+weights, agenda, refusal, resolution and award. Pixel geometry, intervening
+turn simulation and non-Council world fields are outside this projection.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+sys.path.insert(0, str(HERE.parent))
+from fast import create_snapshot
+from protocol import fingerprint
+
+MOTIONS = {'salvage-vote': 2, 'charter-vote': 8, 'global-trade-vote': 3,
+           'council-cooldown': 3, 'governor-vote': 0, 'council-locations': 0}
+TECHS = {'MilAlg': 17, 'PlaEcon': 61, 'MindMac': 41, 'Orbital': 77}
+LEADERS = ['deirdre', 'yang', 'zakharov', 'morgan', 'santiago', 'miriam', 'lal']
+
+
+def literal(value):
+    if isinstance(value, bool):
+        return str(value).lower()
+    if isinstance(value, int):
+        return str(value) if value >= 0 else f'(0 - {-value})'
+    if isinstance(value, str):
+        return "'" + value.replace('\\', '\\\\').replace("'", "\\'") + "'"
+    return '[' + ','.join(map(literal, value)) + ']'
+
+
+def play(motion, vote=-1):
+    return [f"f.act('open', {motion});", f"f.act('vote', {literal(vote)});", "f.act('ack', 0);"]
+
+
+def incoming():
+    return ["f.game.event('complete_turn', {}); f.process_events();", "f.act('incoming', 1);"]
+
+
+def fixture(suite, case):
+    fixture = case['input'].get('fixture', case['input'])
+    technologies = [TECHS[fixture[k]] for k in ('gaian_added_technology', 'gaian_alternate_motion_technology') if k in fixture]
+    population = fixture.get('capital_population', 1)
+    if suite == 'council-elapsed':
+        technologies = [61]
+    if suite == 'governor-charter-choice':
+        technologies, population = [17, 61], 3
+    contacts = [n - 1 for n in fixture.get('gaian_known_contacts', range(2, 8))]
+    commands = [f'const f = fixture({literal(technologies)}, {population}, {literal(contacts)});', 'let v = f.view();']
+    if suite in ('incoming-governor', 'council-elapsed'):
+        commands.extend(play(3))
+    if suite == 'council-elapsed':
+        commands.extend(incoming() + ["f.act('vote', 1);", "f.act('ack', 0);"])
+    if suite == 'governor-charter-choice':
+        commands.extend(play(0, 1) + play(3, -2) + ["f.age(11, 1);", "f.act('open', 8);"])
+    if suite == 'governor-vote':
+        commands.append("f.act('open', 0);")
+    return commands
+
+
+def act(suite, case, checkpoint):
+    motion = 1 if suite.startswith('supreme-leader') else MOTIONS.get(suite)
+    if checkpoint == 'open-ballot':
+        return [f"f.act('open', {motion});"]
+    if checkpoint in ('cast-yea', 'cast', '2101-trade-veto', 'cast-vote', 'cast-deirdre', 'cast-deirdre-vote'):
+        vote = 1 if checkpoint in ('cast-vote', 'cast-deirdre', 'cast-deirdre-vote') else -2 if 'veto' in checkpoint or case['input'].get('choice') == 'veto' else -1
+        return [f"f.act('vote', {literal(vote)});"]
+    if checkpoint in ('close-result', 'close-failed-result', 'victory-notice', 'governor-welcome', '2101-trade-return', 'acknowledge-result', 'acknowledge-election'):
+        return ["f.act('ack', 0);"]
+    if checkpoint == 'turn-complete-yang-call':
+        return incoming()[:1]
+    if checkpoint == 'acknowledge-call':
+        return incoming()[1:]
+    if checkpoint in ('open-election', '2101-trade-ballot', '2111-charter-ballot', '2121-ballot'):
+        code = {'open-election': 0, '2101-trade-ballot': 3, '2111-charter-ballot': 8, '2121-ballot': 3}[checkpoint]
+        return [f"f.act('open', {code});"]
+    if checkpoint in ('2110-charter-commlink', '2111-trade-commlink', '2120-commlink', '2121-commlink'):
+        return [f'f.age({int(checkpoint[:4]) - 2100}, 1);']
+    return []
+
+
+def project(suite, case, cp):
+    name = cp['id']
+    command = act(suite, case, name)
+    assertions = []
+    paint = cp.get('paint', cp.get('main_paint')) or {}
+    election = cp.get('election', cp.get('native', {}).get('election', {}))
+    if 'vote_weights' in election:
+        governor = election['governor']
+        assertions.extend([('v.proposal', election['proposal_code']), ('v.governor', governor - 1 if governor >= 1 else governor),
+                           ('v.outcome', election['outcome_code']), ('v.votes', election['faction_votes']), ('v.weights', election['vote_weights'])])
+        candidate = election['candidate_slot'] - 1
+        candidate_field = 'v.governor' if election['proposal_code'] == 0 and election['outcome_code'] == 1 else 'v.convener'
+        assertions.append((candidate_field, candidate))
+        if election['proposal_code'] == 1:
+            assertions.append(('v.winner', candidate if election['outcome_code'] == 1 else -1))
+    for key, glyph in (paint.get('tally') or {}).items():
+        if key in ['yea', 'nay'] + LEADERS and isinstance(glyph, dict) and ': ' in glyph.get('text', ''):
+            assertions.append((f'v.{key}' if key in ('yea', 'nay') else f'v.totals[{LEADERS.index(key)}]', int(glyph['text'].split(': ')[1])))
+    choices = paint.get('choices') or []
+    if choices and ('agenda' in name or name == 'open-council'):
+        if all('label' in row for row in choices):
+            assertions.append(('agenda(v)', [row['label'] for row in choices]))
+    if suite == 'council-locations' and name == 'open-council':
+        assertions.append(('v.eligible', not bool(paint.get('reason'))))
+    if suite == 'council-locations' and name == 'open-ballot':
+        assertions.append(('v.weights', [seat['votes'] for seat in paint['seats']]))
+    if name == 'turn-complete-yang-call':
+        assertions.extend([('v.phase', 'notice'), ('v.incoming_convener', 1)])
+    denied = {'select-blocked-trade-pact': 3, '2120-notice': 3, '2110-charter-notice': 8, '2111-trade-proposal-notice': 3}
+    if name in denied:
+        message = ' '.join(x['text'] for x in paint['message'])
+        assertions.append((f"#uppercase(f.reason('open', {denied[name]}))", message))
+    balances = cp.get('world', {}).get('diplomacy', {}).get('relationships', {})
+    if balances:
+        assertions.append(('f.contacts()', [[bool(value & 8) for value in balances[f'player:{i}']['status'][1:]] for i in range(1,8)]))
+    if suite == 'salvage-vote':
+        assertions.append(('f.credits()', [balances[f'player:{i}']['energy'] for i in range(1,8)]))
+    if assertions:
+        command.append('v = f.view();')
+    if assertions:
+        fields = ','.join(field for field, _ in assertions)
+        command.append(f"#print('COUNCIL_SAMPLE|{name}|' + #json_text_exact([{fields}]));")
+    return command, assertions
+
+
+
+def generate(suite, case, observation):
+    commands = fixture(suite, case)
+    expected = {}
+    for cp in observation.get('trace', observation.get('boundary', [])):
+        calls, assertions = project(suite, case, cp)
+        commands.extend(calls)
+        if assertions:
+            expected[cp['id']] = assertions
+    if not expected:
+        raise ValueError(f"Empty candidate projection for {case['id']}")
+    commands.extend(['f.retire();', f"#print({literal('COUNCIL_MATCH ' + case['id'])});"])
+    source = "const fixture = #include('./_council_fixture');\nconst agenda = (v) => { const names = []; for (row of v.agenda) { names :+ #uppercase(row.label); } return names; };\n" + '\n'.join(commands)
+    return source, expected
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument('--native', type=Path); group.add_argument('--wasm', type=Path)
+    parser.add_argument('--suite', action='append', default=[])
+    args = parser.parse_args()
+    runtime = (args.native or args.wasm).resolve()
+    files = [runtime] if args.native else [runtime, runtime.with_suffix('.wasm')]
+    def binary_hashes():
+        return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
+    hashes = binary_hashes()
+    snapshot = create_snapshot()
+    print('Runtime ' + json.dumps(hashes, sort_keys=True) + ', script snapshot ' + fingerprint(snapshot), flush=True)
+    totals = [0, 0, 0]
+    with tempfile.TemporaryDirectory(prefix='council-replay-') as name:
+        work = Path(name)
+        if args.native:
+            for path, content in snapshot.items():
+                dest = work / path; dest.parent.mkdir(parents=True, exist_ok=True); dest.write_text(content)
+        script = 'GLSMAC_data/tests/council_replay.gls.js'
+        for path in sorted((HERE / 'cases').glob('planetary-*.json')):
+            suite = path.stem.removeprefix('planetary-')
+            if args.suite and suite not in args.suite:
+                continue
+            cases = json.loads(path.read_text())['cases']
+            observations = json.loads((HERE / 'observations' / ('smacx-gog-2.0-' + path.name)).read_text())['observations']
+            for case, observation in zip(cases, observations, strict=True):
+                if case['id'] != observation['id'] or observation['case_sha256'] != fingerprint(case):
+                    raise ValueError(f"Observation input changed: {case['id']}")
+                source, expected = generate(suite, case, observation['output'])
+                checks = sum(map(len, expected.values())); count = len(expected)
+                if args.native:
+                    (work/script).write_text(source)
+                    argv = [str(runtime), '--gse-tests', '--gse-tests-script', './' + script, '--quiet', '--prefix', str(work)]
+                    request = None
+                else:
+                    snapshot[script] = source
+                    file = work / 'snapshot.json'; file.write_text(json.dumps(snapshot))
+                    argv = ['node', str(HERE.parent/'gse-worker.cjs')]
+                    request = json.dumps(dict(runtime=str(runtime), snapshot=str(file), script=script, prefix=str(work)))
+                p = subprocess.run(argv, input=request, text=True, capture_output=True, cwd=work, timeout=90)
+                if p.returncode or 'COUNCIL_MATCH ' + case['id'] not in p.stdout:
+                    raise RuntimeError(case['id'] + '\n' + (p.stdout + p.stderr)[-6000:])
+                observed = []
+                for line in p.stdout.splitlines():
+                    if 'COUNCIL_SAMPLE|' not in line: continue
+                    cp, data = line.split('COUNCIL_SAMPLE|', 1)[1].split('|', 1)
+                    observed.append(cp)
+                    actual = json.loads(data)
+                    for (field, wanted), got in zip(expected[cp], actual, strict=True):
+                        if got != wanted:
+                            raise ValueError(f"{case['id']}/{cp} {field}: expected {wanted!r}, got {got!r}")
+                if observed != list(expected): raise ValueError(f"Incomplete checkpoints for {case['id']}")
+                print(f"{case['id']}  {count} checkpoints, {checks} comparisons", flush=True)
+                totals = [totals[0]+1, totals[1]+count, totals[2]+checks]
+    if binary_hashes() != hashes: raise RuntimeError('Council runtime changed during replay')
+    if not totals[0]: raise SystemExit('No matching Council cases')
+    print(f'{totals[0]} Council cases, {totals[1]} projected checkpoints, {totals[2]} comparisons')
+
+if __name__ == '__main__':
+    main()

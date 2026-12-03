@@ -50,6 +50,9 @@ return (game) => {
 		'reconcile_base_citizens',
 		'rename_base',
 		'opening_command',
+		'diplomacy_action',
+		'diplomacy_edit',
+		'council_action',
 	]) {
 		game.register_event(e, #include('event/' + e));
 	}

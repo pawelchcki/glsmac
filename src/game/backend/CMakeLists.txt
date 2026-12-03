@@ -11,6 +11,8 @@ SUBDIR( base )
 SUBDIR( event )
 SUBDIR( turn )
 SUBDIR( technology )
+SUBDIR( diplomacy )
+SUBDIR( council )
 
 SET( SRC ${SRC}
 

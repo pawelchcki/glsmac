@@ -182,9 +182,7 @@ return {
 				// TODO
 			});
 		} else {
-			this.sections.economy.set_commerce({
-				// TODO
-			});
+			this.sections.economy.set_commerce(#is_defined(game.diplomacy) ? game.diplomacy.commerce(base.id) : 0);
 		}
 
 		this.sections.game_state.set({

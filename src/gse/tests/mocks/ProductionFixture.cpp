@@ -317,6 +317,68 @@ struct ProductionFixture : gc::Object {
 		auto research = game.m_research.Get( player ); research.target = target; research.science = science; research.income_turn = 1;
 		game.m_research.Set( player, research );
 	}
+	void DeclareRelationship( int64_t from, int64_t to, const std::vector<Value*>& fields ) {
+		if ( !declared_world || from < 0 || from > 6 || to < -1 || to > 6 || fields.size() != 6 ) {
+			THROW( "Invalid declared diplomacy relationship" );
+		}
+		std::array<int64_t,6> values;
+		for ( size_t i = 0; i < fields.size(); ++i ) {
+			auto* value = fields[i]->Deref();
+			if ( value->type != VT_INT ) { THROW( "Declared relationship requires six integers" ); }
+			values[i] = static_cast<value::Int*>(value)->value;
+		}
+		if ( values[0] < 0 || values[0] > UINT32_MAX || values[1] < 0 || values[1] > UINT32_MAX ||
+			values[5] < -1 ) { THROW( "Invalid declared relationship value" ); }
+		for ( size_t i = 2; i < 5; ++i ) {
+			if ( values[i] < INT32_MIN || values[i] > INT32_MAX ) { THROW( "Invalid signed relationship field" ); }
+		}
+		game.GetDiplomacy().Set( from, to, { uint32_t(values[0]), uint32_t(values[1]), int32_t(values[2]),
+			int32_t(values[3]), int32_t(values[4]), values[5] } );
+	}
+
+	std::string DiplomacyFields( const std::string& kind ) {
+		if ( !declared_world ) { THROW( "Diplomacy projection requires a declared world" ); }
+		std::string result;
+		auto append = [&]( int64_t n ) { if ( !result.empty() ) { result += ','; } result += std::to_string(n); };
+		if ( kind == "map" ) {
+			const auto width = game.GetMap()->GetWidth(), height = game.GetMap()->GetHeight();
+			for ( size_t y = 0; y < height; ++y ) {
+				for ( size_t x = y % 2; x < width; x += 2 ) { append( game.m_diplomacy.knowledge.Mask( x, y, width, height ) ); }
+			}
+			for ( const auto mask : game.m_diplomacy.knowledge.traded ) { append(mask); }
+		} else if ( kind == "relationships" || kind == "counter" ) {
+			for ( int i = 0; i < 7; ++i ) {
+				for ( int j = -1; j < 7; ++j ) {
+					const auto& r = game.GetDiplomacy().Get(i, j);
+					if ( kind == "counter" ) { append(r.native_counter); continue; }
+					append(r.status); append(r.agenda); append(r.native_counter); append(r.friction); append(r.patience); append(r.last_spoke);
+				}
+			}
+		} else if ( kind == "economy" ) {
+			for ( int i = 0; i < 7; ++i ) {
+				append( state->m_slots->GetSlot(i).GetPlayer()->GetEnergyCredits() );
+				for ( int tech = 0; tech < backend::technology::Table::COUNT; ++tech ) {
+					if ( game.GetTechnologyTable().Get(tech).owners & (2u << i) ) { append(tech); }
+				}
+				append(-1);
+			}
+		} else { THROW( "Unknown diplomacy projection" ); }
+		return result;
+	}
+	void PlaceDiplomaticUnit( GSE_CALLABLE, int64_t id, int64_t x, int64_t y ) {
+		auto* unit = id >= 0 ? game.GetUM()->GetUnit(id) : nullptr;
+		if ( !declared_world || !unit || x < 0 || y < 0 || uint64_t(x) >= game.GetMap()->GetWidth() ||
+			uint64_t(y) >= game.GetMap()->GetHeight() || x % 2 != y % 2 ) { THROW( "Invalid declared unit position" ); }
+		auto* tile = game.GetMap()->GetTile(x,y);
+		if ( !tile->units.empty() ) { THROW( "Declared foreign placement requires an empty tile" ); }
+		WithWrite( [&] { unit->SetTile( GSE_CALL, tile ); } );
+	}
+	void RoundtripDiplomacy() {
+		auto& world = game.m_diplomacy;
+		const auto before = world.Serialize().ToString();
+		world.Deserialize( before, game.GetMap()->GetWidth(), game.GetMap()->GetHeight() );
+		if ( world.Serialize().ToString() != before ) { THROW( "Diplomacy snapshot failed to roundtrip" ); }
+	}
 	void PrepareNaturalStartup( const std::string& terrain ) {
 		backend::map::tile::moisture_t moisture;
 		const bool aquifer_corridor = terrain == "aquifer-corridor";
@@ -1995,8 +2057,38 @@ Value* MakeNaturalStartupFixture( GSE_CALLABLE, size_t width, size_t height, con
 		session->current->InitializeDeclaredPlayers( GSE_CALL, ids, difficulty );
 		return VALUE( value::Undefined );
 	} ), GSE_CALL );
+	object->Set( "set_declared_turn", NATIVE_CALL( session ) {
+		N_EXPECT_ARGS( 1 ); N_GETVALUE( turn, 0, Int );
+		auto& f = *session->current;
+		if ( !f.declared_world || turn < 1 || uint64_t(turn) < f.game.GetTurnId() ) { GSE_ERROR( EC.INVALID_CALL, "Invalid declared Council calendar" ); }
+		f.SetTurn( turn ); return VALUE( value::Undefined );
+	} ), GSE_CALL );
 	object->Set( "configure_declared_world", NATIVE_CALL( session ) {
 		N_EXPECT_ARGS( 0 ); session->current->ConfigureDeclaredWorld( GSE_CALL ); return VALUE( value::Undefined );
+	} ), GSE_CALL );
+	object->Set( "declare_relationship", NATIVE_CALL( session ) {
+		N_EXPECT_ARGS( 3 ); N_GETVALUE( from, 0, Int ); N_GETVALUE( to, 1, Int ); N_GETVALUE( fields, 2, Array );
+		session->current->DeclareRelationship( from, to, fields ); return VALUE( value::Undefined );
+	} ), GSE_CALL );
+	object->Set( "relationship_flags", NATIVE_CALL( session ) {
+		N_EXPECT_ARGS_MIN_MAX( 3, 4 ); N_GETVALUE( from, 0, Int ); N_GETVALUE( to, 1, Int ); N_GETVALUE( mask, 2, Int );
+		if ( from < 0 || from > 6 || to < -1 || to > 6 || mask < 0 || mask > UINT32_MAX ) { GSE_ERROR( EC.INVALID_CALL, "Invalid relationship mask query" ); }
+		auto& matrix = session->current->game.GetDiplomacy();
+		if ( arguments.size() == 4 ) {
+			N_GETVALUE( enabled, 3, Bool ); matrix.SetFlags( from, to, mask, enabled );
+		}
+		return VALUE( value::Int,, matrix.Query( from, to, mask ) );
+	} ), GSE_CALL );
+	object->Set( "diplomacy_projection", NATIVE_CALL( session ) {
+		N_EXPECT_ARGS( 1 ); N_GETVALUE( kind, 0, String );
+		return VALUE( value::String,, session->current->DiplomacyFields(kind) );
+	} ), GSE_CALL );
+	object->Set( "place_diplomatic_unit", NATIVE_CALL( session ) {
+		N_EXPECT_ARGS( 3 ); N_GETVALUE( id, 0, Int ); N_GETVALUE( x, 1, Int ); N_GETVALUE( y, 2, Int );
+		session->current->PlaceDiplomaticUnit( GSE_CALL, id, x, y ); return VALUE( value::Undefined );
+	} ), GSE_CALL );
+	object->Set( "roundtrip_diplomacy", NATIVE_CALL( session ) {
+		N_EXPECT_ARGS( 0 ); session->current->RoundtripDiplomacy(); return VALUE( value::Undefined );
 	} ), GSE_CALL );
 	object->Set( "set_declared_research", NATIVE_CALL( session ) {
 		N_EXPECT_ARGS( 4 ); N_GETVALUE( player, 0, Int ); N_GETVALUE( owned, 1, Array ); N_GETVALUE( target, 2, Int ); N_GETVALUE( science, 3, Int );

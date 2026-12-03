@@ -50,6 +50,7 @@ public:
 	~BaseManager();
 
 	void Clear();
+	void RecreateView( const Base* object );
 
 	PopDef* GetPopDef( const std::string& id ) const;
 	void DefinePop( PopDef* pop_def );

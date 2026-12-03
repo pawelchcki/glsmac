@@ -18,6 +18,7 @@ return {
 		this.ui = p.ui;
 		this.glsmac = p.glsmac;
 		this.game = #is_defined(p.game) ? p.game : null;
+		this.draw_contacts = null; this.faction_editor = null;
 		this.work_unit = (action) => {
 			if (!#is_defined(p.modules) || !#is_defined(p.modules.bottom_bar)) { return null; }
 			const bar = p.modules.bottom_bar;
@@ -362,13 +363,19 @@ return {
 
 	show_commlink: (no_contacts) => {
 		if (this.game == null) { throw Error('Commlink needs the live contact inventory'); }
-		const no_established_contacts = #sizeof(this.game.get_contacts()) == 0;
+		let contacts = this.game.get_contacts();
+		if (this.faction_editor != null && this.faction_editor.enabled) {
+			contacts = [];
+			const local = this.game.get_player().id;
+			for (player of this.game.get_players()) { if (player.id != local) { contacts :+ (player.id + 0); } }
+		}
+		const no_established_contacts = #sizeof(contacts) == 0;
 		const menu = this.menus.right_menu; const bottom = this.bottom_bar_height;
 		if (!no_established_contacts) {
-			// Preserve the existing empty panel for ordinary shared controls.
-			// Contact negotiation controls remain unimplemented.
 			if (#is_defined(menu.empty_label)) { menu.empty_label.hide(); }
-			this.close_all(); this.open('right_menu', {align: 'bottom right', right: 0, bottom: bottom, height: 166}); return;
+			this.close_all();
+			if (this.draw_contacts != null) { this.draw_contacts(menu, contacts); }
+			this.open('right_menu', {align: 'bottom right', right: 0, bottom: bottom, height: 166}); return;
 		}
 		let label = no_contacts;
 		if (!#is_defined(label)) {
@@ -382,6 +389,8 @@ return {
 		if (!#is_defined(menu.empty_label)) { menu.empty_label = menu.el.text({text: label, left: 10, top: 8, font: 'arialnb.ttf:17', color: 'rgb(176,212,235)'}); }
 		menu.empty_label.text = label;
 		menu.empty_label.show();
+		if (this.draw_contacts != null && !#is_defined(no_contacts)) { this.draw_contacts(menu, contacts); }
+		else { if (#is_defined(menu.controls)) { menu.controls.hide(); } }
 		this.open('right_menu', {align: 'bottom right', right: 0, bottom: bottom, height: 166});
 	},
 

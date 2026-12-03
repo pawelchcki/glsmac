@@ -39,6 +39,7 @@ public:
 	~UnitManager();
 
 	void Clear();
+	void RecreateView( const Unit* object );
 	void DefineMoraleSet( MoraleSet* moraleset );
 	void UndefineMoraleSet( const std::string& id );
 	void DefineUnit( Def* def );

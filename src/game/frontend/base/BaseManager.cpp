@@ -146,6 +146,7 @@ void BaseManager::DespawnBase( const size_t base_id ) {
 
 	auto* base = it->second;
 
+	m_faction_base_ids.at( base->GetFaction() ).erase( base_id );
 	m_bases.erase( it );
 
 	delete base;

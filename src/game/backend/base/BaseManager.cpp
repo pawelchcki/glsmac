@@ -1,6 +1,7 @@
 #include "BaseManager.h"
 
 #include "game/backend/Game.h"
+#include "game/backend/map/Map.h"
 #include "game/backend/State.h"
 #include "game/backend/Bindings.h"
 #include "game/backend/slot/Slots.h"
@@ -197,6 +198,8 @@ void BaseManager::SpawnBase( GSE_CALLABLE, Base* base ) {
 	m_bases.insert_or_assign( base->m_id, base );
 
 	QueueBaseUpdate( base, BUO_SPAWN );
+	auto* map = m_game->GetMap();
+	m_game->m_diplomacy.knowledge.Reveal( base->m_owner->GetIndex(), tile->coord.x, tile->coord.y, map->GetWidth(), map->GetHeight(), true );
 
 	auto* state = m_game->GetState();
 	if ( state->IsMaster() ) {
@@ -284,6 +287,18 @@ void BaseManager::ProcessUnprocessed( GSE_CALLABLE ) {
 	m_unprocessed_bases.clear();
 	m_unprocessed_next_id = 0;
 	for ( auto& base : staged ) { SpawnBase( GSE_CALL, base.release() ); }
+}
+
+void BaseManager::RecreateView( const Base* object ) {
+	// Update owner badges, selection membership and position as one replacement.
+	const auto pending = m_base_updates.find( object->m_id );
+	if ( pending == m_base_updates.end() || !(pending->second.ops & BUO_SPAWN) ) {
+		FrontendRequest remove( FrontendRequest::FR_BASE_DESPAWN );
+		remove.data.base_despawn.base_id = object->m_id;
+		m_game->AddFrontendRequest( remove );
+	}
+	QueueBaseUpdate( object, BUO_SPAWN );
+	QueueBaseUpdate( object, BUO_REFRESH );
 }
 
 void BaseManager::PushUpdates() {
