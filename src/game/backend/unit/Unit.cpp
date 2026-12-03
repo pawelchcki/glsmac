@@ -12,6 +12,7 @@
 #include "gse/value/Ptr.h"
 #include "gse/callable/Native.h"
 #include "game/backend/Game.h"
+#include "game/backend/Player.h"
 #include "game/backend/base/Base.h"
 #include "game/backend/base/BaseManager.h"
 #include "game/backend/State.h"
@@ -82,8 +83,8 @@ void Unit::SetOrder( const order_t order ) {
 	m_order = order;
 }
 
-void Unit::SetTerraformHomeFromProduction( const base::Base* base ) {
-	ASSERT( base && base->m_owner == m_owner && m_def->CanTerraform(), "Invalid worker production home" );
+void Unit::SetHomeFromProduction( const base::Base* base ) {
+	ASSERT( base && base->m_owner == m_owner, "Invalid worker production home" );
 	ASSERT( m_um->GetUnit( m_id ) == nullptr && m_terraform_home == 0, "Production home must precede unit publication" );
 	m_terraform_home = base->m_id;
 }
@@ -310,7 +311,21 @@ WRAPIMPL_DYNAMIC_GETTERS( Unit )
 	WRAPIMPL_GET_CUSTOM( "is_land", Bool, m_def->GetMovementType() == MT_LAND )
 	WRAPIMPL_GET_CUSTOM( "is_water", Bool, m_def->GetMovementType() == MT_WATER )
 	WRAPIMPL_GET_CUSTOM( "is_air", Bool, m_def->GetMovementType() == MT_AIR )
-	WRAPIMPL_LINK( "get_def", m_def )
+	{ "get_home_base_id", NATIVE_CALL( handle = m_order_handle ) {
+		N_EXPECT_ARGS( 0 ); auto* unit = *handle;
+		if ( !unit ) { GSE_ERROR( gse::EC.INVALID_CALL, "Unit no longer exists" ); }
+		return VALUE( gse::value::Int,, unit->m_terraform_home );
+	} ) },
+	{ "get_def", NATIVE_CALL( handle = m_order_handle ) {
+		N_EXPECT_ARGS( 0 ); auto* unit = *handle;
+		if ( !unit ) { GSE_ERROR( gse::EC.INVALID_CALL, "Unit no longer exists" ); }
+		auto* def = static_cast< gse::value::Object* >( unit->m_def->Wrap( GSE_CALL ) );
+		if ( workshop::Catalog::Slot( unit->m_def->m_id ) >= 64 && unit->m_owner && unit->m_owner->GetState() == slot::Slot::SS_PLAYER ) {
+			const auto* design = unit->m_owner->GetPlayer()->GetWorkshop().FindChoice( unit->m_def->m_id );
+			if ( design ) { def->Assign( "name", VALUE( gse::value::String,, design->name ) ); }
+		}
+		return def;
+	} ) },
 	WRAPIMPL_LINK( "get_owner", m_owner )
 	WRAPIMPL_LINK( "get_tile", m_tile )
 	{

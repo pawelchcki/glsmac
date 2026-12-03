@@ -97,6 +97,7 @@ private:
 		UUO_SPAWN = 1 << 0,
 		UUO_REFRESH = 1 << 1,
 		UUO_DESPAWN = 1 << 2,
+		UUO_REDESIGN = 1 << 3,
 	};
 	struct unit_update_t {
 		unit_update_op_t ops = UUO_NONE;

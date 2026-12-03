@@ -15,6 +15,10 @@ return {
 			class: 'base-screen-frame-text', align: 'top center', top: 14,
 		});
 
+		this.waiting = this.frame.panel({left: 0, right: 0, top: 31, bottom: 69});
+		this.controls = p.utils;
+		this.queue = null;
+		this.hurry = null;
 		this.frame.button({
 			class: 'game-popup-button',
 			text: 'CHANGE',
@@ -33,9 +37,29 @@ return {
 
 		const active = data.base.get_production().choice_id;
 		this.status.text = 'No project';
-		for (choice of data.base.get_owner().get_production_choices()) {
+		this.waiting.clear();
+		if (#typeof(data.base.workshop_hurry_quote) == 'Callable' && data.base.workshop_hurry_quote() != null) {
+			if (this.hurry == null) {
+				this.hurry = this.frame.button({class: 'game-popup-button', text: 'HURRY', align: 'bottom', bottom: 1, left: 2, right: 2});
+				this.hurry.on('click', () => { this.controls.show_hurry(); return true; });
+			}
+		} else if (this.hurry != null) { this.hurry.remove(); this.hurry = null; }
+		if (#typeof(data.base.get_production_queue) == 'Callable') {
+			if (this.queue == null) {
+				this.queue = this.frame.button({class: 'game-popup-button', text: 'QUEUE', align: 'bottom', bottom: 48, left: 2, right: 2});
+				this.queue.on('click', () => { this.controls.show_queue(); return true; });
+			}
+			let y = 0;
+			for (id of data.base.get_production_queue()) {
+				let name = id;
+				for (row of (#typeof(data.base.get_production_choices) == 'Callable' ? data.base.get_production_choices(true) : data.base.get_owner().get_production_choices())) { if (row.id == id) { name = row.name; } }
+				this.waiting.text({class: 'base-screen-frame-text', font: 'arialnb.ttf:12', align: 'top left', left: 2, top: y, text: name});
+				y += 13;
+			}
+		} else if (this.queue != null) { this.queue.remove(); this.queue = null; }
+		for (choice of (#typeof(data.base.get_production_choices) == 'Callable' ? data.base.get_production_choices(true) : data.base.get_owner().get_production_choices())) {
 			if (choice.id == active) {
-				this.status.text = choice.type == 'unit' ? 'Unit project' : 'Facility project';
+				this.status.text = choice.type == 'unit' ? 'Unit project' : (choice.type == 'stockpile' ? 'Stockpile Energy' : 'Facility project');
 			}
 		}
 	},

@@ -21,6 +21,9 @@ SET( SRC ${SRC}
 	${PWD}/GameOpening.cpp
 	${PWD}/GameColony.cpp
 	${PWD}/GameUnitDisband.cpp
+	${PWD}/workshop/Catalog.cpp
+	${PWD}/workshop/Operation.cpp
+	${PWD}/persistence/SavedWorld.cpp
 	${PWD}/GameResearch.cpp
 	${PWD}/GameEnergy.cpp
 	${PWD}/TileTarget.cpp

@@ -21,9 +21,17 @@ const get_spawn_descriptor = (unit) => {
 	return descriptor;
 };
 
-const is_psi = (unit) => {
+const is_psi = (unit, component) => {
 	const def = unit.get_def();
-	return !#is_defined(def.combat) || def.combat.kind == 'psi';
+	if (!#is_defined(def.combat) || def.combat.kind == 'psi') { return true; }
+	return def.combat[component] < 0;
+};
+
+// Native health is a fraction of the full reactor hit point pool.
+const health_scale = (unit, psi) => {
+	if (psi) { return 1.0; }
+	const combat = unit.get_def().combat;
+	return #is_defined(combat.reactor) ? #to_float(combat.reactor) : 1.0;
 };
 
 const get_unit_attack_power = (unit, psi) => {
@@ -114,7 +122,7 @@ return {
 		const attacker = e.data.attacker;
 		const defender = e.data.defender;
 
-		const psi = is_psi(attacker) || is_psi(defender);
+		const psi = is_psi(attacker, 'offense') || is_psi(defender, 'defense');
 		let attack_power = get_unit_attack_power(attacker, psi);
 		let defence_power = get_unit_defence_power(defender, psi);
 		// Declared application stacking multiplies the two documented bonuses.
@@ -126,17 +134,19 @@ return {
 		let attacker_health = attacker.health;
 		let defender_health = defender.health;
 
+		const attacker_scale = health_scale(attacker, psi);
+		const defender_scale = health_scale(defender, psi);
 		let damage_sequence = [];
 		while (attacker_health > 0.0 && defender_health > 0.0) {
 			let attack_roll = e.game.random.get_float(0.0, attack_power);
 			let defence_roll = e.game.random.get_float(0.0, defence_power);
 			if (attack_roll >= defence_roll) {
-				let damage = #min(defender_health, e.game.random.get_float(MIN_DAMAGE_VALUE, MAX_DAMAGE_VALUE));
+				let damage = #min(defender_health, e.game.random.get_float(MIN_DAMAGE_VALUE, MAX_DAMAGE_VALUE) / defender_scale);
 				damage_sequence [] = [true, damage];
 				defender_health -= damage;
 			}
 			if (defence_roll >= attack_roll) {
-				let damage = #min(attacker_health, e.game.random.get_float(MIN_DAMAGE_VALUE, MAX_DAMAGE_VALUE));
+				let damage = #min(attacker_health, e.game.random.get_float(MIN_DAMAGE_VALUE, MAX_DAMAGE_VALUE) / attacker_scale);
 				damage_sequence [] = [false, damage];
 				attacker_health -= damage;
 			}

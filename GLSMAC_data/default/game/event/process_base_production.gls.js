@@ -20,7 +20,15 @@ return {
 	},
 
 	apply: (e) => {
-		return e.data.base.process_production(e.data.turn_id, e.data.minerals);
+		const base = e.data.base;
+		const receipt = base.process_production(e.data.turn_id, e.data.minerals);
+		if (#is_defined(receipt.unit_id)) {
+			const player = base.get_owner();
+			const unit = e.game.get_um().get_unit(receipt.unit_id);
+			receipt.notice = {player_id: player.id + 0, base_id: base.id + 0, base_name: base.name + '',
+				unit_id: receipt.unit_id + 0, name: unit.get_def().name + '', first_prototype: receipt.first_prototype};
+		}
+		return receipt;
 	},
 
 	rollback: (e) => {

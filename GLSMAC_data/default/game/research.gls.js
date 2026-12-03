@@ -12,12 +12,21 @@ const income = (game, player_id) => {
 			const allocation = energy.get(base, intake.ENERGY - consumption.ENERGY);
 			const labs = allocation.labs.value + allocation.labs.bonus;
 			if (labs > 0) { total += labs; }
+			const faction = base.get_owner().get_faction();
+			if (#is_defined(faction.research_per_base)) { total += faction.research_per_base; }
 		}
 	}
 	return total;
 };
 return {
 	income: income,
+	discovery_percent: (document) => {
+		const rows = document.rows('RULES');
+		if (#sizeof(rows) < 8 || #sizeof(rows[7]) < 1) { throw Error('Missing discovery rate'); }
+		const text = #trim(rows[7][0]); const rate = #to_int(text);
+		if (#to_string(rate) != text || rate < 0 || rate > 200) { throw Error('Unsupported discovery percentage'); }
+		return rate;
+	},
 	configure: (game) => {
 		game.on('turn', (e) => {
 			if (game.is_master() && !game.get_settings().global.rules.get_blind_research()) {

@@ -437,6 +437,12 @@ return {
 					const plan = object.get_automation(); label = this.plan_label(plan.command);
 				}
 				this.order_label = f_line(label, 12, 'left');
+				if (#typeof(object.get_home_base_id) == 'Callable') {
+					const home = object.get_home_base_id();
+					if (home > 0) {
+						for (city of this.p.game.get_bm().get_bases()) { if (city.id == home) { f_line(city.name, 12, 'left'); } }
+					}
+				}
 				if (this.rendered_order == 'TERRAFORM' && this.rendered_work.required_work > 0) {
 					this.work_progress_label = f_line(work_progress.text(this.rendered_work,this.rendered_cohort), 11, 'left');
 				}

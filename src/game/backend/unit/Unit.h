@@ -65,7 +65,7 @@ public:
 	const bool NeedsOrders() const;
 	order_t GetOrder() const;
 	void SetOrder( order_t order );
-	void SetTerraformHomeFromProduction( const base::Base* base );
+	void SetHomeFromProduction( const base::Base* base );
 	struct height_payment_t {
 		std::string policy, fee_policy, terrain_identity;
 		int64_t owner = 0, issued_turn = 0, fee = 0, source_elevation = 0;

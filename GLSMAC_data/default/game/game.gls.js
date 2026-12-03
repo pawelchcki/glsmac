@@ -55,7 +55,16 @@ return (glsmac) => {
 
 			units.configure(game);
 			const document = glsmac.load_smac_text('alphax.txt', 'rules');
+			const components = {chassis: document.rows('CHASSIS'), weapon: document.rows('WEAPONS'),
+				armor: document.rows('DEFENSES'), reactor: document.rows('REACTORS')};
+			// Section enumeration is optional for compact, rows-only rules providers.
+			if (#is_defined(document.ids)) {
+				#include('./facilities').workshop(game, document);
+				for (id of document.ids()) { if (id == 'ABILITIES') { components.ability = document.rows(id); } }
+			}
+			game.set('workshop_rules', components);
 			game.set('technology_rules', technology_rules.parse(document));
+			game.set('research_discovery_percent', #include('research').discovery_percent(document));
 			game.set('energy_rules', energy_rules.parse(document));
 			game.set('terraforming_support_rules', #include('./terraforming_support').parse(document));
 			game.set('terraforming_rules', terraforming_rules.parse(document));

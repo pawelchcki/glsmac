@@ -7,6 +7,7 @@
 #include <map>
 
 #include "types/Serializable.h"
+#include "workshop/Catalog.h"
 #include "gse/Wrappable.h"
 
 namespace gse::value { class Array; }
@@ -25,6 +26,7 @@ namespace slot {
 class Slot;
 }
 
+namespace base { class Base; }
 namespace base::production {
 class Production;
 }
@@ -84,12 +86,14 @@ CLASS2( Player, types::Serializable, gse::Wrappable )
 	// Native acceptance boundary only; no GSE finalization capability.
 	void FinalizeAcceptedEnergy( const std::string& event_id );
 
+	const workshop::Catalog& GetWorkshop() const { return m_workshop; }
 	void AddProductionChoice( GSE_CALLABLE, const std::string& id, const gse::value::object_properties_t& data );
 	Game* GetGame() const;
 	const base::production::Production* GetProductionChoice( const std::string& id ) const;
 	// No recipe is distinct from an invalid or ambiguous live recipe.
 	std::optional< int64_t > GetUnitMineralCost( const std::string& unit_id ) const;
-	gse::value::Array* GetProductionChoices( GSE_CALLABLE ) const;
+	gse::value::Array* GetProductionChoices( GSE_CALLABLE, const base::Base* city = nullptr, bool include_current = false ) const;
+	bool HasStockpileProject() const;
 	void RemoveProductionChoice( GSE_CALLABLE, const std::string& id );
 
 	WRAPDEFS_PTR( Player );
@@ -101,7 +105,9 @@ CLASS2( Player, types::Serializable, gse::Wrappable )
 
 private:
 	friend struct gse::tests::mocks::ProductionFixture;
+	friend class base::Base;
 
+	workshop::Catalog m_workshop;
 	bool m_is_connected = false;
 
 	std::string m_name = "";

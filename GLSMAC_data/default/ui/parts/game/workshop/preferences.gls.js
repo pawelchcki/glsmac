@@ -1,0 +1,32 @@
+const service = #include('../../../../game/workshop');
+return (p, on_close) => {
+	const player = p.game.get_player(); const turn = p.game.get_turn(); const stored = service.state(p.game, player);
+	let design = stored.autoDesign; let prune = stored.autoPrune; let closed = false;
+	const w = p.ui.root.window({class: 'default-panel', align: 'center', width: 440, height: 165, header_height: 0, zindex: 0.97, blocker: 'rgba(0,0,0,100)'});
+	const close = () => { if (!closed) { closed = true; w.remove(); on_close(); } };
+	w.text({class: 'base-screen-frame-title', align: 'top center', top: 10, text: 'PREFERENCES'});
+	const toggle = (top, label, value, cb) => {
+		const b = w.button({class: 'game-popup-button', text: label, align: 'top left', left: 18, top: top, width: 402, height: 24});
+		b.active = value;
+		b.on('click', () => { if (!closed) { b.active = !b.active; cb(b.active); } return true; });
+	};
+	toggle(44, 'Design units automatically', design, (v) => { design = v; });
+	toggle(73, 'Auto-prune obsolete units', prune, (v) => { prune = v; });
+	const save = () => {
+		const current = !closed && p.game.get_player().id == player.id && p.game.get_turn() == turn;
+		close();
+		if (current && (design != stored.autoDesign || prune != stored.autoPrune)) {
+			p.game.event('workshop_design', {action: 'preferences', autoDesign: design, autoPrune: prune, expected: stored});
+		}
+	};
+	w.button({class: 'game-popup-button', text: 'OK', left: 18, top: 126, width: 198, height: 22}).on('click', () => { save(); return true; });
+	w.button({class: 'game-popup-button', text: 'CANCEL', left: 221, top: 126, width: 198, height: 22}).on('click', () => { close(); return true; });
+	w.on('keydown', (e) => {
+		if (e.modifiers == {}) {
+			if (e.code == 'ESCAPE') { close(); } else if (e.code == 'ENTER') { save(); }
+		}
+		return true;
+	});
+	w.listen(p.game, 'turn', close);
+	return {close: close};
+};

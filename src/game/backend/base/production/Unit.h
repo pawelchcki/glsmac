@@ -16,7 +16,8 @@ public:
 	const int64_t cost;
 	const int64_t cost_rows;
 	const int64_t population_cost;
-	int64_t GetMineralCost( const Game* game, const Player* player ) const;
+	static int64_t PopulationCost( const std::string& id );
+	int64_t GetMineralCost( const Game* game, const Player* player, bool prototype_facility = false ) const;
 
 private:
 	friend class Production;

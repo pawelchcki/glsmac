@@ -1,6 +1,10 @@
 #include "Game.h"
 
 #include <limits>
+#include <cmath>
+
+#include "technology/ResearchCost.h"
+#include "map/Map.h"
 
 #include "Player.h"
 #include "State.h"
@@ -67,10 +71,12 @@ std::string Game::ValidateResearchCredit( int64_t player, int64_t turn, int64_t 
 
 gse::Value* Game::ApplyResearch( GSE_CALLABLE, int64_t player, const technology::Research::State& state ) {
 	auto record = std::make_unique< research_receipt_t >( research_receipt_t{ m_next_research_receipt + 1, GetTurnId(), m_research.Get( player ), state } );
-	auto* receipt = VALUEEXT( gse::value::Object, GSE_CALL, {
+	gse::value::object_properties_t data {
 		{ "player_id", VALUE( gse::value::Int,, player ) }, { "token", VALUE( gse::value::Int,, record->token ) },
 		{ "turn_id", VALUE( gse::value::Int,, record->turn ) },
-	} );
+	};
+	if ( state.earned != record->previous.earned ) { data["discovered"] = VALUE( gse::value::Int,, record->previous.target ); }
+	auto* receipt = VALUEEXT( gse::value::Object, GSE_CALL, data );
 	m_research.Set( player, state ); m_next_research_receipt = record->token; m_research_receipts[ player ] = std::move( record );
 	return receipt;
 }
@@ -78,7 +84,9 @@ gse::Value* Game::ApplyResearch( GSE_CALLABLE, int64_t player, const technology:
 gse::Value* Game::SelectResearchTarget( GSE_CALLABLE, int64_t player, int64_t target ) {
 	CheckRW( GSE_CALL ); gse::Wrappable::CheckCustomMutation( GSE_CALL );
 	const auto error = ValidateResearchTarget( player, target ); if ( !error.empty() ) { GSE_ERROR( gse::EC.GAME_ERROR, error ); }
-	auto next = m_research.Get( player ); next.target = target;
+	auto next = m_research.Get( player );
+	if ( next.target == technology::Table::NONE && next.earned > 0 ) { next.science = 0; }
+	next.target = target;
 	return ApplyResearch( GSE_CALL, player, next );
 }
 
@@ -95,6 +103,30 @@ gse::Value* Game::CreditResearch( GSE_CALLABLE, int64_t player, int64_t turn, in
 	const auto error = ValidateResearchCredit( player, turn, income ); if ( !error.empty() ) { GSE_ERROR( gse::EC.GAME_ERROR, error ); }
 	auto next = m_research.Get( player ); next.income_turn = turn;
 	next.science += income;
+	auto* rate = CustomGet( "research_discovery_percent" );
+	auto* owner = m_state->m_slots->GetSlot( player ).GetPlayer();
+	// The human helper has bounded evidence for these inputs. Worlds without
+	// installed discovery rules (including old ledger-only callers) still accrue science.
+	if ( rate && rate->type == gse::VT_INT && m_map && owner->GetRole() != Player::PR_COMPUTER &&
+		next.earned <= 8 && turn <= 100 && next.target < technology::Table::REPEATABLE ) {
+		const auto area = int64_t( std::sqrt( double( m_map->GetWidth() ) * m_map->GetHeight() / 2.0 ) );
+		const std::array< std::string, 6 > difficulties { "Citizen", "Specialist", "Talent", "Librarian", "Thinker", "Transcend" };
+		const auto difficulty = std::find( difficulties.begin(), difficulties.end(), owner->GetDifficultyLevel() );
+		if ( difficulty != difficulties.end() && area >= 10 && area <= 100 ) {
+			const auto required = technology::HumanResearchCost( next.earned, 0, 0, difficulty - difficulties.begin(), turn, area,
+				static_cast< gse::value::Int* >( rate )->value, 100, false );
+			if ( next.science >= required ) {
+				const auto discovered = next.target;
+				next.target = technology::Table::NONE;
+				++next.earned;
+				auto* receipt = ApplyResearch( GSE_CALL, player, next );
+				auto row = m_technologies.Get( discovered );
+				row.owners |= uint8_t( 1u << ( player + 1 ) );
+				m_technologies.Set( discovered, row );
+				return receipt;
+			}
+		}
+	}
 	return ApplyResearch( GSE_CALL, player, next );
 }
 
@@ -103,6 +135,14 @@ void Game::RollbackResearch( GSE_CALLABLE, int64_t player, int64_t token, int64_
 	if ( player < 0 || player >= technology::Research::PLAYERS ) { GSE_ERROR( gse::EC.GAME_ERROR, "Invalid research receipt player" ); }
 	const auto& record = m_research_receipts[ player ];
 	if ( !record || token != record->token || turn != record->turn || GetTurnId() != record->turn || !( m_research.Get( player ) == record->expected ) ) { GSE_ERROR( gse::EC.GAME_ERROR, "Research receipt is stale" ); }
+	if ( record->expected.earned > record->previous.earned ) {
+		const auto discovered = record->previous.target;
+		auto row = m_technologies.Get( discovered );
+		const auto bit = uint8_t( 1u << ( player + 1 ) );
+		if ( !( row.owners & bit ) ) { GSE_ERROR( gse::EC.GAME_ERROR, "Research ownership changed" ); }
+		row.owners &= ~bit;
+		m_technologies.Set( discovered, row );
+	}
 	m_research.Set( player, record->previous ); m_research_receipts[ player ].reset();
 }
 

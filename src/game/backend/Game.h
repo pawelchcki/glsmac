@@ -22,7 +22,7 @@
 #include "game/backend/turn/Turn.h"
 #include "game/backend/technology/Table.h"
 #include "game/backend/technology/Research.h"
-#include "game/backend/base/ProductionState.h"
+#include "game/backend/workshop/Operation.h"
 
 // TODO: remove those
 #include "game/backend/map/tile/Tile.h"
@@ -46,6 +46,7 @@ class Data;
 
 namespace game {
 namespace backend {
+namespace persistence { struct SavedWorld; }
 
 class Random;
 
@@ -326,6 +327,9 @@ CLASS2( Game, MTModule, gse::GCWrappable )
 	std::string ValidateJoinBase( int64_t unit_id, int64_t base_id, int64_t caller ) const;
 	gse::Value* JoinBase( GSE_CALLABLE, int64_t unit_id, int64_t base_id, int64_t caller );
 	void RollbackJoinBase( GSE_CALLABLE, int64_t token, int64_t base_id );
+	workshop::Quote WorkshopQuote( const workshop::Request& request ) const;
+	int64_t ApplyWorkshopOperation( GSE_CALLABLE, const workshop::Request& request, int64_t expected_cost, int64_t expected_credits );
+	void UndoWorkshopOperation( GSE_CALLABLE, int64_t token );
 	std::string ValidateUnitDisband( int64_t unit_id, int64_t caller, int64_t turn ) const;
 	size_t GetUnitDisbandBase( int64_t unit_id ) const;
 	gse::Value* DisbandUnit( GSE_CALLABLE, int64_t unit_id, int64_t caller, int64_t turn );
@@ -522,6 +526,7 @@ private:
 	std::string m_applying_event_id;
 	gse::Value* ApplyEventWithContext( const event::Event* event, const std::function< gse::Value*() >& apply );
 	void FinalizeAcceptedEvent( const event::Event* event, gse::Value* applied );
+	void PresentWorkshopNotice( GSE_CALLABLE, const event::Event* event, gse::Value* applied );
 	void FinalizeUnitDisbandEvent( const event::Event* event, gse::Value* applied );
 	struct FoundingRecord {
 		size_t unit_id = 0, base_id = 0, owner = 0, x = 0, y = 0;
@@ -543,6 +548,8 @@ private:
 	};
 	std::map< int64_t, JoiningRecord > m_joining_records;
 	int64_t m_next_joining_id = 0;
+	int64_t m_next_workshop_operation = 0;
+	std::map< int64_t, workshop::Operation > m_workshop_operations;
 	struct DisbandingRecord {
 		size_t unit_id = 0, owner = 0, x = 0, y = 0, next_base_id = 0, next_unit_id = 0;
 		uint64_t turn = 0;
@@ -557,6 +564,7 @@ private:
 
 private:
 	friend struct gse::tests::mocks::ProductionFixture;
+	friend struct persistence::SavedWorld;
 	friend class map::tile::TileManager;
 	friend class Player;
 	friend class map::Map;

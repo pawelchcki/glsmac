@@ -2,6 +2,7 @@
 
 #include <cstdint>
 #include <string>
+#include <vector>
 #include "types/Buffer.h"
 
 namespace game::backend::base {
@@ -12,9 +13,10 @@ struct ProductionState {
 	std::string choice_id;
 	int64_t minerals = 0;
 	int64_t last_processed_turn = 0;
+	std::vector< std::string > waiting;
 
 	bool operator==( const ProductionState& other ) const {
-		return choice_id == other.choice_id && minerals == other.minerals && last_processed_turn == other.last_processed_turn;
+		return choice_id == other.choice_id && minerals == other.minerals && last_processed_turn == other.last_processed_turn && waiting == other.waiting;
 	}
 	void Serialize( types::Buffer& buf ) const {
 		buf.WriteString( choice_id );

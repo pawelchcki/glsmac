@@ -16,8 +16,9 @@ public:
 		uint8_t priorities = 1; // Explore, Discover, Build, Conquer.
 		int64_t science = 0;
 		int64_t income_turn = 0;
+		int64_t earned = 0;
 		bool operator==( const State& other ) const {
-			return target == other.target && priorities == other.priorities && science == other.science && income_turn == other.income_turn;
+			return target == other.target && priorities == other.priorities && science == other.science && income_turn == other.income_turn && earned == other.earned;
 		}
 	};
 	const State& Get( size_t player ) const;

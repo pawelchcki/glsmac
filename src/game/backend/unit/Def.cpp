@@ -23,10 +23,13 @@ Def::Def( const std::string& id, const MoraleSet* moraleset, const def_type_t ty
 }
 
 bool Def::ValidCombat( const combat_t& combat ) {
-	if ( combat.reactor < 1 || combat.reactor > 4 || combat.offense < 0 || combat.offense > 99 || combat.defense < 0 || combat.defense > 99 ) { return false; }
+	if ( combat.reactor < 1 || combat.reactor > 4 || combat.offense < -1 || combat.offense > 99 || combat.defense < -1 || combat.defense > 99 ) { return false; }
 	if ( combat.kind == "psi" ) { return combat.offense == 0 && combat.defense == 0 && combat.reactor == 1; }
 	if ( combat.kind == "conventional" ) { return combat.offense > 0 && combat.defense > 0; }
-	if ( combat.kind == "civilian" ) { return combat.offense == 0 && combat.defense > 0; }
+	if ( combat.kind == "mixed" ) {
+		return ( combat.offense == -1 || combat.defense == -1 ) && combat.offense != 0 && combat.defense != 0;
+	}
+	if ( combat.kind == "civilian" ) { return combat.offense == 0 && combat.defense != 0; }
 	return false;
 }
 
@@ -40,7 +43,7 @@ Def::combat_t Def::ParseCombat( GSE_CALLABLE, const gse::value::object_propertie
 		const auto found = values.find( key );
 		if ( found == values.end() || found->second->type != gse::VT_INT ) { GSE_ERROR( gse::EC.INVALID_CALL, "Unit combat values must be integers" ); }
 		const auto number = static_cast< const gse::value::Int* >( found->second )->value;
-		if ( number < 0 || number > 99 ) { GSE_ERROR( gse::EC.INVALID_CALL, "Unit combat value is outside its supported range" ); }
+		if ( number < -1 || number > 99 ) { GSE_ERROR( gse::EC.INVALID_CALL, "Unit combat value is outside its supported range" ); }
 		return int( number );
 	};
 	combat.offense = integer( "offense" ); combat.defense = integer( "defense" ); combat.reactor = integer( "reactor" );
@@ -99,7 +102,7 @@ Def* Def::Deserialize( types::Buffer& buf, const UnitManager* manager ) {
 		combat_t combat;
 		combat.kind = buf.ReadString();
 		const auto offense = buf.ReadInt(); const auto defense = buf.ReadInt(); const auto reactor = buf.ReadInt();
-		if ( offense < 0 || offense > 99 || defense < 0 || defense > 99 || reactor < 1 || reactor > 4 ) { THROW( "Invalid serialized unit combat attributes" ); }
+		if ( offense < -1 || offense > 99 || defense < -1 || defense > 99 || reactor < 1 || reactor > 4 ) { THROW( "Invalid serialized unit combat attributes" ); }
 		combat.offense = int( offense ); combat.defense = int( defense ); combat.reactor = int( reactor );
 		def->SetCombat( combat );
 	}

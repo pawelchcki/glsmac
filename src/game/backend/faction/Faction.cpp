@@ -124,19 +124,26 @@ std::vector< std::string > Faction::ParseStartingTechnologies( GSE_CALLABLE, con
 }
 
 void Faction::SetEconomyBonuses( const economy_bonuses_t& bonuses ) {
-	if ( bonuses.starting_energy < 0 || bonuses.starting_energy > 1000000 ) { THROW( "Invalid faction starting energy bonus" ); }
+	if ( bonuses.starting_energy < 0 || bonuses.starting_energy > 1000000 || bonuses.research_per_base < 0 || bonuses.research_per_base > 1000000 ) { THROW( "Invalid faction starting energy bonus" ); }
 	m_economy_bonuses = bonuses;
 }
 
 Faction::economy_bonuses_t Faction::ParseEconomyBonuses( GSE_CALLABLE, const gse::value::object_properties_t& values ) {
-	if ( values.size() != 2 ) { GSE_ERROR( gse::EC.INVALID_CALL, "Faction economy requires starting energy and Terraform cost flag" ); }
+	if ( values.size() != 2 && !( values.size() == 3 && values.contains( "research_per_base" ) ) ) { GSE_ERROR( gse::EC.INVALID_CALL, "Invalid faction economic bonus fields" ); }
 	const auto energy = values.find( "starting_energy" ); const auto terraform = values.find( "terraform_cost_halved" );
 	if ( energy == values.end() || terraform == values.end() || energy->second->Deref()->type != gse::VT_INT || terraform->second->Deref()->type != gse::VT_BOOL ) {
 		GSE_ERROR( gse::EC.INVALID_CALL, "Invalid faction economy bonus types" );
 	}
 	const auto amount = static_cast< const gse::value::Int* >( energy->second->Deref() )->value;
 	if ( amount < 0 || amount > 1000000 ) { GSE_ERROR( gse::EC.INVALID_CALL, "Invalid faction starting energy bonus" ); }
-	return { amount, static_cast< const gse::value::Bool* >( terraform->second->Deref() )->value };
+	int64_t research = 0;
+	if ( const auto it = values.find( "research_per_base" ); it != values.end() ) {
+		auto* value = it->second->Deref();
+		if ( value->type != gse::VT_INT ) { GSE_ERROR( gse::EC.INVALID_CALL, "Invalid faction research bonus" ); }
+		research = static_cast< const gse::value::Int* >( value )->value;
+		if ( research < 0 || research > 1000000 ) { GSE_ERROR( gse::EC.INVALID_CALL, "Invalid faction research bonus" ); }
+	}
+	return { amount, static_cast< const gse::value::Bool* >( terraform->second->Deref() )->value, research };
 }
 
 const types::Buffer Faction::Serialize() const {
@@ -167,8 +174,9 @@ const types::Buffer Faction::Serialize() const {
 	buf.WriteString( "faction-starting-tech-v1" );
 	buf.WriteInt( m_starting_technologies.size() );
 	for ( const auto& token : m_starting_technologies ) { buf.WriteString( token ); }
-	if ( m_economy_bonuses.starting_energy || m_economy_bonuses.terraform_cost_halved ) {
+	if ( m_economy_bonuses.starting_energy || m_economy_bonuses.terraform_cost_halved || m_economy_bonuses.research_per_base ) {
 		buf.WriteString( "faction-economy-v1" ); buf.WriteInt( m_economy_bonuses.starting_energy ); buf.WriteBool( m_economy_bonuses.terraform_cost_halved );
+		if ( m_economy_bonuses.research_per_base ) { buf.WriteString( "faction-research-v1" ); buf.WriteInt( m_economy_bonuses.research_per_base ); }
 	}
 
 	return buf;
@@ -214,6 +222,10 @@ void Faction::Deserialize( types::Buffer buf ) {
 		if ( buf.ReadString() != "faction-economy-v1" ) { THROW( "Unknown faction economy extension" ); }
 		economy.starting_energy = buf.ReadInt(); economy.terraform_cost_halved = buf.ReadBool();
 	}
+	if ( buf.lenr < buf.lenw ) {
+		if ( buf.ReadString() != "faction-research-v1" ) { THROW( "Unknown faction research extension" ); }
+		economy.research_per_base = buf.ReadInt();
+	}
 	if ( buf.lenr != buf.lenw ) { THROW( "Trailing faction data" ); }
 	SetEconomyBonuses( economy );
 	SetStartingTechnologies( technologies );
@@ -245,6 +257,7 @@ WRAPIMPL_BEGIN( Faction )
 					{ "industry", VALUE( gse::value::Int,, m_industry ) },
 				} )
 			},
+			{ "research_per_base", VALUE( gse::value::Int,, m_economy_bonuses.research_per_base ) },
 			{ "economy_bonuses", VALUEEXT( gse::value::Object, GSE_CALL, {
 				{ "starting_energy", VALUE( gse::value::Int,, m_economy_bonuses.starting_energy ) },
 				{ "terraform_cost_halved", VALUE( gse::value::Bool,, m_economy_bonuses.terraform_cost_halved ) },

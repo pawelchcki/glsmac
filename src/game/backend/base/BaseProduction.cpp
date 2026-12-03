@@ -26,7 +26,8 @@ map::tile::Tile* Base::GetUnitProductionTile( const unit::Def* def ) const {
 		return true;
 	};
 	if ( def->GetMovementType() == unit::MT_LAND ) { return !m_tile->is_water_tile && !m_tile->IsLocked() ? m_tile : nullptr; }
-	if ( def->GetMovementType() != unit::MT_WATER || !def->CanTerraform() ) { return nullptr; }
+	if ( def->GetMovementType() == unit::MT_AIR && workshop::Catalog::Slot( def->m_id ) >= 64 ) { return allowed( m_tile ) ? m_tile : nullptr; }
+	if ( def->GetMovementType() != unit::MT_WATER || ( !def->CanTerraform() && workshop::Catalog::Slot( def->m_id ) < 64 ) ) { return nullptr; }
 	if ( m_tile->is_water_tile ) { return allowed( m_tile ) ? m_tile : nullptr; }
 	for ( auto* tile : { m_tile->W, m_tile->NW, m_tile->N, m_tile->NE, m_tile->E, m_tile->SE, m_tile->S, m_tile->SW } ) {
 		if ( tile && tile->is_water_tile && allowed( tile ) ) { return tile; }
@@ -74,9 +75,21 @@ Base::ProductionResult Base::CompleteUnitProduction( GSE_CALLABLE, const Product
 			record->worked_node = m_worked_tiles.extract( record->worked );
 			record->worked->CustomUnset( "working_pop" );
 		}
+		auto& catalog = m_owner->GetPlayer()->m_workshop;
+		const auto* design = catalog.FindChoice( m_production.choice_id );
+		const bool authored = design && design->slot >= 64;
+		const bool first = authored && !design->prototyped;
+		const bool trained = design && ( design->ability1 == 14 || design->ability2 == 14 );
+		const bool command_center = def->GetMovementType() == unit::MT_LAND && m_facilities.contains( "COMMAND_CENTER" );
+		const unit::morale_t morale = 1 + int( first ) + int( trained ) + ( command_center ? 2 : 0 );
+		if ( first ) {
+			record->previous_catalog = catalog;
+			catalog.Complete( m_production.choice_id );
+			record->expected_catalog = catalog;
+		}
 		m_production = next;
-		created = std::make_unique< unit::Unit >( GSE_CALL, um, record->unit_id, def, m_owner, destination, def->m_movement_per_turn, 1, 1.0f, false );
-		if ( def->CanTerraform() ) { created->SetTerraformHomeFromProduction( this ); }
+		created = std::make_unique< unit::Unit >( GSE_CALL, um, record->unit_id, def, m_owner, destination, def->m_movement_per_turn, morale, 1.0f, false );
+		if ( def->CanTerraform() || authored ) { created->SetHomeFromProduction( this ); }
 		record->identity = static_cast< gse::value::Object* >( created->Wrap( GSE_CALL ) );
 		// Lifecycle listeners may observe the completed state and consume random
 		// draws. Native field/custom setters and event queueing are guarded;
@@ -90,12 +103,13 @@ Base::ProductionResult Base::CompleteUnitProduction( GSE_CALLABLE, const Product
 		record->expected_unit = unit::Unit::Serialize( created.get() ).ToString();
 		record->expected_rng = m_game->GetRandom()->GetStateString();
 		record->next_unit_id = unit::Unit::GetNextId();
-		ProductionResult result { record->previous, "", record->token };
+		ProductionResult result { record->previous, "", record->token, first, authored ? record->unit_id : 0 };
 		m_next_production_receipt = record->token;
 		m_unit_production = std::move( record );
 		created.release();
 		return result;
 	} catch ( ... ) {
+		if ( record->previous_catalog ) { m_owner->GetPlayer()->m_workshop = std::move( *record->previous_catalog ); }
 		if ( created ) { um->m_units.erase( created->m_id ); destination->units.erase( created->m_id ); created.reset(); }
 		m_production = record->previous;
 		if ( !record->citizen.empty() ) {
@@ -120,7 +134,7 @@ void Base::RollbackUnitProduction( GSE_CALLABLE, const int64_t receipt ) {
 	auto& record = *m_unit_production;
 	auto* um = m_game->GetUM();
 	auto* produced = um->GetUnit( record.unit_id );
-	if ( !produced || record.identity->wrapobj != produced || produced->m_animation_id || unit::Unit::Serialize( produced ).ToString() != record.expected_unit || Serialize( this ).ToString() != record.expected_base || m_game->GetRandom()->GetStateString() != record.expected_rng || unit::Unit::GetNextId() != record.next_unit_id || ( !record.citizen.empty() && m_pops.count( record.citizen.key() ) ) ) { GSE_ERROR( gse::EC.GAME_ERROR, "Unit production receipt is stale" ); }
+	if ( ( record.expected_catalog && !( m_owner->GetPlayer()->m_workshop == *record.expected_catalog ) ) || !produced || record.identity->wrapobj != produced || produced->m_animation_id || unit::Unit::Serialize( produced ).ToString() != record.expected_unit || Serialize( this ).ToString() != record.expected_base || m_game->GetRandom()->GetStateString() != record.expected_rng || unit::Unit::GetNextId() != record.next_unit_id || ( !record.citizen.empty() && m_pops.count( record.citizen.key() ) ) ) { GSE_ERROR( gse::EC.GAME_ERROR, "Unit production receipt is stale" ); }
 	if ( record.worked && ( record.worked->CustomHas( "working_pop" ) || m_worked_tiles.count( record.worked ) ) ) { GSE_ERROR( gse::EC.GAME_ERROR, "Produced unit's former worker tile is no longer free" ); }
 	// All receipt validation precedes removal. Native undo intentionally avoids
 	// extensible lifecycle callbacks while the unit/citizen graph is changing.
@@ -131,6 +145,7 @@ void Base::RollbackUnitProduction( GSE_CALLABLE, const int64_t receipt ) {
 	produced->GetTile()->units.erase( produced->m_id );
 	um->m_units.erase( produced->m_id );
 	delete produced;
+	if ( record.previous_catalog ) { m_owner->GetPlayer()->m_workshop = std::move( *record.previous_catalog ); }
 	m_production = record.previous;
 	m_game->GetRandom()->SetState( util::random::Random::GetStateFromString( record.previous_rng ) );
 	unit::Unit::SetNextId( record.previous_unit_id );

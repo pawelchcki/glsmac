@@ -45,7 +45,8 @@ Player::Player(
 	, m_difficulty_level( difficulty_level ) {}
 
 Player::Player( const Player* const other )
-	: m_is_connected( other->m_is_connected )
+	: m_workshop( other->m_workshop )
+	, m_is_connected( other->m_is_connected )
 	, m_name( other->m_name )
 	, m_role( other->m_role )
 	, m_slot( other->m_slot )
@@ -180,14 +181,14 @@ void Player::AddProductionChoice( GSE_CALLABLE, const std::string& id, const gse
 		const auto& unit_id = static_cast< gse::value::String* >( id_it->second )->value;
 		const auto* um = GetGame()->GetUM();
 		const auto* def = um ? um->GetUnitDef( unit_id ) : nullptr;
-		if ( !def || def->m_type != unit::DT_STATIC || ( def->GetMovementType() != unit::MT_LAND && !( def->GetMovementType() == unit::MT_WATER && def->CanTerraform() ) ) ) { GSE_ERROR( gse::EC.GAME_ERROR, "Unit production requires a static land unit or naval worker" ); }
+		if ( !def || def->m_type != unit::DT_STATIC || ( def->GetMovementType() != unit::MT_LAND && !( def->GetMovementType() == unit::MT_WATER && def->CanTerraform() ) && workshop::Catalog::Slot( def->m_id ) < 64 ) ) { GSE_ERROR( gse::EC.GAME_ERROR, "Unit production requires a static land unit or naval worker" ); }
 		const auto integer = [ & ]( const std::string& key ) {
 			const auto it = data.find( key );
 			if ( it == data.end() || it->second->type != gse::VT_INT ) { GSE_ERROR( gse::EC.GAME_ERROR, "Unit production needs integer " + key ); }
 			return static_cast< gse::value::Int* >( it->second )->value;
 		};
 		const auto cost = integer( "cost" ); const auto rows = integer( "cost_rows" ); const auto population = integer( "population_cost" );
-		if ( cost <= 0 || rows <= 0 || rows > std::numeric_limits< int64_t >::max() / 10 || population != ( unit_id == "ColonyPod" ? 1 : 0 ) ) { GSE_ERROR( gse::EC.GAME_ERROR, "Invalid land unit production recipe" ); }
+		if ( cost <= 0 || rows <= 0 || rows > std::numeric_limits< int64_t >::max() / 10 || population != base::production::Unit::PopulationCost( unit_id ) ) { GSE_ERROR( gse::EC.GAME_ERROR, "Invalid land unit production recipe" ); }
 		production = new base::production::Unit( unit_id, cost, rows, population );
 	}
 	else if ( type == "custom" ) {
@@ -230,26 +231,57 @@ std::optional< int64_t > Player::GetUnitMineralCost( const std::string& unit_id 
 	return price;
 }
 
-gse::value::Array* Player::GetProductionChoices( GSE_CALLABLE ) const {
+bool Player::HasStockpileProject() const {
+	if ( m_workshop.faction ) { return true; }
+	const auto* bm = GetGame()->GetBM();
+	if ( !bm ) { return false; }
+	for ( const auto& [id, base] : bm->GetBases() ) {
+		if ( base->m_owner == m_slot && base->GetProductionState().choice_id == "STOCKPILE_ENERGY" ) { return true; }
+	}
+	return false;
+}
+
+gse::value::Array* Player::GetProductionChoices( GSE_CALLABLE, const base::Base* city, bool include_current ) const {
 	gse::value::array_elements_t choices;
 	std::vector< std::string > ids;
 	for ( const auto& choice : m_production_choices ) { ids.push_back( choice.first ); }
-	std::sort( ids.begin(), ids.end() );
+	// The city picker groups faction designs ahead of basic units and facilities.
+	const auto rank = [&]( const std::string& id ) -> int64_t {
+		if ( !city || !m_workshop.faction ) { return 0; }
+		const auto slot = workshop::Catalog::Slot( id );
+		if ( slot >= 64 ) { return slot; }
+		if ( id == "SCOUT_PATROL" ) { return 512; }
+		if ( id == "COLONY_POD" ) { return 513; }
+		if ( id == "FORMERS" ) { return 514; }
+		return id == "STOCKPILE_ENERGY" ? 516 : 515;
+	};
+	std::sort( ids.begin(), ids.end(), [&]( const auto& a, const auto& b ) { return std::pair{rank(a), a} < std::pair{rank(b), b}; } );
 	const auto* bm = GetGame()->GetBM();
 	for ( const auto& id : ids ) {
 		const auto* choice = m_production_choices.at( id );
 		if ( choice->GetType() == base::production::Production::PT_UNIT ) {
+			const auto* row = m_workshop.FindChoice( id );
+			const bool current = city && include_current && city->GetProductionState().choice_id == id;
+			if ( row && row->obsolete && !current ) { continue; }
 			const auto* recipe = static_cast< const base::production::Unit* >( choice );
 			const auto* um = GetGame()->GetUM();
 			const auto* def = um ? um->GetUnitDef( recipe->unit_id ) : nullptr;
-			if ( !def || def->m_type != unit::DT_STATIC || ( def->GetMovementType() != unit::MT_LAND && !( def->GetMovementType() == unit::MT_WATER && def->CanTerraform() ) ) ) { continue; }
+			if ( !def || def->m_type != unit::DT_STATIC || ( def->GetMovementType() != unit::MT_LAND && !( def->GetMovementType() == unit::MT_WATER && def->CanTerraform() ) && workshop::Catalog::Slot( def->m_id ) < 64 ) ) { continue; }
+			if ( city && !current && workshop::Catalog::Slot( recipe->unit_id ) >= 64 && !city->GetUnitProductionTile( def ) ) { continue; }
 			choices.push_back( VALUEEXT( gse::value::Object, GSE_CALL, {
 				{ "id", VALUE( gse::value::String,, id ) }, { "type", VALUE( gse::value::String,, "unit" ) },
-				{ "unit_id", VALUE( gse::value::String,, recipe->unit_id ) }, { "name", VALUE( gse::value::String,, def->m_name ) },
-				{ "description", VALUE( gse::value::String,, "" ) }, { "cost", VALUE( gse::value::Int,, recipe->GetMineralCost( GetGame(), this ) ) },
+				{ "unit_id", VALUE( gse::value::String,, recipe->unit_id ) }, { "name", VALUE( gse::value::String,, row && row->slot >= 64 ? row->name : def->m_name ) },
+				{ "description", VALUE( gse::value::String,, "" ) }, { "cost", VALUE( gse::value::Int,, recipe->GetMineralCost( GetGame(), this, city && city->m_facilities.contains( "SKUNKWORKS" ) ) ) },
 				{ "population_cost", VALUE( gse::value::Int,, recipe->population_cost ) },
 			} ) );
 			continue;
+		}
+		if ( id == "STOCKPILE_ENERGY" && choice->GetType() == base::production::Production::PT_CUSTOM && HasStockpileProject() ) {
+			choices.push_back( VALUEEXT( gse::value::Object, GSE_CALL, {
+				{ "id", VALUE( gse::value::String,, id ) }, { "type", VALUE( gse::value::String,, "stockpile" ) },
+				{ "name", VALUE( gse::value::String,, "Stockpile Energy" ) }, { "description", VALUE( gse::value::String,, "Minerals to Energy" ) },
+				{ "cost", VALUE( gse::value::Int,, 0 ) },
+			} ) );
 		}
 		if ( choice->GetType() != base::production::Production::PT_FACILITY || !bm ) { continue; }
 		const auto& facility_id = static_cast< const base::production::Facility* >( choice )->GetFacilityId();
@@ -274,7 +306,8 @@ void Player::RemoveProductionChoice( GSE_CALLABLE, const std::string& id ) {
 	if ( it == m_production_choices.end() ) { GSE_ERROR( gse::EC.GAME_ERROR, "Unknown production choice: " + id ); }
 	if ( const auto* bm = GetGame()->GetBM() ) {
 		for ( const auto& base : bm->GetBases() ) {
-			if ( base.second->m_owner == m_slot && base.second->GetProductionState().choice_id == id ) {
+			const auto& state = base.second->GetProductionState();
+			if ( base.second->m_owner == m_slot && ( state.choice_id == id || std::find( state.waiting.begin(), state.waiting.end(), id ) != state.waiting.end() ) ) {
 				GSE_ERROR( gse::EC.GAME_ERROR, "Production choice is active at a base" );
 			}
 		}
@@ -385,6 +418,18 @@ WRAPIMPL_BEGIN( Player )
 		return VALUE( gse::value::Undefined );
 	};
 	WRAPIMPL_PROPS
+			{ "get_workshop", NATIVE_CALL( this ) {
+				N_EXPECT_ARGS( 0 ); return m_workshop.Wrap( GSE_CALL );
+			} ) },
+			{ "set_workshop", NATIVE_CALL( this, game ) {
+				N_EXPECT_ARGS( 1 ); game->CheckRW( GSE_CALL ); CheckCustomMutation( GSE_CALL );
+				try { m_workshop = workshop::Catalog::Read( GSE_CALL, arguments[0]->Deref(), m_slotnum + 1 ); }
+				catch ( const std::invalid_argument& error ) { GSE_ERROR( gse::EC.INVALID_CALL, error.what() ); }
+				return VALUE( gse::value::Undefined );
+			} ) },
+			{ "get_mineral_row_cost", NATIVE_CALL( this, game ) {
+				N_EXPECT_ARGS( 0 ); return VALUE( gse::value::Int,, base::DeclaredMineralCost( game, this, 10, 1 ) );
+			} ) },
 			{ "get_energy_revision", NATIVE_CALL( handle = m_energy_handle ) {
 				N_EXPECT_ARGS( 0 ); auto* player = *handle;
 				if ( !player ) { GSE_ERROR( gse::EC.INVALID_CALL, "Player no longer exists" ); }
@@ -586,9 +631,10 @@ const types::Buffer Player::Serialize() const {
 		m_production_choices.at( id )->Serialize( buf );
 	}
 
-	if ( m_energy_initialized || m_energy_initialization_allowed || m_energy_credits != 0 || m_energy_income_turn != 0 ) {
+	if ( m_workshop.faction || m_energy_initialized || m_energy_initialization_allowed || m_energy_credits != 0 || m_energy_income_turn != 0 ) {
 		buf.WriteString( "energy-ledger-v2" ); buf.WriteBool( m_energy_initialized ); buf.WriteBool( m_energy_initialization_allowed ); buf.WriteInt( m_energy_credits ); buf.WriteInt( m_energy_income_turn );
 	}
+	if ( m_workshop.faction ) { buf.WriteString( "workshop-v1" ); m_workshop.Serialize( buf ); }
 	return buf;
 }
 
@@ -620,7 +666,13 @@ void Player::Deserialize( types::Buffer buf ) {
 		energy = buf.ReadInt(); income_turn = buf.ReadInt();
 		if ( energy < 0 || income_turn < 0 || ( initialized && allowed ) ) { THROW( "invalid player energy ledger" ); }
 	}
+	workshop::Catalog catalog;
+	if ( buf.lenr != buf.lenw ) {
+		if ( buf.ReadString() != "workshop-v1" ) { THROW( "Unknown player snapshot extension" ); }
+		catalog = workshop::Catalog::Deserialize( buf );
+	}
 	if ( buf.lenr != buf.lenw ) { THROW( "trailing player snapshot data" ); }
+	m_workshop = std::move( catalog );
 	m_energy_credits = energy; m_energy_income_turn = income_turn; m_energy_initialized = initialized; m_energy_initialization_allowed = allowed; m_energy_receipts.clear(); m_energy_revision = 0;
 	for ( auto& choice : choices ) { m_production_choices.emplace( choice.first, choice.second.release() ); }
 
