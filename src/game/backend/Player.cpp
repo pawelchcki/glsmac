@@ -46,6 +46,7 @@ Player::Player(
 
 Player::Player( const Player* const other )
 	: m_workshop( other->m_workshop )
+	, m_social( other->m_social )
 	, m_is_connected( other->m_is_connected )
 	, m_name( other->m_name )
 	, m_role( other->m_role )
@@ -354,6 +355,7 @@ int64_t Player::ChangeEnergy( GSE_CALLABLE, const int64_t delta, const int64_t e
 
 void Player::FinalizeAcceptedEnergy( const std::string& event_id ) {
 	if ( event_id.empty() ) { return; }
+	std::erase_if(m_social_receipts, [&](const auto& entry) { return entry.second.acceptance_context == event_id; });
 	for ( auto it = m_energy_receipts.begin(); it != m_energy_receipts.end(); ) {
 		if ( it->second.acceptance_context == event_id ) { it = m_energy_receipts.erase( it ); }
 		else { ++it; }
@@ -607,6 +609,7 @@ WRAPIMPL_BEGIN( Player )
 				} )
 			},
 		};
+	BindSocial( GSE_CALL, properties );
 WRAPIMPL_END_PTR()
 
 UNWRAPIMPL_PTR( Player )
@@ -631,10 +634,11 @@ const types::Buffer Player::Serialize() const {
 		m_production_choices.at( id )->Serialize( buf );
 	}
 
-	if ( m_workshop.faction || m_energy_initialized || m_energy_initialization_allowed || m_energy_credits != 0 || m_energy_income_turn != 0 ) {
+	if ( m_workshop.faction || m_social != social::State{} || m_energy_initialized || m_energy_initialization_allowed || m_energy_credits != 0 || m_energy_income_turn != 0 ) {
 		buf.WriteString( "energy-ledger-v2" ); buf.WriteBool( m_energy_initialized ); buf.WriteBool( m_energy_initialization_allowed ); buf.WriteInt( m_energy_credits ); buf.WriteInt( m_energy_income_turn );
 	}
 	if ( m_workshop.faction ) { buf.WriteString( "workshop-v1" ); m_workshop.Serialize( buf ); }
+	if ( m_social != social::State{} ) { WriteSocialState(buf); }
 	return buf;
 }
 
@@ -667,12 +671,21 @@ void Player::Deserialize( types::Buffer buf ) {
 		if ( energy < 0 || income_turn < 0 || ( initialized && allowed ) ) { THROW( "invalid player energy ledger" ); }
 	}
 	workshop::Catalog catalog;
+	social::State social;
 	if ( buf.lenr != buf.lenw ) {
-		if ( buf.ReadString() != "workshop-v1" ) { THROW( "Unknown player snapshot extension" ); }
-		catalog = workshop::Catalog::Deserialize( buf );
+		const auto version = buf.ReadString();
+		if ( version == "workshop-v1" ) {
+			catalog = workshop::Catalog::Deserialize( buf );
+			if ( buf.lenr != buf.lenw ) {
+				if ( buf.ReadString() != "player-social-v1" ) { THROW( "Unknown player social snapshot" ); }
+				social = ReadSocialState(buf);
+			}
+		} else if ( version == "player-social-v1" ) { social = ReadSocialState(buf); }
+		else { THROW( "Unknown player snapshot extension" ); }
 	}
 	if ( buf.lenr != buf.lenw ) { THROW( "trailing player snapshot data" ); }
 	m_workshop = std::move( catalog );
+	m_social = social; m_social_receipts.clear(); m_social_revision = 0;
 	m_energy_credits = energy; m_energy_income_turn = income_turn; m_energy_initialized = initialized; m_energy_initialization_allowed = allowed; m_energy_receipts.clear(); m_energy_revision = 0;
 	for ( auto& choice : choices ) { m_production_choices.emplace( choice.first, choice.second.release() ); }
 

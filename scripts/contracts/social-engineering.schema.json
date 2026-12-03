@@ -1,0 +1,26 @@
+{
+  "version": "1",
+  "mutable": [],
+  "types": {
+    "EnergyRates": {
+      "economy": "int64",
+      "psych": "int64",
+      "labs": "int64"
+    },
+    "AllocationStep": {
+      "schema": "version",
+      "rates": "EnergyRates",
+      "economy_locked": "bool",
+      "psych_locked": "bool",
+      "labs_locked": "bool",
+      "index": "int64",
+      "increase": "bool"
+    }
+  },
+  "entrypoints": {
+    "game/social-engineering:adjust": {
+      "input": "AllocationStep",
+      "output": "EnergyRates"
+    }
+  }
+}

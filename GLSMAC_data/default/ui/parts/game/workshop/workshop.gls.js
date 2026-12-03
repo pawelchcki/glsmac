@@ -72,10 +72,10 @@ return {
 			if (e.code == 'U' && e.modifiers == {ctrl: true}) { return this.upgrade(); }
 			return false;
 		};
-		owner.listen(p.game, 'workshop_proposal', (e) => {
-			if (!state.alive || state.session != null || p.game.get_player().id != e.player_id) { return; }
-			const slots = #clone(e.slots); const s = open(null, true); s.surface.hide();
-			const choose_research = () => { s.close(); p.modules.research.open(); };
+		let pending_slots = [];
+		const review = (slots, after, technology) => {
+			const s = open(null, true); s.surface.hide();
+			const choose_research = () => { s.close(); after(); };
 			const proposal = () => {
 				if (#sizeof(slots) == 0) { choose_research(); return; }
 				s.dialogs.confirm('OPERATIONS DIRECTOR', ['Review the newly designed units?'], 'Yes.', () => {
@@ -86,9 +86,22 @@ return {
 					};
 				}, choose_research, 'No.');
 			};
-			if (#typeof(e.technology) == 'String' && e.technology != '') {
-				s.dialogs.notice('RESEARCH BREAKTHROUGH', [e.technology], proposal);
+			if (#typeof(technology) == 'String' && technology != '') {
+				s.dialogs.notice('RESEARCH BREAKTHROUGH', [technology], proposal);
 			} else { proposal(); }
+		};
+		this.review_proposal = (after) => {
+			if (#sizeof(pending_slots) == 0) { return false; }
+			const slots = pending_slots; pending_slots = [];
+			review(slots, after, ''); return true;
+		};
+		owner.listen(p.game, 'workshop_proposal', (e) => {
+			if (!state.alive || p.game.get_player().id != e.player_id) { return; }
+			if (#is_defined(p.game.get_research_report) && p.game.get_research_report(e.player_id).stage != 0) {
+				pending_slots = #clone(e.slots);
+			} else if (state.session == null) {
+				review(#clone(e.slots), () => { p.modules.research.open(); }, e.technology);
+			}
 		});
 	},
 };

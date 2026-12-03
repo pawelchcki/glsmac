@@ -1,7 +1,9 @@
+const probes = #include('../probe_operations');
 const starvation = #include('../base_starvation');
 return {
 
 	validate: (e) => {
+		if (probes.pending(e.game) != null) { return 'Acknowledge the Operations Director report'; }
 		if (starvation.pending(e.game)) { return 'Confirm pending starvation before completing turn'; }
 		if (e.game.has_pending_actions(e.caller)) { return 'Wait for accepted unit actions to finish'; }
 		if (e.game.is_turn_complete(e.caller)) {
@@ -28,6 +30,8 @@ return {
 				}
 			}
 			if (everybody_completed_turn) {
+				const mission = probes.rival(e.game);
+				if (mission != null) { e.game.set('probe_operation', mission); return mission; }
 				#include('../energy_income').enqueue(e.game);
 				e.game.event('advance_turn', {
 					turn_id: e.game.get_turn() + 1
@@ -39,7 +43,10 @@ return {
 
 	rollback: (e) => {
 		if (#typeof(e.applied) == 'Int') { e.game.council.rollback(e.applied); }
-		else { e.game.uncomplete_turn(e.caller); }
+		else {
+			if (#typeof(e.applied) == 'Object' && probes.pending(e.game) == e.applied) { e.game.set('probe_operation',null); }
+			e.game.uncomplete_turn(e.caller);
+		}
 	},
 
 };

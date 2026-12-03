@@ -32,6 +32,10 @@ behavior.scenario('Retained diplomatic relationships and repeated Treaty, Vendet
 	f.reply('open'); f.reply('continue'); f.reply('surrender'); f.reply('confirm');
 	test.assert(flags() == 15); f.reply('continue'); f.reply('continue'); f.reply('continue'); f.reply('end_call');
 	test.assert(flags() == 15 && game.diplomacy.flags(1,0) % 32 == 15);
+	test.assert(game.get_relationship(0,1) == game.diplomacy.flags(0,1) && game.get_contacts() == [1]);
+	const before = game.get_relationship(0,1);
+	f.with_write(() => { game.set_relationship(0,1,before,0); });
+	test.assert(game.get_contacts() == [] && game.diplomacy.flags(0,1) == 0 && game.get_relationship(1,0) % 32 == 15);
 	f.retire();
 });
 behavior.scenario('Unit and base gifts change ownership through live events', () => {

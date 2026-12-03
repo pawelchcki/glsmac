@@ -53,6 +53,7 @@
 #include "game/backend/base/Base.h"
 #include "game/backend/map/Map.h"
 #include "game/backend/map/tile/Tile.h"
+#include "game/backend/map/tile/Tiles.h"
 #include "ui/UI.h"
 #include "ui/dom/Widget.h"
 #include "widget/Minimap.h"
@@ -999,6 +1000,7 @@ void Game::ProcessRequest( const FrontendRequest* request ) {
 
 				Log( "Updating tile: " + tile->GetCoords().ToString() );
 				tile->Update( tile_data );
+				m_tm->SetLandmark( tile, tile_data.landmark );
 				if ( m_tm->GetSelectedTile() == tile ) { UpdateTilePreview( tile ); }
 			}
 			break;
@@ -1114,6 +1116,10 @@ void Game::ProcessRequest( const FrontendRequest* request ) {
 		}
 		case FrontendRequest::FR_UNIT_SPAWN: {
 			const auto& d = request->data.unit_spawn;
+			if ( d.slot_index == backend::unit::PLANET_OWNER && !m_slots.contains( d.slot_index ) ) {
+				DefineSlot( d.slot_index, nullptr );
+				m_um->DefineSlotBadges( d.slot_index, nullptr );
+			}
 			const auto& tc = d.tile_coords;
 			const auto& rc = d.render_coords;
 			m_um->SpawnUnit(
@@ -1147,23 +1153,19 @@ void Game::ProcessRequest( const FrontendRequest* request ) {
 			ASSERT( unit, "unit is null" );
 			unit->SetMovement( d.movement );
 			unit->SetHealth( d.health );
+			unit->SetMorale( d.morale, *d.morale_string );
 			unit->SetOrder( d.order );
 			const auto& c = unit->GetTile()->GetCoords();
 			if ( d.tile_coords.x != c.x || d.tile_coords.y != c.y ) {
-				/*MoveUnit(
-					unit,
-					GetTile(
-						{
-							d.tile_coords.x,
-							d.tile_coords.y
-						}
-					), {
-						d.render_coords.x,
-						d.render_coords.y,
-						d.render_coords.z,
-					}
-				);*/
-				THROW( "deprecated, shouldnt be here" );
+				if ( !unit->IsPlanetOwned() && !unit->IsProbeTeam() ) { THROW( "Unexpected unit relocation outside movement transport" ); }
+				auto* previous = unit->GetTile();
+				auto* destination = m_tm->GetTile( { d.tile_coords.x, d.tile_coords.y } );
+				unit->SetTile( destination );
+				unit->Refresh();
+				RenderTile( previous, m_um->GetSelectedUnit() );
+				RenderTile( destination, m_um->GetSelectedUnit() );
+				RefreshSelectedTileIf( previous, m_um->GetSelectedUnit() );
+				RefreshSelectedTileIf( destination, m_um->GetSelectedUnit() );
 			}
 			else {
 				unit->Refresh();
@@ -1415,6 +1417,8 @@ void Game::Initialize(
 			auto* tile = m_tm->GetTile( x, y );
 			//Log( "Initializing tile: " + tile->GetCoords().ToString() );
 			tile->Update( tiles->at( y * m_map_data.width + x / 2 ), tile_states->at( y * m_map_data.width + x / 2 ) );
+			const auto label = m_game->GetMap()->GetTilesPtr()->landmarks.Get( y * ( m_map_data.width / 2 ) + x / 2 );
+			if ( !label.empty() ) { m_tm->SetLandmark( tile, label ); }
 		}
 	}
 
@@ -1654,6 +1658,13 @@ void Game::Initialize(
 											auto* unit = um->GetUnit( unit_id );
 											if ( !unit ) { return; }
 											auto* dst_tile = game->GetMap()->GetTile( target_coords.x, target_coords.y );
+											if (unit->m_def->m_id == "ProbeTeam" && dst_tile->base && dst_tile->base->m_owner != unit->m_owner) {
+												game->Event(GSE_CALL, "probe_operations", {
+													{"action", VALUE(gse::value::String,, "begin")}, {"unit_id", VALUE(gse::value::Int,, unit_id)},
+													{"base_id", VALUE(gse::value::Int,, dst_tile->base->m_id)}, {"turn", VALUE(gse::value::Int,, game->GetTurnId())},
+												});
+												return;
+											}
 											if ( !defender_id ) {
 												game->Event(
 													GSE_CALL, "move_unit", {

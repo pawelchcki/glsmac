@@ -31,7 +31,11 @@ std::string Game::ValidateFoundBaseUnit( const int64_t unit_id, const int64_t ca
 	if ( !unit ) { return "Colony unit no longer exists"; }
 	if ( !unit->m_owner || unit->m_owner->GetIndex() != size_t( caller ) || !unit->m_owner->GetPlayer() ) { return "Colony unit belongs to another player"; }
 	if ( unit->m_def->m_id != "ColonyPod" || unit->m_def->GetMovementType() != unit::MT_LAND ) { return "Unit cannot found a land base"; }
-	if ( unit->m_owner->GetPlayer()->IsTurnCompleted() ) { return "Player has completed the turn"; }
+	const auto* player = unit->m_owner->GetPlayer();
+	// Offline rivals act during host upkeep after their automatic turn-complete marker.
+	const bool computer_upkeep = player->GetRole() == Player::PR_COMPUTER && m_state->IsMaster() &&
+		!m_state->m_connection && m_state->m_settings.local.game_mode == settings::LocalSettings::GM_SINGLEPLAYER;
+	if ( player->IsTurnCompleted() && !computer_upkeep ) { return "Player has completed the turn"; }
 	if ( !std::isfinite( unit->m_movement ) || unit->m_movement <= 0 || !std::isfinite( unit->m_health ) || unit->m_health <= 0 || unit->m_animation_id ) { return "Colony unit is not ready"; }
 	const auto* tile = unit->GetTile();
 	if ( !tile || tile->is_water_tile || tile->base || tile->IsLocked() ) { return "Base needs an unlocked empty land tile"; }
@@ -75,6 +79,7 @@ gse::Value* Game::FoundBase( GSE_CALLABLE, const int64_t unit_id, const int64_t 
 	record.unit_id = unit_id; record.owner = caller; record.x = tile->coord.x; record.y = tile->coord.y;
 	record.def = unit->m_def->m_id; record.movement = unit->m_movement; record.morale = unit->m_morale; record.health = unit->m_health; record.moved = unit->m_moved_this_turn;
 	record.order = unit->GetOrder();
+	record.unit_snapshot = unit::Unit::Serialize( unit ).ToString();
 	record.previous_rng = m_random->GetStateString(); record.previous_base_id = base::Base::GetNextId(); record.next_unit_id = unit::Unit::GetNextId();
 	record.base_id = record.previous_base_id;
 	const auto old_names = m_bm->m_registered_base_names;
@@ -120,6 +125,10 @@ gse::Value* Game::FoundBase( GSE_CALLABLE, const int64_t unit_id, const int64_t 
 			worked->CustomSet( "working_pop", pop->Wrap( GSE_CALL ) );
 			created->m_worked_tiles.insert( worked );
 			record.worked_x = worked->coord.x; record.worked_y = worked->coord.y;
+		}
+		if ( unit->m_owner->GetPlayer()->GetRole() == Player::PR_COMPUTER &&
+			unit->m_owner->GetPlayer()->GetProductionChoice( "SCOUT_PATROL" ) ) {
+			created->m_production = { "SCOUT_PATROL", 10, static_cast<int64_t>(GetTurnId()) };
 		}
 		m_bm->SpawnBase( GSE_CALL, created.get() );
 		if ( created->m_pops.size() != 1 || !created->m_facilities.empty() ) { GSE_ERROR( gse::EC.GAME_ERROR, "Founding initialization changed the initial citizen or facilities" ); }
@@ -181,8 +190,10 @@ void Game::RollbackFoundBase( GSE_CALLABLE, const int64_t token, const int64_t b
 	}
 	auto* def = m_um->GetUnitDef( record.def );
 	if ( !def ) { GSE_ERROR( gse::EC.GAME_ERROR, "Colony prototype no longer exists" ); }
-	auto restored = std::make_unique< unit::Unit >( GSE_CALL, m_um, record.unit_id, def, &m_state->m_slots->GetSlot( record.owner ), m_map->GetTile( record.x, record.y ), record.movement, record.morale, record.health, record.moved );
-	restored->SetOrder( record.order );
+	types::Buffer snapshot( record.unit_snapshot );
+	auto restored = std::unique_ptr<unit::Unit>( unit::Unit::Deserialize( GSE_CALL, snapshot, m_um ) );
+	std::unique_ptr<unit::Def> decoded( restored->m_def );
+	restored->m_def = def;
 	// Undo emits frontend changes, but does not invoke extensible callbacks on
 	// a half-removed object. The journal has already validated the whole undo.
 	base->ClearWorkedTiles();

@@ -4,6 +4,7 @@
 #include "gse/Value.h"
 #include <map>
 #include <optional>
+#include <set>
 
 namespace game::backend {
 class Game;
@@ -17,6 +18,7 @@ public:
 	void SeeTile( int owner, int x, int y, int width, int height );
 	void Reveal( int owner, int x, int y, int width, int height, bool city );
 	void Exchange( int a, int b );
+	void CollectKnownTiles( int owner, std::set<int64_t>& tiles ) const;
 	unsigned Mask( int x, int y, int width, int height ) const;
 	types::Buffer Serialize() const;
 	void Deserialize( types::Buffer buffer, int width, int height );

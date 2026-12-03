@@ -185,6 +185,19 @@ return (game) => {
 			morale: 1,
 		});
 
+		const colony_grants = game.get('starting_colony_pods');
+		if (tile.is_land && #is_defined(colony_grants) && #is_defined(colony_grants[faction.id])) {
+			for (let i = 0; i < colony_grants[faction.id]; i++) {
+				game.event('spawn_unit', {owner:player, tile:tile, type:'ColonyPod', health:1.0, morale:1});
+			}
+		}
+		const probe_grants = game.get('starting_probe_teams');
+		if (tile.is_land && #is_defined(probe_grants) && #is_defined(probe_grants[faction.id])) {
+			for (let i = 0; i < probe_grants[faction.id]; i++) {
+				game.event('spawn_unit', {owner:player, tile:tile, type:'ProbeTeam', health:1.0, morale:1});
+			}
+		}
+
 	}
 
 };

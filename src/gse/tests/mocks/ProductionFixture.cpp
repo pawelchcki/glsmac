@@ -251,7 +251,9 @@ struct ProductionFixture : gc::Object {
 			auto* player = slot.GetPlayer();
 			backend::Player decoded( player->Serialize() );
 			const auto* decoded_faction = decoded.GetFaction();
-			const bool matches = decoded.GetRole() == player->GetRole() && decoded_faction && decoded_faction->m_id == player->GetFaction()->m_id && decoded.GetPlayerName() == player->GetPlayerName() && decoded.GetDifficultyLevel() == player->GetDifficultyLevel() && !decoded.IsConnected() && !player->IsConnected();
+			const bool matches = decoded.m_social == player->m_social && decoded.GetEnergyCredits() == player->GetEnergyCredits() &&
+				decoded_faction && decoded_faction->m_social_profile == player->GetFaction()->m_social_profile &&
+				decoded.GetRole() == player->GetRole() && decoded_faction->m_id == player->GetFaction()->m_id && decoded.GetPlayerName() == player->GetPlayerName() && decoded.GetDifficultyLevel() == player->GetDifficultyLevel() && !decoded.IsConnected() && !player->IsConnected();
 			delete decoded_faction;
 			if ( !matches ) { return false; }
 		}
@@ -884,6 +886,15 @@ struct ProductionFixture : gc::Object {
 			{ "copied", VALUE( value::Bool,, copied ) }, { "aliases", VALUE( value::Bool,, aliases && live ) },
 			{ "independent", VALUE( value::Bool,, independent ) }, { "lifetime", VALUE( value::Bool,, rejected ) },
 		} );
+	}
+	Value* ReadSavedLandmark( GSE_CALLABLE, const std::string& bytes, const int64_t x, const int64_t y ) {
+		auto receiving = std::unique_ptr< backend::map::Map >( new backend::map::Map( &game, false ) );
+		types::Buffer buffer( bytes );
+		if ( receiving->LoadFromBuffer( buffer ) != backend::map::Map::EC_NONE || x < 0 || y < 0 ||
+			uint64_t( x ) >= receiving->GetWidth() || uint64_t( y ) >= receiving->GetHeight() || x % 2 != y % 2 ) {
+			GSE_ERROR( EC.INVALID_CALL, "Invalid map checkpoint or landmark coordinate" );
+		}
+		return VALUE( value::String,, receiving->GetTilesPtr()->landmarks.Get( y * ( receiving->GetWidth() / 2 ) + x / 2 ) );
 	}
 	Value* CanonicalTerrainCodecProbe( GSE_CALLABLE ) {
 		auto* original = game.GetMap();
@@ -2105,6 +2116,16 @@ Value* MakeNaturalStartupFixture( GSE_CALLABLE, size_t width, size_t height, con
 		auto& f = *session->current;
 		if ( !f.declared_world || turn < 1 || uint64_t(turn) < f.game.GetTurnId() ) { GSE_ERROR( EC.INVALID_CALL, "Invalid declared Council calendar" ); }
 		f.SetTurn( turn ); return VALUE( value::Undefined );
+	} ), GSE_CALL );
+	// Read markers through a new receiving map. The living source is still
+	// available for independent erase and unit/city checks.
+	object->Set( "world_terrain_snapshot", NATIVE_CALL( session ) {
+		N_EXPECT_ARGS( 0 );
+		return VALUE( value::String,, session->current->game.GetMap()->GetTilesPtr()->Serialize().ToString() );
+	} ), GSE_CALL );
+	object->Set( "read_saved_landmark", NATIVE_CALL( session ) {
+		N_EXPECT_ARGS( 3 ); N_GETVALUE( bytes, 0, String ); N_GETVALUE( x, 1, Int ); N_GETVALUE( y, 2, Int );
+		return session->current->ReadSavedLandmark( GSE_CALL, bytes, x, y );
 	} ), GSE_CALL );
 	object->Set( "configure_declared_world", NATIVE_CALL( session ) {
 		N_EXPECT_ARGS( 0 ); session->current->ConfigureDeclaredWorld( GSE_CALL ); return VALUE( value::Undefined );

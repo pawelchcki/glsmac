@@ -280,8 +280,8 @@ def main(argv=None):
     if args.jobs is None:
         args.jobs = 2 if args.lane != "all" else min(os.cpu_count() or 1, 4)
     try:
-        if args.lane != "all" and args.jobs > 2:
-            raise ProtocolError("selected lanes support at most two workers")
+        if args.lane != "all" and args.jobs > 4:
+            raise ProtocolError("selected regression lanes support at most four workers")
         if not 1 <= args.jobs <= 32 or (args.timeout is not None and not 0 < args.timeout <= 300):
             raise ProtocolError("jobs must be 1..32 and timeout in (0, 300]")
         if args.default_timeout is not None and not 0 < args.default_timeout <= 300:

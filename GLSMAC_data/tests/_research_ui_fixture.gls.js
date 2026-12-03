@@ -2,7 +2,7 @@ const native = #include('./_research_fixture');
 const mocks = #include('./_ui_mocks');
 const text = #include('./_research_text_fixture');
 const menu_source = #include('./_ingame_menu_text_fixture');
-return (blind) => {
+return (blind, voice, extended_reports) => {
 	const f = native(blind); f.view = mocks.display(); f.events = mocks.events(); f.pending = {requests: [], delivered: 0};
 	// The native fixture already declares its population/facilities. Mount the
 	// shipped intake hooks without re-declaring those rendering definitions.
@@ -20,8 +20,8 @@ return (blind) => {
 	f.events.get_player = () => { return f.owner; }; f.events.get_players = f.game.get_players;
 	f.events.get_um = () => { return f.game.um; }; f.events.get_bm = () => { return f.game.bm; };
 	f.events.get_settings = f.game.get_settings; f.events.get = f.game.get;
-	f.events.get_turn = f.game.get_turn; f.events.is_started = f.game.is_started; f.events.is_turn_complete = f.game.is_turn_complete;
-	f.events.get_research_state = f.game.get_research_state; f.events.get_opening_state = f.game.get_opening_state;
+	f.events.get_year = f.game.get_year; f.events.get_turn = f.game.get_turn; f.events.is_started = f.game.is_started; f.events.is_turn_complete = f.game.is_turn_complete;
+	f.events.get_research_report = f.game.get_research_report; f.events.get_research_state = f.game.get_research_state; f.events.get_opening_state = f.game.get_opening_state;
 	f.events.get_research_science = f.game.get_research_science;
 	f.events.validate_research_target = f.game.validate_research_target; f.events.validate_research_priority = f.game.validate_research_priority;
 	f.events.event = (name, data) => { const request = {name: name}; request.data = data; f.pending.requests :+ request; };
@@ -34,7 +34,12 @@ return (blind) => {
 	}};
 	f.menu = #include('../default/ui/parts/game/menu/menu'); p.modules.menu = f.menu; f.menu.init(p);
 	f.popup = #include('../default/ui/parts/game/popup/popup'); p.modules.popup = f.popup;
-	f.popup.available_popups = ['research', 'laboratories', 'please_dont_go']; f.popup.no_sliding = true; f.popup.init(p);
+	f.popup.available_popups = ['research', 'laboratories', 'please_dont_go']; if (voice == true) {
+		f.voices = []; p.glsmac.research_voice = (message) => { f.voices :+ (message + ''); };
+		f.popup.available_popups :+ 'research_voice'; f.popup.available_popups :+ 'research_breakthrough'; f.popup.available_popups :+ 'research_monument';
+	}
+	if (extended_reports == true) { f.popup.available_popups :+ 'score'; f.popup.available_popups :+ 'datalinks'; }
+	f.popup.no_sliding = true; f.popup.init(p);
 	f.controller = #include('../default/ui/parts/game/research'); p.modules.research = f.controller; f.controller.init(p);
 	f.dialog = #include('../default/ui/parts/game/popup/research');
 	f.open = () => { return f.controller.open(); };

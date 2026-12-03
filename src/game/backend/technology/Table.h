@@ -30,6 +30,7 @@ public:
 
 	bool HasTech( const int id, const int faction_id ) const;
 	int GetCategory( const int id ) const;
+	int ChooseTarget( int faction_id, uint8_t priorities ) const;
 	bool IsAvailable( const int id, const int faction_id, const bool expansion_enabled ) const;
 	bool IsPrerequisite( const int ancestor_id, const int id, const unsigned int max_depth ) const;
 

@@ -15,7 +15,7 @@ bool Game::ValidateReceivedEnergyTurn( const int64_t turn ) const {
 	// world whose income marker would permanently prevent its next turn.
 	if ( turn < 0 || !m_state ) { return false; }
 	for ( auto& slot : m_state->m_slots->GetSlots() ) {
-		if ( slot.GetState() == slot::Slot::SS_PLAYER && slot.GetPlayer()->GetEnergyIncomeTurn() > turn ) { return false; }
+		if ( slot.GetState() == slot::Slot::SS_PLAYER && ( slot.GetPlayer()->GetEnergyIncomeTurn() > turn || !slot.GetPlayer()->SocialTurnValid(turn) ) ) { return false; }
 	}
 	return true;
 }

@@ -60,6 +60,10 @@ FrontendRequest::FrontendRequest( const FrontendRequest& other )
 			NEW( data.unit_undefine.id, std::string, *other.data.unit_undefine.id );
 			break;
 		}
+		case FR_UNIT_UPDATE: {
+			NEW( data.unit_update.morale_string, std::string, *other.data.unit_update.morale_string );
+			break;
+		}
 		case FR_UNIT_SPAWN: {
 			NEW( data.unit_spawn.unitdef_id, std::string, *other.data.unit_spawn.unitdef_id );
 			NEW( data.unit_spawn.morale_string, std::string, *other.data.unit_spawn.morale_string );
@@ -150,6 +154,10 @@ FrontendRequest::~FrontendRequest() {
 		}
 		case FR_UNIT_UNDEFINE: {
 			DELETE( data.unit_undefine.id );
+			break;
+		}
+		case FR_UNIT_UPDATE: {
+			DELETE( data.unit_update.morale_string );
 			break;
 		}
 		case FR_UNIT_SPAWN: {

@@ -159,14 +159,19 @@ gse::Value* World::Wrap( GSE_CALLABLE, Game& game ) {
 				{ "target", VALUE(Int,, own ? session.target : -1) }, { "loan", VALUE(Int,, own ? session.loan : 0) },
 				{ "offered_tech", VALUE(Int,, own ? session.offered_tech : -1) }, { "requested_tech", VALUE(Int,, own ? session.requested_tech : -1) },
 				{ "choices", VALUE(Array,, rows) }, { "revision", VALUE(Int,, revision) },
-				{ "sunspots", VALUE(Bool,, state.SunspotUntil() > 0 && state.SunspotUntil() >= int64_t(game.GetTurnId())) },
+				{ "sunspots", VALUE(Bool,, game.CommunicationsDisrupted()) },
 			});
 		}) },
 		{ "tile_mask", NATIVE_CALL(this, &game) {
 			N_EXPECT_ARGS(2); N_GETVALUE(x, 0, Int); N_GETVALUE(y, 1, Int);
 			auto* map = game.GetMap();
 			if ( x < 0 || y < 0 || uint64_t(x) >= map->GetWidth() || uint64_t(y) >= map->GetHeight() || (x ^ y) % 2 ) { GSE_ERROR( gse::EC.INVALID_CALL, "Invalid map knowledge coordinate" ); }
-			return VALUE(Int,, knowledge.Mask(x,y,map->GetWidth(),map->GetHeight()));
+			auto mask = knowledge.Mask(x,y,map->GetWidth(),map->GetHeight());
+			const auto index = y * (map->GetWidth() / 2) + x / 2;
+			for ( size_t owner = 0; owner < social::Relationships::PLAYERS; ++owner ) {
+				if ( game.m_relationships.SharedTiles(owner).contains(index) ) { mask |= 2u << owner; }
+			}
+			return VALUE(Int,, mask);
 		}) },
 		{ "rollback", NATIVE_CALL(this, &game) {
 			N_EXPECT_ARGS(1); N_GETVALUE(token, 0, Int);

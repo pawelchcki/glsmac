@@ -43,10 +43,10 @@ int64_t UpgradePrice( const unit::StaticDef& from, const unit::StaticDef& to ) {
 
 void Game::PresentWorkshopNotice( GSE_CALLABLE, const event::Event* event, gse::Value* applied ) {
 	const auto& name = event->GetEventName();
-	if ( ( name != "credit_research_income" && name != "process_base_production" ) || !applied || applied->type != gse::VT_OBJECT ) { return; }
+	if ( ( name != "advance_research" && name != "credit_research_income" && name != "process_base_production" ) || !applied || applied->type != gse::VT_OBJECT ) { return; }
 	auto* notice = static_cast< gse::value::Object* >( applied )->Get( "notice" );
 	if ( !notice || notice->type != gse::VT_OBJECT ) { return; }
-	try { Trigger( GSE_CALL, name == "credit_research_income" ? "workshop_proposal" : "workshop_built", static_cast< gse::value::Object* >( notice ) ); }
+	try { Trigger( GSE_CALL, name == "process_base_production" ? "workshop_built" : "workshop_proposal", static_cast< gse::value::Object* >( notice ) ); }
 	catch ( const std::exception& error ) { MTModule::Log( "Workshop listener failed: " + std::string( error.what() ) ); }
 }
 

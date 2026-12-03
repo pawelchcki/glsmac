@@ -49,6 +49,7 @@ return {
 			case 'volcano': { return 'Volcano'; }
 			case 'sunny_mesa': { return 'Sunny Mesa'; }
 			case 'garland_crater': { return 'Garland Crater'; }
+			case 'new_sargasso': { return 'New Sargasso'; }
 			case 'fossil_field_ridge': { return 'Fossil Ridge'; }
 			case 'unity_energy': { return 'Unity Reactor'; }
 			case 'unity_chopper': { return 'Unity Chopper'; }

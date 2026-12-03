@@ -13,6 +13,7 @@ SUBDIR( turn )
 SUBDIR( technology )
 SUBDIR( diplomacy )
 SUBDIR( council )
+SUBDIR( social )
 
 SET( SRC ${SRC}
 

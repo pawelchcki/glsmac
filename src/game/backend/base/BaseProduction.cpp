@@ -4,6 +4,7 @@
 #include "production/Unit.h"
 #include "game/backend/Game.h"
 #include "game/backend/Player.h"
+#include "game/backend/faction/Faction.h"
 #include "game/backend/Random.h"
 #include "game/backend/slot/Slot.h"
 #include "game/backend/unit/Unit.h"
@@ -88,8 +89,15 @@ Base::ProductionResult Base::CompleteUnitProduction( GSE_CALLABLE, const Product
 			record->expected_catalog = catalog;
 		}
 		m_production = next;
+		// The three recorded computer homes choose their next project at
+		// completion. Keep the choice in the production receipt and its undo.
+		if (recipe->unit_id == "ColonyPod" && m_owner->GetPlayer()->GetRole() == Player::PR_COMPUTER) {
+			if (m_faction->m_id == "HIVE") { m_production.choice_id = record->previous.choice_id; }
+			else if ((m_faction->m_id == "UNIVERSITY" || m_faction->m_id == "PEACEKEEPERS") &&
+				m_owner->GetPlayer()->GetProductionChoice("SCOUT_PATROL")) { m_production.choice_id = "SCOUT_PATROL"; }
+		}
 		created = std::make_unique< unit::Unit >( GSE_CALL, um, record->unit_id, def, m_owner, destination, def->m_movement_per_turn, morale, 1.0f, false );
-		if ( def->CanTerraform() || authored ) { created->SetHomeFromProduction( this ); }
+		if ( def->CanTerraform() || authored || def->m_id == "ColonyPod" ) { created->SetHomeFromProduction( this ); }
 		record->identity = static_cast< gse::value::Object* >( created->Wrap( GSE_CALL ) );
 		// Lifecycle listeners may observe the completed state and consume random
 		// draws. Native field/custom setters and event queueing are guarded;

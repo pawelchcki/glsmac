@@ -79,6 +79,7 @@ std::vector<Effect> World::Plan( Game& game, State& next, int64_t actor, int64_t
 	context.accept_goodwill = goodwill && !(options[peer][actor] & BETRAYAL_INTENT) &&
 		!(game.GetCouncilState().charter && HasGrievance(peer,actor));
 	if ( action == "open" ) {
+		if ( game.CommunicationsDisrupted() ) { throw std::invalid_argument( "Commlink disrupted by sunspot activity" ); }
 		next.Start( actor, peer, false, context );
 		return {};
 	}
@@ -106,10 +107,18 @@ void World::ApplyEffects( GSE_CALLABLE, Game& game, Change& undo, const std::vec
 				owners.second = row.owners;
 				break;
 			}
-			case EffectKind::SHARE_MAPS:
+			case EffectKind::SHARE_MAPS: {
 				if ( !undo.knowledge ) { undo.knowledge = knowledge; }
+				const int width = game.GetMap()->GetWidth(), height = game.GetMap()->GetHeight();
+				for ( const int owner : {effect.from, effect.to} ) {
+					for ( const auto index : game.m_relationships.SharedTiles(owner) ) {
+						const int y = index / (width / 2);
+						knowledge.SeeTile(owner, 2 * (index % (width / 2)) + (y % 2), y, width, height);
+					}
+				}
 				knowledge.Exchange( effect.from, effect.to );
 				break;
+			}
 			case EffectKind::UNIT: {
 				auto* unit = game.GetUM()->GetUnit( effect.value );
 				undo.actors.push_back( {false, unit->m_id, unit->m_owner->GetIndex(), unit->GetTile()} );
@@ -211,7 +220,7 @@ void World::Discover( GSE_CALLABLE, Game& game, unit::Unit& unit ) {
 	const auto* player = Participant( game, actor );
 	if ( !player || player->GetRole() == Player::PR_COMPUTER || !game.CanUseCouncil() ||
 		state.Current().stage != "closed" || game.m_council.state.phase != "idle" ||
-		int64_t(game.GetTurnId()) <= state.SunspotUntil() ) { return; }
+		game.CommunicationsDisrupted() ) { return; }
 	// Sort discovered participants by slot so occupancy insertion order cannot
 	// change which incoming call opens when a step reveals multiple factions.
 	std::array<bool,7> seen = {};

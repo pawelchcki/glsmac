@@ -30,9 +30,8 @@ UnitManager::UnitManager( Game* game ) : UnitManager( game, true ) {}
 
 UnitManager::UnitManager( Game* game, const bool register_with_gc )
 	: gse::GCWrappable( register_with_gc ? game->GetGCSpace() : nullptr )
-	, m_game( game ) {
-	//
-}
+	, m_game( game )
+	, m_planet_slot( std::make_unique< slot::Slot >( PLANET_OWNER, game->GetState() ) ) {}
 
 UnitManager::~UnitManager() {
 	*m_ready_handle = nullptr;
@@ -280,6 +279,8 @@ void UnitManager::PushUpdates() {
 				auto fr = FrontendRequest( FrontendRequest::FR_UNIT_UPDATE );
 				fr.data.unit_update.unit_id = unit->m_id;
 				fr.data.unit_update.movement = unit->m_movement;
+				fr.data.unit_update.morale = unit->m_morale;
+				NEW( fr.data.unit_update.morale_string, std::string, unit->GetMoraleString() );
 				fr.data.unit_update.health = unit->m_health;
 				fr.data.unit_update.order = unit->GetOrder();
 				const auto* tile = unit->GetTile();
@@ -326,6 +327,14 @@ WRAPIMPL_BEGIN( UnitManager )
 				return VALUE( gse::value::Bool,, manager->HasReadyUnit( static_cast< size_t >( owner_id ) ) );
 			} )
 		},
+		{ "get_units_of_type", NATIVE_CALL( this ) {
+			N_EXPECT_ARGS(1); N_GETVALUE(id, 0, String);
+			gse::value::array_elements_t result;
+			for (const auto& [number, unit] : m_units) {
+				if (unit->m_def->m_id == id) { result.push_back(unit->Wrap(GSE_CALL)); }
+			}
+			return VALUE(gse::value::Array,, result);
+		} ) },
 		{
 			"get_prototype_base_cost", NATIVE_CALL( this ) {
 				N_EXPECT_ARGS( 8 );
@@ -567,7 +576,16 @@ WRAPIMPL_BEGIN( UnitManager )
 
 				N_GETPROP_OPT( size_t, unit_id, obj, "id", Int, 0 );
 				N_GETPROP( def_name, obj, "def", String );
-				N_GETPROP_UNWRAP( owner, obj, "owner", Player );
+				slot::Slot* slot = nullptr;
+				const auto owner_field = obj.find( "owner" );
+				if ( owner_field != obj.end() && owner_field->second->type == gse::VT_NULL ) {
+					if ( def_name != "FungalTower" && def_name != "MindWorms" ) {
+						GSE_ERROR( gse::EC.INVALID_CALL, "Unaligned owner requires a native life design" );
+					}
+					slot = m_planet_slot.get();
+				} else {
+					N_GETPROP_UNWRAP( owner, obj, "owner", Player ); slot = owner->GetSlot();
+				}
 				N_GETPROP_UNWRAP( tile, obj, "tile", map::tile::Tile );
 				N_GETPROP( morale, obj, "morale", Int );
 				N_GETPROP( health, obj, "health", Float );
@@ -583,7 +601,7 @@ WRAPIMPL_BEGIN( UnitManager )
 					this,
 					unit_id ? unit_id : unit::Unit::GetNextId(),
 					def,
-					owner->GetSlot(),
+					slot,
 					tile,
 					staticdef->m_movement_per_turn,
 					morale,
@@ -868,7 +886,7 @@ map::Map* UnitManager::GetMap() const {
 }
 
 slot::Slot* UnitManager::GetSlot( const size_t slot_num ) const {
-	return &m_game->GetState()->m_slots->GetSlot( slot_num );
+	return slot_num == PLANET_OWNER ? m_planet_slot.get() : &m_game->GetState()->m_slots->GetSlot( slot_num );
 }
 
 }

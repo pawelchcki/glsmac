@@ -191,10 +191,11 @@ return {
 			this.sections.economy.set_commerce(#is_defined(game.diplomacy) ? game.diplomacy.commerce(base.id) : 0);
 		}
 
+		const ecology = game.get('city_eco_damage');
 		this.sections.game_state.set({
 			year: game.get_year(),
 			energy: 0, // TODO
-			ecodamage: 0, // TODO
+			ecodamage: #is_defined(ecology) ? ecology(game,base,intake.MINERALS) : 0,
 		});
 
 		let facilities = [];

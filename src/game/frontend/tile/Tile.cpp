@@ -499,6 +499,7 @@ void Tile::Update( const backend::map::tile::VisualState& tile ) {
 
 	if ( tile.is_water_tile ) {
 		FEATURE( FEATURE_GEOTHERMAL, "Geothermal" )
+		FEATURE( FEATURE_NEW_SARGASSO, "New Sargasso" )
 	}
 	else {
 		FEATURE( FEATURE_RIVER, "River" )

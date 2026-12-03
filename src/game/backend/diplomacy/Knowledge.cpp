@@ -11,6 +11,12 @@ unsigned Knowledge::Mask( int x, int y, int width, int height ) const {
 	return masks.empty() ? 0 : static_cast<unsigned char>( masks.at( size_t(y) * (width / 2) + x / 2 ) );
 }
 
+void Knowledge::CollectKnownTiles( int owner, std::set<int64_t>& tiles ) const {
+	for ( size_t index = 0; index < masks.size(); ++index ) {
+		if ( static_cast<unsigned char>(masks[index]) & (2u << owner) ) { tiles.insert(index); }
+	}
+}
+
 void Knowledge::SeeTile( int owner, int x, int y, int width, int height ) {
 	if ( masks.empty() ) { masks.resize( size_t(width / 2) * height ); }
 	masks.at( size_t(y) * (width / 2) + x / 2 ) |= 2u << owner;

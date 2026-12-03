@@ -15,7 +15,7 @@ return {
 		// Validate every required source before mounting any controls. The
 		// native loader owns caching and errors; no labels are fabricated here.
 		this.headers = #include('definitions')(p.glsmac);
-		this.ui = p.ui;
+		this.ui = p.ui; this.modules = p.modules;
 		this.glsmac = p.glsmac;
 		this.game = #is_defined(p.game) ? p.game : null;
 		this.draw_contacts = null; this.faction_editor = null;
@@ -187,6 +187,7 @@ return {
 		#include('research_orders')(this, p);
 		#include('base_operations')(this, p);
 		#include('workshop_orders')(this, p);
+		#include('planet_editor')(this, p);
 		if (this.game != null) {
 			const frame = this.menus.left_menu.el;
 			frame.listen(this.game, 'unit_select', (e) => {
@@ -372,7 +373,18 @@ return {
 		}
 		const no_established_contacts = #sizeof(contacts) == 0;
 		const menu = this.menus.right_menu; const bottom = this.bottom_bar_height;
+		if (#is_defined(menu.research_contacts)) { for (button of menu.research_contacts) { button.remove(); } }
+		menu.research_contacts = [];
 		if (!no_established_contacts) {
+			if (this.draw_contacts == null && #is_defined(this.modules) && #is_defined(this.modules.research_channel)) {
+				let top = 2;
+				for (id of contacts) {
+					const recipient = id + 0; const player = this.game.get_player(recipient);
+					const button = menu.el.button({class: 'game-menu-item', text: player.get_faction().name, left: 0, right: 0, top: top, height: 21});
+					button.on('click', () => { if (menu.is_open) { this.close_all(); this.modules.research_channel.open(recipient,0,false); } return true; });
+					menu.research_contacts :+ button; top += 22;
+				}
+			}
 			if (#is_defined(menu.empty_label)) { menu.empty_label.hide(); }
 			this.close_all();
 			if (this.draw_contacts != null) { this.draw_contacts(menu, contacts); }

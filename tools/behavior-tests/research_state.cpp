@@ -23,11 +23,13 @@ int main() {
 	try {
 		Research source;
 		for ( size_t player = 0; player < Research::PLAYERS; ++player ) { check( source.Get( player ).target == -1 && source.Get( player ).priorities == 1 ); }
-		source.Set( 0, { 5, 15, 17, 6 } ); source.Set( 6, { 88, 0, 9, 5 } );
+		source.Set( 0, { 5, 15, 17, 6, 3, 4, 0, Research::MONUMENT } ); source.Set( 6, { 88, 0, 9, 5 } );
 		const auto bytes = source.Serialize().ToString();
 		Research receiving; receiving.Deserialize( types::Buffer( bytes ) );
 		check( receiving.Get( 0 ).target == 5 && receiving.Get( 0 ).priorities == 15 );
 		check( receiving.Get( 0 ).science == 17 && receiving.Get( 0 ).income_turn == 6 );
+		check( receiving.Get( 0 ).discoveries == 3 && receiving.Get( 0 ).ranking == 4 );
+		check( receiving.Get( 0 ).report_stage == Research::MONUMENT && receiving.Get( 0 ).report_technology == 0 );
 		check( receiving.Get( 6 ).target == 88 && receiving.Get( 6 ).priorities == 0 );
 		check( receiving.Serialize().ToString() == bytes );
 		source.Clear();
@@ -59,6 +61,40 @@ int main() {
 		Research restored; restored.Deserialize( legacy );
 		check( restored.Get( 0 ).target == 5 && restored.Get( 0 ).priorities == 15 );
 		check( restored.Get( 0 ).science == 0 && restored.Get( 0 ).income_turn == 0 );
+		types::Buffer v2;
+		v2.WriteInt( 2 ); v2.WriteInt( Research::PLAYERS );
+		for ( size_t player = 0; player < Research::PLAYERS; ++player ) {
+			const auto& state = receiving.Get( player );
+			v2.WriteInt( state.target ); v2.WriteInt( state.priorities );
+			v2.WriteInt( state.science ); v2.WriteInt( state.income_turn );
+		}
+		types::Buffer v3;
+		v3.WriteInt( 3 ); v3.WriteInt( Research::PLAYERS );
+		for ( size_t player = 0; player < Research::PLAYERS; ++player ) {
+			const auto& state = receiving.Get( player );
+			v3.WriteInt( state.target ); v3.WriteInt( state.priorities ); v3.WriteInt( state.science );
+			v3.WriteInt( state.income_turn ); v3.WriteInt( state.discoveries ); v3.WriteInt( state.ranking );
+		}
+		types::Buffer workshop_v3;
+		workshop_v3.WriteInt( 3 ); workshop_v3.WriteInt( Research::PLAYERS );
+		for ( size_t player = 0; player < Research::PLAYERS; ++player ) {
+			const auto& state = receiving.Get( player );
+			for ( const auto value : { state.target, int64_t(state.priorities), state.science, state.income_turn, state.discoveries } ) {
+				workshop_v3.WriteInt( value );
+			}
+		}
+		restored.Deserialize( workshop_v3 );
+		check( restored.Get( 0 ).discoveries == 3 && restored.Get( 0 ).ranking == 0 );
+		check( restored.Get( 6 ).target == 88 && restored.Get( 6 ).science == 9 );
+		restored.Deserialize( v3 );
+		check( restored.Get( 0 ).discoveries == 3 && restored.Get( 0 ).ranking == 4 );
+		check( restored.Get( 0 ).report_stage == Research::NONE && restored.Get( 0 ).report_technology == -1 );
+		rejects( [ & ]() { restored.Set( 0, { 5, 1, 17, 6, 3, 4, -1, Research::MONUMENT } ); } );
+		restored.Deserialize( v2 );
+		check( restored.Get( 0 ).science == 17 && restored.Get( 0 ).income_turn == 6 );
+		check( restored.Get( 0 ).discoveries == 0 && restored.Get( 0 ).ranking == 0 );
+		rejects( [ & ]() { restored.Set( 0, { 5, 1, 17, 6, -1, 4 } ); } );
+		rejects( [ & ]() { restored.Set( 0, { 5, 1, 17, 6, 3, -1 } ); } );
 		rejects( [ & ]() { receiving.Set( 0, { 5, 1, -1, 0 } ); } );
 		rejects( [ & ]() { receiving.Set( 0, { 5, 1, 0, -1 } ); } );
 		std::cout << "PASS research state / " << assertions << " assertions\n";

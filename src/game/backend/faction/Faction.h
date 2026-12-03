@@ -9,6 +9,7 @@
 #include "gse/Wrappable.h"
 
 #include "game/backend/faction/Types.h"
+#include "game/backend/social/Policy.h"
 #include "types/Color.h"
 
 namespace game {
@@ -28,6 +29,8 @@ CLASS2( Faction, types::Serializable, gse::Wrappable )
 	identity_t GetIdentity() const;
 	static std::array< int, 2 > ParseSocialRatings( GSE_CALLABLE, const gse::value::object_properties_t& values );
 	void SetSocialRatings( int growth, int industry );
+	social::Profile m_social_profile;
+	static social::Profile ParseSocialProfile( GSE_CALLABLE, const gse::value::object_properties_t& fields );
 	int m_growth = 0;
 	int m_industry = 0;
 	static std::vector< std::string > ParseStartingTechnologies( GSE_CALLABLE, const std::vector< gse::Value* >& values );

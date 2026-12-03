@@ -1,0 +1,26 @@
+{
+  "version": "1",
+  "mutable": [],
+  "types": {
+    "CampaignResearchCostInput": {
+      "schema": "version",
+      "discoveries": "int64",
+      "ranking": "int64",
+      "rating": "int64",
+      "difficulty": "int64",
+      "turn": "int64",
+      "area": "int64",
+      "discovery_rate": "int64",
+      "faction_percent": "int64"
+    },
+    "CampaignResearchCost": {
+      "science": "int64"
+    }
+  },
+  "entrypoints": {
+    "game/research-cost:estimate": {
+      "input": "CampaignResearchCostInput",
+      "output": "CampaignResearchCost"
+    }
+  }
+}

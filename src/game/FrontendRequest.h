@@ -177,6 +177,8 @@ public:
 		struct {
 			size_t unit_id;
 			backend::unit::movement_t movement;
+			backend::unit::morale_t morale;
+			const std::string* morale_string;
 			backend::unit::health_t health;
 			backend::unit::order_t order;
 			struct {

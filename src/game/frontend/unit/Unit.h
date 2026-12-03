@@ -67,6 +67,8 @@ public:
 
 	const size_t GetId() const;
 	const bool IsOwned() const;
+	bool IsProbeTeam() const;
+	bool IsPlanetOwned() const { return m_planet_owned; }
 	const bool IsActive() const;
 	tile::Tile* GetTile() const;
 
@@ -101,6 +103,7 @@ public:
 	void Refresh();
 
 	void SetMovement( const backend::unit::movement_t movement );
+	void SetMorale( backend::unit::morale_t morale, const std::string& name );
 	void SetHealth( const backend::unit::health_t health );
 	void SetOrder( backend::unit::order_t order );
 	const bool CanMove() const;
@@ -171,6 +174,7 @@ private:
 	} m_render;
 
 	const bool m_is_owned = false;
+	const bool m_planet_owned = false;
 	bool m_is_active = false;
 	backend::unit::movement_t m_movement = 0.0f;
 	backend::unit::morale_t m_morale = 0;

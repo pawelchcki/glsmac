@@ -167,7 +167,18 @@ return (p) => {
 					return true;
 				});
 			}
-			const row = controls.button({class: 'game-menu-item', left: 2, right: intelligence ? 56 : 2, top: 3 + index * 19, textalign: 'left center', text: name + (status == '' ? '' : '   ' + status)});
+			const research = #is_defined(p.modules.research_channel) && (flags / 8) % 2 == 1;
+			const margin = intelligence ? 56 : 2;
+			if (research) {
+				const button = controls.button({class: 'game-menu-item', align: 'top right', right: margin, width: 65, top: 3 + index * 19, text: 'Research'});
+				button.on('click', () => {
+					if (state.alive && drawer.is_open && drawer.controls == controls && state.pending == null && !game.diplomacy.view(actor).sunspots) {
+						menu.close_all(); p.modules.research_channel.open(peer,0,false);
+					}
+					return true;
+				});
+			}
+			const row = controls.button({class: 'game-menu-item', left: 2, right: research ? margin + 67 : margin, top: 3 + index * 19, textalign: 'left center', text: name + (status == '' ? '' : '   ' + status)});
 			row.on('click', () => {
 				if (state.alive && drawer.is_open && drawer.controls == controls && state.pending == null) {
 					const current = game.diplomacy.view(actor);
@@ -180,7 +191,7 @@ return (p) => {
 			});
 			index++;
 		}
-		drawer.el.width = reports ? 230 : menu.menu_width;
+		drawer.el.width = (#is_defined(p.modules.research_channel) && #sizeof(contacts) > 0) ? (reports ? 297 : 230) : (reports ? 230 : menu.menu_width);
 		const vote = game.council.view(actor);
 		let weight = 0;
 		for (seat of vote.seats) { if (seat.id == actor) { weight = seat.weight + 0; } }

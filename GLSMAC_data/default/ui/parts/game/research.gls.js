@@ -16,17 +16,43 @@ return {
 			}
 			return true;
 		};
+		this.open_datalinks = (initial, return_to_laboratory) => {
+			if (!can_open()) { return false; }
+			const library = #include('../../../game/datalinks').load(p.glsmac, p.game);
+			const input = {initial: #is_defined(initial) ? initial : null}; input.library = library;
+			p.modules.popup.set('datalinks', input);
+			p.modules.popup.show('datalinks', (result) => { if (return_to_laboratory == true) { this.open_laboratories(); } });
+			return true;
+		};
 		this.open_laboratories = () => {
 			if (!can_open() || #typeof(p.game.get_research_science) != 'Callable') { return false; }
 			const player = p.game.get_player(); const research = p.game.get_research_state(player.id);
+			const definitions = p.game.get('technology_rules'); const technologies = []; const bases = [];
+			const diagram = research.target_id >= 0 ? research.target_id : 0;
 			let target = '';
-			const definitions = p.game.get('technology_rules');
-			if (#is_defined(definitions)) { for (entry of definitions) { if (entry.id == research.target_id) { target = entry.name + ''; } } }
-			const data = {target: target, accumulated: p.game.get_research_science(player.id).accumulated, per_turn: science.income(p.game, player.id)};
+			if (#is_defined(definitions)) {
+				for (entry of definitions) {
+					if (entry.id == diagram) { target = entry.name + ''; }
+					if (p.game.technologies.has_tech(entry.id, player.id + 1)) { technologies :+ (entry.name + ''); }
+				}
+			}
+			let total = 0;
+			for (base of p.game.get_bm().get_bases()) {
+				if (base.get_owner().id == player.id) {
+					const labs = science.base_income(base); total += labs;
+					bases :+ (base.name + '   +' + #to_string(labs) + ' (' + #to_string(labs) + ')/year');
+				}
+			}
+			const data = {target: target, accumulated: p.game.get_research_science(player.id).accumulated, per_turn: total};
+			data.technologies = technologies; data.bases = bases;
 			data.definition = source.load_laboratories(p.glsmac);
-			p.modules.popup.set('laboratories', data); p.modules.popup.show('laboratories', (result) => {}); return true;
+			data.cost = #include('../../../game/research_policy').cost(p.game, player, research.target_id);
+			p.modules.popup.set('laboratories', data); p.modules.popup.show('laboratories', (result) => {
+				if (result == 'datalinks') { this.open_datalinks(140000 + diagram, true); }
+				if (result == 'score' && #is_defined(p.modules.score)) { p.modules.score.open(); }
+			}); return true;
 		};
-		this.open = () => {
+		this.open = (after, confirming) => {
 			if (!can_open()) { return false; }
 			const player = p.game.get_player();
 			if (state.definition == null) { state.definition = source.load(p.glsmac); }
@@ -43,10 +69,20 @@ return {
 					}
 				}
 			}
-			const data = {caller: player.id + 0, blind: blind}; data.definition = state.definition; data.choices = choices;
-			p.modules.popup.set('research', data); p.modules.popup.show('research', (result) => {}); return true;
+			const data = {caller: player.id + 0, blind: blind}; data.definition = state.definition; data.choices = choices; data.confirming = confirming == true;
+			p.modules.popup.set('research', data); p.modules.popup.show('research', (result) => {
+				if (#typeof(after) == 'Callable') { after(); }
+			}); return true;
 		};
-		owner.listen(p.root, 'keydown', (e) => {
+		const choose = this.open;
+		const resume = #include('./research_report')(p, owner, can_open, choose);
+		this.open = () => {
+			if (#typeof(resume) == 'Callable' && p.game.is_started() && p.game.get_research_report(p.game.get_player().id).stage != 0) {
+				resume(); return true;
+			}
+			return choose();
+		};
+		#include('./shortcuts')(p, owner, (e) => {
 			if (e.code == 'R' && e.modifiers == {shift: true}) { return this.open(); }
 			if (e.code == 'F2' && e.modifiers == {}) { return this.open_laboratories(); }
 			return false;

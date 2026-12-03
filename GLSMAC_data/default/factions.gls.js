@@ -30,10 +30,25 @@ return {
 		let starting = null;
 		let identities = null;
 		let economy = null;
+		const units = {pods:{},probes:{}};
 		if (#is_defined(glsmac)) {
 			const catalog = [];
 			for (faction of factions) { catalog :+ {id: #uppercase(faction[0]), file: faction[1] + '', block: #uppercase(faction[1])}; }
-			ratings = #include('game/faction_ratings').load(glsmac, catalog);
+			ratings = {};
+			const reader = #include('game/faction_ratings');
+			for (entry of catalog) {
+				const document = glsmac.load_smac_text(entry.file + '.txt','dialogs');
+				ratings[entry.id] = reader.profile(document,entry.block);
+				const rows = document.rows(entry.block); const bonuses = rows[1];
+				let pods = 0; let probes = 0;
+				for (let i = 0; i + 1 < #sizeof(bonuses); i = i + 2) {
+					if (#uppercase(#trim(bonuses[i])) == 'UNIT') {
+						if (#trim(bonuses[i+1]) == '0') { pods++; }
+						if (#trim(bonuses[i+1]) == '6') { probes++; }
+					}
+				}
+				units.pods[entry.id] = pods; units.probes[entry.id] = probes;
+			}
 			starting = #include('game/faction_starting_technologies').load(glsmac, catalog);
 			identities = #include('game/faction_identity').load(glsmac, catalog);
 			economy = #include('game/faction_economy').load(glsmac, catalog);
@@ -54,12 +69,17 @@ return {
 				},
 			} + f[2];
 			const id = #uppercase(f[0]);
-			if (ratings != null) { definition.social_ratings = ratings[id]; }
+			if (ratings != null) {
+				const profile = ratings[id];
+				definition.social_ratings = {growth: profile.base[6] + 0, industry: profile.base[9] + 0};
+				definition.social_profile = profile;
+			}
 			if (starting != null) { definition.starting_technologies = starting[id]; }
 			if (identities != null) { definition.identity = identities[id]; }
 			if (economy != null) { definition.economy_bonuses = economy[id]; }
 			fm.add(id, definition);
 		}
+		return units;
 	},
 
 };

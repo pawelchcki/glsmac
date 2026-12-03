@@ -8,6 +8,7 @@
 #include "gse/value/Object.h"
 #include "gse/value/Int.h"
 #include "gse/value/Float.h"
+#include "gse/value/Null.h"
 #include "gse/value/Bool.h"
 #include "gse/value/Ptr.h"
 #include "gse/callable/Native.h"
@@ -219,6 +220,7 @@ const types::Buffer Unit::Serialize( const Unit* unit ) {
 		buf.WriteInt( plan.epoch ); buf.WriteInt( plan.owner ); buf.WriteInt( plan.issued_turn ); buf.WriteInt( plan.last_turn );
 		buf.WriteInt( plan.target_x ); buf.WriteInt( plan.target_y ); buf.WriteInt( plan.origin_x ); buf.WriteInt( plan.origin_y ); buf.WriteInt( plan.cursor ); buf.WriteInt( plan.phase );
 	}
+	if ( unit->m_monolith_upgrade ) { buf.WriteString( "unit-monolith-v1" ); }
 	if ( unit->m_terraform_home != 0 ) { buf.WriteString( "unit-terraform-home-v1" ); buf.WriteInt( unit->m_terraform_home ); }
 	return buf;
 }
@@ -228,7 +230,11 @@ Unit* Unit::Deserialize( GSE_CALLABLE, types::Buffer& buf, UnitManager* um ) {
 	const auto id = buf.ReadInt();
 	auto defbuf = types::Buffer( buf.ReadString() );
 	std::unique_ptr< Def > def( Def::Deserialize( defbuf, um ) );
-	auto* slot = um->GetSlot( buf.ReadInt() );
+	const auto owner = buf.ReadInt();
+	if ( owner == PLANET_OWNER && def->m_id != "FungalTower" && def->m_id != "MindWorms" ) {
+		THROW( "Invalid neutral life design in unit record" );
+	}
+	auto* slot = um->GetSlot( owner );
 	const auto pos_x = buf.ReadInt();
 	const auto pos_y = buf.ReadInt();
 	auto* tile = um->GetMap()->GetTile( pos_x, pos_y );
@@ -242,6 +248,7 @@ Unit* Unit::Deserialize( GSE_CALLABLE, types::Buffer& buf, UnitManager* um ) {
 	auto order = order_t::NO_ORDERS;
 	work_state_t work;
 	automation_state_t plan;
+	bool upgraded = false;
 	int64_t terraform_home = 0, recovery_x = 0, recovery_y = 0; bool recovery = false, seen_height = false, seen_job = false;
 	if ( buf.lenr != buf.lenw ) {
 		const auto encoded = buf.ReadInt();
@@ -272,6 +279,8 @@ Unit* Unit::Deserialize( GSE_CALLABLE, types::Buffer& buf, UnitManager* um ) {
 				plan.origin_x = buf.ReadInt(); plan.origin_y = buf.ReadInt(); plan.cursor = buf.ReadInt();
 				plan.phase = tag == "unit-automation-v2" ? buf.ReadInt() : ( plan.command.empty() || plan.command == "auto_home_base" ? 0 : 1 );
 				if ( plan.epoch == 0 || !ValidAutomation( plan, um->GetMap(), slot->GetIndex() ) ) { THROW( "Invalid serialized automation plan" ); }
+			} else if ( tag == "unit-monolith-v1" && !upgraded ) {
+				upgraded = true;
 			} else if ( tag == "unit-terraform-home-v1" && !seen_home ) {
 				seen_home = true; terraform_home = buf.ReadInt();
 				if ( terraform_home <= 0 ) { THROW( "Invalid serialized terraforming home" ); }
@@ -289,6 +298,7 @@ Unit* Unit::Deserialize( GSE_CALLABLE, types::Buffer& buf, UnitManager* um ) {
 	auto* unit = new Unit( GSE_CALL, um, id, def.get(), slot, tile, movement, morale, health, moved_this_turn );
 	def.release();
 	unit->m_work = work;
+	unit->m_monolith_upgrade = upgraded;
 	unit->m_height_recovery = recovery; unit->m_height_recovery_x = recovery_x; unit->m_height_recovery_y = recovery_y;
 	unit->m_automation = plan;
 	unit->m_terraform_home = terraform_home;
@@ -318,6 +328,28 @@ WRAPIMPL_DYNAMIC_GETTERS( Unit )
 	WRAPIMPL_GET_PTR( "movement", m_movement )
 	WRAPIMPL_GET_PTR( "morale", m_morale )
 	WRAPIMPL_GET_PTR( "health", m_health )
+	WRAPIMPL_GET_PTR( "monolith_upgrade", m_monolith_upgrade )
+	{ "return_probe", NATIVE_CALL( handle = m_order_handle ) {
+		N_EXPECT_ARGS(2); N_GETVALUE(target, 0, Int); N_GETVALUE(home, 1, Int);
+		if (!*handle) { GSE_ERROR(gse::EC.INVALID_CALL, "Probe Team no longer exists"); }
+		return VALUE(gse::value::Int,, (*handle)->ReturnProbe(GSE_CALL, target, home));
+	} ) },
+	{ "undo_probe_return", NATIVE_CALL( handle = m_order_handle ) {
+		N_EXPECT_ARGS(1); N_GETVALUE(token, 0, Int);
+		if (!*handle) { GSE_ERROR(gse::EC.INVALID_CALL, "Probe Team no longer exists"); }
+		(*handle)->UndoProbeReturn(GSE_CALL, token); return VALUE(gse::value::Undefined);
+	} ) },
+	{ "use_monolith", NATIVE_CALL( handle = m_order_handle ) {
+		N_EXPECT_ARGS( 1 ); N_GETVALUE( upgrade, 0, Bool );
+		if ( !*handle ) { GSE_ERROR( gse::EC.INVALID_CALL, "Monolith visitor no longer exists" ); }
+		return VALUE( gse::value::Int,, (*handle)->UseMonolith( GSE_CALL, upgrade ) );
+	} ) },
+	{ "undo_monolith", NATIVE_CALL( handle = m_order_handle ) {
+		N_EXPECT_ARGS( 1 ); N_GETVALUE( token, 0, Int );
+		if ( !*handle ) { GSE_ERROR( gse::EC.INVALID_CALL, "Monolith visitor no longer exists" ); }
+		(*handle)->UndoMonolith( GSE_CALL, token );
+		return VALUE( gse::value::Undefined );
+	} ) },
 	WRAPIMPL_GET_PTR( "moved_this_turn", m_moved_this_turn )
 	WRAPIMPL_GET_CUSTOM( "is_immovable", Bool, m_def->GetMovementType() == MT_IMMOVABLE )
 	WRAPIMPL_GET_CUSTOM( "is_land", Bool, m_def->GetMovementType() == MT_LAND )
@@ -338,7 +370,11 @@ WRAPIMPL_DYNAMIC_GETTERS( Unit )
 		}
 		return def;
 	} ) },
-	WRAPIMPL_LINK( "get_owner", m_owner )
+	{ "get_owner", NATIVE_CALL( this ) {
+		if ( m_owner->GetIndex() == PLANET_OWNER ) { return static_cast< gse::Value* >( VALUE( gse::value::Null ) ); }
+		return static_cast< gse::Value* >( m_owner->Wrap( GSE_CALL ) );
+	} ) },
+	WRAPIMPL_GET_CUSTOM( "planet_owned", Bool, m_owner->GetIndex() == PLANET_OWNER )
 	WRAPIMPL_LINK( "get_tile", m_tile )
 	{
 		"get_order", NATIVE_CALL( handle = m_order_handle ) {
@@ -473,6 +509,11 @@ WRAPIMPL_DYNAMIC_GETTERS( Unit )
 			return VALUE( gse::value::Undefined );
 		} )
 	},
+	{ "get_production_home", NATIVE_CALL( handle = m_order_handle ) {
+		N_EXPECT_ARGS(0); auto* unit = *handle;
+		if (!unit) { GSE_ERROR(gse::EC.INVALID_CALL, "Unit no longer exists"); }
+		unit->CheckLive(GSE_CALL); return VALUE(gse::value::Int,, unit->m_terraform_home);
+	} ) },
 	{
 		"get_terraform_home", NATIVE_CALL( handle = m_order_handle ) {
 			N_EXPECT_ARGS( 0 ); auto* unit = *handle;

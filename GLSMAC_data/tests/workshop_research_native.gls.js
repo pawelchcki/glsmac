@@ -43,3 +43,28 @@ behavior.scenario('directed research grants native ownership at the three record
 	test.assert(notices[2].name == 'Doctrine: Flexibility' && #sizeof(notices[2].slots) > 0);
 	for (id of [1,2,9]) { test.assert(!game.technologies.has_tech(id,2)); }
 });
+
+behavior.scenario('a research report and its Workshop unlock share one reversible award', () => {
+	const f = test.natural_startup_fixture(40,80,'flat-arid'); const game = f.game;
+	#include('./_natural_startup_mechanics')(f);
+	f.initialize_isolated_player('GAIANS','Citizen');
+	game.get_settings().global.rules.set_blind_research(false);
+	f.start_world();
+	const document = test.parse_smac_text(#include('./_startup_unit_rules_fixture').source,'rules');
+	game.set('workshop_rules',{chassis:document.rows('CHASSIS'),weapon:document.rows('WEAPONS'),
+		armor:document.rows('DEFENSES'),reactor:document.rows('REACTORS')});
+	const definitions = imported.parse();
+	game.set('technology_rules',definitions);
+	game.event('initialize_technologies',{rows:tech.plan(definitions,game.get_players())});
+	game.event('set_research_target',{target_id:1}); f.process_events();
+	const player = game.get_player(); const catalog = player.get_workshop();
+	const advance = #include('../default/game/event/advance_research');
+	const event = {caller:0,data:{player_id:0,turn_id:1,target_id:1,income:5,requirement:5}}; event.game = game;
+	test.assert(!#is_defined(advance.validate(event)));
+	f.with_write(() => { event.applied = advance.apply(event); });
+	test.assert(game.technologies.has_tech(1,1) && game.get_research_report(0).stage == 1);
+	test.assert(event.applied.notice.technology == definitions[1].name && event.applied.catalog.expected == player.get_workshop());
+	f.with_write(() => { advance.rollback(event); });
+	test.assert(!game.technologies.has_tech(1,1) && game.get_research_report(0).stage == 0);
+	test.assert(player.get_workshop() == catalog && game.get_research_state(0).target_id == 1);
+});

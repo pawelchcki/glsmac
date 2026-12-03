@@ -65,6 +65,7 @@ return (p, show, close) => {
 	};
 	const set_enabled = (enabled) => {
 		state.enabled = enabled;
+		if (#is_defined(menu.set_scenario_editor_enabled)) { menu.set_scenario_editor_enabled(enabled); }
 		for (header of menu.headers) {
 			if (header.source == 'SCENARIO') {
 				for (entry of header.entries) {
@@ -75,7 +76,7 @@ return (p, show, close) => {
 		const child = menu.menus.left_menu_scenario;
 		if (#is_defined(child)) {
 			for (row of child.items) {
-				if ((row.entry.source_index >= 17 && row.entry.source_index <= 19) || row.entry.source_index == 22) { row.el.color = enabled ? 'rgb(176,212,235)' : 'black'; }
+				if (#is_defined(row.entry.source_index) && ((row.entry.source_index >= 17 && row.entry.source_index <= 19) || row.entry.source_index == 22)) { row.el.color = enabled ? 'rgb(176,212,235)' : 'black'; }
 			}
 		}
 	};

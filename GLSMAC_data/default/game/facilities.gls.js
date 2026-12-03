@@ -42,6 +42,44 @@ const result = {
 		}
 		game.set('workshop_facilities', rows);
 	},
+	// Ecology facilities are priced and unlocked by the installed rules table.
+	configure_ecology: (game, document) => {
+		const names = {};
+		names['GENEJACK FACTORY'] = 'GENEJACK_FACTORY'; names['TREE FARM'] = 'TREE_FARM';
+		names['HYBRID FOREST'] = 'HYBRID_FOREST'; names['CENTAURI PRESERVE'] = 'CENTAURI_PRESERVE'; names['PRESSURE DOME'] = 'PRESSURE_DOME';
+		let available = false;
+		if (#is_defined(document.ids)) { for (block of document.ids()) { if (block == 'FACILITIES') { available = true; } } }
+		if (!available) { return; }
+		const definitions = []; let number = 1;
+		for (row of document.rows('FACILITIES')) {
+			const name = #trim(row[0]); const key = #uppercase(name); const id = names[key];
+			if (#is_defined(id) && #sizeof(row) >= 4) {
+				const cost = #to_int(#trim(row[1]));
+				if (id != 'PRESSURE_DOME') {
+					const file = 'fac' + (number < 10 ? '00' : '0') + #to_string(number) + '.pcx';
+					def(game,id,name,name,'Ecology',cost * 10,cost,file);
+				}
+				const token = #trim(row[3]);
+				for (tech of game.get('technology_rules')) {
+					if (tech.token == token) { definitions :+ {id:id + '',technology:tech.id + 0}; }
+				}
+			}
+			number++;
+		}
+		game.on('turn',(e) => {
+			if (!game.is_master() || game.get('technologies_initialized') != true) { return; }
+			for (player of game.get_players()) {
+				for (facility of definitions) {
+					if (game.technologies.has_tech(facility.technology,player.id + 1)) {
+						let owned = false;
+						for (choice of player.get_production_choices()) { if (choice.id == facility.id) { owned = true; } }
+						if (!owned) { game.event('add_production_choice',{player:player,id:facility.id,data:{type:'facility',id:facility.id}}); }
+					}
+				}
+			}
+		});
+	},
+
 	define: (game) => {
 
 		def(game, 'HEADQUARTERS',
@@ -50,6 +88,11 @@ const result = {
 			'Efficiency',
 			40, 0,
 			'fac001.pcx'
+		);
+
+		def(game, 'PRESSURE_DOME',
+			'Pressure Dome', 'Protects a base from rising seas.', 'Flood protection',
+			80, 8, 'fac026.pcx'
 		);
 
 		// Four declared rows use the bounded human preset factor when known.

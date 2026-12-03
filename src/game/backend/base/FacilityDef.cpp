@@ -46,10 +46,7 @@ bool HasDeclaredMineralCost( const Game* game, const Player* player, const int64
 int64_t DeclaredMineralCost( const Game* game, const Player* player, const int64_t fallback, const int64_t rows ) {
 	if ( !HasDeclaredMineralCost( game, player, rows ) ) { return fallback; }
 	const auto& settings = game->GetState()->m_settings.global;
-	// Initial faction ratings are source data; later social policy effects remain
-	// outside this bounded no-base factor. Item rows are declared separately.
-	const auto* faction = player->GetFaction();
-	const auto factor = HumanMineralFactor( settings.map.GetRuleSizeKind(), int( settings.rules.GetMineralCostFactor() ), faction ? faction->m_industry : 0 );
+	const auto factor = HumanMineralFactor( settings.map.GetRuleSizeKind(), int( settings.rules.GetMineralCostFactor() ), player->GetCurrentSocialRatings()[social::Industry] );
 	if ( factor > 0 && rows > std::numeric_limits< int64_t >::max() / factor ) {
 		throw std::overflow_error( "Declared mineral price overflow" );
 	}

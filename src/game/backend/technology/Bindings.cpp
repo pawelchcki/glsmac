@@ -147,6 +147,15 @@ gse::Value* WrapTable( GSE_CALLABLE, Table& table, Game* const write_guard ) {
 			} )
 		},
 		{
+			"choose_target",
+			NATIVE_CALL( &table ) {
+				N_EXPECT_ARGS( 2 );
+				const int faction = GetInteger( GSE_CALL, arguments, 0, 1, 7 );
+				const int priorities = GetInteger( GSE_CALL, arguments, 1, 0, 15 );
+				return VALUE( gse::value::Int,, table.ChooseTarget( faction, priorities ) );
+			} )
+		},
+		{
 			"category",
 			NATIVE_CALL( &table ) {
 				N_EXPECT_ARGS( 1 );

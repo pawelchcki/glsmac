@@ -24,6 +24,7 @@
 #include "game/backend/technology/Research.h"
 #include "game/backend/diplomacy/World.h"
 #include "game/backend/council/Council.h"
+#include "game/backend/social/Relationships.h"
 #include "game/backend/base/ProductionState.h"
 #include "game/backend/workshop/Operation.h"
 
@@ -335,7 +336,7 @@ CLASS2( Game, MTModule, gse::GCWrappable )
 	void UndoWorkshopOperation( GSE_CALLABLE, int64_t token );
 	std::string ValidateUnitDisband( int64_t unit_id, int64_t caller, int64_t turn ) const;
 	size_t GetUnitDisbandBase( int64_t unit_id ) const;
-	gse::Value* DisbandUnit( GSE_CALLABLE, int64_t unit_id, int64_t caller, int64_t turn );
+	gse::Value* DisbandUnit( GSE_CALLABLE, int64_t unit_id, int64_t caller, int64_t turn, bool recycle = true );
 	void RollbackUnitDisband( GSE_CALLABLE, int64_t token, int64_t unit_id, int64_t caller, int64_t turn, int64_t base_id );
 
 	WRAPDEFS_PTR( Game )
@@ -390,11 +391,20 @@ public:
 	gse::Value* SetResearchPriority( GSE_CALLABLE, int64_t player, int64_t priority, bool enabled );
 	gse::Value* CreditResearch( GSE_CALLABLE, int64_t player, int64_t turn, int64_t income );
 	void RollbackResearch( GSE_CALLABLE, int64_t player, int64_t token, int64_t turn );
+	std::string ValidateResearchReport( int64_t player, int64_t technology_id, int64_t stage, int64_t destination ) const;
+	gse::Value* AdvanceResearchReport( GSE_CALLABLE, int64_t player, int64_t technology_id, int64_t stage, int64_t destination );
+	void NotifyResearchBreakthrough( const event::Event* event, gse::Value* applied );
+	bool IsResearchReceiptCurrent( int64_t player, int64_t token, int64_t turn ) const;
+	std::string ValidateResearchAdvance( int64_t player, int64_t turn, int64_t target, int64_t income, int64_t requirement ) const;
+	gse::Value* AdvanceResearch( GSE_CALLABLE, int64_t player, int64_t turn, int64_t target, int64_t income, int64_t requirement );
+	std::string ValidateTechnologyGrant( int64_t player, int64_t tech_id, int64_t ranking ) const;
+	gse::Value* GrantTechnology( GSE_CALLABLE, int64_t player, int64_t tech_id, int64_t ranking );
 
 	gc::Space* const GetGCSpace() const;
 
 	diplomacy::State& GetDiplomacy() { return m_diplomacy.state; }
 	int64_t& GetDiplomacyRevision() { return m_diplomacy.revision; }
+	bool CommunicationsDisrupted() const;
 	bool CanUseCouncil() const { return IsRunning() && GetTurnId() > 0 && !IsOpeningPending(); }
 	const council::State& GetCouncilState() const { return m_council.state; }
 	void CheckRW( GSE_CALLABLE ) const;
@@ -416,15 +426,18 @@ private:
 	technology::Research m_research;
 	diplomacy::World m_diplomacy;
 	council::Council m_council;
+	void BindRelationships( GSE_CALLABLE, gse::value::object_properties_t& properties );
+	social::Relationships m_relationships;
 	struct research_receipt_t {
 		int64_t token;
 		size_t turn;
 		technology::Research::State previous, expected;
+		int acquired = technology::Table::NONE;
 	};
 	std::array< std::unique_ptr< research_receipt_t >, technology::Research::PLAYERS > m_research_receipts;
 	int64_t m_next_research_receipt = 0;
-	std::string ValidateResearchPlayer( int64_t player ) const;
-	gse::Value* ApplyResearch( GSE_CALLABLE, int64_t player, const technology::Research::State& state );
+	std::string ValidateResearchPlayer( int64_t player, bool host_update = false ) const;
+	gse::Value* ApplyResearch( GSE_CALLABLE, int64_t player, const technology::Research::State& state, int acquired = technology::Table::NONE );
 
 	enum game_state_t {
 		GS_NONE,
@@ -536,7 +549,7 @@ private:
 	void FinalizeUnitDisbandEvent( const event::Event* event, gse::Value* applied );
 	struct FoundingRecord {
 		size_t unit_id = 0, base_id = 0, owner = 0, x = 0, y = 0;
-		std::string def, name, previous_rng, expected_rng, base_snapshot;
+		std::string def, name, previous_rng, expected_rng, base_snapshot, unit_snapshot;
 		float movement = 0, health = 0;
 		int64_t morale = 0, worked_x = -1, worked_y = -1;
 		bool moved = false;

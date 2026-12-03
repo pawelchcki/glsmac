@@ -56,9 +56,13 @@ int64_t TileManager::ApplyTerrain( GSE_CALLABLE, const std::vector< gse::Value* 
 			auto* data = object.at( key )->Deref();
 			if ( data->type != gse::VT_OBJECT ) { GSE_ERROR( gse::EC.INVALID_CALL, "Terrain flags must be an object" ); }
 			const auto& values = static_cast< const gse::value::Object* >( data )->value;
-			if ( values.size() != names.size() ) { GSE_ERROR( gse::EC.INVALID_CALL, "Terrain flags require every named boolean" ); }
-			uint16_t result = 0;
+			// Older terrain callers predate the New Sargasso field. Preserve its
+			// bit when they submit the complete original features dictionary.
+			const bool legacy_features = std::string_view( key ) == "features" && !values.contains( "new_sargasso" );
+			if ( values.size() + legacy_features != names.size() ) { GSE_ERROR( gse::EC.INVALID_CALL, "Terrain flags require every named boolean" ); }
+			uint16_t result = legacy_features ? ( tile->features & FEATURE_NEW_SARGASSO ) : 0;
 			for ( const auto& name : names ) {
+				if ( legacy_features && name.second == FEATURE_NEW_SARGASSO ) { continue; }
 				const auto found = values.find( name.first );
 				if ( found == values.end() || found->second->Deref()->type != gse::VT_BOOL ) { GSE_ERROR( gse::EC.INVALID_CALL, "Invalid terrain boolean: " + name.first ); }
 				if ( static_cast< const gse::value::Bool* >( found->second->Deref() )->value ) { result |= name.second; }
@@ -66,13 +70,13 @@ int64_t TileManager::ApplyTerrain( GSE_CALLABLE, const std::vector< gse::Value* 
 			return result;
 		};
 		if ( object.count( "features" ) ) {
-			patch.features = ( tile->features & ~uint16_t( 0x7fff ) ) | flags( "features", {
+			patch.features = flags( "features", {
 				{ "river", FEATURE_RIVER }, { "monolith", FEATURE_MONOLITH }, { "xenofungus", FEATURE_XENOFUNGUS },
 				{ "jungle", FEATURE_JUNGLE }, { "uranium", FEATURE_URANIUM }, { "geothermal", FEATURE_GEOTHERMAL },
 				{ "unity_pod", FEATURE_UNITY_POD }, { "volcano", FEATURE_VOLCANO }, { "sunny_mesa", FEATURE_SUNNY_MESA },
 				{ "garland_crater", FEATURE_GARLAND_CRATER }, { "fossil_field_ridge", FEATURE_FOSSIL_FIELD_RIDGE },
 				{ "unity_energy", FEATURE_UNITY_ENERGY }, { "unity_chopper", FEATURE_UNITY_CHOPPER },
-				{ "unity_radar", FEATURE_UNITY_RADAR }, { "dunes", FEATURE_DUNES },
+				{ "unity_radar", FEATURE_UNITY_RADAR }, { "dunes", FEATURE_DUNES }, { "new_sargasso", FEATURE_NEW_SARGASSO },
 			} );
 		}
 		if ( object.count( "terraforming" ) ) {
