@@ -1,5 +1,9 @@
 return {
 
+	design_editor: null,
+	queue_editor: null,
+	workshop: null,
+
 	available_sections: [
 		'top_buttons',
 		'nutrients',
@@ -32,7 +36,7 @@ return {
 		this.production_selection_base_id = null;
 		this.citizen_job = null;
 		this.rename_dialog = null; this.rename_controller = null;
-		this.workshop = null;
+		this.workshop = null; this.design_editor = null; this.queue_editor = null;
 
 		p.ui.class('base-screen-frame').set({
 			border: 'rgb(35,59,34),2',
@@ -104,7 +108,7 @@ return {
 				get_choices: () => { return screen.get_production_choices(); },
 				select: (id) => { screen.production_choices.value = id; screen.update_production_switch_preview(); },
 			});
-			body.on('remove', (e) => { this.workshop.cancel(); });
+			body.on('remove', (e) => { this.hide_production_selection(); });
 			this.rename_controller = #include('base_screen/rename');
 			this.rename_controller.init({owner: body, ui: p.ui, game: p.game, glsmac: p.glsmac,
 				is_open: () => { return screen.is_open; }, get_base: () => { return screen.base; },
@@ -139,6 +143,8 @@ return {
 					hide_production_selection: parent.parent.hide_production_selection,
 					update_production_selection: parent.parent.update_production_selection,
 					show_workshop: parent.parent.show_workshop,
+					show_queue: parent.parent.show_queue,
+					show_hurry: parent.parent.show_hurry,
 					show_citizen_selection: parent.parent.show_citizen_selection,
 					show_rename: parent.parent.show_rename,
 				},
@@ -298,6 +304,8 @@ return {
 	},
 
 	hide_production_selection: () => {
+		if (this.design_editor != null) { const editor = this.design_editor; this.design_editor = null; editor.close(); }
+		if (this.queue_editor != null) { this.queue_editor(); this.queue_editor = null; }
 		if (#is_defined(this.workshop) && this.workshop != null) { this.workshop.cancel(); }
 		if (this.production_selection != null) {
 			this.production_selection.remove();
@@ -319,8 +327,8 @@ return {
 		if (this.base == null || this.base.get_owner().id != this.p.game.get_player().id) {
 			return choices;
 		}
-		for (choice of this.base.get_owner().get_production_choices()) {
-			if (choice.cost >= 0 && (choice.type == 'unit' || (choice.type == 'facility' && !this.base.has_facility(choice.facility_id)))) {
+		for (choice of (#typeof(this.base.get_production_choices) == 'Callable' ? this.base.get_production_choices(false) : this.base.get_owner().get_production_choices())) {
+			if (choice.cost >= 0 && (choice.type == 'unit' || choice.type == 'stockpile' || (choice.type == 'facility' && !this.base.has_facility(choice.facility_id)))) {
 				choices :+choice;
 			}
 		}
@@ -432,7 +440,7 @@ return {
 	},
 
 	update_production_selection: () => {
-		if (this.workshop != null && this.workshop.session != null) { return; }
+		if ((this.workshop != null && this.workshop.session != null) || this.design_editor != null) { return; }
 		if (this.production_selection != null) {
 			const base = this.base;
 			const same_base = base != null && base.id == this.production_selection_base_id;
@@ -461,8 +469,63 @@ return {
 		this.hide_citizen_selection(); this.rename_controller.open();
 	},
 
+	show_hurry: () => {
+		const base = this.base; const screen = this;
+		if (!this.is_open || this.production_selection != null || this.queue_editor != null || base == null ||
+			base.get_owner().id != this.p.game.get_player().id || #typeof(base.workshop_hurry_quote) != 'Callable') { return; }
+		const quote = base.workshop_hurry_quote(); if (quote == null) { return; }
+		const turn = this.p.game.get_turn(); const owner = base.get_owner().id;
+		const s = {modal: null}; s.ui = this.p.ui;
+		s.live = () => { return screen.is_open && screen.base == base && screen.p.game.get_turn() == turn && screen.p.game.get_player().id == owner; };
+		const dialog = #include('../workshop/modal')(s);
+		const done = () => { dialog.close(); screen.queue_editor = null; };
+		this.queue_editor = done;
+		let project = quote.project;
+		for (row of this.get_production_choices()) { if (row.id == quote.project) { project = row.name; } }
+		const lines = [base.name + ' can complete ' + project + ' rapidly at an energy cost of ' + #to_string(quote.cost) + '.',
+			'We have ' + #to_string(quote.credits) + ' energy credits in reserve.'];
+		if (quote.credits < quote.cost) { dialog.notice('OPERATIONS DIRECTOR', lines, done); return; }
+		dialog.confirm('OPERATIONS DIRECTOR', lines, 'Spend ' + #to_string(quote.cost) + ' energy credits.', () => {
+			done(); screen.p.game.event('workshop_hurry', {base: base, expected: quote, turn_id: turn});
+		}, done);
+	},
+
+	show_queue: () => {
+		if (!this.is_open || this.production_selection != null || this.queue_editor != null) { return; }
+		const base = this.base; const screen = this;
+		if (base == null || base.get_owner().id != this.p.game.get_player().id || #typeof(base.get_production_queue) != 'Callable') { return; }
+		this.queue_editor = #include('base_screen/queue')(this.p, base, this.get_production_choices(),
+			() => { return screen.is_open && screen.base == base; }, () => { screen.queue_editor = null; });
+	},
+
 	show_workshop: () => {
-		if (this.production_choices != null) { this.workshop.open(); }
+		if (this.production_choices == null || this.design_editor != null) { return; }
+		const player = this.p.game.get_player();
+		if (#typeof(player.get_workshop) != 'Callable') { this.workshop.open(); return; }
+		const screen = this; const base = this.base; const pane = this.production_selection;
+		const choice = this.production_choices.value + '';
+		const service = #include('../../../../game/workshop');
+		const game = this.p.game;
+		const rows = service.policy(game, 'roster', {state: service.state(game, player), technologies: service.technologies(game, player)});
+		let represented = false;
+		for (row of rows) { if (service.choice(row.slot) == choice) { represented = true; } }
+		if (!represented) {
+			for (offer of this.get_production_choices()) {
+				if (offer.id == choice && offer.type == 'unit') { this.workshop.open(); return; }
+			}
+		}
+		const current = () => { return screen.is_open && screen.base == base && screen.production_selection == pane && base.get_owner().id == player.id; };
+		const close = () => {
+			if (screen.design_editor == null) { return; }
+			screen.design_editor = null;
+			if (current()) {
+				screen.hide_production_selection(); screen.show_production_selection();
+				for (offer of screen.get_production_choices()) {
+					if (offer.id == choice) { screen.production_choices.value = choice; screen.update_production_switch_preview(); }
+				}
+			}
+		};
+		this.design_editor = #include('../workshop/editor')(this.p, current, close, choice, false, base.has_facility('SKUNKWORKS'));
 	},
 
 };

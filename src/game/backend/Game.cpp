@@ -1,4 +1,5 @@
 #include "Game.h"
+#include "persistence/SavedWorld.h"
 #include <memory>
 
 #include "engine/Engine.h"
@@ -446,6 +447,49 @@ WRAPIMPL_BEGIN( Game )
 	WRAPIMPL_PROPS
 	WRAPIMPL_TRIGGERS
 	WRAPIMPL_CUSTOM_SETTERS
+		{ "save_game", NATIVE_CALL( this ) {
+			N_EXPECT_ARGS_MIN_MAX( 1, 2 ); N_GETVALUE( name, 0, String );
+			bool overwrite = false;
+			if ( arguments.size() == 2 ) { N_GETVALUE( confirmed, 1, Bool ); overwrite = confirmed; }
+			try {
+				const auto filename = persistence::SavedWorld::Filename( name );
+				persistence::SavedWorld::Capture( *this ).Write( persistence::SavedWorld::Directory(), filename, overwrite );
+				return VALUE( gse::value::String,, filename );
+			} catch ( const std::exception& e ) { GSE_ERROR( gse::EC.GAME_ERROR, e.what() ); }
+		} ) },
+		{ "has_save", NATIVE_CALL() {
+			N_EXPECT_ARGS( 1 ); N_GETVALUE( name, 0, String );
+			try { return VALUE( gse::value::Bool,, persistence::SavedWorld::Exists( persistence::SavedWorld::Directory(), name ) ); }
+			catch ( const std::exception& e ) { GSE_ERROR( gse::EC.GAME_ERROR, e.what() ); }
+		} ) },
+		{ "inspect_save", NATIVE_CALL() {
+			N_EXPECT_ARGS( 1 ); N_GETVALUE( name, 0, String );
+			try {
+				const auto filename = persistence::SavedWorld::Filename( name );
+				const auto archive = persistence::SavedWorld::Read( persistence::SavedWorld::Directory(), filename );
+				return VALUEEXT( gse::value::Object, GSE_CALL, {
+					{ "filename", VALUE( gse::value::String,, filename ) }, { "difficulty", VALUE( gse::value::String,, archive.difficulty ) },
+					{ "turn", VALUE( gse::value::Int,, archive.turn ) }, { "year", VALUE( gse::value::Int,, archive.turn + 2100 ) },
+				} );
+			} catch ( const std::exception& e ) { GSE_ERROR( gse::EC.GAME_ERROR, e.what() ); }
+		} ) },
+		{ "workshop_quote", NATIVE_CALL( this ) {
+			N_EXPECT_ARGS( 5 ); N_GETVALUE( owner, 0, Int ); N_GETVALUE( turn, 1, Int ); N_GETVALUE( source, 2, String ); N_GETVALUE( target, 3, String ); N_GETVALUE( unit_id, 4, Int );
+			const auto quote = WorkshopQuote( { owner, turn, source, target, unit_id } );
+			return VALUEEXT( gse::value::Object, GSE_CALL, {
+				{ "error", VALUE( gse::value::String,, quote.error ) }, { "active", VALUE( gse::value::Int,, quote.active ) },
+				{ "in_production", VALUE( gse::value::Int,, quote.in_production ) }, { "cost", VALUE( gse::value::Int,, quote.cost ) },
+				{ "credits", VALUE( gse::value::Int,, quote.credits ) },
+			} );
+		} ) },
+		{ "workshop_apply", NATIVE_CALL( this ) {
+			N_EXPECT_ARGS( 7 ); N_GETVALUE( owner, 0, Int ); N_GETVALUE( turn, 1, Int ); N_GETVALUE( source, 2, String ); N_GETVALUE( target, 3, String ); N_GETVALUE( unit_id, 4, Int ); N_GETVALUE( cost, 5, Int ); N_GETVALUE( credits, 6, Int );
+			return VALUE( gse::value::Int,, ApplyWorkshopOperation( GSE_CALL, { owner, turn, source, target, unit_id }, cost, credits ) );
+		} ) },
+		{ "workshop_undo", NATIVE_CALL( this ) {
+			N_EXPECT_ARGS( 1 ); N_GETVALUE( token, 0, Int );
+			UndoWorkshopOperation( GSE_CALL, token ); return VALUE( gse::value::Undefined );
+		} ) },
 		{ "validate_unit_disband", NATIVE_CALL( this ) {
 			N_EXPECT_ARGS( 3 ); N_GETVALUE( id, 0, Int ); N_GETVALUE( caller, 1, Int ); N_GETVALUE( turn, 2, Int );
 			const auto error = ValidateUnitDisband( id, caller, turn );
@@ -971,6 +1015,9 @@ void Game::GetReachableObjects( std::unordered_set< Object* >& reachable_objects
 	}
 
 	for ( const auto& entry : m_joining_records ) { GC_REACHABLE( entry.second.base_identity ); }
+	for ( const auto& entry : m_workshop_operations ) {
+		for ( const auto& changed : entry.second.units ) { if ( changed.retired ) { changed.retired->GetReachableObjects( reachable_objects ); } }
+	}
 	for ( const auto& entry : m_disbanding_records ) { if ( entry.second.base_identity ) { GC_REACHABLE( entry.second.base_identity ); } }
 
 	GC_DEBUG_BEGIN( "events" );
@@ -1634,6 +1681,7 @@ gse::Value* Game::ApplyEventWithContext( const event::Event* event, const std::f
 }
 
 void Game::FinalizeAcceptedEvent( const event::Event* event, gse::Value* applied ) {
+	std::erase_if( m_workshop_operations, [ & ]( const auto& entry ) { return entry.second.event_id == event->GetId(); } );
 	FinalizeUnitDisbandEvent( event, applied );
 	m_diplomacy.Accept( event->GetId() );
 	if ( ( event->GetEventName() == "council_action" || event->GetEventName() == "complete_turn" ) && applied && applied->type == gse::VT_INT &&
@@ -1677,6 +1725,7 @@ void Game::ProcessEventResponses() {
 					auto* applied = waiting.rollback_data;
 					if ( !waiting.applied ) { WithRW( [ & ]() { applied = ApplyEventWithContext( waiting.event, [ & ]() { return handler->Apply( GSE_CALL, args ); } ); } ); }
 					FinalizeAcceptedEvent( waiting.event, applied );
+					PresentWorkshopNotice( GSE_CALL, waiting.event, applied );
 				}
 			} catch ( const std::exception& error ) { success = false; MTModule::Log( "Event response failed: " + std::string( error.what() ) ); }
 			NotifyEventResult( GSE_CALL, waiting.event, success );
@@ -1739,7 +1788,9 @@ void Game::ProcessEvents() {
 							if ( resolved ) { event->SetResolved( resolved ); obj->Set( "resolved", resolved, GSE_CALL ); }
 						}
 						const auto wire = m_state->m_connection ? event->Serialize().ToString() : std::string{};
-						WithRW( [ & ]() { FinalizeAcceptedEvent( event, apply() ); } );
+						gse::Value* applied = nullptr;
+						WithRW( [ & ]() { applied = apply(); FinalizeAcceptedEvent( event, applied ); } );
+						PresentWorkshopNotice( GSE_CALL, event, applied );
 						success = true;
 						// A failed native apply must never be published as accepted.
 						if ( m_state->m_connection ) {
@@ -1765,7 +1816,7 @@ void Game::ProcessEvents() {
 							m_events_waiting_for_responses.emplace( event->GetId(), event_waiting_for_response_t { event, rollback, process_now } );
 							m_state->m_connection->SendSerializedGameEvent( event->GetCaller(), event->GetEventName(), wire );
 						}
-						else { FinalizeAcceptedEvent( event, rollback ); }
+						else { FinalizeAcceptedEvent( event, rollback ); PresentWorkshopNotice( GSE_CALL, event, rollback ); }
 					}
 				}
 			} catch ( const std::exception& failure ) { error = failure.what(); }
@@ -2288,6 +2339,7 @@ void Game::ResetGame() {
 	m_research.Clear();
 	for ( auto& receipt : m_research_receipts ) { receipt.reset(); }
 	CustomUnset( "technologies_initialized" );
+	CustomUnset( "research_discovery_percent" );
 
 	ClearHandlers();
 
@@ -2315,6 +2367,7 @@ void Game::ResetGame() {
 	m_next_event_id = 0;
 	m_founding_records.clear();
 	m_joining_records.clear();
+	m_workshop_operations.clear();
 	m_disbanding_records.clear();
 
 	m_tm = nullptr;

@@ -63,8 +63,8 @@ return {
 		const base = data.base;
 		const state = base.get_production();
 		let choice = null;
-		for (candidate of base.get_owner().get_production_choices()) {
-			if (candidate.id == state.choice_id && (candidate.type == 'facility' || candidate.type == 'unit')) { choice = candidate; }
+		for (candidate of (#typeof(base.get_production_choices) == 'Callable' ? base.get_production_choices(true) : base.get_owner().get_production_choices())) {
+			if (candidate.id == state.choice_id && (candidate.type == 'facility' || candidate.type == 'unit' || candidate.type == 'stockpile')) { choice = candidate; }
 		}
 		if (choice == null) {
 			this.production_title.text = 'IDLE';
@@ -72,6 +72,11 @@ return {
 			this.production_pending.text = '';
 			this.production_label.text = 'NO PROJECT';
 			this.production_cells.clear();
+			return;
+		}
+		if (choice.type == 'stockpile') {
+			this.production_title.text = choice.name; this.production_amount.text = '';
+			this.production_pending.text = ''; this.production_label.text = 'CONTINUOUS'; this.production_cells.clear();
 			return;
 		}
 		const pending = this.p.game.get('f_base_get_pending_production')(base);

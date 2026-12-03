@@ -242,8 +242,8 @@ UNWRAPIMPL_PTR( ResourceManager )
 void ResourceManager::Serialize( types::Buffer& buf ) const {
 	Log( "Serializing " + std::to_string( m_resources.size() ) + " resources" );
 	buf.WriteInt( m_resources.size() );
-	for ( const auto& it : m_resources ) {
-		const auto& res = it.second;
+	for ( const auto& id : m_resources_order ) {
+		const auto* res = m_resources.at( id );
 		buf.WriteString( res->m_id );
 		buf.WriteString( resource::Resource::Serialize( res ).ToString() );
 	}
@@ -271,8 +271,7 @@ void ResourceManager::Deserialize( types::Buffer& buf ) {
 		auto b = types::Buffer( buf.ReadString() );
 		DefineResource( resource::Resource::Deserialize( b ) );
 	}
-	m_noresource_defined = buf.ReadBool();
-	if ( m_noresource_defined ) {
+	if ( buf.ReadBool() ) {
 		Log( "Deserializing no-resource" );
 		render_info_t info = {
 			buf.ReadString(),

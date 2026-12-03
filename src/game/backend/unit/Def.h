@@ -35,6 +35,7 @@ public:
 	const std::string m_name;
 	struct combat_t {
 		std::string kind = "psi";
+		// Installed psi weapons and shields use -1 on the corresponding side.
 		int offense = 0;
 		int defense = 0;
 		int reactor = 1;

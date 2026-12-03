@@ -12,6 +12,8 @@
 
 #include "Pop.h"
 #include "ProductionState.h"
+#include "game/backend/workshop/Catalog.h"
+#include <optional>
 
 namespace gse::tests::mocks { struct ProductionFixture; }
 
@@ -68,7 +70,7 @@ public:
 	static void ValidateInitialProduction( GSE_CALLABLE, Game* game, Player* player, const ProductionState& state );
 	int64_t GetProductionSwitchLoss( GSE_CALLABLE, const std::string& choice_id ) const;
 	ProductionState SelectProduction( GSE_CALLABLE, const std::string& choice_id );
-	struct ProductionResult { ProductionState previous; std::string added_facility; int64_t unit_receipt = 0; };
+	struct ProductionResult { ProductionState previous; std::string added_facility; int64_t unit_receipt = 0; bool first_prototype = false; size_t unit_id = 0; };
 	ProductionResult ProcessProduction( GSE_CALLABLE, const int64_t turn, const int64_t minerals );
 	void RestoreProduction( GSE_CALLABLE, const ProductionState& previous, const std::string& added_facility );
 	void RollbackUnitProduction( GSE_CALLABLE, int64_t receipt );
@@ -103,6 +105,7 @@ public:
 private:
 	friend struct gse::tests::mocks::ProductionFixture;
 	friend class BaseManager;
+	friend class game::backend::Player;
 	friend class game::backend::Game;
 	std::string ValidateName( GSE_CALLABLE, int64_t caller, const std::string& previous_name, const std::string& name );
 	int64_t RenameValidated( GSE_CALLABLE, const std::string& name );
@@ -114,6 +117,7 @@ private:
 	struct UnitProductionRecord {
 		int64_t token = 0;
 		ProductionState previous;
+		std::optional< workshop::Catalog > previous_catalog, expected_catalog;
 		pops_t::node_type citizen;
 		map::tile::Tile* worked = nullptr;
 		std::unordered_set< map::tile::Tile* >::node_type worked_node;

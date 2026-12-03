@@ -6,6 +6,7 @@
 #include "engine/Engine.h"
 #include "game/backend/Game.h"
 #include "game/backend/Player.h"
+#include "game/backend/persistence/SavedWorld.h"
 #include "game/backend/Random.h"
 #include "game/backend/State.h"
 #include "game/backend/TileTarget.h"
@@ -30,6 +31,7 @@
 #include "game/backend/resource/Resource.h"
 #include "game/backend/resource/ResourceManager.h"
 #include "game/backend/slot/Slots.h"
+#include "game/backend/technology/Serialization.h"
 #include "game/backend/unit/MoraleSet.h"
 #include "game/backend/unit/SpriteRender.h"
 #include "game/backend/unit/StaticDef.h"
@@ -1563,6 +1565,38 @@ struct ProductionFixture : gc::Object {
 		if ( !game.IsRunning() || !game.m_bm || !game.m_um ) { GSE_ERROR( EC.INVALID_CALL, "Audit requires a running native world" ); }
 		return InspectFounding( GSE_CALL );
 	}
+	// Only the new frontend-free receiving game is supplied by the fixture.
+	// The named archive comes through the same file reader as save inspection.
+	static std::shared_ptr< ProductionFixture > ReceivePlayableWorld( GSE_CALLABLE, const backend::persistence::SavedWorld& archive ) {
+		// Native entity IDs are process-wide. Failed staging must leave them at
+		// their source-world values, including when a later base fails to decode.
+		const auto base_id = backend::base::Base::GetNextId(), unit_id = backend::unit::Unit::GetNextId();
+		try {
+			auto result = std::make_shared< ProductionFixture >( GSE_CALL, false, false, "", 4, 4 );
+			auto& world = result->game;
+			auto* state = result->state;
+			state->Deserialize( archive.state ); state->m_settings.local.Deserialize( archive.local_settings ); state->m_slots->Deserialize( archive.slots );
+			for ( auto& slot : state->m_slots->GetSlots() ) {
+				if ( slot.GetState() != backend::slot::Slot::SS_PLAYER ) { continue; }
+				auto* player = slot.GetPlayer();
+				state->AddPlayer( player ); state->m_single_player_factions.emplace_back( player->GetFaction() );
+			}
+			if ( !state->HasOfflineSinglePlayerRoster() ) { THROW( "Invalid saved offline roster" ); }
+			for ( auto& slot : state->m_slots->GetSlots() ) { if ( archive.completed.at( slot.GetIndex() ) ) { slot.GetPlayer()->CompleteTurn(); } }
+			world.m_slot_num = 0; world.m_slot = &state->m_slots->GetSlot( 0 ); world.m_player = world.m_slot->GetPlayer();
+			state->AddCIDSlot( 0, 0 );
+			types::Buffer terrain( archive.terrain ), resources( archive.resources ), technologies( archive.technologies );
+			types::Buffer units( archive.units ), bases( archive.bases );
+			if ( world.m_map->LoadFromBuffer( terrain ) != backend::map::Map::EC_NONE ) { THROW( "Invalid saved terrain" ); }
+			result->SetTurn( archive.turn ); world.m_rm->Deserialize( resources );
+			backend::technology::DeserializeTable( world.m_technologies, technologies ); world.m_research.Deserialize( archive.research );
+			world.m_um->Deserialize( GSE_CALL, units ); world.m_bm->Deserialize( GSE_CALL, bases );
+			world.GetRandom()->SetState( archive.random );
+			return result;
+		} catch ( ... ) {
+			backend::base::Base::SetNextId( base_id ); backend::unit::Unit::SetNextId( unit_id ); throw;
+		}
+	}
 	std::string AuditSnapshot() {
 		if ( !game.IsRunning() || !game.m_bm || !game.m_um ) { THROW( "Audit requires a running native world" ); }
 		types::Buffer bytes;
@@ -2005,6 +2039,15 @@ Value* MakeNaturalStartupFixture( GSE_CALLABLE, size_t width, size_t height, con
 	object->Set( "energy_journal_counts", NATIVE_CALL( session ) {
 		N_EXPECT_ARGS( 0 ); return session->current->EnergyJournalCounts( GSE_CALL );
 	} ), GSE_CALL );
+	object->Set( "load_playable_world", NATIVE_CALL( session, object ) {
+		N_EXPECT_ARGS( 1 ); N_GETVALUE( filename, 0, String );
+		const auto archive = backend::persistence::SavedWorld::Read( backend::persistence::SavedWorld::Directory(), filename );
+		auto receiving = ProductionFixture::ReceivePlayableWorld( GSE_CALL, archive );
+		session->current->Retire(); session->retired.push_back( session->current ); session->current = std::move( receiving );
+		object->Set( "game", session->current->game.Wrap( GSE_CALL ), GSE_CALL );
+		object->Set( "fm", session->current->state->GetFM()->Wrap( GSE_CALL ), GSE_CALL );
+		return VALUE( value::Undefined );
+	} ), GSE_CALL );
 	object->Set( "audit_snapshot", NATIVE_CALL( session ) {
 		N_EXPECT_ARGS( 0 ); return VALUE( value::String,, session->current->AuditSnapshot() );
 	} ), GSE_CALL );
@@ -2201,6 +2244,13 @@ Value* MakeProductionFixture( GSE_CALLABLE, bool founding, bool selection, const
 		try { callback->Run( GSE_CALL, {} ); }
 		catch ( const std::exception& ) { return VALUE( value::Bool,, true ); }
 		return VALUE( value::Bool,, false );
+	} ), GSE_CALL );
+	object->Set( "player_roundtrip", NATIVE_CALL( session ) {
+		N_EXPECT_ARGS( 0 );
+		const auto& owner = session->current->owner;
+		backend::Player received( owner->Serialize() );
+		std::unique_ptr< backend::faction::Faction > faction( received.GetFaction() );
+		return received.GetWorkshop().Wrap( GSE_CALL );
 	} ), GSE_CALL );
 	object->Set( "set_turn", NATIVE_CALL( session ) {
 		N_EXPECT_ARGS( 1 ); N_GETVALUE( turn, 0, Int );

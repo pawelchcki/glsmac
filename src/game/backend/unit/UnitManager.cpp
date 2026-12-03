@@ -247,7 +247,12 @@ void UnitManager::PushUpdates() {
 			const auto unit_id = it.first;
 			const auto& uu = it.second;
 			const auto& unit = uu.unit;
-			if ( uu.ops & UUO_SPAWN ) {
+			if ( ( uu.ops & UUO_REDESIGN ) && !( uu.ops & UUO_SPAWN ) ) {
+				auto fr = FrontendRequest( FrontendRequest::FR_UNIT_DESPAWN );
+				fr.data.unit_despawn.unit_id = unit_id;
+				m_game->AddFrontendRequest( fr );
+			}
+			if ( uu.ops & ( UUO_SPAWN | UUO_REDESIGN ) ) {
 				auto fr = FrontendRequest( FrontendRequest::FR_UNIT_SPAWN );
 				fr.data.unit_spawn.unit_id = unit->m_id;
 				NEW( fr.data.unit_spawn.unitdef_id, std::string, unit->m_def->m_id );
@@ -411,6 +416,12 @@ WRAPIMPL_BEGIN( UnitManager )
 				}
 
 				return VALUE( gse::value::Array,, result );
+			} )
+		},
+		{
+			"has_unit_definition", NATIVE_CALL( this ) {
+				N_EXPECT_ARGS( 1 ); N_GETVALUE( id, 0, String );
+				return VALUE( gse::value::Bool,, GetUnitDef( id ) != nullptr );
 			} )
 		},
 		{

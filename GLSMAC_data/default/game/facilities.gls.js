@@ -20,6 +20,28 @@ const def = (game, id, name, description, hint, cost, cost_rows, pcx) => {
 };
 
 const result = {
+	workshop: (game, document) => {
+		const rows = [];
+		for (section of document.ids()) {
+			if (section == 'FACILITIES') {
+				let index = 0;
+				for (source of document.rows(section)) {
+					index++;
+					const label = #trim(source[0]);
+					if (label == 'Command Center' || label == 'Skunkworks') {
+						const id = label == 'Command Center' ? 'COMMAND_CENTER' : 'SKUNKWORKS';
+						const cost = #to_int(#trim(source[1]));
+						const digits = #to_string(index);
+						const file = (index < 10 ? 'fac00' : (index < 100 ? 'fac0' : 'fac')) + digits + '.pcx';
+						const effect = label == 'Command Center' ? '+2 Morale: Land' : 'Prototypes at normal mineral cost';
+						def(game, id, label, effect, effect, cost * 10, cost, file);
+						rows :+ {id: id, prerequisite: #trim(source[3])};
+					}
+				}
+			}
+		}
+		game.set('workshop_facilities', rows);
+	},
 	define: (game) => {
 
 		def(game, 'HEADQUARTERS',
