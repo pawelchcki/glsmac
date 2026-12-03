@@ -47,6 +47,7 @@ std::unique_ptr< Faction > Faction::Clone() const {
 	copy->m_colors = m_colors;
 	copy->m_base_names = m_base_names;
 	copy->m_bases_render = m_bases_render;
+	copy->m_social_profile = m_social_profile;
 	copy->m_growth = m_growth;
 	copy->m_industry = m_industry;
 	copy->m_identity = m_identity;
@@ -95,6 +96,8 @@ std::array< int, 2 > Faction::ParseSocialRatings( GSE_CALLABLE, const gse::value
 
 void Faction::SetSocialRatings( const int growth, const int industry ) {
 	if ( growth < -8 || growth > 10 || industry < -8 || industry > 10 ) { THROW( "Invalid faction social ratings" ); }
+	m_social_profile.base[social::Growth] = growth;
+	m_social_profile.base[social::Industry] = industry;
 	m_growth = growth;
 	m_industry = industry;
 }
@@ -167,10 +170,24 @@ const types::Buffer Faction::Serialize() const {
 	buf.WriteString( "faction-starting-tech-v1" );
 	buf.WriteInt( m_starting_technologies.size() );
 	for ( const auto& token : m_starting_technologies ) { buf.WriteString( token ); }
-	if ( m_economy_bonuses.starting_energy || m_economy_bonuses.terraform_cost_halved ) {
+	auto extended = m_social_profile;
+	extended.base[social::Growth] = extended.base[social::Industry] = 0;
+	const bool has_social = extended != social::Profile{};
+	if ( has_social || m_economy_bonuses.starting_energy || m_economy_bonuses.terraform_cost_halved ) {
 		buf.WriteString( "faction-economy-v1" ); buf.WriteInt( m_economy_bonuses.starting_energy ); buf.WriteBool( m_economy_bonuses.terraform_cost_halved );
 	}
 
+	if ( has_social ) {
+		buf.WriteString( "faction-social-v2" );
+		for (auto value : m_social_profile.base) { buf.WriteInt(value); }
+		for (auto value : m_social_profile.immunity) { buf.WriteBool(value); }
+		for (auto value : m_social_profile.robust) { buf.WriteBool(value); }
+		buf.WriteInt(m_social_profile.impunity);
+		buf.WriteInt(m_social_profile.penalty);
+		for (auto pref : {m_social_profile.agenda, m_social_profile.opposition}) {
+			buf.WriteInt(pref.category); buf.WriteInt(pref.model);
+		}
+	}
 	return buf;
 }
 
@@ -201,6 +218,7 @@ void Faction::Deserialize( types::Buffer buf ) {
 	const auto growth = buf.ReadInt();
 	const auto industry = buf.ReadInt();
 	if ( growth < -8 || growth > 10 || industry < -8 || industry > 10 ) { THROW( "Invalid serialized faction social ratings" ); }
+	m_social_profile = {};
 	SetSocialRatings( int( growth ), int( industry ) );
 	std::vector< std::string > technologies;
 	if ( buf.lenr < buf.lenw ) {
@@ -213,6 +231,35 @@ void Faction::Deserialize( types::Buffer buf ) {
 	if ( buf.lenr < buf.lenw ) {
 		if ( buf.ReadString() != "faction-economy-v1" ) { THROW( "Unknown faction economy extension" ); }
 		economy.starting_energy = buf.ReadInt(); economy.terraform_cost_halved = buf.ReadBool();
+	}
+	if ( buf.lenr < buf.lenw ) {
+		const auto version = buf.ReadString();
+		if ( version != "faction-social-v1" && version != "faction-social-v2" ) { THROW( "Unknown faction social profile" ); }
+		for (auto& value : m_social_profile.base) {
+			const auto raw = buf.ReadInt();
+			if (raw < -8 || raw > 10) { THROW("Invalid faction rating"); }
+			value = int(raw);
+		}
+		if (m_social_profile.base[social::Growth] != growth || m_social_profile.base[social::Industry] != industry) {
+			THROW("Conflicting faction growth or industry");
+		}
+		for (auto& value : m_social_profile.immunity) { value = buf.ReadBool(); }
+		if (version == "faction-social-v2") {
+			for (auto& value : m_social_profile.robust) { value = buf.ReadBool(); }
+			for (auto* mask : {&m_social_profile.impunity, &m_social_profile.penalty}) {
+				const auto raw = buf.ReadInt();
+				// The zero model in each category carries no modifiers.
+				if (raw < 0 || raw > 65535 || (raw & 0x1111)) { THROW("Invalid faction model modifier mask"); }
+				*mask = uint16_t(raw);
+			}
+		}
+		for (auto* pref : {&m_social_profile.agenda, &m_social_profile.opposition}) {
+			const auto category = buf.ReadInt(), model = buf.ReadInt();
+			if (!(category == -1 && model == -1) && !(category >= 0 && category < 4 && model >= 1 && model < 4)) {
+				THROW("Invalid faction social preference");
+			}
+			*pref = {int(category), int(model)};
+		}
 	}
 	if ( buf.lenr != buf.lenw ) { THROW( "Trailing faction data" ); }
 	SetEconomyBonuses( economy );

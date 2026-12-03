@@ -8,9 +8,23 @@ return {
 		'terraforming_replacement',
 		'terraforming_height',
 		'unit_activation',
+		'explore_site',
+		'research_channel',
+		'intelligence',
+		'research_voice',
 		'research',
+		'research_breakthrough',
+		'research_monument',
+		'technology_editor',
+		'social_engineering',
 		'laboratories',
+		'score',
+		'datalinks',
+		'probe_operations',
 		'starvation',
+		'planet_notice',
+		'planet_editor',
+		'map_landmark',
 	],
 
 	no_sliding: false, // disable sliding until more optimizations
@@ -26,6 +40,7 @@ return {
 
 		this.p = p;
 
+		this.suspended = null;
 		this.popup_defs = {};
 		this.popups = {};
 
@@ -184,7 +199,7 @@ return {
 				});
 
 				const f_result = (result) => {
-					if (parent.popup != data || parent.popup_hiding) {
+					if (parent.popup == null || parent.popup.id != data.id || parent.popup_hiding) {
 						return;
 					}
 					parent.popup_result = result;
@@ -214,16 +229,37 @@ return {
 			},
 		};
 
-		for (popup of this.available_popups) {
-			this.popup_defs[popup] = #include(popup);
+		// Reports and editor dialogs with no startup subscriptions can create
+		// their widget trees on first use. Register every requested popup so
+		// restricted sets keep their normal lookup and lifetime semantics.
+		const deferred = {
+			research_breakthrough: true, research_monument: true, laboratories: true,
+			datalinks: true, planet_editor: true, map_landmark: true,
+		};
+		this.mount = (popup) => {
+			if (#is_defined(this.popups[popup])) { return; }
+			if (!#is_defined(this.popup_defs[popup])) { throw Error('Unknown popup: ' + popup); }
 			this.popups[popup] = this.popup_defs[popup].init(pp);
 			this.popups[popup].id = popup;
 			const actual_popup = this.popups[popup].el;
 			if (#is_defined(actual_popup.presentation_role)) { actual_popup.presentation_role('dialog', 'game.popup.' + popup); }
+		};
+		const first_popup = this.available_popups[0];
+		for (popup of this.available_popups) {
+			this.popup_defs[popup] = #include(popup);
+			if (popup == first_popup || !#is_defined(deferred[popup])) { this.mount(popup); }
 		}
+		if (#is_defined(this.popup_defs.social_engineering)) { this.popup_defs.social_engineering.attach(p, this); }
+		if (#is_defined(this.popup_defs.score)) { this.popup_defs.score.attach(p, this); }
+		if (#is_defined(this.popup_defs.technology_editor)) { this.popup_defs.technology_editor.attach(p, this); }
+		if (#is_defined(this.popup_defs.research_voice)) { this.popup_defs.research_voice.attach(p, this); }
+		if (#is_defined(this.popup_defs.intelligence)) { this.popup_defs.intelligence.attach(p, this); }
+		if (#is_defined(this.popup_defs.research_channel)) { this.popup_defs.research_channel.attach(p, this); }
+		if (#is_defined(this.popup_defs.probe_operations)) { this.popup_defs.probe_operations.attach(p, this); }
+		if (#is_defined(this.popup_defs.explore_site)) { this.popup_defs.explore_site.attach(p, this); }
+		if (#is_defined(this.popup_defs.planet_notice)) { this.popup_defs.planet_notice.attach(p, this); }
 		if (#is_defined(this.popup_defs.starvation)) { this.popup_defs.starvation.attach(p, this); }
 
-		const first_popup = this.available_popups[0];
 		const resize_owner = this.popups[first_popup];
 		resize_owner.el.listen(p.ui, 'resize', (e) => {
 			this.viewport_size = {
@@ -252,13 +288,13 @@ return {
 	},
 
 	hide: (popup) => {
-		const data = this.popups[popup];
-		if (!#is_defined(data)) {
+		if (!#is_defined(this.popup_defs[popup])) {
 			throw Error('Unknown popup: ' + popup);
 		}
-		if (data != this.popup || this.popup_hiding) {
+		if (this.popup == null || this.popup.id != popup || this.popup_hiding) {
 			return;
 		}
+		const data = this.popups[popup];
 		this.popup_hiding = true;
 
 		const was_sliding = this.sliding_timer != null;
@@ -303,15 +339,22 @@ return {
 		const data = this.popup;
 		const callback = this.popup_cb;
 		const result = this.popup_result;
+		const suspended = this.suspended; this.suspended = null;
 		// Release the old popup before its callback can open another one.
 		this.clear();
 		this.resize(data);
+		if (suspended != null) {
+			this.popup = suspended.data; this.popup_def = suspended.definition; this.popup_cb = suspended.callback;
+			this.popup_result = null; this.popup_hiding = false; this.popup_def.on_show();
+			return;
+		}
 		if (callback != null && result != null) {
 			callback(result);
 		}
 	},
 
 	clear: () => {
+		if (this.suspended != null) { this.suspended.data.el.hide(); this.suspended = null; }
 		if (this.popup != null) {
 			this.sliding_stop();
 			if (!this.popup_hiding && #is_defined(this.popup_def.on_hide)) {
@@ -327,21 +370,30 @@ return {
 	},
 
 	resize: (data) => {
+		if (#typeof(data.resize) == 'Callable') { data.resize(); return; }
 		data.el.top = (this.viewport_size.height - data.height) / 2;
 		data.el.bottom = 0;
 	},
 
 	set: (popup, data) => {
+		this.mount(popup);
 		const def = this.popup_defs[popup];
-		if (!#is_defined(def)) {
-			throw Error('Unknown popup: ' + popup);
-		}
 		if (#is_defined(def.set)) {
 			def.set(data);
 		}
 	},
 
+	// The Scoring article is a child window over the same read-only report.
+	show_score_help: () => {
+		if (this.popup == null || this.popup.id != 'score' || this.popup_hiding || this.suspended != null) { return; }
+		this.sliding_stop();
+		const report = {}; report.data = this.popup; report.definition = this.popup_def; report.callback = this.popup_cb;
+		this.popup_def.on_hide(); this.suspended = report; this.popup = null;
+		this.show('datalinks');
+	},
+
 	show: (popup, cb, keep_menu) => {
+		this.mount(popup);
 		if (this.popup != null && this.popup.id == popup) {
 			return; // already opened
 		}
@@ -356,9 +408,6 @@ return {
 		}
 		this.popup = this.popups[popup];
 		this.popup_def = this.popup_defs[popup];
-		if (!#is_defined(this.popup) || !#is_defined(this.popup_def)) {
-			throw Error('Unknown popup: ' + popup);
-		}
 		if (#is_defined(cb)) {
 			this.popup_cb = cb;
 		} else {

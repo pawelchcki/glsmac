@@ -7,6 +7,9 @@ namespace game {
 namespace backend {
 namespace unit {
 
+// Separate actor owner for unaligned Planet life. Never an index into player slots.
+inline constexpr uint32_t PLANET_OWNER = 0x7fffffffu;
+
 enum def_type_t {
 	DT_STATIC,
 };

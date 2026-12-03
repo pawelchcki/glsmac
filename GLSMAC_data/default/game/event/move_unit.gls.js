@@ -134,6 +134,19 @@ return {
 			result.expected_order = unit.get_order();
 			result.expected_plan = #is_defined(unit.get_automation) ? unit.get_automation() : undefined;
 			result.completed = true;
+			if (e.resolved.is_movement_successful && #is_defined(dst_tile.features) &&
+				(dst_tile.features.unity_pod == true || dst_tile.features.monolith == true)) {
+				e.game.trigger('site_arrival', {unit: unit});
+			}
+			if (e.resolved.is_movement_successful && #typeof(e.game.get_relationship) == 'Callable' &&
+				e.caller == e.game.get_player().id && #is_defined(e.game.get('technology_rules'))) {
+				const contact = #include('contact_research');
+				for (peer of e.game.get_players()) {
+					if (peer.type == 'computer' && !contact.has(e.game.get_relationship(owner,peer.id),8) && contact.adjacent(unit,peer.id)) {
+						e.game.trigger('contact_encounter',{peer:peer.id,unit_id:unit_id}); break;
+					}
+				}
+			}
 			if (automation_epoch > 0 && e.resolved.is_movement_successful) {
 				#include('../terraforming_automation').after_move(e.game,unit_id,owner,automation_epoch,automation_cursor,turn);
 			}

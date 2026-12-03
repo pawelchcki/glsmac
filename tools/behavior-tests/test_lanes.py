@@ -46,7 +46,7 @@ class LaneTests(unittest.TestCase):
             'duplicate-faction-identity',
             'computer-production',
             'state-trace-snapshot',
-            'research-native', 'research-controls', 'research-setup', 'research-cost-native', 'research-science',
+            'exploration-sites', 'social-model-catalog', 'research-native', 'research-controls', 'research-setup', 'research-cost-native', 'research-science',
             'technology-sources', 'technology-startup',
             'unit-disband-shortcut-controls', 'unit-recycling-native', 'unit-recycling-controls',
             'unit-disband-native', 'unit-disband-authority', 'unit-disband-controls',
@@ -84,7 +84,7 @@ class LaneTests(unittest.TestCase):
                 self.assertFalse(identifiers & set(self.manifest['kinds'][kind]['hot']))
         self.assertEqual((len(self.manifest['kinds']['regression']['hot']),
                           len(self.manifest['kinds']['regression']['stable']),
-                          len(self.known['regression'])), (80, 104, 184))
+                          len(self.known['regression'])), (82, 104, 186))
         for lane, expected in [('hot', (11, 44)), ('stable', (49, 711)), ('all', (60, 755))]:
             inventory = lanes.describe('ui', lanes.select('ui', self.known['ui'], lane, self.manifest))
             self.assertEqual((inventory['suites'], inventory['cases']), expected)

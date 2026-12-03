@@ -451,6 +451,12 @@ WRAPIMPL_BEGIN( Game )
 			const auto error = ValidateUnitDisband( id, caller, turn );
 			return error.empty() ? (gse::Value*)VALUE( gse::value::Undefined ) : VALUE( gse::value::String,, error );
 		} ) },
+		{ "retire_probe_team", NATIVE_CALL( this ) {
+			N_EXPECT_ARGS(3); N_GETVALUE(id, 0, Int); N_GETVALUE(owner, 1, Int); N_GETVALUE(turn, 2, Int);
+			const auto* unit = m_um ? m_um->GetUnit(id) : nullptr;
+			if (!unit || unit->m_def->m_id != "ProbeTeam") { GSE_ERROR(gse::EC.INVALID_CALL, "Expected a live Probe Team"); }
+			return DisbandUnit(GSE_CALL, id, owner, turn, false);
+		} ) },
 		{ "disband_unit", NATIVE_CALL( this ) {
 			N_EXPECT_ARGS( 3 ); N_GETVALUE( id, 0, Int ); N_GETVALUE( caller, 1, Int ); N_GETVALUE( turn, 2, Int );
 			return DisbandUnit( GSE_CALL, id, caller, turn );
@@ -525,6 +531,47 @@ WRAPIMPL_BEGIN( Game )
 		{ "technologies", technology::WrapTable( GSE_CALL, m_technologies, this ) },
 		{ "get_research_state", NATIVE_CALL( this ) { N_EXPECT_ARGS( 1 ); N_GETVALUE( player, 0, Int ); return GetResearchState( GSE_CALL, player ); } ) },
 		{ "get_research_science", NATIVE_CALL( this ) { N_EXPECT_ARGS( 1 ); N_GETVALUE( player, 0, Int ); return GetResearchScience( GSE_CALL, player ); } ) },
+		{ "validate_research_advance", NATIVE_CALL( this ) {
+			N_EXPECT_ARGS( 5 ); N_GETVALUE( player, 0, Int ); N_GETVALUE( turn, 1, Int ); N_GETVALUE( target, 2, Int ); N_GETVALUE( income, 3, Int ); N_GETVALUE( requirement, 4, Int );
+			const auto error = ValidateResearchAdvance( player, turn, target, income, requirement ); return error.empty() ? (gse::Value*)VALUE( gse::value::Undefined ) : VALUE( gse::value::String,, error );
+		} ) },
+		{ "advance_research", NATIVE_CALL( this ) {
+			N_EXPECT_ARGS( 5 ); N_GETVALUE( player, 0, Int ); N_GETVALUE( turn, 1, Int ); N_GETVALUE( target, 2, Int ); N_GETVALUE( income, 3, Int ); N_GETVALUE( requirement, 4, Int );
+			return AdvanceResearch( GSE_CALL, player, turn, target, income, requirement );
+		} ) },
+		{ "get_research_report", NATIVE_CALL( this ) {
+			N_EXPECT_ARGS( 1 ); N_GETVALUE( player, 0, Int );
+			if ( player < 0 || player >= technology::Research::PLAYERS ) { GSE_ERROR( gse::EC.INVALID_CALL, "Invalid research player" ); }
+			const auto& state = m_research.Get( player );
+			return VALUEEXT( gse::value::Object, GSE_CALL, {
+				{ "technology_id", VALUE( gse::value::Int,, state.report_technology ) }, { "stage", VALUE( gse::value::Int,, state.report_stage ) },
+			} );
+		} ) },
+		{ "validate_research_report", NATIVE_CALL( this ) {
+			N_EXPECT_ARGS( 4 ); N_GETVALUE( player, 0, Int ); N_GETVALUE( tech, 1, Int ); N_GETVALUE( stage, 2, Int ); N_GETVALUE( destination, 3, Int );
+			const auto error = ValidateResearchReport( player, tech, stage, destination );
+			return error.empty() ? (gse::Value*)VALUE( gse::value::Undefined ) : VALUE( gse::value::String,, error );
+		} ) },
+		{ "advance_research_report", NATIVE_CALL( this ) {
+			N_EXPECT_ARGS( 4 ); N_GETVALUE( player, 0, Int ); N_GETVALUE( tech, 1, Int ); N_GETVALUE( stage, 2, Int ); N_GETVALUE( destination, 3, Int );
+			return AdvanceResearchReport( GSE_CALL, player, tech, stage, destination );
+		} ) },
+		{ "get_research_counters", NATIVE_CALL( this ) {
+			N_EXPECT_ARGS( 1 ); N_GETVALUE( player, 0, Int );
+			if ( player < 0 || player >= technology::Research::PLAYERS ) { GSE_ERROR( gse::EC.INVALID_CALL, "Invalid research player" ); }
+			const auto& state = m_research.Get( player );
+			return VALUEEXT( gse::value::Object, GSE_CALL, {
+				{ "discoveries", VALUE( gse::value::Int,, state.discoveries ) }, { "ranking", VALUE( gse::value::Int,, state.ranking ) },
+			} );
+		} ) },
+		{ "validate_technology_grant", NATIVE_CALL( this ) {
+			N_EXPECT_ARGS( 3 ); N_GETVALUE( player, 0, Int ); N_GETVALUE( target, 1, Int ); N_GETVALUE( ranking, 2, Int );
+			const auto error = ValidateTechnologyGrant( player, target, ranking ); return error.empty() ? (gse::Value*)VALUE( gse::value::Undefined ) : VALUE( gse::value::String,, error );
+		} ) },
+		{ "grant_technology", NATIVE_CALL( this ) {
+			N_EXPECT_ARGS( 3 ); N_GETVALUE( player, 0, Int ); N_GETVALUE( target, 1, Int ); N_GETVALUE( ranking, 2, Int );
+			return GrantTechnology( GSE_CALL, player, target, ranking );
+		} ) },
 		{ "validate_research_credit", NATIVE_CALL( this ) {
 			N_EXPECT_ARGS( 3 ); N_GETVALUE( player, 0, Int ); N_GETVALUE( turn, 1, Int ); N_GETVALUE( income, 2, Int );
 			const auto error = ValidateResearchCredit( player, turn, income ); return error.empty() ? (gse::Value*)VALUE( gse::value::Undefined ) : VALUE( gse::value::String,, error );
@@ -543,6 +590,10 @@ WRAPIMPL_BEGIN( Game )
 		} ) },
 		{ "select_research_target", NATIVE_CALL( this ) { N_EXPECT_ARGS( 2 ); N_GETVALUE( player, 0, Int ); N_GETVALUE( target, 1, Int ); return SelectResearchTarget( GSE_CALL, player, target ); } ) },
 		{ "set_research_priority", NATIVE_CALL( this ) { N_EXPECT_ARGS( 3 ); N_GETVALUE( player, 0, Int ); N_GETVALUE( priority, 1, Int ); N_GETVALUE( enabled, 2, Bool ); return SetResearchPriority( GSE_CALL, player, priority, enabled ); } ) },
+		{ "is_research_receipt_current", NATIVE_CALL( this ) {
+			N_EXPECT_ARGS( 1 ); N_GETVALUE( receipt, 0, Object ); N_GETPROP( player, receipt, "player_id", Int ); N_GETPROP( token, receipt, "token", Int ); N_GETPROP( turn, receipt, "turn_id", Int );
+			return VALUE( gse::value::Bool,, IsResearchReceiptCurrent( player, token, turn ) );
+		} ) },
 		{ "rollback_research", NATIVE_CALL( this ) {
 			N_EXPECT_ARGS( 1 ); N_GETVALUE( receipt, 0, Object ); N_GETPROP( player, receipt, "player_id", Int ); N_GETPROP( token, receipt, "token", Int ); N_GETPROP( turn, receipt, "turn_id", Int );
 			RollbackResearch( GSE_CALL, player, token, turn ); return VALUE( gse::value::Undefined );
@@ -606,12 +657,6 @@ WRAPIMPL_BEGIN( Game )
 				return VALUE( gse::value::Array,, elements );
 			} )
 		},
-		{ "get_contacts", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 0 );
-			gse::value::array_elements_t contacts;
-			for ( const auto id : m_contacts.at( m_slot_num ) ) { contacts.push_back( VALUE( gse::value::Int,, id ) ); }
-			return VALUE( gse::value::Array,, contacts );
-		} ) },
 		{ "get_opening_state", NATIVE_CALL( this ) { N_EXPECT_ARGS( 0 ); return GetOpeningState( GSE_CALL ); } ) },
 		{ "set_auto_end_turn", NATIVE_CALL( this ) { N_EXPECT_ARGS( 1 ); N_GETVALUE( enabled, 0, Bool ); if ( !m_state || m_state->m_connection || m_state->m_settings.local.game_mode != settings::LocalSettings::GM_SINGLEPLAYER ) { GSE_ERROR( gse::EC.GAME_ERROR, "Automatic end turn requires offline single-player" ); } m_auto_end_turn = enabled; return VALUE( gse::value::Undefined ); } ) },
 		{ "validate_opening", NATIVE_CALL( this ) { N_EXPECT_ARGS( 6 ); N_GETVALUE( caller, 0, Int ); N_GETVALUE( session, 1, Int ); N_GETVALUE( action, 2, String ); N_GETVALUE( id, 3, Int ); N_GETVALUE( previous, 4, String ); N_GETVALUE( name, 5, String ); const auto error = ValidateOpening( GSE_CALL, caller, session, action, id, previous, name ); return error.empty() ? (gse::Value*)VALUE( gse::value::Undefined ) : VALUE( gse::value::String,, error ); } ) },
@@ -894,6 +939,7 @@ WRAPIMPL_BEGIN( Game )
 			} )
 		},
 	};
+	BindRelationships(GSE_CALL, properties);
 	if ( m_tm ) {
 		properties.insert(
 			{
@@ -1268,6 +1314,7 @@ const bool Game::IsTurnChecksumValid( const util::crc32::crc_t checksum ) const 
 }
 
 bool Game::HasPendingActions( const size_t owner_id ) {
+	if ( owner_id < technology::Research::PLAYERS && m_research.Get( owner_id ).report_stage != technology::Research::NONE ) { return true; }
 	if ( !m_um ) { return false; }
 	if ( m_um->HasPendingMovement( owner_id ) ) { return true; }
 	if ( !m_um->HasNamedHandlers( "automation_step_pending" ) ) { return false; }
@@ -1336,6 +1383,9 @@ void Game::AdvanceTurn( const size_t turn_id ) {
 	}
 	m_has_started_turn = true;
 	m_current_turn.AdvanceTurn( turn_id );
+	for (const auto& slot : m_state->m_slots->GetSlots()) {
+		if (slot.GetState() == slot::Slot::SS_PLAYER) { slot.GetPlayer()->AdvanceSocialPolicy(turn_id); }
+	}
 	m_is_turn_complete = false;
 	MTModule::Log( "Turn started: " + std::to_string( turn_id ) );
 
@@ -1346,6 +1396,7 @@ void Game::AdvanceTurn( const size_t turn_id ) {
 	}
 
 	m_state->WithGSE( this, [ this ]( GSE_CALLABLE ) {
+		if ( m_tm ) { m_tm->AdvanceClimate( GSE_CALL, GetTurnId() ); }
 		for ( auto& it : m_um->GetUnits() ) {
 			auto* unit = it.second;
 			m_state->TriggerObject(
@@ -1362,6 +1413,7 @@ void Game::AdvanceTurn( const size_t turn_id ) {
 			m_state->TriggerObject( m_um, "unit_turn_ready", ARGS_F( &unit ) {
 				{ "unit", unit->Wrap( GSE_CALL ) },
 			}; } );
+			if ( unit->m_owner->GetIndex() == unit::PLANET_OWNER ) { m_tm->AdvanceWildlife( GSE_CALL, unit ); }
 			m_um->RefreshUnit( GSE_CALL, unit );
 		}
 
@@ -1619,6 +1671,7 @@ gse::Value* Game::ApplyEventWithContext( const event::Event* event, const std::f
 
 void Game::FinalizeAcceptedEvent( const event::Event* event, gse::Value* applied ) {
 	FinalizeUnitDisbandEvent( event, applied );
+	NotifyResearchBreakthrough( event, applied );
 	// The whole parent Apply has succeeded, including inline turn-ready work.
 	// Pending optimistic events do not reach this boundary before acceptance.
 	if ( m_tm ) { m_tm->FinalizeAcceptedTerrain( event->GetId() ); }
@@ -1957,6 +2010,7 @@ void Game::InitGame( MT_Response& response, const bool interactive_opening, MT_C
 					MTModule::Log( "Sending turn ID: " + std::to_string( m_current_turn.GetId() ) );
 					buf.WriteInt( m_current_turn.GetId() );
 					buf.WriteString( m_research.Serialize().ToString() );
+					m_relationships.Write(buf);
 
 					return buf.ToString();
 				};
@@ -2198,7 +2252,8 @@ void Game::InitGame( MT_Response& response, const bool interactive_opening, MT_C
 								const auto turn_id = buf.ReadInt();
 								technology::Research research;
 								if ( buf.lenr != buf.lenw ) { research.Deserialize( types::Buffer( buf.ReadString() ) ); }
-								if ( buf.lenr != buf.lenw ) { THROW( "Trailing world research snapshot data" ); }
+								auto relationships = social::Relationships::Read(buf, m_map->GetWidth() / 2 * m_map->GetHeight());
+								if ( buf.lenr != buf.lenw ) { THROW( "Trailing world snapshot data" ); }
 								for ( size_t player = 0; player < technology::Research::PLAYERS; ++player ) {
 									if ( research.Get( player ).income_turn > turn_id ) { THROW( "Future research credit in world snapshot" ); }
 								}
@@ -2207,6 +2262,7 @@ void Game::InitGame( MT_Response& response, const bool interactive_opening, MT_C
 									return;
 								}
 								m_research = research;
+								m_relationships = relationships;
 								if ( turn_id > 0 ) {
 									MTModule::Log( "Received turn ID: " + std::to_string( turn_id ) );
 									AdvanceTurn( turn_id );
@@ -2255,7 +2311,7 @@ void Game::ResetGame() {
 	{ std::lock_guard guard( m_energy_views_mutex ); m_pending_energy_views.clear(); }
 	std::lock_guard startup_guard( m_startup_mutex );
 	++m_startup_generation;
-	for ( auto& contacts : m_contacts ) { contacts.clear(); }
+	m_relationships = {};
 	m_technologies.Clear();
 	m_research.Clear();
 	for ( auto& receipt : m_research_receipts ) { receipt.reset(); }

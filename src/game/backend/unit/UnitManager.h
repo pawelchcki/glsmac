@@ -77,6 +77,7 @@ private:
 	UnitManager( Game* game, const bool register_with_gc );
 	Unit* DetachUnit( GSE_CALLABLE, size_t unit_id );
 	Game* m_game = nullptr;
+	std::unique_ptr< slot::Slot > m_planet_slot;
 
 	std::unordered_map< std::string, MoraleSet* > m_unit_moralesets = {};
 	std::unordered_map< std::string, Def* > m_unit_defs = {};

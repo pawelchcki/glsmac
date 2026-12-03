@@ -50,6 +50,7 @@ Unit::Unit(
 		}
 	)
 	, m_is_owned( is_owned )
+	, m_planet_owned( slot->GetIndex() == backend::unit::PLANET_OWNER )
 	, m_movement( movement )
 	, m_morale( morale )
 	, m_morale_string( morale_string )
@@ -81,6 +82,8 @@ Unit::~Unit() {
 const size_t Unit::GetId() const {
 	return m_id;
 }
+
+bool Unit::IsProbeTeam() const { return m_def->GetIdForObservation() == "ProbeTeam"; }
 
 const bool Unit::IsOwned() const {
 	return m_is_owned;
@@ -306,6 +309,22 @@ void Unit::SetMovement( const backend::unit::movement_t movement ) {
 		m_movement = movement;
 		m_need_refresh = true;
 	}
+}
+
+void Unit::SetMorale( const backend::unit::morale_t morale, const std::string& name ) {
+	if ( m_morale == morale ) { return; }
+	auto* previous = GetSprite();
+	m_morale = morale;
+	m_morale_string = name;
+	auto* next = GetSprite();
+	if ( previous != next ) {
+		if ( m_render.is_rendered ) {
+			previous->instanced_sprite->actor->RemoveInstance( m_render.instance_id );
+			m_render.instance_id = next->next_instance_id++;
+			next->instanced_sprite->actor->SetInstance( m_render.instance_id, m_render.coords );
+		} else { m_render.instance_id = 0; }
+	}
+	m_need_refresh = true;
 }
 
 void Unit::SetHealth( const backend::unit::health_t health ) {

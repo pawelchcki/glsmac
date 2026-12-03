@@ -12,6 +12,7 @@ namespace game::backend::map::tile {
 // copying it or queueing its address would expose mutable backend storage.
 struct VisualState {
 	coords_t coord;
+	std::string landmark;
 	bool is_water_tile, west_water, north_water, east_water, south_water;
 	elevation_t elevation;
 	moisture_t moisture;

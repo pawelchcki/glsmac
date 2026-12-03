@@ -37,7 +37,7 @@ behavior.scenario('complete native terrain reads expose detached raw state witho
 	test.assert(state.version == 1 && state.x == 2 && state.y == 2 && state.width == 4 && state.height == 4);
 	test.assert(state.elevation == {center: 64, left: 64, top: 64, right: 64, bottom: 64});
 	test.assert(state.is_land && !state.is_water && state.moisture == 1 && state.rockiness == 1);
-	test.assert(fields(state.features) == 15 && fields(state.terraforming) == 13);
+	test.assert(fields(state.features) == 16 && state.features.new_sargasso == false && fields(state.terraforming) == 13);
 	test.assert(state.terraforming == tm.get_terraforming(2, 2) && state.terraforming_raw == 0);
 	test.assert(state.imported == {active: false, source_elevation: null, source_water: null, source_corners: null});
 	test.assert(state.neighbors.W == {x: 0, y: 2} && state.neighbors.E == {x: 0, y: 2});

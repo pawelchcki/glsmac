@@ -55,7 +55,7 @@ return {
 		this.generation = this.generation + 1; const generation = this.generation;
 		this.caller = input.caller; this.blind = input.blind;
 		this.body.clear(); this.rows = []; this.texts = [];
-		this.header.text = #uppercase(this.blind ? input.definition.priorities.caption : input.definition.directed.caption);
+		this.header.text = input.confirming == true && this.blind ? 'CONFIRM RESEARCH PRIORITIES' : #uppercase(this.blind ? input.definition.priorities.caption : input.definition.directed.caption);
 		if (this.blind) {
 			let top = 8;
 			for (line_index of [0, 1, 2]) {

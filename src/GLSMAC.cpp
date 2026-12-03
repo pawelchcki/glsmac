@@ -54,6 +54,9 @@
 #include "game/frontend/unit/UnitManager.h"
 #include "scene/actor/Instanced.h"
 #include "ui/PresentationTrace.h"
+#ifdef __EMSCRIPTEN__
+#include <emscripten.h>
+#endif
 
 namespace {
 constexpr size_t BODY_CENSUS_MAX_UNITS = 1024;
@@ -420,6 +423,47 @@ WRAPIMPL_BEGIN( GLSMAC )
 				return VALUE( gse::value::Array,, maps );
 			} )
 		},
+		{ "research_voice", NATIVE_CALL() {
+			N_EXPECT_ARGS(1); N_GETVALUE(text, 0, String);
+			if (text.size() > 4096) { GSE_ERROR(gse::EC.INVALID_CALL, "Research announcement is too long"); }
+			bool playing = false;
+#ifdef __EMSCRIPTEN__
+			if (!g_engine->GetConfig()->HasLaunchFlag(config::Config::LF_NOSOUND)) {
+				playing = MAIN_THREAD_EM_ASM_INT({
+					const speech = globalThis['speechSynthesis'];
+					if (!speech || !globalThis['SpeechSynthesisUtterance']) return 0;
+					const message = UTF8ToString($0);
+					const prior = Module['researchVoice'];
+					if (prior) {
+						speech.removeEventListener('voiceschanged', prior.start);
+						if (prior.speaking) speech.cancel();
+						Module['researchVoice'] = null;
+					}
+					if (!message) return 0;
+					const request = { speaking: false };
+					Module['researchVoice'] = request;
+					request.start = () => {
+						if (Module['researchVoice'] !== request) return;
+						const voices = speech.getVoices().filter(v => v.localService);
+						const voice = voices.find(v => v.lang.startsWith('en')) || voices[0];
+						if (!voice) return;
+						speech.removeEventListener('voiceschanged', request.start);
+						const announcement = new SpeechSynthesisUtterance(message);
+						announcement.voice = voice;
+						announcement.onend = announcement.onerror = () => {
+							if (Module['researchVoice'] === request) Module['researchVoice'] = null;
+						};
+						request.speaking = true;
+						speech.speak(announcement);
+					};
+					speech.addEventListener('voiceschanged', request.start);
+					request.start();
+					return 1;
+				}, text.c_str());
+			}
+#endif
+			return VALUE(gse::value::Bool,, playing);
+		} ) },
 		{
 			"load_flic_info",
 			NATIVE_CALL() {

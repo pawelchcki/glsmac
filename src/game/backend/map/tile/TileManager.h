@@ -37,6 +37,9 @@ public:
 	typedef std::function< void() > cb_oncomplete;
 
 	void Clear();
+	void AdvanceWildlife( GSE_CALLABLE, unit::Unit* unit );
+	void AdvanceClimate( GSE_CALLABLE, size_t turn );
+	bool CommunicationsDisrupted() const;
 
 	typedef std::unordered_set< map::tile::Tile* > tiles_t;
 
@@ -78,6 +81,11 @@ private:
 		std::vector< Entry > entries;
 		std::map< size_t, std::weak_ptr< unit::Unit* > > workers;
 	};
+	gse::Value* EcologyState( GSE_CALLABLE, int64_t player ) const;
+	void SetEcologyHistory( GSE_CALLABLE, int64_t player, int64_t clean, int64_t accumulator );
+	gse::Value* ClimateState( GSE_CALLABLE ) const;
+	void ScheduleClimate( GSE_CALLABLE, int64_t pending, int64_t progress, int64_t increment, int64_t threshold, int64_t sunspots );
+	void ChangeSeaLevel( GSE_CALLABLE, int64_t old_level, int direction );
 	void RestoreTerrain( const TerrainRecord& record );
 	const TerrainRecord& ValidateTerrainRollback( GSE_CALLABLE, int64_t receipt ) const;
 	std::map< int64_t, TerrainRecord > m_terrain_records;

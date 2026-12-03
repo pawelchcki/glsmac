@@ -5,6 +5,7 @@ return {
 		if (e.caller != 0) {
 			return 'Only host can advance turn';
 		}
+		if (#include('../probe_operations').pending(e.game) != null) { return 'Acknowledge the Operations Director report'; }
 		if (starvation.pending(e.game)) { return 'Confirm pending starvation before advancing turn'; }
 		for (player of e.game.get_players()) {
 			if (e.game.has_pending_actions(player.id)) { return 'Wait for accepted unit actions to finish'; }

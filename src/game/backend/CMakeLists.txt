@@ -11,6 +11,7 @@ SUBDIR( base )
 SUBDIR( event )
 SUBDIR( turn )
 SUBDIR( technology )
+SUBDIR( social )
 
 SET( SRC ${SRC}
 

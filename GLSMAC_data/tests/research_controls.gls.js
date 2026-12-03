@@ -121,3 +121,28 @@ behavior.scenario('modal ownership inactive turns and removed controllers preven
 	f.view.root.remove(); test.assert(!saved_open()); saved_submit(0, generation);
 	test.assert(#sizeof(f.pending.requests) == 0);
 });
+
+for (branch of [true,false]) {
+	const enabled = branch == true;
+	behavior.scenario('directed breakthrough voice ' + (enabled ? 'enabled' : 'disabled'), () => {
+		const f = fixture(false,true); const voice = f.popup.popup_defs.research_voice;
+		if (!enabled) {
+			voice.open(); voice.button.emit('click',{});
+			voice.ok.emit('click',{});
+			test.assert(!voice.enabled && f.voices == ['']);
+		}
+		const size = #sizeof(f.voices);
+		f.command('set_research_target',{target_id:1});
+		f.command('advance_research',{player_id:f.owner.id + 0,turn_id:f.game.get_turn(),target_id:1,income:8,requirement:8},0);
+		f.events.emit('research_breakthrough',{technology_id:1});
+		test.assert(f.popup.popup.id == 'research_breakthrough');
+		test.assert(#sizeof(f.voices) == size + (enabled ? 1 : 0));
+		if (enabled) { test.assert(f.voices[size] != ''); }
+		f.key('ENTER'); f.deliver(); test.assert(f.popup.popup.id == 'research');
+		test.assert(#sizeof(f.voices) == size + (enabled ? 1 : 0));
+		f.dialog.rows[0].el.emit('click',{}); f.deliver(); f.deliver();
+		test.assert(f.popup.popup.id == 'research_monument','accepted next goal');
+		const last = #sizeof(f.voices) - 1;
+		test.assert(f.voices[last] == '');
+	});
+}

@@ -27,8 +27,11 @@ return (glsmac) => {
 		m[module] = #include(module);
 	}
 
+	let research_profiles = {};
+	let starting_units = {pods:{},probes:{}};
 	glsmac.on('configure_state', (e) => {
-		factions.configure(e.fm, glsmac);
+		starting_units = factions.configure(e.fm, glsmac);
+		research_profiles = #include('research_policy').profiles(glsmac);
 	});
 
 	#include('events')(glsmac.game);
@@ -56,6 +59,11 @@ return (glsmac) => {
 			units.configure(game);
 			const document = glsmac.load_smac_text('alphax.txt', 'rules');
 			game.set('technology_rules', technology_rules.parse(document));
+			#include('facilities').configure_ecology(game,document);
+			const global_rules = document.rows('RULES');
+			let discovery_rate = 100;
+			if (#sizeof(global_rules) > 7) { const discovery_rule = global_rules[7]; discovery_rate = #to_int(#trim(discovery_rule[0])); }
+			game.set('research_rules', {rate: discovery_rate, profiles: research_profiles});
 			game.set('energy_rules', energy_rules.parse(document));
 			game.set('terraforming_support_rules', #include('./terraforming_support').parse(document));
 			game.set('terraforming_rules', terraforming_rules.parse(document));
@@ -63,10 +71,14 @@ return (glsmac) => {
 			#include('terraforming').configure(game);
 			resources.configure(game, land_resource_rules.parse(document));
 			#include('research').configure(game);
+			#include('ecology').configure(game);
 			#include('computer_production').configure(game);
+			#include('computer_colony').configure(game);
+			#include('event/computer_social_policy').configure(game);
 
 			resources.define(game);
 			const starting_rules = unit_rules.parse(document);
+			#include('./probe_rules').configure(game, starting_units, starting_rules.probe_team);
 			game.set('starting_unit_rules', unit_rules.materialize(um, starting_rules));
 			game.set('sea_former_rule', unit_rules.materialize_sea_former(um, starting_rules));
 			units.define(game, starting_rules);

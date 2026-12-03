@@ -7,6 +7,7 @@
 #include <map>
 
 #include "types/Serializable.h"
+#include "social/Policy.h"
 #include "gse/Wrappable.h"
 
 namespace gse::value { class Array; }
@@ -84,6 +85,11 @@ CLASS2( Player, types::Serializable, gse::Wrappable )
 	// Native acceptance boundary only; no GSE finalization capability.
 	void FinalizeAcceptedEnergy( const std::string& event_id );
 
+	social::Ratings GetSocialRatings( const social::Models& models ) const;
+	social::Ratings GetCurrentSocialRatings() const { return GetSocialRatings( m_social.current ); }
+	void AdvanceSocialPolicy( int64_t turn );
+	bool SocialTurnValid( int64_t turn ) const { return m_social.submitted_turn <= turn; }
+
 	void AddProductionChoice( GSE_CALLABLE, const std::string& id, const gse::value::object_properties_t& data );
 	Game* GetGame() const;
 	const base::production::Production* GetProductionChoice( const std::string& id ) const;
@@ -101,6 +107,19 @@ CLASS2( Player, types::Serializable, gse::Wrappable )
 
 private:
 	friend struct gse::tests::mocks::ProductionFixture;
+
+	social::State m_social;
+	struct SocialReceipt { social::State previous; int64_t energy_token, turn, previous_revision; std::string acceptance_context; };
+	std::map<int64_t, SocialReceipt> m_social_receipts;
+	int64_t m_social_sequence = 0, m_social_revision = 0;
+	void BindSocial( GSE_CALLABLE, gse::value::object_properties_t& properties );
+	social::Choices SocialChoices() const;
+	int SocialCost( const social::Models& models ) const;
+	std::string ValidateSocialPolicy( const social::Models&, const social::Allocation&, int64_t turn ) const;
+	int64_t ApplySocialPolicy( GSE_CALLABLE, const social::Models&, const social::Allocation&, int64_t turn );
+	void RollbackSocialPolicy( GSE_CALLABLE, int64_t token );
+	void WriteSocialState( types::Buffer& buffer ) const;
+	static social::State ReadSocialState( types::Buffer& buffer );
 
 	bool m_is_connected = false;
 

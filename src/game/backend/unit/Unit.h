@@ -65,7 +65,7 @@ public:
 	const bool NeedsOrders() const;
 	order_t GetOrder() const;
 	void SetOrder( order_t order );
-	void SetTerraformHomeFromProduction( const base::Base* base );
+	void SetProductionHome( const base::Base* base );
 	struct height_payment_t {
 		std::string policy, fee_policy, terrain_identity;
 		int64_t owner = 0, issued_turn = 0, fee = 0, source_elevation = 0;
@@ -113,6 +113,26 @@ private:
 	UnitManager* const m_um;
 	order_t m_order = order_t::NO_ORDERS;
 	work_state_t m_work;
+	struct {
+		int64_t token = 0;
+		size_t turn = 0;
+		map::tile::Tile *from = nullptr, *home = nullptr;
+		morale_t morale = 0;
+		movement_t movement = 0;
+		bool moved = false;
+	} m_probe_return;
+	int64_t ReturnProbe(GSE_CALLABLE, int64_t target_id, int64_t home_id);
+	void UndoProbeReturn(GSE_CALLABLE, int64_t token);
+	bool m_monolith_upgrade = false;
+	struct {
+		int64_t token = 0, turn = 0;
+		map::tile::Tile* tile = nullptr;
+		morale_t morale = 0, expected_morale = 0;
+		health_t health = 0, expected_health = 0;
+		bool upgraded = false;
+	} m_monolith_receipt;
+	int64_t UseMonolith( GSE_CALLABLE, bool upgrade );
+	void UndoMonolith( GSE_CALLABLE, int64_t token );
 	bool m_height_recovery = false;
 	int64_t m_height_recovery_x = 0, m_height_recovery_y = 0;
 	automation_state_t m_automation;

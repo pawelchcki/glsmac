@@ -5,7 +5,7 @@ const get_spawn_descriptor = (unit) => {
 	const descriptor = {
 		id: unit.id,
 		type: unit.get_def().id,
-		owner: unit.owner,
+		owner: unit.planet_owned == true ? null : unit.owner,
 		tile: unit.get_tile(),
 		// Mutable native properties are pointer-backed. Detach living values
 		// before damage or despawning changes their targets.
@@ -229,7 +229,7 @@ return {
 		const a = e.applied;
 		e.game.am.stop_animations(a.animations_id);
 		if (#is_defined(a.backup.attacker)) {
-			a.backup.attacker.owner = e.game.get_player(a.backup.attacker.owner);
+			if (a.backup.attacker.owner != null) { a.backup.attacker.owner = e.game.get_player(a.backup.attacker.owner); }
 			e.game.event('spawn_unit', a.backup.attacker);
 		}
 		else {
@@ -237,7 +237,7 @@ return {
 			e.data.attacker.health = a.backup.attacker_health;
 		}
 		if (#is_defined(a.backup.defender)) {
-			a.backup.defender.owner = e.game.get_player(a.backup.defender.owner);
+			if (a.backup.defender.owner != null) { a.backup.defender.owner = e.game.get_player(a.backup.defender.owner); }
 			e.game.event('spawn_unit', a.backup.defender);
 		}
 		else {

@@ -526,8 +526,7 @@ WRAPIMPL_DYNAMIC_GETTERS( Base )
 			if ( role != Player::PR_SINGLE && role != Player::PR_HOST && role != Player::PR_PLAYER ) { return VALUE( gse::value::Undefined ); }
 			const auto& map = state->m_settings.global.map;
 			if ( !settings::MapSettings::IsKnownSizeKind( map.GetRuleSizeKind() ) ) { return VALUE( gse::value::Undefined ); }
-			const auto* faction = player->GetFaction();
-			return VALUE( gse::value::Int,, HumanNutrientFactor( map.GetRuleSizeKind(), int( state->m_settings.global.rules.GetNutrientCostFactor() ), faction ? faction->m_growth : 0 ) );
+			return VALUE( gse::value::Int,, HumanNutrientFactor( map.GetRuleSizeKind(), int( state->m_settings.global.rules.GetNutrientCostFactor() ), player->GetCurrentSocialRatings()[social::Growth] ) );
 		} )
 	},
 	{

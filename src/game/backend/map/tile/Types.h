@@ -128,7 +128,8 @@ typedef uint16_t terraforming_t;
     X_FEATURE( UNITY_ENERGY, 11 ) \
     X_FEATURE( UNITY_CHOPPER, 12 ) \
     X_FEATURE( UNITY_RADAR, 13 ) \
-    X_FEATURE( DUNES, 14 )
+    X_FEATURE( DUNES, 14 ) \
+    X_FEATURE( NEW_SARGASSO, 15 )
 
 typedef uint16_t feature_t;
 static constexpr feature_t FEATURE_NONE = 0;
