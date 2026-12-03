@@ -3437,6 +3437,17 @@ factions, their units, bases and treasuries retain their observed state.
 [Alien Crossfire compact zoom presets](ui/crossfire-map-zoom-presets.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-map-zoom-presets.json)
 
+The original compact Pause at End of Turn trace adds two repeat-2
+cases with eleven checkpoints and 173 viewport rectangles. Both
+check the same draft and issue Hold to the last ready Scout. Cancel
+retains the setting off and the original advances to MY2102.
+OK leaves the game at MY2101 until a click on Turn Complete.
+The six rival units keep their MY2101 positions during the pause
+and move during the round. The two paths agree on the observed
+MY2102 world and all seven treasuries.
+[Alien Crossfire Pause at End](ui/crossfire-pause-at-turn-end.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-pause-at-turn-end.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
