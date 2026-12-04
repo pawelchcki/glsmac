@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Actor.h"
+#include <atomic>
 
 #include "util/Timer.h"
 
@@ -13,7 +14,11 @@ namespace actor {
 
 CLASS( Sound, Actor )
 
-	Sound( const std::string& name, const types::Sound* sound );
+	Sound( const std::string& name, const types::Sound* sound, bool effect = false );
+	static bool EffectsEnabled() { return s_effects_enabled.load(std::memory_order_relaxed); }
+	static void SetEffectsEnabled(bool enabled) { s_effects_enabled.store(enabled,std::memory_order_relaxed); }
+	static bool MusicEnabled() { return s_music_enabled.load(std::memory_order_relaxed); }
+	static void SetMusicEnabled(bool enabled) { s_music_enabled.store(enabled,std::memory_order_relaxed); }
 	~Sound();
 
 	const types::Sound* GetSound() const;
@@ -40,6 +45,9 @@ CLASS( Sound, Actor )
 	void GetNextBuffer( uint8_t* buffer, int len );
 
 private:
+	inline static std::atomic_bool s_effects_enabled{true};
+	inline static std::atomic_bool s_music_enabled{true};
+	const bool m_effect;
 	const types::Sound* m_sound = nullptr;
 	const uint64_t m_presentation_id;
 	uint64_t m_presentation_epoch = 0;

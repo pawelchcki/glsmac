@@ -49,7 +49,7 @@ const install = (game, player, catalog, row) => {
 		const data = {name: row.name + '', type: 'static', morale: 'STANDARD',
 			movement_type: triad == 1 ? 'water' : (triad == 2 ? 'air' : 'land'), movement_per_turn: stats.movement + 0,
 			combat: {kind: kind, offense: stats.offense + 0, defense: stats.defense + 0, reactor: row.reactor + 0},
-			can_terraform: stats.weaponMode == 9, render: render({id: id})};
+			ability_flags: stats.abilities + 0, can_terraform: stats.weaponMode == 9, render: render({id: id})};
 		um.define_unit(id, data); created = true;
 	}
 	try {

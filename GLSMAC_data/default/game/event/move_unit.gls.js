@@ -148,6 +148,7 @@ return {
 					}
 				}
 			}
+			if (#typeof(e.on_finished) == 'Callable') { e.on_finished(); }
 			if (automation_epoch > 0 && e.resolved.is_movement_successful) {
 				#include('../terraforming_automation').after_move(e.game,unit_id,owner,automation_epoch,automation_cursor,turn);
 			}

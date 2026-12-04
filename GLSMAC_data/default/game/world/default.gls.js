@@ -169,6 +169,7 @@ return (game) => {
 				headquarters.initial_production = {choice_id: initial_project + '', minerals: bonus + 0};
 			} else { headquarters.production_choice = initial_project + ''; }
 		}
+		if (faction.id == 'HIVE' && game.get('perimeter_available') == true) { headquarters.facilities :+ 'PERIMETER_DEFENSE'; }
 		game.event('spawn_base', headquarters);
 
 		// The basic land inventory is one conventional Scout; expansion pods
@@ -185,6 +186,13 @@ return (game) => {
 			morale: 1,
 		});
 
+		const combat_grants = game.get('starting_combat_grants');
+		if (tile.is_land && #is_defined(combat_grants) && #is_defined(combat_grants[faction.id])) {
+			for (slot of combat_grants[faction.id]) {
+				const id = slot == 8 ? 'MindWorms' : 'Artillery_' + #to_string(slot);
+				if (game.um.has_unit_definition(id)) { game.event('spawn_unit',{owner:player,tile:tile,type:id,health:1.0,morale:1}); }
+			}
+		}
 		const colony_grants = game.get('starting_colony_pods');
 		if (tile.is_land && #is_defined(colony_grants) && #is_defined(colony_grants[faction.id])) {
 			for (let i = 0; i < colony_grants[faction.id]; i++) {

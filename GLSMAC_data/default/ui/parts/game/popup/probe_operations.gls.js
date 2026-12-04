@@ -1,25 +1,25 @@
 const operations = #include('../../../../game/probe_operations');
-const missions = ['Infiltrate Datalinks', 'Procure Research Data', 'Activate Sabotage Virus',
-	'Drain Energy Reserves', 'Incite Drone Riots', 'Assassinate Prominent Researchers'];
 return {
 	init: (p) => {
 		this.active = false; this.generation = 0; this.selected = 0;
 		const data = p.create(' ', 660, 322, (body, finish) => { this.body = body; this.finish = finish; });
 		this.header = data.header_text;
 		this.ack = () => {
-			if (this.stage == 'mission' && this.selected != 1) { return; }
-			this.finish(this.stage == 'loss' ? 'close' : this.stage);
+			if (#sizeof(this.options) > 0) {
+				const action = this.options[this.selected].action;
+				if (action != '') { this.finish(action); }
+			} else { this.finish(this.stage == 'loss' || this.stage == 'survived' || this.stage == 'duel_result' ? 'close' : this.stage); }
 		};
 		data.on_keydown = (e) => {
 			if (!this.active || e.modifiers != {}) { return false; }
 			if (e.code == 'ENTER') { this.ack(); return true; }
 			if (e.code == 'ESCAPE') {
-				if (this.stage == 'mission') { this.finish('close'); }
+				if (#sizeof(this.options) > 0) { this.finish('close'); }
 				return true;
 			}
-			if (this.stage == 'mission') {
+			if (#sizeof(this.options) > 0) {
 				if (e.code == 'UP' && this.selected > 0) { this.select(this.selected - 1); return true; }
-				if (e.code == 'DOWN' && this.selected < 5) { this.select(this.selected + 1); return true; }
+				if (e.code == 'DOWN' && this.selected + 1 < #sizeof(this.options)) { this.select(this.selected + 1); return true; }
 			}
 			return false;
 		};
@@ -35,21 +35,36 @@ return {
 			if (e.name != 'probe_operations' && e.name != 'complete_turn') { return; }
 			const state = operations.pending(p.game);
 			if (state == null || (manager.is_shown() && manager.popup.id == 'probe_operations')) { return; }
-			manager.set('probe_operations', state);
-			manager.show('probe_operations', (action) => {
+			const submit = (action) => {
 				if (#typeof(action) == 'String') {
 					p.game.event('probe_operations',{action:action, turn:state.turn + 0, unit_id:state.unit_id + 0, base_id:state.base_id + 0});
 				}
-			});
+			};
+			if (state.stage == 'intelligence') {
+				p.modules.intelligence.open(state.donor, () => { submit('intelligence'); });
+			} else {
+				manager.set('probe_operations', state); manager.show('probe_operations', submit);
+			}
 		});
 	},
 	set: (state) => {
 		this.generation = this.generation + 1; const generation = this.generation + 0;
-		this.body.clear(); this.rows = []; this.stage = state.stage;
+		this.body.clear(); this.rows = []; this.stage = state.stage; this.options = operations.choices(state);
 		this.header.text = state.stage == 'acquisition' ? 'We Have Acquired Technology' : 'Operations Director';
 		const lines = [];
 		switch (state.stage) {
 			case 'mission': { lines :+ 'Linked to ' + state.city + ' network'; break; }
+			case 'defense': { lines :+ 'Enemy Probe Team detected'; break; }
+			case 'duel_result': { lines :+ (state.won ? 'Enemy Probe Team neutralized' : 'Our Probe Team has been lost'); break; }
+			case 'survived': { lines :+ 'Mission success. Team returned to headquarters.'; break; }
+			case 'field': { lines :+ 'Subvert ' + state.name + '?'; break; }
+			case 'control': { lines :+ 'Mind Control at ' + state.city + '?'; break; }
+			case 'scope': { lines :+ 'Choose the scope of the sabotage operation.'; break; }
+			case 'target': { lines :+ 'Choose a sabotage target in ' + state.city; break; }
+			case 'warning': { lines :+ (state.headquarters ? 'High security at enemy headquarters!' : 'Authorize viral activation?'); break; }
+			case 'compromised': { lines :+ 'Our probe team has been compromised.'; break; }
+			case 'disrupted': { lines :+ 'Sabotage successful.'; break; }
+			case 'drained': { lines :+ 'Drained ' + #to_string(state.amount) + ' energy credits from ' + state.city; break; }
 			case 'extraction': { lines :+ 'Files extracted from ' + state.city; lines :+ state.name; break; }
 			case 'acquisition': { lines :+ state.name; break; }
 			case 'loss': { lines :+ 'Mission success'; lines :+ 'Team lost'; break; }
@@ -60,11 +75,11 @@ return {
 			this.body.text({class:'game-popup-text',left:20,top:y,text:line}); y += 22;
 		}
 		let footer = 152;
-		if (state.stage == 'mission') {
+		if (#sizeof(this.options) > 0) {
 			let i = 0;
-			for (label of missions) {
+			for (option of this.options) {
 				const index = i + 0;
-				const row = this.body.button({class:'popup-choice', text:label, left:4, right:4, top:142 + index * 22, height:20, textalign:'left'});
+				const row = this.body.button({class:'popup-choice', text:option.label, left:4, right:4, top:142 + index * 22, height:20, textalign:'left'});
 				row.on('click', () => { if (this.active && this.generation == generation) { this.select(index); } return true; });
 				this.rows :+ row; i++;
 			}
@@ -73,7 +88,7 @@ return {
 				if (this.active && this.generation == generation) { this.finish('close'); } return true;
 			});
 		}
-		this.body.button({class:'game-popup-button',text:'OK',top:footer,left:4,right:state.stage == 'mission' ? 332 : 4}).on('click', () => {
+		this.body.button({class:'game-popup-button',text:'OK',top:footer,left:4,right:#sizeof(this.options) > 0 ? 332 : 4}).on('click', () => {
 			if (this.active && this.generation == generation) { this.ack(); } return true;
 		});
 	},

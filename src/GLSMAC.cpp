@@ -1,3 +1,4 @@
+#include "scene/actor/Sound.h"
 #include "GLSMAC.h"
 #include <cmath>
 #include <algorithm>
@@ -423,6 +424,16 @@ WRAPIMPL_BEGIN( GLSMAC )
 				return VALUE( gse::value::Array,, maps );
 			} )
 		},
+		{ "music_enabled", NATIVE_CALL() {
+			N_EXPECT_ARGS_MAX(1);
+			if (!arguments.empty()) { N_GETVALUE(enabled,0,Bool); scene::actor::Sound::SetMusicEnabled(enabled); }
+			return VALUE(gse::value::Bool,,scene::actor::Sound::MusicEnabled());
+		}) },
+		{ "sfx_enabled", NATIVE_CALL() {
+			N_EXPECT_ARGS_MAX(1);
+			if (!arguments.empty()) { N_GETVALUE(enabled,0,Bool); scene::actor::Sound::SetEffectsEnabled(enabled); }
+			return VALUE(gse::value::Bool,,scene::actor::Sound::EffectsEnabled());
+		}) },
 		{ "research_voice", NATIVE_CALL() {
 			N_EXPECT_ARGS(1); N_GETVALUE(text, 0, String);
 			if (text.size() > 4096) { GSE_ERROR(gse::EC.INVALID_CALL, "Research announcement is too long"); }

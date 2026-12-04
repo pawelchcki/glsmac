@@ -137,9 +137,13 @@ bool Unit::ValidAutomation( const automation_state_t& plan, const map::Map* map,
 		return x >= 0 && y >= 0 && static_cast< uint64_t >( x ) < map->GetWidth() &&
 			static_cast< uint64_t >( y ) < map->GetHeight() && x % 2 == y % 2;
 	};
-	return commands.count( plan.command ) && plan.epoch > 0 && plan.owner == static_cast< int64_t >( owner ) &&
+	const bool patrol = plan.command == "patrol";
+	const bool waypoint = valid_tile(plan.waypoint_x, plan.waypoint_y);
+	if ( !(plan.waypoint_x == -1 && plan.waypoint_y == -1) && !(patrol && waypoint) ) { return false; }
+	if (patrol && (!waypoint && (plan.phase == 0 || plan.phase == 2))) { return false; }
+	return (patrol || commands.count( plan.command )) && plan.epoch > 0 && plan.owner == static_cast< int64_t >( owner ) &&
 		plan.issued_turn > 0 && plan.last_turn >= 0 &&
-		plan.cursor >= 0 && plan.cursor <= 1000000 && ( plan.phase == 0 || plan.phase == 1 ) && valid_tile( plan.target_x, plan.target_y ) && valid_tile( plan.origin_x, plan.origin_y );
+		plan.cursor >= 0 && plan.cursor <= 1000000 && ( plan.phase == 0 || plan.phase == 1 || (patrol && plan.phase >= 2 && plan.phase <= 3) ) && valid_tile( plan.target_x, plan.target_y ) && valid_tile( plan.origin_x, plan.origin_y );
 }
 
 void Unit::CheckLive( GSE_CALLABLE ) const {
@@ -181,6 +185,10 @@ void Unit::SetTile( GSE_CALLABLE, map::tile::Tile* tile ) {
 		}
 	);
 	m_tile = tile;
+	if (m_automation.command == "patrol") {
+		const bool waypoint = m_automation.waypoint_x == tile->coord.x && m_automation.waypoint_y == tile->coord.y;
+		SetOrder(waypoint ? order_t::NO_ORDERS : order_t::AUTOMATE);
+	}
 }
 
 const types::Buffer Unit::Serialize( const Unit* unit ) {
@@ -216,9 +224,10 @@ const types::Buffer Unit::Serialize( const Unit* unit ) {
 	if ( unit->m_height_recovery && !unit->m_tile->is_water_tile && unit->m_height_recovery_x == int64_t( unit->m_tile->coord.x ) && unit->m_height_recovery_y == int64_t( unit->m_tile->coord.y ) ) { buf.WriteString( "unit-height-recovery-v1" ); buf.WriteInt( unit->m_height_recovery_x ); buf.WriteInt( unit->m_height_recovery_y ); }
 	if ( unit->m_automation.epoch != 0 ) {
 		const auto& plan = unit->m_automation;
-		buf.WriteString( "unit-automation-v2" ); buf.WriteString( plan.command );
+		buf.WriteString( plan.command == "patrol" ? "unit-patrol-v1" : "unit-automation-v2" ); buf.WriteString( plan.command );
 		buf.WriteInt( plan.epoch ); buf.WriteInt( plan.owner ); buf.WriteInt( plan.issued_turn ); buf.WriteInt( plan.last_turn );
 		buf.WriteInt( plan.target_x ); buf.WriteInt( plan.target_y ); buf.WriteInt( plan.origin_x ); buf.WriteInt( plan.origin_y ); buf.WriteInt( plan.cursor ); buf.WriteInt( plan.phase );
+		if (plan.command == "patrol") { buf.WriteInt(plan.waypoint_x); buf.WriteInt(plan.waypoint_y); }
 	}
 	if ( unit->m_monolith_upgrade ) { buf.WriteString( "unit-monolith-v1" ); }
 	if ( unit->m_terraform_home != 0 ) { buf.WriteString( "unit-terraform-home-v1" ); buf.WriteInt( unit->m_terraform_home ); }
@@ -272,12 +281,14 @@ Unit* Unit::Deserialize( GSE_CALLABLE, types::Buffer& buf, UnitManager* um ) {
 				job.policy = buf.ReadString(); job.owner = buf.ReadInt(); job.terrain_identity = buf.ReadString();
 			} else if ( tag == "unit-height-recovery-v1" && !seen_recovery ) {
 				seen_recovery = true; recovery = true; recovery_x = buf.ReadInt(); recovery_y = buf.ReadInt();
-			} else if ( ( tag == "unit-automation-v1" || tag == "unit-automation-v2" ) && !seen_plan ) {
+			} else if ( ( tag == "unit-automation-v1" || tag == "unit-automation-v2" || tag == "unit-patrol-v1" ) && !seen_plan ) {
 				seen_plan = true;
 				plan.command = buf.ReadString(); plan.epoch = buf.ReadInt(); plan.owner = buf.ReadInt();
 				plan.issued_turn = buf.ReadInt(); plan.last_turn = buf.ReadInt(); plan.target_x = buf.ReadInt(); plan.target_y = buf.ReadInt();
 				plan.origin_x = buf.ReadInt(); plan.origin_y = buf.ReadInt(); plan.cursor = buf.ReadInt();
-				plan.phase = tag == "unit-automation-v2" ? buf.ReadInt() : ( plan.command.empty() || plan.command == "auto_home_base" ? 0 : 1 );
+				plan.phase = tag != "unit-automation-v1" ? buf.ReadInt() : ( plan.command.empty() || plan.command == "auto_home_base" ? 0 : 1 );
+				if ((tag == "unit-patrol-v1") != (plan.command == "patrol")) { THROW("Invalid patrol record"); }
+				if (tag == "unit-patrol-v1") { plan.waypoint_x = buf.ReadInt(); plan.waypoint_y = buf.ReadInt(); }
 				if ( plan.epoch == 0 || !ValidAutomation( plan, um->GetMap(), slot->GetIndex() ) ) { THROW( "Invalid serialized automation plan" ); }
 			} else if ( tag == "unit-monolith-v1" && !upgraded ) {
 				upgraded = true;
@@ -292,7 +303,8 @@ Unit* Unit::Deserialize( GSE_CALLABLE, types::Buffer& buf, UnitManager* um ) {
 		( !def->CanTerraform() || work.job.owner != int64_t( slot->GetIndex() ) ) ) ) { THROW( "Invalid received cooperative work" ); }
 	if ( recovery && ( !def->CanTerraform() || def->GetMovementType() != MT_WATER || tile->is_water_tile || recovery_x != int64_t( pos_x ) || recovery_y != int64_t( pos_y ) ) ) { THROW( "Invalid received height recovery context" ); }
 	if ( order == order_t::AUTOMATE && plan.command.empty() ) { THROW( "Missing active automation plan" ); }
-	if ( !plan.command.empty() && order != order_t::AUTOMATE && order != order_t::TERRAFORM ) { THROW( "Inactive order with active automation plan" ); }
+	const bool at_waypoint = plan.command == "patrol" && order == order_t::NO_ORDERS && plan.waypoint_x == pos_x && plan.waypoint_y == pos_y;
+	if ( !at_waypoint && !plan.command.empty() && order != order_t::AUTOMATE && order != order_t::TERRAFORM ) { THROW( "Inactive order with active automation plan" ); }
 
 	if ( order == order_t::TERRAFORM && ( work.action.empty() || work.last_turn == 0 ) ) { THROW( "Missing active unit work" ); }
 	auto* unit = new Unit( GSE_CALL, um, id, def.get(), slot, tile, movement, morale, health, moved_this_turn );
@@ -329,6 +341,22 @@ WRAPIMPL_DYNAMIC_GETTERS( Unit )
 	WRAPIMPL_GET_PTR( "morale", m_morale )
 	WRAPIMPL_GET_PTR( "health", m_health )
 	WRAPIMPL_GET_PTR( "monolith_upgrade", m_monolith_upgrade )
+	{ "casualty_restorer", NATIVE_CALL( handle = m_order_handle ) {
+		bool complete = false;
+		if (!arguments.empty()) { N_EXPECT_ARGS(1); N_GETVALUE(full,0,Bool); complete = full; }
+		if (!*handle) { GSE_ERROR(gse::EC.INVALID_CALL, "Combatant no longer exists"); }
+		return (*handle)->CasualtyRestorer(GSE_CALL, complete);
+	} ) },
+	{ "subvert", NATIVE_CALL( handle = m_order_handle ) {
+		N_EXPECT_ARGS(3); N_GETVALUE(target, 0, Int); N_GETVALUE(city, 1, Int); N_GETVALUE(home, 2, Int);
+		if (!*handle) { GSE_ERROR(gse::EC.INVALID_CALL, "Probe Team no longer exists"); }
+		return VALUE(gse::value::Int,, (*handle)->Subvert(GSE_CALL, target, city, home));
+	} ) },
+	{ "undo_subversion", NATIVE_CALL( handle = m_order_handle ) {
+		N_EXPECT_ARGS(1); N_GETVALUE(token, 0, Int);
+		if (!*handle) { GSE_ERROR(gse::EC.INVALID_CALL, "Probe Team no longer exists"); }
+		(*handle)->UndoSubversion(GSE_CALL, token); return VALUE(gse::value::Undefined);
+	} ) },
 	{ "return_probe", NATIVE_CALL( handle = m_order_handle ) {
 		N_EXPECT_ARGS(2); N_GETVALUE(target, 0, Int); N_GETVALUE(home, 1, Int);
 		if (!*handle) { GSE_ERROR(gse::EC.INVALID_CALL, "Probe Team no longer exists"); }
@@ -366,7 +394,14 @@ WRAPIMPL_DYNAMIC_GETTERS( Unit )
 		auto* def = static_cast< gse::value::Object* >( unit->m_def->Wrap( GSE_CALL ) );
 		if ( workshop::Catalog::Slot( unit->m_def->m_id ) >= 64 && unit->m_owner && unit->m_owner->GetState() == slot::Slot::SS_PLAYER ) {
 			const auto* design = unit->m_owner->GetPlayer()->GetWorkshop().FindChoice( unit->m_def->m_id );
-			if ( design ) { def->Assign( "name", VALUE( gse::value::String,, design->name ) ); }
+			if ( design ) {
+				def->Assign( "name", VALUE( gse::value::String,, design->name ) );
+				if (!unit->m_def->GetAbilityFlags()) {
+					// Legacy Workshop unit definitions precede the ability-word extension.
+					const auto bit = [](int64_t ability) { return ability >= 0 && ability < 26 ? int64_t{1} << ability : int64_t{0}; };
+					def->Assign("ability_flags",VALUE(gse::value::Int,,bit(design->ability1) | bit(design->ability2)));
+				}
+			}
 		}
 		return def;
 	} ) },
@@ -570,14 +605,19 @@ WRAPIMPL_DYNAMIC_GETTERS( Unit )
 			N_EXPECT_ARGS( 0 ); auto* unit = *handle;
 			if ( !unit ) { GSE_ERROR( gse::EC.INVALID_CALL, "Unit no longer exists" ); }
 			unit->CheckLive( GSE_CALL ); const auto& plan = unit->m_automation;
-			return VALUEEXT( gse::value::Object, GSE_CALL, {
+			gse::value::object_properties_t data = {
 				{ "version", VALUE( gse::value::Int,, 2 ) }, { "command", VALUE( gse::value::String,, plan.command ) },
 				{ "epoch", VALUE( gse::value::Int,, plan.epoch ) }, { "owner", VALUE( gse::value::Int,, plan.owner ) },
 				{ "issued_turn", VALUE( gse::value::Int,, plan.issued_turn ) }, { "last_turn", VALUE( gse::value::Int,, plan.last_turn ) },
 				{ "target_x", VALUE( gse::value::Int,, plan.target_x ) }, { "target_y", VALUE( gse::value::Int,, plan.target_y ) },
 				{ "origin_x", VALUE( gse::value::Int,, plan.origin_x ) }, { "origin_y", VALUE( gse::value::Int,, plan.origin_y ) },
 				{ "cursor", VALUE( gse::value::Int,, plan.cursor ) }, { "phase", VALUE( gse::value::Int,, plan.phase ) },
-			} );
+			};
+			if (plan.command == "patrol") {
+				data["waypoint_x"] = VALUE(gse::value::Int,, plan.waypoint_x);
+				data["waypoint_y"] = VALUE(gse::value::Int,, plan.waypoint_y);
+			}
+			return VALUEEXT(gse::value::Object, GSE_CALL, data);
 		} )
 	},
 	{
@@ -586,14 +626,18 @@ WRAPIMPL_DYNAMIC_GETTERS( Unit )
 			if ( !unit ) { GSE_ERROR( gse::EC.INVALID_CALL, "Unit no longer exists" ); }
 			unit->CheckLive( GSE_CALL ); unit->m_um->m_game->CheckRW( GSE_CALL ); unit->CheckCustomMutation( GSE_CALL );
 			N_EXPECT_ARGS( 1 ); N_GETVALUE( data, 0, Object );
-			if ( data.size() != 12 ) { GSE_ERROR( gse::EC.INVALID_CALL, "Expected complete automation state" ); }
+			if ( data.size() != 12 && data.size() != 14 ) { GSE_ERROR( gse::EC.INVALID_CALL, "Expected complete automation state" ); }
 			N_GETPROP( version, data, "version", Int ); N_GETPROP( command, data, "command", String );
 			N_GETPROP( epoch, data, "epoch", Int ); N_GETPROP( owner, data, "owner", Int );
 			N_GETPROP( issued_turn, data, "issued_turn", Int ); N_GETPROP( last_turn, data, "last_turn", Int );
 			N_GETPROP( target_x, data, "target_x", Int ); N_GETPROP( target_y, data, "target_y", Int );
 			N_GETPROP( origin_x, data, "origin_x", Int ); N_GETPROP( origin_y, data, "origin_y", Int ); N_GETPROP( cursor, data, "cursor", Int ); N_GETPROP( phase, data, "phase", Int );
-			const automation_state_t plan { command, epoch, owner, issued_turn, last_turn, target_x, target_y, origin_x, origin_y, cursor, phase };
-			if ( version != 2 || !ValidAutomation( plan, unit->m_um->GetMap(), unit->m_owner->GetIndex() ) ) {
+			automation_state_t plan { command, epoch, owner, issued_turn, last_turn, target_x, target_y, origin_x, origin_y, cursor, phase };
+			if (command == "patrol") {
+				N_GETPROP(wx, data, "waypoint_x", Int); N_GETPROP(wy, data, "waypoint_y", Int);
+				plan.waypoint_x = wx; plan.waypoint_y = wy;
+			}
+			if ( data.size() != (command == "patrol" ? 14 : 12) || version != 2 || !ValidAutomation( plan, unit->m_um->GetMap(), unit->m_owner->GetIndex() ) ) {
 				GSE_ERROR( gse::EC.INVALID_CALL, "Invalid native automation state" );
 			}
 			unit->m_automation = plan;
@@ -628,7 +672,10 @@ WRAPIMPL_DYNAMIC_GETTERS( Unit )
 	},
 WRAPIMPL_DYNAMIC_SETTERS( Unit )
 	WRAPIMPL_SET_PTR( "movement", Float, m_movement )
-	WRAPIMPL_SET_PTR( "morale", Float, m_morale )
+	if ( key == "morale" && value->type == gse::VT_INT ) {
+		obj->m_um->GetMorale( GSE_CALL, static_cast<gse::value::Int*>( value )->value );
+	}
+	WRAPIMPL_SET_PTR( "morale", Int, m_morale )
 	WRAPIMPL_SET_PTR( "health", Float, m_health )
 	WRAPIMPL_SET_PTR( "moved_this_turn", Bool, m_moved_this_turn )
 WRAPIMPL_DYNAMIC_ON_SET( Unit )

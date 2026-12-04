@@ -24,6 +24,10 @@ SET( SRC ${SRC}
 	${PWD}/GameOpening.cpp
 	${PWD}/GameColony.cpp
 	${PWD}/GameUnitDisband.cpp
+	${PWD}/combat/Casualty.cpp
+	${PWD}/combat/Capital.cpp
+	${PWD}/espionage/Sabotage.cpp
+	${PWD}/espionage/Subversion.cpp
 	${PWD}/workshop/Catalog.cpp
 	${PWD}/workshop/Operation.cpp
 	${PWD}/persistence/SavedWorld.cpp

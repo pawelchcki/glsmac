@@ -21,6 +21,7 @@ return {
 		'score',
 		'datalinks',
 		'probe_operations',
+		'combat_report',
 		'starvation',
 		'commlink',
 		'planet_notice',
@@ -256,6 +257,7 @@ return {
 		if (#is_defined(this.popup_defs.research_voice)) { this.popup_defs.research_voice.attach(p, this); }
 		if (#is_defined(this.popup_defs.intelligence)) { this.popup_defs.intelligence.attach(p, this); }
 		if (#is_defined(this.popup_defs.research_channel)) { this.popup_defs.research_channel.attach(p, this); }
+		if (#is_defined(this.popup_defs.combat_report)) { this.popup_defs.combat_report.attach(p,this); }
 		if (#is_defined(this.popup_defs.probe_operations)) { this.popup_defs.probe_operations.attach(p, this); }
 		if (#is_defined(this.popup_defs.explore_site)) { this.popup_defs.explore_site.attach(p, this); }
 		if (#is_defined(this.popup_defs.planet_notice)) { this.popup_defs.planet_notice.attach(p, this); }
@@ -311,7 +313,7 @@ return {
 		}
 
 		this.target_top = this.viewport_size.height;
-		if (!was_sliding_down) {
+		if (!was_sliding_down && this.popup_def.quiet_close != true) {
 			this.sound_down.play();
 		}
 
@@ -398,6 +400,7 @@ return {
 		if (this.popup != null && this.popup.id == popup) {
 			return; // already opened
 		}
+		if (#is_defined(this.p.modules.combat_target)) { this.p.modules.combat_target.cancel(); }
 		if (#is_defined(this.p.modules.terraforming_target)) { this.p.modules.terraforming_target.cancel(); }
 		// Accepted height-menu frames retain the inactive root behind the
 		// modal. The height controller closes its child before this call.

@@ -952,9 +952,14 @@ WRAPIMPL_BEGIN( Game )
 		{
 			"select_tile",
 			NATIVE_CALL( this ) {
-				N_EXPECT_ARGS( 1 );
+				N_EXPECT_ARGS_MIN_MAX( 1, 2 );
 				N_GETVALUE_UNWRAP( tile, 0, map::tile::Tile );
 				auto fr = FrontendRequest( FrontendRequest::FR_TILE_SELECT );
+				fr.data.tile_select.center = false;
+				if ( arguments.size() == 2 ) {
+					N_GETVALUE( center, 1, Bool );
+					fr.data.tile_select.center = center;
+				}
 				fr.data.tile_select.x = tile->coord.x;
 				fr.data.tile_select.y = tile->coord.y;
 				AddFrontendRequest( fr );
@@ -986,6 +991,8 @@ WRAPIMPL_BEGIN( Game )
 		},
 	};
 	BindRelationships(GSE_CALL, properties);
+	BindEspionage(GSE_CALL, properties);
+	BindCombat(GSE_CALL, properties);
 	if ( m_tm ) {
 		properties.insert(
 			{

@@ -28,6 +28,14 @@ const result = {
 				for (source of document.rows(section)) {
 					index++;
 					const label = #trim(source[0]);
+					if (label == 'Perimeter Defense' || label == 'The Hunter-Seeker Algorithm' || label == 'Hunter-Seeker Algorithm') {
+						const perimeter = label == 'Perimeter Defense';
+						const id = perimeter ? 'PERIMETER_DEFENSE' : 'HUNTER_SEEKER'; const cost = #to_int(#trim(source[1]));
+						const file = (index < 10 ? 'fac00' : (index < 100 ? 'fac0' : 'fac')) + #to_string(index) + '.pcx';
+						def(game,id,label,perimeter ? 'Doubles defense against ground attacks' : 'Protects from probe teams',label,cost*10,cost,file);
+						if (perimeter) { game.set('perimeter_available',true); }
+						rows :+ {id:id,prerequisite:#trim(source[3])};
+					}
 					if (label == 'Command Center' || label == 'Skunkworks') {
 						const id = label == 'Command Center' ? 'COMMAND_CENTER' : 'SKUNKWORKS';
 						const cost = #to_int(#trim(source[1]));

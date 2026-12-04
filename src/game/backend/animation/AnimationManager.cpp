@@ -243,7 +243,7 @@ WRAPIMPL_BEGIN( AnimationManager )
 		{
 			"show_animations",
 			NATIVE_CALL( this ) {
-				N_EXPECT_ARGS( 1 );
+				N_EXPECT_ARGS_MIN_MAX(1,2);
 				N_GETVALUE( animations, 0, Array );
 
 				m_game->CheckRW( GSE_CALL );
@@ -259,7 +259,10 @@ WRAPIMPL_BEGIN( AnimationManager )
 					m_next_animation_sequence_id = 1;
 				}
 
+				gse::value::Callable* after_unlock = nullptr;
+				if (arguments.size() == 2) { N_GET(callback,1,Callable); after_unlock = callback; }
 				auto* sequence = new AnimationSequence( gc_space, this, m_next_animation_sequence_id, animations.size() );
+				sequence->m_after_unlock = after_unlock;
 
 				{
 					std::lock_guard guard( m_animation_sequences_mutex );

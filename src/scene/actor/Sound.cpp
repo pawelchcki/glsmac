@@ -7,8 +7,9 @@
 namespace scene {
 namespace actor {
 
-Sound::Sound( const std::string& name, const types::Sound* sound )
+Sound::Sound( const std::string& name, const types::Sound* sound, bool effect )
 	: Actor( TYPE_SOUND, name )
+	, m_effect( effect )
 	, m_sound( sound )
 	, m_presentation_id( ui::presentation::NextPlayback() ) {
 	if ( ui::presentation::CanRecordControl() ) {
@@ -54,7 +55,7 @@ void Sound::GetNextBuffer( uint8_t* buffer, int len ) {
 		//}
 		len = newlen;
 	}
-	if ( m_is_muted ) {
+	if ( m_is_muted || (m_effect && !EffectsEnabled()) || (!m_effect && m_is_repeatable && !MusicEnabled()) ) {
 		memset( ptr( buffer, 0, len ), 0, len );
 	}
 	else {

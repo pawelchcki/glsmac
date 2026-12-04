@@ -56,6 +56,11 @@ void Def::SetCombat( const combat_t& combat ) {
 	m_combat = combat;
 }
 
+void Def::SetAbilityFlags( const int64_t flags ) {
+	if ( flags < 0 || flags > MAX_ABILITY_FLAGS ) { THROW( "Invalid unit ability flags" ); }
+	m_ability_flags = flags;
+}
+
 void Def::SetCanTerraform( const bool enabled ) {
 	if ( enabled && m_combat.kind != "civilian" ) { THROW( "Terraforming capability requires a civilian module" ); }
 	m_can_terraform = enabled;
@@ -79,7 +84,11 @@ const types::Buffer Def::Serialize( const Def* def ) {
 	buf.WriteString( def->m_combat.kind );
 	buf.WriteInt( def->m_combat.offense ); buf.WriteInt( def->m_combat.defense ); buf.WriteInt( def->m_combat.reactor );
 	// Definitions without the capability retain their historical wire bytes.
-	if ( def->m_can_terraform ) { buf.WriteString( "unit-abilities-v1" ); buf.WriteBool( true ); }
+	if ( def->m_ability_flags ) {
+		buf.WriteString( "unit-abilities-v2" );
+		buf.WriteBool( def->m_can_terraform );
+		buf.WriteInt( def->m_ability_flags );
+	} else if ( def->m_can_terraform ) { buf.WriteString( "unit-abilities-v1" ); buf.WriteBool( true ); }
 	return buf;
 }
 
@@ -107,8 +116,10 @@ Def* Def::Deserialize( types::Buffer& buf, const UnitManager* manager ) {
 		def->SetCombat( combat );
 	}
 	if ( buf.lenr < buf.lenw ) {
-		if ( buf.ReadString() != "unit-abilities-v1" ) { THROW( "Unknown unit abilities extension" ); }
+		const auto tag = buf.ReadString();
+		if ( tag != "unit-abilities-v1" && tag != "unit-abilities-v2" ) { THROW( "Unknown unit abilities extension" ); }
 		def->SetCanTerraform( buf.ReadBool() );
+		if ( tag == "unit-abilities-v2" ) { def->SetAbilityFlags( buf.ReadInt() ); }
 	}
 	if ( buf.lenr != buf.lenw ) { THROW( "Trailing unit definition data" ); }
 	return def.release();
@@ -129,6 +140,7 @@ WRAPIMPL_BEGIN( Def )
 				VALUE( gse::value::String, , "static" ) // TODO
 			},
 			{ "morale", VALUE( gse::value::String,, m_moraleset->m_id ) },
+			{ "ability_flags", VALUE( gse::value::Int,, m_ability_flags ) },
 			{ "can_terraform", VALUE( gse::value::Bool,, m_can_terraform ) },
 			{ "combat", VALUEEXT( gse::value::Object, GSE_CALL, {
 				{ "kind", VALUE( gse::value::String,, m_combat.kind ) },

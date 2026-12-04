@@ -20,7 +20,7 @@ int64_t Unit::ReturnProbe(GSE_CALLABLE, const int64_t target_id, const int64_t h
 	CheckCustomMutation(GSE_CALL);
 	const auto* target = game->GetBM()->GetBase(target_id);
 	const auto* home = game->GetBM()->GetBase(home_id);
-	if (m_def->m_id != "ProbeTeam" || m_owner->GetPlayer()->GetRole() != Player::PR_COMPUTER ||
+	if (m_def->m_id != "ProbeTeam" || (m_owner->GetPlayer()->GetRole() != Player::PR_COMPUTER && m_owner->GetIndex() != game->GetSlotNum()) ||
 		!target || !home || target->m_owner == m_owner || home->m_owner != m_owner ||
 		!home->m_facilities.contains("HEADQUARTERS") || !m_tile->IsAdjactentTo(target->GetTile()) ||
 		m_tile->IsLocked() || home->GetTile()->IsLocked() || m_animation_id ||

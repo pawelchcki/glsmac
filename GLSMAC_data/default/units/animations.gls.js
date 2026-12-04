@@ -36,6 +36,12 @@ const result = {
 			},
 		];
 
+		// The non-psi cues use independently synthesized samples at the native mix rate.
+		// They share the frame atlas with the existing battle animation.
+		for (cue of [['ATTACK_CONVENTIONAL','conventional',0],['ATTACK_AMPHIBIOUS','amphibious',0],['DEATH_CONVENTIONAL','artillery',1]]) {
+			const data=#clone(animations[cue[2]].data); data.sound='sounds/' + cue[1] + '.wav';
+			animations :+ {id:cue[0],data:data};
+		}
 		for (animation of animations) {
 			game.event('define_animation', animation);
 		}

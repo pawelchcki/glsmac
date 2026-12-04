@@ -425,12 +425,20 @@ void Game::Iterate() {
 		if ( tile_at.is_set ) {
 			ASSERT( m_tile_at_query_purpose != backend::TQP_NONE, "tile preferred mode not set" );
 			auto* tile = m_tm->GetTile( tile_at.tile_pos );
-			size_t selected_unit_id = 0;
-			bool need_scroll = true;
-			SelectTileOrUnit( tile, selected_unit_id );
-			if ( need_scroll ) {
+			if (m_tile_at_query_purpose >= backend::TQP_ORDER_START) {
+				const auto& coords = tile->GetCoords();
+				backend::ConsumeTileTarget(game,game->GetMap()->GetTile(coords.x,coords.y),m_tile_at_query_purpose,m_order_pointer.x,m_order_pointer.y);
+				m_tile_at_query_purpose = backend::TQP_NONE;
+			} else {
+				SelectTileOrUnit(tile,0);
 				ScrollToTile( tile, true );
 			}
+		}
+
+		if (!m_order_pointer_queue.empty() && !IsTileAtRequestPending()) {
+			m_order_pointer = m_order_pointer_queue.front(); m_order_pointer_queue.pop_front();
+			if (game->HasNamedHandlers("combat_map_order")) { SelectTileAtPoint(m_order_pointer.phase,m_order_pointer.x,m_order_pointer.y); }
+			else { m_order_pointer_queue.clear(); m_order_dragging = false; }
 		}
 
 		auto minimap_texture = GetMinimapTextureResult();
@@ -1085,6 +1093,7 @@ void Game::ProcessRequest( const FrontendRequest* request ) {
 			ASSERT( tile, "tile not found" );
 			m_tile_at_query_purpose = backend::TQP_TILE_SELECT;
 			SelectTileOrUnit( tile, 0 );
+			if ( request->data.tile_select.center ) { ScrollToTile( tile, true ); }
 			break;
 		}
 		case FrontendRequest::FR_UNIT_SELECT: {
@@ -1559,6 +1568,24 @@ void Game::Initialize(
 				return false;
 			}
 
+			if (game->HasNamedHandlers("combat_map_order")) {
+				if (event.type == input::EV_MOUSE_DOWN && event.data.mouse.button == input::MB_LEFT) {
+					m_order_dragging = true;
+					QueueOrderPointer(backend::TQP_ORDER_START,event.data.mouse.x,event.data.mouse.y); return true;
+				}
+				if (m_order_dragging && event.type == input::EV_MOUSE_MOVE) {
+					QueueOrderPointer(backend::TQP_ORDER_PREVIEW,event.data.mouse.x,event.data.mouse.y); return true;
+				}
+				if (m_order_dragging && event.type == input::EV_KEY_DOWN && event.data.key.code == input::K_SPACE) {
+					const auto& p = m_order_pointer_queue.empty() ? m_order_pointer : m_order_pointer_queue.back();
+					QueueOrderPointer(backend::TQP_ORDER_WAYPOINT,p.x,p.y); return true;
+				}
+				if (m_order_dragging && event.type == input::EV_MOUSE_UP && event.data.mouse.button == input::MB_LEFT) {
+					m_order_dragging = false;
+					QueueOrderPointer(backend::TQP_ORDER_RELEASE,event.data.mouse.x,event.data.mouse.y); return true;
+				}
+			} else { m_order_dragging = false; }
+
 			switch ( event.type ) {
 				case input::EV_KEY_DOWN: {
 					// Text fields and modal controls own their keys first.
@@ -1649,7 +1676,7 @@ void Game::Initialize(
 										}
 									}
 									const auto unit_id = selected_unit->GetId();
-									const auto target_coords = tile->GetCoords();
+									const auto target_coords = dst_tile->GetCoords();
 									const auto defender_id = foreign_units.empty() ? size_t( 0 ) : tile::Tile::GetUnitsOrder( foreign_units ).front();
 									m_glsmac->WithGSE(
 										[ game, unit_id, target_coords, defender_id ]( GSE_CALLABLE ) {
@@ -1665,6 +1692,14 @@ void Game::Initialize(
 												});
 												return;
 											}
+											if (unit->m_def->m_id == "ProbeTeam" && defender_id) {
+												game->Event(GSE_CALL, "probe_operations", {
+													{"action", VALUE(gse::value::String,, "field")}, {"unit_id", VALUE(gse::value::Int,, unit_id)},
+													{"target_id", VALUE(gse::value::Int,, defender_id)}, {"base_id", VALUE(gse::value::Int,, 0)},
+													{"turn", VALUE(gse::value::Int,, game->GetTurnId())},
+												});
+												return;
+											}
 											if ( !defender_id ) {
 												game->Event(
 													GSE_CALL, "move_unit", {
@@ -1677,7 +1712,7 @@ void Game::Initialize(
 												auto* defender = um->GetUnit( defender_id );
 												if ( !defender || defender->GetTile() != dst_tile ) { return; }
 												game->Event(
-													GSE_CALL, "attack_unit", {
+													GSE_CALL, !game->GetState()->m_connection && game->GetState()->m_settings.local.game_mode == backend::settings::LocalSettings::GM_SINGLEPLAYER && game->HasNamedHandlers("combat_presentation") ? "combat_approach" : "attack_unit", {
 														{ "attacker", unit->Wrap( GSE_CALL ) },
 														{ "defender", defender->Wrap( GSE_CALL ) },
 													}
@@ -2112,6 +2147,14 @@ void Game::ScrollToTile( const tile::Tile* tile, bool center_on_tile ) {
 			);
 		}
 	}
+}
+
+void Game::QueueOrderPointer(backend::tile_query_purpose_t phase, int x, int y) {
+	// Coalesce motion only. A waypoint followed immediately by button-up
+	// still requires two distinct terrain picks, in input order.
+	if (phase == backend::TQP_ORDER_PREVIEW && !m_order_pointer_queue.empty() &&
+		m_order_pointer_queue.back().phase == phase) { m_order_pointer_queue.pop_back(); }
+	m_order_pointer_queue.push_back({phase,x,y});
 }
 
 void Game::CancelTileAtRequest() {

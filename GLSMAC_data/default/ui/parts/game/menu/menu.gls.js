@@ -181,6 +181,7 @@ return {
 			}
 		}
 		#include('unit_orders')(this, p);
+		#include('combat_orders')(this, p);
 		#include('terraform_orders')(this, p);
 		#include('colony_orders')(this, p);
 		#include('disband_orders')(this, p);
@@ -244,12 +245,12 @@ return {
 	refresh_action: () => {
 		let former = false;
 		let colony = false;
-		let colony_base = false;
+		let colony_base = false; let battery = false;
 		if (this.game != null && this.selected_unit_id != null) {
 			const units = this.game.get_um();
 			if (units.has_unit(this.selected_unit_id)) {
 				const unit = units.get_unit(this.selected_unit_id);
-				former = unit.get_def().can_terraform;
+				former = unit.get_def().can_terraform; battery = #include('../../../../game/event/bombard_tile').battery(unit);
 				colony = unit.def == 'ColonyPod' && unit.is_land;
 				colony_base = colony && unit.get_tile().get_base() != null;
 			}
@@ -262,7 +263,7 @@ return {
 			row.visible = false;
 			if (#is_defined(row.entry.separator)) { separator = row; }
 			else {
-				const omit = (former && row.entry.omit_for_former) || (colony && row.entry.omit_for_colony) || (!colony && row.entry.only_for_colony) ||
+				const omit = (!battery && row.entry.only_for_battery == true) || (former && row.entry.omit_for_former) || (colony && row.entry.omit_for_colony) || (!colony && row.entry.only_for_colony) ||
 					(colony_base && row.entry.only_for_free_colony) || (!colony_base && row.entry.only_for_base_colony);
 				if (!omit) {
 					row.visible = true;
