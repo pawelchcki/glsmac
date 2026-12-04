@@ -70,7 +70,8 @@ bool Game::AdvanceFactionObjects( GSE_CALLABLE ) {
 		if ( ordered && !computer ) {
 			m_state->m_slots->GetSlot( owner ).GetPlayer()->UncompleteTurn();
 		}
-		m_active_faction_slot = ordered ? static_cast<int>(slot) : -1;
+		const int faction_slot = ordered ? static_cast<int>(slot) : -1;
+		m_active_faction_slot = faction_slot;
 		struct EndPhase {
 			int& active;
 			std::vector<event::Event*>& pending;
@@ -78,6 +79,9 @@ bool Game::AdvanceFactionObjects( GSE_CALLABLE ) {
 		} end_phase{m_active_faction_slot,m_faction_events};
 		auto& group = participants[owner];
 		if ( ordered ) { phase( "faction_upkeep", slot, year ); }
+		// Human unit orders stay on the main queue until turn advancement
+		// returns. The map can still change before a worker begins moving.
+		if ( !computer ) { m_active_faction_slot = -1; }
 		// All cargo receives its movement allowance before a transport can unload.
 		for ( const auto id : group.units ) {
 			auto* actor = m_um->GetUnit( id );
@@ -94,6 +98,7 @@ bool Game::AdvanceFactionObjects( GSE_CALLABLE ) {
 			if ( actor->m_owner->GetIndex() == unit::PLANET_OWNER ) { m_tm->AdvanceWildlife( GSE_CALL, actor ); }
 			m_um->RefreshUnit( GSE_CALL, actor );
 		}
+		m_active_faction_slot = faction_slot;
 		const auto update_bases = [&] {
 			for ( const auto id : group.bases ) {
 				auto* base = m_bm->GetBase( id );
