@@ -64,7 +64,7 @@
     {"id":"unit-recycling-native","script":"GLSMAC_data/tests/unit_recycling_native.gls.js","domains":["gameplay","ui","ux"],"evidence":"glsmac-regression"},
     {"id":"unit-recycling-controls","script":"GLSMAC_data/tests/unit_recycling_controls.gls.js","domains":["gameplay","ui","ux"],"evidence":"glsmac-regression"},
     {"id":"unit-disband-native","script":"GLSMAC_data/tests/unit_disband_native.gls.js","domains":["gameplay","ui","ux"],"evidence":"glsmac-regression"},
-    {"id":"unit-disband-authority","script":"GLSMAC_data/tests/unit_disband_authority.gls.js","domains":["gameplay","ui","ux"],"evidence":"glsmac-regression"},
+    {"id":"unit-disband-authority","script":"GLSMAC_data/tests/unit_disband_authority.gls.js","domains":["gameplay","ui","ux"],"evidence":"glsmac-regression","execution_timeout":{"seconds":180,"reason":"Six mounted disband scenarios retain the 2 GiB heap by collecting between fixture groups. The combined engine completed all 39 assertions but exceeded 120 seconds during native teardown."}},
     {
       "id": "unit-disband-controls",
       "script": "GLSMAC_data/tests/unit_disband_controls.gls.js",

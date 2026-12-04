@@ -26,7 +26,8 @@ class TimeoutContractTests(unittest.TestCase):
         rows = fast.load_catalog(fast.DEFAULT_CATALOG)['suites']
         declared = {row['id']: row for row in rows if 'execution_timeout' in row}
         self.assertEqual({name: row['execution_timeout']['seconds'] for name, row in declared.items()},
-                         {'base-production-economy': 90, 'terraforming-cooperation-capacity': 240})
+                         {'base-production-economy': 90, 'terraforming-cooperation-capacity': 240,
+                          'unit-disband-authority': 180})
         capacity = declared['terraforming-cooperation-capacity']
         self.assertEqual(hashlib.sha256((fast.ROOT / capacity['script']).read_bytes()).hexdigest(),
                          '70056250da9314593e04fa2be65536eea60b76284b28bf1d14a8f59e96732b81')

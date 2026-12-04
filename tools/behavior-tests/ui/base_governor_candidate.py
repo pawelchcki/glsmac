@@ -18,7 +18,8 @@ def replay(runtime):
     with tempfile.TemporaryDirectory() as work:
         snapshot = Path(work) / 'scripts.json'
         snapshot.write_text(json.dumps(fast.create_snapshot()))
-        result = fast.run_suite(suite, runtime.resolve(), snapshot, Path(work), 90)
+        timeout = fast.timeout_budget(suite, None)['effective_seconds']
+        result = fast.run_suite(suite, runtime.resolve(), snapshot, Path(work), timeout)
         log = (Path(work) / 'base-governor.log').read_text()
         if result['status'] != 'passed':
             raise ValueError(log)
