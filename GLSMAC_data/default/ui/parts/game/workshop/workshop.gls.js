@@ -21,7 +21,7 @@ return {
 		this.open = () => {
 			if (!ready()) { return false; }
 			const s = open();
-			if (state.tour) {
+			if (state.tour && (!#is_defined(p.modules.preferences) || p.modules.preferences.enabled('TUTORIAL MESSAGES.'))) {
 				state.tour = false;
 				s.dialogs.tour();
 			}
@@ -46,6 +46,7 @@ return {
 			return true;
 		};
 		this.preferences = () => {
+			if (#is_defined(p.modules.preferences)) { return ready() && p.modules.preferences.open('game'); }
 			if (!ready()) { return false; }
 			p.modules.menu.close_all();
 			state.session = #include('preferences')(p, () => { state.session = null; });

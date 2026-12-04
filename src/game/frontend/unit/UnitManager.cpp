@@ -25,6 +25,14 @@ UnitManager::UnitManager( Game* game )
 	NEW( m_badge_defs, BadgeDefs, m_ism );
 }
 
+bool UnitManager::Overview() const { return m_game->Overview(); }
+
+void UnitManager::RefreshZoomBadges() {
+	for ( const auto& [id,unit] : m_units ) { unit->RefreshZoomBadge(); }
+}
+
+bool UnitManager::WholeUnitBlinks() const { return m_game->whole_unit_blinks; }
+
 UnitManager::~UnitManager() {
 	for ( const auto& it : m_units ) {
 		delete it.second;

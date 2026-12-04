@@ -377,6 +377,11 @@ WRAPIMPL_BEGIN( GLSMAC )
 			"game",
 			game ? game->Wrap( GSE_CALL ) : VALUE( gse::value::Undefined ),
 		},
+#ifdef __EMSCRIPTEN__
+		{ "tcp_address_entry", VALUE( gse::value::Bool,, false ) },
+#else
+		{ "tcp_address_entry", VALUE( gse::value::Bool,, true ) },
+#endif
 		{
 			"connect",
 			NATIVE_CALL( this ) {
@@ -437,6 +442,15 @@ WRAPIMPL_BEGIN( GLSMAC )
 			if (!arguments.empty()) { N_GETVALUE(enabled,0,Bool); scene::actor::Sound::SetEffectsEnabled(enabled); }
 			return VALUE(gse::value::Bool,,scene::actor::Sound::EffectsEnabled());
 		}) },
+		{ "audio_levels", NATIVE_CALL() {
+			N_EXPECT_ARGS(5); N_GETVALUE(enabled,0,Bool); N_GETVALUE(main_level,1,Int);
+			N_GETVALUE(sfx,2,Int); N_GETVALUE(music,3,Int); N_GETVALUE(voice,4,Int);
+			for ( auto level : {main_level, sfx, music, voice} ) {
+				if ( level < 0 || level > 127 ) { GSE_ERROR(gse::EC.INVALID_CALL, "Volume outside 0..127"); }
+			}
+			scene::actor::Sound::SetChannelVolumes(enabled, main_level, sfx, music, voice);
+			return VALUE(gse::value::Undefined);
+		}) },
 		{ "research_voice", NATIVE_CALL() {
 			N_EXPECT_ARGS(1); N_GETVALUE(text, 0, String);
 			if (text.size() > 4096) { GSE_ERROR(gse::EC.INVALID_CALL, "Research announcement is too long"); }
@@ -447,6 +461,7 @@ WRAPIMPL_BEGIN( GLSMAC )
 					const speech = globalThis['speechSynthesis'];
 					if (!speech || !globalThis['SpeechSynthesisUtterance']) return 0;
 					const message = UTF8ToString($0);
+					const gain = $1;
 					const prior = Module['researchVoice'];
 					if (prior) {
 						speech.removeEventListener('voiceschanged', prior.start);
@@ -464,6 +479,7 @@ WRAPIMPL_BEGIN( GLSMAC )
 						speech.removeEventListener('voiceschanged', request.start);
 						const announcement = new SpeechSynthesisUtterance(message);
 						announcement.voice = voice;
+						announcement.volume = gain;
 						announcement.onend = announcement.onerror = () => {
 							if (Module['researchVoice'] === request) Module['researchVoice'] = null;
 						};
@@ -473,7 +489,7 @@ WRAPIMPL_BEGIN( GLSMAC )
 					speech.addEventListener('voiceschanged', request.start);
 					request.start();
 					return 1;
-				}, text.c_str());
+				}, text.c_str(), static_cast<double>(scene::actor::Sound::VoiceGain()));
 			}
 #endif
 			return VALUE(gse::value::Bool,, playing);
@@ -529,6 +545,30 @@ WRAPIMPL_BEGIN( GLSMAC )
 				catch ( const std::exception& ) { return VALUE( gse::value::String,, BodyUnavailable( "observation-copy-unavailable" ) ); }
 			} )
 		},
+		{ "zoom_map", NATIVE_CALL( this ) {
+			N_EXPECT_ARGS( 1 ); N_GETVALUE( command, 0, String );
+			return VALUE( gse::value::Bool,, m_game && command != "resize" && m_game->ZoomMap( command ) );
+		} ) },
+		{ "map_grid", NATIVE_CALL( this ) {
+			N_EXPECT_ARGS(4); N_GETVALUE(tiles,0,Array); N_GETVALUE(regular,1,Bool); N_GETVALUE(ocean,2,Bool); N_GETVALUE(bases,3,Bool);
+			std::vector<size_t> indices;
+			for ( const auto* tile : tiles ) {
+				if ( tile->type != gse::VT_INT ) { GSE_ERROR(gse::EC.INVALID_CALL,"Invalid map grid tile"); }
+				indices.push_back( ((const gse::value::Int*)tile)->value );
+			}
+			if ( m_game ) { m_game->SetMapGrid(std::move(indices), regular, ocean, bases); }
+			return VALUE(gse::value::Undefined);
+		}) },
+		{ "map_display_preferences", NATIVE_CALL( this ) {
+			N_EXPECT_ARGS( 4 ); N_GETVALUE( production, 3, Bool ); N_GETVALUE( names, 0, Bool ); N_GETVALUE( blink, 1, Bool ); N_GETVALUE( edge, 2, Bool );
+			if ( m_game ) {
+				m_game->production_captions = production;
+				m_game->SetBaseNames( names );
+				m_game->whole_unit_blinks = blink;
+				m_game->edge_scroll_enabled = edge;
+			}
+			return VALUE( gse::value::Undefined );
+		} ) },
 		{
 			"focus_owned_base", NATIVE_CALL( this ) {
 				N_EXPECT_ARGS( 1 ); N_GETVALUE( id, 0, Int );
@@ -576,7 +616,7 @@ WRAPIMPL_BEGIN( GLSMAC )
 		{ "show_base_names", NATIVE_CALL( this ) {
 			N_EXPECT_ARGS( 0 );
 			if ( m_is_game_running && m_game && m_game->HasBaseManager() ) {
-				return VALUE( gse::value::Bool,, m_game->GetBM()->NamesVisible() );
+				return VALUE( gse::value::Bool,, m_game->BaseNamesEnabled() );
 			}
 			try { return VALUE( gse::value::Bool,, game::backend::persistence::MapPreferences( g_engine->GetConfig()->GetPrefix() ).ShowBaseNames() ); }
 			catch ( const std::exception& e ) { GSE_ERROR( gse::EC.GAME_ERROR, e.what() ); }
@@ -586,7 +626,7 @@ WRAPIMPL_BEGIN( GLSMAC )
 			if ( !m_is_game_running || !m_game || !m_game->HasBaseManager() ) { GSE_ERROR( gse::EC.INVALID_CALL, "Map preferences require an active map" ); }
 			try { game::backend::persistence::MapPreferences( g_engine->GetConfig()->GetPrefix() ).SetShowBaseNames( show ); }
 			catch ( const std::exception& e ) { GSE_ERROR( gse::EC.GAME_ERROR, e.what() ); }
-			m_game->GetBM()->SetNamesVisible( show ); return VALUE( gse::value::Undefined );
+			m_game->SetBaseNames( show ); return VALUE( gse::value::Undefined );
 		} ) },
 		{ "load_game", NATIVE_CALL( this ) {
 			N_EXPECT_ARGS_MIN_MAX( 1, 3 ); N_GETVALUE( filename, 0, String );
@@ -883,6 +923,9 @@ void GLSMAC::S_Reset( GSE_CALLABLE ) {
 }
 
 void GLSMAC::S_Intro( GSE_CALLABLE ) {
+	const std::string opening = "movies/openingx.wve";
+	const bool available = !g_engine->GetResourceManager()->TryGetCustomPath(opening).empty();
+	ui::presentation::Event("media.request", opening, available ? "{\"found\":true}" : "{\"found\":false}");
 	TriggerObject( this, "intro" );
 }
 

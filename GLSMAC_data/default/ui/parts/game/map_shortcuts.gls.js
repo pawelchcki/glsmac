@@ -2,7 +2,17 @@
 // per game UI lifetime so reopening the UI cannot duplicate map commands.
 return (p) => {
 	p.root.on('keydown', (e) => {
+		if (e.code == 'G' && #is_defined(p.modules.map_grid) && !p.modules.popup.is_shown()) {
+			if (e.modifiers == {ctrl:true}) { return p.modules.map_grid.toggle('regular'); }
+			if (e.modifiers == {ctrl:true,shift:true}) { return p.modules.map_grid.toggle('bases'); }
+		}
+		const zoom = #include('menu/map_view').key(e.code, e.modifiers);
+		if (zoom != null && !p.modules.popup.is_shown() && #typeof(p.glsmac.zoom_map) == 'Callable') { return p.glsmac.zoom_map(zoom); }
 		if (e.code == 'B' && e.modifiers == {ctrl: true}) { return #include('base_locator')(p); }
+		if (e.modifiers == {ctrl: true} && #is_defined(p.modules.preferences)) {
+			const pages = {P:'game', O:'advanced', W:'warning', I:'audio', A:'automation'};
+			if (#is_defined(pages[e.code])) { return p.modules.preferences.open(pages[e.code]); }
+		}
 		if (e.code == 'O' && e.modifiers == {ctrl: true} && !p.modules.popup.is_shown()) {
 			p.modules.popup.show('advanced_preferences'); return true;
 		}

@@ -1,8 +1,11 @@
 return (i) => {
+	const viewport = #is_defined(i.ui);
+	let dismissed = false;
+	const dismiss = () => { if (!dismissed) { dismissed = true; i.popup.back(); } return true; };
 	i.popup.show({
 		title: 'Credits',
-		width: 620,
-		height: 350,
+		width: viewport ? i.ui.get_width() : 620,
+		height: viewport ? i.ui.get_height() : 350,
 		generator: (body) => {
 			const rows = [
 				[14, 'GLSMAC'],
@@ -13,12 +16,23 @@ return (i) => {
 				[178, 'GLSMAC code: GNU AGPL version 3.'],
 				[204, 'Original game assets remain separately owned.'],
 			];
+			const moving = [];
 			for (row of rows) {
-				body.text({
+				const el = body.text({
 					class: 'popup-text',
 					align: 'top center',
-					top: row[0],
+					top: viewport ? i.ui.get_height() * 3 / 4 + row[0] - 33 : row[0],
 					text: row[1],
+				});
+				if (viewport) { el.align = 'top left'; el.left = 70; moving :+ el; }
+			}
+			if (viewport) {
+				body.on('mousedown',dismiss);
+				body.timer(40,() => {
+					if (dismissed) { return false; }
+					for (el of moving) { el.top = el.top - 1; }
+					const last = moving[#sizeof(moving) - 1]; if (last.top < -24) { dismiss(); return false; }
+					return true;
 				});
 			}
 		},
@@ -30,10 +44,7 @@ return (i) => {
 					is_ok: true,
 					is_cancel: true,
 				},
-				onclick: (e) => {
-					i.popup.back();
-					return true;
-				},
+				onclick: dismiss,
 			},
 		],
 	});

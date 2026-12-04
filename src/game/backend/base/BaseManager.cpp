@@ -15,6 +15,9 @@
 #include <algorithm>
 #include "game/backend/technology/Table.h"
 #include "production/Facility.h"
+#include "production/Unit.h"
+#include "game/backend/unit/UnitManager.h"
+#include "game/backend/unit/Def.h"
 
 #include "gse/context/Context.h"
 #include "gse/callable/Native.h"
@@ -26,6 +29,23 @@
 namespace game {
 namespace backend {
 namespace base {
+
+static std::string ProductionCaption( Game* game, Player* player, const std::string& id, bool governor ) {
+	const auto* choice = player->GetProductionChoice( id );
+	if ( !choice ) { return {}; }
+	std::string name;
+	if ( choice->GetType() == production::Production::PT_UNIT ) {
+		const auto* recipe = static_cast<const production::Unit*>(choice);
+		const auto* design = player->GetWorkshop().FindChoice(id);
+		const auto* def = game->GetUM()->GetUnitDef(recipe->unit_id);
+		if ( design && design->slot >= 64 ) { name = design->name; }
+		else if ( def ) { name = def->m_name; }
+	} else if ( choice->GetType() == production::Production::PT_FACILITY ) {
+		const auto* def = game->GetBM()->GetFacilityDef(static_cast<const production::Facility*>(choice)->GetFacilityId());
+		if ( def ) { name = def->m_name; }
+	} else if ( id == "STOCKPILE_ENERGY" ) { name = "Stockpile Energy"; }
+	return name.empty() ? name : ( governor ? "(Gov: " : "(" ) + name + ")";
+}
 
 BaseManager::BaseManager( Game* game )
 	: BaseManager( game, true ) {}
@@ -332,6 +352,7 @@ void BaseManager::PushUpdates() {
 				auto fr = FrontendRequest( FrontendRequest::FR_BASE_UPDATE );
 				fr.data.base_update.base_id = base->m_id;
 				fr.data.base_update.slot_index = base->m_owner->GetIndex();
+				NEW( fr.data.base_update.production_caption, std::string, ProductionCaption(m_game, base->m_owner->GetPlayer(), base->GetProductionState().choice_id, base->m_governor.flags & 128) );
 				NEW( fr.data.base_update.name, std::string, base->m_name );
 				NEW( fr.data.base_update.faction_id, std::string, base->m_faction->m_id );
 				NEW( fr.data.base_update.pops, FrontendRequest::base_pops_t, {} );

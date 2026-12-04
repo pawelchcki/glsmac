@@ -54,6 +54,10 @@ return (m) => {
 				blocker: 'transparent',
 			});
 
+			if (#is_defined(data.position)) {
+				current_menublock.align = data.position.align;
+				for (key in data.position) { if (key != 'align') { current_menublock[key] = data.position[key]; } }
+			}
 			if (#is_defined(current_menublock.presentation_role)) { current_menublock.presentation_role('dialog', 'mainmenu.popup'); }
 
 			let body_class = 'popup-body popup-body-noheader';

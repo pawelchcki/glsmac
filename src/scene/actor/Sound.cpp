@@ -176,7 +176,8 @@ const size_t Sound::GetPos() const {
 }
 
 const float Sound::GetVolume() const {
-	return m_volume;
+	const float gain = m_effect ? s_effect_gain.load() : ( m_is_repeatable ? s_music_gain.load() : s_voice_gain.load() );
+	return m_volume * s_main_gain.load() * gain;
 }
 
 }

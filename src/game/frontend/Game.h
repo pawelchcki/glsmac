@@ -11,6 +11,7 @@ namespace gse::tests::mocks { struct UnitBodyCensusFixture; }
 #include "common/Module.h"
 
 #include "Types.h"
+#include "viewport/MapZoom.h"
 #include "common/MTTypes.h"
 #include "game/backend/turn/Types.h"
 #include "game/backend/map/Types.h"
@@ -167,11 +168,7 @@ CLASS( Game, common::Module )
 					const size_t fullscreen = 1;
 					const size_t windowed = 10; // harder to place cursor at edge of window
 				} edge_distance_px;
-				const uint16_t scroll_step_ms = 2;
-				const types::Vec2< float > speed = {
-					0.002f * scroll_step_ms,
-					0.003f * scroll_step_ms,
-				};
+				const uint16_t scroll_step_ms = 140;
 			} static_scrolling;
 			struct {
 				const float scroll_if_selected_tile_farther_from_center_than = 0.4f;
@@ -196,6 +193,15 @@ CLASS( Game, common::Module )
 	void CenterAtCoordinatePercents( const ::types::Vec2< float > position_percents );
 	// Center the actual world camera without selecting/opening a base screen.
 	// Returns the owned base tile's pixel projection in the current viewport.
+	bool ZoomMap( std::string_view command );
+	void SetMapGrid( std::vector<size_t> known, bool regular, bool ocean, bool bases );
+	bool Overview() const { return m_zoom.Overview(); }
+	bool BaseNamesEnabled() const { return m_show_base_names; }
+	bool ShowBaseNames() const { return m_show_base_names && !m_zoom.Overview(); }
+	void SetBaseNames( bool show );
+	bool production_captions = true;
+	bool whole_unit_blinks = false;
+	bool edge_scroll_enabled = true;
 	bool FocusOwnedBase( size_t id, ::types::Vec2< float >& screen );
 
 	void SmoothScroll( const float scroll_value );
@@ -302,6 +308,12 @@ private:
 	util::random::Random* m_random = nullptr;
 
 	// map rendering stuff
+	::types::Vec2<int> m_context_pointer = {};
+	viewport::MapZoom m_zoom;
+	bool m_minimap_frame_visible = false;
+	const tile::Tile* m_camera_target = nullptr;
+	actor::Actor* m_grid_actor = nullptr;
+	bool m_show_base_names = true;
 	types::Vec3 m_camera_position; // { x, y, zoom }
 	types::Vec3 m_camera_angle;
 	scene::Camera* m_camera = nullptr;
@@ -321,14 +333,13 @@ private:
 		types::Vec2< float > last_drag_position;
 		struct {
 			util::Timer timer;
-			types::Vec2< float > speed = {
+			types::Vec2< int > direction = {
 				0,
 				0
 			};
 		} edge_scrolling;
 		types::Vec2< float > last_mouse_position;
 		unsigned char mouse_buttons_pressed;
-		float key_zooming = 0;
 	} m_map_control = {};
 
 	struct {

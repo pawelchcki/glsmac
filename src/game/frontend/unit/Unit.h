@@ -92,6 +92,7 @@ public:
 	void Hide();
 
 	const bool IsBadgeVisible() const;
+	void RefreshZoomBadge();
 	void ShowBadge();
 	void HideBadge();
 

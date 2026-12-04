@@ -26,7 +26,7 @@ return {
 
 		this.sections = {};
 		this.p = p;
-		this.is_open = false;
+		this.is_open = false; this.guide = null; this.first_visit = true;
 		this.base_id = null;
 		this.base = null;
 
@@ -236,6 +236,7 @@ return {
 	},
 
 	on_hide: () => {
+		if (this.guide != null) { this.guide.remove(); this.guide = null; }
 		const bottom = this.sections.bottom_bar;
 		if (#is_defined(bottom.parts) && #is_defined(bottom.parts.support) && #typeof(bottom.parts.support.close) == 'Callable') { bottom.parts.support.close(); }
 		if (#is_defined(this.sections.facilities) && #is_defined(this.sections.facilities.actions)) { this.sections.facilities.actions.close(); }
@@ -249,6 +250,19 @@ return {
 	on_show: () => {
 		this.is_open = true;
 		this.sections.bottom_bar.frame.show();
+		if (this.first_visit && #is_defined(this.p.modules.preferences) && this.p.modules.preferences.enabled('TUTORIAL MESSAGES.')) {
+			this.first_visit = false;
+			const w = this.p.ui.root.window({class:'default-panel',align:'bottom left',left:7,bottom:9,width:634,height:107,
+				header_height:0,zindex:0.98,blocker:'transparent'});
+			this.guide = w;
+			const message = w.text({class:'base-screen-frame-text-important',left:17,top:16,text:'Manage the citizens, resources and production of this base.'});
+			const close = () => { if (this.guide == w) { this.guide = null; w.remove(); } return true; };
+			w.button({class:'game-popup-button',text:'TOUR',left:17,bottom:14,width:297,height:20}).on('click',() => {
+				message.text = 'Choose a project with Change. Use the Resource, Support and Psych tabs to inspect your base.'; return true;
+			});
+			w.button({class:'game-popup-button',text:'CLOSE',left:320,bottom:14,width:297,height:20}).on('click',close);
+			w.on('keydown',(e) => { if (e.code == 'ENTER' || e.code == 'ESCAPE') { close(); } return true; });
+		}
 	},
 
 	set_cells: (total_width, total_height, columns, rows, filled, pending, cells_el, cell_baseclass, label_el, f_label) => {

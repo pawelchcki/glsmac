@@ -1,3 +1,4 @@
+#include "game/frontend/viewport/MapZoom.h"
 #include "Test.h"
 #include "ProductionFixture.h"
 #include "AsyncFixture.h"
@@ -127,6 +128,56 @@ void Test::AddMocks( gc::Space* const gc_space, context::GlobalContext* ctx, con
 			const bool signal = std::any_of(output.begin(),output.end(),[](auto byte) { return byte != 0; });
 			return VALUE(value::Bool,,signal);
 		}) },
+		{ "map_pitches", NATIVE_CALL() {
+			N_EXPECT_ARGS( 1 ); N_GETVALUE( commands, 0, Array );
+			game::frontend::viewport::MapZoom zoom;
+			value::array_elements_t pitches{ VALUE( value::Int,, zoom.Pitch() ) };
+			for ( const auto* command : commands ) {
+				if ( command->type != VT_STRING || !zoom.Apply( ((const value::String*)command)->value ) ) {
+					GSE_ERROR( EC.INVALID_CALL, "Unknown map zoom command" );
+				}
+				pitches.push_back( VALUE( value::Int,, zoom.Pitch() ) );
+			}
+			return VALUE( value::Array,, pitches );
+		} ) },
+		{ "map_edge_target", NATIVE_CALL() {
+			N_EXPECT_ARGS(4); N_GETVALUE(tx,0,Int); N_GETVALUE(ty,1,Int); N_GETVALUE(dx,2,Int); N_GETVALUE(dy,3,Int);
+			const auto [x,y] = game::frontend::viewport::EdgeTarget(tx,ty,dx,dy,40,80);
+			return VALUE( value::Array,, value::array_elements_t{ VALUE(value::Int,,x), VALUE(value::Int,,y) } );
+		}) },
+		{ "map_view_steps", NATIVE_CALL() {
+			N_EXPECT_ARGS(3); N_GETVALUE(w,0,Int); N_GETVALUE(h,1,Int); N_GETVALUE(p,2,Int);
+			if ( p <= 0 ) { GSE_ERROR(EC.INVALID_CALL,"Invalid tile pitch"); }
+			const auto [x,y] = game::frontend::viewport::ViewSteps(w,h,p);
+			return VALUE( value::Array,, value::array_elements_t{ VALUE(value::Int,,x), VALUE(value::Int,,y) } );
+		}) },
+		{ "map_frame_bounds", NATIVE_CALL() {
+			N_EXPECT_ARGS(5); N_GETVALUE(w,0,Int); N_GETVALUE(h,1,Int); N_GETVALUE(p,2,Int);
+			N_GETVALUE(x,3,Int); N_GETVALUE(y,4,Int);
+			if ( p <= 0 ) { GSE_ERROR(EC.INVALID_CALL,"Invalid tile pitch"); }
+			const auto frame = game::frontend::viewport::OverviewFrame(w,h,p,40,80,x / 40.0f,y / 80.0f);
+			const auto bounds = game::frontend::viewport::FramePixels(239,119,frame[0],frame[1],frame[2],frame[3]);
+			value::array_elements_t result;
+			for ( const auto edge : bounds ) { result.push_back(VALUE(value::Int,,edge)); }
+			return VALUE(value::Array,,result);
+		}) },
+		{ "map_sfx_level", NATIVE_CALL() {
+			N_EXPECT_ARGS(1); N_GETVALUE(level,0,Int);
+			if ( level < 0 || level > 127 ) { GSE_ERROR(EC.INVALID_CALL,"Invalid slider position"); }
+			types::Sound sample;
+			scene::actor::Sound actor("SFX level test",&sample,true);
+			actor.SetChannelVolumes(true,127,level,63,85);
+			const float gain = actor.GetVolume();
+			actor.SetChannelVolumes(true,127,95,63,85);
+			return VALUE(value::Float,,gain);
+		}) },
+		{ "world_map_tile", NATIVE_CALL() {
+			N_EXPECT_ARGS( 4 ); N_GETVALUE( u, 0, Float ); N_GETVALUE( v, 1, Float );
+			N_GETVALUE( width, 2, Int ); N_GETVALUE( height, 3, Int );
+			if ( width < 2 || height < 2 ) { GSE_ERROR( EC.INVALID_CALL, "World map requires two rows and columns" ); }
+			const auto [x,y] = game::frontend::viewport::WorldMapTile( u, v, width, height );
+			return VALUE( value::Array,, value::array_elements_t{ VALUE( value::Int,, x ), VALUE( value::Int,, y ) } );
+		} ) },
 		{ "legacy_energy_player", NATIVE_CALL( legacy_players ) {
 			N_EXPECT_ARGS( 0 ); types::Buffer wire;
 			wire.WriteString( "Legacy viewer" ); wire.WriteInt( game::backend::Player::PR_SINGLE );

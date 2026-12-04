@@ -9,6 +9,7 @@ return {
 		'base_locator',
 		'advanced_preferences',
 		'map_preferences',
+		'preferences',
 		'headquarters',
 		'terraforming_replacement',
 		'terraforming_height',
@@ -239,11 +240,13 @@ return {
 			},
 		};
 
+		pp.modules = p.modules;
+
 		// Reports and editor dialogs with no startup subscriptions can create
 		// their widget trees on first use. Register every requested popup so
 		// restricted sets keep their normal lookup and lifetime semantics.
 		const deferred = {
-			first_turn_warning: true, headquarters: true, base_locator: true, advanced_preferences: true, map_preferences: true, research_breakthrough: true, research_monument: true, laboratories: true,
+			preferences: true, first_turn_warning: true, headquarters: true, base_locator: true, advanced_preferences: true, map_preferences: true, research_breakthrough: true, research_monument: true, laboratories: true,
 			endgame: true, datalinks: true, planet_editor: true, map_landmark: true, unit_logistics: true, scenario_form: true,
 		};
 		this.mount = (popup) => {
@@ -259,6 +262,24 @@ return {
 		for (popup of this.available_popups) {
 			this.popup_defs[popup] = #include(popup);
 			if (popup == first_popup || !#is_defined(deferred[popup])) { this.mount(popup); }
+		}
+		if (#is_defined(this.popup_defs.preferences)) {
+			const manager = this; const defaults = #js_call('ui/preferences','defaults',null);
+			p.modules.preferences = {
+				open: (tab) => {
+					if (manager.is_shown()) { return false; }
+					manager.set('preferences',tab); manager.show('preferences'); return true;
+				},
+				set_menu_detail: (enabled) => {
+					manager.mount('preferences');
+					manager.popup_defs.preferences.committed['DETAILED MAIN MENUS.'] = enabled;
+				},
+				enabled: (option) => {
+					const settings = manager.popup_defs.preferences.committed;
+					if (#is_defined(settings)) { return settings[option]; }
+					return defaults[option];
+				},
+			};
 		}
 		if (#is_defined(this.popup_defs.social_engineering)) { this.popup_defs.social_engineering.attach(p, this); }
 		if (#is_defined(this.popup_defs.score)) { this.popup_defs.score.attach(p, this); }

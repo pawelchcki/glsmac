@@ -93,6 +93,8 @@ return (m) => {
 			if (#is_defined(game.victory)) { #include('victory')(p); }
 			#include('map_shortcuts')(p);
 			#include('hotseat')(p);
+			#include('menu/base_context')(p);
+			p.modules.map_grid = #include('menu/map_grid')(p);
 
 			for (m of messages_buffer) {
 				p.process_message(m);

@@ -232,6 +232,7 @@ public:
 			size_t slot_index;
 			const std::string* faction_id;
 			const std::string* name;
+			const std::string* production_caption;
 			base_pops_t* pops;
 		} base_update;
 		struct {

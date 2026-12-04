@@ -157,10 +157,13 @@ const std::string Unit::GetMovesString() const {
 
 void Unit::Iterate() {
 	while ( m_render.badge.blink.timer.HasTicked() ) {
+		auto* actor = GetSprite()->instanced_sprite->actor;
 		if ( IsBadgeVisible() ) {
+			if ( m_um->WholeUnitBlinks() ) { actor->RemoveInstance( m_render.instance_id ); }
 			HideBadge();
 		}
 		else {
+			if ( m_render.is_rendered ) { actor->SetInstance( m_render.instance_id, m_render.coords ); }
 			ShowBadge();
 		}
 	}
@@ -205,8 +208,8 @@ void Unit::Show() {
 
 void Unit::Hide() {
 	if ( m_render.is_rendered ) {
-		m_def->GetSprite( m_morale )->instanced_sprite->actor->RemoveInstance( m_render.instance_id );
 		StopBadgeBlink( false );
+		m_def->GetSprite( m_morale )->instanced_sprite->actor->RemoveInstance( m_render.instance_id );
 		m_render.is_rendered = false;
 	}
 }
@@ -215,7 +218,16 @@ const bool Unit::IsBadgeVisible() const {
 	return m_render.badge.def->instanced_sprite->actor->HasInstance( m_render.badge.instance_id );
 }
 
+void Unit::RefreshZoomBadge() {
+	if ( !m_render.is_rendered ) { return; }
+	if ( m_um->Overview() ) {
+		GetSprite()->instanced_sprite->actor->SetInstance(m_render.instance_id, m_render.coords);
+		HideBadge();
+	} else { ShowBadge(); }
+}
+
 void Unit::ShowBadge() {
+	if ( m_um->Overview() ) { return; }
 	m_render.badge.def->instanced_sprite->actor->SetInstance( m_render.badge.instance_id, BadgeDefs::GetBadgeCoords( m_render.coords ) );
 	m_render.badge.healthbar.def->instanced_sprite->actor->SetInstance( m_render.badge.healthbar.instance_id, BadgeDefs::GetBadgeHealthbarCoords( m_render.coords ) );
 }
@@ -250,6 +262,7 @@ void Unit::StartBadgeBlink() {
 
 void Unit::StopBadgeBlink( const bool is_badge_shown ) {
 	m_render.badge.blink.timer.Stop();
+	if ( m_render.is_rendered ) { GetSprite()->instanced_sprite->actor->SetInstance( m_render.instance_id, m_render.coords ); }
 	if ( is_badge_shown ) {
 		ShowBadge();
 	}

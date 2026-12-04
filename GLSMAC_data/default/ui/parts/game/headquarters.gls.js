@@ -6,7 +6,7 @@ return (p, popup) => {
 	};
 	const open = (index) => {
 		if (popup.is_shown()) { popup.clear(); }
-		if (index == 0) { return p.modules.research.open_laboratories(); }
+		if (index == 0) { return p.modules.research.open_laboratories(true); }
 		if (index == 2) { return p.modules.base_operations.open(); }
 		if (index == 6) { return p.modules.score.open(); }
 		popup.set('headquarters', index); popup.show('headquarters'); return true;

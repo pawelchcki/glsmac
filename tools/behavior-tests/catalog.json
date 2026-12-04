@@ -10,6 +10,7 @@
     {"id":"scenario-editor","script":"GLSMAC_data/tests/scenario_editor.gls.js","domains":["gameplay","ui"],"evidence":"glsmac-regression","execution_timeout":{"seconds":120,"reason":"The editor accepts two terrain exports and performs three complete world replacements, alongside three seven-faction startups."}},
     {"id":"hotseat-resume","script":"GLSMAC_data/tests/hotseat_resume.gls.js","domains":["gameplay","ui"],"evidence":"glsmac-regression"},
     {"id":"endgame-routes","script":"GLSMAC_data/tests/endgame_routes.gls.js","domains":["gameplay","ui"],"evidence":"glsmac-regression"},
+    {"id":"map-presentation","script":"GLSMAC_data/tests/map_presentation.gls.js","domains":["ui","ux"],"evidence":"glsmac-regression"},
     {"id":"base-management-reports","script":"GLSMAC_data/tests/base_management_reports.gls.js","domains":["gameplay","ui","economy"],"evidence":"glsmac-regression"},
     {"id":"victory-conditions","script":"GLSMAC_data/tests/victory_conditions.gls.js","domains":["gameplay","economy","decision-logic"],"evidence":"glsmac-regression","execution_timeout":{"seconds":90,"reason":"The twenty-year market command replay and separate seven-faction scenario worlds require more than 30 seconds including runtime teardown."}},
     {"id":"base-facilities-conquest","script":"GLSMAC_data/tests/base_facilities_conquest.gls.js","domains":["gameplay","economy"],"evidence":"glsmac-regression"},

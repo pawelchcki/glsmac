@@ -57,8 +57,6 @@ CLASS( BaseManager, common::Class )
 
 	base::Base* GetBaseById( const size_t id ) const;
 
-	bool NamesVisible() const { return m_names_visible; }
-	void SetNamesVisible( bool visible );
 
 	void DefinePop( const backend::base::PopDef* def );
 	void UndefinePop( const std::string& id );
@@ -74,6 +72,7 @@ CLASS( BaseManager, common::Class )
 		const std::string& name
 	);
 	void DespawnBase( const size_t base_id );
+	void RefreshMapAppearance();
 	void RefreshBase( Base* base );
 
 	SlotBadges* GetSlotBadges( const size_t slot_index ) const;
@@ -93,7 +92,6 @@ private:
 private:
 
 	Game* m_game;
-	bool m_names_visible = true;
 	sprite::InstancedSpriteManager* m_ism;
 
 	text::InstancedFont* m_name_font;

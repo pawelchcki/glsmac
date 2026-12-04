@@ -83,9 +83,9 @@ void Base::SetName( const std::string& name ) {
 	if ( m_name != name ) {
 		std::string next_name = name;
 		auto replacement = std::unique_ptr< text::InstancedText >( m_bm->m_game->GetITM()->CreateInstancedText( name, m_bm->m_name_font, m_faction->m_colors.text, m_faction->m_colors.text_shadow ) );
-		if ( m_render.is_rendered && m_bm->NamesVisible() ) { replacement->ShowAt( { m_render.coords.x, m_render.coords.y - 0.25f, m_render.coords.z - 0.25f } ); }
 		m_name.swap( next_name );
 		auto* previous = m_render.name_sprite; m_render.name_sprite = replacement.release(); delete previous;
+		RefreshMapAppearance();
 	}
 }
 
@@ -123,39 +123,48 @@ void Base::Show() {
 			UpdateMeshTex( m_render_data.badge, m_render.badge.def->instanced_sprite );
 		}
 
-		const auto& c = m_render.coords;
-
-		m_render.sprite = GetSprite();
-
-		if ( !m_render.instance_id ) {
-			m_render.instance_id = m_render.sprite->next_instance_id++;
-		}
-		m_render.sprite->instanced_sprite->actor->SetInstance(
-			m_render.instance_id, {
-				c.x,
-				c.y,
-				c.z
-			}
-		);
-
-		ShowBadge();
-
 		m_render.is_rendered = true;
-		RefreshNameVisibility();
+		RefreshMapAppearance();
 	}
 }
 
-void Base::RefreshNameVisibility() {
-	if ( m_render.is_rendered && m_bm->NamesVisible() ) {
+void Base::SetProductionCaption( const std::string& caption ) {
+	if ( caption.empty() ) { m_production_sprite.reset(); return; }
+	if ( m_production_sprite && m_production_sprite->GetText() == caption ) { return; }
+	m_production_sprite.reset( m_bm->m_game->GetITM()->CreateInstancedText( caption, m_bm->m_name_font, m_faction->m_colors.text, m_faction->m_colors.text_shadow ) );
+	RefreshMapAppearance();
+}
+
+void Base::RefreshMapAppearance() {
+	if ( m_render.is_rendered ) {
+		const bool overview = m_bm->m_game->Overview();
+		auto* sprite = overview ? m_faction->GetOverviewMarker() : GetSprite();
+		if ( m_render.sprite != sprite ) {
+			if ( m_render.sprite ) { m_render.sprite->instanced_sprite->actor->RemoveInstance( m_render.instance_id ); }
+			m_render.sprite = sprite;
+			m_render.instance_id = sprite->next_instance_id++;
+		}
+		sprite->instanced_sprite->actor->SetInstance( m_render.instance_id, m_render.coords );
+		if ( overview ) { HideBadge(); }
+		else { ShowBadge(); }
+	}
+	if ( m_render.is_rendered && m_bm->m_game->ShowBaseNames() ) {
 		const auto& c = m_render.coords;
 		m_render.name_sprite->ShowAt( { c.x, c.y - 0.25f, c.z - 0.25f } );
-	} else { m_render.name_sprite->Hide(); }
+		if ( m_production_sprite && IsOwned() && m_bm->m_game->production_captions ) {
+			m_production_sprite->ShowAt( { c.x, c.y - 0.40f, c.z - 0.40f } );
+		} else if ( m_production_sprite ) { m_production_sprite->Hide(); }
+	} else {
+		m_render.name_sprite->Hide();
+		if ( m_production_sprite ) { m_production_sprite->Hide(); }
+	}
 }
 
 void Base::Hide() {
 	if ( m_render.is_rendered ) {
 		m_render.sprite->instanced_sprite->actor->RemoveInstance( m_render.instance_id );
 		m_render.name_sprite->Hide();
+		if ( m_production_sprite ) { m_production_sprite->Hide(); }
 		HideBadge();
 		m_render.is_rendered = false;
 	}
@@ -196,6 +205,7 @@ void Base::SetRenderCoords( const types::Vec3& coords ) {
 }
 
 void Base::ShowBadge() {
+	if ( m_bm->m_game->Overview() ) { return; }
 	if ( !m_render.badge.instance_id ) {
 		m_render.badge.instance_id = m_render.badge.def->next_instance_id++;
 	}
