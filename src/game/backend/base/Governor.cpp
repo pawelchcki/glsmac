@@ -18,7 +18,10 @@ void Base::SetGovernor( GSE_CALLABLE, const int64_t caller, const int64_t turn, 
 }
 
 std::string Base::NextGovernorProduction() const {
-	if ( m_owner->GetPlayer()->GetRole() == Player::PR_COMPUTER ||
+	if ( m_owner->GetPlayer()->GetRole() == Player::PR_COMPUTER ) { return {}; }
+	if ( m_production.choice_id == "COLONY_POD" && ( m_governor.flags & 143 ) == 129 &&
+		( m_governor.options & ( 1 << 15 ) ) ) { return "COLONY_POD"; }
+	if (
 		m_production.choice_id != "SCOUT_PATROL" || ( m_governor.flags & 15 ) != 8 ) { return {}; }
 	// Turning off the Conquer governor leaves its current Scout on repeat.
 	if ( !( m_governor.flags & 128 ) || !( m_governor.options & 16 ) ) { return "SCOUT_PATROL"; }

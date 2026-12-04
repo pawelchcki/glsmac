@@ -29,7 +29,7 @@ int64_t Read( types::Buffer& buffer, int64_t minimum, int64_t maximum ) {
 }
 types::Buffer State::Serialize() const {
 	types::Buffer buffer;
-	buffer.WriteInt( 1 );
+	buffer.WriteInt( 2 );
 	buffer.WriteInt( m_sunspot_until );
 	for ( int i = 0; i < 7; ++i ) {
 		buffer.WriteInt( m_personality[i] );
@@ -55,10 +55,15 @@ types::Buffer State::Serialize() const {
 	buffer.WriteInt( m_session.requested_tech );
 	buffer.WriteInt( m_session.loan );
 	buffer.WriteInt( m_session.incoming );
+	buffer.WriteInt( loans.size() );
+	for ( const auto& loan : loans ) {
+		buffer.WriteInt( loan.borrower ); buffer.WriteInt( loan.lender );
+		buffer.WriteInt( loan.installment ); buffer.WriteInt( loan.payments_left );
+	}
 	return buffer;
 }
 void State::Deserialize( types::Buffer buffer ) {
-	Read( buffer, 1, 1 );
+	const auto version = Read( buffer, 1, 2 );
 	State next;
 	next.SetSunspotUntil( Read( buffer, 0, INT64_MAX ) );
 	for ( int i = 0; i < 7; ++i ) {
@@ -84,6 +89,17 @@ void State::Deserialize( types::Buffer buffer ) {
 	s.requested_tech = Read( buffer, -1, technology::Table::COUNT - 1 );
 	s.loan = Read( buffer, 0, INT64_MAX );
 	s.incoming = Read( buffer, 0, 1 );
+	if ( version >= 2 ) {
+		const auto count = Read( buffer, 0, 42 );
+		bool seen[7][7] = {};
+		for ( int i = 0; i < count; ++i ) {
+			const int borrower = Read( buffer, 0, 6 ), lender = Read( buffer, 0, 6 );
+			if ( borrower == lender || seen[borrower][lender] ) { throw std::invalid_argument( "Invalid diplomacy loan" ); }
+			seen[borrower][lender] = true;
+			const auto installment = Read( buffer, 1, Installment( INT64_MAX / 3 ) );
+			next.loans.push_back( { borrower, lender, installment, int( Read( buffer, 1, LOAN_TERM ) ) } );
+		}
+	}
 	const bool closed = s.stage == "closed";
 	const bool targeted = s.stage == "frequency" || s.stage == "joint_terms" || s.stage == "joint_price" ||
 		s.stage == "joint_accepted" || s.stage == "call_off_pledge" || s.stage == "call_off_refused";

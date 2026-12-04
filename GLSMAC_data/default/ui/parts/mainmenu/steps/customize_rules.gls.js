@@ -1,8 +1,8 @@
 return (i) => {
 	const source = #include('../../../../game/research_dialog').load_rules(i.glsmac);
-	const standard = [true,true,true,true,true,false,false,false,false,true,false,true,false,false,false,false,false,false];
+	const custom = #include('../../../../game/custom_rules'); const standard = custom.standard;
 	const rules = i.settings.global.rules;
-	const state = {values:#clone(standard), classic:false, generation:0, confirm:null};
+	const state = {values:custom.values(rules), classic:false, generation:0, confirm:null};
 	if (#is_defined(i.custom_rule_values)) { state.values = #clone(i.custom_rule_values); }
 	state.values[9] = rules.get_blind_research();
 	if (#typeof(rules.get_do_or_die) == 'Callable') { state.values[5] = rules.get_do_or_die(); }
@@ -40,7 +40,7 @@ return (i) => {
 			const cancel = body.button({class: 'popup-button', text: source.labels.cancel, align: 'bottom right', right: 4, bottom: 3, width: 214, height: 20, is_cancel: true});
 			const confirm = () => {
 				if (state.generation != generation) { return true; }
-				i.custom_rule_values = #clone(state.values); i.pending_research_blind = state.values[9]; i.pending_do_or_die = state.values[5]; i.pending_classic_governors = state.classic; state.generation = state.generation + 1;
+				i.custom_rule_values = #clone(state.values); i.pending_custom_mask = custom.mask(state.values); i.pending_research_blind = state.values[9]; i.pending_do_or_die = state.values[5]; i.pending_classic_governors = state.classic; state.generation = state.generation + 1;
 				i.steps.select_faction(i); return true;
 			};
 			state.confirm = confirm;

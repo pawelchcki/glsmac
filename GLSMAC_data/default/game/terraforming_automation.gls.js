@@ -120,6 +120,11 @@ const search = (game, unit, plan, exact_target) => {
 const choose = (game, unit, plan) => {
  const tile = unit.get_tile(); const pending = unit.get_terraforming();
  if (plan.cursor >= 1000000) { return {kind:'stop',action:'',x:tile.x + 0,y:tile.y + 0}; }
+ if (plan.command == 'move_to') {
+  const dst = search(game,unit,plan,true);
+  if (dst == null || (tile.x == plan.target_x && tile.y == plan.target_y)) { return {kind:'stop',action:'',x:tile.x + 0,y:tile.y + 0}; }
+  return {kind:'move',action:'',x:dst.first_x,y:dst.first_y};
+ }
  if (plan.command == 'patrol') { return patrol.decision(game,unit,plan,search); }
  if (pending.active) {
   if (pending.tile_x != tile.x || pending.tile_y != tile.y) { return {kind:'stop',action:'',x:tile.x + 0,y:tile.y + 0}; }
@@ -158,11 +163,12 @@ const validate_selection = (e) => {
  const reason = orders.validate(e,false); if (#is_defined(reason)) { return reason; }
  const unit = orders.resolve(e.game,e.data);
  if (!#is_defined(unit.get_automation)) { return 'Native worker plan storage is unavailable'; }
- if (#typeof(e.data.command) != 'String' || (e.data.command != 'cancel' && e.data.command != 'patrol' && !known(e.data.command))) { return 'Unknown worker plan command'; }
+ if (#typeof(e.data.command) != 'String' || (e.data.command != 'cancel' && e.data.command != 'patrol' && e.data.command != 'move_to' && !known(e.data.command))) { return 'Unknown worker plan command'; }
  const old = unit.get_automation();
  if (#is_defined(e.data.expected_epoch) && (#typeof(e.data.expected_epoch) != 'Int' || e.data.expected_epoch != old.epoch)) { return 'Worker plan selection is stale'; }
  if (old.epoch >= limit) { return 'Automation identities exhausted'; }
  if (e.data.command == 'cancel') { if (old.command == '') { return 'Unit has no automation plan'; } return; }
+ if (e.data.command == 'move_to') { if (!unit.needs_orders()) { return 'Select a ready unit'; } return; }
  if (e.data.command == 'patrol') {
   if (unit.def != 'ScoutPatrol' || !unit.needs_orders()) { return 'Select a ready Scout Patrol'; }
   return;
@@ -181,7 +187,7 @@ const validate = (e) => {
   if (!(d.waypoint_x == (0 - 1) && d.waypoint_y == (0 - 1)) && (!coordinate(e.game,d.waypoint_x,d.waypoint_y) ||
    (tile.x == d.waypoint_x && tile.y == d.waypoint_y) || (d.target_x == d.waypoint_x && d.target_y == d.waypoint_y))) { return 'Invalid patrol waypoint'; }
  }
- if (e.data.command == 'road_to' || e.data.command == 'tube_to') {
+ if (e.data.command == 'road_to' || e.data.command == 'tube_to' || e.data.command == 'move_to') {
   if (!coordinate(e.game,e.data.target_x,e.data.target_y)) { return 'Routing target must be an actual map coordinate'; }
   const target_base = e.game.get_tm().get_tile(e.data.target_x,e.data.target_y).get_base();
   if (target_base == null || target_base.get_owner().id != orders.resolve(e.game,e.data).owner) { return 'Routing target must be a live owned base'; }
@@ -246,7 +252,7 @@ return {
     plan.waypoint_x = e.data.waypoint_x + 0; plan.waypoint_y = e.data.waypoint_y + 0;
     plan.phase = plan.waypoint_x < 0 ? 1 : 0;
    }
-   if (e.data.command == 'road_to' || e.data.command == 'tube_to' || e.data.command == 'patrol') { plan.target_x = e.data.target_x; plan.target_y = e.data.target_y; }
+   if (e.data.command == 'road_to' || e.data.command == 'tube_to' || e.data.command == 'patrol' || e.data.command == 'move_to') { plan.target_x = e.data.target_x; plan.target_y = e.data.target_y; }
    unit.set_automation(plan); enqueue(e.game,unit);
   }
   receipt.expected_plan = unit.get_automation(); receipt.expected_work = unit.get_terraforming(); receipt.expected_order = unit.get_order();

@@ -281,7 +281,7 @@ behavior.scenario('Classic Governor retools Formers at 12 and 13 minerals once t
 	f.events.emit('city_production_built',{base_name:f.base.name,base_id:f.base.id,player_id:f.game.get_player().id,governor:false,
 		city_item:'RECYCLING_TANKS',name:'Recycling Tanks',project:false,facility:'RECYCLING_TANKS',waiting:1});
 	test.assert(shown == 'commlink' && model.message == f.base.name + ' builds Recycling Tanks. 1 item left in production queue.');
-	test.assert(model.rows == ['Zoom to Base Control','Proceed','Don\'t Show As Popup']);
+	test.assert(model.rows == ['Zoom to Base Control','Proceed'] && model.buttons[1].label == 'Don\'t Show As Popup');
 	model.buttons[0].run(0); test.assert(model.id == 'facility_article' && model.message == 'Recycling Tanks');
 	model.buttons[0].run(0); test.assert(model.id == 'facility_archives'); model.buttons[0].run(0);
 	test.assert(shown == 'base_screen' && model.base == f.base);

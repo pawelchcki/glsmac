@@ -76,7 +76,7 @@ return {
 		if (stage == 'acquisition') { return 'Your faction has acquired ' + tech(game, view.offered_tech) + '.'; }
 		if (stage == 'appeal') { return 'Will you send us your ' + tech(game, view.requested_tech) + ' research?'; }
 		if (stage == 'frequency') { return 'Purchase the comm frequency of ' + game.get_player(view.target).get_faction().identity[0] + '?'; }
-		if (stage == 'loan_offer') { return 'Borrow ' + #to_string(view.loan) + ' energy credits?' + (view.loan == 83 ? ' Repay 2 credits per year for 100 years.' : ''); }
+		if (stage == 'loan_offer') { return 'Borrow ' + #to_string(view.loan) + ' energy credits? Repay ' + #to_string(view.installment) + ' credits per year for 100 years.'; }
 		return #is_defined(messages[stage]) ? messages[stage] : words(stage);
 	},
 	choice: (game, view, id) => {

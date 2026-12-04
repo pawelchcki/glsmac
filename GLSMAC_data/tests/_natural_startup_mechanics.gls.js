@@ -20,7 +20,12 @@ return (f, declared_sources, declared_factions) => {
 	}, sources.glsmac);
 	#include('../default/game/events')(game);
 	game.on('configure', (e) => {
-		#include('../default/game/bases')(game);
+		let catalog = false;
+		if (#is_defined(sources.facility_document)) {
+			game.set('technology_rules',#include('./_technology_rules_fixture').parse());
+			catalog = #include('../default/game/facilities').configure_ecology(game,sources.facility_document,{});
+		}
+		#include('../default/game/bases')(game,catalog);
 		#include('../default/units').configure(game);
 		const terrain_source = '#TERRAIN\nFarm,None,Kelp Farm,None,4,Cultivate $STR0,f,F\n' +
 			'Soil,None,Soil,Disable,8,Construct $STR0,f,F\nMine,None,Platform,None,8,Construct $STR0,M,M\n' +
@@ -39,6 +44,10 @@ return (f, declared_sources, declared_factions) => {
 		#include('../default/game/computer_crawler').configure(game,starting_units.crawlers,rules.crawler);
 		game.set('starting_unit_rules', #include('../default/game/unit_rules').materialize(game.um, rules));
 		#include('../default/units/defs').define(game, rules);
-		game.on('create_world', (world) => { #include('../default/game/world/default')(world.game); });
+		game.on('create_world', (world) => {
+			const stock = game.get_stock_scenario();
+			if (stock == '') { #include('../default/game/world/default')(world.game); }
+			else { #include('../default/game/world/stock_scenario').prepare(world.game,stock); }
+		});
 	});
 };

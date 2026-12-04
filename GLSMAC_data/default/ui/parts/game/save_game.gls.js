@@ -1,4 +1,4 @@
-return (p, previous, on_close, on_restart) => {
+return (p, previous, on_close, on_restart, from_root) => {
 	const owner = p.game.get_player(); const turn = p.game.get_turn();
 	let restart = false;
 	let name = previous; let warning = null; let closed = false;
@@ -13,8 +13,11 @@ return (p, previous, on_close, on_restart) => {
 		name = stem + ', ' + #to_string(p.game.get_year()) + '.SAV';
 	}
 	const live = () => { return !closed && p.game.get_player().id == owner.id && p.game.get_turn() == turn; };
+	const compact = #typeof(p.ui.get_width) == 'Callable' && p.ui.get_width() == 800 && p.ui.get_height() == 600 &&
+		#typeof(on_restart) != 'Callable' && from_root != true;
 	const frame = p.ui.root.window({class:'default-panel',align:'center',width:316,height:392,header_height:0,
 		zindex:0.98,blocker:'rgba(0,0,0,120)'});
+	if (compact) { frame.align = 'top left'; frame.left = 242; frame.top = (0-30); }
 	if (#is_defined(frame.presentation_role)) { frame.presentation_role('dialog','game.save'); }
 	const dismiss = () => { if (warning != null) { warning.remove(); warning = null; } };
 	const finish = (saved) => {
@@ -28,19 +31,30 @@ return (p, previous, on_close, on_restart) => {
 		toggle.on('click',() => { restart = !restart; toggle.active = restart; return true; });
 	}
 	const area = body.scrollview({left:0,right:0,top:0,bottom:0,has_hscroll:false,vscroll_class:'default-scroll-v'});
-	const rows = [['..','..']]; let selected = '..';
-	if (#typeof(p.game.list_saves) == 'Callable') {
-		for (file of p.game.list_saves()) { rows :+ [file + '',file + '']; if (file == name) { selected = file; } }
-	}
-	const list = area.choicelist({left:0,right:16,top:0,height:#sizeof(rows) * 22,keyboard:true,
-		itemclass:'popup-list-button',itemheight:21,itempadding:1,items:rows});
-	list.value = selected;
 	const field = frame.input({class:'popup-input',left:8,right:8,bottom:48,height:20,max_length:255,value:name});
-	if (#is_defined(field.select_all)) { field.select_all(); }
-	list.on('select',(e) => {
-		if (e.value != '..') { field.value = e.value; if (#is_defined(field.select_all)) { field.select_all(); } }
-		return true;
-	});
+	const replace_name = (text) => { field.value = text; if (#is_defined(field.select_all)) { field.select_all(); } };
+	let folder = from_root == true ? 'root' : 'saves'; let list = null;
+	const browse = (initial) => {
+		if (list != null) { list.remove(); }
+		const rows = [['..','..']]; let selected = '..';
+		if (folder == 'root') { rows :+ ['saves','saves']; }
+		else {
+			if ((from_root == true || compact) && folder == 'saves') { rows :+ ['auto','auto']; if (!compact) { selected = 'auto'; } }
+			if (#typeof(p.game.list_saves) == 'Callable') {
+				const files = folder == 'auto' ? p.game.list_saves(true) : p.game.list_saves();
+				for (file of files) { rows :+ [file + '',file + '']; if (file == name) { selected = file; } }
+			}
+		}
+		list = area.choicelist({left:0,right:16,top:0,height:#sizeof(rows) * 22,keyboard:true,
+			itemclass:'popup-list-button',itemheight:21,itempadding:1,items:rows});
+		list.value = selected;
+		replace_name(initial ? name : selected);
+		list.on('select',(e) => {
+			if (e.value != '..' || from_root == true || (compact && folder == 'auto')) { replace_name(e.value); }
+			return true;
+		});
+	};
+	browse(true);
 	const error_line = frame.text({class:'popup-text',align:'bottom left',left:8,bottom:30,text:''});
 	const write = (value, replace) => {
 		if (!live()) { return; }
@@ -51,6 +65,16 @@ return (p, previous, on_close, on_restart) => {
 	const submit = () => {
 		if (!live() || warning != null) { return; }
 		const value = field.value; let exists = null;
+		if (from_root == true || compact) {
+			if (folder == 'root') {
+				if (value == 'saves') { folder = 'saves'; browse(false); }
+				else { error_line.text = 'Choose the saves folder.'; }
+				return;
+			}
+			if (value == '..') { folder = compact || folder == 'auto' ? 'saves' : 'root'; browse(false); return; }
+			if (folder == 'saves' && value == 'auto') { folder = 'auto'; browse(false); return; }
+			if (folder == 'auto') { error_line.text = 'Choose the saves folder for a turn file.'; return; }
+		}
 		try { exists = p.game.has_save(value); } catch { : (err) => { error_line.text = err.reason; } }
 		if (exists == null) { return; }
 		if (!exists) { write(value,false); return; }
@@ -69,8 +93,8 @@ return (p, previous, on_close, on_restart) => {
 		w.on('keydown',(e) => { if (warning == w && e.code == 'ESCAPE') { dismiss(); } return true; });
 	};
 	field.on('input',() => { submit(); return true; });
-	frame.button({class:'popup-button',text:'SAVE',left:8,bottom:8,width:146,height:20}).on('click',() => { submit(); return true; });
-	frame.button({class:'popup-button',text:'CANCEL',left:161,bottom:8,width:146,height:20}).on('click',() => {
+	frame.button({class:'popup-button',text:compact ? 'OK' : 'SAVE',left:compact ? 10 : 8,bottom:compact ? 24 : 8,width:146,height:compact ? 18 : 20}).on('click',() => { submit(); return true; });
+	frame.button({class:'popup-button',text:'CANCEL',left:compact ? 159 : 161,bottom:compact ? 24 : 8,width:compact ? 147 : 146,height:compact ? 18 : 20}).on('click',() => {
 		if (warning == null) { finish(null); } return true;
 	});
 	frame.on('keydown',(e) => {

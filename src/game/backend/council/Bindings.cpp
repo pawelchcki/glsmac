@@ -101,7 +101,7 @@ Properties Snapshot( GSE_CALLABLE, const State& s, Game& game, int64_t caller ) 
 	}
 	return { { "state", WrapState( GSE_CALL, s ) }, { "players", VALUE( Array,, players ) },
 		{ "technologies", VALUE( Array,, technologies ) }, { "caller", VALUE( Int,, caller ) }, { "turn", VALUE( Int,, game.GetTurnId() ) },
-		{ "playable", VALUE( Bool,, game.CanUseCouncil() && game.GetDiplomacy().Current().stage == "closed" ) }, { "diplomatic_victory", VALUE( Bool,, true ) } };
+		{ "playable", VALUE( Bool,, game.CanUseCouncil() && game.GetDiplomacy().Current().stage == "closed" ) }, { "diplomatic_victory", VALUE( Bool,, game.GetState() && game.GetState()->m_settings.global.rules.Enabled(rules::CustomRule::DiplomaticVictory) ) } };
 }
 gse::Value* Policy( GSE_CALLABLE, const std::string& function, const Properties& input ) {
 	auto* builtin = ctx->GetVariable( "#js_call", si, ep );

@@ -11,6 +11,7 @@
 #include "game/backend/persistence/SavedWorld.h"
 #include "game/backend/Random.h"
 #include "game/backend/State.h"
+#include "game/backend/turn/Dogpile.h"
 #include "game/backend/TileTarget.h"
 #include "game/backend/animation/AnimationManager.h"
 #include "game/backend/base/Base.h"
@@ -26,6 +27,7 @@
 #include "game/backend/faction/Faction.h"
 #include "game/backend/faction/FactionManager.h"
 #include "game/backend/map/Map.h"
+#include "game/backend/editor/DogpileTerrain.h"
 #include "game/backend/map/MapState.h"
 #include "game/backend/map/module/Finalize.h"
 #include "game/backend/map/tile/TileManager.h"
@@ -456,11 +458,19 @@ struct ProductionFixture : gc::Object {
 		game.m_current_turn.AdvanceTurn( 1 );
 		PrepareNaturalStartup( terrain );
 	}
-	void InitializeHotseat( GSE_CALLABLE, const std::string& first, const std::string& second ) {
+	void InitializeHotseat( GSE_CALLABLE, const std::string& first, const std::string& second, bool dogpile = false ) {
 		state->m_settings.local.game_mode = backend::settings::LocalSettings::GM_MULTIPLAYER;
 		state->m_settings.local.network_type = backend::settings::LocalSettings::NT_HOTSEAT;
 		state->m_settings.global.difficulty_level = state->m_settings.global.rules.m_difficulty_levels.GetValue( GSE_CALL, "Citizen" );
-		state->AddHotseatPlayers( GSE_CALL, first, "Deirdre", second, "Yang" );
+		if ( dogpile ) {
+			backend::turn::StartDogpile( GSE_CALL, *state );
+			for ( size_t y = 0; y < game.m_map->GetHeight(); ++y ) {
+				for ( size_t x = y % 2; x < game.m_map->GetWidth(); x += 2 ) {
+					backend::editor::PrepareDogpileTile( *game.m_map->GetTile( x, y ) );
+				}
+			}
+		}
+		else { state->AddHotseatPlayers( GSE_CALL, first, "Deirdre", second, "Yang" ); }
 		game.m_slot_num = 0;
 		game.m_slot = &state->m_slots->GetSlot(0);
 		game.m_player = game.m_slot->GetPlayer();
@@ -2096,6 +2106,29 @@ Value* MakeNaturalStartupFixture( GSE_CALLABLE, size_t width, size_t height, con
 	} ), GSE_CALL );
 	object->Set( "energy_journal_counts", NATIVE_CALL( session ) {
 		N_EXPECT_ARGS( 0 ); return session->current->EnergyJournalCounts( GSE_CALL );
+	} ), GSE_CALL );
+	object->Set( "terrain_flag_census", NATIVE_CALL( session ) {
+		N_EXPECT_ARGS( 0 );
+		auto* map = session->current->game.GetMap();
+		value::array_elements_t cells;
+		for ( size_t y = 0; y < map->GetHeight(); ++y ) {
+			for ( size_t x = y % 2; x < map->GetWidth(); x += 2 ) {
+				const auto* tile = map->GetTile( x, y );
+				cells.push_back( VALUE( value::Int,, tile->features | ( int64_t( tile->terraforming ) << 16 ) ) );
+			}
+		}
+		return VALUE( value::Array,, cells );
+	} ), GSE_CALL );
+	object->Set( "set_round_seed", NATIVE_CALL( session ) {
+		N_EXPECT_ARGS( 1 ); N_GETVALUE( seed, 0, Int );
+		if ( seed < 0 || seed > UINT32_MAX ) { GSE_ERROR( EC.INVALID_CALL, "Invalid candidate round seed" ); }
+		session->current->game.GetRandom()->SetSeed( static_cast<uint32_t>( seed ) );
+		return VALUE( value::Undefined );
+	} ), GSE_CALL );
+	object->Set( "initialize_dogpile", NATIVE_CALL( session ) {
+		N_EXPECT_ARGS( 0 );
+		session->current->InitializeHotseat( GSE_CALL, "HIVE", "SPARTANS", true );
+		return VALUE( value::Undefined );
 	} ), GSE_CALL );
 	object->Set( "initialize_hotseat", NATIVE_CALL( session ) {
 		N_EXPECT_ARGS(2); N_GETVALUE(first, 0, String); N_GETVALUE(second, 1, String);

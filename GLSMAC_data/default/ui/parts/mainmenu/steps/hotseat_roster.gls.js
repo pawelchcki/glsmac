@@ -23,6 +23,7 @@ return (i) => {
 					if (more) { choose(participants); } else { i.popup.error('Choose a second human player.'); }
 				} else if (more) { i.popup.error('Choose No to start this two-player game.'); }
 				else {
+					if (#is_defined(i.pending_custom_mask) && #typeof(i.settings.global.rules.set_custom_mask) == 'Callable') { i.settings.global.rules.set_custom_mask(i.pending_custom_mask); }
 					i.settings.global.rules.set_blind_research(i.pending_research_blind);
 					i.settings.global.rules.set_do_or_die(i.pending_do_or_die);
 					i.settings.global.rules.set_classic_governors(i.pending_classic_governors);

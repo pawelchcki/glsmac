@@ -130,6 +130,16 @@ bool Game::AdvanceFactionObjects( GSE_CALLABLE ) {
 			if ( !actor ) { continue; }
 			if ( ordered && computer && slot && m_state->m_settings.local.game_mode == settings::LocalSettings::GM_SINGLEPLAYER &&
 				base::Base::TryRivalConquest( GSE_CALL, *this, *actor ) ) { continue; }
+			// Dogpile's computer fleet refits this scenario design on its first
+			// turn. The ship keeps its owner, home, health and position.
+			if ( ordered && computer && turn == 2 && actor->m_def->m_id == "Dogpile394" ) {
+				if ( auto* destroyer = m_um->GetUnitDef( "Dogpile399" ) ) {
+					actor->m_def = destroyer;
+					actor->m_movement = 0;
+					actor->m_moved_this_turn = true;
+					m_um->RecreateView( actor );
+				}
+			}
 			if ( ordered ) { m_diplomacy.ActAtCapital( GSE_CALL, *this, *actor ); }
 			if ( ordered && computer && slot && actor->m_def->GetMovementType() == unit::MT_LAND ) {
 				ai::AdvanceLandOrder( GSE_CALL, *this, *actor, m_diplomacy.knowledge );

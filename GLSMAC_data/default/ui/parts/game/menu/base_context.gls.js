@@ -46,6 +46,10 @@ return (p) => {
 			else {
 				frame.button({class:'game-popup-button',left:0,right:0,top:top,height:20,text:action,textalign:'left center'}).on('click',() => {
 					if (window != modal) { return true; } close();
+					if (action == 'MOVE UNIT TO HERE' || action == 'NAME LANDMARK' || action == 'DISBAND/DESTRUCT' ||
+						action == 'DESTROY ENHANCEMENT' || action == 'SET DELIVERY ROUTE' || action == 'INFO ON THIS SQUARE') {
+						#include('base_context_orders')(p,action,city);
+					}
 					if (action == 'ZOOM TO BASE') { p.game.select_base(city); }
 					if (action == 'CHANGE PRODUCTION' || action == 'HURRY ' + production) {
 						const popup = p.modules.popup; popup.set('base_screen',{base:city}); popup.show('base_screen');

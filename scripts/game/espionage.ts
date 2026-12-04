@@ -25,8 +25,8 @@ export function choices(s: Operation): Choice[] {
         row("Procure Research Data", s.research ? "mission" : ""),
         row("Activate Sabotage Virus", "sabotage"),
         row("Drain Energy Reserves", "drain"),
-        row("Incite Drone Riots", ""),
-        row("Assassinate Prominent Researchers", ""),
+        row("Incite Drone Riots", "riot"),
+        row("Assassinate Prominent Researchers", "assassinate"),
         ...(!s.headquarters && s.price !== undefined
           ? [row("Mind Control", "mind")]
           : []),
@@ -45,7 +45,7 @@ export function choices(s: Operation): Choice[] {
           "capture",
         ),
         ...(s.stage === "field"
-          ? [row("Untraceable capture (50%, 0%)", "")]
+          ? [row("Untraceable capture (50%, 0%)", "covert")]
           : []),
       ];
     case "scope":
@@ -129,6 +129,11 @@ export function winsContest(input: {
   const a = power(input.actor, input.attack_rating),
     d = power(input.guard, input.defense_rating);
   return input.roll * (a + d) < 100n * a;
+}
+
+/** The field offer displays 50% success and no chance of team survival. */
+export function covertCapture(input: { roll: bigint }) {
+  return input.roll < 50n;
 }
 
 export function evadesDetection(input: {

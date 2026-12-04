@@ -1,5 +1,6 @@
 #pragma once
 
+#include "DogpileTerrain.h"
 #include <algorithm>
 #include <string>
 #include "game/backend/map/tile/Tiles.h"
@@ -11,7 +12,12 @@ namespace game::backend::editor {
 // omit the stock terrain grid. Keep the surrounding generated world. Raise
 // the shared corners together before recomputing the affected tile centers.
 inline void PrepareScenarioTerrain( map::tile::Tiles& terrain, const std::string& scenario, const common::mt_flag_t& canceled ) {
+	if ( scenario != "explore" && scenario != "conquer" && scenario != "dogpile" ) { return; }
 	const auto squares = terrain.GetVector( canceled );
+	if ( scenario == "dogpile" ) {
+		for ( auto* square : squares ) { PrepareDogpileTile( *square ); }
+		return;
+	}
 	for ( auto* tile : squares ) {
 		auto& square = *tile;
 		const auto [x, y] = square.coord;

@@ -122,6 +122,7 @@ public:
 		int64_t waypoint_x = -1, waypoint_y = -1;
 	};
 
+	void SetDeliveryDestination( const map::tile::Tile& destination, int64_t turn );
 	const automation_state_t& GetAutomationState() const { return m_automation; }
 	const std::string& GetMoraleString() const;
 
@@ -179,8 +180,8 @@ private:
 	};
 	std::unique_ptr<SubversionReceipt> m_subversion;
 	int64_t m_subversion_token = 0;
-	int64_t Subvert( GSE_CALLABLE, int64_t unit_id, int64_t base_id, int64_t home_id );
-	void UndoSubversion( GSE_CALLABLE, int64_t token );
+	int64_t Subvert( GSE_CALLABLE, int64_t unit_id, int64_t base_id, int64_t home_id, bool covert = false );
+	void UndoSubversion( GSE_CALLABLE, int64_t token, int64_t covert_target = 0 );
 	gse::Value* CasualtyRestorer( GSE_CALLABLE, bool complete );
 	int64_t ReturnProbe(GSE_CALLABLE, int64_t target_id, int64_t home_id);
 	void UndoProbeReturn(GSE_CALLABLE, int64_t token);

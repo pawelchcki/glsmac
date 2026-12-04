@@ -146,7 +146,7 @@ bool Unit::ValidAutomation( const automation_state_t& plan, const map::Map* map,
 	}
 	static const std::unordered_set< std::string > commands = {
 		"farm_solar_road", "farm_mine_road", "road_to", "tube_to", "auto_roads", "auto_tubes",
-		"auto_sensors", "auto_remove_fungus", "auto_home_base", "auto_former",
+		"move_to", "auto_sensors", "auto_remove_fungus", "auto_home_base", "auto_former",
 	};
 	const auto valid_tile = [map]( const int64_t x, const int64_t y ) {
 		return x >= 0 && y >= 0 && static_cast< uint64_t >( x ) < map->GetWidth() &&
@@ -159,6 +159,13 @@ bool Unit::ValidAutomation( const automation_state_t& plan, const map::Map* map,
 	return (patrol || commands.count( plan.command )) && plan.epoch > 0 && plan.owner == static_cast< int64_t >( owner ) &&
 		plan.issued_turn > 0 && plan.last_turn >= 0 &&
 		plan.cursor >= 0 && plan.cursor <= 1000000 && ( plan.phase == 0 || plan.phase == 1 || (patrol && plan.phase >= 2 && plan.phase <= 3) ) && valid_tile( plan.target_x, plan.target_y ) && valid_tile( plan.origin_x, plan.origin_y );
+}
+
+void Unit::SetDeliveryDestination( const map::tile::Tile& destination, int64_t turn ) {
+	if ( &destination == m_tile || m_def->GetMovementType() == MT_IMMOVABLE ) { return; }
+	m_automation = {"move_to", 1, int64_t(m_owner->GetIndex()), turn, turn, destination.coord.x, destination.coord.y,
+		m_tile->coord.x, m_tile->coord.y, 0, 1};
+	SetOrder(order_t::AUTOMATE);
 }
 
 void Unit::CheckLive( GSE_CALLABLE ) const {
@@ -413,14 +420,18 @@ WRAPIMPL_DYNAMIC_GETTERS( Unit )
 		return (*handle)->CasualtyRestorer(GSE_CALL, complete);
 	} ) },
 	{ "subvert", NATIVE_CALL( handle = m_order_handle ) {
-		N_EXPECT_ARGS(3); N_GETVALUE(target, 0, Int); N_GETVALUE(city, 1, Int); N_GETVALUE(home, 2, Int);
+		bool covert = false; N_EXPECT_ARGS_MIN_MAX(3,4);
+		if (arguments.size() == 4) { N_GETVALUE(hidden, 3, Bool); covert = hidden; }
+		N_GETVALUE(target, 0, Int); N_GETVALUE(city, 1, Int); N_GETVALUE(home, 2, Int);
 		if (!*handle) { GSE_ERROR(gse::EC.INVALID_CALL, "Probe Team no longer exists"); }
-		return VALUE(gse::value::Int,, (*handle)->Subvert(GSE_CALL, target, city, home));
+		return VALUE(gse::value::Int,, (*handle)->Subvert(GSE_CALL, target, city, home, covert));
 	} ) },
 	{ "undo_subversion", NATIVE_CALL( handle = m_order_handle ) {
-		N_EXPECT_ARGS(1); N_GETVALUE(token, 0, Int);
+		int64_t victim = 0; N_EXPECT_ARGS_MIN_MAX(1,2);
+		if (arguments.size() == 2) { N_GETVALUE(id, 1, Int); victim = id; }
+		N_GETVALUE(token, 0, Int);
 		if (!*handle) { GSE_ERROR(gse::EC.INVALID_CALL, "Probe Team no longer exists"); }
-		(*handle)->UndoSubversion(GSE_CALL, token); return VALUE(gse::value::Undefined);
+		(*handle)->UndoSubversion(GSE_CALL, token, victim); return VALUE(gse::value::Undefined);
 	} ) },
 	{ "return_probe", NATIVE_CALL( handle = m_order_handle ) {
 		N_EXPECT_ARGS(2); N_GETVALUE(target, 0, Int); N_GETVALUE(home, 1, Int);

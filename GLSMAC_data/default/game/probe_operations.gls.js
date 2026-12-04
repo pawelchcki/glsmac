@@ -60,6 +60,7 @@ const protected_base = (game, base) => {
 	}
 	return false;
 };
+const report = (stage) => { return stage == 'intelligence' || stage == 'drained' || stage == 'disrupted' || stage == 'rioting' || stage == 'assassinated'; };
 const choices = (state) => { return #js_call('game/espionage','choices',state); };
 const rival = (game) => {
 	if (#typeof(game.get) != 'Callable' || game.get('probe_enabled') != true || !offline(game) || pending(game) != null) { return null; }
@@ -109,7 +110,7 @@ const validate = (e) => {
 		return;
 	}
 	if (state == null || state.unit_id != d.unit_id || state.base_id != d.base_id || state.turn != d.turn) { return 'Stale probe report'; }
-	if (d.action == 'close' && (state.stage == 'loss' || state.stage == 'mission' || state.stage == 'scope' ||
+	if (d.action == 'close' && (state.stage == 'covert_result' || state.stage == 'loss' || state.stage == 'mission' || state.stage == 'scope' ||
 		state.stage == 'target' || state.stage == 'defense' || state.stage == 'survived' || state.stage == 'duel_result' || state.stage == 'security' || state.stage == 'warning' || state.stage == 'field' || state.stage == 'control')) { return; }
 	const options = choices(state);
 	let allowed = #sizeof(options) == 0 && state.stage != 'loss' && d.action == state.stage;
@@ -127,7 +128,7 @@ const validate = (e) => {
 	if (d.action == 'mission' || state.stage == 'extraction' || state.stage == 'download') {
 		const error = transfer.validate(grants(game,state)); if (#is_defined(error)) { return error; }
 	}
-	if (state.stage == 'acquisition' || state.stage == 'intelligence' || state.stage == 'drained' || state.stage == 'compromised' || state.stage == 'disrupted') { return game.validate_unit_disband(d.unit_id,state.owner,state.turn); }
+	if (state.stage == 'acquisition' || state.stage == 'compromised' || report(state.stage)) { return game.validate_unit_disband(d.unit_id,state.owner,state.turn); }
 	if (state.stage == 'download') {
 		const base = resolve_base(game,state.home_id);
 		if (base == null || base.get_owner().id != state.owner || base.get_tile().is_locked()) { return 'Probe return base changed'; }
@@ -140,8 +141,11 @@ return {
 	choices:choices, pending:pending, rival:rival, finish_turn:finish_turn, validate:validate,
 	resolve:(e) => {
 		const d=e.data; const game=e.game; const s=pending(game);
+		if (d.action == 'covert') {
+			return {captured:#js_call('game/espionage','covertCapture',{roll:game.random.get_int(0,99)})};
+		}
 		if (d.action=='duel') { return {won:defense.resolve(game,s)}; }
-		if (d.action=='intelligence' || d.action=='drained' || d.action=='disrupted' || d.action=='acquisition') {
+		if (report(d.action) || d.action=='acquisition') {
 			const team=game.um.get_unit(d.unit_id); const owner=game.get_player(team.owner); const rating=owner.get_social_state().ratings[8];
 			const survived=#js_call('game/espionage','evadesDetection',{morale:team.morale + 0,rating:rating + 0,roll:game.random.get_int(0,99)});
 			return {survived:survived};
@@ -152,10 +156,10 @@ return {
 		const game = e.game; const d = e.data; const prior = pending(game);
 		const receipt = {}; receipt.prior = prior;
 		let next = prior == null ? null : #clone(prior);
-		if ((d.action=='intelligence' || d.action=='drained' || d.action=='disrupted' || d.action=='acquisition') &&
+		if ((report(d.action) || d.action=='acquisition') &&
 			#is_defined(e.resolved) && e.resolved.survived==true && subversion.headquarters(game,prior.owner)>0) {
 			const team=game.um.get_unit(d.unit_id); receipt.retreat=team.return_probe(prior.base_id,subversion.headquarters(game,prior.owner)); next.stage='survived';
-		} else if (d.action == 'drained' || d.action == 'intelligence' || d.action == 'disrupted') {
+		} else if (report(d.action)) {
 			receipt.disband = game.retire_probe_team(d.unit_id,prior.owner,prior.turn); next.stage = 'loss';
 		} else if (prior != null && prior.stage == 'target' && d.action != 'close' && d.action != 'production') {
 			next.selected_target = (d.action + '')[9::]; next.stage = prior.sabotage != null ? 'security' : 'warning';
@@ -163,6 +167,25 @@ return {
 			case 'field': { next = defense.field(game,d.unit_id,d.target_id); if (next==null) { next=subversion.field(game,d.unit_id,d.target_id); } break; }
 			case 'duel': { receipt.contest=defense.apply(game,prior,e.resolved.won); next.stage='duel_result'; next.won=e.resolved.won; break; }
 			case 'mind': { next.stage = 'control'; break; }
+			case 'riot': {
+				receipt.riot = game.probe_disrupt_city(d.unit_id,d.base_id,'riot'); next.stage = 'rioting'; break;
+			}
+			case 'assassinate': {
+				receipt.science = game.probe_disrupt_city(d.unit_id,d.base_id,'assassinate'); next.stage = 'assassinated'; break;
+			}
+			case 'covert': {
+				const actor = game.get_player(prior.owner);
+				const team = game.um.get_unit(d.unit_id);
+				receipt.payment = actor.change_energy(0 - prior.price,actor.get_energy_state().credits,prior.turn);
+				try {
+					if (e.resolved.captured) { receipt.covert = team.subvert(prior.target_id,0,subversion.home(game,prior.owner),true); }
+					receipt.disband = game.retire_probe_team(d.unit_id,prior.owner,prior.turn);
+				} catch { : (err) => {
+					if (#is_defined(receipt.covert)) { team.undo_subversion(receipt.covert,prior.target_id); }
+					actor.rollback_energy(receipt.payment); throw Error(err.reason);
+				} }
+				next.captured = e.resolved.captured; next.stage = 'covert_result'; break;
+			}
 			case 'capture': { subversion.apply(game,prior,receipt); next = null; break; }
 			case 'begin': {
 				const encounter = target(game,d.unit_id,d.base_id);
@@ -243,6 +266,8 @@ return {
 		if (#is_defined(r.transfer)) { const grant = grants(game,r.prior); grant.applied = r.transfer; transfer.rollback(grant); }
 		if (#is_defined(r.contest)) { defense.undo(game,r.contest); }
 		if (#is_defined(r.capture)) { subversion.undo(game,r.prior,r); }
+		if (#is_defined(r.science)) { game.rollback_research(r.science); }
+		if (#is_defined(r.riot)) { game.undo_probe_riot(r.prior.base_id,r.prior.turn,r.riot); }
 		if (#is_defined(r.sabotage)) { game.undo_probe_sabotage(r.prior.unit_id,r.prior.base_id,r.prior.selected_target,r.prior.production,r.sabotage); }
 		if (#is_defined(r.relation)) { game.set_relationship(r.prior.owner,r.prior.donor,r.relation.after,r.relation.before); }
 		if (#is_defined(r.debit)) {
@@ -252,11 +277,15 @@ return {
 		}
 		if (#is_defined(r.disband)) {
 			const base = resolve_base(game,r.prior.base_id);
-			if (base == null) { throw Error('Target base no longer exists'); }
+			if (r.prior.base_id != 0 && base == null) { throw Error('Target base no longer exists'); }
 			game.rollback_unit_disband(r.disband);
 			if (r.prior.stage == 'acquisition') {
 				if (#is_defined(r.was_targeted)) { base.set('probe_research_targeted',r.was_targeted); } else { base.unset('probe_research_targeted'); }
 			}
+		}
+		if (r.prior != null && r.prior.stage == 'field' && #is_defined(r.payment) && !#is_defined(r.capture)) {
+			if (#is_defined(r.covert)) { game.um.get_unit(r.prior.unit_id).undo_subversion(r.covert,r.prior.target_id); }
+			game.get_player(r.prior.owner).rollback_energy(r.payment);
 		}
 		if (#is_defined(r.key)) {
 			if (#is_defined(r.old_count)) { game.set(r.key,r.old_count); } else { game.unset(r.key); }

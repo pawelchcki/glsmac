@@ -72,8 +72,8 @@ Result State::Current( Game& game ) const {
 			human.HasPlayerFlag( slot::PF_ELIMINATED ) ) { return { "defeat", -1, turn }; }
 	}
 	const auto elected = game.GetCouncilState().winner;
-	if ( elected >= 0 ) { return { "diplomatic", elected, turn }; }
-	if ( const auto* city = base::ProjectCity( &game, "ASCENT_TO_TRANSCENDENCE" ) ) {
+	if ( world && world->m_settings.global.rules.Enabled(rules::CustomRule::DiplomaticVictory) && elected >= 0 ) { return { "diplomatic", elected, turn }; }
+	if ( const auto* city = base::ProjectCity( &game, "ASCENT_TO_TRANSCENDENCE" ); city && world && world->m_settings.global.rules.Enabled(rules::CustomRule::Transcendence) ) {
 		return { "transcendence", int64_t( city->m_owner->GetIndex() ), turn };
 	}
 	return {};
@@ -83,6 +83,7 @@ void State::Advance( Game& game ) {
 	ending = Current( game );
 	if ( !ending.kind.empty() || !game.GetState() ) { return; }
 	const auto turn = int64_t( game.GetTurnId() );
+	const auto& ruleset = game.GetState()->m_settings.global.rules;
 	std::vector<int64_t> living;
 	bool eliminated = false;
 	for ( const auto& slot : game.GetState()->m_slots->GetSlots() ) {
@@ -91,7 +92,7 @@ void State::Advance( Game& game ) {
 		const auto owner = int64_t( slot.GetIndex() );
 		living.push_back( owner );
 		const auto& market = markets[owner];
-		if ( market.deadline && turn >= market.deadline ) { ending = { "economic", owner, turn }; return; }
+		if ( ruleset.Enabled(rules::CustomRule::EconomicVictory) && market.deadline && turn >= market.deadline ) { ending = { "economic", owner, turn }; return; }
 	}
 	if ( scenario.owner >= 0 ) {
 		const auto objectives = Objectives( game );
@@ -101,8 +102,8 @@ void State::Advance( Game& game ) {
 		}
 		return;
 	}
-	if ( eliminated && living.size() == 1 ) { ending = { "conquest", living.front(), turn }; }
-	if ( scenario.cooperative && living.size() > 1 ) {
+	if ( ruleset.Enabled(rules::CustomRule::Conquest) && eliminated && living.size() == 1 ) { ending = { "conquest", living.front(), turn }; }
+	if ( ruleset.Enabled(rules::CustomRule::CooperativeVictory) && scenario.cooperative && living.size() > 1 ) {
 		for ( const auto a : living ) { for ( const auto b : living ) {
 			if ( a != b && !game.GetDiplomacy().Query( a, b, diplomacy::State::PACT ) ) { return; }
 		} }

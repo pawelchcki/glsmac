@@ -27,6 +27,10 @@ const garrison = (game,unit) => {
 };
 const choose = (game,unit) => {
 	const src = unit.get_tile(); const tm = game.get_tm();
+	if (unit.needs_orders() && game.get_turn() == 2) {
+		const campaign = #include('world/dogpile_orders').choose(game,unit);
+		if (campaign != null) { return campaign; }
+	}
 	const definition = unit.get_def();
 	const worker = definition.can_terraform;
 	const scout = unit.def == 'ScoutPatrol' || unit.def == 'ScoutRover' || definition.name == 'Scout Rover';
@@ -78,6 +82,7 @@ const choose = (game,unit) => {
 };
 const execute = (game,unit) => {
 	const decision = choose(game,unit); if (decision == null) { return null; }
+	if (#is_defined(decision.stop)) { unit.movement = 0.0; unit.moved_this_turn = true; return null; }
 	if (#is_defined(decision.hold)) {
 		unit.set_order('HOLD'); unit.movement = 0.0; unit.moved_this_turn = true; return null;
 	}
@@ -94,6 +99,7 @@ return {
 	configure:(game) => {
 		game.get_um().on('unit_turn_ready',(e) => {
 			const unit = e.unit;
+			#include('world/dogpile_orders').hold_garrison(game,unit);
 			if (game.get_active_faction_slot() > 0 && unit.owner < 7 && game.get_player(unit.owner).type == 'computer' &&
 				unit.get_order() == 'HOLD' && armored_patrol(unit) && unit.get_tile().get_base() != null) {
 				if (garrison(game,unit)) { unit.movement = 0.0; unit.moved_this_turn = true; }

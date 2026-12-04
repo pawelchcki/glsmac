@@ -183,7 +183,13 @@ return (game) => {
 			}
 		}
 		if (faction.id == 'HIVE' && game.get('perimeter_available') == true) { headquarters.facilities :+ 'PERIMETER_DEFENSE'; }
-		game.event('spawn_base', headquarters);
+		if (#include('../custom_rules').enabled(game,'look_first') && player.type == 'human') {
+			game.event('spawn_unit',{owner:player,tile:tile,type:faction.is_naval ? 'SeaEscapePod' : 'ColonyPod',health:1.0,morale:1});
+		} else { game.event('spawn_base', headquarters); }
+		if (#include('../custom_rules').enabled(game,'time_warp') && tile.is_land) {
+			game.event('spawn_unit',{owner:player,tile:tile,type:'ColonyPod',health:1.0,morale:1});
+			game.event('spawn_unit',{owner:player,tile:tile,type:'Formers',health:1.0,morale:1});
+		}
 
 		const spawn_grants = () => {
 			const grants = game.get('domain_starting_units');

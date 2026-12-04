@@ -19,8 +19,11 @@ return (i) => {
 		// Keep the displayed roster and the human-selection mode distinct.
 		// Native initialization moves the eventual human to local slot zero.
 		const participants = {factions: #clone(roster), human_slot: selected_slot, random_human: random};
-		let previous_research_mode = null; let previous_do_or_die = null; let previous_classic = null;
+		let previous_mask = null; let previous_research_mode = null; let previous_do_or_die = null; let previous_classic = null;
 		try {
+			if (#is_defined(i.pending_custom_mask) && #typeof(i.settings.global.rules.set_custom_mask) == 'Callable') {
+				previous_mask = i.settings.global.rules.get_custom_mask(); i.settings.global.rules.set_custom_mask(i.pending_custom_mask);
+			}
 			if (#is_defined(i.pending_research_blind)) {
 				previous_research_mode = i.settings.global.rules.get_blind_research();
 				i.settings.global.rules.set_blind_research(i.pending_research_blind);
@@ -45,6 +48,7 @@ return (i) => {
 			if (previous_classic != null) { i.settings.global.rules.set_classic_governors(previous_classic); }
 			if (previous_do_or_die != null) { i.settings.global.rules.set_do_or_die(previous_do_or_die); }
 			if (previous_research_mode != null) { i.settings.global.rules.set_blind_research(previous_research_mode); }
+			if (previous_mask != null) { i.settings.global.rules.set_custom_mask(previous_mask); }
 			i.popup.error(error.reason);
 		} }
 		return true;

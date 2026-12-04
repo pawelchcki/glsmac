@@ -1,3 +1,4 @@
+const losses = #include('../military_losses');
 return {
 
 	validate: (e) => {
@@ -24,15 +25,21 @@ return {
 		}
 		try { e.game.um.despawn_unit(u); }
 		catch { : (err) => { if (#is_defined(saved.city)) { saved.city.restore_production(saved.previous,''); } throw err; } }
+		if (saved.health <= 0.0 && saved.owner != null && #typeof(e.game.set) == 'Callable') {
+			saved.loss_key = losses.remember(e.game,saved.owner.id,saved.def,saved.id);
+		}
 		return saved;
 	},
 
 	rollback: (e) => {
 		const u = e.applied;
-		if (#typeof(u.restore) == 'Callable') { u.restore(); if (#is_defined(u.city)) { u.city.restore_production(u.previous,''); } return; }
-		const restored = e.game.um.spawn_unit({id:u.id,def:u.def,owner:u.owner,tile:u.tile,morale:u.morale,health:u.health});
-		restored.movement = u.movement; restored.moved_this_turn = u.moved;
-		if (u.order == 'HOLD' || u.order == 'SENTRY') { restored.set_order(u.order); }
+		if (#typeof(u.restore) == 'Callable') { u.restore(); }
+		else {
+			const restored = e.game.um.spawn_unit({id:u.id,def:u.def,owner:u.owner,tile:u.tile,morale:u.morale,health:u.health});
+			restored.movement = u.movement; restored.moved_this_turn = u.moved;
+			if (u.order == 'HOLD' || u.order == 'SENTRY') { restored.set_order(u.order); }
+		}
+		if (#is_defined(u.loss_key)) { losses.forget(e.game,u.loss_key,u.id); }
 		if (#is_defined(u.city)) { u.city.restore_production(u.previous,''); }
 	},
 

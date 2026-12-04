@@ -30,14 +30,13 @@ return (p) => {
 				}
 			};
 			const acknowledge = (index) => {
-				if (index == 2) { facility_popups = false; }
 				if (index != 0) { finish(); return; }
 				if (#is_defined(archives[event.facility])) { zoom(); return; }
 				archives[event.facility] = true;
 				const back = () => { page('facility_archives','Archives','Base Facilities',[],[{label:'Close',run:zoom}]); };
 				page('facility_article','Archives',event.name,['Base Facilities'],[{label:'Back',run:back}]);
 			};
-			page('facility_complete','OPERATIONS DIRECTOR',message(event),['Zoom to Base Control','Proceed','Don\'t Show As Popup'],[{label:'OK',run:acknowledge}]);
+			page('facility_complete','OPERATIONS DIRECTOR',message(event),['Zoom to Base Control','Proceed'],[{label:'OK',run:acknowledge},{label:'Don\'t Show As Popup',run:() => { facility_popups = false; finish(); }}]);
 			return;
 		}
 		const score = (index) => {

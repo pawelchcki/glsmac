@@ -1,0 +1,45 @@
+const behavior = #include('./_behavior');
+const emit = (point,data) => { #print('EDITOR_COMPACT ' + #json_text_exact(['restart',point,data])); };
+behavior.scenario('Compact map preference drafts and commits through the ordinary tab and OK controls',() => {
+	const view = #include('./_ui_mocks').display();
+	view.ui.get_width = () => { return 800; }; view.ui.get_height = () => { return 600; };
+	const prefs = #include('../default/ui/parts/game/popup/preferences');
+	let show = true; let closed = false;
+	const p = {modules:{},glsmac:{show_base_names:() => {return show;},set_base_names:(value) => {show = value;}}};
+	p.ui = view.ui; p.game = {};
+	p.create = (title,w,h,body) => { body(view.root,() => { closed = true; }); return {el:view.root}; };
+	prefs.init(p); prefs.set('game'); prefs.on_show();
+	const click = (text) => { view.find('button','text',text).emit('click',{}); };
+	emit('initial-map',{show:show}); emit('game-preferences',{show:show});
+	click('MAP PREFERENCES'); const label = 'SHOW BASE NAMES.';
+	emit('map-preferences',{show:show,checked:prefs.draft[label]});
+	click(label); emit('names-draft-off',{show:show,checked:prefs.draft[label]});
+	click('OK'); test.assert(closed); emit('names-applied-off',{show:show});
+	prefs.on_hide(); view.root.remove();
+});
+behavior.scenario('The named manual save restores the complete candidate opening roster, actors and city stores',() => {
+	const f = test.natural_startup_fixture(16,16,'flat-arid'); #include('./_natural_startup_mechanics')(f);
+	f.initialize_single_player('GAIANS','Citizen'); f.start_world();
+	const before = f.audit_snapshot();
+	const view = #include('./_ui_mocks').display(); view.ui.get_width = () => {return 800;}; view.ui.get_height = () => {return 600;};
+	const params = {}; params.game = f.game; params.ui = view.ui;
+	const loaded = {}; loaded.game = f.game; loaded.ui = view.ui;
+	loaded.load_game = (name,automatic) => { test.assert(!automatic); f.load_playable_world(name); };
+	let written = ''; #include('../default/ui/parts/game/save_game')(params,'',(name) => { written = name; });
+	const frame = view.root.children[0]; const fields = view.live('input'); const field = fields[0];
+	const top = frame.top + frame.height - field.bottom - field.height;
+	emit('save-open',{field:[frame.left + field.left,top,frame.left + frame.width - field.right,top+field.height]});
+	field.value = 'COLDTRACE.SAV'; emit('save-typed',{filename:field.value});
+	view.find('button','text','OK').emit('click',{}); test.assert(written != '');
+	const saved = f.game.list_saves(); emit('save-written',{filename:saved[0]});
+	#include('../default/ui/parts/game/load_game')(loaded,'',(name) => {},false,true);
+	const windows = view.live('window'); const select = windows[0]; const lists = view.live('choicelist'); const list = lists[0];
+	emit('load-open',{selected:list.value,frame:[select.left,select.top,select.left+select.width,select.top+select.height]});
+	view.find('button','text','OK').emit('click',{}); const active = view.live('window'); const summary = active[0];
+	const labels = []; for (node of view.live('text')) { if (#typeof(node.text) == 'String') { labels :+ (node.text + ''); } }
+	emit('load-summary',{frame:[summary.left,summary.top,summary.left+summary.width,summary.top+summary.height],labels:labels});
+	view.find('button','text','OK').emit('click',{}); view.root.remove();
+	test.assert(f.audit_snapshot() == before);
+	emit('loaded-map',{turn:f.game.get_turn(),players:#sizeof(f.game.get_players()),bases:#sizeof(f.game.bm.get_bases()),units:#sizeof(f.game.um.get_units())});
+	f.retire();
+});

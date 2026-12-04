@@ -125,7 +125,7 @@ return {
    if (!this.active || generation != this.generation || this.settings != null) { return true; }
    const selected = this.controller.selected_rows(); if (#sizeof(selected) == 0) { return true; }
    const first = this.controller.resolve(selected[0].id);
-   this.settings = #include('governor_settings')(this.p.ui, 'Governor Settings: ' + first.name, selected[0].options,
+   this.settings = #include('governor_settings')(this.p.ui, 'Governor Settings for ' + first.name, selected[0].options,
     () => { return this.active && generation == this.generation; },
     (draft) => { #include('../../../../game/base_governor').submit(this.p.game, selected, 'settings', draft); },
     () => { this.settings = null; });

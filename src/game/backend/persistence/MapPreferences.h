@@ -14,6 +14,7 @@ class MapPreferences {
 public:
 	explicit MapPreferences( const std::filesystem::path& prefix ) : m_hidden( prefix / "hide-base-names" ) {}
 	bool ShowBaseNames() const { return !std::filesystem::exists( m_hidden ); }
+	bool ShowBaseNamesForWorld( bool restoring ) const { return !restoring || ShowBaseNames(); }
 	void SetShowBaseNames( bool show ) const {
 		if ( show ) { std::filesystem::remove( m_hidden ); }
 		else {

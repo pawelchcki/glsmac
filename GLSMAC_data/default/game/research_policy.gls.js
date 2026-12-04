@@ -27,6 +27,7 @@ const select = (game, player, state) => {
 const cost = (game, player, target) => {
 	const rules = game.get('research_rules');
 	if (!#is_defined(rules) || target < 0) { return 0; }
+	const stagnation = #include('custom_rules').enabled(game,'tech_stagnation');
 	const id = player.get_faction().id;
 	const profile = #is_defined(rules.profiles[id]) ? rules.profiles[id] : {cost: 100, free: 0};
 	const counters = game.get_research_counters(player.id);
@@ -39,13 +40,13 @@ const cost = (game, player, target) => {
 		const thresholds = {UNIVERSITY:[10,10,10,24],MORGANITES:[10,10,21,36],SPARTANS:[9,9],
 			HIVE:[9,9],PEACEKEEPERS:[9,9]};
 		const row = thresholds[id];
-		if (#is_defined(row) && counters.discoveries < #sizeof(row)) { const index = counters.discoveries; return row[index] + 0; }
+		if (#is_defined(row) && counters.discoveries < #sizeof(row)) { const index = counters.discoveries; return stagnation ? row[index] * 3 / 2 : row[index] + 0; }
 	}
 	// The stock Gaian eight-lab Biogenetics report is followed by a
 	// Progenitor Psych award after seven labs on the same small arid budget.
 	if (player.type == 'human' && id == 'GAIANS' && target == 78 && counters.discoveries == 1 && rules.rate == 100 &&
 		profile.cost == 100 && player.get_difficulty_level() == 'Citizen' && tm.get_map_width() == 40 && tm.get_map_height() == 80 &&
-		game.get_settings().global.rules.get_blind_research() && #sizeof(game.get_players()) == 7) { return 7; }
+		game.get_settings().global.rules.get_blind_research() && #sizeof(game.get_players()) == 7) { return stagnation ? 10 : 7; }
 	const area = #floor(#sqrt(#to_float(tm.get_map_width() * tm.get_map_height() / 2)));
 	const rating = player.get_social_state().ratings[10];
 	const name = player.get_difficulty_level(); let difficulty = (0 - 1);
@@ -57,11 +58,11 @@ const cost = (game, player, target) => {
 		const estimate = #js_call('game/research-cost', 'estimate', {schema: 1, discoveries: counters.discoveries,
 			ranking: counters.ranking, rating: rating, difficulty: difficulty, turn: game.get_turn(), area: area,
 			discovery_rate: rules.rate, faction_percent: profile.cost});
-		return estimate.science;
+		return stagnation ? estimate.science + #min(estimate.science / 2,9223372036854775807 - estimate.science) : estimate.science;
 	}
 	return game.technologies.human_research_cost({faction_id: player.id + 1, target_id: target,
 		saved_earned_techs: counters.discoveries, research_ranking: counters.ranking,
 		research_rating: rating, difficulty: difficulty, turn: game.get_turn(), map_area_sqrt: area,
-		discovery_rate_percent: rules.rate, faction_cost_percent: profile.cost, stagnation: false});
+		discovery_rate_percent: rules.rate, faction_cost_percent: profile.cost, stagnation: stagnation});
 };
 return {profiles: profiles, select: select, cost: cost};

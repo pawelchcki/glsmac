@@ -1,5 +1,6 @@
 #pragma once
 
+#include "CustomRules.h"
 #include <unordered_map>
 #include <vector>
 #include <memory>
@@ -36,6 +37,11 @@ CLASS2( Rules, types::Serializable, gse::Wrappable )
 	void SetNutrientCostFactor( int64_t factor );
 	int64_t GetMineralCostFactor() const;
 	void SetMineralCostFactor( int64_t factor );
+	int64_t CustomMask() const {
+		return (m_custom_rules & ~(RuleBit(CustomRule::BlindResearch) | RuleBit(CustomRule::DoOrDie))) |
+			(m_blind_research ? RuleBit(CustomRule::BlindResearch) : 0) | (m_do_or_die ? RuleBit(CustomRule::DoOrDie) : 0);
+	}
+	bool Enabled( CustomRule rule ) const { return (CustomMask() & RuleBit(rule)) != 0; }
 	bool DoOrDie() const { return m_do_or_die; }
 	bool IsBlindResearch() const { return m_blind_research; }
 	void SetBlindResearch( bool enabled ) { m_blind_research = enabled; }
@@ -71,6 +77,7 @@ private:
 	int64_t m_mineral_cost_factor = 10;
 	bool m_blind_research = true;
 	bool m_do_or_die = false;
+	int64_t m_custom_rules = STANDARD_RULES;
 	bool m_classic_governors = false;
 	// Temporary normal-play policy explicitly requested by the user. Structural
 	// Disable entries remain unsupported; this does not grant any technologies.

@@ -118,6 +118,14 @@ void Base::Capture( GSE_CALLABLE, unit::Unit& invader ) {
 	// The observed net payment at the last-base transfer is twenty credits.
 	const auto award = scenario.awards.find( m_id );
 	const auto credits = target ? ( award != scenario.awards.end() && m_former_owner < 0 ? award->second : 0 ) : ( remaining ? 0 : 20 );
+	if ( m_game->GetState()->m_settings.global.rules.Enabled(rules::CustomRule::SpoilsOfWar) ) {
+		auto& techs = m_game->GetTechnologyTable();
+		for ( int id = 0; id < technology::Table::COUNT; ++id ) {
+			if ( techs.HasTech(id, prior->GetIndex()+1) && !techs.HasTech(id, conqueror->GetIndex()+1) ) {
+				auto row = techs.Get(id); row.owners |= uint8_t(2u << conqueror->GetIndex()); techs.Set(id,row); break;
+			}
+		}
+	}
 	if ( credits ) { victor->ChangeEnergy( GSE_CALL, credits, victor->GetEnergyCredits(), turn ); }
 	if ( invader.GetTile() != m_tile ) { invader.SetTile( GSE_CALL, m_tile ); um->RecreateView( &invader ); }
 	if ( target ) {
@@ -136,6 +144,7 @@ void Base::Capture( GSE_CALLABLE, unit::Unit& invader ) {
 	invader.m_moved_this_turn = true;
 	m_former_owner = prior->GetIndex();
 	m_assimilation_until = turn + 50;
+	m_delivery_base = 0;
 	m_owner = conqueror; m_faction = victor->GetFaction();
 	const auto headquarters = m_facilities.extract( "HEADQUARTERS" );
 	if ( remaining && !headquarters.empty() ) {

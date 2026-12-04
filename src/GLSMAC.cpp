@@ -42,6 +42,7 @@
 
 #include "game/backend/Game.h"
 #include "game/backend/State.h"
+#include "game/backend/turn/Dogpile.h"
 #include "game/backend/slot/Slots.h"
 #include "game/backend/Player.h"
 #include "game/backend/faction/Faction.h"
@@ -599,6 +600,15 @@ WRAPIMPL_BEGIN( GLSMAC )
 			RequestSavedGame( GSE_CALL, filename, false, false, "candidate", false, true );
 			return VALUE( gse::value::Undefined );
 		} ) },
+		{ "start_dogpile", NATIVE_CALL( this ) {
+			N_EXPECT_ARGS( 0 );
+			if ( !m_state || m_is_game_running || m_is_loading || !m_state->IsHotseat() ) {
+				GSE_ERROR( gse::EC.GAME_ERROR, "Choose Dogpile from Hotseat multiplayer setup" );
+			}
+			game::backend::turn::StartDogpile( GSE_CALL, *m_state );
+			StartGame( GSE_CALL );
+			return VALUE( gse::value::Undefined );
+		} ) },
 		{ "start_hotseat", NATIVE_CALL( this ) {
 			N_EXPECT_ARGS( 4 ); N_GETVALUE( first, 0, String ); N_GETVALUE( name1, 1, String );
 			N_GETVALUE( second, 2, String ); N_GETVALUE( name2, 3, String );
@@ -1051,6 +1061,9 @@ void GLSMAC::RequestSavedGame( GSE_CALLABLE, const std::string& filename, bool a
 	if ( !m_state || m_is_loading || m_requested_save || m_state->m_connection ) {
 		GSE_ERROR( gse::EC.GAME_ERROR, "Load requires an available local session" );
 	}
+	if ( m_is_game_running && g_engine->GetGame()->GetState()->m_settings.global.rules.Enabled(game::backend::rules::CustomRule::IronMan) ) {
+		GSE_ERROR(gse::EC.GAME_ERROR, "Return to the title before loading an Iron Man campaign");
+	}
 	const auto kind = scenario ? Archive::Kind::Scenario : ( automatic ? Archive::Kind::Automatic : Archive::Kind::Manual );
 	try {
 		if ( editor_map ) {
@@ -1087,10 +1100,12 @@ void GLSMAC::StartGame( GSE_CALLABLE ) {
 
 	//m_state = nullptr; // TODO: why?
 
-	m_is_game_running = true;
-
 	auto* game = g_engine->GetGame();
 	ASSERT( game, "game not set" );
+
+	const bool show_names = game::backend::persistence::MapPreferences( g_engine->GetConfig()->GetPrefix() )
+		.ShowBaseNamesForWorld( game->IsRestoringWorld() );
+	m_is_game_running = true;
 
 	if ( m_game ) {
 		m_game->Stop();
@@ -1108,6 +1123,7 @@ void GLSMAC::StartGame( GSE_CALLABLE ) {
 		}
 	);
 
+	m_game->SetBaseNames( show_names );
 	S_Game( GSE_CALL );
 
 	TriggerObject( this, "configure_game", ARGS_F( &game ) {

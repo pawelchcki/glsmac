@@ -4,13 +4,15 @@ return (menu, p) => {
 		if (id == null && kind == 'edit_unit_home' && menu.game != null && menu.game.is_master() &&
 			menu.scenario_editor_enabled() && menu.selected_tile != null && !p.modules.popup.is_shown()) {
 			const choices = [];
-			for (actor of menu.selected_tile.get_units()) {
+			const stationed = menu.selected_tile.get_units();
+			for (let i = #sizeof(stationed); i > 0; i--) {
+				const actor = stationed[i-1];
 				if (!actor.planet_owned) { choices :+ {label:actor.get_def().name,value:actor.id + 0}; }
 			}
 			if (#sizeof(choices) == 1) { return menu.unit_logistics(kind,choices[0].value); }
 			if (#sizeof(choices) > 1) {
 				menu.close_all();
-				p.modules.popup.set('unit_logistics',{title:'Select Unit',choices:choices,selected:0});
+				p.modules.popup.set('unit_logistics',{title:'Select Unit to Edit',choices:choices,selected:0,previews:true});
 				p.modules.popup.show('unit_logistics',(choice) => { if (#typeof(choice) == 'Object') { menu.unit_logistics(kind,choice.value); } });
 				return true;
 			}

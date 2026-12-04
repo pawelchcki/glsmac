@@ -9,6 +9,7 @@ return (i) => {
 		}, buttons: [
 			{style: {text: 'OK', is_ok: true, align: 'left'}, onclick: () => {
 				const name = list.value; const saved = i.glsmac.game.inspect_save(name,false,true);
+				if (saved.scenario_handoff == true) { i.glsmac.load_hotseat(name); return true; }
 				i.popup.show({title: 'DIFFICULTY LEVEL: ' + #uppercase(saved.difficulty), width: 470, height: 162, generator: (body) => {
 					body.text({class: 'popup-text', top: 14, left: 16, text: #uppercase(saved.leader)});
 

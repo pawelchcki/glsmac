@@ -30,6 +30,23 @@ return {
 			const counters = game.get_research_counters(d.player_id);
 			const ranking = faction == 'GAIANS' && d.target_id == 12 && counters.ranking == 0 ? 4 : (0 - 1);
 			receipt.grant = game.grant_technology(d.player_id,d.target_id,ranking);
+			receipt.added = [];
+			const player = game.get_player(d.player_id);
+			const catalog = game.get('facility_catalog');
+			if (#typeof(catalog) == 'Array') {
+				const known = {}; for (item of player.get_production_choices()) { known[item.id] = true; }
+				try {
+					for (facility of catalog) {
+						if (facility.technology == d.target_id && !#is_defined(known[facility.id])) {
+							player.add_production_choice(facility.id,{type:'facility',id:facility.id + ''});
+							receipt.added :+ (facility.id + ''); known[facility.id] = true;
+						}
+					}
+				} catch { : (err) => {
+					for (id of receipt.added) { player.remove_production_choice(id); }
+					game.rollback_research(receipt.grant); throw Error(err.reason);
+				} }
+			}
 		}
 		game.set(key,receipt.version); return receipt;
 	},
@@ -38,7 +55,20 @@ return {
 		if (game.get_turn() != d.turn || game.get(r.key) != r.version || game.technologies.has_tech(d.target_id,d.player_id + 1) == d.owned) {
 			throw Error('Stale technology edit');
 		}
-		if (d.owned) { write_bit(game,d.player_id,d.target_id,true); } else { game.rollback_research(r.grant); }
+		if (d.owned) { write_bit(game,d.player_id,d.target_id,true); } else {
+			if (!game.is_research_receipt_current(r.grant)) { throw Error('Stale research grant'); }
+			const player = game.get_player(d.player_id);
+			for (city of game.get_bm().get_bases()) {
+				if (city.get_owner().id == d.player_id) {
+					for (id of r.added) {
+						if (city.get_production().choice_id == id) { throw Error('Granted project is in production'); }
+						for (queued of city.get_production_queue()) { if (queued == id) { throw Error('Granted project is queued'); } }
+					}
+				}
+			}
+			for (id of r.added) { player.remove_production_choice(id); }
+			game.rollback_research(r.grant);
+		}
 		game.set(r.key,r.version - 1);
 	},
 };

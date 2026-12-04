@@ -9,7 +9,7 @@
 #include "game/backend/slot/Slots.h"
 #include "game/backend/unit/UnitManager.h"
 #include "game/backend/unit/Unit.h"
-#include "game/backend/unit/Def.h"
+#include "game/backend/unit/StaticDef.h"
 #include "gse/value/Bool.h"
 #include "gse/value/Int.h"
 #include "gse/value/Object.h"
@@ -73,9 +73,34 @@ bool Game::RevealHotseat( GSE_CALLABLE, int64_t slot, int64_t turn, const std::s
 	auto& saved = m_hotseat_passwords.at( slot );
 	if ( !saved.empty() && !turn::CheckSeatPassword( password, saved ) ) { return false; }
 	if ( saved.empty() ) { saved = turn::SetSeatPassword( password ); }
-	QueueSeatUpkeep( GSE_CALL );
+	bool scenario_round = false;
+	size_t focus_unit = 0;
+	if ( auto* settings = CustomGet( "scenario_settings" ); settings && settings->type == gse::VT_OBJECT ) {
+		const auto& fields = static_cast<gse::value::Object*>( settings )->value;
+		const auto found = fields.find( "stock" );
+		scenario_round = found != fields.end() && found->second->type == gse::VT_STRING &&
+			static_cast<gse::value::String*>( found->second )->value == "dogpile";
+		if ( scenario_round ) {
+			const auto focus = fields.find( slot == 1 ? "spartan_focus" : ( turn == 1 ? "hive_focus" : "hive_capital" ) );
+			if ( focus != fields.end() && focus->second->type == gse::VT_INT ) {
+				focus_unit = static_cast<gse::value::Int*>( focus->second )->value;
+			}
+		}
+	}
+	// The shipped scenario already contains this year's base upkeep. Only
+	// the recipient's units receive their remaining movement on activation.
+	if ( scenario_round && turn == 1 ) {
+		if ( slot == 1 ) {
+			for ( const auto& [id, unit] : m_um->GetUnits() ) {
+				if ( unit->m_owner == m_slot && unit->m_def->m_type == unit::DT_STATIC ) {
+					unit->m_movement = static_cast<const unit::StaticDef*>( unit->m_def )->m_movement_per_turn;
+					m_um->RefreshUnit( GSE_CALL, unit );
+				}
+			}
+		}
+	} else { QueueSeatUpkeep( GSE_CALL ); }
 	m_hotseat_covered = false;
-	if ( slot == 0 && turn == 1 && m_opening_phase == OPENING_NONE ) {
+	if ( !scenario_round && slot == 0 && turn == 1 && m_opening_phase == OPENING_NONE ) {
 		for ( const auto& [id, base] : m_bm->GetBases() ) {
 			if ( base->m_owner == m_slot && base->m_facilities.contains("HEADQUARTERS") ) {
 				m_opening_base = base; m_opening_base_id = id;
@@ -91,7 +116,7 @@ bool Game::RevealHotseat( GSE_CALLABLE, int64_t slot, int64_t turn, const std::s
 	// recipient can see the stored order without activating the unit.
 	if ( !IsOpeningPending() ) {
 		for ( const auto& [id, unit] : m_um->GetUnits() ) {
-			if ( unit->m_owner == m_slot && unit->m_def->m_id == "ScoutPatrol" ) {
+			if ( unit->m_owner == m_slot && ( focus_unit ? id == focus_unit : unit->m_def->m_id == "ScoutPatrol" ) ) {
 				FrontendRequest fr( FrontendRequest::FR_UNIT_SELECT );
 				fr.data.unit_select.unit_id = id;
 				AddFrontendRequest( fr );

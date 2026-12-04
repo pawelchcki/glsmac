@@ -66,6 +66,8 @@ return (game) => {
 		'schedule_climate',
 		'edit_planet_terrain',
 		'set_landmark',
+		'set_delivery_base',
+		'destroy_enhancement',
 		'respond_to_ecology',
 		'chat_message',
 		'work_base_tile',

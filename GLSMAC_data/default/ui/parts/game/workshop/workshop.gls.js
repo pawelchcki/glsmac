@@ -30,13 +30,14 @@ return {
 		this.save = (restart) => {
 			if (!ready() || #typeof(p.game.save_game) != 'Callable') { return false; }
 			p.modules.menu.close_all();
+			const iron = #include('../../../../game/custom_rules').enabled(p.game,'iron_man');
 			const reopen = (name) => { p.glsmac.load_game(name); };
 			state.session = #include('../save_game')(p, state.filename, (saved) => {
 				state.session = null; if (saved != null) {
 					state.filename = saved;
-					if (restart == true) { reopen(saved); }
+					if (iron) { p.glsmac.reset(); } else if (restart == true) { reopen(saved); }
 				}
-			},restart == true ? null : reopen);
+			},(iron || restart == true) ? null : reopen);
 			return true;
 		};
 		this.load = () => {

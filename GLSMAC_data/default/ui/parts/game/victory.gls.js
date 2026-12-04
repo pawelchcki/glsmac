@@ -25,9 +25,17 @@ return (p) => {
 	};
 	const objectives = (from_menu) => {
 		const state = game.victory.view();
+		const rules = #include('../../../game/scenario').settings(game);
+		if (rules.stock == 'dogpile') {
+			if (#typeof(p.modules.dismiss_dogpile_guide) == 'Callable') { p.modules.dismiss_dogpile_guide(); }
+			menu.close_all();
+			const controlled = #include('../../../game/world/dogpile').controlled(game,rules);
+			show('scenario_objectives','Dogpile on the Hive','Objectives: Control as many objective bases as possible by M.Y. ' +
+				#to_string(rules.parameters[5]),['Objective bases currently under your control: ' + #to_string(controlled)],close,close);
+			return true;
+		}
 		if (state.owner < 0) { return false; }
 		menu.close_all();
-		const rules = #include('../../../game/scenario').settings(game);
 		const stock = #typeof(rules.stock) == 'String' ? rules.stock : game.get_stock_scenario();
 		const title = stock == 'conquer' ? 'Gaian Conquest!' : (stock == 'explore' ? 'Explore & Expand' : 'Review Scenario Objectives');
 		const rows = ['Objectives achieved: ' + #to_string(state.objectives)];
@@ -110,7 +118,7 @@ return (p) => {
 				for (field of ['market','objectives']) {
 					const command = header[field];
 					if (#is_defined(command)) {
-						const needed = field == 'market' ? game.victory.quote(game.get_player().id).available : game.victory.view().owner >= 0;
+						const needed = field == 'market' ? game.victory.quote(game.get_player().id).available : (game.victory.view().owner >= 0 || #include('../../../game/scenario').settings(game).stock == 'dogpile');
 						let found = false; const kept = [];
 						for (entry of header.entries) {
 							if (entry.source_index == command.source_index) { found = true; if (needed) { kept :+ command; } }
