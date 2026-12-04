@@ -18,7 +18,7 @@ Animation::Animation( const size_t animation_id, AnimationDef* def, const types:
 	, m_frames( def->GetSprites() ) {
 	ASSERT( !m_def->GetSprites().empty(), "animation has no sprites defined" );
 	TracePlayback( "", "{}", true );
-	m_sound = new scene::actor::Sound( "Animation_Sound_" + std::to_string( animation_id ), def->GetSound() );
+	m_sound = new scene::actor::Sound( "Animation_Sound_" + std::to_string( animation_id ), def->GetSound(), true );
 	g_engine->GetAudio()->AddActor( m_sound );
 	m_timer.SetInterval( m_def->GetDurationMs() / m_frames.size() );
 	ShowNextFrame();

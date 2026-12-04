@@ -6,6 +6,11 @@
 
 #include <unordered_map>
 #include <chrono>
+#include <array>
+#include <algorithm>
+#include "loader/sound/SDL2.h"
+#include "scene/actor/Sound.h"
+#include "types/Sound.h"
 #include <memory>
 #include <limits>
 
@@ -97,6 +102,31 @@ void Test::AddMocks( gc::Space* const gc_space, context::GlobalContext* ctx, con
 	auto* production_roots = VALUE( value::Array,, value::array_elements_t{} );
 	const auto legacy_players = std::make_shared< std::vector< std::shared_ptr< game::backend::Player > > >();
 	value::object_properties_t mocks = {
+		{ "combat_effect_signal", NATIVE_CALL() {
+			N_EXPECT_ARGS(3);
+			N_GETVALUE(cue,0,String); N_GETVALUE(enabled,1,Bool); N_GETVALUE(playing,2,Bool);
+			if (cue != "amphibious" && cue != "conventional" && cue != "artillery") {
+				GSE_ERROR(EC.INVALID_CALL,"Unknown candidate combat cue");
+			}
+			struct CueLoader : loader::sound::SDL2 { using SDL2::LoadSoundImpl; };
+			CueLoader loader;
+#ifdef __EMSCRIPTEN__
+			const std::string root = "/GLSMAC_data/default/sounds/";
+#else
+			const std::string root = "GLSMAC_data/default/sounds/";
+#endif
+			const auto* sample = loader.LoadSoundImpl(root + cue + ".wav");
+			std::array<uint8_t,4096> output{};
+			if (!sample || sample->m_buffer_size <= output.size()) { GSE_ERROR(EC.INVALID_CALL,"Missing combat cue"); }
+			scene::actor::Sound actor("Effect test",sample,true);
+			if (playing) { actor.Play(); }
+			const auto before = actor.EffectsEnabled();
+			actor.SetEffectsEnabled(enabled);
+			actor.GetNextBuffer(output.data(),output.size());
+			actor.SetEffectsEnabled(before);
+			const bool signal = std::any_of(output.begin(),output.end(),[](auto byte) { return byte != 0; });
+			return VALUE(value::Bool,,signal);
+		}) },
 		{ "legacy_energy_player", NATIVE_CALL( legacy_players ) {
 			N_EXPECT_ARGS( 0 ); types::Buffer wire;
 			wire.WriteString( "Legacy viewer" ); wire.WriteInt( game::backend::Player::PR_SINGLE );

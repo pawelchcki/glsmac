@@ -23,8 +23,8 @@ gse::value::Object* Base::GetUnitSupport(GSE_CALLABLE) const {
 			if (unit->m_owner != m_owner) { continue; }
 			const auto& definition = *unit->m_def;
 			const auto* design = player->GetWorkshop().FindChoice(definition.m_id);
-			const auto has_ability = [design](int ability) {
-				return design && (design->ability1 == ability || design->ability2 == ability);
+			const auto has_ability = [&definition, design](int ability) {
+				return definition.abilities.Has(ability) || (design && (design->ability1 == ability || design->ability2 == ability));
 			};
 			if (unit->GetTerraformHome() == static_cast<int64_t>(m_id)) {
 				roster.push_back(unit->Wrap(GSE_CALL));
@@ -38,7 +38,7 @@ gse::value::Object* Base::GetUnitSupport(GSE_CALLABLE) const {
 		}
 	}
 	const int assigned = std::min(police, PoliceLimit(ratings[social::Police]));
-	const int suppression = assigned * (ratings[social::Police] >= 3 ? 2 : 1) + std::min(assigned, enhanced);
+	const int suppression = (assigned + std::min(assigned, enhanced)) * (ratings[social::Police] >= 3 ? 2 : 1);
 	return VALUEEXT(gse::value::Object, GSE_CALL, {
 		{"units", VALUE(gse::value::Array,, roster)},
 		{"minerals", VALUE(gse::value::Int,, MineralSupport(ratings[social::Support], m_pops.size(), chargeable))},

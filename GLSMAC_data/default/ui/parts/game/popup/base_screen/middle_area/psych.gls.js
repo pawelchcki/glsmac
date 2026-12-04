@@ -17,11 +17,15 @@ return {
 			}
 		}
 		this.el.text({class:'base-screen-frame-text', left:264, top:12, text:'UNMODIFIED'});
-		let top = 50;
+		let top = 44;
+		for (step of [['Inhabitants',mood.drones],['Unmodified',mood.unmodified],['Police',mood.after_police]]) {
+			this.el.text({class:'base-screen-frame-text',left:15,top:top,text:step[0] + ': ' +
+				#to_string(mood.workers - step[1]) + ' workers, ' + #to_string(step[1]) + ' drones'}); top += 18;
+		}
 		for (row of [['Talents', mood.talents], ['Drones', mood.drones], ['Police suppression', mood.police],
 			['Facility and project suppression', mood.facilities]]) {
 			this.el.text({class:'base-screen-frame-text', left:15, top:top, text:row[0] + '  ' + #to_string(row[1])});
-			top += 24;
+			top += 18;
 		}
 	},
 };

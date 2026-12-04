@@ -8,11 +8,11 @@ namespace game::backend::base {
 inline int FreeSupport(int rating, int population) {
 	if (rating >= 3) { return std::max(4, population); }
 	if (rating <= -3) { return 0; }
-	return std::max(1, rating + 2);
+	return rating == 2 ? 4 : (rating >= 0 ? 2 : 1);
 }
 
 inline int MineralSupport(int rating, int population, int chargeable) {
-	return std::max(0, chargeable - FreeSupport(rating, population)) * (rating <= -4 ? 2 : 1);
+	return std::max(0, chargeable - FreeSupport(rating, population)) * (rating <= -3 ? 2 : 1);
 }
 
 inline int PoliceLimit(int rating) {

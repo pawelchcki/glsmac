@@ -1,5 +1,7 @@
 #pragma once
 
+#include "game/backend/base/ProductionState.h"
+
 #include <string>
 #include <memory>
 #include <vector>
@@ -18,6 +20,7 @@ namespace backend {
 class Game;
 
 namespace base { class Base; }
+namespace faction { class Faction; }
 
 namespace slot {
 class Slot;
@@ -114,6 +117,7 @@ public:
 		std::string command;
 		int64_t epoch = 0, owner = 0, issued_turn = 0, last_turn = 0;
 		int64_t target_x = 0, target_y = 0, origin_x = 0, origin_y = 0, cursor = 0, phase = 0;
+		int64_t waypoint_x = -1, waypoint_y = -1;
 	};
 
 	const automation_state_t& GetAutomationState() const { return m_automation; }
@@ -159,6 +163,23 @@ private:
 		movement_t movement = 0;
 		bool moved = false;
 	} m_probe_return;
+	struct SubversionReceipt {
+		struct Captive { size_t id; int64_t home; std::string expected; };
+		int64_t token;
+		size_t turn, base, home, donor;
+		faction::Faction* previous_faction;
+		map::tile::Tile* origin;
+		movement_t movement;
+		bool moved;
+		std::vector<Captive> captives;
+		std::string expected_actor, expected_base;
+		base::ProductionState previous_production;
+	};
+	std::unique_ptr<SubversionReceipt> m_subversion;
+	int64_t m_subversion_token = 0;
+	int64_t Subvert( GSE_CALLABLE, int64_t unit_id, int64_t base_id, int64_t home_id );
+	void UndoSubversion( GSE_CALLABLE, int64_t token );
+	gse::Value* CasualtyRestorer( GSE_CALLABLE, bool complete );
 	int64_t ReturnProbe(GSE_CALLABLE, int64_t target_id, int64_t home_id);
 	void UndoProbeReturn(GSE_CALLABLE, int64_t token);
 	bool m_monolith_upgrade = false;

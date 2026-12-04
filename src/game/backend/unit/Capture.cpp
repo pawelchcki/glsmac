@@ -12,7 +12,11 @@
 
 namespace game::backend::unit {
 
-int Unit::FieldSubversionCost() const { return m_def->abilities.Has( 12 ) ? 14 : 7; }
+int Unit::FieldSubversionCost() const {
+	const auto& combat = m_def->GetCombat();
+	const int equipment = std::max(1, combat.offense) + std::max(1, combat.defense);
+	return (7 * equipment * combat.reactor / 2) * (m_def->abilities.Has(12) ? 2 : 1);
+}
 
 void Unit::SetAllegiance( GSE_CALLABLE, slot::Slot* owner, int64_t home ) {
 	auto* number = VALUE( gse::value::Int,, owner->GetIndex() );

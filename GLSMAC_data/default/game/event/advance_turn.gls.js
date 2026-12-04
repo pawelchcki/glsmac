@@ -3,6 +3,8 @@ return {
 
 	validate: (e) => {
 		if (#include('../transcendence').winner(e.game) != null) { return 'Ascent to Transcendence completed'; }
+		if (#typeof(e.game.get) == 'Callable' && e.game.get('eliminated_' + #to_string(e.caller)) == true) { return 'Faction eliminated'; }
+		if (#include('../combat_encounter').pending(e.game) != null) { return 'Finish the pending encounter'; }
 		if (e.caller != 0) {
 			return 'Only host can advance turn';
 		}

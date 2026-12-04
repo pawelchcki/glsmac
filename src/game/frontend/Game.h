@@ -4,6 +4,7 @@
 namespace gse::tests::mocks { struct UnitBodyCensusFixture; }
 #endif
 
+#include <deque>
 #include <unordered_set>
 #include <unordered_map>
 
@@ -411,6 +412,11 @@ private:
 	rr::id_t m_tile_at_request_id = 0;
 	backend::tile_query_purpose_t m_tile_at_query_purpose = backend::TQP_NONE;
 
+	struct OrderPointer { backend::tile_query_purpose_t phase; int x, y; };
+	std::deque<OrderPointer> m_order_pointer_queue;
+	OrderPointer m_order_pointer = {backend::TQP_NONE,0,0};
+	bool m_order_dragging = false;
+	void QueueOrderPointer(backend::tile_query_purpose_t phase, int x, int y);
 	void CancelTileAtRequest();
 	void GetTileAtScreenCoords( const backend::tile_query_purpose_t tile_query_purpose, const size_t screen_x, const size_t screen_inverse_y ); // async, y needs to be upside down
 	const bool IsTileAtRequestPending() const;

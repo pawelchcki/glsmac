@@ -426,6 +426,8 @@ private:
 	technology::Research m_research;
 	diplomacy::World m_diplomacy;
 	council::Council m_council;
+	void BindCombat( GSE_CALLABLE, gse::value::object_properties_t& properties );
+	void BindEspionage( GSE_CALLABLE, gse::value::object_properties_t& properties );
 	void BindRelationships( GSE_CALLABLE, gse::value::object_properties_t& properties );
 	social::Relationships m_relationships;
 	struct research_receipt_t {

@@ -1,8 +1,10 @@
 const behavior = #include('./_behavior');
+// Release each mounted city fixture at the native collection boundary.
+const scenario = (name,run) => { behavior.group_staged([{name:name,run:run}]); };
 const fixture = #include('./_base_operations_fixture');
 const model = #include('../default/game/base_governor');
 const handler = #include('../default/game/event/set_base_governor');
-behavior.scenario('City governor controls retain their per-base flags and switch the live project', () => {
+scenario('City governor controls retain their per-base flags and switch the live project', () => {
 	const f = fixture();
 	const start = f.base.get_production();
 	f.native.with_write(() => { f.base.restore_production({choice_id: 'FORMERS', minerals: 9, last_processed_turn: start.last_processed_turn}, ''); });
@@ -28,7 +30,7 @@ behavior.scenario('City governor controls retain their per-base flags and switch
 	sample('return-map');
 	f.view.root.remove();
 });
-behavior.scenario('Advanced settings edit a draft then submit selected bases with stale request protection', () => {
+scenario('Advanced settings edit a draft then submit selected bases with stale request protection', () => {
 	const f = fixture(); f.open_menu(); f.report.all.emit('click', {}); f.report.advanced.emit('click', {});
 	test.assert(#sizeof(f.report.settings.rows) == 19 && f.report.settings.rows[15].active);
 	f.report.settings.rows[15].emit('click', {}); f.report.settings.cancel.emit('click', {});
@@ -47,7 +49,7 @@ behavior.scenario('Advanced settings edit a draft then submit selected bases wit
 	f.report.tabs[2].emit('click', {}); test.assert(f.report.tabs[2].active);
 	f.escape(); f.view.root.remove();
 });
-behavior.scenario('Advanced Settings can switch a single city off and then apply to both owned cities', () => {
+scenario('Advanced Settings can switch a single city off and then apply to both owned cities', () => {
 	const f = fixture(); let site = null;
 	for (tile of f.base.get_tile().get_surrounding_tiles()) {
 		if (site == null && tile.get_base() == null && !tile.is_water) { site = tile; }
@@ -72,8 +74,8 @@ behavior.scenario('Advanced Settings can switch a single city off and then apply
 	apply(false); states(true,true);
 	f.escape(); f.view.root.remove();
 });
-for (active of [true,false]) {
-	behavior.scenario('Conquer Scout completion chooses the next empty-queue item with Governor ' + #to_string(active), () => {
+const completion = (active) => {
+	scenario('Conquer Scout completion chooses the next empty-queue item with Governor ' + #to_string(active), () => {
 		const f = fixture(); const city = f.base;
 		f.game.get_settings().global.rules.set_classic_governors(true);
 		f.game.get_settings().global.map.preset_level = 2;
@@ -94,4 +96,5 @@ for (active of [true,false]) {
 		#print('GOVERNOR_COMPLETED ' + (active ? 'on' : 'off') + ' ' + next + ' ' + #to_string(price));
 		f.view.root.remove();
 	});
-}
+};
+completion(true); completion(false);

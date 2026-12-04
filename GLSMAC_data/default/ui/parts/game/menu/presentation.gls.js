@@ -21,7 +21,7 @@ const append_groups = (result, items, ranges, exclusions) => {
 			if (index >= #sizeof(items)) { throw Error('Missing installed in-game source slot'); }
 			let include = true;
 			for (excluded of exclusions) { if (excluded == index) { include = false; } }
-			if (items[index].only_for_transport == true || include || #is_defined(items[index].logistics_action)) { result :+ items[index]; }
+			if (items[index].only_for_battery == true || items[index].only_for_transport == true || include || #is_defined(items[index].logistics_action)) { result :+ items[index]; }
 		}
 	}
 };
@@ -45,6 +45,7 @@ return (id, source, terrain) => {
 			const text = #uppercase(entry.label);
 			if (text == 'SET HOME BASE') { entry.logistics_action = 'set_unit_home'; }
 			if (text == 'CONVOY RESOURCES' || text == 'SUPPLY CONVOY' || text == 'SUPPLY CONVOY...' || text == 'CONVOY RESOURCES...') { entry.logistics_action = 'unit_convoy'; }
+			entry.only_for_battery = text == 'LONG RANGE FIRE' || text == 'LONG-RANGE FIRE' || (text + '')[0::7] == 'BOMBARD';
 		}
 		items :+ entry;
 	}

@@ -350,6 +350,11 @@ WRAPIMPL_BEGIN( UnitManager )
 			}
 			return VALUE( gse::value::Int,, count );
 		} ) },
+		{ "get_units", NATIVE_CALL( this ) {
+			N_EXPECT_ARGS(0); gse::value::array_elements_t result;
+			for (const auto& entry : m_units) { result.push_back(entry.second->Wrap(GSE_CALL)); }
+			return VALUE(gse::value::Array,, result);
+		} ) },
 		{ "get_units_of_type", NATIVE_CALL( this ) {
 			N_EXPECT_ARGS(1); N_GETVALUE(id, 0, String);
 			gse::value::array_elements_t result;
@@ -469,6 +474,8 @@ WRAPIMPL_BEGIN( UnitManager )
 				N_GETPROP( morale, unit_def, "morale", String );
 				N_GETPROP( unit_type, unit_def, "type", String );
 				N_GETPROP_OPT_BOOL( can_terraform, unit_def, "can_terraform" );
+				N_GETPROP_OPT( int64_t, flags, unit_def, "ability_flags", Int, 0 );
+				if ( flags < 0 || flags > Def::MAX_ABILITY_FLAGS ) { GSE_ERROR( gse::EC.INVALID_CALL, "Invalid unit ability flags" ); }
 				Def::combat_t combat;
 				const auto combat_it = unit_def.find( "combat" );
 				if ( combat_it != unit_def.end() ) {
@@ -534,6 +541,7 @@ WRAPIMPL_BEGIN( UnitManager )
 						);
 
 						def->SetCombat( combat );
+						def->SetAbilityFlags( flags );
 						def->SetCanTerraform( can_terraform );
 						DefineUnit( def );
 

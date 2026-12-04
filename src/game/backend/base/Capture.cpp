@@ -52,6 +52,7 @@ bool Base::TryConquest( GSE_CALLABLE, unit::Unit& actor, const bool allow_approa
 	if ( m_pops.size() < 2 || tile->IsLocked() || m_owner == slot || slot->GetIndex() >= 7 || m_owner->GetIndex() >= 7 ||
 		actor.m_health <= 0 || actor.m_animation_id || actor.GetTile()->IsLocked() || actor.m_def->GetMovementType() != unit::MT_LAND ||
 		( actor.m_def->m_id != "ScoutPatrol" && actor.m_def->GetCombat().offense <= 0 ) ) { return false; }
+	if ( actor.GetTile()->is_water_tile && !tile->is_water_tile && !actor.m_def->abilities.Has(3) ) { return false; }
 	if ( actor.GetTile() != tile && ( !allow_approach || !actor.HasMovesLeft() || !actor.GetTile()->IsAdjactentTo( tile ) ) ) { return false; }
 	if ( !game.GetDiplomacy().Query( slot->GetIndex(), m_owner->GetIndex(), diplomacy::State::VENDETTA ) ||
 		std::ranges::any_of( tile->units, [slot]( const auto& occupant ){ return occupant.second->m_owner != slot; } ) ) { return false; }

@@ -6,6 +6,8 @@ return (p) => {
 		if (e.code == 'O' && e.modifiers == {ctrl: true} && !p.modules.popup.is_shown()) {
 			p.modules.popup.show('advanced_preferences'); return true;
 		}
+		if (e.code == 'F' && e.modifiers == {} && #is_defined(p.modules.combat_target) && !p.modules.popup.is_shown() &&
+			p.modules.combat_target.fire()) { return true; }
 		if (p.modules.workshop.handle_key(e)) { return true; }
 		if (e.code == 'TAB' && (e.modifiers == {} || e.modifiers == {shift: true}) &&
 			#is_defined(p.modules.terraforming_target) && p.modules.terraforming_target.is_active()) {
@@ -14,6 +16,7 @@ return (p) => {
 			return false;
 		}
 		if (e.modifiers == {} && e.code == 'ESCAPE') {
+			if (#is_defined(p.modules.combat_target) && p.modules.combat_target.is_active()) { p.modules.combat_target.cancel(); return true; }
 			if (#is_defined(p.modules.terraforming_target) && p.modules.terraforming_target.is_active()) {
 				p.modules.terraforming_target.cancel(); return true;
 			}

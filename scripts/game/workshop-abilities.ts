@@ -153,6 +153,15 @@ export const abilities = [
     "Gains morale upgrade",
   ),
   ability(
+    15n,
+    "Heavy Artillery",
+    "Poly",
+    1n,
+    "landCombat",
+    "",
+    "Long-range fire",
+  ),
+  ability(
     16n,
     "Clean Reactor",
     "BioEng",

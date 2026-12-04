@@ -18,6 +18,7 @@ const configure = (game, grants, definition) => {
 	game.set('probe_operation', null);
 	game.set('probe_enabled', definition != null);
 	game.set('starting_colony_pods',grants.pods);
+	game.set('starting_combat_grants',#is_defined(grants.combat) ? grants.combat : {});
 	game.set('starting_probe_teams',definition != null ? grants.probes : {});
 	if (definition == null) { return; }
 	game.on('event_result', (e) => {

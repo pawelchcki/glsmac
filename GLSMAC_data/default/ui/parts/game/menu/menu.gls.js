@@ -181,6 +181,7 @@ return {
 			}
 		}
 		#include('unit_orders')(this, p);
+		#include('combat_orders')(this, p);
 		#include('terraform_orders')(this, p);
 		#include('colony_orders')(this, p);
 		#include('unit_logistics')(this, p);
@@ -245,7 +246,7 @@ return {
 	refresh_action: () => {
 		let former = false;
 		let colony = false;
-		let colony_base = false; let loaded = false; let home = false; let convoy = false;
+		let colony_base = false; let battery = false; let loaded = false; let home = false; let convoy = false;
 		if (this.game != null && this.selected_unit_id != null) {
 			const units = this.game.get_um();
 			if (units.has_unit(this.selected_unit_id)) {
@@ -256,6 +257,7 @@ return {
 					convoy = unit.can_convoy == true && city == null;
 				}
 				loaded = #typeof(unit.cargo_count) == 'Int' && unit.cargo_count > 0;
+				battery = #include('../../../../game/event/bombard_tile').battery(unit);
 				former = unit.get_def().can_terraform;
 				colony = unit.def == 'ColonyPod' || unit.def == 'SeaEscapePod' || unit.get_def().weapon == 17;
 				colony_base = colony && unit.get_tile().get_base() != null;
@@ -269,7 +271,7 @@ return {
 			row.visible = false;
 			if (#is_defined(row.entry.separator)) { separator = row; }
 			else {
-				const omit = (!loaded && row.entry.only_for_transport == true) || (former && row.entry.omit_for_former) || (colony && row.entry.omit_for_colony) || (!colony && row.entry.only_for_colony) ||
+				const omit = (!battery && row.entry.only_for_battery == true) || (!loaded && row.entry.only_for_transport == true) || (former && row.entry.omit_for_former) || (colony && row.entry.omit_for_colony) || (!colony && row.entry.only_for_colony) ||
 					(colony_base && row.entry.only_for_free_colony) || (!colony_base && row.entry.only_for_base_colony);
 				if (!omit && (!#is_defined(row.entry.logistics_action) || (row.entry.logistics_action == 'set_unit_home' ? home : convoy))) {
 					row.visible = true;

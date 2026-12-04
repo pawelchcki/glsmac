@@ -1,6 +1,7 @@
 // Functional, deterministic application policy for the ten installed commands.
 // Source labels are not observations of the original automation algorithm.
 // Persistent intent lives exclusively in the native unit's v1 pure-data codec.
+const patrol = #include('./patrol');
 const orders = #include('./unit_orders');
 const vocabulary = #include('./terraforming_actions');
 const work = #include('./terraforming');
@@ -119,6 +120,7 @@ const search = (game, unit, plan, exact_target) => {
 const choose = (game, unit, plan) => {
  const tile = unit.get_tile(); const pending = unit.get_terraforming();
  if (plan.cursor >= 1000000) { return {kind:'stop',action:'',x:tile.x + 0,y:tile.y + 0}; }
+ if (plan.command == 'patrol') { return patrol.decision(game,unit,plan,search); }
  if (pending.active) {
   if (pending.tile_x != tile.x || pending.tile_y != tile.y) { return {kind:'stop',action:'',x:tile.x + 0,y:tile.y + 0}; }
   return {kind:'work',action:pending.action,x:tile.x + 0,y:tile.y + 0};
@@ -156,11 +158,15 @@ const validate_selection = (e) => {
  const reason = orders.validate(e,false); if (#is_defined(reason)) { return reason; }
  const unit = orders.resolve(e.game,e.data);
  if (!#is_defined(unit.get_automation)) { return 'Native worker plan storage is unavailable'; }
- if (#typeof(e.data.command) != 'String' || (e.data.command != 'cancel' && !known(e.data.command))) { return 'Unknown worker plan command'; }
+ if (#typeof(e.data.command) != 'String' || (e.data.command != 'cancel' && e.data.command != 'patrol' && !known(e.data.command))) { return 'Unknown worker plan command'; }
  const old = unit.get_automation();
  if (#is_defined(e.data.expected_epoch) && (#typeof(e.data.expected_epoch) != 'Int' || e.data.expected_epoch != old.epoch)) { return 'Worker plan selection is stale'; }
  if (old.epoch >= limit) { return 'Automation identities exhausted'; }
  if (e.data.command == 'cancel') { if (old.command == '') { return 'Unit has no automation plan'; } return; }
+ if (e.data.command == 'patrol') {
+  if (unit.def != 'ScoutPatrol' || !unit.needs_orders()) { return 'Select a ready Scout Patrol'; }
+  return;
+ }
  if (!unit.get_def().can_terraform || unit.health != unit.get_def().health_max || unit.movement <= 0.0 ||
   unit.movement > unit.get_def().movement_per_turn || (!unit.is_land && !unit.is_water)) { return 'Automation requires a healthy mobile worker'; }
  if (unit.is_water && e.data.command != 'auto_remove_fungus' && e.data.command != 'auto_former' && e.data.command != 'auto_home_base') { return 'This plan requires land improvements'; }
@@ -169,6 +175,12 @@ const validate_selection = (e) => {
 const validate = (e) => {
  const reason = validate_selection(e); if (#is_defined(reason)) { return reason; }
  if (#typeof(e.data.expected_epoch) != 'Int') { return 'Worker plan requires its observed native epoch'; }
+ if (e.data.command == 'patrol') {
+  const d = e.data; const tile = orders.resolve(e.game,d).get_tile();
+  if (!coordinate(e.game,d.target_x,d.target_y) || (tile.x == d.target_x && tile.y == d.target_y)) { return 'Invalid patrol destination'; }
+  if (!(d.waypoint_x == (0 - 1) && d.waypoint_y == (0 - 1)) && (!coordinate(e.game,d.waypoint_x,d.waypoint_y) ||
+   (tile.x == d.waypoint_x && tile.y == d.waypoint_y) || (d.target_x == d.waypoint_x && d.target_y == d.waypoint_y))) { return 'Invalid patrol waypoint'; }
+ }
  if (e.data.command == 'road_to' || e.data.command == 'tube_to') {
   if (!coordinate(e.game,e.data.target_x,e.data.target_y)) { return 'Routing target must be an actual map coordinate'; }
   const target_base = e.game.get_tm().get_tile(e.data.target_x,e.data.target_y).get_base();
@@ -230,7 +242,11 @@ return {
    const plan = {version:2,command:e.data.command,epoch:next_epoch(unit),owner:unit.owner + 0,issued_turn:e.game.get_turn() + 0,last_turn:0,
     target_x:tile.x + 0,target_y:tile.y + 0,origin_x:place.x + 0,origin_y:place.y + 0,cursor:0,phase:1};
    if (home_base != null) { plan.target_x = place.x + 0; plan.target_y = place.y + 0; if (tile != place) { plan.phase = 0; } }
-   if (e.data.command == 'road_to' || e.data.command == 'tube_to') { plan.target_x = e.data.target_x; plan.target_y = e.data.target_y; }
+   if (e.data.command == 'patrol') {
+    plan.waypoint_x = e.data.waypoint_x + 0; plan.waypoint_y = e.data.waypoint_y + 0;
+    plan.phase = plan.waypoint_x < 0 ? 1 : 0;
+   }
+   if (e.data.command == 'road_to' || e.data.command == 'tube_to' || e.data.command == 'patrol') { plan.target_x = e.data.target_x; plan.target_y = e.data.target_y; }
    unit.set_automation(plan); enqueue(e.game,unit);
   }
   receipt.expected_plan = unit.get_automation(); receipt.expected_work = unit.get_terraforming(); receipt.expected_order = unit.get_order();
@@ -264,16 +280,28 @@ return {
   const plan = unit.get_automation(); const operation = decision(e.game,unit,plan); const resolved = e.resolved;
   if (resolved.kind != operation.kind || resolved.action != operation.action || resolved.x != operation.x || resolved.y != operation.y ||
    #typeof(resolved.movement_successful) != 'Bool') { throw Error('Worker plan operation changed before apply'); }
-  const receipt = {owner:unit.owner + 0,turn:e.game.get_turn() + 0,plan:plan,operation:operation,kind:operation.kind,previous_work:unit.get_terraforming(),previous_movement:unit.movement + 0.0,previous_moved:unit.moved_this_turn == true}; receipt.unit = unit;
+  const receipt = {owner:unit.owner + 0,turn:e.game.get_turn() + 0,plan:#clone(plan),operation:operation,kind:operation.kind,previous_work:unit.get_terraforming(),previous_movement:unit.movement + 0.0,previous_moved:unit.moved_this_turn == true}; receipt.unit = unit;
   if (operation.kind == 'work') {
    const error = work.validate_plan_step(e.game,unit,operation.action); if (#is_defined(error)) { throw Error(error); }
    receipt.effect = primitive.apply_plan(e.game,unit,operation.action);
   } else if (operation.kind == 'move') {
    const event = move_event(e.game,unit,operation,{is_movement_successful:resolved.movement_successful});
    const error = movement.validate(event); if (#is_defined(error)) { throw Error(error); }
+   if (plan.command == 'patrol' && resolved.movement_successful) {
+    event.on_finished = () => {
+     if (!patrol.advance(e.game,unit,#clone(receipt.plan),operation)) {
+      const state={stage:'call',actor:unit.id + 0,target:0,turn:e.game.get_turn()};
+      for (tile of unit.get_tile().get_surrounding_tiles()) {
+       for (other of tile.get_units()) { if (other.owner!=unit.owner && other.owner<7) { state.peer=other.owner + 0; } }
+      }
+      e.game.set('combat_encounter',state); e.game.trigger('combat_presentation',state);
+     }
+    };
+   }
    receipt.effect = movement.apply(event);
   }
-  if (operation.kind == 'stop') { stop(e.game,unit); }
+  const interrupted = plan.command == 'patrol' && resolved.movement_successful && !patrol.advance(e.game,unit,plan,operation);
+  if (operation.kind == 'stop' || interrupted) { stop(e.game,unit); }
   else { if (operation.kind == 'arrive') { plan.phase = 1; } if (operation.kind == 'work') { plan.last_turn = e.game.get_turn() + 0; } plan.cursor = plan.cursor + 1; unit.set_automation(plan); }
   receipt.expected_plan = unit.get_automation(); receipt.expected_order = unit.get_order(); receipt.expected_work = unit.get_terraforming();
   if (operation.kind != 'move') { receipt.expected_movement = unit.movement + 0.0; receipt.expected_moved = unit.moved_this_turn == true; }

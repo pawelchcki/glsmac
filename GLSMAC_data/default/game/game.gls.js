@@ -53,6 +53,8 @@ return (glsmac) => {
 			});
 
 			units.configure(game);
+			game.set('computer_combat_enabled', true);
+			game.set('faction_combat_morale',#is_defined(starting_units.morale) ? starting_units.morale : {});
 			const document = glsmac.load_smac_text('alphax.txt', 'rules');
 			const components = {chassis: document.rows('CHASSIS'), weapon: document.rows('WEAPONS'),
 				armor: document.rows('DEFENSES'), reactor: document.rows('REACTORS')};

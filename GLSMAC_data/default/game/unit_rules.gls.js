@@ -83,6 +83,20 @@ return {
 			sea_former.source_components.prototype = null; sea_former.source_components.chassis = 3;
 			sea_former.application_recipe = 'foil-terraform-module-v1';
 		}
+		const guns = [];
+		// Predefined design rows follow the count header. Only import the
+		// observed combat module and its declared heavy artillery bit.
+		for (let slot = 23; slot + 1 < #sizeof(rows); slot++) {
+			const row = rows[slot + 1];
+			if (#sizeof(row) >= 10 && field(row,9) == '00000000001000000000000000') {
+				const c = find(chassis,0,field(row,1)).row; const w = find(weapons,1,field(row,2)).row;
+				const a = find(armors,1,field(row,3)).row;
+				if (integer(c,9,0,2) == 0 && integer(w,3,0,14) == 0) {
+					guns :+ {id:'Artillery_' + #to_string(slot), slot:slot + 0, name:field(row,0), movement:integer(c,8,1,8),
+						weapon_mode:0, ability_flags:32768, combat:{kind:'conventional',offense:integer(w,2,1,99),defense:integer(a,2,1,99),reactor:1}};
+				}
+			}
+		}
 		const morale = document.rows('MORALE');
 		if (#sizeof(morale) != 7) { throw Error('SMAC morale table requires seven levels'); }
 		const standard = []; const native = [];
@@ -91,7 +105,7 @@ return {
 			if (normal_name == '' || native_name == '') { throw Error('Missing SMAC morale name'); }
 			standard :+ {name: normal_name}; native :+ {name: native_name};
 		}
-		return {crawler: crawler, domain_units: #include('./domain_units').parse(document), definitions: definitions, probe_team: #include('./probe_rules').parse(document), sea_former: sea_former, standard_morale: standard, native_morale: native};
+		return {artillery:guns, crawler: crawler, domain_units: #include('./domain_units').parse(document), definitions: definitions, probe_team: #include('./probe_rules').parse(document), sea_former: sea_former, standard_morale: standard, native_morale: native};
 	},
 	materialize_sea_former: (um, rules) => {
 		if (!#is_defined(rules.sea_former) || rules.sea_former == null) { return null; }

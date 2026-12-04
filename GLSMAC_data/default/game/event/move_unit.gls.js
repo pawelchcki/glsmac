@@ -3,6 +3,7 @@ const evaluate_cost = cost_policy.evaluate;
 
 // Installed manual p102 describes ships in bases as in port. This bounded
 // noncombat entry uses actual owned coastal bases; it cannot cross inland.
+const crosses_zoc = #include('../zone_of_control');
 const friendly = #include('../pact').friendly;
 const owned_port = (game, actor, tile) => {
  const base = tile.get_base();
@@ -26,7 +27,7 @@ const validate_edge = (game, actor, src_tile, dst_tile) => {
  if (actor.is_water && dst_tile.is_land) {
   if (!owned_port(game,actor,dst_tile) || (!src_tile.is_water && !owned_port(game,actor,src_tile))) { return 'Water units can\'t move to land tile'; }
  }
- if (#include('../zone_of_control')(game,actor,src_tile,dst_tile)) { return 'Cannot move between enemy zones of control'; }
+ if (crosses_zoc(game,actor,src_tile,dst_tile)) { return 'Cannot move between enemy zones of control'; }
  for (occupant of dst_tile.get_units()) {
   if (!friendly(game, actor.owner, occupant.owner)) { return 'Destination tile contains foreign units (combat not implemented yet)'; }
  }
@@ -150,6 +151,7 @@ return {
 					}
 				}
 			}
+			if (#typeof(e.on_finished) == 'Callable') { e.on_finished(); }
 			if (automation_epoch > 0 && e.resolved.is_movement_successful) {
 				#include('../terraforming_automation').after_move(e.game,unit_id,owner,automation_epoch,automation_cursor,turn);
 			}

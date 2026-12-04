@@ -33,6 +33,10 @@ enum class order_t : uint8_t {
 	CONVOY_ENERGY = 7,
 };
 
+inline bool IsConvoy( const order_t order ) {
+	return order >= order_t::CONVOY_NUTRIENTS && order <= order_t::CONVOY_ENERGY;
+}
+
 typedef float movement_t;
 
 typedef float health_t;

@@ -17,23 +17,32 @@ export function has(flags: bigint, ability: bigint): boolean {
   return (flags & (1n << ability)) !== 0n;
 }
 export function combat(e: Encounter) {
+  const modifier = abilityMultipliers(e);
+  if (!e.psi && !e.nativeTarget && has(e.attack, 24n) && !has(e.defense, 25n)) {
+    const rank = Number(e.defenderMorale);
+    modifier.defense *= (6 + Math.max(0, rank - 1)) / (6 + rank);
+  }
+  return modifier;
+}
+
+// Soporific Gas changes the morale rank before these strength multipliers.
+export function abilityMultipliers(
+  e: Omit<Encounter, "nativeTarget" | "defenderMorale">,
+) {
+  const active = (bit: bigint) => has(e.attack, bit) && !has(e.defense, 25n);
+  const defending = (bit: bigint) => has(e.defense, bit) && !has(e.attack, 25n);
   let offense = 1;
   let defense = 1;
-  const wave = has(e.attack, 25n);
   if (e.psi) {
-    if (has(e.attack, 11n)) offense *= 1.5;
-    if (!wave && has(e.defense, 18n)) defense *= 1.5;
+    if (active(11n)) offense *= 1.5;
+    if (defending(18n)) defense *= 1.5;
     if (e.neuralAmplifier) defense *= 1.5;
   } else {
-    if (e.airAttack && e.airTarget && has(e.attack, 5n)) offense *= 2;
-    if (e.airAttack && !wave && has(e.defense, 8n)) defense *= 2;
-    if (e.fastLand && !wave && has(e.defense, 9n)) defense *= 1.5;
-    if (e.perimeter && !has(e.attack, 17n)) defense *= 2;
-    if (e.nerveGas && has(e.attack, 20n)) offense *= 1.5;
-    if (!e.nativeTarget && has(e.attack, 24n)) {
-      const rank = Number(e.defenderMorale);
-      defense *= (6 + Math.max(0, rank - 1)) / (6 + rank);
-    }
+    if (e.airAttack && active(5n)) offense *= e.airTarget ? 2 : 0.5;
+    if (e.airAttack && defending(8n)) defense *= 2;
+    if (e.fastLand && defending(9n)) defense *= 1.5;
+    if (e.perimeter && !active(17n)) defense *= 2;
+    if (e.nerveGas && active(20n)) offense *= 1.5;
   }
   return { offense, defense };
 }
@@ -67,6 +76,34 @@ function forecastOdds(attack: number, defense: number) {
   return String((a / x) * scale) + " TO " + String((d / x) * scale);
 }
 
+export function modifierLabels(
+  e: Pick<
+    Encounter,
+    | "attack"
+    | "defense"
+    | "airAttack"
+    | "airTarget"
+    | "fastLand"
+    | "nerveGas"
+    | "perimeter"
+  > & { mobileInOpen: boolean; transportTarget: boolean },
+) {
+  const modifiers: string[] = [];
+  if (e.mobileInOpen) modifiers.push("MOBILE IN OPEN +25%");
+  if (e.transportTarget) modifiers.push("NON COMBAT -50%");
+  if (e.airAttack && e.airTarget && has(e.attack, 5n) && !has(e.defense, 25n))
+    modifiers.push("AIR-TO-AIR +100%");
+  if (e.airAttack && has(e.defense, 8n) && !has(e.attack, 25n))
+    modifiers.push("TRACKING +100%");
+  if (e.fastLand && has(e.defense, 9n) && !has(e.attack, 25n))
+    modifiers.push("JAMMER +50%");
+  if (e.nerveGas && has(e.attack, 20n) && !has(e.defense, 25n))
+    modifiers.push("NERVE GAS +50%");
+  if (e.perimeter && (!has(e.attack, 17n) || has(e.defense, 25n)))
+    modifiers.push("PERIMETER DEFENSE +100%");
+  return modifiers;
+}
+
 export function fieldStrength(
   e: Encounter & {
     weapon: bigint;
@@ -97,20 +134,8 @@ export function fieldStrength(
     ((6 + Number(e.defenderMorale)) / 8) *
     (e.transportTarget ? 0.5 : 1) *
     modifier.defense;
-  const modifiers: string[] = [];
-  if (e.mobileInOpen) modifiers.push("MOBILE IN OPEN +25%");
-  if (e.transportTarget) modifiers.push("NON COMBAT -50%");
-  if (e.airAttack && e.airTarget && has(e.attack, 5n))
-    modifiers.push("AIR-TO-AIR +100%");
-  if (e.airAttack && has(e.defense, 8n) && !has(e.attack, 25n))
-    modifiers.push("TRACKING +100%");
-  if (e.fastLand && has(e.defense, 9n) && !has(e.attack, 25n))
-    modifiers.push("JAMMER +50%");
-  if (e.nerveGas && has(e.attack, 20n)) modifiers.push("NERVE GAS +50%");
-  if (e.perimeter && !has(e.attack, 17n))
-    modifiers.push("PERIMETER DEFENSE +100%");
   return {
-    modifiers,
+    modifiers: modifierLabels(e),
     odds: forecastOdds(
       attack * Number(e.attackerPower),
       defense * Number(e.defenderPower),

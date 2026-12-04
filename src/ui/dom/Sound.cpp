@@ -159,7 +159,7 @@ void Sound::SetVolume( const float volume ) {
 
 void Sound::Play() {
 	if ( m_sound ) {
-		NEWV( actor, scene::actor::Sound, "UI::SoundEffect", m_sound );
+		NEWV( actor, scene::actor::Sound, "UI::SoundEffect", m_sound, !m_repeatable );
 		actor->SetRepeatable( m_repeatable );
 		actor->SetStartDelay( m_start_delay );
 		actor->SetVolume( m_volume );

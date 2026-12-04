@@ -140,6 +140,7 @@ public:
 		struct {
 			size_t x;
 			size_t y;
+			bool center;
 		} tile_select;
 		struct {
 			size_t unit_id;
