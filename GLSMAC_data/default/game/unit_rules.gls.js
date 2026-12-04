@@ -83,6 +83,16 @@ return {
 			sea_former.source_components.prototype = null; sea_former.source_components.chassis = 3;
 			sea_former.application_recipe = 'foil-terraform-module-v1';
 		}
+		// A mobile opening Scout uses the installed Speeder chassis with the
+		// basic Patrol's weapon and armor. Compact rules may omit that chassis.
+		let rover = null;
+		if (#sizeof(chassis) > 1 && field(chassis[1],0) == 'Speeder') {
+			rover = #clone(definitions[2]);
+			rover.id = 'ScoutRover'; rover.name = 'Scout Rover';
+			rover.prerequisite = field(chassis[1],14);
+			rover.movement = integer(chassis[1],8,1,8);
+			rover.source_components.prototype = null; rover.source_components.chassis = 1;
+		}
 		const guns = [];
 		// Predefined design rows follow the count header. Only import the
 		// observed combat module and its declared heavy artillery bit.
@@ -105,7 +115,7 @@ return {
 			if (normal_name == '' || native_name == '') { throw Error('Missing SMAC morale name'); }
 			standard :+ {name: normal_name}; native :+ {name: native_name};
 		}
-		return {artillery:guns, crawler: crawler, domain_units: #include('./domain_units').parse(document), definitions: definitions, probe_team: #include('./probe_rules').parse(document), sea_former: sea_former, standard_morale: standard, native_morale: native};
+		return {opening_rover:rover, artillery:guns, crawler: crawler, domain_units: #include('./domain_units').parse(document), definitions: definitions, probe_team: #include('./probe_rules').parse(document), sea_former: sea_former, standard_morale: standard, native_morale: native};
 	},
 	materialize_sea_former: (um, rules) => {
 		if (!#is_defined(rules.sea_former) || rules.sea_former == null) { return null; }

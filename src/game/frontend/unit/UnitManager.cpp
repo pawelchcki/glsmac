@@ -261,6 +261,7 @@ void UnitManager::SelectUnit( Unit* unit, const bool actually_select_unit ) {
 	// Explicit owned-unit focus is independent of the automatic readiness
 	// list. Activate can focus a held/exhausted unit without giving it moves.
 	if ( actually_select_unit && m_selected_unit->IsOwned() && m_game->IsTurnActive() ) {
+		m_fresh_turn_selection = false;
 		auto* most_important_unit = m_game->GetSelectedTileMostImportantUnit();
 		if ( most_important_unit && m_selected_unit != most_important_unit ) {
 			most_important_unit->Hide();
@@ -390,6 +391,16 @@ void UnitManager::WaitForNextUnit() {
 		},
 		[ this ]() { m_game->SelectSelectedTile(); }
 	);
+}
+
+void UnitManager::ChangeLocalSeat() {
+	ResetSelectionCycle();
+	DeselectUnit();
+	m_previously_deselected_unit = nullptr;
+	m_selectable_units.clear();
+	for ( auto& [id, unit] : m_units ) {
+		unit->RefreshOwnership( m_game->GetMySlotIndex() );
+	}
 }
 
 void UnitManager::ResetSelectionCycle() { m_selection.Reset(); m_fresh_turn_selection = true; }

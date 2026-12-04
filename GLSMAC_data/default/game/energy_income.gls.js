@@ -11,7 +11,7 @@ const income = (game, owner) => {
 	for (base of game.get_bm().get_bases()) {
 		if (base.get_owner().id == owner) {
 			const intake = base.get_intake(); const consumption = base.get_consumption();
-			const economy = allocation.get(base, intake.ENERGY - consumption.ENERGY).economy;
+			const economy = allocation.get(base, intake.ENERGY - consumption.ENERGY,game.get_turn(),true).economy;
 			// Debt, bankruptcy and forced sales are not invented here. Existing
 			// positive economy generation funds the real finite native treasury.
 			const earned = #max(0, economy.value + economy.bonus);
@@ -58,6 +58,28 @@ const plan = (game) => {
 	return result;
 };
 return {
+	configure: (game) => {
+		const collect = (id) => {
+			if (!game.is_master() || #sizeof(game.get_players()) != 7 || !#include('computer_production').offline(game)) { return; }
+			const player = game.get_player(id); const turn = game.get_turn();
+			const ledger = player.get_energy_state();
+			if (player.type == 'human' && ledger.initialized && ledger.last_income_turn < turn) {
+				game.event('credit_energy_income',{player_id:id + 0,turn_id:turn,income:income(game,id),
+					expected_balance:ledger.credits + 0,local_upkeep:true});
+			}
+		};
+		// At planetfall the human's first income follows creation of the
+		// capital's first citizen. Rivals still have only their source grants.
+		game.on('event_result',(e) => {
+			if (e.success && e.name == 'add_base_pop' && e.data.landing == true && game.get_turn() == 1 && game.get_hotseat_handoff() == null) {
+				collect(0);
+			}
+		});
+		game.on('turn',(e) => {
+			if (e.factions_processed == true && game.get_hotseat_handoff() == null) { collect(0); }
+		});
+		game.on('local_seat_upkeep',(e) => { collect(e.owner); });
+	},
 	resolve: resolve, income: income, maintenance: maintenance, plan: plan,
 	enqueue: (game) => {
 		// Compute every owner's complete plan before publishing any event.

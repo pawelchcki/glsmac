@@ -14,6 +14,7 @@
 #include "game/backend/unit/UnitManager.h"
 #include "gse/value/Object.h"
 #include "gse/value/Undefined.h"
+#include <algorithm>
 #include <limits>
 
 namespace game::backend::base {
@@ -60,7 +61,7 @@ Base::ProductionResult Base::CompleteUnitProduction( GSE_CALLABLE, const Product
 	// Keep its map node alive so undo preserves its exact identity. Ordinary
 	// land-unit recipes leave population and worker links attached throughout.
 	auto citizen = m_pops.end();
-	if ( recipe->population_cost ) { citizen = std::prev( m_pops.end() ); }
+	if ( recipe->population_cost && m_pops.size() > size_t( recipe->population_cost ) ) { citizen = std::prev( m_pops.end() ); }
 	auto* worked = citizen != m_pops.end() ? citizen->second.CustomGet( "worked_tile" ) : nullptr;
 	if ( worked ) {
 		if ( worked->type != gse::VT_OBJECT || static_cast< gse::value::Object* >( worked )->object_class != "Tile" ) { GSE_ERROR( gse::EC.GAME_ERROR, "Produced unit's citizen has an invalid worker assignment" ); }
@@ -105,6 +106,23 @@ Base::ProductionResult Base::CompleteUnitProduction( GSE_CALLABLE, const Product
 			!m_facilities.contains( "RECYCLING_TANKS" ) && m_owner->GetPlayer()->GetProductionChoice( "RECYCLING_TANKS" ) ) {
 			const auto* tanks = bm->GetFacilityDef( "RECYCLING_TANKS" );
 			if ( tanks && tanks->IsAvailable( m_game, m_owner->GetPlayer() ) ) { m_production.choice_id = "RECYCLING_TANKS"; }
+		}
+		if ( record->previous.waiting.empty() && m_owner->GetPlayer()->GetRole() == Player::PR_COMPUTER &&
+			m_owner->GetPlayer()->GetProductionChoice( "COLONY_POD" ) ) {
+			const bool scout = recipe->unit_id == "ScoutPatrol";
+			const bool field_unit = recipe->unit_id == "Formers" || ( design && design->weapon == 0 &&
+				( design->chassis == 1 || design->armor == 1 ) );
+			if ( ( scout && ( m_faction->m_id == "HIVE" || m_faction->m_id == "SPARTANS" ) ) || field_unit ) {
+				m_production.choice_id = "COLONY_POD";
+			}
+			if ( m_faction->m_id == "MORGANITES" && design && design->chassis == 0 && design->armor == 1 &&
+				!m_facilities.contains( "RECYCLING_TANKS" ) && m_owner->GetPlayer()->GetProductionChoice( "RECYCLING_TANKS" ) ) {
+				const auto* tanks = bm->GetFacilityDef( "RECYCLING_TANKS" );
+				const bool reinforced = std::ranges::any_of( um->GetUnits(), [&]( const auto& entry ) {
+					return entry.second->m_owner == m_owner && entry.second->m_def == def && entry.second->GetTerraformHome() == int64_t( m_id );
+				} );
+				if ( reinforced && tanks && tanks->IsAvailable( m_game, m_owner->GetPlayer() ) ) { m_production.choice_id = "RECYCLING_TANKS"; }
+			}
 		}
 		if ( def->abilities.weapon == 19 && ( m_faction->m_flags & faction::Faction::FF_NAVAL ) && m_owner->GetPlayer()->GetRole() == Player::PR_COMPUTER &&
 			record->previous.waiting.empty() && m_production.choice_id == record->previous.choice_id ) {

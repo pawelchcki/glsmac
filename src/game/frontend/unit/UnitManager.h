@@ -92,6 +92,7 @@ CLASS( UnitManager, common::Class )
 	const bool SelectNextUnitMaybe( bool wait = false );
 	void WaitForNextUnit();
 	void ResetSelectionCycle();
+	void ChangeLocalSeat();
 	void SelectNextUnitOrSwitchToTileSelection();
 
 	SlotBadges* GetSlotBadges( const size_t slot_index ) const;

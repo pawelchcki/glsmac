@@ -146,6 +146,8 @@ class Actor;
 
 CLASS( Game, common::Module )
 
+	const size_t GetMySlotIndex() const;
+
 	static constexpr size_t SCROLL_DURATION_MS = 100;
 
 	Game( GLSMAC* glsmac, backend::State* state, ui::UI* const ui, const std::function< void() > on_start = 0, const std::function< void() > on_cancel = 0 );
@@ -496,8 +498,6 @@ private:
 	friend class base::BaseManager;
 
 	const bool IsTurnActive() const;
-
-	const size_t GetMySlotIndex() const;
 
 	void SetSelectedTile( tile::Tile* tile );
 	void UpdateTilePreview( tile::Tile* const tile );

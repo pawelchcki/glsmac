@@ -382,6 +382,7 @@ public:
 	animation::AnimationManager* GetAM() const;
 	technology::Table& GetTechnologyTable();
 	const technology::Table& GetTechnologyTable() const;
+	int ChooseCampaignResearch( const technology::Table& table, int faction_id, uint8_t priorities );
 	gse::Value* GetResearchState( GSE_CALLABLE, int64_t player ) const;
 	gse::Value* GetResearchScience( GSE_CALLABLE, int64_t player ) const;
 	std::string ValidateResearchTarget( int64_t player, int64_t target ) const;
@@ -414,6 +415,10 @@ public:
 	void SetSlotNum( const size_t slotnum ); // not thread-safe, make sure to call from game thread only
 
 private:
+
+	bool AdvanceFactionObjects( GSE_CALLABLE );
+	void QueueSeatUpkeep( GSE_CALLABLE );
+	bool m_city_upkeep = false;
 
 	const types::Vec3 GetTileRenderCoords( const map::tile::Tile* tile );
 
@@ -528,6 +533,12 @@ private:
 	size_t m_opening_base_id = 0;
 	base::Base* m_opening_base = nullptr;
 	bool m_auto_end_turn = false;
+	bool m_hotseat_covered = false;
+	std::array< std::string, 2 > m_hotseat_passwords{};
+	void RestoreHotseat( GSE_CALLABLE, const persistence::SavedWorld& archive );
+	void SetHotseatRecipient( size_t slot );
+	gse::Value* GetHotseatHandoff( GSE_CALLABLE ) const;
+	bool RevealHotseat( GSE_CALLABLE, int64_t slot, int64_t turn, const std::string& password );
 	bool m_opening_first_turn_dispatched = false;
 	bool m_opening_first_turn_applied = false;
 	void UpdateOpening( GSE_CALLABLE );
@@ -541,6 +552,11 @@ private:
 	void SetTurnStatus( const backend::turn::turn_status_t status );
 
 	void ProcessEvents();
+	void ProcessEventBatch( std::vector<event::Event*> events );
+	// Only the GSE owner thread produces or consumes these synchronous events.
+	std::vector<event::Event*> m_faction_events;
+	int m_active_faction_slot = -1;
+	void DrainFactionEvents();
 	void ProcessEventResponses();
 	void NotifyEventResult( GSE_CALLABLE, const event::Event* event, bool success );
 	// Transient application ownership; not world state and never serialized.

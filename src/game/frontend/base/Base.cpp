@@ -33,7 +33,6 @@ Base::Base(
 	const std::string& name,
 	Slot* slot,
 	tile::Tile* tile,
-	const bool is_owned,
 	const types::Vec3& render_coords,
 	text::InstancedText* render_name_sprite
 )
@@ -51,7 +50,7 @@ Base::Base(
 			0,
 		}
 	)
-	, m_is_owned( is_owned )
+	, m_owner_slot( slot->GetIndex() )
 	, m_is_guarded( !m_tile->GetUnits().empty() )
 	, m_slot_badges( m_bm->GetSlotBadges( slot->GetIndex() ) ) {
 	UpdateMeshTex( m_render_data.base, GetSprite()->instanced_sprite );
@@ -95,7 +94,7 @@ faction::Faction* const Base::GetFaction() const {
 }
 
 const bool Base::IsOwned() const {
-	return m_is_owned;
+	return m_owner_slot == m_bm->m_game->GetMySlotIndex();
 }
 
 tile::Tile* Base::GetTile() const {

@@ -31,6 +31,8 @@ protected:
 private:
 
 	bool m_is_focused = false;
+	bool m_password = false;
+	std::string DisplayValue() const;
 
 	InputState m_state;
 

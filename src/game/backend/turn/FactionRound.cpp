@@ -1,0 +1,155 @@
+#include "../Game.h"
+#include "../State.h"
+#include "../Player.h"
+#include "../ai/LandOrders.h"
+#include "../base/Base.h"
+#include "../base/BaseManager.h"
+#include "../map/tile/TileManager.h"
+#include "../slot/Slots.h"
+#include "../unit/Def.h"
+#include "../unit/Unit.h"
+#include "../unit/UnitManager.h"
+#include "gse/value/Int.h"
+#include <algorithm>
+
+namespace game::backend {
+
+// Capital production for a local seat starts only after its recipient opens
+// the map. Engine-authored production and growth events retain host authority.
+void Game::QueueSeatUpkeep( GSE_CALLABLE ) {
+	WithRW( [&] {
+		const bool previous = m_city_upkeep;
+		m_city_upkeep = true;
+		struct Restore { bool& flag; bool previous; ~Restore() { flag = previous; } } guard{m_city_upkeep,previous};
+		for ( const auto& [id, base] : m_bm->GetBases() ) {
+			if ( base->m_owner == m_slot ) {
+				m_state->TriggerObject( this, "local_city_turn", ARGS_F( base ) { { "base", base->Wrap( GSE_CALL ) } }; } );
+			}
+		}
+		m_state->TriggerObject( this, "local_seat_upkeep", ARGS_F( this ) {
+			{ "owner", VALUE( gse::value::Int,, m_slot_num ) },
+		}; } );
+	} );
+}
+
+void Game::DrainFactionEvents() {
+	while ( !m_faction_events.empty() ) {
+		std::vector<event::Event*> pending;
+		pending.swap( m_faction_events );
+		ProcessEventBatch( std::move( pending ) );
+	}
+}
+
+bool Game::AdvanceFactionObjects( GSE_CALLABLE ) {
+	const auto turn = GetTurnId();
+	const bool ordered = turn > 1 && !m_state->m_connection &&
+		( m_state->m_settings.local.game_mode == settings::LocalSettings::GM_SINGLEPLAYER || m_state->IsHotseat() );
+	struct Participants {
+		std::vector<size_t> units;
+		std::vector<size_t> bases;
+	};
+	std::map<size_t, Participants> participants;
+	for ( const auto& [id, actor] : m_um->GetUnits() ) {
+		participants[ordered ? actor->m_owner->GetIndex() : 0].units.push_back( id );
+	}
+	for ( const auto& [id, base] : m_bm->GetBases() ) {
+		participants[ordered ? base->m_owner->GetIndex() : 0].bases.push_back( id );
+	}
+	const auto phase = [&]( const char* name, size_t slot, size_t year ) {
+		if ( HasNamedHandlers( name ) ) {
+			Trigger( GSE_CALL, name, ARGS_F( slot, year ) {
+				{ "slot", VALUE( gse::value::Int,, slot ) }, { "turn", VALUE( gse::value::Int,, year ) },
+			}; } );
+		}
+	};
+	const auto process = [&]( size_t owner, size_t slot, size_t year, bool computer ) {
+		// Network and first-turn initialization retain the ordinary event queue.
+		// Local rival upkeep must settle before its units and the following slot.
+		m_active_faction_slot = ordered ? static_cast<int>(slot) : -1;
+		struct EndPhase {
+			int& active;
+			std::vector<event::Event*>& pending;
+			~EndPhase() { pending.clear(); active = -1; }
+		} end_phase{m_active_faction_slot,m_faction_events};
+		auto& group = participants[owner];
+		if ( ordered ) { phase( "faction_upkeep", slot, year ); }
+		// All cargo receives its movement allowance before a transport can unload.
+		for ( const auto id : group.units ) {
+			auto* actor = m_um->GetUnit( id );
+			if ( !actor ) { continue; }
+			if ( turn > 1 && !actor->AdvanceFlight( *this ) ) {
+				m_um->DespawnUnit( GSE_CALL, id );
+				continue;
+			}
+			m_state->TriggerObject( m_um, "unit_turn", ARGS_F( actor ) { { "unit", actor->Wrap( GSE_CALL ) } }; } );
+			actor->m_moved_this_turn = false;
+			m_state->TriggerObject( m_um, "unit_turn_ready", ARGS_F( actor ) { { "unit", actor->Wrap( GSE_CALL ) } }; } );
+			if ( !ordered && turn > 1 ) { m_diplomacy.ActAtCapital( GSE_CALL, *this, *actor ); }
+			if ( actor->m_owner->GetIndex() == unit::PLANET_OWNER ) { m_tm->AdvanceWildlife( GSE_CALL, actor ); }
+			m_um->RefreshUnit( GSE_CALL, actor );
+		}
+		const auto update_bases = [&] {
+			for ( const auto id : group.bases ) {
+				auto* base = m_bm->GetBase( id );
+				if ( !base ) { continue; }
+				m_state->TriggerObject( m_bm, "base_turn", ARGS_F( base ) { { "base", base->Wrap( GSE_CALL ) } }; } );
+				if ( ordered ) {
+					m_state->TriggerObject( this, "faction_base_turn", ARGS_F( base ) { { "base", base->Wrap( GSE_CALL ) } }; } );
+				}
+				m_bm->RefreshBase( base );
+			}
+		};
+		if ( ordered || turn == 1 ) { update_bases(); }
+		if ( ordered ) {
+			DrainFactionEvents();
+			if ( computer ) {
+				phase( "enemy_turn", slot, year );
+				DrainFactionEvents();
+				std::vector<size_t> newborns;
+				for ( const auto& [id, actor] : m_um->GetUnits() ) {
+					if ( actor->m_owner->GetIndex() == owner &&
+						!std::binary_search( group.units.begin(), group.units.end(), id ) ) { newborns.push_back(id); }
+				}
+				group.units.insert( group.units.begin(), newborns.rbegin(), newborns.rend() );
+			}
+		}
+		if ( turn == 1 ) { return; }
+		for ( const auto id : group.units ) {
+			auto* actor = m_um->GetUnit( id );
+			if ( !actor ) { continue; }
+			if ( ordered ) { m_diplomacy.ActAtCapital( GSE_CALL, *this, *actor ); }
+			if ( ordered && computer && slot && actor->m_def->GetMovementType() == unit::MT_LAND ) {
+				ai::AdvanceLandOrder( GSE_CALL, *this, *actor, m_diplomacy.knowledge );
+			} else {
+				actor->AdvanceDomainOrders( GSE_CALL, *this, m_diplomacy.knowledge );
+			}
+		}
+		if ( ordered ) { DrainFactionEvents(); }
+		else { update_bases(); }
+	};
+	if ( !ordered ) {
+		process( 0, 0, turn, false );
+		return false;
+	}
+	// The human has ended this round. Finish the rivals in native roster order,
+	// then process Planet (native slot zero) and open the next local round.
+	const auto& slots = m_state->m_slots->GetSlots();
+	size_t last = 1;
+	for ( const auto& participant : slots ) {
+		if ( participant.GetState() != slot::Slot::SS_PLAYER || participant.HasPlayerFlag( slot::PF_ELIMINATED ) ||
+			participant.GetPlayer()->GetRole() != Player::PR_COMPUTER ) { continue; }
+		last = participant.GetIndex() + 1;
+		process( participant.GetIndex(), last, turn - 1, true );
+	}
+	phase( "turn_upkeep", last, turn - 1 );
+	process( unit::PLANET_OWNER, 0, turn, true );
+	for ( const auto& participant : slots ) {
+		if ( participant.GetState() == slot::Slot::SS_PLAYER && !participant.HasPlayerFlag( slot::PF_ELIMINATED ) &&
+			participant.GetPlayer()->GetRole() != Player::PR_COMPUTER ) {
+			process( participant.GetIndex(), participant.GetIndex() + 1, turn, false );
+		}
+	}
+	return true;
+}
+
+}

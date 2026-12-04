@@ -1,4 +1,7 @@
 return (i) => {
+	if (i.settings.local.game_mode == 'multi' && i.settings.local.network_type == 'hotseat') {
+		return #include('hotseat_roster')(i);
+	}
 	const setup = i.smac_data.faction_setup();
 	const definitions = {}; const defaults = {};
 	for (faction of setup.factions) { definitions[faction.id] = faction; defaults[faction.id] = #clone(faction.values); }

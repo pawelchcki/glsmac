@@ -122,7 +122,23 @@ behavior.scenario('Human defender promotion retains the casualty until acknowled
 	#print('WAVE5_TRACE|promotion|' + #json_text_exact({morale:game.um.get_unit(did).morale + 0,
 		damage:10-#round(game.um.get_unit(did).health*10.0),attacker:game.um.has_unit(aid)}));
 });
-for (branch of ['psi-return','psi-attack','gun-range','gun-return']) {
+behavior.scenario('Rival combat chooses faction order when a lower slot has a newer vehicle',() => {
+	const f=#include('./_council_fixture')([],1,[]); const game=f.game; const calls=[];
+	f.with_write(() => {
+		const target=game.um.spawn_unit({def:'ScoutPatrol',owner:game.get_player(0),tile:game.tm.get_tile(2,6),morale:1,health:0.4});
+		target.set_order('HOLD');
+		for (owner of [6,1]) {
+			const x=owner==6 ? 3 : 1;
+			const actor=game.um.spawn_unit({def:'ScoutPatrol',owner:game.get_player(owner),tile:game.tm.get_tile(x,5),morale:1,health:1.0});
+			actor.movement=1.0; game.set_relationship(0,owner,0,24); game.set_relationship(owner,0,0,24);
+		}
+		game.set('computer_combat_enabled',true);
+	});
+	const queue={}; for (key in game) { queue[key]=game[key]; }
+	queue.event=(name,order) => { calls :+ [name,game.um.get_unit(order.unit_id).owner + 0]; };
+	test.assert(ai.enqueue(queue) && calls==[['computer_combat',1]]);
+});
+for (branch of ['scout-attack','psi-return','psi-attack','gun-range','gun-return']) {
 	behavior.scenario('Rival decision at the recorded Hive and Gaian tiles, ' + branch,() => {
 		const f=#include('./_council_fixture')([],1,[]); const game=f.game; const ids={};
 		const gun=branch=='gun-range' || branch=='gun-return'; const far=branch=='gun-range';
@@ -130,7 +146,8 @@ for (branch of ['psi-return','psi-attack','gun-range','gun-return']) {
 			const model={type:'static',name:gun?'Laser Artillery':'Mind Worms',morale:'STANDARD',movement_type:'land',movement_per_turn:1,
 				render:{type:'sprite',file:'synthetic.pcx',x:0,y:0,w:1,h:1,cx:0,cy:0},
 				combat:{kind:gun?'conventional':'psi',offense:gun?2:(0 - 1),defense:gun?1:(0 - 1),reactor:1},ability_flags:gun?32768:0};
-			const id=gun?'LaserArtillery':'MindWorms'; if (!game.um.has_unit_definition(id)) { game.um.define_unit(id,model); }
+			const id=gun?'LaserArtillery':(branch=='scout-attack'?'ScoutPatrol':'MindWorms');
+			if (!game.um.has_unit_definition(id)) { game.um.define_unit(id,model); }
 			game.bm.spawn_base(game.get_player(1),game.tm.get_tile(1,3),{name:'The Hive',facilities:['HEADQUARTERS']});
 			const actor=game.um.spawn_unit({def:id,owner:game.get_player(1),tile:game.tm.get_tile(1,5),morale:1,health:1.0});
 			actor.movement=1.0; ids.actor=actor.id + 0;
@@ -141,16 +158,22 @@ for (branch of ['psi-return','psi-attack','gun-range','gun-return']) {
 		});
 		const actor=game.um.get_unit(ids.actor); const target=game.um.get_unit(ids.target); const order=ai.proposal(game,actor);
 		test.assert(order.target_id==ids.target);
-		test.assert(order.order==(far ? 'range' : (branch=='psi-attack' ? 'attack' : 'return')));
-		#print('WAVE5_TRACE|' + branch + '|' + #json_text_exact({committed:order.order=='attack',destination:[order.x,order.y]}));
+		const attacking=branch=='psi-attack' || branch=='scout-attack';
+		test.assert(order.order==(far ? 'range' : (attacking ? 'attack' : 'return')));
+		if (branch!='scout-attack') {
+			#print('WAVE5_TRACE|' + branch + '|' + #json_text_exact({committed:order.order=='attack',destination:[order.x,order.y]}));
+		}
 		if (far) {
 			const counted=[]; game.on('artillery_evaluation',(s) => { counted :+ [s.x + 0,s.y + 0]; });
-			f.with_write(() => {
-				for (player of game.get_players()) { if (!game.is_turn_complete(player.id)) { game.complete_turn(player.id); } }
-				const e={caller:0}; e.game=game; e.data=order; e.resolved=ai.resolve(e); e.applied=ai.apply(e);
-			});
-			test.assert(#sizeof(counted)==6 && actor.movement==1.0 && target.health==1.0);
+			game.event('complete_turn',{}); f.process_events();
+			test.assert(game.get_turn()==2 && #sizeof(counted)==6 && actor.movement==1.0 && target.health==1.0);
 			#print('WAVE5_TRACE|artillery-actions|' + #json_text_exact(counted));
+		}
+		if (order.order=='return') {
+			f.enable_movement(); game.event('complete_turn',{}); f.process_events();
+			f.finish_unit_move(ids.actor); f.process_events();
+			const tile=actor.get_tile();
+			test.assert(game.get_turn()==2 && tile.x==order.x && tile.y==order.y);
 		}
 		if (branch=='psi-attack') {
 			const facade={}; facade.um=game.um; facade.get_player=(id) => { return #is_defined(id) ? game.get_player(id) : game.get_player(); };
@@ -162,6 +185,28 @@ for (branch of ['psi-return','psi-attack','gun-range','gun-return']) {
 			f.with_write(() => { attack.apply(e); for (row of state.rows) { row.oncomplete(); } });
 			test.assert(state.hud==[3,7,2,0,'0.65','1.75'] && !game.um.has_unit(ids.target));
 			#print('WAVE5_TRACE|psi-hud|' + #json_text_exact(state.hud));
+		}
+		if (branch=='scout-attack') {
+			const entries=[]; game.on('combat_presentation',(s) => {
+				if (s.stage=='battle') {
+					const a=game.um.get_unit(s.actor); const d=game.um.get_unit(s.target); const at=a.get_tile();
+					entries :+ [game.get_turn() + 0,a.owner + 1,d.owner + 1,at.x + 0,at.y + 0,s.x + 0,s.y + 0,
+						10 - s.attacker_power,10 - s.defender_power];
+				}
+			});
+			// Keep the normal turn, AI and combat handlers. The headless fixture
+			// provides the first animation frame without loading a sprite atlas.
+			const view={}; for (key in game) { view[key]=game[key]; }
+			view.am={show_animations:(rows,after) => { test.assert(#sizeof(rows)>0); return 1; }};
+			view.event=(name,data) => {
+				test.assert(name=='computer_combat');
+				const e={caller:0}; e.game=view; e.data=data;
+				test.assert(!#is_defined(ai.validate(e))); e.resolved=ai.resolve(e); ai.apply(e);
+			};
+			const end={caller:0,data:{}}; end.game=view;
+			f.with_write(() => { #include('../default/game/event/complete_turn').apply(end); });
+			test.assert(#sizeof(entries)==1 && actor.movement==0.0);
+			#print('WAVE5_TRACE|scout-attack-entry|' + #json_text_exact(entries));
 		}
 	});
 }

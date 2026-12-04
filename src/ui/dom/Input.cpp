@@ -1,5 +1,6 @@
 #include "Input.h"
 #include "gse/value/Undefined.h"
+#include "gse/value/Bool.h"
 #include "ui/PresentationTrace.h"
 
 #include "Text.h"
@@ -44,6 +45,13 @@ Input::Input( DOM_ARGS )
 			if ( m_state.SetMaxLength( length ) ) { ValueChanged( GSE_CALL ); }
 			else { TraceNativeState(); }
 			return nullptr;
+		}
+	);
+
+	Property( GSE_CALL, "password", gse::VT_BOOL, VALUE( gse::value::Bool,, false ), PF_NONE,
+		[ this ]( GSE_CALLABLE, gse::Value* const value ) {
+			m_password = static_cast< gse::value::Bool* >( value )->value;
+			UpdateText(); TraceNativeState(); return nullptr;
 		}
 	);
 
@@ -187,9 +195,13 @@ void Input::WrapEvent( GSE_CALLABLE, const input::Event& e, gse::value::object_p
 	}
 }
 
+std::string Input::DisplayValue() const {
+	return m_password ? std::string( m_state.GetValue().size(), '*' ) : m_state.GetValue();
+}
+
 void Input::TraceNativeState() const {
 	if ( !presentation::Get().Enabled() ) { return; }
-	TraceField( "value", presentation::Quote( m_state.GetValue() ) );
+	TraceField( "value", presentation::Quote( DisplayValue() ) );
 	TraceField( "all_selected", m_state.IsSelected() ? "true" : "false" );
 	TraceField( "max_length", std::to_string( m_state.GetMaxLength() ) );
 }
@@ -223,14 +235,14 @@ void Input::FixAlign() {
 
 void Input::UpdateText() {
 	if ( m_state.IsSelected() ) {
-		m_text->SetText( m_state.GetValue() );
+		m_text->SetText( DisplayValue() );
 		m_selection->GetGeometry()->SetWidth( m_text->GetGeometry()->m_area.width );
 		m_selection->Show();
 		return;
 	}
 	m_selection->Hide();
 	m_text->SetText(
-		m_state.GetValue() + ( m_is_blink_cursor_visible
+		DisplayValue() + ( m_is_blink_cursor_visible
 			? "_"
 			: " "
 		)

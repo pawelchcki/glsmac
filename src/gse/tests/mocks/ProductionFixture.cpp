@@ -446,6 +446,27 @@ struct ProductionFixture : gc::Object {
 		game.m_current_turn.AdvanceTurn( 1 );
 		PrepareNaturalStartup( terrain );
 	}
+	void InitializeHotseat( GSE_CALLABLE, const std::string& first, const std::string& second ) {
+		state->m_settings.local.game_mode = backend::settings::LocalSettings::GM_MULTIPLAYER;
+		state->m_settings.local.network_type = backend::settings::LocalSettings::NT_HOTSEAT;
+		state->m_settings.global.difficulty_level = state->m_settings.global.rules.m_difficulty_levels.GetValue( GSE_CALL, "Citizen" );
+		state->AddHotseatPlayers( GSE_CALL, first, "Deirdre", second, "Yang" );
+		game.m_slot_num = 0;
+		game.m_slot = &state->m_slots->GetSlot(0);
+		game.m_player = game.m_slot->GetPlayer();
+	}
+	void LoadHotseat( GSE_CALLABLE, const std::string& filename ) {
+		state->m_settings.local.game_mode = backend::settings::LocalSettings::GM_MULTIPLAYER;
+		state->m_settings.local.network_type = backend::settings::LocalSettings::NT_HOTSEAT;
+		state->PrepareHotseatLoad(filename);
+		const auto& archive = *state->m_hotseat_load;
+		types::Buffer terrain(archive.terrain);
+		if ( game.m_map->LoadFromBuffer(terrain) != backend::map::Map::EC_NONE ) { THROW("Invalid saved terrain"); }
+		game.m_slot_num = 0;
+		game.m_slot = &state->m_slots->GetSlot(0);
+		game.m_player = game.m_slot->GetPlayer();
+		RunNaturalStartup(GSE_CALL);
+	}
 	void RunNaturalStartup( GSE_CALLABLE, const bool interactive_opening = false ) {
 		if ( game.m_game_state != backend::Game::GS_NONE || !game.m_player ||
 			!game.m_bm->GetBases().empty() || !game.m_um->GetUnits().empty() ) {
@@ -461,10 +482,13 @@ struct ProductionFixture : gc::Object {
 		game.m_game_state = backend::Game::GS_STARTING;
 		game.m_opening_phase = interactive_opening ? backend::Game::OPENING_PREPARING : backend::Game::OPENING_NONE;
 		game.m_auto_end_turn = interactive_opening; ++game.m_opening_session;
-		state->TriggerObject( &game, "create_world", ARGS_F( this ) { { "game", game.Wrap( GSE_CALL ) } }; } );
+		const bool resumed = bool(state->m_hotseat_load);
+		if ( resumed ) { game.RestoreHotseat(GSE_CALL, *state->m_hotseat_load); }
+		else { state->TriggerObject( &game, "create_world", ARGS_F( this ) { { "game", game.Wrap( GSE_CALL ) } }; } ); }
 		game.InitComplete( GSE_CALL );
 		if ( !game.IsRunning() ) { GSE_ERROR( EC.INVALID_CALL, "Native natural startup did not reach the running state" ); }
-		if ( !interactive_opening ) { game.FirstTurn( GSE_CALL ); }
+		if ( resumed ) { state->m_hotseat_load.reset(); }
+		else if ( !interactive_opening ) { game.FirstTurn( GSE_CALL ); }
 		DrainStartupEvents( GSE_CALL );
 		game.UpdateOpening( GSE_CALL );
 		game.CheckTurnComplete();
@@ -2049,6 +2073,14 @@ Value* MakeNaturalStartupFixture( GSE_CALLABLE, size_t width, size_t height, con
 	session->current->PrepareNaturalStartup( terrain );
 	object->Set( "energy_journal_counts", NATIVE_CALL( session ) {
 		N_EXPECT_ARGS( 0 ); return session->current->EnergyJournalCounts( GSE_CALL );
+	} ), GSE_CALL );
+	object->Set( "initialize_hotseat", NATIVE_CALL( session ) {
+		N_EXPECT_ARGS(2); N_GETVALUE(first, 0, String); N_GETVALUE(second, 1, String);
+		session->current->InitializeHotseat(GSE_CALL, first, second); return VALUE(value::Undefined);
+	} ), GSE_CALL );
+	object->Set( "load_hotseat", NATIVE_CALL( session ) {
+		N_EXPECT_ARGS(1); N_GETVALUE(filename, 0, String);
+		session->current->LoadHotseat(GSE_CALL, filename); return VALUE(value::Undefined);
 	} ), GSE_CALL );
 	object->Set( "load_playable_world", NATIVE_CALL( session, object ) {
 		N_EXPECT_ARGS( 1 ); N_GETVALUE( filename, 0, String );

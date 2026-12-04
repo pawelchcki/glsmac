@@ -40,7 +40,7 @@ return (i) => {
 					if (i.settings.local.network_type == 'simple_tcpip') {
 						i.steps.multiplayer_role(i);
 					} else {
-						i.steps.notimpl(i);
+						#include('hotseat')(i);
 					}
 					return true;
 				},

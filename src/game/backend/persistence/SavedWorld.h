@@ -3,6 +3,7 @@
 #include <array>
 #include <filesystem>
 #include <string>
+#include <vector>
 
 #include "game/backend/technology/Research.h"
 #include "util/random/Types.h"
@@ -20,6 +21,12 @@ struct SavedWorld {
 	util::random::state_t random{};
 	uint32_t turn = 0;
 	std::string difficulty;
+	std::string recipient;
+	uint32_t seat = 0;
+	std::array<std::string, 2> seat_passwords{};
+	bool technologies_initialized = false;
+	std::string foreign_affairs;
+	static std::vector<std::string> HotseatFiles();
 
 	static SavedWorld Capture( Game& game );
 	static SavedWorld Read( const std::filesystem::path& directory, const std::string& filename );

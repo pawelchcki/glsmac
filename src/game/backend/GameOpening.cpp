@@ -24,7 +24,7 @@ bool Game::IsOpeningEventAllowed( const std::string& name ) const {
     }
     if ( m_opening_phase == OPENING_STARTING ) {
         return name == "advance_turn" || name == "process_base_production" || name == "process_base_growth" ||
-            name == "add_base_pop" || name == "remove_base_pop" || name == "spawn_unit";
+            name == "credit_energy_income" || name == "add_base_pop" || name == "remove_base_pop" || name == "spawn_unit";
     }
     return false;
 }
@@ -57,7 +57,7 @@ void Game::UpdateOpening( GSE_CALLABLE ) {
     }
 }
 std::string Game::ValidateOpening( GSE_CALLABLE, const int64_t caller, const int64_t session, const std::string& action, const int64_t base_id, const std::string& previous, const std::string& name ) const {
-    if ( !m_state || m_game_state != GS_RUNNING || m_state->m_connection || m_state->m_settings.local.game_mode != settings::LocalSettings::GM_SINGLEPLAYER || caller != 0 || size_t( caller ) != m_slot_num || !m_slot || !m_slot->GetPlayer() ) { return "Opening requires the offline human host"; }
+    if ( !m_state || m_game_state != GS_RUNNING || m_state->m_connection || (!m_state->IsHotseat() && m_state->m_settings.local.game_mode != settings::LocalSettings::GM_SINGLEPLAYER) || caller != 0 || size_t( caller ) != m_slot_num || !m_slot || !m_slot->GetPlayer() ) { return "Opening requires the offline human host"; }
     if ( session != m_opening_session || !IsOpeningPending() || m_opening_phase == OPENING_FAILED || !m_opening_base || m_bm->GetBase( m_opening_base_id ) != m_opening_base || m_opening_base->m_owner != m_slot ) { return "Opening session or Headquarters identity is stale"; }
     if ( action == "planetfall" && m_opening_phase == OPENING_PLANETFALL && GetTurnId() == 0 && base_id == 0 && previous.empty() && name.empty() ) { return ""; }
     if ( action == "dismiss" && m_opening_phase == OPENING_TOUR && GetTurnId() == 1 && base_id == 0 && previous.empty() && name.empty() ) { return ""; }

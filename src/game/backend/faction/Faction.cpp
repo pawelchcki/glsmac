@@ -312,6 +312,7 @@ WRAPIMPL_BEGIN( Faction )
 					{ "industry", VALUE( gse::value::Int,, m_industry ) },
 				} )
 			},
+			{ "base_economy_rating", VALUE( gse::value::Int,, m_social_profile.base[social::Economy] ) },
 			{ "research_per_base", VALUE( gse::value::Int,, m_economy_bonuses.research_per_base ) },
 			{ "economy_bonuses", VALUEEXT( gse::value::Object, GSE_CALL, {
 				{ "starting_energy", VALUE( gse::value::Int,, m_economy_bonuses.starting_energy ) },

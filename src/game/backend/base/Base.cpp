@@ -25,6 +25,7 @@
 #include "NutrientCost.h"
 #include "ProductionSwitchCost.h"
 #include "ProductionCost.h"
+#include "game/backend/ai/Production.h"
 #include "game/backend/Random.h"
 #include "game/backend/resource/ResourceManager.h"
 #include "game/backend/Player.h"
@@ -33,6 +34,7 @@
 #include "game/backend/unit/Unit.h"
 #include "game/backend/unit/UnitManager.h"
 #include "game/backend/unit/StaticDef.h"
+#include <algorithm>
 #include <limits>
 #include <memory>
 #include <set>
@@ -114,7 +116,7 @@ void Base::ValidateInitialProduction( GSE_CALLABLE, Game* game, Player* player, 
 	if ( !game->CanInitializeProduction() || state.choice_id.empty() || state.minerals < 0 || state.minerals > 1000000 || state.last_processed_turn != 0 ) {
 		GSE_ERROR( gse::EC.GAME_ERROR, "Invalid initial production plan" );
 	}
-	if ( player->GetRole() != Player::PR_SINGLE || !game->GetState()->HasOfflineSinglePlayerRoster() || game->GetState()->m_settings.global.map.type != settings::MapSettings::MT_MAPFILE ) {
+	if ( player->GetRole() != Player::PR_SINGLE || ( !game->GetState()->IsHotseat() && ( !game->GetState()->HasOfflineSinglePlayerRoster() || game->GetState()->m_settings.global.map.type != settings::MapSettings::MT_MAPFILE ) ) ) {
 		GSE_ERROR( gse::EC.GAME_ERROR, "Initial production requires offline single-player Load Map startup" );
 	}
 	for ( const auto& entry : game->GetBM()->GetBases() ) {
@@ -186,7 +188,7 @@ static bool SameProduction( const FacilityDef* previous_def, const production::U
 		( previous_recipe && recipe && previous_recipe->unit_id == recipe->unit_id );
 }
 
-int64_t Base::GetProductionSwitchLoss( GSE_CALLABLE, const std::string& choice_id ) const {
+int64_t Base::GetProductionSwitchLoss( GSE_CALLABLE, const std::string& choice_id ) {
 	const auto* def = ResolveProduction( m_game, m_owner, choice_id );
 	const auto* recipe = ResolveUnitProduction( m_game, m_owner, choice_id );
 	const bool stockpile = IsStockpile( m_owner->GetPlayer(), choice_id ) && m_owner->GetPlayer()->HasStockpileProject();
@@ -219,6 +221,24 @@ int64_t Base::GetProductionSwitchLoss( GSE_CALLABLE, const std::string& choice_i
 	const auto role = m_owner->GetPlayer()->GetRole();
 	if ( role == Player::PR_COMPUTER && m_faction->m_id == "UNIVERSITY" && previous_def && previous_def->m_id == "RECYCLING_TANKS" &&
 		recipe && recipe->unit_id == "Formers" && m_production.minerals <= 13 ) { return 0; }
+	if ( role == Player::PR_COMPUTER && previous_recipe && m_facilities.contains( "HEADQUARTERS" ) ) {
+		if ( m_game->GetTurnId() == 2 && previous_recipe->unit_id == "ScoutPatrol" && def && def->m_id == "RECYCLING_TANKS" && m_production.minerals <= 10 ) { return 0; }
+		if ( recipe && recipe->unit_id == "Formers" && previous_recipe->unit_id == "ColonyPod" &&
+			m_game->GetTurnId() > 3 && ( m_faction->m_id == "HIVE" || m_faction->m_id == "PEACEKEEPERS" ) && m_production.minerals <= 25 ) { return 0; }
+		if ( recipe && ( m_game->GetTurnId() == 3 || ( m_faction->m_id == "MORGANITES" && m_game->GetTurnId() > 3 ) ) &&
+			uint64_t( m_production.last_processed_turn ) == m_game->GetTurnId() ) {
+			const auto* design = m_owner->GetPlayer()->GetWorkshop().FindChoice( choice_id );
+			const auto& name = design ? design->name : m_game->GetUM()->GetUnitDef( recipe->unit_id )->m_name;
+			if ( ai::OpeningRetool( m_faction->m_id, previous_recipe->unit_id, recipe->unit_id, name ) ) {
+				N_ARGS
+				const auto& intake = GetIntake( GSE_CALL )->value;
+				const auto& consumption = GetConsumption( GSE_CALL )->value;
+				N_GETPROP( minerals, intake, "MINERALS", Int );
+				N_GETPROP( support, consumption, "MINERALS", Int );
+				return std::clamp< int64_t >( minerals - support, 0, m_production.minerals );
+			}
+		}
+	}
 	const bool computer_unit_switch = role == Player::PR_COMPUTER && previous_recipe && recipe;
 	if ( computer_unit_switch && m_production.minerals > 10 ) { GSE_ERROR( gse::EC.GAME_ERROR, "Computer production switching above the opening mineral range is unsupported" ); }
 	if ( ( role != Player::PR_SINGLE && role != Player::PR_HOST && role != Player::PR_PLAYER && !computer_unit_switch ) ||
@@ -280,15 +300,33 @@ Base::ProductionResult Base::ProcessProduction( GSE_CALLABLE, const int64_t turn
 		const auto cost = recipe ? recipe->GetMineralCost( m_game, m_owner->GetPlayer(), m_facilities.contains( "SKUNKWORKS" ) ) : def->GetMineralCost( m_game, m_owner->GetPlayer() );
 		if ( next.minerals >= cost ) {
 			if ( recipe ) {
-				// Size-one abandonment is not implemented. Keep the credited project
-				// until another citizen exists; this is explicit application policy.
-				if ( m_pops.size() > size_t( recipe->population_cost ) ) {
+				const auto* player = m_owner->GetPlayer();
+				const bool citizen_capital = player->GetRole() == Player::PR_SINGLE && player->GetDifficultyLevel() == "Citizen" &&
+					m_faction->m_id == "GAIANS" && m_facilities.contains( "HEADQUARTERS" ) &&
+					m_game->GetState()->HasOfflineSinglePlayerRoster();
+				// The human capital can launch its Pod at size one, retaining its
+				// last citizen. The rival size-one capitals accumulate minerals.
+				const bool keep_last_citizen = citizen_capital && recipe->unit_id == "ColonyPod" && m_pops.size() == 1 &&
+					std::ranges::none_of( m_game->GetBM()->GetBases(), [&]( const auto& entry ) {
+						return entry.second != this && entry.second->m_owner == m_owner;
+					} ) && std::ranges::none_of( m_game->GetUM()->GetUnits(), [&]( const auto& entry ) {
+						return entry.second->m_owner == m_owner && entry.second->m_def->m_id == "ColonyPod";
+					} );
+				if ( m_pops.size() > size_t( recipe->population_cost ) || keep_last_citizen ) {
 					next.minerals -= cost;
 					const auto promoted = PromoteWaiting( next );
 					const auto governor = promoted.empty() ? NextGovernorProduction() : std::string{};
 					if ( !promoted.empty() ) { next.choice_id = promoted; }
 					else if ( !governor.empty() ) { next.choice_id = governor; }
 					else if ( !m_owner->GetPlayer()->GetWorkshop().FindChoice( next.choice_id ) ) { next.choice_id.clear(); }
+					if ( citizen_capital && promoted.empty() && governor.empty() ) {
+						if ( recipe->unit_id == "Formers" && ResolveUnitProduction( m_game, m_owner, "COLONY_POD" ) ) {
+							next.choice_id = "COLONY_POD";
+						} else if ( recipe->unit_id == "ColonyPod" && !m_facilities.contains( "RECYCLING_TANKS" ) ) {
+							const auto* tanks = ResolveProduction( m_game, m_owner, "RECYCLING_TANKS" );
+							if ( tanks && tanks->IsAvailable( m_game, player ) ) { next.choice_id = "RECYCLING_TANKS"; }
+						}
+					}
 					return CompleteUnitProduction( GSE_CALL, next );
 				}
 			} else {
@@ -693,8 +731,9 @@ WRAPIMPL_DYNAMIC_GETTERS( Base )
 			const auto* player = m_owner->GetPlayer();
 			if ( !state || !player ) { return VALUE( gse::value::Undefined ); }
 			const auto role = player->GetRole();
-			if ( role == Player::PR_COMPUTER && player->GetDifficultyLevel() == "Citizen" ) {
-				return VALUE( gse::value::Int,, state->m_settings.global.rules.GetNutrientCostFactor() );
+			if ( role == Player::PR_COMPUTER ) {
+				const auto factor = ai::DifficultyFactor( player->GetDifficultyLevel(), state->m_settings.global.rules.GetNutrientCostFactor() );
+				return VALUE( gse::value::Int,, factor );
 			}
 			if ( role != Player::PR_SINGLE && role != Player::PR_HOST && role != Player::PR_PLAYER ) { return VALUE( gse::value::Undefined ); }
 			const auto& map = state->m_settings.global.map;

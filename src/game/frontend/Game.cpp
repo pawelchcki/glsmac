@@ -1014,6 +1014,10 @@ void Game::ProcessRequest( const FrontendRequest* request ) {
 			break;
 		}
 		case FrontendRequest::FR_TURN_STATUS: {
+			if ( m_slot_index != request->data.turn_status.slot ) {
+				m_slot_index = request->data.turn_status.slot;
+				m_um->ChangeLocalSeat();
+			}
 			m_turn_status = request->data.turn_status.status;
 			bool is_turn_active = m_turn_status == backend::turn::TS_TURN_ACTIVE || m_turn_status == backend::turn::TS_TURN_COMPLETE;
 			if ( m_is_turn_active != is_turn_active ) {

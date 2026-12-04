@@ -63,11 +63,7 @@ for (ref of checkpoints) {
 		test.assert(actor != null && actor.health == 1.0,'live undamaged Pod');
 		const site = actor.get_tile(); const home = homes[wanted[0]];
 		test.assert(actor.get_production_home() == (wanted[3] < 0 ? 0 : home.id),'native production home');
-		if (ridge || wanted[0] != 6 || ref.turn <= 11) {
-			test.assert(site.x == wanted[1] && site.y == wanted[2],'Pod owner ' + #to_string(wanted[0]) + ' MY' + #to_string(2100+ref.turn) + ' at ' + #to_string(site.x) + ',' + #to_string(site.y));
-		} else {
-			#print('PEACEKEEPER_POSITION ' + #to_string(ref.turn) + ' ' + #to_string(site.x) + ' ' + #to_string(site.y));
-		}
+		test.assert(site.x == wanted[1] && site.y == wanted[2],'Pod owner ' + #to_string(wanted[0]) + ' MY' + #to_string(2100+ref.turn) + ' at ' + #to_string(site.x) + ',' + #to_string(site.y));
 	}
 	if (ridge && ref.turn == 4) {
 		const founded = tm.get_tile(8,68).get_base();

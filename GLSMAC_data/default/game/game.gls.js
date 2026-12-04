@@ -71,6 +71,7 @@ return (glsmac) => {
 			game.set('research_discovery_percent', discovery_rate);
 			game.set('research_rules', {rate: discovery_rate, profiles: research_profiles});
 			game.set('energy_rules', energy_rules.parse(document));
+			#include('energy_income').configure(game);
 			game.set('terraforming_support_rules', #include('./terraforming_support').parse(document));
 			game.set('terraforming_rules', terraforming_rules.parse(document));
 			game.set('movement_rules', movement_rules.parse(document));
@@ -81,6 +82,7 @@ return (glsmac) => {
 			#include('computer_production').configure(game);
 			#include('computer_colony').configure(game);
 			#include('domain_upkeep').configure(game);
+			#include('computer_land_orders').configure(game);
 			#include('event/computer_social_policy').configure(game);
 
 			resources.define(game);

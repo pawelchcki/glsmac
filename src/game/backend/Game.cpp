@@ -41,6 +41,7 @@
 #include "base/PopDef.h"
 #include "base/Base.h"
 #include "base/ProductionCost.h"
+#include "ai/Production.h"
 #include "animation/AnimationManager.h"
 #include "gc/Space.h"
 #include "game/backend/event/Event.h"
@@ -297,14 +298,18 @@ void Game::Iterate() {
 
 				if ( m_state->IsMaster() ) {
 					try {
-						m_state->TriggerObject(
-							this, "create_world", ARGS_F( this ) {
-								{
-									"game",
-									Wrap( GSE_CALL )
-								},
-							}; }
-						);
+						if ( m_state->m_hotseat_load ) {
+							RestoreHotseat( GSE_CALL, *m_state->m_hotseat_load );
+						} else {
+							m_state->TriggerObject(
+								this, "create_world", ARGS_F( this ) {
+									{
+										"game",
+										Wrap( GSE_CALL )
+									},
+								}; }
+							);
+						}
 						InitComplete( GSE_CALL );
 					}
 					catch ( const gse::Exception& e ) {
@@ -312,7 +317,15 @@ void Game::Iterate() {
 						InitFailed( e.what() );
 						return;
 					}
-					if ( m_game_state == GS_RUNNING && m_opening_phase == OPENING_NONE ) {
+					catch ( const std::exception& e ) {
+						InitFailed( e.what() );
+						return;
+					}
+					if ( !m_state ) { return; }
+					if ( m_game_state == GS_RUNNING && m_state->m_hotseat_load ) {
+						m_state->m_hotseat_load.reset();
+						SetTurnStatus( turn::TS_PLEASE_WAIT );
+					} else if ( m_game_state == GS_RUNNING && m_opening_phase == OPENING_NONE ) {
 						FirstTurn( GSE_CALL );
 					}
 				}
@@ -382,7 +395,7 @@ const Player* Game::GetPlayer() const {
 		return m_state->m_connection->GetPlayer();
 	}
 	else {
-		return m_state->m_slots->GetSlot( 0 ).GetPlayer();
+		return m_state->m_slots->GetSlot( m_state->IsHotseat() ? m_slot_num : 0 ).GetPlayer();
 	}
 }
 
@@ -409,6 +422,16 @@ void Game::HideLoader() {
 }
 
 void Game::AddEvent( event::Event* const event ) {
+	const bool owner_thread = m_state && m_state->m_gc_space->IsOwnerThread();
+	if ( owner_thread && m_city_upkeep ) { event->local_upkeep = true; }
+	if ( m_state && m_state->IsHotseat() && m_has_started_turn && !m_rw_counter && event->GetSource() == event::Event::ES_LOCAL ) {
+		event->local_input_turn = GetTurnId();
+		event->submitted_while_covered = m_hotseat_covered;
+	}
+	if ( owner_thread && m_active_faction_slot >= 0 ) {
+		m_faction_events.push_back( event );
+		return;
+	}
 	std::lock_guard guard( m_pending_events_mutex );
 	m_pending_events.push_back( event );
 }
@@ -462,15 +485,23 @@ WRAPIMPL_BEGIN( Game )
 			try { return VALUE( gse::value::Bool,, persistence::SavedWorld::Exists( persistence::SavedWorld::Directory(), name ) ); }
 			catch ( const std::exception& e ) { GSE_ERROR( gse::EC.GAME_ERROR, e.what() ); }
 		} ) },
+		{ "hotseat_saves", NATIVE_CALL() {
+			N_EXPECT_ARGS( 0 );
+			gse::value::array_elements_t files;
+			for ( const auto& name : persistence::SavedWorld::HotseatFiles() ) { files.push_back( VALUE( gse::value::String,, name ) ); }
+			return VALUE( gse::value::Array,, files );
+		} ) },
 		{ "inspect_save", NATIVE_CALL() {
 			N_EXPECT_ARGS( 1 ); N_GETVALUE( name, 0, String );
 			try {
 				const auto filename = persistence::SavedWorld::Filename( name );
 				const auto archive = persistence::SavedWorld::Read( persistence::SavedWorld::Directory(), filename );
-				return VALUEEXT( gse::value::Object, GSE_CALL, {
+				gse::value::object_properties_t summary{
 					{ "filename", VALUE( gse::value::String,, filename ) }, { "difficulty", VALUE( gse::value::String,, archive.difficulty ) },
 					{ "turn", VALUE( gse::value::Int,, archive.turn ) }, { "year", VALUE( gse::value::Int,, archive.turn + 2100 ) },
-				} );
+				};
+				if ( !archive.recipient.empty() ) { summary.emplace("leader", VALUE(gse::value::String,, archive.recipient)); }
+				return VALUEEXT( gse::value::Object, GSE_CALL, summary );
 			} catch ( const std::exception& e ) { GSE_ERROR( gse::EC.GAME_ERROR, e.what() ); }
 		} ) },
 		{ "workshop_quote", NATIVE_CALL( this ) {
@@ -703,6 +734,13 @@ WRAPIMPL_BEGIN( Game )
 				return VALUE( gse::value::Array,, elements );
 			} )
 		},
+		{ "get_hotseat_handoff", NATIVE_CALL( this ) {
+			N_EXPECT_ARGS( 0 ); return GetHotseatHandoff( GSE_CALL );
+		} ) },
+		{ "reveal_hotseat", NATIVE_CALL( this ) {
+			N_EXPECT_ARGS( 3 ); N_GETVALUE( slot, 0, Int ); N_GETVALUE( turn, 1, Int ); N_GETVALUE( password, 2, String );
+			return VALUE( gse::value::Bool,, RevealHotseat( GSE_CALL, slot, turn, password ) );
+		} ) },
 		{ "get_opening_state", NATIVE_CALL( this ) { N_EXPECT_ARGS( 0 ); return GetOpeningState( GSE_CALL ); } ) },
 		{ "set_auto_end_turn", NATIVE_CALL( this ) { N_EXPECT_ARGS( 1 ); N_GETVALUE( enabled, 0, Bool ); if ( !m_state || m_state->m_connection || m_state->m_settings.local.game_mode != settings::LocalSettings::GM_SINGLEPLAYER ) { GSE_ERROR( gse::EC.GAME_ERROR, "Automatic end turn requires offline single-player" ); } m_auto_end_turn = enabled; return VALUE( gse::value::Undefined ); } ) },
 		{ "validate_opening", NATIVE_CALL( this ) { N_EXPECT_ARGS( 6 ); N_GETVALUE( caller, 0, Int ); N_GETVALUE( session, 1, Int ); N_GETVALUE( action, 2, String ); N_GETVALUE( id, 3, Int ); N_GETVALUE( previous, 4, String ); N_GETVALUE( name, 5, String ); const auto error = ValidateOpening( GSE_CALL, caller, session, action, id, previous, name ); return error.empty() ? (gse::Value*)VALUE( gse::value::Undefined ) : VALUE( gse::value::String,, error ); } ) },
@@ -827,11 +865,20 @@ WRAPIMPL_BEGIN( Game )
 				return m_state->m_settings.Wrap( GSE_CALL );
 			} )
 		},
+		{ "get_active_faction_slot", NATIVE_CALL( this ) {
+			N_EXPECT_ARGS( 0 ); return VALUE( gse::value::Int,, m_active_faction_slot );
+		} ) },
+		{ "get_opening_scout_minerals", NATIVE_CALL( this ) {
+			N_EXPECT_ARGS( 0 );
+			const auto& settings = m_state->m_settings.global;
+			const auto& difficulty = settings.rules.m_difficulty_levels.GetString( settings.difficulty_level );
+			return VALUE( gse::value::Int,, ai::DifficultyFactor( difficulty, settings.rules.GetMineralCostFactor() ) / 2 );
+		} ) },
 		{
 			"get_initial_production_bonus", NATIVE_CALL( this ) {
 				N_EXPECT_ARGS( 1 ); N_GETVALUE( rows, 0, Int );
 				if ( !m_state || rows <= 0 ) { GSE_ERROR( gse::EC.INVALID_CALL, "Initial production requires rules and positive rows" ); }
-				if ( !m_state->HasOfflineSinglePlayerRoster() || m_state->m_settings.global.map.type != settings::MapSettings::MT_MAPFILE ) { return VALUE( gse::value::Undefined ); }
+				if ( !m_state->IsHotseat() && ( !m_state->HasOfflineSinglePlayerRoster() || m_state->m_settings.global.map.type != settings::MapSettings::MT_MAPFILE ) ) { return VALUE( gse::value::Undefined ); }
 				const auto kind = m_state->m_settings.global.map.GetRuleSizeKind();
 				if ( !settings::MapSettings::IsKnownSizeKind( kind ) ) { return VALUE( gse::value::Undefined ); }
 				try { return VALUE( gse::value::Int,, base::InitialProductionBonus( int( kind ), int( m_state->m_settings.global.rules.GetMineralCostFactor() ), rows ) ); }
@@ -901,6 +948,10 @@ WRAPIMPL_BEGIN( Game )
 				N_EXPECT_ARGS( 2 );
 				CheckCustomMutation( GSE_CALL );
 				N_GETVALUE( name, 0, String );
+				if ( m_state && m_state->m_hotseat_load && ( name == "define_unit" || name == "define_moraleset" ||
+					name == "define_base_pop" || name == "define_base_facility" || name == "define_resource" || name == "define_no_resource" ) ) {
+					return VALUE( gse::value::Undefined );
+				}
 				{
 					std::lock_guard guard( m_event_handlers_mutex );
 					const auto& it = m_event_handlers.find( name );
@@ -912,7 +963,7 @@ WRAPIMPL_BEGIN( Game )
 				if ( !args->object_class.empty() ) {
 					GSE_ERROR( gse::EC.GAME_ERROR, "Invalid event data - expected: primitive object, found: " + args->object_class );
 				}
-				AddEvent( new event::Event( this, event::Event::ES_LOCAL, m_slot_num, GSE_CALL, name, args->value ) );
+				AddEvent( new event::Event( this, event::Event::ES_LOCAL, m_city_upkeep ? 0 : m_slot_num, GSE_CALL, name, args->value ) );
 				return VALUE( gse::value::Undefined );
 			} )
 		},
@@ -1090,6 +1141,7 @@ void Game::GetReachableObjects( std::unordered_set< Object* >& reachable_objects
 	}
 	GC_DEBUG_END();
 
+	for ( auto* event : m_faction_events ) { GC_REACHABLE( event ); }
 	for ( const auto& batch : m_processing_event_batches ) { for ( auto* event : batch->events ) { GC_REACHABLE( event ); } }
 
 	GC_DEBUG_BEGIN( "event_handlers" );
@@ -1393,13 +1445,15 @@ bool Game::HasPendingActions( const size_t owner_id ) {
 	if ( owner_id < technology::Research::PLAYERS && m_research.Get( owner_id ).report_stage != technology::Research::NONE ) { return true; }
 	if ( !m_um ) { return false; }
 	if ( m_um->HasPendingMovement( owner_id ) ) { return true; }
-	if ( !m_um->HasNamedHandlers( "automation_step_pending" ) ) { return false; }
+	const bool hotseat = m_state && m_state->IsHotseat();
+	if ( !hotseat && !m_um->HasNamedHandlers( "automation_step_pending" ) ) { return false; }
 	std::vector< event::Event* > pending;
 	{ std::lock_guard guard( m_pending_events_mutex ); pending = m_pending_events; }
 	for ( const auto& batch : m_processing_event_batches ) {
 		pending.insert( pending.end(), batch->events.begin() + batch->next, batch->events.end() );
 	}
 	for ( auto* event : pending ) {
+		if ( hotseat && event->local_upkeep ) { return true; }
 		if ( event->GetEventName() != "unit_terraform_plan_step" || event->GetCaller() != 0 ) { continue; }
 		const auto& data = event->GetScalarData();
 		const auto integer = [ &data ]( const std::string& key, int64_t& result ) {
@@ -1424,6 +1478,7 @@ bool Game::HasPendingActions( const size_t owner_id ) {
 }
 
 void Game::CompleteTurn( GSE_CALLABLE, const size_t slot_num ) {
+	if ( m_state->IsHotseat() && ( m_hotseat_covered || slot_num != m_slot_num ) ) { GSE_ERROR( gse::EC.GAME_ERROR, "Open the current local turn before completing it" ); }
 	if ( IsOpeningPending() ) { GSE_ERROR( gse::EC.GAME_ERROR, "Confirm the opening before completing a turn" ); }
 	if ( HasPendingActions( slot_num ) ) { GSE_ERROR( gse::EC.GAME_ERROR, "Wait for pending unit actions before completing the turn" ); }
 	const auto& slot = m_state->m_slots->GetSlot( slot_num );
@@ -1431,6 +1486,11 @@ void Game::CompleteTurn( GSE_CALLABLE, const size_t slot_num ) {
 	auto* player = slot.GetPlayer();
 	ASSERT( player, "slot player not set" );
 	player->CompleteTurn();
+	if ( m_state->IsHotseat() ) {
+		// Once the last local player completes, host-owned production and
+		// advance events are issued from slot zero again.
+		SetHotseatRecipient( slot_num == 0 ? 1 : 0 );
+	}
 	SetTurnStatus( turn::TS_WAITING_FOR_PLAYERS );
 }
 
@@ -1463,6 +1523,7 @@ void Game::AdvanceTurn( const size_t turn_id ) {
 			if ( slot.GetState() == slot::Slot::SS_PLAYER && slot.GetIndex() < 7 && slot.GetPlayer()->GetFaction() && slot.GetPlayer()->GetFaction()->m_id == "HIVE" ) { m_diplomacy.state.SetPersonality( slot.GetIndex(), 28 ); }
 		}
 	}
+	if ( m_state->IsHotseat() ) { SetHotseatRecipient( 0 ); }
 	m_has_started_turn = true;
 	m_current_turn.AdvanceTurn( turn_id );
 	for (const auto& slot : m_state->m_slots->GetSlots()) {
@@ -1480,56 +1541,11 @@ void Game::AdvanceTurn( const size_t turn_id ) {
 	m_state->WithGSE( this, [ this ]( GSE_CALLABLE ) {
 		if ( GetTurnId() > 1 && m_state->m_settings.local.game_mode == settings::LocalSettings::GM_SINGLEPLAYER && !m_state->m_connection ) { base::Base::ResolveConquests( GSE_CALL, *this ); }
 		if ( m_tm ) { m_tm->AdvanceClimate( GSE_CALL, GetTurnId() ); }
-		std::vector<size_t> domain_orders;
-		const auto& units = m_um->GetUnits();
-		for ( auto it = units.begin(); it != units.end(); ) {
-			auto* unit = (it++)->second;
-			if ( GetTurnId() > 1 && !unit->AdvanceFlight( *this ) ) {
-				m_um->DespawnUnit( GSE_CALL, unit->m_id );
-				continue;
-			}
-			m_state->TriggerObject(
-				m_um, "unit_turn", ARGS_F( &unit ) {
-					{
-						"unit",
-						unit->Wrap( GSE_CALL )
-					},
-				}; }
-			);
-			unit->m_moved_this_turn = false;
-			// Work consumes restored movement and completes improvements before
-			// base income, with the new turn's movement-history flag in place.
-			m_state->TriggerObject( m_um, "unit_turn_ready", ARGS_F( &unit ) {
-				{ "unit", unit->Wrap( GSE_CALL ) },
-			}; } );
-			if ( GetTurnId() > 1 ) {
-				domain_orders.push_back( unit->m_id );
-				m_diplomacy.ActAtCapital( GSE_CALL, *this, *unit );
-			}
-			if ( unit->m_owner->GetIndex() == unit::PLANET_OWNER ) { m_tm->AdvanceWildlife( GSE_CALL, unit ); }
-			m_um->RefreshUnit( GSE_CALL, unit );
-		}
-		// Every passenger receives refreshed movement before its transport acts.
-		// Founding can consume the acting Pod during dispatch.
-		for ( const auto id : domain_orders ) {
-			if ( auto* actor = m_um->GetUnit( id ) ) { actor->AdvanceDomainOrders( GSE_CALL, *this, m_diplomacy.knowledge ); }
-		}
-
-		for ( auto& it : m_bm->GetBases() ) {
-			auto* base = it.second;
-			m_state->TriggerObject(
-				m_bm, "base_turn", ARGS_F( &base ) {
-					{
-						"base",
-						base->Wrap( GSE_CALL )
-					},
-				}; }
-			);
-			m_bm->RefreshBase( base );
-		}
+		const bool ordered = AdvanceFactionObjects( GSE_CALL );
 
 		if ( m_state->IsMaster() ) {
-			m_state->TriggerObject( this, "turn", ARGS_F( this ) {
+			m_state->TriggerObject( this, "turn", ARGS_F( this, ordered ) {
+				{ "factions_processed", VALUE( gse::value::Bool,, ordered ) },
 				{
 					"year",
 					VALUE( gse::value::Int,, m_current_turn.GetId() + 2100 /* TODO: better way to define starting year? */ ),
@@ -1544,11 +1560,9 @@ void Game::AdvanceTurn( const size_t turn_id ) {
 			if ( slot.HasPlayerFlag( slot::PF_ELIMINATED ) ) { player->CompleteTurn(); continue; }
 			player->UncompleteTurn();
 			// Offline computer participants have no socket from which to receive
-			// completion. Their current controller submits no orders; per-turn
-			// unit/base mechanics above still execute for every participant.
-			// AI decisions and movement remain unimplemented. Never complete a
+			// completion. Their orders run during the local round. Never complete a
 			// remote human (or any network participant) through this controller.
-			if ( !m_state->m_connection && m_state->m_settings.local.game_mode == settings::LocalSettings::GM_SINGLEPLAYER && player->GetRole() == Player::PR_COMPUTER ) {
+			if ( !m_state->m_connection && ( m_state->IsHotseat() || m_state->m_settings.local.game_mode == settings::LocalSettings::GM_SINGLEPLAYER ) && player->GetRole() == Player::PR_COMPUTER ) {
 				player->CompleteTurn();
 			}
 		}
@@ -1740,9 +1754,10 @@ static const std::unordered_map< backend::turn::turn_status_t, std::string > s_t
 };
 
 void Game::SetTurnStatus( const backend::turn::turn_status_t requested_status ) {
-	const auto status = IsOpeningPending() ? turn::TS_PLEASE_WAIT : requested_status;
+	const auto status = ( IsOpeningPending() || m_hotseat_covered ) ? turn::TS_PLEASE_WAIT : requested_status;
 	auto fr = FrontendRequest( FrontendRequest::FR_TURN_STATUS );
 	fr.data.turn_status.status = status;
+	fr.data.turn_status.slot = m_slot_num;
 	AddFrontendRequest( fr );
 	ASSERT( s_turn_status_str.find( status ) != s_turn_status_str.end(), "unknown status: " + std::to_string( status ) );
 	m_state->WithGSE( this, [ this, status ]( GSE_CALLABLE ) {
@@ -1765,6 +1780,11 @@ gse::Value* Game::ApplyEventWithContext( const event::Event* event, const std::f
 		std::string& previous;
 		~RestoreContext() { current.swap( previous ); }
 	} restore { m_applying_event_id, previous };
+	const bool previous_upkeep = m_city_upkeep;
+	const auto& name = event->GetEventName();
+	m_city_upkeep |= m_state && m_state->IsHotseat() && event->GetCaller() == 0 &&
+		( name == "process_base_growth" || name == "process_base_production" );
+	struct RestoreUpkeep { bool& flag; bool previous; ~RestoreUpkeep() { flag = previous; } } upkeep{m_city_upkeep,previous_upkeep};
 	return apply();
 }
 
@@ -1846,8 +1866,12 @@ void Game::NotifyEventResult( GSE_CALLABLE, const event::Event* event, const boo
 void Game::ProcessEvents() {
 	std::vector< event::Event* > events;
 	{ std::lock_guard guard( m_pending_events_mutex ); events.swap( m_pending_events ); }
+	ProcessEventBatch( std::move( events ) );
+}
+
+void Game::ProcessEventBatch( std::vector<event::Event*> events ) {
 	if ( events.empty() ) { return; }
-	m_state->WithGSE( this, [ this, events ]( GSE_CALLABLE ) {
+	m_state->WithGSE( this, [ this, events = std::move( events ) ]( GSE_CALLABLE ) {
 		auto batch = std::make_shared< processing_event_batch_t >(); batch->events = events;
 		m_processing_event_batches.push_back( batch );
 		struct BatchGuard {
@@ -1862,8 +1886,12 @@ void Game::ProcessEvents() {
 			{ std::lock_guard guard( m_event_handlers_mutex ); const auto it = m_event_handlers.find( event->GetEventName() ); if ( it != m_event_handlers.end() ) { handler = it->second; } }
 			bool success = false;
 			std::string error;
+			const auto prior_faction_events = m_faction_events.size();
 			try {
-				if ( !IsOpeningEventAllowed( event->GetEventName() ) ) { error = "Confirm the opening before issuing gameplay commands"; }
+				if ( event->local_input_turn && ( event->submitted_while_covered || m_hotseat_covered ||
+					event->GetCaller() != m_slot_num || event->local_input_turn != GetTurnId() ) ) {
+					error = "Open the current local turn before issuing orders";
+				} else if ( !IsOpeningEventAllowed( event->GetEventName() ) ) { error = "Confirm the opening before issuing gameplay commands"; }
 				else if ( !handler ) { error = "Unknown event: " + event->GetEventName(); }
 				else {
 					std::unique_ptr< const std::string > rejected( handler->Validate( GSE_CALL, args ) );
@@ -1918,7 +1946,14 @@ void Game::ProcessEvents() {
 			if ( !error.empty() ) {
 				MTModule::Log( "Event rejected: " + error );
 				if ( !success && m_state->IsMaster() && m_state->m_connection && event->GetCaller() != 0 ) { m_state->m_connection->AsServer()->SendGameEventResponse( event->GetCaller(), event->GetId(), false, nullptr ); }
-				if ( !success ) { NotifyEventResult( GSE_CALL, event, false ); }
+				if ( !success ) {
+					// The phase queue holds children of uncommitted actions. Keep
+					// siblings queued by earlier successful events in this batch.
+					if ( m_active_faction_slot >= 0 && m_faction_events.size() > prior_faction_events ) {
+						m_faction_events.resize( prior_faction_events );
+					}
+					NotifyEventResult( GSE_CALL, event, false );
+				}
 			}
 			if ( success ) { NotifyEventResult( GSE_CALL, event, true ); }
 		}
@@ -2240,7 +2275,10 @@ void Game::InitGame( MT_Response& response, const bool interactive_opening, MT_C
 		else
 #endif
 		{
-			if ( !connection && config->HasLaunchFlag( config::Config::LF_QUICKSTART_MAP_FILE ) ) {
+			if ( m_state->m_hotseat_load ) {
+				types::Buffer terrain( m_state->m_hotseat_load->terrain );
+				ec = m_map->LoadFromBuffer( terrain );
+			} else if ( !connection && config->HasLaunchFlag( config::Config::LF_QUICKSTART_MAP_FILE ) ) {
 				const std::string& filename = config->GetQuickstartMapFile();
 				ec = m_map->LoadFromFile( filename );
 			}
@@ -2511,6 +2549,7 @@ void Game::ResetGame() {
 
 	m_current_turn.Reset();
 	m_has_started_turn = false;
+	m_hotseat_covered = false; m_hotseat_passwords = {};
 	m_opening_phase = OPENING_NONE; m_opening_base = nullptr; m_opening_base_id = 0; m_auto_end_turn = false; m_opening_first_turn_dispatched = m_opening_first_turn_applied = false; ++m_opening_session;
 	m_is_turn_complete = false;
 

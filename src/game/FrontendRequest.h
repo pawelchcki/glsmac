@@ -109,6 +109,7 @@ public:
 		} tile_data;
 		struct {
 			backend::turn::turn_status_t status;
+			size_t slot;
 		} turn_status;
 		struct {
 			size_t turn_id;

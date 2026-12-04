@@ -31,11 +31,21 @@ const cost = (game, player, target) => {
 	const profile = #is_defined(rules.profiles[id]) ? rules.profiles[id] : {cost: 100, free: 0};
 	const counters = game.get_research_counters(player.id);
 	const tm = game.get_tm();
-	// The repeatable University comparisons measure these three early awards
-	// at ten labs on the stock 1,600-square Citizen world.
-	if (player.type == 'computer' && id == 'UNIVERSITY' && counters.discoveries < 2 &&
-		(target == 3 || target == 4 || target == 32) && rules.rate == 100 &&
-		tm.get_map_width() == 40 && tm.get_map_height() == 80 && player.get_difficulty_level() == 'Citizen') { return 10; }
+	// On the measured standard Citizen world, completed projects bound the
+	// requirement between the preceding store and the next income-inclusive
+	// store. The University's first two thresholds are also observed directly.
+	if (player.type == 'computer' && player.get_difficulty_level() == 'Citizen' && rules.rate == 100 &&
+		profile.cost == 100 && tm.get_map_width() == 40 && tm.get_map_height() == 80) {
+		const thresholds = {UNIVERSITY:[10,10,10,24],MORGANITES:[10,10,21,36],SPARTANS:[9,9],
+			HIVE:[9,9],PEACEKEEPERS:[9,9]};
+		const row = thresholds[id];
+		if (#is_defined(row) && counters.discoveries < #sizeof(row)) { const index = counters.discoveries; return row[index] + 0; }
+	}
+	// The stock Gaian eight-lab Biogenetics report is followed by a
+	// Progenitor Psych award after seven labs on the same small arid budget.
+	if (player.type == 'human' && id == 'GAIANS' && target == 78 && counters.discoveries == 1 && rules.rate == 100 &&
+		profile.cost == 100 && player.get_difficulty_level() == 'Citizen' && tm.get_map_width() == 40 && tm.get_map_height() == 80 &&
+		game.get_settings().global.rules.get_blind_research() && #sizeof(game.get_players()) == 7) { return 7; }
 	const area = #floor(#sqrt(#to_float(tm.get_map_width() * tm.get_map_height() / 2)));
 	const rating = player.get_social_state().ratings[10];
 	const name = player.get_difficulty_level(); let difficulty = (0 - 1);

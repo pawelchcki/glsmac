@@ -102,6 +102,7 @@ public:
 	void StopBadgeBlink( const bool is_badge_shown );
 
 	void Refresh();
+	void RefreshOwnership( size_t slot );
 
 	void SetMovement( const backend::unit::movement_t movement );
 	void SetMorale( backend::unit::morale_t morale, const std::string& name );
@@ -174,7 +175,8 @@ private:
 		} fake_badge;
 	} m_render;
 
-	const bool m_is_owned = false;
+	size_t m_owner_slot;
+	bool m_is_owned = false;
 	const bool m_planet_owned = false;
 	bool m_is_active = false;
 	backend::unit::movement_t m_movement = 0.0f;

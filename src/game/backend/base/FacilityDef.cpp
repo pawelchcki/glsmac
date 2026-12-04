@@ -1,5 +1,6 @@
 #include "FacilityDef.h"
 #include "ProductionCost.h"
+#include "game/backend/ai/Production.h"
 #include "game/backend/Game.h"
 #include "game/backend/State.h"
 #include "game/backend/Player.h"
@@ -53,6 +54,7 @@ int64_t FacilityDef::GetMineralCost( const Game* game, const Player* player ) co
 bool HasDeclaredMineralCost( const Game* game, const Player* player, const int64_t rows ) {
 	if ( !game || !game->GetState() || !player || rows <= 0 ) { return false; }
 	const auto role = player->GetRole();
+	if ( role == Player::PR_COMPUTER ) { return true; }
 	if ( role != Player::PR_SINGLE && role != Player::PR_HOST && role != Player::PR_PLAYER ) { return false; }
 	const auto& map = game->GetState()->m_settings.global.map;
 	return settings::MapSettings::IsKnownSizeKind( map.GetRuleSizeKind() );
@@ -61,7 +63,10 @@ bool HasDeclaredMineralCost( const Game* game, const Player* player, const int64
 int64_t DeclaredMineralCost( const Game* game, const Player* player, const int64_t fallback, const int64_t rows ) {
 	if ( !HasDeclaredMineralCost( game, player, rows ) ) { return fallback; }
 	const auto& settings = game->GetState()->m_settings.global;
-	const auto factor = HumanMineralFactor( settings.map.GetRuleSizeKind(), int( settings.rules.GetMineralCostFactor() ), player->GetCurrentSocialRatings()[social::Industry] );
+	const int rule = settings.rules.GetMineralCostFactor();
+	const int industry = player->GetCurrentSocialRatings()[social::Industry];
+	const auto factor = player->GetRole() == Player::PR_COMPUTER ? ai::MineralFactor( player->GetDifficultyLevel(), rule, industry ) :
+		HumanMineralFactor( settings.map.GetRuleSizeKind(), rule, industry );
 	if ( factor > 0 && rows > std::numeric_limits< int64_t >::max() / factor ) {
 		throw std::overflow_error( "Declared mineral price overflow" );
 	}

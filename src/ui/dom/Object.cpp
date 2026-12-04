@@ -360,7 +360,7 @@ void Object::TraceSnapshot( std::unordered_set< dom_id_t >& visited ) const {
 	TraceRegistration();
 	if ( m_trace_has_fulltext ) { TraceField( "full_text", presentation::Quote( m_trace_fulltext ) ); }
 	if ( m_trace_selection ) { TraceField( "selected_node", presentation::Quote( presentation::Node( m_trace_selection ) ) ); }
-	for ( const auto& property : m_properties ) { TraceProperty( m_dom_id, property.first, property.second ); }
+	for ( const auto& property : m_properties ) { TraceStoredProperty( property.first, property.second ); }
 	for ( const auto modifier : m_modifiers ) { PRESENTATION_EVENT( "node.property", presentation::Node( m_dom_id ), "{\"key\":\"modifier." + std::to_string( modifier ) + "\",\"value\":true}" ); }
 	if ( m_is_visible ) { PRESENTATION_EVENT( "node.show", presentation::Node( m_dom_id ) ); }
 }
@@ -478,13 +478,21 @@ const bool Object::ProcessEventImpl( GSE_CALLABLE, const input::Event& event ) {
 }
 
 void Object::TraceStoredProperty( const std::string& key, const gse::Value* value ) const {
+	if ( !presentation::Get().Enabled() ) { return; }
+	if ( key == "value" && m_tag == "$Input" ) {
+		const auto masked = []( const properties_t& properties ) {
+			const auto it = properties.find("password");
+			return it != properties.end() && it->second && it->second->type == gse::VT_BOOL && static_cast<const gse::value::Bool*>(it->second)->value;
+		};
+		if ( masked(m_initial_properties) || masked(m_properties) ) { return; }
+	}
 	TraceProperty( m_dom_id, key, value );
 }
 
 void Object::UpdateProperty( const std::string& k, gse::Value* const v ) {
 	ASSERT( !m_is_destroyed, "UpdateProperty: object is destroyed" );
 	m_properties.insert_or_assign( k, v );
-	TraceProperty( m_dom_id, k, v );
+	TraceStoredProperty( k, v );
 	if ( m_wrapobj ) {
 		m_wrapobj->Assign( k, v );
 	}
@@ -820,7 +828,7 @@ void Object::SetProperty( GSE_CALLABLE, properties_t* const properties, const st
 	else {
 		if ( ( ( it->second == nullptr ) != ( value == nullptr ) ) || ( value && ( *it->second != *value ) ) ) {
 			it->second = value;
-			if ( properties == &m_properties ) { TraceProperty( m_dom_id, key, value ); }
+			if ( properties == &m_properties ) { TraceStoredProperty( key, value ); }
 			if ( m_is_initialized && properties == &m_properties ) {
 				OnPropertyChange( GSE_CALL, key, value );
 			}

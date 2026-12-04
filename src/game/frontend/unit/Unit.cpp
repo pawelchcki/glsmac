@@ -49,6 +49,7 @@ Unit::Unit(
 			{}
 		}
 	)
+	, m_owner_slot( slot->GetIndex() )
 	, m_is_owned( is_owned )
 	, m_planet_owned( slot->GetIndex() == backend::unit::PLANET_OWNER )
 	, m_movement( movement )
@@ -254,6 +255,12 @@ void Unit::StopBadgeBlink( const bool is_badge_shown ) {
 	else {
 		HideBadge();
 	}
+}
+
+void Unit::RefreshOwnership( size_t slot ) {
+	m_is_owned = m_owner_slot == slot;
+	m_need_refresh = true;
+	Refresh();
 }
 
 void Unit::Refresh() {

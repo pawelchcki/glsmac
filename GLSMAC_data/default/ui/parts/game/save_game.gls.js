@@ -1,6 +1,6 @@
 // The native save API validates the basename, serializes the live world and
 // atomically publishes the archive. Keep the text editor open on write errors.
-return (p, previous, on_close) => {
+return (p, previous, on_close, exit_after_save) => {
 	const owner = p.game.get_player().id; const turn = p.game.get_turn();
 	const s = {modal: null}; s.ui = p.ui;
 	const frame = p.ui.root.window({class: 'default-panel', align: 'center', width: 470, height: 170, header_height: 0,
@@ -19,7 +19,10 @@ return (p, previous, on_close) => {
 	const save = (name, overwrite) => {
 		if (!s.live() || s.modal != null || saved != null) { return; }
 		try { saved = p.game.save_game(name, overwrite); } catch { : (err) => { error_line.text = err.reason; } }
-		if (saved != null) { dialogs.notice('SAVE GAME', ['Game saved as ' + saved + '.'], close); }
+		if (saved != null) {
+			if (exit_after_save == true) { close(); }
+			else { dialogs.notice('SAVE GAME', ['Game saved as ' + saved + '.'], close); }
+		}
 	};
 	const submit = () => {
 		if (!s.live() || s.modal != null || saved != null) { return; }

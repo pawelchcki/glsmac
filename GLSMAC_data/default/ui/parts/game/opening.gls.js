@@ -112,6 +112,7 @@ return {
 
 		});
 		#include('auto_end_turn')(p.game, life);
+		if (#typeof(p.game.get_hotseat_handoff) == 'Callable') { #include('hotseat_handoff')(p, life); }
 		life.timer(50, () => { return this.refresh(); });
 		this.refresh();
 	},

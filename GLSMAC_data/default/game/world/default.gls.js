@@ -73,6 +73,7 @@ return (game) => {
 
 	// initialize each player in game
 	let player_index = 0;
+	const extra_pods = [];
 	for (player of players) {
 
 		const faction = player.get_faction();
@@ -170,15 +171,15 @@ return (game) => {
 			if (player.is_master) {
 				bonus = game.get_initial_production_bonus(initial_rows);
 			}
-			if (#is_defined(bonus)) {
+			if (player.type == 'computer' && !faction.is_naval) {
+				headquarters.production_choice = 'SCOUT_PATROL';
+				headquarters.opening_scout = true;
+			} else if (#is_defined(bonus)) {
 				// A creation plan precedes the first production tick. Ordinary
 				// active-turn selections retain their existing processing epoch.
 				headquarters.initial_production = {choice_id: initial_project + '', minerals: bonus + 0};
 			} else {
 				headquarters.production_choice = initial_project + '';
-				if (player.type == 'computer' && (faction.id == 'MORGANITES' || faction.id == 'SPARTANS')) {
-					headquarters.opening_garrison = true;
-				}
 			}
 		}
 		if (faction.id == 'HIVE' && game.get('perimeter_available') == true) { headquarters.facilities :+ 'PERIMETER_DEFENSE'; }
@@ -195,6 +196,11 @@ return (game) => {
 		if (faction.is_naval) { spawn_grants(); }
 		// Naval openings use the installed Escape Pod and Unity Gunship.
 		let type = 'ScoutPatrol';
+		if (!faction.is_naval && #typeof(game.has) == 'Callable' && game.has('opening_rover_tech')) {
+			for (token of faction.starting_technologies) {
+				if (token == game.get('opening_rover_tech')) { type = 'ScoutRover'; }
+			}
+		}
 		if (faction.is_naval) {
 			type = game.get_um().has_unit_definition('UnityGunship') ? 'UnityGunship' : 'SeaLurk';
 			if (game.get_um().has_unit_definition('SeaEscapePod')) { game.event('spawn_unit',{owner:player,tile:tile,type:'SeaEscapePod',health:1.0,morale:1}); }
@@ -241,6 +247,11 @@ return (game) => {
 			}
 		}
 
+		if (!faction.is_naval && #typeof(player.get_difficulty_level) == 'Callable' && player.get_difficulty_level() == 'Transcend') {
+			// Reserve these slots after every faction's first vehicle.
+			extra_pods :+ {owner:player,tile:tile,type:'ColonyPod',health:1.0,morale:1};
+		}
 	}
+	for (pod of extra_pods) { game.event('spawn_unit',pod); }
 
 };

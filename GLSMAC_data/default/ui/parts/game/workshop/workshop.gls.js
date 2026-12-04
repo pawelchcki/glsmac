@@ -67,6 +67,7 @@ return {
 			return false;
 		};
 		this.handle_key = (e) => {
+			if (e.code == 'P' && e.modifiers == {ctrl: true}) { return this.preferences(); }
 			if (e.code == 'S' && e.modifiers == {ctrl: true}) { return this.save(); }
 			if (e.code == 'U' && e.modifiers == {}) { return this.open(); }
 			if (e.code == 'U' && e.modifiers == {ctrl: true}) { return this.upgrade(); }

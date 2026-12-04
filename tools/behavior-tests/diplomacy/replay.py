@@ -148,8 +148,9 @@ def opening(incoming):
     for i, base in enumerate(state["bases"], start=1):
         p = f"player:{i}"
         rel = state["diplomacy"]["relationships"][p]
+        actor = next(unit for unit in state["units"] if unit["owner"] == p)
         result.append([[[rel[k][j] for k in FIELDS] for j in range(8)], rel["energy"],
-                       state["research"][p]["owned_tech_ids"], base["x"], base["y"]])
+                       state["research"][p]["owned_tech_ids"], base["x"], base["y"], int(actor["prototype"] == "scout-rover")])
     return result
 
 def gse(value):
@@ -246,10 +247,8 @@ def generate(name, case, checkpoints):
             # Enumerate native IDs on the candidate so additions and removals
             # are visible even when the expected unit stays in its original slot.
             snap = row["state"]
-            round_end = snap["turn"] == 2
-            actors_key = "round_actors" if round_end else "actors"
-            values[actors_key] = flatten(v for u in snap["units"] for v in
-                                         (int(u["owner"].split(":")[1]), u["x"], u["y"]))
+            values["actors"] = flatten(v for u in snap["units"] for v in
+                                       (int(u["owner"].split(":")[1]), u["x"], u["y"]))
             values["cities"] = flatten(v for b in snap["bases"] for v in
                                        (int(b["owner"].split(":")[1]), b["x"], b["y"], b.get("population","?")))
         if name == "ai-hive-pact-withdrawal":
@@ -267,7 +266,7 @@ def generate(name, case, checkpoints):
         for field in values:
             expr = {
                 "session": "#to_string(game.diplomacy.view(0).stage != 'closed')",
-                "actors": "f.actors()", "round_actors": "f.actors()", "cities": "f.cities()",
+                "actors": "f.actors()", "cities": "f.cities()",
                 "capital": "f.capital()",
                 "guards": "f.guard_read(1) + ',' + f.guard_read(2)",
                 "vendettas": "#to_string(game.diplomacy.flags(1,2)) + ',' + #to_string(game.diplomacy.flags(2,1))",
@@ -361,7 +360,7 @@ def replay(args):
             for key, contents in scripts.items():
                 target = dest/key; target.parent.mkdir(parents=True,exist_ok=True); target.write_text(contents)
         checked = 0
-        city_records = populations = actor_records = strict_positions = open_positions = divergent_positions = 0
+        city_records = populations = actor_records = 0
         for cid, source, expected in compiled:
             if runtime.suffix == ".js":
                 frozen = dest/"snapshot.json"
@@ -403,23 +402,15 @@ def replay(args):
                                 if got[j+3] != ref[j+3]:
                                     raise AssertionError(f"{cid}/{point}: player:{ref[j]} population {got[j+3]} != {ref[j+3]}")
                         continue
-                    elif key in ("actors","round_actors"):
+                    elif key == "actors":
                         ref = list(map(int,value.split(","))); got = list(map(int,observed.split(",")))
                         if len(got) != len(ref) or len(ref) % 3 or got[::3] != ref[::3]:
                             raise AssertionError(f"{cid}/{point}: candidate owners {got[::3]} differ from {ref[::3]}")
                         actor_records += len(got)//3
                         for j in range(0,len(ref),3):
                             owner = ref[j]
-                            in_scope = key == "actors" or owner in (1,2) or (owner == 3 and "battle-plans" in cid)
-                            if in_scope:
-                                strict_positions += 1
-                                if got[j+1:j+3] != ref[j+1:j+3]:
-                                    raise AssertionError(f"{cid}/{point}: player:{owner} location {got[j+1:j+3]} != {ref[j+1:j+3]}")
-                            else:
-                                open_positions += 1
-                                if got[j+1:j+3] != ref[j+1:j+3]:
-                                    divergent_positions += 1
-                                    print(f"OPEN {cid}/{point} player:{owner} original {ref[j+1:j+3]} candidate {got[j+1:j+3]}",flush=True)
+                            if got[j+1:j+3] != ref[j+1:j+3]:
+                                raise AssertionError(f"{cid}/{point}: player:{owner} location {got[j+1:j+3]} != {ref[j+1:j+3]}")
                         continue
                     if observed != value:
                         diffs = [(i,a,b) for i,(a,b) in enumerate(zip(value.split(','), observed.split(','))) if a!=b][:6]
@@ -428,8 +419,7 @@ def replay(args):
             print(f"{cid}: {len(expected)} checkpoints",flush=True)
         print(f"{len(compiled)} cases, {checked} diplomatic state checkpoints")
         print(f"Physical census: {city_records} city owners/locations, {populations} populations, "
-              f"{actor_records} unit owners, {strict_positions} strict unit locations; "
-              f"{open_positions} additional MY2102 unit locations sampled, {divergent_positions} different")
+              f"{actor_records} unit owners/locations")
         artifacts = [runtime, package_dir/"manifest.json"]
         if runtime.suffix == ".js": artifacts.append(runtime.with_suffix(".wasm"))
         for artifact in artifacts:

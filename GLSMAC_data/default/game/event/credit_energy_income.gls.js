@@ -5,11 +5,16 @@ const validate = (e) => {
 		if (#typeof(e.data[field]) != 'Int') { return 'Invalid energy income plan'; }
 	}
 	if (!e.game.is_started() || e.data.turn_id <= 0 || e.data.turn_id != e.game.get_turn() || e.data.income < 0) { return 'Energy income turn is stale'; }
-	for (player of e.game.get_players()) {
-		if ((#typeof(player.is_alive) != 'Callable' || player.is_alive()) && !e.game.is_turn_complete(player.id)) { return 'Energy collection requires every completed turn'; }
-	}
 	const player = energy.resolve(e.game, e.data.player_id);
 	if (player == null || (#typeof(player.is_alive) == 'Callable' && !player.is_alive())) { return 'Energy owner is not live'; }
+	if (e.data.local_upkeep == true) {
+		if (!#include('../computer_production').offline(e.game) || player.type != 'human' ||
+			player.id != e.game.get_player().id || e.game.is_turn_complete(player.id)) { return 'Income requires the current local seat'; }
+	} else {
+		for (p of e.game.get_players()) {
+			if ((#typeof(p.is_alive) != 'Callable' || p.is_alive()) && !e.game.is_turn_complete(p.id)) { return 'Energy collection requires every completed turn'; }
+		}
+	}
 	const state = player.get_energy_state();
 	if (state.credits != e.data.expected_balance || state.last_income_turn >= e.data.turn_id ||
 		e.data.income > 9223372036854775807 - state.credits || e.data.income != energy.income(e.game, player.id)) { return 'Energy income plan changed'; }

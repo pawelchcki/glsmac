@@ -550,6 +550,22 @@ WRAPIMPL_BEGIN( GLSMAC )
 				} );
 			} )
 		},
+		{ "load_hotseat", NATIVE_CALL( this ) {
+			N_EXPECT_ARGS( 1 ); N_GETVALUE( filename, 0, String );
+			if ( !m_state || m_is_loading || m_is_game_running ) { GSE_ERROR( gse::EC.GAME_ERROR, "Load from Hotseat setup" ); }
+			try { m_state->PrepareHotseatLoad( filename ); }
+			catch ( const std::exception& error ) { GSE_ERROR( gse::EC.GAME_ERROR, error.what() ); }
+			StartGame( GSE_CALL );
+			return VALUE( gse::value::Undefined );
+		} ) },
+		{ "start_hotseat", NATIVE_CALL( this ) {
+			N_EXPECT_ARGS( 4 ); N_GETVALUE( first, 0, String ); N_GETVALUE( name1, 1, String );
+			N_GETVALUE( second, 2, String ); N_GETVALUE( name2, 3, String );
+			if ( !m_state || m_is_game_running || m_is_loading ) { GSE_ERROR( gse::EC.GAME_ERROR, "Hotseat setup requires a new game" ); }
+			m_state->AddHotseatPlayers( GSE_CALL, first, name1, second, name2 );
+			StartGame( GSE_CALL );
+			return VALUE( gse::value::Undefined );
+		} ) },
 		{
 			"start_game",
 			NATIVE_CALL( this ) {

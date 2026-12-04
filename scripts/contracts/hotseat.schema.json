@@ -1,0 +1,22 @@
+{
+  "version": "1",
+  "mutable": [],
+  "types": {
+    "HotseatEntry": {
+      "schema": "version",
+      "passwordSet": "bool",
+      "entered": "bool",
+      "verifying": "bool",
+      "matches": "bool"
+    },
+    "HotseatDecision": {
+      "action": "string"
+    }
+  },
+  "entrypoints": {
+    "ui/hotseat:submitPassword": {
+      "input": "HotseatEntry",
+      "output": "HotseatDecision"
+    }
+  }
+}

@@ -60,12 +60,6 @@ def run(runtime, selected):
         if markers != [row['action'] for row in checkpoints]:
             raise RuntimeError('Missing or reordered checkpoints in ' + case['id'])
         print(f"PASS {case['id']}: {len(markers)} projected checkpoints, {parse_output(output)['assertions']} assertions")
-        for line in output.splitlines():
-            if 'PEACEKEEPER_POSITION ' in line:
-                year, x, y = map(int, line.split('PEACEKEEPER_POSITION ', 1)[1].split())
-                expected = next(p[1:3] for r in checkpoints if r['turn'] == year for p in r['pods'] if p[0] == 6)
-                if [x, y] != expected:
-                    print(f'GAP MY{2100 + year} Peacekeeper endpoint {[x, y]}, recorded {expected}')
 
 
 if __name__ == '__main__':

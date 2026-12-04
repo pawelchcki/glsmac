@@ -81,14 +81,14 @@ const completion = (active) => {
 		f.game.get_settings().global.rules.set_classic_governors(true);
 		f.game.get_settings().global.map.preset_level = 2;
 		const before = #sizeof(city.get_tile().get_units());
-		const completed = {caller:0,data:{turn_id:2,minerals:1}}; completed.data.base = city; completed.game = f.game;
+		let notice = null;
+		f.game.on('city_production_built',(e) => { if (e.base_id == city.id) { notice = e; } });
 		f.native.with_write(() => {
 			city.set_governor(city.get_owner().id,1,active ? 136 : 8,active ? 262137 : 262136);
 			city.restore_production({choice_id:'SCOUT_PATROL', minerals:11, last_processed_turn:1},'');
 			f.game.advance_turn(2);
-			completed.applied = #include('../default/game/event/process_base_production').apply(completed);
 		});
-		test.assert(completed.applied.notice.governor == active && completed.applied.notice.city_item == 'SCOUT_PATROL');
+		test.assert(notice != null && notice.governor == active && notice.city_item == 'SCOUT_PATROL');
 		const state = city.get_production(); const next = active ? 'COLONY_POD' : 'SCOUT_PATROL';
 		test.assert(state.choice_id == next && state.minerals > 0 && city.get_production_queue() == []);
 		test.assert(#sizeof(city.get_tile().get_units()) == before + 1);

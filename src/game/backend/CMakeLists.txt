@@ -17,6 +17,8 @@ SUBDIR( social )
 
 SET( SRC ${SRC}
 
+	${PWD}/ai/LandOrders.cpp
+	${PWD}/ai/Research.cpp
 	${PWD}/Random.cpp
 	${PWD}/Bindings.cpp
 	${PWD}/State.cpp

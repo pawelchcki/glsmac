@@ -51,11 +51,17 @@ const proposal = (game, actor) => {
 };
 const enqueue = (game) => {
 	if (#typeof(game.get) != 'Callable' || game.get('computer_combat_enabled') != true || !offline(game)) { return false; }
+	let first = null; let owner = 7;
 	for (unit of game.um.get_units()) {
-		const order = proposal(game,unit);
-		if (order != null) { game.event('computer_combat',order); return true; }
+		// Vehicles enumerate by creation ID. A later reinforcement of an
+		// earlier faction still has priority over the next faction's units.
+		if (unit.owner < owner) {
+			const order = proposal(game,unit);
+			if (order != null) { first = order; owner = unit.owner + 0; }
+		}
 	}
-	return false;
+	if (first == null) { return false; }
+	game.event('computer_combat',first); return true;
 };
 const next = (game) => {
 	if (!enqueue(game)) {

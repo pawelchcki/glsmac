@@ -3,6 +3,8 @@
 #include "config/Config.h"
 #include "engine/Engine.h"
 #include "game/backend/Game.h"
+#include "game/backend/faction/Faction.h"
+#include "gse/value/Bool.h"
 #include "game/backend/Player.h"
 #include "game/backend/Random.h"
 #include "game/backend/State.h"
@@ -59,9 +61,24 @@ bool SavedWorld::Exists( const fs::path& directory, const std::string& filename 
 	return fs::is_regular_file( directory / Filename( filename ) );
 }
 
+std::vector<std::string> SavedWorld::HotseatFiles() {
+	std::vector<std::string> names;
+	const auto directory = Directory();
+	if ( !fs::exists( directory ) ) { return names; }
+	for ( const auto& entry : fs::directory_iterator(directory) ) {
+		if ( !entry.is_regular_file() ) { continue; }
+		const auto name = entry.path().filename().string();
+		try {
+			if ( Filename(name) == name && !Read(directory, name).recipient.empty() ) { names.push_back(name); }
+		} catch ( const std::exception& ) { /* Skip invalid or unrelated files. */ }
+	}
+	std::sort(names.begin(), names.end());
+	return names;
+}
+
 SavedWorld SavedWorld::Capture( Game& game ) {
 	std::lock_guard guard( game.m_startup_mutex );
-	if ( !game.IsRunning() || !game.m_state || !game.m_state->HasOfflineSinglePlayerRoster() || game.IsOpeningPending() ||
+	if ( !game.IsRunning() || !game.m_state || !( game.m_state->HasOfflineSinglePlayerRoster() || ( game.m_state->IsHotseat() && game.m_hotseat_covered ) ) || game.IsOpeningPending() ||
 		game.GetTurnId() == 0 || game.GetTurnId() > std::numeric_limits< uint32_t >::max() - 2100 ) {
 		throw std::runtime_error( "Saving requires a running offline single-player game" );
 	}
@@ -73,6 +90,21 @@ SavedWorld SavedWorld::Capture( Game& game ) {
 	for ( const auto& slot : game.m_state->m_slots->GetSlots() ) {
 		if ( game.m_um->HasPendingMovement( slot.GetIndex() ) ) { throw std::runtime_error( "Wait for moving units before saving" ); }
 		saved.completed.at( slot.GetIndex() ) = slot.GetPlayer()->IsTurnCompleted();
+	}
+	if ( game.m_state->IsHotseat() ) {
+		if ( game.GetPlayer()->IsTurnCompleted() ) { throw std::runtime_error( "Wait for the next local turn" ); }
+		const auto* player = game.GetPlayer();
+		const auto& identity = player->GetFaction()->GetIdentity();
+		saved.recipient = identity[4] + " " + player->GetPlayerName() + " of the " + identity[2];
+		saved.seat = game.GetSlotNum();
+		saved.seat_passwords = game.m_hotseat_passwords;
+		const auto* flag = game.CustomGet( "technologies_initialized" );
+		saved.technologies_initialized = flag && flag->type == gse::VT_BOOL && static_cast<const gse::value::Bool*>(flag)->value;
+		types::Buffer affairs;
+		affairs.WriteString( game.m_diplomacy.Serialize().ToString() );
+		affairs.WriteString( game.m_council.Serialize().ToString() );
+		game.m_relationships.Write( affairs );
+		saved.foreign_affairs = affairs.ToString();
 	}
 	saved.turn = game.GetTurnId();
 	saved.random = game.GetRandom()->GetState();
@@ -117,6 +149,18 @@ void SavedWorld::Write( const fs::path& directory, const std::string& filename, 
 		if ( section.size() > std::numeric_limits< uint32_t >::max() ) { throw std::runtime_error( "Saved game section exceeds format capacity" ); }
 		WriteWord( out, section.size() ); out.write( section.data(), section.size() );
 	}
+	if ( !recipient.empty() ) {
+		WriteWord( out, seat );
+		WriteWord( out, recipient.size() );
+		out.write( recipient.data(), recipient.size() );
+		for ( const auto& verifier : seat_passwords ) {
+			WriteWord( out, verifier.size() );
+			out.write( verifier.data(), verifier.size() );
+		}
+		out.put( technologies_initialized ? 1 : 0 );
+		WriteWord( out, foreign_affairs.size() );
+		out.write( foreign_affairs.data(), foreign_affairs.size() );
+	}
 	out.close();
 	fs::rename( temporary, destination );
 }
@@ -146,7 +190,26 @@ SavedWorld SavedWorld::Read( const fs::path& directory, const std::string& filen
 		auto& section = world.*member;
 		section.resize( size ); in.read( section.data(), size );
 	}
-	if ( in.tellg() != end ) { throw std::runtime_error( "Unexpected data after saved game" ); }
+	if ( in.tellg() != end ) {
+		world.seat = ReadWord( in );
+		const auto length = ReadWord( in );
+		if ( world.seat > 1 || !length || length > 255 ) { throw std::runtime_error( "Invalid Hotseat recipient" ); }
+		world.recipient.resize(length);
+		in.read( world.recipient.data(), length );
+		for ( auto& verifier : world.seat_passwords ) {
+			const auto size = ReadWord( in );
+			if ( size != 0 && size != 48 ) { throw std::runtime_error( "Invalid Hotseat protection" ); }
+			verifier.resize(size);
+			in.read( verifier.data(), size );
+		}
+		const auto initialized = in.get();
+		if ( initialized != 0 && initialized != 1 ) { throw std::runtime_error( "Invalid Hotseat technology state" ); }
+		world.technologies_initialized = initialized != 0;
+		const auto size = ReadWord( in );
+		if ( size == 0 || size != end - in.tellg() ) { throw std::runtime_error( "Invalid Hotseat diplomacy section" ); }
+		world.foreign_affairs.resize( size );
+		in.read( world.foreign_affairs.data(), size );
+	}
 	return world;
 }
 }

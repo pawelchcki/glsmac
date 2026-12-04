@@ -72,6 +72,10 @@ const result = {
 		}
 		if (#is_defined(rules)) {
 			const declared = #clone(rules.definitions);
+			if (#is_defined(rules.opening_rover) && rules.opening_rover != null) {
+				declared :+ #clone(rules.opening_rover);
+				game.set('opening_rover_tech',rules.opening_rover.prerequisite);
+			}
 			if (#is_defined(rules.crawler) && rules.crawler != null) { declared :+ #clone(rules.crawler); }
 			if (#is_defined(rules.domain_units)) { for (entry of rules.domain_units) { declared :+ #clone(entry); } }
 			if (#is_defined(rules.artillery)) { for (gun of rules.artillery) { declared :+ #clone(gun); } }

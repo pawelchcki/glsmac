@@ -72,7 +72,7 @@ public:
 	std::string NextGovernorProduction() const;
 	void SetGovernor( GSE_CALLABLE, int64_t caller, int64_t turn, const Governor& next );
 	static void ValidateInitialProduction( GSE_CALLABLE, Game* game, Player* player, const ProductionState& state );
-	int64_t GetProductionSwitchLoss( GSE_CALLABLE, const std::string& choice_id ) const;
+	int64_t GetProductionSwitchLoss( GSE_CALLABLE, const std::string& choice_id );
 	ProductionState SelectProduction( GSE_CALLABLE, const std::string& choice_id, bool governor = false );
 	struct ProductionResult { ProductionState previous; std::string added_facility; int64_t unit_receipt = 0; bool first_prototype = false; size_t unit_id = 0; };
 	ProductionResult ProcessProduction( GSE_CALLABLE, const int64_t turn, const int64_t minerals );

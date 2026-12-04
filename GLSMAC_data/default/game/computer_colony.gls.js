@@ -1,14 +1,15 @@
 const movement = #include('event/move_unit');
 const offline = #include('computer_production').offline;
-const steps = [[0,2],[2,0],[0,(0-2)],[(0-2),0],[1,1],[1,(0-1)],[(0-1),(0-1)],[(0-1),1]];
+const steps = [[0,2],[(0-2),0],[2,0],[0,(0-2)],[1,1],[1,(0-1)],[(0-1),(0-1)],[(0-1),1]];
 const key = (unit) => { return 'colony_order_' + #to_string(unit.id); };
 const owner = (game,unit) => {
 	for (p of game.get_players()) { if (p.id == unit.owner && p.type == 'computer') { return p; } }
 	return null;
 };
 // The ridge route establishes a viable moist approach to a rainy founding site.
-// On equal terrain the application controller keeps its heading, preferring
-// south on departure. No original site scoring or hidden world lookup is used.
+// Flat arid travel preserves a heading with room for a surveying run. A Pod
+// approaching a pole can turn laterally along the wrapped map. The eight-edge
+// lookahead is application policy; the traces measure only route endpoints.
 const plan = (game,unit) => {
 	if (unit.def != 'ColonyPod' || !unit.needs_orders() || unit.moved_this_turn || unit.movement <= 0.0 ||
 		owner(game,unit) == null || unit.get_tile().is_locked()) { return null; }
@@ -22,7 +23,11 @@ const plan = (game,unit) => {
 		if (y < 0 || y >= height) { continue; }
 		const tile = tm.get_tile(x,y);
 		if (tile.get_base() != null || #is_defined(movement.validate_at(game,unit,src,tile))) { continue; }
-		const quality = tile.moisture * 4 + (heading == delta ? 1 : 0);
+		const dy = delta[1];
+		let room = 8;
+		if (dy > 0) { room = #min(8,(height - 1 - src.y) / dy); }
+		if (dy < 0) { room = #min(8,src.y / (0 - dy)); }
+		const quality = tile.moisture * 32 + room * 2 + (heading == delta ? 1 : 0);
 		if (quality > score) {
 			score = quality; best = {found:false,direction:#clone(delta),x:x + 0,y:y + 0};
 		}

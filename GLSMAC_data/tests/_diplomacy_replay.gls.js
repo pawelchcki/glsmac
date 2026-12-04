@@ -6,6 +6,7 @@ return (initial, capital) => {
 	if (capital == true) { game.on('configure', (e) => { #include('../default/game/computer_production').configure(game); }); }
 	f.initialize_declared_players(['GAIANS','HIVE','UNIVERSITY','MORGANITES','SPARTANS','BELIEVERS','PEACEKEEPERS']);
 	f.configure_declared_world();
+	#include('../default/game/computer_land_orders').configure(game);
 	const source = #include('./_technology_rules_fixture');
 	const rows = source.rows(); rows[6][6] = 'None';
 	const rules = #include('../default/game/technology_rules').parse(test.parse_smac_text(source.source(rows), 'rules'));
@@ -32,7 +33,12 @@ return (initial, capital) => {
 				}
 				base.restore_production({choice_id:'SCOUT_PATROL',minerals:5,last_processed_turn:1},'');
 			}
-			const info = {def:'ScoutPatrol',morale:2,health:1.0}; info.owner = player; info.tile = tile;
+			const rover = #sizeof(seed) > 5 && seed[5] == 1;
+			if (rover && !game.um.has_unit_definition('ScoutRover')) {
+				game.um.define_unit('ScoutRover',{name:'Scout Rover',type:'static',morale:'STANDARD',movement_type:'land',movement_per_turn:2,
+					render:{type:'sprite',file:'synthetic.pcx',x:0,y:0,w:1,h:1,cx:0,cy:0}});
+			}
+			const info = {def:rover ? 'ScoutRover' : 'ScoutPatrol',morale:2,health:1.0}; info.owner = player; info.tile = tile;
 			const unit = game.um.spawn_unit(info); units :+ unit;
 		});
 	}

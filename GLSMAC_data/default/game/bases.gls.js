@@ -40,7 +40,7 @@ const process_production = (game, base) => {
 		// transfer covers projects that stay incomplete. Preserve the existing
 		// native completion path, which can change population or resource intake
 		// before queued growth decides whether the base is actually starving.
-		let minerals = get_pending_production(base);
+		let minerals = game.get_turn() == 1 && base.get('opening_scout') == true ? 0 : get_pending_production(base);
 		let nutrients = base.get('accumulated_nutrients');
 		if (!#is_defined(nutrients)) { nutrients = 0; }
 		if (nutrients + get_pending_growth(base) < 0) {
@@ -207,6 +207,7 @@ const process_growth = (game, base) => {
 		const assignment = choose_growth_assignment(game, base);
 		const request = {base: base, type: assignment.type, automatic_growth: true};
 		if (rival_growth) { request.recalculate_growth = true; }
+		if (base.get_size() == 0 && game.get_turn() == 1 && base.get_owner().id == 0) { request.landing = true; }
 		if (#is_defined(assignment.worked_tile)) { request.worked_tile = assignment.worked_tile; }
 		game.event('add_base_pop', request);
 	}
@@ -329,14 +330,25 @@ return (game, has_facility_catalog) => {
 		game.set('f_base_pop_unwork_tile', pop_unwork);
 		game.set('f_base_find_best_or_worst_tiles', find_best_or_worst_tiles);
 
-		// new turn, process all bases
+		const process_city = (base) => {
+			process_production(game, base);
+			// Growth must see the results of a completed production order.
+			game.event('process_base_growth', {base:base,turn_id:game.get_turn()});
+		};
+		const round_city = (base) => {
+			if (#typeof(game.get_hotseat_handoff) == 'Callable' && game.get_hotseat_handoff() != null && base.get_owner().type == 'human') {
+				// Populate the landing site before its first covered handoff.
+				// The recipient's annual production starts upon revealing the map.
+				if (game.get_turn() == 1 && base.get_size() == 0) {
+					game.event('add_base_pop',{base:base,type:'DOCTOR',automatic_growth:true});
+				}
+			} else { process_city(base); }
+		};
+		game.on('local_city_turn', (e) => { process_city(e.base); });
+		game.on('faction_base_turn', (e) => { round_city(e.base); });
 		game.on('turn', (e) => {
-			for (base of bm.get_bases()) {
-				process_production(game, base);
-				// Production is queued, so population decisions must be queued
-				// after it and inspect the state after its native completion.
-				game.event('process_base_growth', { base: base, turn_id: game.get_turn() });
-
+			if (e.factions_processed != true) {
+				for (base of bm.get_bases()) { round_city(base); }
 			}
 		});
 

@@ -133,16 +133,17 @@ behavior.scenario('Morgan and Sparta spend before ordinary collection, with an e
 	rules.armor :+ ['Synthmetal Armor','Synthmetal','2','0','2','Indust'];
 	game.set('workshop_rules',rules);
 	// Queue the same technology/catalog initialization before the shipped world
-	// generator, so it selects an installed automatic design at each HQ.
+	// generator. The military designs become available before the rival retools.
 	game.on('create_world',(world) => { game.event('initialize_technologies',{rows:tech.plan(definitions,game.get_players())}); });
 	#include('./_natural_startup_mechanics')(f,sources);
+	#include('../default/game/computer_production').configure(game);
 	f.initialize_single_player('GAIANS','Citizen'); f.start_world();
 	const opening = #include('../default/game/opening_garrison');
 	for (base of game.bm.get_bases()) {
 		const player = base.get_owner(); const faction = player.get_faction().id;
 		if (faction == 'MORGANITES' || faction == 'SPARTANS') {
 			const garrison = opening(player);
-			test.assert(garrison != null && base.get_production().choice_id == garrison.id,'Starting technology should install and select the HQ garrison for ' + faction);
+			test.assert(garrison != null && base.get_production().choice_id == 'SCOUT_PATROL','Starting technology should provide the design while the capital builds a Scout for ' + faction);
 			let name = '';
 			for (choice of player.get_production_choices()) { if (choice.id == garrison.id) { name = choice.name + ''; } }
 			test.assert(name == (faction == 'MORGANITES' ? 'Synthmetal Garrison' : 'Scout Rover'));
@@ -175,6 +176,8 @@ behavior.scenario('Morgan and Sparta spend before ordinary collection, with an e
 			f.with_write(() => { collect.rollback(e); }); test.assert(player.get_energy_state().credits == old && base.get_production().minerals == 6);
 			const policy = #include('../default/game/computer_hurry'); const project = opening(player);
 			const state = base.get_production();
+			// Probe the spending rule independently with the military project active.
+			state.choice_id = project.id;
 			for (variation of [[4,5,morgan ? 4 : 1,morgan ? 1 : 0],[99,project.cost - 1,morgan ? 4 : 1,morgan ? 1 : 0],[0,5,0,0],[99,project.cost,0,0]]) {
 				f.with_write(() => {
 					const prior = player.get_energy_state().credits; player.change_energy(variation[0] - prior,prior,2);

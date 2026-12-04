@@ -109,7 +109,6 @@ void BaseManager::SpawnBase(
 		name,
 		slot,
 		tile,
-		slot_index == m_game->GetMySlotIndex(),
 		render_coords,
 		m_game->GetITM()->CreateInstancedText(
 			name,

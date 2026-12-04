@@ -2,6 +2,7 @@ return {
 
 	available_popups: [
 		'turn_confirmation',
+		'first_turn_warning',
 		'please_dont_go',
 		'base_screen',
 		'base_operations',
@@ -239,7 +240,7 @@ return {
 		// their widget trees on first use. Register every requested popup so
 		// restricted sets keep their normal lookup and lifetime semantics.
 		const deferred = {
-			headquarters: true, base_locator: true, advanced_preferences: true, research_breakthrough: true, research_monument: true, laboratories: true,
+			first_turn_warning: true, headquarters: true, base_locator: true, advanced_preferences: true, research_breakthrough: true, research_monument: true, laboratories: true,
 			datalinks: true, planet_editor: true, map_landmark: true, unit_logistics: true,
 		};
 		this.mount = (popup) => {

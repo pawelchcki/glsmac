@@ -16,16 +16,12 @@ return {
 		const base = e.game.bm.spawn_base(e.data.owner, e.data.tile, info);
 		if (#is_defined(e.data.production_choice)) {
 			try {
-				let project = e.data.production_choice + ''; let opening = false;
-				const owner = e.data.owner;
-				if (e.data.opening_garrison == true && owner.type == 'computer' && e.game.get_turn() <= 1 && base.has_facility('HEADQUARTERS')) {
-					const garrison = #include('../opening_garrison')(owner);
-					if (garrison != null) { project = garrison.id; opening = true; }
-				}
-				base.select_production(project);
-				if (opening) {
-					const state = base.get_production(); state.minerals = owner.get_mineral_row_cost() / 2;
-					base.restore_production(state,'');
+				base.select_production(e.data.production_choice);
+				if (e.data.opening_scout == true && e.data.owner.type == 'computer' && base.has_facility('HEADQUARTERS') && e.game.get_turn() <= 1) {
+					const stock = base.get_production();
+					stock.minerals = e.game.get_opening_scout_minerals();
+					base.restore_production(stock,'');
+					base.set('opening_scout',true);
 				}
 			}
 			catch { : (error) => { e.game.bm.despawn_base(base); throw error; } }

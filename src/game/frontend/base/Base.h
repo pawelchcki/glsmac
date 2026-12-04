@@ -58,7 +58,6 @@ public:
 		const std::string& name,
 		Slot* slot,
 		tile::Tile* tile,
-		const bool is_owned,
 		const types::Vec3& render_coords,
 		text::InstancedText* render_name_sprite
 	);
@@ -123,7 +122,7 @@ private:
 
 	bool m_is_guarded = false;
 
-	const bool m_is_owned = false;
+	size_t m_owner_slot;
 
 	render_data_t m_render_data = {};
 

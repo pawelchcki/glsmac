@@ -89,6 +89,12 @@ def expected():
             values["artillery-actions"] = [action["target_tile"] for action in actions]
 
     end = next(states("ai-rival-attack"))["resolved"]
+    events = end["ai_attack"]["round_events"]
+    commit = next(event for event in events if event["kind"] == "battle-fight" and event["option"] == 1)
+    combatants = next(event for event in events[events.index(commit)+1:] if event["kind"] == "battle-compute")
+    attacker, defender = combatants["attacker"], combatants["defender"]
+    values["scout-attack-entry"] = [[commit["turn"], attacker["owner"], defender["owner"], *xy(attacker),
+                                     *commit["target"], attacker["damage"], defender["damage"]]]
     scout = next(u for u in end["units"] if u["owner"] == "player:1")
     values["promotion"] = dict(morale=scout["native_morale"], damage=scout["damage"],
                                attacker=any(u["id"] == end["ai_attack"]["attacker"] for u in end["units"]))

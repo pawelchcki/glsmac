@@ -262,7 +262,8 @@ return {
 			switch (turn_status) {
 				case 'active': {
 					const generation = confirmation_generation;
-					p.modules.popup.show('turn_confirmation', (result) => {
+					const first = #typeof(p.game.get_opening_state) == 'Callable' && p.game.get_opening_state().phase == 'map' && p.game.get_turn() == 1;
+					p.modules.popup.show(first ? 'first_turn_warning' : 'turn_confirmation', (result) => {
 						if (result && generation == confirmation_generation && turn_status == 'active') {
 							f_set_status('please_wait');
 							p.game.event('complete_turn', {});

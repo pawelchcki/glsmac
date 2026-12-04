@@ -48,6 +48,7 @@ return {
 					if (kind == 'MORALE') { units.morale[entry.id] = #to_int(#trim(bonuses[i+1])); }
 					if (kind == 'UNIT') {
 						if (#trim(bonuses[i+1]) == '0') { pods++; }
+						if (#trim(bonuses[i+1]) == '1') { domains :+ 'Formers'; }
 						if (#trim(bonuses[i+1]) == '4') { domains :+ 'SeaFormers'; }
 						if (#trim(bonuses[i+1]) == '12') { domains :+ 'UnityScoutChopper'; }
 						if (#trim(bonuses[i+1]) == '2') { domains :+ 'ScoutPatrol'; }

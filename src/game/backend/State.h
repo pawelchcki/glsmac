@@ -21,6 +21,8 @@ namespace gse::tests::mocks { struct ProductionFixture; }
 namespace game {
 namespace backend {
 
+namespace persistence { struct SavedWorld; }
+
 namespace faction {
 class Faction;
 class FactionManager;
@@ -64,6 +66,10 @@ CLASS( State, gse::GCWrappable )
 	bool IsMaster();
 	bool IsSlave();
 	bool HasOfflineSinglePlayerRoster() const;
+	bool IsHotseat() const;
+	void PrepareHotseatLoad( const std::string& filename );
+	std::shared_ptr<const persistence::SavedWorld> m_hotseat_load;
+	void AddHotseatPlayers( GSE_CALLABLE, const std::string& first, const std::string& first_name, const std::string& second, const std::string& second_name );
 
 	void AddPlayer( Player* player );
 	std::vector< faction::Faction* > ParseSinglePlayerRoster( GSE_CALLABLE, const gse::value::object_properties_t& setup, faction::Faction* human, bool& random_human );
@@ -105,6 +111,7 @@ private:
 	friend struct gse::tests::mocks::ProductionFixture;
 	State( gc::Space* const gc_space, gse::context::Context* const ctx, GLSMAC* glsmac, const bool register_with_gc );
 
+	std::string m_hotseat_second_name;
 	GLSMAC* m_glsmac = nullptr;
 
 	faction::FactionManager* m_fm = nullptr;

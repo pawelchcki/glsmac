@@ -8,17 +8,17 @@ const choices = (unit) => {
 	}
 	return result;
 };
-const validate = (e) => {
+const validate = (e, computer_upkeep) => {
 	const unit = orders.resolve(e.game, e.data);
-	if (unit == null || unit.owner != e.caller || !e.game.is_started() || e.game.is_turn_complete(e.caller) ||
+	if (unit == null || unit.owner != e.caller || !e.game.is_started() || (computer_upkeep != true && e.game.is_turn_complete(e.caller)) ||
 		e.data.turn != e.game.get_turn() || unit.health <= 0.0) { return 'Site visitor is unavailable'; }
 	const tile = unit.get_tile();
 	if (tile.is_locked() || e.data.x != tile.x || e.data.y != tile.y) { return 'Site visitor has moved'; }
 	for (choice of choices(unit)) { if (choice == e.data.choice) { return; } }
 	return 'Site encounter is unavailable';
 };
-return {
-	choices: choices, validate: validate,
+const handler = {
+	choices: choices, validate: (e) => { return validate(e,false); },
 	resolve: (e) => {
 		if (e.data.choice != 'pod') { return {}; }
 		const candidates = []; const rewards = ['survey'];
@@ -41,8 +41,8 @@ return {
 		if (kind == 'energy') { return {kind:kind,credits:25 * e.game.random.get_int(1,4)}; }
 		return {kind:kind};
 	},
-	apply: (e) => {
-		const error = validate(e); if (#is_defined(error)) { throw Error(error); }
+	apply: (e, computer_upkeep) => {
+		const error = validate(e,computer_upkeep); if (#is_defined(error)) { throw Error(error); }
 		const unit = orders.resolve(e.game, e.data);
 		if (e.data.choice != 'pod') { return {monolith: unit.use_monolith(e.data.choice == 'upgrade')}; }
 		const tile = unit.get_tile(); const tm = e.game.get_tm();
@@ -90,3 +90,11 @@ return {
 		}
 	},
 };
+handler.visit_computer_pod = (game,unit) => {
+	const tile = unit.get_tile();
+	const e = {caller:unit.owner + 0,data:{unit_id:unit.id + 0,x:tile.x + 0,y:tile.y + 0,turn:game.get_turn(),choice:'pod'}};
+	e.game = game;
+	const error = validate(e,true); if (#is_defined(error)) { return; }
+	e.resolved = handler.resolve(e); handler.apply(e,true);
+};
+return handler;

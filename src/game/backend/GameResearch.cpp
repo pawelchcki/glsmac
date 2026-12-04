@@ -173,7 +173,7 @@ gse::Value* Game::AdvanceResearch( GSE_CALLABLE, int64_t player, int64_t turn, i
 			auto row = awarded.Get( target );
 			row.owners |= uint8_t( 1u << ( player + 1 ) );
 			awarded.Set( target, row );
-			next.target = awarded.ChooseTarget( player + 1, next.priorities );
+			next.target = ChooseCampaignResearch( awarded, player + 1, next.priorities );
 		} else {
 			next.report_technology = target;
 			next.report_stage = Report::BREAKTHROUGH;
@@ -226,7 +226,7 @@ gse::Value* Game::AdvanceResearchReport( GSE_CALLABLE, int64_t player, int64_t t
 	auto next = m_research.Get( player );
 	next.report_stage = destination;
 	if ( destination == Report::MONUMENT && m_state->m_settings.global.rules.IsBlindResearch() ) {
-		next.target = m_technologies.ChooseTarget( player + 1, next.priorities );
+		next.target = ChooseCampaignResearch( m_technologies, player + 1, next.priorities );
 	}
 	if ( destination == Report::NONE ) { next.report_technology = technology::Table::NONE; next.science = 0; }
 	return ApplyResearch( GSE_CALL, player, next );
