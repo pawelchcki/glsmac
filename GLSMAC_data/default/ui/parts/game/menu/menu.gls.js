@@ -85,7 +85,6 @@ return {
 		const controller = this;
 		const compact = p.ui.get_height() <= 600;
 		this.menu_width = compact ? 139 : 140;
-		this.child_widths = compact ? [251,251,251,251,251,251,251,251,251] : [281,283,256,313,278,310,287,335,276];
 		this.item_height = compact ? 14 : 20;
 		this.compact = compact;
 		const root_width = this.menu_width;
@@ -129,7 +128,7 @@ return {
 					const item = menu.button({
 						class: 'game-menu-item',
 						text: entry.label,
-						align: 'top left', left: child ? 0 : 5, right: child ? 0 : 6,
+						align: 'top left', left: child ? 0 : 5, right: child ? 0 : 7,
 						font: compact && child ? 'arialnb.ttf:12' : 'arialnb.ttf:17',
 						textalign: 'left center', textleft: child ? 10 : 3,
 						height: child ? row_height : 17, top: top,
@@ -148,11 +147,13 @@ return {
 								active_entry.close();
 							}
 							active_item.active = false;
+							if (!child) { active_item.height = 17; }
 						}
 						if (toggling) { active_entry = null; active_item = null; return true; }
 						active_entry = entry;
 						active_item = item;
 						active_item.active = true;
+						if (!child) { active_item.height = 18; }
 						if (#is_defined(active_entry.open)) {
 							active_entry.open();
 						}
@@ -168,6 +169,7 @@ return {
 							active_entry.close();
 						}
 						active_item.active = false;
+							if (!child) { active_item.height = 17; }
 						active_entry = null;
 						active_item = null;
 					}
@@ -242,13 +244,18 @@ return {
 		if (#typeof(this.prepare_victory) == 'Callable') { this.prepare_victory(id); }
 		let index = 0;
 		for (header of this.headers) { if (header.id == id) { break; } index++; }
+		const menu_top = this.ui.get_height() - root_menu.el.bottom - root_menu.el.height;
+		const height = this.ui.get_height();
+		const classic = #is_defined(this.glsmac.config) && this.glsmac.config['ui-edition'] == 'classic';
+		const place = (rows) => { return #js_call('ui/world-layout','cascade',{height:height,index:index,rows:rows,menuTop:menu_top,classic:classic}); };
 		let child = this.menus[id];
 		if (!#is_defined(child)) {
 			// All definitions have already validated. Mount a list only when
 			// selected, then retain those actual controls for subsequent visits.
 			for (header of this.headers) {
 				if (header.id == id) {
-					child = this.create_menu(header.entries, this.child_widths[index]);
+					const initial = place(#sizeof(header.entries));
+					child = this.create_menu(header.entries, initial.width);
 					this.menus[id] = child;
 					this.bind_child(id, child);
 				}
@@ -267,11 +274,9 @@ return {
 			child.el.height = row_top;
 		}
 		if (id == 'left_menu_map') { this.apply_menu_mode(id); }
-		let top = this.ui.get_height() - root_menu.el.bottom - root_menu.el.height + 16 + index * 18;
-		if (this.ui.get_height() <= 600) { top--; }
-		if (top + child.el.height > this.ui.get_height()) { top = 1; }
-		const left = this.menu_width;
-		this.open(id, {align: 'top left', left: left, top: top});
+		const layout = place(child.el.height / this.item_height);
+		if (classic && this.compact && index == 1) { child.el.height = layout.height; }
+		this.open(id, {align: 'top left', left: layout.left, top: layout.top});
 	},
 
 	apply_menu_mode: (id) => {
@@ -398,7 +403,11 @@ return {
 		for (row of child.rows) {
 			const entry = row.entry;
 			const terrain = #is_defined(entry.terrain_index);
-			const omit = former && !water && terrain && (entry.terrain_index == 1 || entry.terrain_index == 6);
+			let omit = former && !water && terrain && (entry.terrain_index == 1 || entry.terrain_index == 6);
+			if (selected != null && selected.def == 'ScoutPatrol' && tile.get_base() != null && terrain && !water) {
+				const policy = #include('../../../../game/terraforming');
+				omit = #is_defined(policy.prerequisite_error(this.game,selected.owner,entry.land_prerequisite));
+			}
 			row.visible = !omit;
 			if (omit) { row.el.hide(); if (#is_defined(row.hint) && row.hint != null) { row.hint.hide(); } }
 			else {

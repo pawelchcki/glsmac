@@ -1,9 +1,6 @@
 // Article identity is (category, source row). The same article in the
 // combined library and its own category therefore shares one history entry.
-const categories = ['Basic Concepts', 'Advanced Concepts', 'All Categories', 'Basic Unit Types',
-	'Chassis Types', 'Reactor Types', 'Weapons and Modules', 'Armor Types', 'Special Abilities',
-	'Terraforming', 'Base Facilities', 'Secret Projects', 'Society Models', 'Society Effects',
-	'Tech Advances', 'Faction Profiles'];
+const categories = #js_call('ui/datalinks','categoryNames',null);
 const catalog = (document, technologies, players) => {
 	const indexes = []; const articles = {};
 	for (category of categories) { indexes :+ {}; }

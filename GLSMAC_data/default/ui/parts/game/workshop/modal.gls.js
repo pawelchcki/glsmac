@@ -68,15 +68,16 @@ return (s) => {
 		});
 	};
 	const tour = () => {
-		const w = create(435, 193, 'DESIGN WORKSHOP');
-		w.align = 'top left'; w.left = 7; w.top = s.height - 206;
+		const compact = s.width <= 800;
+		const w = create(compact ? 435 : 640, compact ? 193 : 189, 'DESIGN WORKSHOP');
+		w.align = 'top left'; w.left = compact ? 7 : 4; w.top = s.height - (compact ? 206 : 194);
 		w.text({class: 'base-screen-frame-text-important', text: 'Design new units by selecting their components.',
 			align: 'top left', left: 18, top: 50});
-		add(w, 'TOUR', 17, 163, 198, () => {
+		add(w, 'TOUR', compact ? 17 : 20, compact ? 163 : 151, compact ? 198 : 297, () => {
 			close(); notice('DESIGN WORKSHOP', ['Select a card to change a component. Apply saves your design.',
 				'The roster lets you inspect, rename or retire existing designs.']);
 		});
-		add(w, 'CONTINUE', 219, 163, 198, close);
+		add(w, 'CONTINUE', compact ? 219 : 323, compact ? 163 : 151, compact ? 198 : 297, close);
 		key(w, (code) => { if (code == 'ENTER') { close(); } });
 	};
 	const rename = (name, cb) => {

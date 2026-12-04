@@ -39,34 +39,24 @@ void Sound::Rewind() {
 void Sound::GetNextBuffer( uint8_t* buffer, int len ) {
 	ui::presentation::AudioCallbackScope presentation_callback_scope;
 
-	ASSERT( len < m_sound->m_buffer_size, "buffer size is smaller than len" );
+	if ( len <= 0 ) { return; }
+	std::memset( buffer, 0, len );
+	if ( !m_is_active || m_is_finished || !m_sound->m_buffer_size ) { return; }
 
-	if ( m_is_finished || !m_is_active ) {
-		memset( ptr( buffer, 0, len ), 0, len );
-		return;
-	}
-
-	size_t newlen = 0;
-	if ( len + m_pos > m_sound->m_buffer_size ) {
-		newlen = m_sound->m_buffer_size - m_pos;
-		//if ( !m_is_repeatable ) { // need to test this first (maybe not needed at all)
-		memset( ptr( buffer, newlen, len - newlen ), 0, len - newlen );
-		Stop();
-		//}
-		len = newlen;
-	}
-	if ( m_is_muted || (m_effect && !EffectsEnabled()) || (!m_effect && m_is_repeatable && !MusicEnabled()) ) {
-		memset( ptr( buffer, 0, len ), 0, len );
-	}
-	else {
-		memcpy( ptr( buffer, 0, len ), ptr( m_sound->m_buffer, m_pos, len ), len );
-	}
-	m_pos += len;
-	if ( m_is_finished && m_is_repeatable ) {
-		Rewind();
-
-		// need to test this first (maybe not needed at all)
-		//GetNextBuffer( ptr( buffer, newlen, len - newlen ), newlen );
+	const bool muted = m_is_muted || ( m_effect && !EffectsEnabled() ) ||
+		( !m_effect && m_is_repeatable && !MusicEnabled() );
+	// SDL requests complete blocks even when a short cue ends in mid-block.
+	size_t left = static_cast< size_t >( len );
+	while ( left ) {
+		const auto count = std::min( left, m_sound->m_buffer_size - m_pos );
+		if ( !muted ) { std::memcpy( buffer, m_sound->m_buffer + m_pos, count ); }
+		buffer += count;
+		left -= count;
+		m_pos += count;
+		if ( m_pos == m_sound->m_buffer_size ) {
+			if ( !m_is_repeatable ) { Stop(); break; }
+			m_pos = 0;
+		}
 	}
 }
 

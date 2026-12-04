@@ -91,6 +91,7 @@ return (m) => {
 			#include('city_production_report')(p);
 
 			if (#is_defined(game.victory)) { #include('victory')(p); }
+			#include('map_audio')(p);
 			#include('map_shortcuts')(p);
 			#include('hotseat')(p);
 			#include('menu/base_context')(p);

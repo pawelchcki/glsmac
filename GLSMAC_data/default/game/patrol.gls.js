@@ -9,6 +9,17 @@ const phase_after = (plan) => {
 	return (plan.phase + 1) % 4;
 };
 return {
+	// An endpoint clears the visible order for that capture. The retained
+	// native plan still owns the return leg at the next turn.
+	display_order:(unit) => {
+		const order = unit.get_order(); if (order != 'AUTOMATE') { return order; }
+		const plan = unit.get_automation();
+		if (plan.command == 'patrol' && plan.cursor > 0) {
+			const tile = unit.get_tile();
+			if ((tile.x == plan.target_x && tile.y == plan.target_y) || (tile.x == plan.origin_x && tile.y == plan.origin_y)) { return 'NO_ORDERS'; }
+		}
+		return order;
+	},
 	decision:(game,unit,plan,search) => {
 		const tile = unit.get_tile(); const aim = leg(plan); const tm = game.get_tm();
 		const last = tm.get_tile(aim[0],aim[1]); const distance = tm.get_distance(tile,last);

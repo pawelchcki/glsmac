@@ -11,7 +11,8 @@ return {
 				if (entry.source_index == 11) { entry.open = () => { p.maybe_quit(false); }; }
 				if (entry.source_index == 12) { entry.open = () => { p.maybe_quit(true); }; }
 			}
-			return p.create(entries, p.menu.child_widths[0]);
+			const layout = #js_call('ui/world-layout','cascade',{height:p.ui.get_height(),index:0,rows:#sizeof(entries),menuTop:0});
+			return p.create(entries,layout.width);
 		}
 		throw Error('Missing installed Game menu definition');
 	},

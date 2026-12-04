@@ -3,7 +3,12 @@ return {
   this.p = p; this.locator = null; this.lower = null; this.settings = null; this.active = false; this.generation = 0; this.click_id = null; this.click_timer = null;
   p.ui.class('base-operations-row').set({background: 'rgb(8,32,32)', border: 'transparent,1'});
   const data = p.create(' ', 640, #min(500, p.ui.get_height() - 268), (body, finish) => { this.body = body; this.finish = finish; });
-  this.header = data.header_text;
+  this.header = data.header_text; this.default_header = data.header_text; this.popup = data;
+  data.resize = () => {
+   if (p.ui.get_height() >= 700 && p.ui.get_width() >= 650) {
+    data.el.top = 3; data.el.bottom = 0;
+   } else { data.el.top = (p.ui.get_height() - p.modules.bottom_bar.height + 40 - data.height) / 2; data.el.bottom = 0; }
+  };
   data.on_keydown = (e) => {
    if (this.settings != null) { return true; }
    if (this.active && e.modifiers == {} && e.code == 'ESCAPE') { this.finish(false); return true; }
@@ -18,27 +23,34 @@ return {
  },
  paint_selection: (id) => {
   if (this.locator != null) { this.locator.mark(id == null || this.controller.session.all ? null : this.controller.resolve(id)); }
-  for (row of this.rows) { row.el.border = (this.controller.session.all || row.id == id) ? 'rgb(0,235,0),1' : 'transparent,1'; }
+  for (row of this.rows) { row.el.border = (this.controller.session.all || row.id == id) ? 'rgb(0,235,0),1' : 'rgb(59,90,51),1'; }
  },
  set: (input) => {
   if (this.settings != null) { this.settings.close(); }
   this.disarm(); this.generation = this.generation + 1; const generation = this.generation;
-  this.body.clear(); this.header.text = input.title; this.rows = []; this.controller = input.controller;
+  this.body.clear(); this.header = this.default_header; this.header.text = input.title; this.rows = []; this.controller = input.controller;
   this.tabs = [];
+  const large = this.p.ui.get_height() >= 700 && this.p.ui.get_width() >= 650;
+  if (large) { this.default_header.hide(); } else { this.default_header.show(); }
+  const regions = large ? #include('report_geometry')(this.popup,this,this.p.ui,input.title) : null;
+  const heading = large ? regions.heading : this.body;
   for (tab of [[input.definition.production, 0], [input.definition.citizens, 1], [input.definition.garrison, 2]]) {
-   const button = this.body.button({class: 'game-popup-button', text: tab[0] + '', left: 210 * tab[1], top: 0, width: 210, height: 24});
+   const face = large ? regions.geometry.tabs[tab[1]] : {left:210 * tab[1],top:0,width:210,height:24};
+   const button = heading.button(face + {class:'game-popup-button',text:tab[0] + ''});
    const index = tab[1]; button.active = this.controller.session.tab == index; this.tabs :+ button;
    button.on('click', () => {
     if (this.active && generation == this.generation) { this.controller.session.tab = index; this.controller.refresh(); }
     return true;
    });
   }
-  const list = this.body.scrollview({left: 0, right: 0, top: 28, bottom: 72, has_hscroll: false, vscroll_class: 'default-scroll-v'});
-  let top = 0;
+  const list_area = large ? {left:0,top:regions.geometry.list.top - regions.geometry.title.top,width:regions.geometry.list.width,height:regions.geometry.list.height} : {left:0,right:0,top:28,bottom:72};
+  const list = this.body.scrollview(list_area + {has_hscroll:false,vscroll_class:'default-scroll-v'});
+  let top = large ? regions.geometry.row.top : 0;
   for (record of input.rows) {
    const id = record.id; const identity = record.base;
    const row = {id: id};
-   row.el = list.button({class: 'base-operations-row', left: 0, right: 0, top: top, height: 43, border: 'transparent,1'});
+   const face = large ? {left:regions.geometry.row.left,width:regions.geometry.row.width,height:regions.geometry.row.height} : {left:0,right:0,height:43};
+   row.el = list.button(face + {class:'base-operations-row',top:top,border:'rgb(59,90,51),1'});
    const city = {}; city.base = identity;
    row.el.widget({type: 'base-preview', data: city, left: 0, top: 2, width: 48, height: 38});
    row.name = row.el.text({class: 'game-popup-text', text: #uppercase(record.name), left: 52, top: 8, font: 'arialnb.ttf:17'});
@@ -87,7 +99,7 @@ return {
     });
     return true;
    });
-   this.rows :+ row; top = top + 43;
+   this.rows :+ row; top = top + face.height;
   }
   if (this.locator == null && #typeof(this.p.game.get_tm) == 'Callable') { this.locator = #include('../report_location')(this.p,'rgb(240,240,240)'); }
   this.paint_selection(input.selected);
@@ -139,8 +151,11 @@ return {
    return true;
   });
   }
-  this.datalinks = this.body.button({class: 'game-popup-button', text: input.definition.datalinks + '', align: 'bottom left', left: 70, bottom: 6, width: 220, height: 26});
-  this.close = this.body.button({class: 'game-popup-button', text: input.definition.close + '', align: 'bottom right', right: 70, bottom: 6, width: 220, height: 26});
+  const footer = large ? regions.footer : this.body;
+  const link_box = large ? regions.geometry.buttons[0] : {align:'bottom left',left:70,bottom:6,width:220,height:26};
+  const close_box = large ? regions.geometry.buttons[1] : {align:'bottom right',right:70,bottom:6,width:220,height:26};
+  this.datalinks = footer.button(link_box + {class:'game-popup-button',text:input.definition.datalinks + ''});
+  this.close = footer.button(close_box + {class:'game-popup-button',text:input.definition.close + ''});
   this.close.on('click', () => { if (this.active && generation == this.generation) { this.finish(false); } return true; });
  },
  on_show: () => { this.active = true; },

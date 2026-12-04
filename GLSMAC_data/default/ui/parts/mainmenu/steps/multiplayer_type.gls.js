@@ -1,9 +1,10 @@
 return (i) => {
 	let choices = null;
+	const layout = #js_call('ui/world-layout','multiplayer',{width:i.ui.get_width(),role:false});
 	i.popup.show({
 		title: 'Multiplayer Setup', cancel_scope: 'multiplayer',
-		width: i.ui.get_width() <= 800 ? 342 : 502,
-		height: 193,
+		width: layout.width,
+		height: layout.height,
 		generator: (body) => {
 			body.text({
 				class: 'popup-text',
@@ -40,7 +41,7 @@ return (i) => {
 					if (choices.value == 'hotseat') {
 						i.settings.local.network_type = 'hotseat';
 						i.popup.complete(); i.sliding.manager.select(4);
-						i.sliding.show({title:'Hotseat/Email', entries:[
+						i.sliding.show({title:'Hotseat/Email Game', entries:[
 							['New Multiplayer Game',() => { i.steps.notimpl(i); }],
 							['Multiplayer Scenario',() => { i.steps.notimpl(i); }],
 							['Load Multiplayer Game',() => { i.steps.notimpl(i); }],

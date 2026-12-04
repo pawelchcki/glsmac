@@ -138,6 +138,9 @@ return {
 			result.expected_order = unit.get_order();
 			result.expected_plan = #is_defined(unit.get_automation) ? unit.get_automation() : undefined;
 			result.completed = true;
+			if (e.resolved.is_movement_successful && unit.def == 'ScoutPatrol') {
+				e.game.trigger('scout_step', {owner: owner});
+			}
 			if (e.resolved.is_movement_successful && #is_defined(dst_tile.features) &&
 				(dst_tile.features.unity_pod == true || dst_tile.features.monolith == true)) {
 				e.game.trigger('site_arrival', {unit: unit});

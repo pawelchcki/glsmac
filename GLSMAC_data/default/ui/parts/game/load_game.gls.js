@@ -12,8 +12,8 @@ return (glsmac, previous, on_close, hotseat_only, from_title) => {
 		if (#is_defined(window.presentation_role)) { window.presentation_role('dialog',role); }
 		return window;
 	};
-	const button = (w, text, left, width, act) => {
-		w.button({class:'popup-button', text:text, align:'bottom left', left:left, bottom:10, width:width, height:20}).on('click',() => {
+	const button = (w, text, left, width, act, bottom) => {
+		w.button({class:'popup-button', text:text, align:'bottom left', left:left, bottom:#is_defined(bottom) ? bottom : 10, width:width, height:20}).on('click',() => {
 			if (!closed && window == w) { act(); } return true;
 		});
 	};
@@ -44,17 +44,35 @@ return (glsmac, previous, on_close, hotseat_only, from_title) => {
 			if (window == null) { closed = true; on_close(selected); }
 		};
 		if (from_title == true || hotseat_only == true) { ok(); return; }
-		const w = frame(680,300,'game.load.summary');
+		if (ui.get_width() >= 800 && ui.get_height() > 600) {
+			const layout = #js_call('ui/world-layout','loadSummary',{width:ui.get_width(),height:ui.get_height()});
+			const w = frame(layout.outline.width,layout.outline.height,'game.load.summary');
+			w.align = 'top left'; w.left = layout.outline.left; w.top = layout.outline.top;
+			w.panel(layout.title + {class:'default-panel-inner'});
+			w.panel(layout.details + {class:'default-panel-inner'});
+			w.panel(layout.portrait + {class:'default-panel-inner'});
+			w.text({class:'popup-header-text',align:'top center',top:7,text:'DIFFICULTY LEVEL: ' + #uppercase(record.difficulty)});
+			w.text({class:'popup-panel-text',left:layout.details.left,top:layout.details.top,width:layout.details.width,text:#uppercase(record.leader)});
+			w.text({class:'popup-panel-text',left:layout.details.left,top:layout.details.top+22,width:layout.details.width,text:'Mission Year ' + #to_string(record.year)});
+			for (i in layout.buttons) {
+				const b = layout.buttons[i]; button(w,i == 0 ? 'OK' : 'Cancel',b.left,b.width,i == 0 ? ok : close,layout.outline.height - b.top - b.height);
+			}
+			keys(w,ok,close); return;
+		}
+		const w = frame(640,300,'game.load.summary');
+		w.align = 'top left'; w.left = (ui.get_width() - 640) / 2; w.top = (ui.get_height() - 390) / 2;
 		w.text({class:'popup-header-text',align:'top center',top:10,text:'LOAD GAME'});
-		w.text({class:'popup-panel-text',align:'top center',top:56,text:record.difficulty});
+		w.text({class:'popup-panel-text',align:'top center',top:72,text:'DIFFICULTY LEVEL: ' + #uppercase(record.difficulty)});
 		w.text({class:'popup-panel-text',align:'top center',top:88,text:#uppercase(record.leader)});
 		w.text({class:'popup-panel-text',align:'top center',top:119,text:'Mission Year ' + #to_string(record.year)});
 
-		button(w,'OK',12,325,ok); button(w,'Cancel',343,325,close); keys(w,ok,close);
+		button(w,'OK',14,302,ok); button(w,'Cancel',322,302,close); keys(w,ok,close);
 	};
 	let show = null;
 	show = () => {
-		const w = frame(320,381,'game.load');
+		const layout = #js_call('ui/world-layout','fileSelector',{width:ui.get_width(),height:ui.get_height()});
+		const w = frame(layout.outline.width,layout.outline.height,'game.load');
+		w.align = 'top left'; w.left = layout.outline.left; w.top = layout.outline.top;
 		w.text({class:'popup-header-text',align:'top center',top:6,text:'LOAD GAME'});
 		const files = game.list_saves(automatic);
 		const rows = [['..','..']];
@@ -67,7 +85,7 @@ return (glsmac, previous, on_close, hotseat_only, from_title) => {
 		listing = area.choicelist({left:0,right:16,top:0,height:#sizeof(rows) * 22,keyboard:true,
 			itemclass:'popup-list-button',itemheight:21,itempadding:1,items:rows});
 		listing.value = selected == '' ? '..' : selected;
-		field = w.input({class:'popup-input',left:8,right:8,bottom:35,height:22,value:selected,max_length:255});
+		field = w.input(layout.filename + {class:'popup-input',value:selected,max_length:255});
 		if (#is_defined(field.select_all)) { field.select_all(); }
 		const pick = () => {
 			if (field.value != '') { selected = field.value; summary(); }
@@ -79,7 +97,9 @@ return (glsmac, previous, on_close, hotseat_only, from_title) => {
 			field.value = selected; return true;
 		});
 		field.on('input',() => { if (field.value != '') { selected = field.value; summary(); } return true; });
-		button(w,'OK',10,145,pick); button(w,'Cancel',164,145,close); keys(w,pick,close);
+		w.button(layout.ok + {class:'popup-button',text:'OK'}).on('click',() => { if (!closed && window == w) { pick(); } return true; });
+		w.button(layout.cancel + {class:'popup-button',text:'Cancel'}).on('click',() => { if (!closed && window == w) { close(); } return true; });
+		keys(w,pick,close);
 	};
 	show();
 	return {close:close};

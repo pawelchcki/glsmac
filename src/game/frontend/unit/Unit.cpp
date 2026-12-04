@@ -1,3 +1,4 @@
+#include "ui/PresentationTrace.h"
 #include "Unit.h"
 
 #include "game/frontend/Game.h"
@@ -157,15 +158,7 @@ const std::string Unit::GetMovesString() const {
 
 void Unit::Iterate() {
 	while ( m_render.badge.blink.timer.HasTicked() ) {
-		auto* actor = GetSprite()->instanced_sprite->actor;
-		if ( IsBadgeVisible() ) {
-			if ( m_um->WholeUnitBlinks() ) { actor->RemoveInstance( m_render.instance_id ); }
-			HideBadge();
-		}
-		else {
-			if ( m_render.is_rendered ) { actor->SetInstance( m_render.instance_id, m_render.coords ); }
-			ShowBadge();
-		}
+		SetBlinkPhase( !IsBadgeVisible() );
 	}
 	while ( m_mover.HasTicked() ) {
 		SetRenderCoords( m_mover.GetPosition() );
@@ -255,8 +248,22 @@ void Unit::HideFakeBadge() {
 	}
 }
 
+void Unit::SetBlinkPhase( const bool badge_on ) {
+	if ( !m_render.is_rendered ) { return; }
+	auto* body = GetSprite()->instanced_sprite->actor;
+	if ( badge_on || !m_um->WholeUnitBlinks() || m_um->Overview() ) {
+		body->SetInstance( m_render.instance_id, m_render.coords );
+	} else {
+		body->RemoveInstance( m_render.instance_id );
+	}
+	if ( badge_on ) { ShowBadge(); } else { HideBadge(); }
+	PRESENTATION_EVENT( "unit.blink", std::to_string( m_id ),
+		std::string( "{\"body\":" ) + ( body->HasInstance( m_render.instance_id ) ? "true" : "false" ) +
+		",\"badge\":" + ( IsBadgeVisible() ? "true}" : "false}" ) );
+}
+
 void Unit::StartBadgeBlink() {
-	HideBadge();
+	SetBlinkPhase( false );
 	m_render.badge.blink.timer.SetInterval( m_badge_defs->GetBadgeBlinkInterval() );
 }
 

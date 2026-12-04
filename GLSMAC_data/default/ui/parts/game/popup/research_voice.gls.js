@@ -15,6 +15,7 @@ return {
 		return data;
 	},
 	attach: (p,manager) => {
+		let fallback = null;
 		this.announce = (tech,successors) => {
 			if (!this.enabled || !#is_defined(p.glsmac) || #typeof(p.glsmac.research_voice) != 'Callable') { return; }
 			let message = 'Our researchers have made a breakthrough. ' + tech + '.';
@@ -23,9 +24,16 @@ return {
 				for (let i = 0; i < #sizeof(successors); i++) { if (i > 0) { message += ', '; } message += successors[i]; }
 				message += '.';
 			}
-			p.glsmac.research_voice(message);
+			if (fallback != null) { fallback.stop(); }
+			if (p.glsmac.research_voice(message) == false && tech == 'Applied Physics') {
+				if (fallback == null) { fallback = p.root.sound({sound:'sounds/applied-physics.wav',voice:true}); }
+				fallback.play();
+			}
 		};
-		this.stop = () => { if (#is_defined(p.glsmac) && #typeof(p.glsmac.research_voice) == 'Callable') { p.glsmac.research_voice(''); } };
+		this.stop = () => {
+			if (fallback != null) { fallback.stop(); }
+			if (#is_defined(p.glsmac) && #typeof(p.glsmac.research_voice) == 'Callable') { p.glsmac.research_voice(''); }
+		};
 		this.open = () => {
 			if (#is_defined(p.modules.preferences)) { return p.modules.preferences.open('audio'); }
 			if (manager.is_shown()) { return; }

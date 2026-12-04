@@ -13,7 +13,8 @@ return (p, previous, on_close, on_restart) => {
 		name = stem + ', ' + #to_string(p.game.get_year()) + '.SAV';
 	}
 	const live = () => { return !closed && p.game.get_player().id == owner.id && p.game.get_turn() == turn; };
-	const frame = p.ui.root.window({class:'default-panel',align:'center',width:316,height:392,header_height:0,
+	const layout = #js_call('ui/world-layout','fileSelector',{width:p.ui.get_width(),height:p.ui.get_height()});
+	const frame = p.ui.root.window(layout.outline + {class:'default-panel',align:'top left',header_height:0,
 		zindex:0.98,blocker:'rgba(0,0,0,120)'});
 	if (#is_defined(frame.presentation_role)) { frame.presentation_role('dialog','game.save'); }
 	const dismiss = () => { if (warning != null) { warning.remove(); warning = null; } };
@@ -35,7 +36,7 @@ return (p, previous, on_close, on_restart) => {
 	const list = area.choicelist({left:0,right:16,top:0,height:#sizeof(rows) * 22,keyboard:true,
 		itemclass:'popup-list-button',itemheight:21,itempadding:1,items:rows});
 	list.value = selected;
-	const field = frame.input({class:'popup-input',left:8,right:8,bottom:48,height:20,max_length:255,value:name});
+	const field = frame.input(layout.filename + {class:'popup-input',max_length:255,value:name});
 	if (#is_defined(field.select_all)) { field.select_all(); }
 	list.on('select',(e) => {
 		if (e.value != '..') { field.value = e.value; if (#is_defined(field.select_all)) { field.select_all(); } }
@@ -69,8 +70,8 @@ return (p, previous, on_close, on_restart) => {
 		w.on('keydown',(e) => { if (warning == w && e.code == 'ESCAPE') { dismiss(); } return true; });
 	};
 	field.on('input',() => { submit(); return true; });
-	frame.button({class:'popup-button',text:'SAVE',left:8,bottom:8,width:146,height:20}).on('click',() => { submit(); return true; });
-	frame.button({class:'popup-button',text:'CANCEL',left:161,bottom:8,width:146,height:20}).on('click',() => {
+	frame.button(layout.ok + {class:'popup-button',text:'SAVE'}).on('click',() => { submit(); return true; });
+	frame.button(layout.cancel + {class:'popup-button',text:'CANCEL'}).on('click',() => {
 		if (warning == null) { finish(null); } return true;
 	});
 	frame.on('keydown',(e) => {

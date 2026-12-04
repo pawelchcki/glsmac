@@ -35,7 +35,7 @@ return (blind, voice, extended_reports) => {
 	f.menu = #include('../default/ui/parts/game/menu/menu'); p.modules.menu = f.menu; f.menu.init(p);
 	f.popup = #include('../default/ui/parts/game/popup/popup'); p.modules.popup = f.popup;
 	f.popup.available_popups = ['research', 'laboratories', 'please_dont_go']; if (voice == true) {
-		f.voices = []; p.glsmac.research_voice = (message) => { f.voices :+ (message + ''); };
+		f.voices = []; p.glsmac.research_voice = (message) => { f.voices :+ (message + ''); return f.speech_available == true; };
 		f.popup.available_popups :+ 'research_voice'; f.popup.available_popups :+ 'research_breakthrough'; f.popup.available_popups :+ 'research_monument';
 	}
 	if (extended_reports == true) { f.popup.available_popups :+ 'score'; f.popup.available_popups :+ 'datalinks'; }

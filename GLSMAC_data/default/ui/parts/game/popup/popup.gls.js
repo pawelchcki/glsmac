@@ -50,6 +50,14 @@ return {
 	init: (p) => {
 
 		this.p = p;
+		p.modules.widget_registry = #include('../widget_registry')(p.ui);
+		const roots = {base_screen:'city',base_operations:'base-operations',social_engineering:'social-engineering',
+			preferences:'preferences',datalinks:'datalinks'};
+		this.register_popup = (id, opening) => {
+			if (#is_defined(roots[id])) {
+				p.modules.widget_registry.update({action:opening ? 'open' : 'close',target:roots[id]});
+			}
+		};
 
 		this.suspended = null;
 		this.popup_defs = {};
@@ -398,6 +406,7 @@ return {
 			if (!this.popup_hiding && #is_defined(this.popup_def.on_hide)) {
 				this.popup_def.on_hide();
 			}
+			this.register_popup(this.popup.id,false);
 			this.popup.el.hide();
 			this.popup = null;
 			this.popup_def = null;
@@ -453,6 +462,7 @@ return {
 			this.popup_cb = null;
 		}
 
+		this.register_popup(popup,true);
 		if (#is_defined(this.popup_def.on_show)) {
 			this.popup_def.on_show();
 		}

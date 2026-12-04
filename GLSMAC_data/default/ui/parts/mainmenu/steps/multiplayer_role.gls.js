@@ -1,9 +1,10 @@
 return (i) => {
 	let choices = null;
+	const layout = #js_call('ui/world-layout','multiplayer',{width:i.ui.get_width(),role:true});
 	i.popup.show({
 		title: 'Host or Join Session', cancel_through: 'multiplayer',
-		width: i.ui.get_width() <= 800 ? 339 : 499,
-		height: i.ui.get_width() <= 800 ? 162 : 152,
+		width: layout.width,
+		height: layout.height,
 		generator: (body) => {
 			body.text({class:'popup-text', text:'Would you like to host a new game or join an existing one?',
 				left:8,right:8,top:2,font:'arialnb.ttf:14'});

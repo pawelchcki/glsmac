@@ -41,13 +41,14 @@ return {
 			this.content.clear();
 			const list = tab == 'bases' ? input.bases : input.technologies;
 			if (!#is_defined(list)) { return; }
+			const tab_top = this.p.ui.get_height() <= 600 ? 12 : 6;
 			const button = (text, left, width, callback) => {
-				const node = this.content.button({class: 'game-popup-button', text: text, top: 6, left: left, width: width, height: 20});
+				const node = this.content.button({class: 'game-popup-button', text: text, top: tab_top, left: left, width: width, height: 20});
 				node.on('click', () => { if (this.active && generation == this.generation) { callback(); } return true; });
 				return node;
 			};
 			const technologies = button('Technology', 6, 110, () => { render('technology', 0); });
-			const bases = button('Bases', 118, 111, () => { render('bases', 0); });
+			const bases = button('Bases', 119, 110, () => { render('bases', 0); });
 			technologies.active = tab == 'technology'; bases.active = tab == 'bases';
 			if (top > 0) { button('▲', 160, 24, () => { render(tab, top - 1); }); }
 			if (top + 5 < #sizeof(list)) { button('▼', 190, 24, () => { render(tab, top + 1); }); }

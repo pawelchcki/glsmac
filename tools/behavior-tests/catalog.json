@@ -1,6 +1,8 @@
 {
   "version": 1,
   "suites": [
+    {"id":"w12-world-locations","script":"GLSMAC_data/tests/w12_world_locations.gls.js","domains":["ui","gameplay"],"evidence":"glsmac-regression","execution_timeout":{"seconds":150,"reason":"Enumerates the complete 1600-tile map and exercises successive seven-faction movement, report and menu fixtures."}},
+    {"id":"widget-registry","script":"GLSMAC_data/tests/widget_registry.gls.js","domains":["ui","ux"],"evidence":"glsmac-regression"},
     {"id":"wave7-hotseat","script":"GLSMAC_data/tests/wave7_hotseat.gls.js","domains":["gameplay","ui"],"evidence":"glsmac-regression","execution_timeout":{"seconds":150,"reason":"Starts and reloads a seven-faction 40 by 80 Hotseat world and exercises both seats."}},
     {"id":"ai-expansion-census","script":"GLSMAC_data/tests/ai_expansion_census.gls.js","domains":["gameplay","economy"],"evidence":"glsmac-regression","execution_timeout":{"seconds":240,"reason":"Thirty-one full offline round transitions on an initialized seven-player 40 by 80 world."}},
     {"id":"ai-world-round","script":"GLSMAC_data/tests/ai_world_round.gls.js","domains":["gameplay","decision-logic"],"evidence":"glsmac-regression","execution_timeout":{"seconds":120,"reason":"Two 40 by 80 world startups enumerate all faction inventories and complete the first local year."}},
@@ -188,6 +190,8 @@
     {"id":"base-square-resources", "script":"GLSMAC_data/tests/base_square_resources.gls.js", "domains":["economy"], "evidence":"glsmac-regression"},
     {"id":"resources", "script":"GLSMAC_data/tests/resources.gls.js", "domains":["gameplay","economy"], "evidence":"glsmac-regression"},
     {"id":"base-navigation", "script":"GLSMAC_data/tests/base_navigation.gls.js", "domains":["ui","ux"], "evidence":"glsmac-regression"},
+    {"id":"media-traces", "script":"GLSMAC_data/tests/media_traces.gls.js", "domains":["ui","ux"], "evidence":"glsmac-regression"},
+    {"id":"screen-layout", "script":"GLSMAC_data/tests/screen_layout.gls.js", "domains":["ui","ux"], "evidence":"glsmac-regression","execution_timeout":{"seconds":180,"reason":"Mounts both city pickers at two sizes and replays social allocation edits across a native save/load."}},
     {"id":"menu-credits", "script":"GLSMAC_data/tests/mainmenu_credits.gls.js", "domains":["ui","ux"], "evidence":"glsmac-regression"},
     {"id":"menu-factions", "script":"GLSMAC_data/tests/mainmenu_factions.gls.js", "domains":["ui","ux"], "evidence":"glsmac-regression"},
     {"id":"menu-map-files", "script":"GLSMAC_data/tests/mainmenu_map_files.gls.js", "domains":["ui","ux"], "evidence":"glsmac-regression"},

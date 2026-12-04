@@ -252,15 +252,16 @@ return {
 		this.sections.bottom_bar.frame.show();
 		if (this.first_visit && #is_defined(this.p.modules.preferences) && this.p.modules.preferences.enabled('TUTORIAL MESSAGES.')) {
 			this.first_visit = false;
-			const w = this.p.ui.root.window({class:'default-panel',align:'bottom left',left:7,bottom:9,width:634,height:107,
+			const compact = this.p.ui.get_height() <= 600;
+			const w = this.p.ui.root.window({class:'default-panel',align:'bottom left',left:compact ? 10 : 7,bottom:9,width:compact ? 434 : 634,height:compact ? 117 : 107,
 				header_height:0,zindex:0.98,blocker:'transparent'});
 			this.guide = w;
 			const message = w.text({class:'base-screen-frame-text-important',left:17,top:16,text:'Manage the citizens, resources and production of this base.'});
 			const close = () => { if (this.guide == w) { this.guide = null; w.remove(); } return true; };
-			w.button({class:'game-popup-button',text:'TOUR',left:17,bottom:14,width:297,height:20}).on('click',() => {
+			w.button({class:'game-popup-button',text:'TOUR',left:compact ? 14 : 17,bottom:14,width:compact ? 198 : 297,height:20}).on('click',() => {
 				message.text = 'Choose a project with Change. Use the Resource, Support and Psych tabs to inspect your base.'; return true;
 			});
-			w.button({class:'game-popup-button',text:'CLOSE',left:320,bottom:14,width:297,height:20}).on('click',close);
+			w.button({class:'game-popup-button',text:'CLOSE',left:compact ? 216 : 320,bottom:14,width:compact ? 198 : 297,height:20}).on('click',close);
 			w.on('keydown',(e) => { if (e.code == 'ENTER' || e.code == 'ESCAPE') { close(); } return true; });
 		}
 	},
@@ -326,6 +327,7 @@ return {
 		if (this.queue_editor != null) { this.queue_editor(); this.queue_editor = null; }
 		if (#is_defined(this.workshop) && this.workshop != null) { this.workshop.cancel(); }
 		if (this.production_selection != null) {
+			if (#is_defined(this.p.modules) && #is_defined(this.p.modules.widget_registry)) { this.p.modules.widget_registry.update({action:'picker',target:'close'}); }
 			this.production_selection.remove();
 			this.production_selection = null;
 			this.production_choices = null;
@@ -379,11 +381,16 @@ return {
 		if (#is_defined(this.rename_controller) && this.rename_controller != null) { this.rename_controller.cancel(); }
 		this.hide_citizen_selection();
 		if (this.production_selection == null && this.is_open && this.base != null && this.base.get_owner().id == this.p.game.get_player().id) {
+			if (#is_defined(this.p.modules) && #is_defined(this.p.modules.widget_registry)) { this.p.modules.widget_registry.update({action:'picker',target:'open'}); }
 			this.production_selection_base_id = this.base_id;
 			for (s in this.sections) {
 				if (!#is_defined(this.production_selection_no_hiding[s])) {
 					this.sections[s].body.hide();
 				}
+			}
+			if (#typeof(this.base.get_governor) == 'Callable') {
+				#include('base_screen/production_grid').choose(this,this.get_production_choices());
+				return;
 			}
 			this.production_selection = this.body.panel({
 				class: 'default-panel',

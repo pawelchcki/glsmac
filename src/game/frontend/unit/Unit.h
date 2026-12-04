@@ -148,6 +148,7 @@ protected:
 	void SetRenderCoords( const types::Vec3& coords ) override;
 
 private:
+	void SetBlinkPhase( bool badge_on );
 
 	UnitManager* m_um = nullptr;
 

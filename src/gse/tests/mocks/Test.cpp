@@ -3,6 +3,9 @@
 #include "ProductionFixture.h"
 #include "AsyncFixture.h"
 #include "InputFixture.h"
+#include "MediaFixture.h"
+#include "UnitBodyCensusFixture.h"
+#include "game/frontend/media/OpeningMovie.h"
 #include "gse/value/Array.h"
 
 #include <unordered_map>
@@ -103,6 +106,32 @@ void Test::AddMocks( gc::Space* const gc_space, context::GlobalContext* ctx, con
 	auto* production_roots = VALUE( value::Array,, value::array_elements_t{} );
 	const auto legacy_players = std::make_shared< std::vector< std::shared_ptr< game::backend::Player > > >();
 	value::object_properties_t mocks = {
+		{ "map_audio_window", NATIVE_CALL() {
+			N_EXPECT_ARGS(6); N_GETVALUE(bed,0,String); N_GETVALUE(cue,1,String);
+			N_GETVALUE(main,2,Bool); N_GETVALUE(music,3,Bool); N_GETVALUE(sfx,4,Bool); N_GETVALUE(step,5,Bool);
+			const auto result = SampleMapAudio( bed, cue, main, music, sfx, step );
+			return VALUEEXT(value::Object, GSE_CALL, (value::object_properties_t{
+				{ "samples", VALUE(value::Int,,result.samples) }, { "above_floor", VALUE(value::Int,,result.above_floor) },
+				{ "peak", VALUE(value::Int,,result.peak) }
+			}));
+		}) },
+		{ "voice_window_peak", NATIVE_CALL() {
+			N_EXPECT_ARGS(2); N_GETVALUE(path,0,String); N_GETVALUE(window,1,Int);
+			return VALUE(value::Int,,SampleVoiceWindow(path,window).peak);
+		}) },
+#if defined( DEBUG ) || defined( FASTDEBUG )
+		{ "unit_blink_frames", NATIVE_CALL() {
+			N_EXPECT_ARGS(1); N_GETVALUE(whole,0,Bool);
+			return VALUE(value::String,,ObserveUnitBlink(whole));
+		}) },
+#endif
+		{ "opening_movie_events", NATIVE_CALL() {
+			N_EXPECT_ARGS(2); N_GETVALUE(skip,0,Bool); N_GETVALUE(present,1,Bool);
+			auto& observer = ::ui::presentation::Get();
+			observer.Start();
+			game::frontend::media::RequestOpeningMovie(skip, false, [present](const auto&) { return present; });
+			return VALUE(value::String,,observer.Drain(true));
+		}) },
 		{ "combat_effect_signal", NATIVE_CALL() {
 			N_EXPECT_ARGS(3);
 			N_GETVALUE(cue,0,String); N_GETVALUE(enabled,1,Bool); N_GETVALUE(playing,2,Bool);

@@ -2,14 +2,10 @@ return (p, base, offers, current, on_close, index, highlight, context) => {
 	const old = base.get_production_queue(); let queue = #clone(old);
 	const owner = p.game.get_player().id; const turn = p.game.get_turn();
 	const compact = p.ui.get_width() <= 800; const grid = compact || #typeof(base.get_governor) == 'Callable';
-	const slots = compact ? 15 : 20; const footer = compact ? 332 : 440;
-	if (grid) {
-		const stock = ['SCOUT_PATROL','COLONY_POD','FORMERS','STOCKPILE_ENERGY','WEATHER_PARADIGM'];
-		const cards = []; const present = {};
-		for (id of stock) { for (offer of offers) { if (offer.id == id) { cards :+ offer; present[id] = true; } } }
-		for (offer of offers) { if (!#is_defined(present[offer.id])) { cards :+ offer; } }
-		offers = cards;
-	}
+	const policy = #include('production_grid');
+	const layout = grid ? policy.layout(p,true) : null;
+	const slots = grid ? #sizeof(layout.cards) : 0; const footer = grid ? layout.footer : 0;
+	if (grid) { offers = policy.order(offers); }
 	const frame = p.ui.root.window({class: 'default-panel', align: grid ? 'top center' : 'center', top: grid && !compact ? (p.ui.get_height() - 638) / 2 : 0, width: grid ? 680 : 580, height: grid ? footer + 22 : 368,
 		header_height: 0, zindex: 0.96, blocker: 'rgba(0,0,0,120)'});
 	if (#is_defined(frame.presentation_role)) { frame.presentation_role('dialog', 'game.production_queue'); }
@@ -103,20 +99,14 @@ return (p, base, offers, current, on_close, index, highlight, context) => {
 			for (let slot = 0; slot < slots; slot++) {
 				const ordinal = page * slots + slot; const occupied = ordinal < #sizeof(offers);
 				const id = occupied ? offers[ordinal].id + '' : '';
-				const left = 4 + (slot % 5) * 135; const top = 4 + (slot / 5) * 108;
-				const card = panel.button({class:'game-popup-button',align:'top left',left:left,top:top,width:132,height:105,
+				const cell = layout.cards[slot]; const left = cell.x; const top = cell.y;
+				const card = panel.button({class:'game-popup-button',align:'top left',left:left,top:top,width:cell.width,height:cell.height,
 					textalign:'top center',font:'arialnb.ttf:14',text:occupied ? #uppercase(offers[ordinal].name) : ''});
 				card.active = occupied && id == choice;
+				if (card.active) { policy.focus(panel,cell); }
 				card.on('click',() => { if (valid() && id != '') { choice = id; draw(); } return true; });
 				if (occupied) {
-					const surplus = p.game.get('f_base_get_pending_production')(base);
-					const cost = offers[ordinal].cost;
-					if (id == 'STOCKPILE_ENERGY') {
-						const income = #include('../../../../../game/stockpile').income(surplus);
-						panel.text({class:'base-screen-frame-text',align:'top left',left:left+3,top:top+70,width:126,text:#to_string(income)+' Energy per turn'});
-					}
-					const detail = id == 'STOCKPILE_ENERGY' ? 'Minerals to Energy' : (surplus > 0 ? #to_string((cost + surplus - 1) / surplus) + ' turns' : #to_string(cost) + ' minerals');
-					panel.text({class:'base-screen-frame-text',align:'top left',left:left + 3,top:top + 82,width:126,text:detail});
+					policy.caption(panel,left,top,policy.details(p.game,base,offers[ordinal],true));
 				}
 			}
 			const help = () => {
@@ -126,7 +116,9 @@ return (p, base, offers, current, on_close, index, highlight, context) => {
 				dialog.notice('PRODUCTION QUEUE',['Select a project, then Insert or Replace. Delete removes the selected waiting order. Ctrl-Up and Ctrl-Down move it.'],done);
 			};
 			const actions = [['HELP',help],['OK',commit],['REPLACE',replace],['INSERT',insert],['DELETE',remove],['CANCEL',cancel]];
-			let x = 31; for (action of actions) { const ctl = button(action[0],x,footer,100,action[1]); ctl.height = 20; x += 103; }
+			for (let i = 0; i < #sizeof(actions); i++) {
+				const control = layout.buttons[i]; const ctl = button(control.label,control.x,control.y,control.width,actions[i][1]); ctl.height = control.height;
+			}
 			return;
 		}
 		panel.text({class: 'base-screen-frame-title', align: 'top center', top: 8, text: 'PRODUCTION QUEUE'});
