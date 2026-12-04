@@ -6,6 +6,10 @@ const validate = (e) => {
 	if (#typeof(data.x) != 'Int' || #typeof(data.y) != 'Int' || data.x < 0 || data.y < 0 ||
 		data.x >= tm.get_map_width() || data.y >= tm.get_map_height() || data.x % 2 != data.y % 2) { return 'Invalid editor cursor'; }
 	const tile = tm.get_tile(data.x,data.y);
+	if (data.action == 'rockier' || data.action == 'smoother') {
+		if (!tile.is_land || (data.action == 'rockier' ? tile.rockiness >= 3 : tile.rockiness <= 1)) { return 'Select suitable land'; }
+		return;
+	}
 	if (data.action == 'raise' || data.action == 'lower') {
 		if (tile.get_base() != null || #sizeof(tile.get_units()) > 0) { return 'Select an empty coastal tile'; }
 		if ((data.action == 'raise' && !tile.is_water) || (data.action == 'lower' && !tile.is_land)) { return 'Select the opposite coastal band'; }
@@ -48,6 +52,10 @@ return {
 	resolve:(e) => {
 		const tm = e.game.get_tm(); const data = e.data; const patches = [];
 		const width = tm.get_map_width(); const height = tm.get_map_height();
+		if (data.action == 'rockier' || data.action == 'smoother') {
+			const tile = tm.get_tile(data.x,data.y);
+			return [{x:data.x,y:data.y,rockiness:tile.rockiness + (data.action == 'rockier' ? 1 : (0-1))}];
+		}
 		// An explicitly seeded editor action starts a fresh Classic CRT stream.
 		// Unseeded gameplay draws from the host and replicates the resolved patch.
 		let state = #is_defined(data.seed) ? data.seed : e.game.random.get_int(0,2147483647);

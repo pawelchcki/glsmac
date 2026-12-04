@@ -52,6 +52,13 @@ base::Base* BaseManager::GetBaseById( const size_t id ) const {
 		: nullptr;
 }
 
+
+void BaseManager::SetNamesVisible( bool visible ) {
+	if ( visible == m_names_visible ) { return; }
+	m_names_visible = visible;
+	for ( const auto& [ id, base ] : m_bases ) { base->RefreshNameVisibility(); }
+}
+
 void BaseManager::DefinePop( const backend::base::PopDef* def ) {
 	ASSERT( m_popdefs.find( def->m_id ) == m_popdefs.end(), "popdef already defined: " + def->m_id );
 	m_popdefs_order.push_back( def->m_id );

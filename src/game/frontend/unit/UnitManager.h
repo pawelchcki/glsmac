@@ -88,6 +88,7 @@ CLASS( UnitManager, common::Class )
 	Unit* GetSelectedUnit() const;
 	void SelectUnit( Unit* unit, const bool actually_select_unit );
 	void DeselectUnit();
+	void ChangeLocalSeat( size_t slot );
 	Unit* GetPreviouslyDeselectedUnit() const;
 	const bool SelectNextUnitMaybe( bool wait = false );
 	void WaitForNextUnit();

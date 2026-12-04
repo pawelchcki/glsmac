@@ -1013,6 +1013,13 @@ void Game::ProcessRequest( const FrontendRequest* request ) {
 			}
 			break;
 		}
+		case FrontendRequest::FR_HOTSEAT_HANDOFF: {
+			DeselectTileOrUnit();
+			m_slot_index = request->data.hotseat.slot;
+			m_um->ChangeLocalSeat( m_slot_index );
+			Trigger( m_game, "hotseat_handoff", {} );
+			break;
+		}
 		case FrontendRequest::FR_TURN_STATUS: {
 			if ( m_slot_index != request->data.turn_status.slot ) {
 				m_slot_index = request->data.turn_status.slot;

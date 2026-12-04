@@ -147,29 +147,9 @@ void State::PrepareHotseatLoad( const std::string& filename ) {
 }
 
 void Game::RestoreHotseat( GSE_CALLABLE, const persistence::SavedWorld& archive ) {
-	types::Buffer resources(archive.resources), units(archive.units), bases(archive.bases), technologies(archive.technologies);
-	m_rm->Deserialize(resources);
-	technology::DeserializeTable(m_technologies, technologies);
-	m_research.Deserialize(archive.research);
-	if ( archive.technologies_initialized ) { CustomSet( "technologies_initialized", VALUE( gse::value::Bool,, true ) ); }
-	else { CustomUnset( "technologies_initialized" ); }
-	types::Buffer affairs(archive.foreign_affairs);
-	const auto width = m_map->GetWidth(), height = m_map->GetHeight();
-	m_diplomacy.Deserialize( affairs.ReadString(), width, height );
-	m_council.Deserialize( affairs.ReadString() );
-	m_relationships = {};
-	if ( affairs.lenr != affairs.lenw ) {
-		const auto version = affairs.ReadString();
-		m_relationships = social::Relationships::Read( affairs, version, width / 2 * height, m_diplomacy.state );
-	}
-	if ( affairs.lenr != affairs.lenw ) { throw std::runtime_error( "Trailing Hotseat diplomatic data" ); }
-	m_current_turn.AdvanceTurn(archive.turn);
-	m_has_started_turn = true;
-	m_um->Deserialize(GSE_CALL, units);
-	m_bm->Deserialize(GSE_CALL, bases);
-	m_random->SetState(archive.random);
-	m_hotseat_passwords = archive.seat_passwords;
-	SetHotseatRecipient(archive.seat);
+	archive.RestoreActors( GSE_CALL, *this );
+	archive.RestoreProgress( GSE_CALL, *this );
+	archive.RestoreSeat( *this );
 	auto fr = FrontendRequest(FrontendRequest::FR_TURN_ADVANCE);
 	fr.data.turn_advance.turn_id = archive.turn;
 	AddFrontendRequest(fr);

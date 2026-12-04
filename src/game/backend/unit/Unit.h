@@ -79,6 +79,8 @@ public:
 	bool CanRefuel( Game& game ) const;
 	std::vector<Unit*> CarriedUnits() const;
 	bool AdvanceFlight( Game& game );
+	bool CountsAsObjective() const { return ( m_editor_flags & 1 ) != 0; }
+	void AdvanceEditorCountdown();
 	void AdvanceDomainOrders( GSE_CALLABLE, Game& game, diplomacy::Knowledge& knowledge );
 	int64_t VehicleSlot() const { return m_vehicle_slot; }
 	int CargoCapacity() const;
@@ -182,6 +184,22 @@ private:
 	gse::Value* CasualtyRestorer( GSE_CALLABLE, bool complete );
 	int64_t ReturnProbe(GSE_CALLABLE, int64_t target_id, int64_t home_id);
 	void UndoProbeReturn(GSE_CALLABLE, int64_t token);
+	int64_t m_editor_flags = 0, m_lurking_turns = 0, m_excess_damage = 0, m_excess_moves = 0;
+	struct EditorReceipt {
+		int64_t token = 0, flags = 0, lurking = 0, damage = 0, moves = 0, home = 0;
+		size_t turn = 0;
+		health_t health = 0;
+		movement_t movement = 0;
+		morale_t morale = 0;
+		bool moved = false, upgraded = false;
+		slot::Slot* owner = nullptr;
+		std::string expected;
+	};
+	std::unique_ptr<EditorReceipt> m_editor_receipt;
+	int64_t m_editor_revision = 0;
+	gse::Value* EditorData( GSE_CALLABLE ) const;
+	int64_t EditVehicle( GSE_CALLABLE, const gse::value::object_properties_t& draft );
+	void UndoEditVehicle( GSE_CALLABLE, int64_t token );
 	bool m_monolith_upgrade = false;
 	struct {
 		int64_t token = 0, turn = 0;

@@ -46,6 +46,7 @@ return {
 	},
 	attach: (p, manager) => {
 		this.open = () => {
+			if (#include('../../../../game/scenario').restricted(p.game,16384)) { return false; }
 			if (this.waiting != null || manager.is_shown() || !p.game.is_started() || p.game.get_turn() < 1) { return false; }
 			const player = p.game.get_player();
 			if (p.game.is_turn_complete(player.id)) { return false; }

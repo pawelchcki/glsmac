@@ -670,7 +670,7 @@ WRAPIMPL_END_PTR()
 
 UNWRAPIMPL_PTR( UnitManager )
 
-void UnitManager::Serialize( types::Buffer& buf ) const {
+void UnitManager::Serialize( types::Buffer& buf, bool include_actors ) const {
 
 	Log( "Serializing " + std::to_string( m_unit_moralesets.size() ) + " unit moralesets" );
 	buf.WriteInt( m_unit_moralesets.size() );
@@ -687,8 +687,8 @@ void UnitManager::Serialize( types::Buffer& buf ) const {
 	}
 
 	Log( "Serializing " + std::to_string( m_units.size() ) + " units" );
-	buf.WriteInt( m_units.size() );
-	for ( const auto& it : m_units ) {
+	buf.WriteInt( include_actors ? m_units.size() : 0 );
+	if ( include_actors ) for ( const auto& it : m_units ) {
 		buf.WriteString( Unit::Serialize( it.second ).ToString() );
 	}
 	buf.WriteInt( Unit::GetNextId() );
@@ -702,7 +702,12 @@ void UnitManager::Deserialize( GSE_CALLABLE, types::Buffer& buf ) {
 	ASSERT( m_units.empty(), "units not empty" );
 	ASSERT( m_unprocessed_units.empty(), "unprocessed units not empty" );
 
-	size_t sz = buf.ReadInt();
+	const auto read_count = [&buf]() -> size_t {
+		const auto size = buf.ReadInt();
+		if ( size < 0 || uint64_t( size ) > ( buf.lenw - buf.lenr ) / 6 ) { THROW( "Invalid unit snapshot count" ); }
+		return size;
+	};
+	size_t sz = read_count();
 	Log( "Unserializing " + std::to_string( sz ) + " unit moralesets" );
 	m_unit_moralesets.reserve( sz );
 	for ( size_t i = 0 ; i < sz ; i++ ) {
@@ -711,7 +716,7 @@ void UnitManager::Deserialize( GSE_CALLABLE, types::Buffer& buf ) {
 		DefineMoraleSet( MoraleSet::Deserialize( b ) );
 	}
 
-	sz = buf.ReadInt();
+	sz = read_count();
 	Log( "Unserializing " + std::to_string( sz ) + " unit defs" );
 	m_unit_defs.reserve( sz );
 	for ( size_t i = 0 ; i < sz ; i++ ) {
@@ -720,7 +725,7 @@ void UnitManager::Deserialize( GSE_CALLABLE, types::Buffer& buf ) {
 		DefineUnit( Def::Deserialize( b, this ) );
 	}
 
-	sz = buf.ReadInt();
+	sz = read_count();
 	Log( "Unserializing " + std::to_string( sz ) + " units" );
 	if ( !m_game->IsRunning() ) {
 		m_unprocessed_units.reserve( sz );
@@ -730,7 +735,9 @@ void UnitManager::Deserialize( GSE_CALLABLE, types::Buffer& buf ) {
 		SpawnUnit( GSE_CALL, Unit::Deserialize( GSE_CALL, b, this ) );
 	}
 
-	Unit::SetNextId( buf.ReadInt() );
+	const auto next = buf.ReadInt();
+	if ( next <= 0 || uint64_t( next ) > std::numeric_limits<size_t>::max() || buf.lenr != buf.lenw ) { THROW( "Invalid next unit id or trailing data" ); }
+	Unit::SetNextId( next );
 	Log( "Restored next unit id: " + std::to_string( Unit::GetNextId() ) );
 }
 

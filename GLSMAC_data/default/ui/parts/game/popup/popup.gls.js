@@ -8,11 +8,13 @@ return {
 		'base_operations',
 		'base_locator',
 		'advanced_preferences',
+		'map_preferences',
 		'headquarters',
 		'terraforming_replacement',
 		'terraforming_height',
 		'unit_activation',
 		'unit_logistics',
+		'scenario_form',
 		'explore_site',
 		'research_channel',
 		'intelligence',
@@ -24,6 +26,7 @@ return {
 		'social_engineering',
 		'laboratories',
 		'score',
+		'endgame',
 		'datalinks',
 		'probe_operations',
 		'combat_report',
@@ -240,8 +243,8 @@ return {
 		// their widget trees on first use. Register every requested popup so
 		// restricted sets keep their normal lookup and lifetime semantics.
 		const deferred = {
-			first_turn_warning: true, headquarters: true, base_locator: true, advanced_preferences: true, research_breakthrough: true, research_monument: true, laboratories: true,
-			datalinks: true, planet_editor: true, map_landmark: true, unit_logistics: true,
+			first_turn_warning: true, headquarters: true, base_locator: true, advanced_preferences: true, map_preferences: true, research_breakthrough: true, research_monument: true, laboratories: true,
+			endgame: true, datalinks: true, planet_editor: true, map_landmark: true, unit_logistics: true, scenario_form: true,
 		};
 		this.mount = (popup) => {
 			if (#is_defined(this.popups[popup])) { return; }

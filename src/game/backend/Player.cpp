@@ -235,7 +235,8 @@ std::optional< int64_t > Player::GetUnitMineralCost( const std::string& unit_id 
 }
 
 bool Player::HasStockpileProject() const {
-	if ( m_workshop.faction ) { return true; }
+	const auto* state = GetGame()->GetState();
+	if ( m_workshop.faction || ( state && ( state->HasOfflineSinglePlayerRoster() || state->HasOfflineHotseatRoster() ) ) ) { return true; }
 	const auto* bm = GetGame()->GetBM();
 	if ( !bm ) { return false; }
 	for ( const auto& [id, base] : bm->GetBases() ) {

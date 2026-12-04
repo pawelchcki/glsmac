@@ -72,6 +72,8 @@ return (m) => {
 			for (m of modules) {
 				p.modules[m].init(p);
 			}
+			p.set_editor_on_start = (enabled) => { m.open_scenario_editor = enabled; };
+			p.modules.endgame = #include('endgame')(p);
 			p.modules.opening = #include('opening');
 			p.modules.opening.init(p);
 			p.modules.research = #include('research');
@@ -79,11 +81,18 @@ return (m) => {
 			p.modules.base_operations = #include('base_operations');
 			p.modules.base_operations.init(p);
 			if (#is_defined(p.game.diplomacy) && #is_defined(p.game.council)) { #include('commlink')(p); }
+			if (m.open_scenario_editor == true) {
+				if (p.modules.menu.faction_editor != null) { p.modules.menu.faction_editor.enable(true); }
+				else { p.modules.menu.set_scenario_editor_enabled(true); }
+				m.open_scenario_editor = false;
+			}
 			p.modules.workshop = #include('workshop/workshop');
 			p.modules.workshop.init(p);
 			#include('city_production_report')(p);
 
+			if (#is_defined(game.victory)) { #include('victory')(p); }
 			#include('map_shortcuts')(p);
+			#include('hotseat')(p);
 
 			for (m of messages_buffer) {
 				p.process_message(m);

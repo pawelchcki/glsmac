@@ -49,7 +49,9 @@ bool Base::TryConquest( GSE_CALLABLE, unit::Unit& actor, const bool allow_approa
 	auto& game = *m_game;
 	auto* tile = GetTile();
 	const auto* slot = actor.m_owner;
-	if ( m_pops.size() < 2 || tile->IsLocked() || m_owner == slot || slot->GetIndex() >= 7 || m_owner->GetIndex() >= 7 ||
+	const auto& scenario = game.GetVictoryScenario();
+	const bool objective = scenario.target_bases.contains( m_id ) && scenario.owner == int64_t( slot->GetIndex() ) && scenario.enemy == int64_t( m_owner->GetIndex() );
+	if ( m_pops.empty() || ( m_pops.size() == 1 && !objective ) || tile->IsLocked() || m_owner == slot || slot->GetIndex() >= 7 || m_owner->GetIndex() >= 7 ||
 		actor.m_health <= 0 || actor.m_animation_id || actor.GetTile()->IsLocked() || actor.m_def->GetMovementType() != unit::MT_LAND ||
 		( actor.m_def->m_id != "ScoutPatrol" && actor.m_def->GetCombat().offense <= 0 ) ) { return false; }
 	if ( actor.GetTile()->is_water_tile && !tile->is_water_tile && !actor.m_def->abilities.Has(3) ) { return false; }
@@ -57,9 +59,18 @@ bool Base::TryConquest( GSE_CALLABLE, unit::Unit& actor, const bool allow_approa
 	if ( !game.GetDiplomacy().Query( slot->GetIndex(), m_owner->GetIndex(), diplomacy::State::VENDETTA ) ||
 		std::ranges::any_of( tile->units, [slot]( const auto& occupant ){ return occupant.second->m_owner != slot; } ) ) { return false; }
 	const auto* defeated = m_owner;
+	const auto award = scenario.awards.find( m_id );
+	const auto credits = objective && award != scenario.awards.end() && m_former_owner < 0 ? award->second : 0;
 	game.WithRW( [&]{ Capture( GSE_CALL, actor ); } );
 	if ( defeated == m_owner ) { return false; }
-	if ( game.HasNamedHandlers( "faction_eradicated" ) &&
+	if ( objective && game.HasNamedHandlers( "scenario_capture" ) ) {
+		const auto victor = m_owner->GetIndex(), loser = defeated->GetIndex();
+		const bool eradicated = defeated->HasPlayerFlag( slot::PF_ELIMINATED );
+		game.GetState()->TriggerObject( &game, "scenario_capture", ARGS_F( this, victor, loser, credits, eradicated ) {
+			{ "base", Wrap( GSE_CALL ) }, { "victor", VALUE( gse::value::Int,, victor ) }, { "defeated", VALUE( gse::value::Int,, loser ) },
+			{ "credits", VALUE( gse::value::Int,, credits ) }, { "eradicated", VALUE( gse::value::Bool,, eradicated ) },
+		}; } );
+	} else if ( game.HasNamedHandlers( "faction_eradicated" ) &&
 		std::ranges::none_of( game.GetBM()->GetBases(), [defeated]( const auto& entry ){ return entry.second->m_owner == defeated; } ) ) {
 		const auto victor = m_owner->GetIndex(), loser = defeated->GetIndex();
 		const auto restart = !defeated->HasPlayerFlag( slot::PF_ELIMINATED );
@@ -94,7 +105,9 @@ void Base::Capture( GSE_CALLABLE, unit::Unit& invader ) {
 	for ( const auto& [ id, city ] : bm->GetBases() ) {
 		if ( city != this && city->m_owner == prior && ( !remaining || city->m_pops.size() > remaining->m_pops.size() ) ) { remaining = city; }
 	}
-	const bool restart = !remaining && !m_game->GetState()->m_settings.global.rules.DoOrDie();
+	const auto& scenario = m_game->GetVictoryScenario();
+	const bool target = scenario.target_bases.contains( m_id ) && scenario.owner == int64_t( conqueror->GetIndex() ) && scenario.enemy == int64_t( prior->GetIndex() );
+	const bool restart = !remaining && !target && !m_game->GetState()->m_settings.global.rules.DoOrDie();
 	std::vector<unit::StaticDef*> replacements;
 	Tile* site = nullptr;
 	if ( restart ) {
@@ -109,14 +122,24 @@ void Base::Capture( GSE_CALLABLE, unit::Unit& invader ) {
 	const auto turn = m_game->GetTurnId();
 	auto* victor = conqueror->GetPlayer();
 	// The observed net payment at the last-base transfer is twenty credits.
-	if ( !remaining ) { victor->ChangeEnergy( GSE_CALL, 20, victor->GetEnergyCredits(), turn ); }
+	const auto award = scenario.awards.find( m_id );
+	const auto credits = target ? ( award != scenario.awards.end() && m_former_owner < 0 ? award->second : 0 ) : ( remaining ? 0 : 20 );
+	if ( credits ) { victor->ChangeEnergy( GSE_CALL, credits, victor->GetEnergyCredits(), turn ); }
 	if ( invader.GetTile() != m_tile ) { invader.SetTile( GSE_CALL, m_tile ); um->RecreateView( &invader ); }
-	invader.m_movement = 0; invader.m_moved_this_turn = true;
-	const auto& last = *m_pops.rbegin();
-	if ( auto* worked = m_pops.at( last.first ).CustomGet( "worked_tile" ) ) {
-		auto* tile = Tile::Unwrap( worked ); tile->CustomUnset( "working_pop" ); m_worked_tiles.erase( tile );
+	if ( target ) {
+		// In the Conquer route entry heals the Rover and keeps the remaining
+		// movement from the ordinary step. The captured population survives.
+		invader.m_health = 1.0f;
+		um->RefreshUnit( GSE_CALL, &invader );
+	} else {
+		invader.m_movement = 0;
+		const auto& last = *m_pops.rbegin();
+		if ( auto* worked = m_pops.at( last.first ).CustomGet( "worked_tile" ) ) {
+			auto* tile = Tile::Unwrap( worked ); tile->CustomUnset( "working_pop" ); m_worked_tiles.erase( tile );
+		}
+		RemovePop( last.first );
 	}
-	RemovePop( last.first );
+	invader.m_moved_this_turn = true;
 	m_former_owner = prior->GetIndex();
 	m_assimilation_until = turn + 50;
 	m_owner = conqueror; m_faction = victor->GetFaction();
@@ -125,6 +148,7 @@ void Base::Capture( GSE_CALLABLE, unit::Unit& invader ) {
 		remaining->m_facilities.emplace( "HEADQUARTERS", headquarters.mapped() );
 		remaining->ProductionChanged();
 	}
+	if ( target && victor->GetProductionChoice( "SCOUT_PATROL" ) ) { m_production.choice_id = "SCOUT_PATROL"; }
 	if ( !victor->GetProductionChoice( m_production.choice_id ) ) { m_production.choice_id = victor->GetProductionChoice( "SCOUT_PATROL" ) ? "SCOUT_PATROL" : ""; }
 	m_production.minerals = 0; m_production.waiting.clear(); m_production.last_processed_turn = turn; m_production.last_hurry_turn = 0;
 	m_unit_production.reset();

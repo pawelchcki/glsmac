@@ -77,6 +77,7 @@ bool Game::AdvanceFactionObjects( GSE_CALLABLE ) {
 		for ( const auto id : group.units ) {
 			auto* actor = m_um->GetUnit( id );
 			if ( !actor ) { continue; }
+			if ( turn > 1 ) { actor->AdvanceEditorCountdown(); }
 			if ( turn > 1 && !actor->AdvanceFlight( *this ) ) {
 				m_um->DespawnUnit( GSE_CALL, id );
 				continue;

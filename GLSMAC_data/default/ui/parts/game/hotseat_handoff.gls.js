@@ -35,7 +35,7 @@ return (p, owner) => {
 		};
 		const submit = () => {
 			if (form == null || saved_form != null) { return true; }
-			const value = field.value;
+			const value = #typeof(field.read_secret) == 'Callable' ? field.read_secret() : field.value;
 			const next = #js_call('ui/hotseat','submitPassword',{schema:1,passwordSet:seat.protected,entered:value != '',verifying:verify != null,matches:value == verify});
 			if (next.action == 'confirm') {
 				verify = value; verify_form(true); return true;

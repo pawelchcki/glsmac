@@ -147,6 +147,7 @@ return {
 					show_hurry: parent.parent.show_hurry,
 					show_citizen_selection: parent.parent.show_citizen_selection,
 					show_rename: parent.parent.show_rename,
+					edit_base: () => { if (screen.base != null) { #include('base_screen/edit_base')(screen); } },
 				},
 			};
 
@@ -171,6 +172,7 @@ return {
 		this.base_id = base.id;
 		this.base = base;
 		if (#is_defined(this.sections.top_buttons) && #typeof(base.get_governor) == 'Callable') { this.sections.top_buttons.set(base); }
+		if (#is_defined(this.sections.buttons) && #typeof(this.sections.buttons.set_editor) == 'Callable') { this.sections.buttons.set_editor(); }
 		if (#is_defined(this.rename_controller) && this.rename_controller != null) { this.rename_controller.refresh(); }
 
 		const intake = base.get_intake();
@@ -221,6 +223,7 @@ return {
 
 		const total_energy = resource_data.energy.profit - resource_data.energy.loss;
 		const energy_data = #include('../../../../game/base_energy_allocation').get(base, total_energy);
+		energy_data.economy.bonus = energy_data.economy.bonus + #include('../../../../game/stockpile').last(this.p.game,base);
 		this.sections.energy.set(energy_data);
 
 		this.sections.middle_area.set({
@@ -329,7 +332,7 @@ return {
 			return choices;
 		}
 		for (choice of (#typeof(this.base.get_production_choices) == 'Callable' ? this.base.get_production_choices(false) : this.base.get_owner().get_production_choices())) {
-			if (choice.cost >= 0 && (choice.type == 'unit' || choice.type == 'stockpile' || (choice.type == 'facility' && !this.base.has_facility(choice.facility_id)))) {
+			if (#include('../../../../game/scenario').allowed(this.p.game,choice.id) && choice.cost >= 0 && (choice.type == 'unit' || choice.type == 'stockpile' || (choice.type == 'facility' && !this.base.has_facility(choice.facility_id)))) {
 				choices :+choice;
 			}
 		}

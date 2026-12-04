@@ -9,6 +9,7 @@
 #include "Types.h"
 
 namespace gse::tests::mocks { struct ProductionFixture; }
+namespace game::backend::persistence { struct SavedWorld; }
 
 namespace game {
 namespace backend {
@@ -50,6 +51,7 @@ CLASS( ResourceManager, gse::GCWrappable )
 
 private:
 	friend struct gse::tests::mocks::ProductionFixture;
+	friend struct game::backend::persistence::SavedWorld;
 	ResourceManager( Game* game, const bool register_with_gc );
 	Game* m_game;
 

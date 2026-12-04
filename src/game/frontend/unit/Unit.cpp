@@ -88,6 +88,7 @@ bool Unit::IsConcealed() const { return !m_is_owned && m_def->HasPressureHull() 
 
 bool Unit::IsProbeTeam() const { return m_def->GetIdForObservation() == "ProbeTeam"; }
 
+
 const bool Unit::IsOwned() const {
 	return m_is_owned;
 }

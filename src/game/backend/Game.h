@@ -1,4 +1,5 @@
 #pragma once
+#include "persistence/Hotseat.h"
 
 #include <unordered_map>
 #include <unordered_set>
@@ -24,6 +25,7 @@
 #include "game/backend/technology/Research.h"
 #include "game/backend/diplomacy/World.h"
 #include "game/backend/council/Council.h"
+#include "game/backend/victory/Victory.h"
 #include "game/backend/social/Relationships.h"
 #include "game/backend/base/ProductionState.h"
 #include "game/backend/workshop/Operation.h"
@@ -310,6 +312,8 @@ CLASS2( Game, MTModule, gse::GCWrappable )
 	Random* GetRandom() const;
 	map::Map* GetMap() const;
 	State* GetState() const;
+	void StageSavedWorld( std::shared_ptr<const persistence::SavedWorld> archive );
+	bool IsRestoringWorld() const { return bool( m_saved_world ); }
 	const Player* GetPlayer() const;
 	const size_t GetSlotNum() const;
 
@@ -358,6 +362,7 @@ public:
 	void OnError( std::runtime_error& err );
 	void OnGSEError( const gse::Exception& e );
 	const size_t GetTurnId() const;
+	int64_t GetMissionYear();
 	// FirstTurn reserves counter one before queued startup spawns are applied.
 	bool CanInitializeProduction() const { return !m_has_started_turn && GetTurnId() <= 1; }
 	const bool IsTurnCompleted( const size_t slot_num ) const;
@@ -407,6 +412,7 @@ public:
 	int64_t& GetDiplomacyRevision() { return m_diplomacy.revision; }
 	bool CommunicationsDisrupted() const;
 	bool CanUseCouncil() const { return IsRunning() && GetTurnId() > 0 && !IsOpeningPending(); }
+	const victory::Scenario& GetVictoryScenario() const { return m_victory.scenario; }
 	const council::State& GetCouncilState() const { return m_council.state; }
 	void CheckRW( GSE_CALLABLE ) const;
 	void QueueEnergyChanged( const std::shared_ptr< Player* >& player );
@@ -431,6 +437,16 @@ private:
 	technology::Research m_research;
 	diplomacy::World m_diplomacy;
 	council::Council m_council;
+	victory::State m_victory;
+	persistence::Hotseat m_hotseat;
+	void PassHotseat();
+	void RestoreHotseatSeat();
+	void BindHotseat( GSE_CALLABLE, gse::value::object_properties_t& properties );
+	std::string SaveCampaignMarkers();
+	void ClearCampaignMarkers();
+	void RestoreSavedSelection();
+	void BindEditorMaps( GSE_CALLABLE, gse::value::object_properties_t& properties );
+	void BindPersistence( GSE_CALLABLE, gse::value::object_properties_t& properties );
 	void BindCombat( GSE_CALLABLE, gse::value::object_properties_t& properties );
 	void BindEspionage( GSE_CALLABLE, gse::value::object_properties_t& properties );
 	void BindRelationships( GSE_CALLABLE, gse::value::object_properties_t& properties );
@@ -602,6 +618,11 @@ private:
 private:
 	friend struct gse::tests::mocks::ProductionFixture;
 	friend struct persistence::SavedWorld;
+	friend class victory::State;
+	std::shared_ptr<const persistence::SavedWorld> m_saved_world;
+	bool m_autosave = true;
+	size_t m_autosave_pending = 0;
+	void TryAutosave();
 	friend class map::tile::TileManager;
 	friend class Player;
 	friend class diplomacy::World;

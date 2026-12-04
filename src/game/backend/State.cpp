@@ -26,8 +26,9 @@ namespace backend {
 State::State( gc::Space* const gc_space, gse::context::Context* const ctx, GLSMAC* glsmac )
 	: State( gc_space, ctx, glsmac, true ) {}
 
-State::State( gc::Space* const gc_space, gse::context::Context* const ctx, GLSMAC* glsmac, const bool register_with_gc )
+State::State( gc::Space* const gc_space, gse::context::Context* const ctx, GLSMAC* glsmac, const bool register_with_gc, bool use_profile )
 	: gse::GCWrappable( register_with_gc ? gc_space : nullptr )
+	, m_settings( use_profile )
 	, m_gc_space( gc_space )
 	, m_ctx( ctx )
 	, m_glsmac( glsmac )
@@ -103,6 +104,17 @@ bool State::IsMaster() {
 bool State::IsSlave() {
 	//std::lock_guard guard( m_connection_mutex );
 	return m_connection && m_connection->IsClient();
+}
+
+bool State::HasOfflineHotseatRoster() const {
+	if ( m_settings.local.network_type != settings::LocalSettings::NT_HOTSEAT || m_connection || m_settings.local.game_mode != settings::LocalSettings::GM_SINGLEPLAYER || m_players.size() != 7 || m_slots->GetCount() != 7 ) { return false; }
+	const auto& human = m_slots->GetSlot( 0 );
+	if ( human.GetState() != slot::Slot::SS_PLAYER || human.GetPlayer()->GetRole() != Player::PR_SINGLE ) { return false; }
+	for ( size_t index = 1; index < 7; ++index ) {
+		const auto& opponent = m_slots->GetSlot( index );
+		if ( opponent.GetState() != slot::Slot::SS_PLAYER || opponent.GetPlayer()->GetRole() != ( index == 1 ? Player::PR_PLAYER : Player::PR_COMPUTER ) ) { return false; }
+	}
+	return true;
 }
 
 bool State::HasOfflineSinglePlayerRoster() const {
@@ -302,7 +314,7 @@ void State::FinalizeSinglePlayerRoster() {
 				identity[0] = m_hotseat_second_name;
 				selected->SetIdentity( identity );
 			}
-			NEWV( opponent, Player, local ? m_hotseat_second_name : selected->m_name, local ? Player::PR_SINGLE : Player::PR_COMPUTER, selected, difficulty );
+			NEWV( opponent, Player, local ? m_hotseat_second_name : selected->m_name, local ? Player::PR_SINGLE : ( index == 1 && m_settings.local.network_type == settings::LocalSettings::NT_HOTSEAT ? Player::PR_PLAYER : Player::PR_COMPUTER ), selected, difficulty );
 			AddPlayer( opponent );
 			auto& slot = m_slots->GetSlot( index ); slot.SetPlayer( opponent, 0, "" ); slot.SetPlayerFlag( slot::PF_READY );
 		}
@@ -326,7 +338,7 @@ void State::FinalizeSinglePlayerRoster() {
 		if ( opponent_faction->m_id == faction->m_id ) { continue; }
 		if ( next_slot == m_slots->GetCount() ) { break; }
 		auto* instance = CreateSinglePlayerFaction( opponent_faction );
-		NEWV( opponent, Player, instance->m_name, Player::PR_COMPUTER, instance, difficulty );
+		NEWV( opponent, Player, instance->m_name, ( next_slot == 1 && m_settings.local.network_type == settings::LocalSettings::NT_HOTSEAT ) ? Player::PR_PLAYER : Player::PR_COMPUTER, instance, difficulty );
 		AddPlayer( opponent );
 		auto& opponent_slot = m_slots->GetSlot( next_slot++ );
 		opponent_slot.SetPlayer( opponent, 0, "" );
@@ -384,6 +396,7 @@ connection::Connection* State::GetConnection() {
 }
 
 void State::Reset() {
+	m_stock_scenario.clear();
 	{
 		//std::lock_guard guard( m_connection_mutex );
 		if ( m_connection ) {

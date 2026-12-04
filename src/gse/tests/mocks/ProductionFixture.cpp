@@ -1,3 +1,4 @@
+#include "game/backend/editor/MapFile.h"
 #include "ProductionFixture.h"
 #include "game/frontend/unit/SelectionController.h"
 #include "gse/value/Null.h"
@@ -1610,23 +1611,12 @@ struct ProductionFixture : gc::Object {
 			auto result = std::make_shared< ProductionFixture >( GSE_CALL, false, false, "", 4, 4 );
 			auto& world = result->game;
 			auto* state = result->state;
-			state->Deserialize( archive.state ); state->m_settings.local.Deserialize( archive.local_settings ); state->m_slots->Deserialize( archive.slots );
-			for ( auto& slot : state->m_slots->GetSlots() ) {
-				if ( slot.GetState() != backend::slot::Slot::SS_PLAYER ) { continue; }
-				auto* player = slot.GetPlayer();
-				state->AddPlayer( player ); state->m_single_player_factions.emplace_back( player->GetFaction() );
-			}
-			if ( !state->HasOfflineSinglePlayerRoster() ) { THROW( "Invalid saved offline roster" ); }
-			for ( auto& slot : state->m_slots->GetSlots() ) { if ( archive.completed.at( slot.GetIndex() ) ) { slot.GetPlayer()->CompleteTurn(); } }
-			world.m_slot_num = 0; world.m_slot = &state->m_slots->GetSlot( 0 ); world.m_player = world.m_slot->GetPlayer();
-			state->AddCIDSlot( 0, 0 );
-			types::Buffer terrain( archive.terrain ), resources( archive.resources ), technologies( archive.technologies );
-			types::Buffer units( archive.units ), bases( archive.bases );
+			archive.RestoreRoster( *state );
+			archive.RestoreSeat( world );
+			types::Buffer terrain( archive.terrain );
 			if ( world.m_map->LoadFromBuffer( terrain ) != backend::map::Map::EC_NONE ) { THROW( "Invalid saved terrain" ); }
-			result->SetTurn( archive.turn ); world.m_rm->Deserialize( resources );
-			backend::technology::DeserializeTable( world.m_technologies, technologies ); world.m_research.Deserialize( archive.research );
-			world.m_um->Deserialize( GSE_CALL, units ); world.m_bm->Deserialize( GSE_CALL, bases );
-			world.GetRandom()->SetState( archive.random );
+			archive.RestoreActors( GSE_CALL, world );
+			archive.RestoreProgress( GSE_CALL, world );
 			return result;
 		} catch ( ... ) {
 			backend::base::Base::SetNextId( base_id ); backend::unit::Unit::SetNextId( unit_id ); throw;
@@ -2083,8 +2073,20 @@ Value* MakeNaturalStartupFixture( GSE_CALLABLE, size_t width, size_t height, con
 		session->current->LoadHotseat(GSE_CALL, filename); return VALUE(value::Undefined);
 	} ), GSE_CALL );
 	object->Set( "load_playable_world", NATIVE_CALL( session, object ) {
-		N_EXPECT_ARGS( 1 ); N_GETVALUE( filename, 0, String );
-		const auto archive = backend::persistence::SavedWorld::Read( backend::persistence::SavedWorld::Directory(), filename );
+		N_EXPECT_ARGS_MIN_MAX( 1, 2 ); N_GETVALUE( filename, 0, String );
+		using Archive = backend::persistence::SavedWorld;
+		auto kind = Archive::Kind::Manual;
+		bool map = false;
+		if ( arguments.size() == 2 ) {
+			N_GETVALUE( collection, 1, String );
+			if ( collection == "auto" ) { kind = Archive::Kind::Automatic; }
+			else if ( collection == "scenario" ) { kind = Archive::Kind::Scenario; }
+			else if ( collection == "map" ) { map = true; }
+			else { GSE_ERROR( EC.INVALID_CALL, "Unknown save collection" ); }
+		}
+		const auto archive = map ? Archive::WithMap( session->current->game, backend::editor::MapFiles().at( filename ).string() )
+			: Archive::Read( Archive::Directory( kind ), filename, kind );
+		archive.ValidateForLoad( GSE_CALL, session->current->game );
 		auto receiving = ProductionFixture::ReceivePlayableWorld( GSE_CALL, archive );
 		session->current->Retire(); session->retired.push_back( session->current ); session->current = std::move( receiving );
 		object->Set( "game", session->current->game.Wrap( GSE_CALL ), GSE_CALL );

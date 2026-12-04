@@ -33,7 +33,7 @@ return {
    after = found.id; const state = found.get_production(); let project = null;
    for (choice of found.get_owner().get_production_choices()) { if (choice.id == state.choice_id) { project = choice; } }
    const row = {id: found.id + 0, name: found.name + '', project: project == null ? '' : project.name + '',
-    governor: governor.label(found.get_governor().flags), minerals: state.minerals + 0, cost: project == null ? 0 : project.cost + 0}; row.base = found;
+    governor: governor.label(found.get_governor().flags), minerals: state.choice_id == 'STOCKPILE_ENERGY' ? 0 : state.minerals + 0, cost: project == null ? 0 : project.cost + 0}; row.base = found;
    result :+ row;
   }
   return result;
@@ -79,6 +79,7 @@ return {
   for (row of this.rows()) {
    const city = row.base; const intake = city.get_intake(); const costs = city.get_consumption();
    const allocation = #include('../../../game/base_energy_allocation').get(city, intake.ENERGY - costs.ENERGY);
+   allocation.economy.bonus = allocation.economy.bonus + #include('../../../game/stockpile').last(this.p.game,city);
    let garrison = 0; for (unit of city.get_tile().get_units()) { if (unit.owner == city.get_owner().id) { garrison++; } }
    let buildings = 0; for (facility of city.get_facilities()) { buildings++; }
    const values = [intake.MINERALS - costs.MINERALS, intake.NUTRIENTS - costs.NUTRIENTS, allocation.economy.value + allocation.economy.bonus,

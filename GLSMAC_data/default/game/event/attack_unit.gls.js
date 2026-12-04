@@ -200,7 +200,8 @@ return {
 		if (e.resolved.defender_dead) {
 			defender_spawn = get_spawn_descriptor(defender);
 		}
-		attacker.movement = attacker.get_def().chassis == 6 ? #max(0.0,attacker.movement - 1.0) : 0.0; attacker.moved_this_turn = true;
+		const mobile_attack = attacker.get_def().chassis == 6 || attacker.get_def().id == 'UnityRover';
+		attacker.movement = mobile_attack ? #max(0.0,attacker.movement - 1.0) : 0.0; attacker.moved_this_turn = true;
 		for (side of ['attacker', 'defender']) {
 			const unit = e.data[side];
 			const order = unit.get_order();

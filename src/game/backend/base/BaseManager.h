@@ -16,6 +16,7 @@
 #include "types/Buffer.h"
 
 namespace gse::tests::mocks { struct ProductionFixture; }
+namespace game::backend::persistence { struct SavedWorld; }
 
 namespace game {
 namespace backend {
@@ -75,7 +76,7 @@ public:
 
 	void TriggerUpdates( GSE_CALLABLE );
 
-	void Serialize( types::Buffer& buf ) const;
+	void Serialize( types::Buffer& buf, bool include_actors = true ) const;
 	void Deserialize( GSE_CALLABLE, types::Buffer& buf );
 
 	void RefreshBase( const Base* base );
@@ -86,6 +87,7 @@ public:
 
 private:
 	friend struct gse::tests::mocks::ProductionFixture;
+	friend struct game::backend::persistence::SavedWorld;
 	friend class game::backend::Game;
 	friend class Base;
 	BaseManager( Game* game, const bool register_with_gc );

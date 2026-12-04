@@ -6,11 +6,13 @@ return (i) => {
 			['Start Game', () => {
 				i.glsmac.init();
 				i.settings.local.game_mode = 'single';
+				i.settings.local.network_type = 'none';
 				i.steps.start_game(i);
 			}],
 			['Quick Start', () => {
 				i.glsmac.init();
 				i.settings.local.game_mode = 'single';
+				i.settings.local.network_type = 'none';
 				i.settings.global.map.type = 'random';
 				i.randomize_map();
 				i.glsmac.start_game();
@@ -19,7 +21,8 @@ return (i) => {
 				i.steps.scenario(i);
 			}],
 			['Load Game', () => {
-				i.steps.notimpl(i);
+				const previous = #typeof(i.last_load_filename) == 'String' ? i.last_load_filename : '';
+				#include('../../game/load_game')(i.glsmac, previous,(name) => { i.last_load_filename = name; },false,true);
 			}],
 			['Multiplayer', () => {
 				i.glsmac.init();

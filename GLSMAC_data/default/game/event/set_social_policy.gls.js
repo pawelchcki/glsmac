@@ -1,6 +1,7 @@
 const resolve = #include('../energy_income').resolve;
 const validate = (e) => {
 	if (#typeof(e.caller) != 'Int' || !e.game.is_started()) { return 'Social Engineering requires a live player'; }
+	if (#include('../scenario').restricted(e.game,16384)) { return 'Social Engineering is restricted in this scenario'; }
 	const player = resolve(e.game, e.caller);
 	if (player == null || #typeof(e.data.turn) != 'Int' || e.data.turn != e.game.get_turn() ||
 		e.data.turn < 1 || e.game.is_turn_complete(e.caller)) { return 'Social Engineering turn is closed'; }

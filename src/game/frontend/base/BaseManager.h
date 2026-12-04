@@ -57,6 +57,9 @@ CLASS( BaseManager, common::Class )
 
 	base::Base* GetBaseById( const size_t id ) const;
 
+	bool NamesVisible() const { return m_names_visible; }
+	void SetNamesVisible( bool visible );
+
 	void DefinePop( const backend::base::PopDef* def );
 	void UndefinePop( const std::string& id );
 
@@ -90,6 +93,7 @@ private:
 private:
 
 	Game* m_game;
+	bool m_names_visible = true;
 	sprite::InstancedSpriteManager* m_ism;
 
 	text::InstancedFont* m_name_font;

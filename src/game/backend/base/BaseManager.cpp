@@ -618,7 +618,7 @@ void BaseManager::TriggerUpdates( GSE_CALLABLE ) {
 	m_updated_bases.clear();
 }
 
-void BaseManager::Serialize( types::Buffer& buf ) const {
+void BaseManager::Serialize( types::Buffer& buf, bool include_actors ) const {
 	buf.WriteString( "GLSMAC_BASES_V3" );
 
 	Log( "Serializing " + std::to_string( m_base_popdefs.size() ) + " base pop defs" );
@@ -633,8 +633,8 @@ void BaseManager::Serialize( types::Buffer& buf ) const {
 	for ( const auto& it : sorted_facilities ) { buf.WriteString( FacilityDef::Serialize( it.second ).ToString() ); }
 
 	Log( "Serializing " + std::to_string( m_bases.size() ) + " bases" );
-	buf.WriteInt( m_bases.size() );
-	for ( const auto& it : m_bases ) {
+	buf.WriteInt( include_actors ? m_bases.size() : 0 );
+	if ( include_actors ) for ( const auto& it : m_bases ) {
 		buf.WriteString( Base::Serialize( it.second ).ToString() );
 	}
 	buf.WriteInt( Base::GetNextId() );

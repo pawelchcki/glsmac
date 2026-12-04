@@ -101,8 +101,9 @@ return (glsmac) => {
 				const rows = technology_rules.plan(game.get('technology_rules'), game.get_players());
 				game.technologies.validate_replacement(rows);
 				game.event('initialize_technologies', {rows: rows});
-				const generator = #include('world/' + worldscript);
-				generator(e.game);
+				const stock = #typeof(game.get_stock_scenario) == 'Callable' ? game.get_stock_scenario() : '';
+				if (stock != '') { #include('world/stock_scenario').prepare(game,stock); }
+				else { #include('world/' + worldscript)(e.game); }
 			});
 
 			game.on('error', (e) => {

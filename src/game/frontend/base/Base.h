@@ -66,6 +66,7 @@ public:
 	const size_t GetId() const;
 
 	const std::string& GetName() const;
+	void RefreshNameVisibility();
 	void SetName( const std::string& name );
 	const text::InstancedText* GetNameSprite() const { return m_render.name_sprite; }
 

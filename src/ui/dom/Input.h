@@ -32,6 +32,7 @@ private:
 
 	bool m_is_focused = false;
 	bool m_password = false;
+	bool m_masked = false;
 	std::string DisplayValue() const;
 
 	InputState m_state;
