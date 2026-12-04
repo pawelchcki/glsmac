@@ -551,7 +551,6 @@ private:
 	bool m_auto_end_turn = false;
 	bool m_hotseat_covered = false;
 	std::array< std::string, 2 > m_hotseat_passwords{};
-	void RestoreHotseat( GSE_CALLABLE, const persistence::SavedWorld& archive );
 	void SetHotseatRecipient( size_t slot );
 	gse::Value* GetHotseatHandoff( GSE_CALLABLE ) const;
 	bool RevealHotseat( GSE_CALLABLE, int64_t slot, int64_t turn, const std::string& password );

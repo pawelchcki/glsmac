@@ -596,13 +596,7 @@ WRAPIMPL_BEGIN( GLSMAC )
 		{ "load_hotseat", NATIVE_CALL( this ) {
 			N_EXPECT_ARGS( 1 ); N_GETVALUE( filename, 0, String );
 			if ( !m_state || m_is_loading || m_is_game_running ) { GSE_ERROR( gse::EC.GAME_ERROR, "Load from Hotseat setup" ); }
-			try {
-				using Archive = game::backend::persistence::SavedWorld;
-				const auto save = Archive::Read( Archive::Directory(), filename );
-				if ( save.recipient.empty() && save.hotseat.empty() ) { throw std::runtime_error( "Choose a Hotseat game" ); }
-			}
-			catch ( const std::exception& error ) { GSE_ERROR( gse::EC.GAME_ERROR, error.what() ); }
-			RequestSavedGame( GSE_CALL, filename, false, false );
+			RequestSavedGame( GSE_CALL, filename, false, false, "candidate", false, true );
 			return VALUE( gse::value::Undefined );
 		} ) },
 		{ "start_hotseat", NATIVE_CALL( this ) {
@@ -1052,7 +1046,7 @@ void GLSMAC::AddSinglePlayerSlot( game::backend::faction::Faction* const faction
 	m_state->AddSinglePlayerSlot( faction, name_confirmed, roster, random_human, identity );
 }
 
-void GLSMAC::RequestSavedGame( GSE_CALLABLE, const std::string& filename, bool automatic, bool scenario, const std::string& edition, bool editor_map ) {
+void GLSMAC::RequestSavedGame( GSE_CALLABLE, const std::string& filename, bool automatic, bool scenario, const std::string& edition, bool editor_map, bool hotseat_only ) {
 	using Archive = game::backend::persistence::SavedWorld;
 	if ( !m_state || m_is_loading || m_requested_save || m_state->m_connection ) {
 		GSE_ERROR( gse::EC.GAME_ERROR, "Load requires an available local session" );
@@ -1067,6 +1061,7 @@ void GLSMAC::RequestSavedGame( GSE_CALLABLE, const std::string& filename, bool a
 		} else {
 			m_requested_save = std::make_shared<Archive>( Archive::Read( Archive::Directory( kind ), filename, kind ) );
 		}
+		if ( hotseat_only && !m_requested_save->IsHotseat() ) { throw std::runtime_error( "Choose a Hotseat game" ); }
 		m_requested_save->RequireCompatible( edition );
 		m_requested_save->ValidateForLoad( GSE_CALL, *g_engine->GetGame() );
 		if ( m_is_game_running ) { S_Reset( GSE_CALL ); }

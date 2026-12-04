@@ -52,6 +52,30 @@ behavior.scenario('Checkbox drafts survive tabs, Cancel discards and OK applies'
 });
 
 
+behavior.scenario('Game preferences read native turn settings and apply only on confirmation', () => {
+	const v = mocks.display(); v.ui.get_width = () => { return 800; };
+	const state = {autosave:false, automatic:false};
+	const p = {modules:{bottom_bar:{height:256},menu:{close_all:() => {}}},game:{},glsmac:{}};
+	p.ui = v.ui;
+	p.game.get_settings = () => { return {local:{game_mode:'single',network_type:'none'}}; };
+	p.game.get_autosave = () => { return state.autosave; };
+	p.game.get_opening_state = () => { return {automatic_end_turn:state.automatic}; };
+	p.game.set_autosave = (enabled) => { state.autosave = enabled; };
+	p.game.set_auto_end_turn = (enabled) => { state.automatic = enabled; };
+	const manager = #include('../default/ui/parts/game/popup/popup');
+	manager.available_popups = ['preferences']; manager.no_sliding = true; manager.init(p);
+	const click = (text) => { v.find('button','text',text).emit('click',{}); };
+	for (action of ['CANCEL','OK']) {
+		p.modules.preferences.open('game');
+		const draft = manager.popup_defs.preferences.draft;
+		test.assert(!draft['AUTOSAVE EACH TURN.'] && draft['PAUSE AT END OF TURN.']);
+		click('AUTOSAVE EACH TURN.'); click('PAUSE AT END OF TURN.');
+		click(action);
+		test.assert(state.autosave == (action == 'OK') && state.automatic == (action == 'OK'));
+	}
+	v.root.remove();
+});
+
 behavior.scenario('Native camera pitch and World Map picks in the compact viewport', () => {
 	const commands = ['in','out','out','in','standard_out','full_in','in','full_out','out','standard_in'];
 	const pitches = test.map_pitches(commands);

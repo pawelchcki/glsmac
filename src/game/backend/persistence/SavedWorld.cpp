@@ -215,15 +215,11 @@ bool SavedWorld::Exists( const fs::path& directory, const std::string& filename 
 std::vector<std::string> SavedWorld::HotseatFiles() {
 	std::vector<std::string> names;
 	const auto directory = Directory();
-	if ( !fs::exists( directory ) ) { return names; }
-	for ( const auto& entry : fs::directory_iterator(directory) ) {
-		if ( !entry.is_regular_file() ) { continue; }
-		const auto name = entry.path().filename().string();
+	for ( const auto& name : List( Kind::Manual ) ) {
 		try {
-			if ( Filename(name) == name && ([&] { const auto archive = Read(directory, name); return !archive.recipient.empty() || !archive.hotseat.empty(); })() ) { names.push_back(name); }
+			if ( Read( directory, name ).IsHotseat() ) { names.push_back( name ); }
 		} catch ( const std::exception& ) { /* Skip invalid or unrelated files. */ }
 	}
-	std::sort(names.begin(), names.end());
 	return names;
 }
 
@@ -657,7 +653,7 @@ void Game::BindPersistence( GSE_CALLABLE, gse::value::object_properties_t& prope
 					N_GETVALUE( details, 2, Bool );
 					if ( details ) {
 						summary["leader"] = VALUE( gse::value::String,, archive.leader.empty() ? ( archive.recipient.empty() ? filename : archive.recipient ) : archive.leader );
-						summary["hotseat"] = VALUE( gse::value::Bool,, !archive.hotseat.empty() || !archive.recipient.empty() );
+						summary["hotseat"] = VALUE( gse::value::Bool,, archive.IsHotseat() );
 						summary["edition"] = VALUE( gse::value::String,, archive.edition );
 					}
 				}

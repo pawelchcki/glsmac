@@ -8,7 +8,7 @@ return (i) => {
 			list = body.choicelist({left: 10, top: 10, right: 10, keyboard: true, itemclass: 'popup-list-button', itemheight: 21, itempadding: 1, items: items, value: files[0]});
 		}, buttons: [
 			{style: {text: 'OK', is_ok: true, align: 'left'}, onclick: () => {
-				const name = list.value; const saved = i.glsmac.game.inspect_save(name);
+				const name = list.value; const saved = i.glsmac.game.inspect_save(name,false,true);
 				i.popup.show({title: 'DIFFICULTY LEVEL: ' + #uppercase(saved.difficulty), width: 470, height: 162, generator: (body) => {
 					body.text({class: 'popup-text', top: 14, left: 16, text: #uppercase(saved.leader)});
 

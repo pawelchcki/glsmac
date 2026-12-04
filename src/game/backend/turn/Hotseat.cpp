@@ -1,12 +1,7 @@
 #include "game/backend/Game.h"
 #include "SeatPassword.h"
 #include "game/backend/base/Base.h"
-#include "game/backend/map/Map.h"
-#include "game/backend/persistence/SavedWorld.h"
-#include "game/backend/Random.h"
 #include "game/backend/base/BaseManager.h"
-#include "game/backend/resource/ResourceManager.h"
-#include "game/backend/technology/Serialization.h"
 #include "game/backend/State.h"
 #include "game/backend/Player.h"
 #include "game/backend/faction/Faction.h"
@@ -105,54 +100,6 @@ bool Game::RevealHotseat( GSE_CALLABLE, int64_t slot, int64_t turn, const std::s
 		}
 	}
 	return true;
-}
-
-void State::PrepareHotseatLoad( const std::string& filename ) {
-	if ( !IsHotseat() || m_slots->GetCount() ) { throw std::runtime_error( "Load from an empty local Hotseat setup" ); }
-	auto archive = std::make_shared<persistence::SavedWorld>( persistence::SavedWorld::Read( persistence::SavedWorld::Directory(), filename ) );
-	if ( archive->recipient.empty() ) { throw std::runtime_error( "Choose a Hotseat game" ); }
-	// Stage all seven saved slots before replacing the current setup.
-	types::Buffer bytes( archive->slots );
-	if ( bytes.ReadInt() != 7 ) { throw std::runtime_error( "Invalid saved faction count" ); }
-	auto slots = std::make_unique<slot::Slots>( this );
-	slots->Resize(7);
-	std::vector<std::unique_ptr<Player>> players;
-	std::vector<std::unique_ptr<faction::Faction>> factions;
-	for ( auto& slot : slots->GetSlots() ) {
-		slot.Deserialize( bytes.ReadString() );
-		if ( slot.GetState() != slot::Slot::SS_PLAYER ) { throw std::runtime_error( "Missing saved player" ); }
-		players.emplace_back( slot.GetPlayer() );
-		auto* player = players.back().get();
-		factions.emplace_back( player->GetFaction() );
-		if ( !player->GetFaction() || player->GetRole() != (slot.GetIndex() < 2 ? Player::PR_SINGLE : Player::PR_COMPUTER) ) {
-			throw std::runtime_error( "Invalid Hotseat roster" );
-		}
-		if ( archive->completed.at(slot.GetIndex()) ) { player->CompleteTurn(); }
-	}
-	auto* recipient = players.at(archive->seat).get();
-	const auto& identity = recipient->GetFaction()->GetIdentity();
-	const auto label = identity[4] + " " + recipient->GetPlayerName() + " of the " + identity[2];
-	if ( label != archive->recipient || recipient->IsTurnCompleted() || bytes.lenr != bytes.lenw ) {
-		throw std::runtime_error( "Invalid saved turn recipient" );
-	}
-	Deserialize( archive->state );
-	m_settings.local.Deserialize( archive->local_settings );
-	if ( !IsHotseat() ) { throw std::runtime_error( "Invalid saved local mode" ); }
-	delete m_slots;
-	m_slots = slots.release();
-	m_single_player_factions = std::move(factions);
-	for ( auto& player : players ) { AddPlayer(player.release()); }
-	AddCIDSlot(0,0);
-	m_hotseat_load = std::move(archive);
-}
-
-void Game::RestoreHotseat( GSE_CALLABLE, const persistence::SavedWorld& archive ) {
-	archive.RestoreActors( GSE_CALL, *this );
-	archive.RestoreProgress( GSE_CALL, *this );
-	archive.RestoreSeat( *this );
-	auto fr = FrontendRequest(FrontendRequest::FR_TURN_ADVANCE);
-	fr.data.turn_advance.turn_id = archive.turn;
-	AddFrontendRequest(fr);
 }
 
 }

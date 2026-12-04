@@ -1,6 +1,5 @@
 #include "Game.h"
 #include "viewport/MapGrid.h"
-#include "game/backend/persistence/MapPreferences.h"
 
 #include <algorithm>
 #include <map>
@@ -120,7 +119,6 @@ void Game::Start() {
 	NEW( m_fm, faction::FactionManager, this );
 	NEW( m_tm, tile::TileManager, this );
 	NEW( m_um, unit::UnitManager, this );
-	m_show_base_names = backend::persistence::MapPreferences( config->GetPrefix() ).ShowBaseNames();
 	NEW( m_bm, base::BaseManager, this );
 	NEW( m_rm, resource::ResourceManager, this );
 

@@ -418,7 +418,7 @@ void State::Reset() {
 	m_players.clear();
 	m_single_player_roster.clear();
 	m_single_player_random_human = false;
-	m_hotseat_load.reset(); m_hotseat_second_name.clear();
+	m_hotseat_second_name.clear();
 	m_slots->Clear();
 	m_cid_slots.clear();
 	m_single_player_factions.clear();

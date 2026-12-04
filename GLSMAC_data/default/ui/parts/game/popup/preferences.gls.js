@@ -34,7 +34,11 @@ return {
 		if (#is_defined(p.modules.research_voice)) { this.audio.VOICE = p.modules.research_voice.enabled; }
 		this.audio.MAIN = this.audio.VOICE || this.audio.SFX || this.audio.MUSIC;
 		if (#typeof(p.glsmac.show_base_names) == 'Callable') { this.committed['SHOW BASE NAMES.'] = p.glsmac.show_base_names(); }
-		this.local_turn = #typeof(p.game.get_settings) == 'Callable' && p.game.get_settings().local.game_mode == 'single';
+		this.local_turn = false;
+		if (#typeof(p.game.get_settings) == 'Callable') {
+			const local = p.game.get_settings().local;
+			this.local_turn = local.game_mode == 'single' && local.network_type != 'hotseat';
+		}
 		if (this.local_turn && #typeof(p.game.get_autosave) == 'Callable') { this.committed['AUTOSAVE EACH TURN.'] = p.game.get_autosave(); }
 		if (this.local_turn && #typeof(p.game.set_auto_end_turn) == 'Callable') { this.committed['PAUSE AT END OF TURN.'] = !p.game.get_opening_state().automatic_end_turn; }
 		this.draft = #clone(this.committed); this.draw();

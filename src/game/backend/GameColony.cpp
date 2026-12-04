@@ -198,8 +198,7 @@ void Game::RollbackFoundBase( GSE_CALLABLE, const int64_t token, const int64_t b
 	if ( !def ) { GSE_ERROR( gse::EC.GAME_ERROR, "Colony prototype no longer exists" ); }
 	types::Buffer snapshot( record.unit_snapshot );
 	auto restored = std::unique_ptr<unit::Unit>( unit::Unit::Deserialize( GSE_CALL, snapshot, m_um ) );
-	std::unique_ptr<unit::Def> decoded( restored->m_def );
-	restored->m_def = def;
+
 	// Undo emits frontend changes, but does not invoke extensible callbacks on
 	// a half-removed object. The journal has already validated the whole undo.
 	base->ClearWorkedTiles();
@@ -300,7 +299,7 @@ void Game::RollbackJoinBase( GSE_CALLABLE, const int64_t token, const int64_t ba
 	// receiving registry definition. Existing citizens never leave their map.
 	types::Buffer bytes( record.unit_snapshot );
 	auto restored = std::unique_ptr< unit::Unit >( unit::Unit::Deserialize( GSE_CALL, bytes, m_um ) );
-	std::unique_ptr< unit::Def > decoded_definition( restored->m_def ); restored->m_def = def;
+
 	base->m_pops.erase( record.pop_id ); base->m_next_pop_id = record.previous_pop_id;
 	m_um->m_units.emplace( restored->m_id, restored.get() ); m_um->QueueUnitUpdate( restored.get(), unit::UnitManager::UUO_SPAWN ); restored.release();
 	m_bm->RefreshBase( base ); base->TriggerUpdate();

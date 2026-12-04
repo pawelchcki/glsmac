@@ -47,7 +47,7 @@ gse::Value* Unit::CasualtyRestorer( GSE_CALLABLE, bool complete ) {
 		}
 		types::Buffer bytes(record);
 		std::unique_ptr<Unit> unit(Deserialize(GSE_CALL, bytes, manager));
-		std::unique_ptr<Def> decoded(unit->m_def); unit->m_def = def;
+
 		manager->m_units.emplace(id, unit.get()); manager->QueueUnitUpdate(unit.get(), UnitManager::UUO_SPAWN);
 		unit.release();
 		for (const auto& item : passengers) {

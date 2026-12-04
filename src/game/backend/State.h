@@ -21,7 +21,6 @@ namespace gse::tests::mocks { struct ProductionFixture; }
 namespace game {
 namespace backend {
 
-namespace persistence { struct SavedWorld; }
 
 namespace faction {
 class Faction;
@@ -71,8 +70,6 @@ CLASS( State, gse::GCWrappable )
 	bool HasOfflineHotseatRoster() const;
 	bool HasOfflineSinglePlayerRoster() const;
 	bool IsHotseat() const;
-	void PrepareHotseatLoad( const std::string& filename );
-	std::shared_ptr<const persistence::SavedWorld> m_hotseat_load;
 	void AddHotseatPlayers( GSE_CALLABLE, const std::string& first, const std::string& first_name, const std::string& second, const std::string& second_name );
 
 	void AddPlayer( Player* player );

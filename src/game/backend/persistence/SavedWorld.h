@@ -27,6 +27,7 @@ struct SavedWorld {
 	std::array<std::string, 2> seat_passwords{};
 	bool technologies_initialized = false;
 	std::string foreign_affairs;
+	bool IsHotseat() const { return !recipient.empty() || !hotseat.empty(); }
 	static std::vector<std::string> HotseatFiles();
 	int32_t year_offset = 0;
 	std::string difficulty, leader, diplomacy, council, shared_tiles, scenario_settings, victory, hotseat, campaign;

@@ -313,18 +313,14 @@ void Game::Iterate() {
 				}
 				else if ( m_state->IsMaster() ) {
 					try {
-						if ( m_state->m_hotseat_load ) {
-							RestoreHotseat( GSE_CALL, *m_state->m_hotseat_load );
-						} else {
-							m_state->TriggerObject(
-								this, "create_world", ARGS_F( this ) {
-									{
-										"game",
-										Wrap( GSE_CALL )
-									},
-								}; }
-							);
-						}
+						m_state->TriggerObject(
+							this, "create_world", ARGS_F( this ) {
+								{
+									"game",
+									Wrap( GSE_CALL )
+								},
+							}; }
+						);
 						InitComplete( GSE_CALL );
 					}
 					catch ( const gse::Exception& e ) {
@@ -337,10 +333,7 @@ void Game::Iterate() {
 						return;
 					}
 					if ( !m_state ) { return; }
-					if ( m_game_state == GS_RUNNING && m_state->m_hotseat_load ) {
-						m_state->m_hotseat_load.reset();
-						SetTurnStatus( turn::TS_PLEASE_WAIT );
-					} else if ( m_game_state == GS_RUNNING && m_opening_phase == OPENING_NONE ) {
+					if ( m_game_state == GS_RUNNING && m_opening_phase == OPENING_NONE ) {
 						FirstTurn( GSE_CALL );
 					}
 				}
@@ -945,10 +938,6 @@ WRAPIMPL_BEGIN( Game )
 					GSE_ERROR( gse::EC.INVALID_CALL, "Unlock the current Hotseat recipient first" );
 				}
 				N_GETVALUE( name, 0, String );
-				if ( m_state && m_state->m_hotseat_load && ( name == "define_unit" || name == "define_moraleset" ||
-					name == "define_base_pop" || name == "define_base_facility" || name == "define_resource" || name == "define_no_resource" ) ) {
-					return VALUE( gse::value::Undefined );
-				}
 				{
 					std::lock_guard guard( m_event_handlers_mutex );
 					const auto& it = m_event_handlers.find( name );
@@ -2293,8 +2282,8 @@ void Game::InitGame( MT_Response& response, const bool interactive_opening, MT_C
 		else
 #endif
 		{
-			if ( m_saved_world || m_state->m_hotseat_load ) {
-				types::Buffer terrain( ( m_saved_world ? m_saved_world : m_state->m_hotseat_load )->terrain );
+			if ( m_saved_world ) {
+				types::Buffer terrain( m_saved_world->terrain );
 				ec = m_map->LoadFromBuffer( terrain );
 			}
 			else if ( !connection && config->HasLaunchFlag( config::Config::LF_QUICKSTART_MAP_FILE ) ) {
