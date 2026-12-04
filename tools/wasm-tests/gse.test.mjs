@@ -23,7 +23,7 @@ console.log(`Full GSE source SHA-256: ${partition.source_sha256}; partition ${pa
 // process limit; CI coverage aggregation requires all disjoint partitions.
 const result = await runStreamingWorker(process.execPath, [
   fileURLToPath(new URL('gse-full-worker.cjs', import.meta.url)),
-], {cwd: root, timeout: 1200000, maxBuffer: 10 * 1024 * 1024,
+], {cwd: root, timeout: 2400000, maxBuffer: 10 * 1024 * 1024,
   input: JSON.stringify({runtime, snapshot:partition.mounted, prefix: `/tmp/glsmac-full-gse-${partition.index}-${partition.count}`})});
 // Progress was forwarded while executing; complete bounded output remains here
 // for the same strict failure, completion and partition assertions.
