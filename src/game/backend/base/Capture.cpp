@@ -113,6 +113,20 @@ void Base::Capture( GSE_CALLABLE, unit::Unit& invader ) {
 		}
 	}
 
+	if ( invader.GetTile() != m_tile ) { invader.SetTile( GSE_CALL, m_tile ); um->RecreateView( &invader ); }
+	// The undefended hostile base is occupied before ownership, spoils and
+	// eradication are resolved. Keep the two factions' encounter history at
+	// this boundary. The last-base resolution below clears their commlinks.
+	auto& relations = m_game->GetDiplomacy();
+	constexpr uint32_t hostile_encounter = 0x80008100u;
+	relations.SetFlags( conqueror->GetIndex(), prior->GetIndex(), hostile_encounter, true );
+	relations.SetFlags( prior->GetIndex(), conqueror->GetIndex(), hostile_encounter, true );
+	if ( m_game->HasNamedHandlers( "base_capture_entry" ) ) {
+		m_game->GetState()->TriggerObject( m_game, "base_capture_entry", ARGS_F( this, &invader ) {
+			{ "base", Wrap( GSE_CALL ) }, { "unit", invader.Wrap( GSE_CALL ) },
+		}; } );
+	}
+
 	const auto turn = m_game->GetTurnId();
 	auto* victor = conqueror->GetPlayer();
 	// The observed net payment at the last-base transfer is twenty credits.
@@ -127,7 +141,6 @@ void Base::Capture( GSE_CALLABLE, unit::Unit& invader ) {
 		}
 	}
 	if ( credits ) { victor->ChangeEnergy( GSE_CALL, credits, victor->GetEnergyCredits(), turn ); }
-	if ( invader.GetTile() != m_tile ) { invader.SetTile( GSE_CALL, m_tile ); um->RecreateView( &invader ); }
 	if ( target ) {
 		// In the Conquer route entry heals the Rover and keeps the remaining
 		// movement from the ordinary step. The captured population survives.
@@ -169,7 +182,6 @@ void Base::Capture( GSE_CALLABLE, unit::Unit& invader ) {
 	if ( !remaining ) {
 		// At the recorded last-city transfer both commlinks are lost. Preserve
 		// vendetta in each direction and the defeated faction's grievance bits.
-		auto& relations = m_game->GetDiplomacy();
 		auto outgoing = relations.Get( conqueror->GetIndex(), prior->GetIndex() );
 		auto incoming = relations.Get( prior->GetIndex(), conqueror->GetIndex() );
 		outgoing.status = diplomacy::State::VENDETTA;

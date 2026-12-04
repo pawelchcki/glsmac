@@ -1,7 +1,7 @@
 """Replay the three opening recordings against seven-faction WASM worlds.
 
 Research uses natural world creation and ordinary Hold/Turn Complete commands.
-The capture run supplies the opening roster and the adjacent encounter. Rows
+The capture run supplies the capital sites and the adjacent encounter. Rows
 are selected by the case identifier, and both input fingerprints must match.
 """
 import argparse
@@ -91,20 +91,27 @@ def capture(case, states, rows):
     same('rival dispatch before/after last-base transfer', rows.pop('phases'),
          [[e['turn'], e['faction'], e['unit_count']] for e in events if e['kind'] == 'enemy-turn'])
 
-    before = rows['pre-transfer']['credits']
+    before = rows['capture-entry']['credits']
     after = rows['university-eliminated']['credits']
     observed_before = states['capture-entry']['capture_context']['treasuries']
     observed_after = states['university-eliminated']['capture_context']['treasuries']
     same('all seven transfer payments', [b - a for a, b in zip(before, after, strict=True)],
          [observed_after[p['id']]['credits'] - observed_before[p['id']]['credits']
           for p in states['held']['players']])
-    # Report the full treasury and relationship measurements as diagnostics,
-    # including known disagreements in elapsed-turn income and contact flags.
-    credits_matched = 0
-    research_matched = 0
-    relations_matched = 0
+    differences = []
+    exact_checkpoints = 0
+    matches = {'treasuries': 0, 'relations': 0, 'research': 0, 'network nodes': 0}
+
+    def compare_rows(key, field, identifiers, actual, expected):
+        for identity, value, recorded in zip(identifiers, actual, expected, strict=True):
+            if value == recorded:
+                matches[field] += 1
+            else:
+                differences.append(f'{key}/{field}/{identity}: candidate {value}, recorded {recorded}')
+
     for key, state in states.items():
-        sample = rows.pop('pre-transfer' if key == 'capture-entry' else key)
+        prior_count = len(differences)
+        sample = rows.pop(key)
         city = next(b for b in state['bases'] if b['owner'] in ('player:2', 'player:3') and
                     [b['x'], b['y']] == case['input']['fixture']['target_tile'])
         context = state['capture_context']
@@ -112,46 +119,39 @@ def capture(case, states, rows):
         details = context['city_fields'][str(city['native_slot'])]
         players = state['players']
         ledgers = [state['research'][p['id']] for p in players]
-        research_matched += sum(a == b for a, b in zip(sample['research'], ledgers, strict=True))
-        if key == 'year-2103':
-            # Wars against dead factions leave historical relation bits. They
-            # no longer influence the living Peacekeepers' ordinary selector.
-            same(key + '/Peacekeeping research', sample['research'][6], ledgers[6])
-            same(key + '/eliminated research', sample['research'][2], ledgers[2])
-        else:
-            same(key + '/research', sample['research'], ledgers)
+        ids = [p['id'] for p in players]
+        compare_rows(key, 'research', ids, sample['research'], ledgers)
         same(key + '/cities', sample['cities'], [[int(b['owner'].split(':')[1]), b['x'], b['y'], b['population']]
                                                   for b in state['bases']])
+        compare_rows(key, 'network nodes', [b['id'] for b in state['bases']], sample['nodes'],
+                     [8 in context['installed_facilities'][b['id']] for b in state['bases']])
         same(key + '/alive', sample['alive'], [p['alive'] for p in players])
         same(key + '/captured city', [sample['assimilation'], sample['network'], sample['hq'], sample['minerals']],
              [details['assimilation_turns'], 8 in installations, 1 in installations, city['resources']['minerals']])
+        same(key + '/captured city workers', sample['workers'], city['jobs']['workers'])
         if details['assimilation_turns']:
             same(key + '/former owner', sample['former'], details['former_owner'])
         same(key + '/dormant technology', sample['dormant'], 2 in state['research']['player:3']['owned_tech_ids'])
         original = [[int(u['owner'].split(':')[1]), PROTOTYPES[u['prototype']],
                      u['x'], u['y']] for u in state['units']]
-        # The dispatch callback precedes approach. The original transfer-entry
-        # hook already has the invader on the target. Observe its inventory at
-        # this checkpoint and require every position at the other six.
-        if key == 'capture-entry':
-            same(key + '/units', [u[:2] for u in sample['units']], [u[:2] for u in original])
-        else:
-            same(key + '/units', sorted(sample['units']), sorted(original))
+        same(key + '/units', sorted(sample['units']), sorted(original))
         matrix = {(a, b): flags for a, b, flags in context['relations']}
         flags = [matrix[a, b] for a in range(1, 8) for b in range(8)]
         balances = [context['treasuries'][p['id']]['credits'] for p in players]
-        relations_matched += sum(a == b for a, b in zip(sample['relations'], flags, strict=True))
-        credits_matched += sum(a == b for a, b in zip(sample['credits'], balances, strict=True))
-        if key in ('held', 'prepared', 'university-eliminated', 'capture-return'):
-            same(key + '/relations', sample['relations'], flags)
-        if key in ('held', 'prepared'):
-            same(key + '/treasuries', sample['credits'], balances)
+        compare_rows(key, 'relations', [f'{a}->{b}' for a in range(1, 8) for b in range(8)],
+                     sample['relations'], flags)
+        compare_rows(key, 'treasuries', ids, sample['credits'], balances)
+        exact_checkpoints += len(differences) == prior_count
     same('unexpected capture samples', rows, {})
-    print(f"ai-base-capture-elimination / {case['id']}: 7/7 projected checkpoints, 6 full unit rosters with "
-          "positions, pre-transfer inventory, 12 ordered rival/Planet dispatches, notice text and conquest payments")
-    print(f"  Additional measurements: {credits_matched}/{7 * len(states)} absolute treasuries, "
-          f"{relations_matched}/{56 * len(states)} directed relationship words, "
-          f"{research_matched}/{7 * len(states)} research ledgers match")
+    print(f"ai-base-capture-elimination / {case['id']}: {exact_checkpoints}/{len(states)} complete checkpoints match, "
+          f"{len(states)}/{len(states)} complete unit-position rosters, 12 ordered rival/Planet dispatches, "
+          "notice text and conquest payments match")
+    print(f"  {matches['treasuries']}/{7 * len(states)} absolute treasuries, "
+          f"{matches['relations']}/{56 * len(states)} directed relationship words, "
+          f"{matches['research']}/{7 * len(states)} research ledgers match, "
+          f"{matches['network nodes']}/{sum(len(s['bases']) for s in states.values())} Network Node installations match")
+    if differences:
+        raise ValueError('Capture checkpoint differences\n' + '\n'.join(differences))
 
 
 def replay(runtime):
@@ -159,7 +159,12 @@ def replay(runtime):
     with tempfile.TemporaryDirectory(prefix='ai-opening-variants-') as tmp:
         work = Path(tmp)
         snapshot = work / 'snapshot.json'
-        snapshot.write_text(json.dumps(fast.create_snapshot()))
+        sources = fast.create_snapshot()
+        script = 'GLSMAC_data/tests/ai_opening_variants.gls.js'
+        (_, rounds), = recordings('ai-university-social-completion')
+        last_year = max(s['turn'] for s in rounds.values())
+        sources[script] = f'test.relationship_years = {last_year};\n' + sources[script]
+        snapshot.write_text(json.dumps(sources))
         result = fast.run_suite(suite, runtime.resolve(), snapshot, work, 150)
         log = (work / 'ai-opening-variants.log').read_text()
         if result['status'] != 'passed':
@@ -168,6 +173,16 @@ def replay(runtime):
 
 
 def compare(data):
+    (_, rounds), = recordings('ai-university-social-completion')
+    sampled = data.pop('relationships')
+    years = sorted({s['turn'] for s in rounds.values() if s['turn'] > 3})
+    for year in years:
+        state = rounds[f'resolved-{2100 + year}']
+        matrix = state['capital_guard_native']['relations']
+        expected = [matrix[f'{a}:{b}'] for a in range(1, 8) for b in range(8)]
+        same(f'MY{2100 + year} relationship words', sampled.pop(str(year)), expected)
+    same('unexpected annual relationship samples', sampled, {})
+    print(f'{len(years) * 56}/{len(years) * 56} relationship words across the extended Vendetta opening')
     for stem in ('ai-technology', 'ai-university-research-variant', 'ai-base-capture-elimination'):
         for case, states in recordings(stem):
             if stem == 'ai-base-capture-elimination':

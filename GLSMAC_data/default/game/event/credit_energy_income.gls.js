@@ -8,24 +8,30 @@ const validate = (e) => {
 	const player = energy.resolve(e.game, e.data.player_id);
 	if (player == null || (#typeof(player.is_alive) == 'Callable' && !player.is_alive())) { return 'Energy owner is not live'; }
 	if (e.data.local_upkeep == true) {
-		if (!#include('../computer_production').offline(e.game) || player.type != 'human' ||
+		if (#is_defined(e.data.budget_year) || !#include('../computer_production').offline(e.game) || player.type != 'human' ||
 			player.id != e.game.get_player().id || e.game.is_turn_complete(player.id)) { return 'Income requires the current local seat'; }
+	} else if (#is_defined(e.data.budget_year)) {
+		if (!energy.ordered_budget(e.game) || player.type != 'computer' ||
+			e.data.budget_year != e.data.turn_id - 1 || e.game.get_active_faction_slot() != player.id + 1) {
+			return 'Income requires the active rival budget';
+		}
 	} else {
+		if (player.type == 'computer' && energy.ordered_budget(e.game)) { return 'Rival income requires its faction upkeep'; }
 		for (p of e.game.get_players()) {
 			if ((#typeof(p.is_alive) != 'Callable' || p.is_alive()) && !e.game.is_turn_complete(p.id)) { return 'Energy collection requires every completed turn'; }
 		}
 	}
 	const state = player.get_energy_state();
 	if (state.credits != e.data.expected_balance || state.last_income_turn >= e.data.turn_id ||
-		e.data.income > 9223372036854775807 - state.credits || e.data.income != energy.income(e.game, player.id)) { return 'Energy income plan changed'; }
+		e.data.income > 9223372036854775807 - state.credits || e.data.income != energy.income(e.game, player.id,e.data.budget_year)) { return 'Energy income plan changed'; }
 };
 return {
 	validate: validate,
 	apply: (e) => {
 		const error = validate(e); if (#is_defined(error)) { throw Error(error); }
 		const player = energy.resolve(e.game, e.data.player_id);
-		const due = energy.maintenance(e.game, player.id);
-		const hurry = #include('../computer_hurry')(e.game,player);
+		const due = energy.maintenance(e.game, player.id,e.data.budget_year);
+		const hurry = #include('../computer_hurry')(e.game,player,e.data.budget_year);
 		const result = {owner: player.id + 0}; result.player = player; result.hurry = hurry;
 		try {
 			if (hurry != null) {

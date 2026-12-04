@@ -1,14 +1,9 @@
-"""Replay the arid campaign with its observed Scout losses and two local work sites supplied.
-
-At each observed job change the fixture exposes a forest on the relative square
-and asks the candidate to reconsider its worker. Compare the subsequent stores,
-research and inventory. The continuous replay supplies none of these inputs.
-"""
+"""Replay the arid campaign with its observed Scout losses supplied. Compare live jobs, stores and production."""
 import argparse
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from ai_economy_candidate import ROOT, TRACE, create_snapshot, read_ledger, records, run_worker
+from ai_economy_candidate import ROOT, TRACE, create_snapshot, opening_sites, read_ledger, records, run_worker
 from ui.headless import gse_literal
 
 
@@ -42,18 +37,23 @@ def compare(runtime):
     first_loss = min(loss['year'] for loss in losses)
     script = 'GLSMAC_data/tests/ai_late_economy_replay.gls.js'
     scripts = create_snapshot(ROOT)
-    scripts[script] = (f'const losses = {gse_literal(losses)};\nconst jobs = {gse_literal(jobs)};\n'
+    scripts[script] = (f'test.economy_starting_sites = {gse_literal(opening_sites())};\n'
+                       f'const losses = {gse_literal(losses)};\n'
                        f'const first_loss = {first_loss};\n'
                        + (TRACE / '_ai_late_economy_replay.gls.js').read_text())
     output = run_worker(runtime, scripts, script)
     ledger, _ = read_ledger(output)
     inventory = defaultdict(Counter)
     morgan_posts = defaultdict(Counter)
+    formers = defaultdict(Counter)
     for line in output.splitlines():
         if 'LATE_UNIT ' in line:
             year, slot, name = line.split('LATE_UNIT ', 1)[1].split(' ', 2)
             prototype = name.lower().replace(' ', '-').replace('synthmetal-garrison', 'synthmetal-sentinels')
             inventory[int(year), int(slot)][prototype] += 1
+        if 'LATE_FORMER ' in line:
+            year, slot, x, y, work = line.split('LATE_FORMER ', 1)[1].split()
+            formers[int(year)][int(slot), int(x), int(y), work] += 1
         if 'LATE_MORGAN ' in line:
             year, home, order = line.split('LATE_MORGAN ', 1)[1].split()
             morgan_posts[int(year)][home == 'true', order] += 1
@@ -68,6 +68,12 @@ def compare(runtime):
     prior = {s['turn']: s for s in states}
     for state in states:
         year = state['turn']
+        # 24 denotes navigation. The work projection measures the location after
+        # movement and distinguishes both active terrain orders from idle work.
+        work = {0: 'idle', 24: 'idle', 8: 'forest', 13: 'sensor'}
+        expected_formers = Counter((owner(u) + 1, u['x'], u['y'], work[u['order_code']])
+                                   for u in state['units'] if owner(u) != 0 and u['prototype'] == 'formers')
+        compare_field(year, 'rival Former locations and active work', formers[year], expected_formers)
         if year < first_loss:
             continue
         for city in state['bases']:
@@ -93,7 +99,7 @@ def compare(runtime):
                 compare_field(key, 'post-job annual labs',
                               live['accumulated'] - ledger[year - 1, slot]['accumulated'],
                               research['accumulated'] - previous['accumulated'])
-    print(f"PASS {case['id']} with five supplied Scout losses and two supplied forest sites/reassessment times")
+    print(f"PASS {case['id']} with five supplied Scout losses and autonomous Former work and city assignments")
     for group, n in counts.items():
         print(f'{group}: {n}/{n}')
 

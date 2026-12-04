@@ -1051,6 +1051,24 @@ WRAPIMPL_DYNAMIC_GETTERS( Base )
 		} ),
 	},
 	{
+		"has_nearby_resource_improvement", NATIVE_CALL( this ) {
+			N_EXPECT_ARGS( 0 );
+			using namespace map::tile;
+			constexpr auto improvements = TERRAFORMING_FARM | TERRAFORMING_FOREST | TERRAFORMING_SOIL_ENRICHER |
+				TERRAFORMING_MINE | TERRAFORMING_SOLAR | TERRAFORMING_BOREHOLE | TERRAFORMING_CONDENSER | TERRAFORMING_MIRROR;
+			// A cheap prefilter. The scripted vacancy survey owns the exact city
+			// radius, yield ranking and job choice when there is improved land nearby.
+			for ( const auto* neighbor : m_tile->neighbours ) {
+				for ( auto* tile : neighbor->neighbours ) {
+					if ( ( tile->terraforming & improvements ) && !tile->base && !tile->CustomHas( "working_pop" ) ) {
+						return VALUE( gse::value::Bool,, true );
+					}
+				}
+			}
+			return VALUE( gse::value::Bool,, false );
+		} ),
+	},
+	{
 		"get_workable_tiles",
 		NATIVE_CALL( this ) {
 			N_EXPECT_ARGS( 0 );

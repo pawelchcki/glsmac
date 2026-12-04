@@ -27,10 +27,7 @@ return (f, declared_sources, declared_factions) => {
 		}
 		#include('../default/game/bases')(game,catalog);
 		#include('../default/units').configure(game);
-		const terrain_source = '#TERRAIN\nFarm,None,Kelp Farm,None,4,Cultivate $STR0,f,F\n' +
-			'Soil,None,Soil,Disable,8,Construct $STR0,f,F\nMine,None,Platform,None,8,Construct $STR0,M,M\n' +
-			'Solar,None,Harness,None,4,Construct $STR0,S,S\nForest,None,...,Disable,4,Plant $STR0,F,Shift+F\n' +
-			'Road,None,Road,Disable,1,Build $STR0,R,R\n#END\n';
+		const terrain_source = #include('./_terraform_action_source');
 		game.set('terraforming_rules', #include('../default/game/terraforming_rules').parse(test.parse_smac_text(terrain_source, 'rules')));
 		game.set('movement_rules', #include('../default/game/movement_rules').parse(test.parse_smac_text('#RULES\n3\n#END\n', 'rules')));
 		#include('../default/game/terraforming').configure(game);

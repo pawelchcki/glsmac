@@ -83,7 +83,13 @@ return {
 		};
 		game.on('local_seat_upkeep', (e) => { if (game.is_master()) { process(game.get_player(e.owner)); } });
 		game.on('faction_upkeep', (e) => {
-			if (game.is_master() && e.slot > 0) { round_upkeep(game.get_player(e.slot - 1)); }
+			if (game.is_master() && e.slot > 0) {
+				const player = game.get_player(e.slot - 1);
+				if (player.type != 'computer') { round_upkeep(player); }
+			}
+		});
+		game.on('rival_research', (e) => {
+			if (game.is_master()) { process(game.get_player(e.slot - 1)); }
 		});
 		game.on('turn', (e) => {
 			if (game.is_master() && e.factions_processed != true) {

@@ -65,3 +65,24 @@ for (word of [0,8,24]) {
 cases :+ {name:'Permanent elimination during Hive orders followed by a second rival round',
 	run:() => { #include('./_ai_capture_elimination')(emit,ledger); }};
 behavior.group_staged(cases);
+
+
+// Use staged turns so the interpreter can collect temporaries between years.
+if (#is_defined(test.relationship_years)) {
+	test.economy_before_round = (f,year) => {
+		if (year == 2) { f.relationship_flags(0,1,24,true); f.relationship_flags(1,0,24,true); }
+		for (u of f.game.um.get_units()) {
+			if (u.owner == 0 && u.needs_orders()) { f.game.event('unit_hold',{unit_id:u.id}); f.process_events(); }
+		}
+	};
+	test.economy_after_round = (f,year) => {
+		if (year >= 4) {
+			const words = [];
+			for (owner of f.game.get_players()) {
+				for (let peer = (0-1); peer < 7; peer++) { words :+ f.relationship_flags(owner.id,peer,4294967295); }
+			}
+			emit('relationships',#to_string(year),words);
+		}
+	};
+	#include('./_ai_economy_ledger')(behavior,test.relationship_years);
+}

@@ -48,6 +48,36 @@ for (feature of ['monolith', 'unity_pod']) {
 			e.resolved = {kind:'energy',credits:25}; f.with_write(() => { e.applied = command.apply(e); });
 			test.assert(player.get_energy_state().credits == credits + 25); f.with_write(() => { command.rollback(e); });
 			test.assert(player.get_energy_state().credits == credits);
+			// A resolved land vehicle award adds a single independent unit.
+			f.with_write(() => {
+				f.game.um.define_unit('UnityRover',{name:'Unity Rover',morale:'SYNTHETIC',type:'static',
+					movement_type:'land',movement_per_turn:2,render:{type:'sprite',file:'synthetic.pcx',x:0,y:0,w:1,h:1,cx:0,cy:0}});
+			});
+			// Exercise the host draw with a controlled RNG and the real design
+			// registry and scenario rules. The event is applied to the live game.
+			const draw = {caller:unit.owner,data:data,game:{random:{get_int:(lo,hi) => { return hi; }}}};
+			draw.game.get = (key) => { return key == 'technology_rules' ? undefined : f.game.get(key); };
+			draw.game.get_player = f.game.get_player; draw.game.tm = tm; draw.game.um = f.game.um;
+			const count = #sizeof(f.game.um.get_units()); e.resolved = command.resolve(draw);
+			test.assert(e.resolved.kind == 'rover');
+			f.with_write(() => { e.applied = command.apply(e); });
+			const recovered = f.game.um.get_unit(e.applied.rover);
+			test.assert(#sizeof(f.game.um.get_units()) == count + 1 && !tile.features.unity_pod);
+			test.assert(recovered.def == 'UnityRover' && recovered.owner == unit.owner && recovered.get_tile() == tile);
+			test.assert(recovered.get_home_base_id() == 0 && recovered.movement == 2.0);
+			f.with_write(() => { recovered.set_order('HOLD'); });
+			let stale = false;
+			try { f.with_write(() => { command.rollback(e); }); } catch { : (err) => { stale = true; } }
+			test.assert(stale && f.game.um.has_unit(recovered.id) && !tile.features.unity_pod);
+			f.with_write(() => { recovered.set_order('NO_ORDERS'); });
+			f.with_write(() => { command.rollback(e); });
+			test.assert(#sizeof(f.game.um.get_units()) == count && tile.features.unity_pod);
+			draw.game.tm = {get_tile:(x,y) => { return {is_land:false}; }};
+			test.assert(command.resolve(draw).kind != 'rover'); draw.game.tm = tm;
+			f.game.set('scenario_settings',{rules:512}); let rejected = false;
+			test.assert(command.resolve(draw).kind != 'rover');
+			try { f.with_write(() => { command.apply(e); }); } catch { : (err) => { rejected = true; } }
+			test.assert(rejected && #sizeof(f.game.um.get_units()) == count && tile.features.unity_pod);
 		}
 	});
 }

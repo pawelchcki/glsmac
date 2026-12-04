@@ -78,6 +78,10 @@ bool Game::AdvanceFactionObjects( GSE_CALLABLE ) {
 			~EndPhase() { pending.clear(); active = -1; }
 		} end_phase{m_active_faction_slot,m_faction_events};
 		auto& group = participants[owner];
+		if ( ordered && computer && slot ) {
+			phase( "rival_budget", slot, year );
+			DrainFactionEvents();
+		}
 		if ( ordered ) { phase( "faction_upkeep", slot, year ); }
 		// Human unit orders stay on the main queue until turn advancement
 		// returns. The map can still change before a worker begins moving.
@@ -114,6 +118,12 @@ bool Game::AdvanceFactionObjects( GSE_CALLABLE ) {
 		if ( ordered ) {
 			DrainFactionEvents();
 			if ( computer ) {
+				if ( slot ) {
+					// Collect science from the committed city jobs, before the
+					// technology award can affect this faction's project or orders.
+					phase( "rival_research", slot, year );
+					DrainFactionEvents();
+				}
 				phase( "enemy_turn", slot, year );
 				DrainFactionEvents();
 				std::vector<size_t> newborns;
@@ -163,6 +173,21 @@ bool Game::AdvanceFactionObjects( GSE_CALLABLE ) {
 			participant.GetPlayer()->GetRole() != Player::PR_COMPUTER ) { continue; }
 		last = participant.GetIndex() + 1;
 		process( participant.GetIndex(), last, turn - 1, true );
+	}
+	// The high relationship bit cycles for computer pairs on an eight-round
+	// schedule. Slot zero is Planet. The cycle uses the year just played.
+	for ( const auto& from : slots ) {
+		if ( from.GetState() != slot::Slot::SS_PLAYER || from.HasPlayerFlag( slot::PF_ELIMINATED ) ||
+			from.GetPlayer()->GetRole() != Player::PR_COMPUTER || from.GetIndex() >= 7 ) { continue; }
+		const size_t native_slot = from.GetIndex() + 1;
+		const size_t peer_slot = ( 8 - ( turn - 1 + native_slot ) % 8 ) % 8;
+		if ( !peer_slot || peer_slot == native_slot || peer_slot > slots.size() ) { continue; }
+		const auto& peer = slots[peer_slot - 1];
+		if ( peer.GetState() != slot::Slot::SS_PLAYER || peer.HasPlayerFlag( slot::PF_ELIMINATED ) ||
+			peer.GetPlayer()->GetRole() != Player::PR_COMPUTER ) { continue; }
+		constexpr uint32_t mask = 0x80000000u;
+		auto& relations = GetDiplomacy();
+		relations.SetFlags( from.GetIndex(), peer.GetIndex(), mask, !relations.Query( from.GetIndex(), peer.GetIndex(), mask ) );
 	}
 	phase( "turn_upkeep", last, turn - 1 );
 	process( unit::PLANET_OWNER, 0, turn, true );

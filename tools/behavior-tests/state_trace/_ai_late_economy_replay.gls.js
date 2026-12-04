@@ -1,5 +1,4 @@
-// Supply the roster losses and the local forest when each city reconsiders
-// its worker. All stores, production, assignments and resulting units stay live.
+// Replay the observed roster losses. Terrain and city jobs advance autonomously.
 test.economy_before_round = (f,year) => {
 	for (loss of losses) {
 		if (year == loss.year) {
@@ -17,30 +16,15 @@ test.economy_after_round = (f,year) => {
 	const game = f.game;
 	for (unit of game.um.get_units()) {
 		#print('LATE_UNIT ' + #to_string(year) + ' ' + #to_string(unit.owner + 1) + ' ' + unit.get_def().name);
+		if (unit.def == 'Formers' && game.get_player(unit.owner).type == 'computer') {
+			const tile = unit.get_tile(); const work = unit.get_terraforming();
+			#print('LATE_FORMER ' + #to_string(year) + ' ' + #to_string(unit.owner + 1) + ' ' + #to_string(tile.x) + ' ' + #to_string(tile.y) +
+				' ' + (work.active ? work.action : 'idle'));
+		}
 		if (unit.owner == 3 && year >= first_loss) {
 			const city = unit.get_tile().get_base();
 			const home = city != null && city.get_owner().id == unit.owner;
 			#print('LATE_MORGAN ' + #to_string(year) + ' ' + #to_string(home) + ' ' + unit.get_order());
-		}
-	}
-	for (job of jobs) {
-		if (year == job.year) {
-			f.with_write(() => {
-				let assigned = 0;
-				for (base of game.bm.get_bases()) {
-					if (base.get_owner().id == job.owner) {
-						const center = base.get_tile();
-						const site = job.mask == 257 ? center.get_N() : center.get_E();
-						const improvements = game.tm.get_terraforming(site.x,site.y);
-						improvements.forest = true;
-						game.tm.apply_terrain([{x:site.x,y:site.y,terraforming:improvements}],[]);
-						const assignment = #include('../default/game/computer_workforce').reassign(game,base);
-						test.assert(#is_defined(assignment) && assignment.tile == site,'Computer must choose its newly productive square');
-						assigned++;
-					}
-				}
-				test.assert(assigned == 1,'Expected one capital for supplied forest job');
-			});
 		}
 	}
 };

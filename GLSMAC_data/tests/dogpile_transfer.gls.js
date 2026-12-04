@@ -23,8 +23,9 @@ behavior.scenario('Dogpile passes an intact covered turn between Hive and Sparta
 			bases :+ [b.get_owner().get_faction().id,b.name,b.get_tile().x,b.get_tile().y,b.get_size()];
 		}
 		for (u of game.um.get_units()) {
+			const vehicle = u.get_editor_data();
 			units :+ [game.get_player(u.owner).get_faction().id,u.get_def().name,u.get_tile().x,u.get_tile().y,
-				#round((u.get_def().movement_per_turn - u.movement) * 3.0),u.get_order(),#include('../default/game/unit_home')(game,u),u.get_editor_data().damage,u.def,u.get_terraforming().action];
+				vehicle.moves,u.get_order(),#include('../default/game/unit_home')(game,u),vehicle.damage,u.def,u.get_terraforming().action];
 		}
 		for (let y = 0; y < game.tm.get_map_height(); y++) {
 			for (let x = y % 2; x < game.tm.get_map_width(); x += 2) {
@@ -109,9 +110,26 @@ behavior.scenario('Dogpile passes an intact covered turn between Hive and Sparta
 	emit('spartan-objectives',#include('../default/game/world/dogpile').controlled(game,game.get('scenario_settings')));
 	ui.objectives('spartan-review'); census(game,'spartan-world'); emit('spartan-tiles',g.terrain_flag_census());
 	test.assert(game.get_year() == 2251 && game.get_player().get_energy_state().credits == 486);
+	// A conventional reinforcement reaching its friendly HQ has already paid
+	// for its last edge. Compare the settled budget with that native readback.
+	const arrivals = [];
+	game.on('ai_unit_action',(action) => {
+		if (action.action == 'move') {
+			const actor = game.um.get_unit(action.unit_id); const base = actor.get_tile().get_base();
+			if (base != null && base.get_owner().id == actor.owner && base.has_facility('HEADQUARTERS') &&
+				actor.get_def().combat.kind == 'conventional') {
+				arrivals :+ [actor.id + 0,base.id + 0,actor.movement + 0.0];
+			}
+		}
+	});
 	g.set_round_seed(round_seed);
 	ui.warn('spartan-warning',true); covered(ui,'next-hive-covered');
 	ui.find('input','password',true).emit('input',{}); g.process_events(); seat(game,'next-hive');
+	test.assert(#sizeof(arrivals) > 0);
+	for (arrival of arrivals) {
+		const actor = game.um.get_unit(arrival[0]);
+		test.assert(actor.get_tile().get_base().id == arrival[1] && actor.movement == arrival[2]);
+	}
 	const call = ui.current(); const report = (key) => { emit(key,[call.model.title,call.model.message,call.model.rows,call.selected]); };
 	report('invitation'); call.select(2); report('profile-selected'); call.model.buttons[0].run(2);
 	const profile = ui.profile(); emit('profile',[profile.title,profile.leader,profile.agreement,profile.energy,profile.bases,profile.technologies,profile.votes,profile.models,profile.relationships,profile.overview]);

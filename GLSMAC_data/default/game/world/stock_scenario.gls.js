@@ -20,8 +20,12 @@ const prepare = (game,id) => {
 		// The stock Explore grid has three nine-cell rows for a Spartan Colony Pod.
 		if (id == 'explore') { game.get_settings().global.map.preset_level = 0; }
 		game.set('scenario_year_offset',id == 'conquer' ? 68 : 11);
-		// Explore's custom design 320 has no observed name. Both designs have two moves.
-		game.event('define_unit',{id:id == 'conquer' ? 'UnityRover' : 'ScenarioDesign320',data:{name:id == 'conquer' ? 'Unity Rover' : '',morale:'STANDARD',type:'static',
+	}
+	// Compact rules can omit prototype 11. Both Classic multiplayer Dogpile
+	// and Conquer observations identify it as the two-move Unity Rover.
+	const rover = id == 'conquer' || id == 'dogpile';
+	if (!rover || !game.um.has_unit_definition('UnityRover')) {
+		game.event('define_unit',{id:rover ? 'UnityRover' : 'ScenarioDesign320',data:{name:rover ? 'Unity Rover' : '',morale:'STANDARD',type:'static',
 			movement_type:'land',movement_per_turn:2,combat:{kind:'conventional',offense:1,defense:1,reactor:1},
 			render:#include('../../units/render')({id:'UnityRover'})}});
 	}

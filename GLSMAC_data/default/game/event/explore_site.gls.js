@@ -1,4 +1,7 @@
 const orders = #include('../unit_orders');
+const rover_available = (game,tile) => {
+	return tile.is_land && game.um.has_unit_definition('UnityRover') && !#include('../scenario').restricted(game,512);
+};
 const choices = (unit) => {
 	const tile = unit.get_tile(); const result = [];
 	if (tile.features.unity_pod) { result :+ 'pod'; }
@@ -31,6 +34,7 @@ const handler = {
 		}
 		if (#sizeof(candidates) > 0) { rewards :+ 'research'; }
 		if (e.game.get_player(e.caller).get_energy_state().initialized) { rewards :+ 'energy'; }
+		if (rover_available(e.game,e.game.tm.get_tile(e.data.x,e.data.y))) { rewards :+ 'rover'; }
 		// The captures establish no Pod reward weights. Draw among the outcomes
 		// applicable to this expedition and broadcast the host's resolved award.
 		const reward_index = e.game.random.get_int(0,#sizeof(rewards)-1);
@@ -54,6 +58,10 @@ const handler = {
 			} else if (e.resolved.kind == 'energy') {
 				const player = e.game.get_player(e.caller);
 				receipt.energy = player.change_energy(e.resolved.credits,player.get_energy_state().credits,e.data.turn);
+			} else if (e.resolved.kind == 'rover') {
+				if (!rover_available(e.game,tile)) { throw Error('Vehicle recovery is unavailable'); }
+				const rover = e.game.um.spawn_unit({def:'UnityRover',owner:unit.get_owner(),tile:tile,morale:1,health:1.0});
+				receipt.rover = rover.id + 0;
 			} else if (e.resolved.kind == 'survey') {
 				const width = tm.get_map_width(); const height = tm.get_map_height();
 				const previous = e.game.get_known_tiles(e.caller,false); const learned = #clone(previous); let seen = {};
@@ -83,6 +91,15 @@ const handler = {
 		} else {
 			const tm = e.game.get_tm();
 			tm.validate_terrain_rollback(e.applied.terrain);
+			if (#is_defined(e.applied.rover)) {
+				if (!e.game.um.has_unit(e.applied.rover)) { throw Error('Recovered rover retired'); }
+				const rover = e.game.um.get_unit(e.applied.rover);
+				if (e.game.get_turn() != e.data.turn || rover.def != 'UnityRover' || rover.owner != e.caller ||
+					rover.get_tile() != tm.get_tile(e.data.x,e.data.y) || rover.health != 1.0 || rover.morale != 1 ||
+					rover.moved_this_turn || rover.movement != rover.get_def().movement_per_turn ||
+					rover.get_home_base_id() != 0 || rover.get_order() != 'NO_ORDERS') { throw Error('Recovered rover has changed'); }
+				e.game.um.despawn_unit(rover);
+			}
 			if (e.applied.research != null) { e.game.rollback_research(e.applied.research); }
 			if (e.applied.energy != null) { e.game.get_player(e.caller).rollback_energy(e.applied.energy); }
 			if (e.applied.survey != null) { e.game.replace_shared_tiles(e.caller,e.applied.survey.after,e.applied.survey.before); }

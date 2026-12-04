@@ -40,6 +40,8 @@ const choose = (game,unit) => {
 	const neighbors = tm.get_terrain_state(src.x,src.y).neighbors;
 	let desired = 'E';
 	if (worker) {
+		const defense = #include('computer_former')(game,unit);
+		if (defense != null) { return defense; }
 		const flags = tm.get_terraforming(src.x,src.y);
 		if (src.get_base() == null) {
 			const action = #js_call('game/ai-land-orders','formerWork',{road:flags.road,farm:flags.farm,forest:flags.forest,

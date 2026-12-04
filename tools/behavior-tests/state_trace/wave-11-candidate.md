@@ -4,7 +4,7 @@ The GOG Alien Crossfire 2.0 recordings and the two GOG Classic stock Explore rec
 
 | Recording | Cases | Checkpoints matched | Fields compared |
 | --- | ---: | ---: | --- |
-| ai-base-capture-elimination | 1 | 7/7 | Seven cities, living factions, installations, assimilation, dormant research, notice text, conquest payments, 12 ordered rival/Planet dispatches, six complete unit-position rosters and the transfer-entry inventory |
+| ai-base-capture-elimination | 1 | 2/7 with all fields equal | Seven complete unit-position rosters, city ownership and population, elimination, notice, conquest payments and 12 dispatches match. Absolute treasuries, research targets and Network Node installations have the differences below. |
 | ai-technology | 1 | 5/5 | 35 faction research ledgers, capital populations, production projects, mineral stocks, unit inventories and three committed University research states |
 | ai-university-research-variant | 2 | 8/8 | Four checkpoints per diplomatic state, 56 faction research ledgers, populations, projects, mineral stocks, unit inventories, bilateral relations and six committed University states |
 | classic-stock-pod-guide | 1 | 8/8 | 84 comparisons of active selection, unit HUD and native Pod position, repeated guide, dismissal controls, capital and campaign |
@@ -18,7 +18,11 @@ The GOG Alien Crossfire 2.0 recordings and the two GOG Classic stock Explore rec
 
 ## Fidelity boundaries
 
-**Capture and research.** Capture runs during the invader's orders and consumes its movement. Both research selection and the capital guard consider living rivals when testing for an active war. The capture replay supplies the seven opening positions and the adjacent encounter. Troop positions match at all six comparable boundaries. The pre-transfer candidate hook observes the invader before its approach. At that boundary the replay compares roster identities and the payment across the transfer. Across all seven checkpoints, 24/49 absolute treasuries, 384/392 directed relationship words and 46/49 research ledgers agree. At MY2103 the Hive has two extra labs, and Morgan and Sparta choose different research targets. The committed University transitions are comparable in all three research runs. The recording also contains internal call timing that the candidate does not expose.
+**Capture and research.** Natural startup places the capitals at the seven recorded sites. The fixture moves the two Scouts, supplies the observed Hive map knowledge, increases the University's population by one Worker, and sets the bilateral Commlink and Vendetta flags. At transfer entry the invader already occupies University Base. All seven unit-position rosters and all 392 directed relationship words agree, including the two temporary hostile encounter words. Another 504 words match across the extended Vendetta opening.
+
+The capture replay checks every treasury, research ledger and Network Node installation. Absolute treasuries improved from 24/49 to 44/49. The five differences belong to the Hive. Its candidate and recorded balances are 10/9 at entry, 30/29 at the notice, return and MY2102, and 30/26 at MY2103. Both original capture routes show a Network Node appearing at the old Hive capital and surviving in the captured city. The original debits two facility maintenance credits in the next round. The candidate retains only the captured Node, which leaves 45/49 matching installation readbacks. The recordings do not identify the spending decision before entry or the origin of the additional installation.
+
+Research improved from 46/49 to 47/49. The low ECONOMY rating consumes the captured city's lone energy, and the Hive accumulates zero labs as recorded. At MY2103 Morgan and Sparta each have one lab and their original starting technology. Both select Social Psych in the recording. The candidate selects Industrial Economics and Applied Physics respectively. These differences fail the replay. The three University research controls retain their exact committed ledgers.
 
 **Classic Explore.** The fixture assigns Sparta to its local player slot, starts the declared stock world and its Workshop, advances two ordinary turns, then drives the mounted controls and native selection cycle. It supplies food, population and minerals at the MY2113 production boundary on a synthetic surrounding map. The two observed treasury increments and the Pod production, project rollover, move and refusal run in the candidate. The explored square is recorded as Flat & Rainy at 502 m. The nearby nutrient bonus is placed one square south based on the icon's position in the two viewport observations. The recordings provide no native coordinate for that bonus. The HUD replay checks logical control bounds, three lines and the highlighted label. Font rasterization, map sprites, the diagonal guide connector, camera motion, full guide prose and audio remain outside the projection.
 
@@ -30,22 +34,30 @@ The GOG Alien Crossfire 2.0 recordings and the two GOG Classic stock Explore rec
 
 **W06.** The two guard cases and the battle-plans case match 16/16 diplomatic checkpoints. Each of the 112 city owner/position samples, 112 populations and 112 unit owner/position samples matches. This includes all 14 MY2102 unit positions reported as different in Wave 6. The integrated land orders and the two-move Spartan Rover already account for them.
 
-**W07 continuous campaign.** On the arid MY2109–2132 recording the 17 checkpoints contain 119 faction samples. Free Market makes a previously unproductive square worth working. The computer now reassigns the idle Doctor in its size-one capital and Morgan works the recorded northeast square at MY2109. The candidate measures both the number of workers and the worked-tile mask. Both match 110/119 rows, including all 17 Morgan rows. Stored nutrients match 112/119. All 119 populations, research targets and inventories of owned technologies match.
+**W07 continuous campaign.** The WASM replay starts the stock seven factions at their recorded first-city coordinates and advances through MY2132. It supplies no subsequent work sites, assignments or losses. The 17 checkpoints include 119 faction samples. All 119 worker counts, worked-tile masks, nutrient stores, research targets and technology inventories match. The replay compares every field and reports each difference by year and owner. Its strict autonomous comparison remains red.
 
-| Continuous measure | Wave 7 | Wave 11 | Remaining differences |
-| --- | ---: | ---: | ---: |
-| Active project | 114/119 | 114/119 | 5 |
-| Stored minerals | 107/119 | 107/119 | 12 |
-| Accumulated labs | 109/119 | 109/119 | 10 |
-| Unit inventory by owner and prototype | 90/119 | 90/119 | 29 |
+| Continuous measure | Before this repair | Current | Remaining differences |
+| --- | ---: | ---: | --- |
+| Active project | 114/119 | 114/119 | Morgan, MY2128–2132 |
+| Stored minerals | 107/119 | 114/119 | Morgan, MY2128–2132 |
+| Accumulated labs | 109/119 | 113/119 | Hive, MY2127–2132 |
+| Unit inventory by owner and prototype | 90/119 | 90/119 | Five Scout disappearances and the second Morgan Sentinel |
 
-The five different projects belong to Morgan in MY2128–2132. Mineral-stock differences begin in MY2128 for Morgan, MY2129 for the Hive and MY2130 for the Peacekeepers. Lab differences begin in MY2127 for the Hive and MY2129 for the Peacekeepers.
+The Hive and Peacekeeper Formers complete Forest at (1,1) in MY2127 and (16,60) in MY2128. Both cities assign their Doctor to that square at the next upkeep. The Peacekeeper Former first builds a Sensor Array at (14,56). Both Formers subsequently build sensors on their capital's forest. The sampled positions and active terrain actions agree at all 17 checkpoints. The recording measures the orders and destinations. It does not expose the original route scores or the choice among alternative sites.
 
-Four starting Scouts disappear between MY2126 and MY2127 and the Believer Scout disappears the following year. The recording gives their endpoints without a combat, disband or upkeep event identifying the cause. The continuous run retains the Scouts and diverges on Morgan's reinforcement. The autonomous fixture has different absolute opening positions from the recording. Both late capitals keep their Doctors. The Hive Former plants the northern square on time. The Peacekeeper Former plants north in MY2120 and the recording shows an eastern worker in MY2129. Delaying reassignment until the upkeep after planting reproduced all 17 Hive mineral and nutrient stocks in a diagnostic run, but the Peacekeepers then used their northern forest in MY2121, eight years before the observed eastern assignment. That rule reduced overall agreement to 106/119 mineral stocks, 105/119 accumulated labs and 115/119 technology targets.
+The Hive lab store stays at 5 between MY2126 and MY2127. GLSMAC credits one point, and the difference persists through MY2132. Stored minerals, nutrients, project, workforce and technology ownership at both cities now agree throughout. The separate [early Hive Forest recording](ai-rival-former-contract.md) registers normal lab income in its Forest completion year. The long-run observation has no budget or research transaction identifying the skipped point.
 
-**W07 continuation with supplied inputs.** A separate replay reads the five losses and two worked-square changes from consecutive frozen states. Given those inputs, the ordinary production and garrison rules reproduce the second Morgan Sentinel in MY2130 and the switch to Recycling Tanks. All 42 subsequent owner inventories and all six Morgan project/stock pairs match. The six Morgan samples also agree on the capital or field location and the order for each Sentinel. Across the two capitals, seven subsequent observations each match for stored food, minerals, worked mask and annual lab gain. The forest timing, loss causes, absolute lab totals and cross-owner native home slots remain outside this result.
+Four previously undamaged, unhomed Scouts disappear between MY2126 and MY2127. The Believer Scout disappears the following year. No recorded combat, upkeep debit, Pod outcome or disband event identifies the cause. The continuous run retains all five and Morgan's first Sentinel stays at the capital. The strict replay counts these as mismatches.
 
-## Reproduction
+**W07 continuation with supplied losses.** A separate control supplies the five Scout losses derived from consecutive inventories. Both Former routes, terrain orders, city assignments and resource stores advance through ordinary upkeep. All 17 Former location/work checkpoints and the earlier 88 comparisons match. Those 88 include 42 owner inventories, six Morgan project/stock pairs, six Morgan garrison/field rosters with orders, and seven samples each of post-assignment food, minerals, worked masks and annual labs. The control confirms that, given the loss, Morgan replaces the patrolling Sentinel in MY2130 and switches to Recycling Tanks. It does not explain the loss or the absolute Hive lab offset.
+
+## Follow-up verification
+
+The diagnostic follow-up started at `b33ea23c`. Emscripten 4.0.22, Node v24.10.0 and Python 3.14.3 ran the checks. The WASM SHA-256 was `efe483a7f9fa866776a00a2db2b56c7a4ef17bebd6f7f7485ffbe5d278d41320`, the JavaScript loader was `ee4325960138a67f33722d810ba9ab5d054280655505f6c82ff2db13a30b932c`, and the staged module manifest was `e7486bcb8a83446c24b4db9a9cfab2705e7a65508a428c817bc0830097f049e0`.
+
+The nine requested catalog suites and the additional `exploration-sites` suite passed 44 scenarios with 780 assertions. The catalog calls the Dogpile transfer suite `wave10-dogpile`. The lane, stable selection, zoom and pause unit tests passed 47/47, and the Node suite passed 116/116. The strict capture, autonomous economy and Dogpile comparisons report the remaining differences. The capture and economy commands below return a nonzero exit status for these measurements.
+
+## Original Wave 11 reproduction
 
 The source baseline is `561870b2`. Verification used Emscripten 4.0.22, Node v24.10.0 and Python 3.14.3. The compiled GLSMAC.js SHA-256 is `1cacaad2a63e435f9fdba3978f4bac69017dd161e12b7a1aabb819ee5a124be6`. The GLSMAC.wasm SHA-256 is `a25b3d20198ade3855876ff91a5095a8564843c3fbcacf97e993b390d0eeeaee`.
 

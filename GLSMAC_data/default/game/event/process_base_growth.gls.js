@@ -21,7 +21,7 @@ return {
 		const receipt = { old_nutrients: old_nutrients };
 		receipt.old_pending = old_pending; receipt.new_pending = e.data.base.get('pending_starvation');
 		const workforce = #include('../computer_workforce');
-		if (!#is_defined(receipt.new_pending) && workforce.tile_energy_bonus(e.data.base)) {
+		if (!#is_defined(receipt.new_pending)) {
 			receipt.assignment = workforce.reassign(e.game,e.data.base);
 		}
 		return receipt;

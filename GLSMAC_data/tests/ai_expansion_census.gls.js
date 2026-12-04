@@ -5,7 +5,7 @@ let f = null; let game = null; let original_cities = [];
 const failures = [];
 const steps = [{label:'planetfall',run:() => {
 	f = test.natural_startup_fixture(40,80,'flat-arid'); game = f.game;
-	#include('./_ai_opening_world')(f,true);
+	#include('./_ai_opening_world')(f,true,test.economy_starting_sites);
 	game.on('event_result',(e) => { if (!e.success) { failures :+ e.name + ''; } });
 	f.initialize_single_player('GAIANS','Citizen');
 	game.get_settings().global.rules.set_blind_research(true);
@@ -18,6 +18,9 @@ const steps = [{label:'planetfall',run:() => {
 }}];
 const year_step = (year) => {
 	return {label:'MY' + #to_string(2100+year),run:() => {
+		for (u of game.um.get_units()) {
+			if (u.owner == 0 && u.needs_orders()) { game.event('unit_hold',{unit_id:u.id}); f.process_events(); }
+		}
 		game.event('complete_turn',{}); f.process_events();
 		let report = game.get_research_report(0);
 		while (report.stage > 0) {

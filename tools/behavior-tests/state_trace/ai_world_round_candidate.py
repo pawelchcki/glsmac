@@ -14,6 +14,7 @@ ROOT = TOOLS.parents[1]
 sys.path.insert(0, str(TOOLS))
 from fast import create_snapshot, parse_output
 from protocol import fingerprint, probe_request
+from ai_economy_candidate import CANDIDATE_SEED_ONE, opening_sites
 
 
 def checkpoints(stem):
@@ -26,11 +27,16 @@ def checkpoints(stem):
     return row['output']['checkpoints']
 
 
-def run(runtime, script):
+def run(runtime, script, starting_sites=None):
     with tempfile.TemporaryDirectory(prefix='ai-world-round-') as tmp:
         snapshot = Path(tmp) / 'snapshot.json'
-        snapshot.write_text(json.dumps(create_snapshot(ROOT)))
+        sources = create_snapshot(ROOT)
+        if starting_sites is not None:
+            sources[script] = f'test.economy_starting_sites = {json.dumps(starting_sites)};\n' + sources[script]
+        snapshot.write_text(json.dumps(sources))
         request = dict(script=script, runtime=str(runtime.resolve()), snapshot=str(snapshot), prefix=tmp)
+        if starting_sites is not None:
+            request['initial_seed'] = CANDIDATE_SEED_ONE
         worker = subprocess.run(['node', str(TOOLS / 'gse-worker.cjs')], input=json.dumps(request),
                                 capture_output=True, text=True, timeout=240, cwd=ROOT)
     output = worker.stdout + worker.stderr
@@ -93,7 +99,7 @@ def compare(runtime):
     if actual != expected:
         raise ValueError(f'ordered base processing mismatch\n{actual}\n{expected}')
     print(f'PASS {len(expected)} ordered city project/stock samples before and after production and AI commits')
-    markers = run(runtime, 'GLSMAC_data/tests/ai_expansion_census.gls.js')
+    markers = run(runtime, 'GLSMAC_data/tests/ai_expansion_census.gls.js', opening_sites())
     cities = {(int(year), 'player:' + slot): (int(pop), project.lower().replace('_', '-'), int(minerals))
               for kind, year, slot, pop, project, minerals in (r for r in markers if r[0] == 'W07_CENSUS')}
     pods = {int(year): (int(human), int(rival))
@@ -105,6 +111,7 @@ def compare(runtime):
         if unit == 'synthmetal-garrison':
             unit = 'synthmetal-sentinels'
         inventories[int(year), 'player:' + owner][unit] += 1
+    differences = []
     project_matches = 0
     inventory_matches = 0
     for checkpoint in records:
@@ -120,26 +127,17 @@ def compare(runtime):
             if live_units == expected_units:
                 inventory_matches += 1
             else:
-                # The unexplained losses erase four starting Scouts in MY2127
-                # and the Believer Scout in MY2128. The Morgan reinforcement
-                # depends on the first Sentinel leaving its post.
-                missing_patrol = ((year >= 27 and owner in ('player:2', 'player:3', 'player:4', 'player:7'))
-                                  or (year >= 28 and owner == 'player:6'))
-                surplus = live_units - expected_units
-                absent = expected_units - live_units
-                if (not missing_patrol or surplus != Counter({'scout-patrol': 1})
-                        or (absent and not (owner == 'player:4' and year >= 30 and absent == Counter({'synthmetal-sentinels': 1})))):
-                    raise ValueError(f'MY{2100 + year} {owner}: inventory {live_units} vs {expected_units}')
+                differences.append(f'MY{2100 + year} {owner}: inventory {dict(live_units)} vs {dict(expected_units)}')
             key = year, base['owner']
             actual = cities[key]
             expected = base['population'], base['project']['name'], base['resources']['minerals']
-            if actual[0] != expected[0] or (base['owner'] in ('player:3', 'player:6', 'player:1') and actual != expected):
-                raise ValueError(f'{key}: city {actual} vs {expected}')
+            if actual != expected:
+                differences.append(f'MY{2100 + year} {owner}: city {actual} vs {expected}')
             project_matches += actual == expected
-    print(f'PASS {len(records)} arid checkpoints: {len(records) * 7} populations, '
-          f'{len(records) * 3} Gaian/University/Believer queues and mineral stocks, and human/rival Pod counts')
     print(f'All-faction city project/stock agreement: {project_matches}/{len(records) * 7}')
     print(f'All-faction owner/prototype inventory agreement: {inventory_matches}/{len(records) * 7}')
+    if differences:
+        raise ValueError('Autonomous census differences:\n' + '\n'.join(differences))
 
 
 if __name__ == '__main__':

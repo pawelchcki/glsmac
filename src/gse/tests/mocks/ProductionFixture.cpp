@@ -375,7 +375,7 @@ struct ProductionFixture : gc::Object {
 	}
 	void PlaceDiplomaticUnit( GSE_CALLABLE, int64_t id, int64_t x, int64_t y ) {
 		auto* unit = id >= 0 ? game.GetUM()->GetUnit(id) : nullptr;
-		if ( !declared_world || !unit || x < 0 || y < 0 || uint64_t(x) >= game.GetMap()->GetWidth() ||
+		if ( !game.IsRunning() || !unit || x < 0 || y < 0 || uint64_t(x) >= game.GetMap()->GetWidth() ||
 			uint64_t(y) >= game.GetMap()->GetHeight() || x % 2 != y % 2 ) { THROW( "Invalid declared unit position" ); }
 		auto* tile = game.GetMap()->GetTile(x,y);
 		if ( !tile->units.empty() ) { THROW( "Declared foreign placement requires an empty tile" ); }

@@ -1,6 +1,7 @@
 const opening_garrison = #include('opening_garrison');
-return (game, player) => {
-	if (game.get_turn() < 2 || player.type != 'computer') { return null; }
+return (game, player, budget_year) => {
+	const year = #typeof(budget_year) == 'Int' ? budget_year : game.get_turn();
+	if (year < 2 || player.type != 'computer') { return null; }
 	const credits = player.get_energy_state().credits;
 	if (credits <= 0) { return null; }
 	// The first Peacekeeper Former finishes one mineral ahead of ordinary
@@ -28,9 +29,9 @@ return (game, player) => {
 			const missing = project.cost - before.minerals;
 			// The following owner upkeep retools the opening Colony Pod to this
 			// military design. Budget its bid before the completed-year income.
-			const retool = game.get_turn() == 2 && before.choice_id == 'COLONY_POD' && before.minerals <= 10 && #sizeof(base.get_production_queue()) == 0;
+			const retool = year == 2 && before.choice_id == 'COLONY_POD' && before.minerals <= 10 && #sizeof(base.get_production_queue()) == 0;
 			if ((before.choice_id == project.id || retool) && missing > 0) {
-				const bid = #js_call('game/ai-controller','garrisonBid',{turn:game.get_turn(),missing:missing,
+				const bid = #js_call('game/ai-controller','garrisonBid',{turn:year,missing:missing,
 					budget:project.budget,credits:credits});
 				const after = #clone(before); after.minerals = before.minerals + bid.minerals;
 				const plan = {before:before,after:after,debit:bid.debit,credits:credits}; plan.base = base;

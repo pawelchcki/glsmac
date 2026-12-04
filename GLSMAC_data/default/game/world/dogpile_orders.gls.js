@@ -57,6 +57,9 @@ const choose = (game,unit) => {
 	}
 	const target = tm.get_tile(plan[0],plan[1]); const range = tm.get_distance(src,target);
 	if (range == 0) {
+		// Reinforcing a friendly city finishes the march. The move into the
+		// city has already been paid; arriving issues no additional order.
+		if (own(base,unit) && unit.get_def().combat.kind == 'conventional') { return null; }
 		if (design == 'Dogpile384' && src.features.monolith && !unit.monolith_upgrade) { unit.use_monolith(true); }
 		return {stop:true};
 	}

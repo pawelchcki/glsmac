@@ -29,16 +29,31 @@ return (behavior, last_year) => {
 				' ' + #to_string(social.pending_models[1]) + ' ' + #to_string(social.models[1]) +
 				' ' + #to_string(stock) + ' ' + #to_string(#sizeof(workers)) + ' ' + #to_string(worked_mask));
 		}
+		if (#is_defined(test.economy_starting_sites)) {
+			for (u of game.um.get_units()) {
+				#print('ECONOMY_UNIT ' + #to_string(year) + ' ' + #to_string(u.owner + 1) + ' ' + u.get_def().name);
+				if (u.def == 'ScoutPatrol') {
+					const tile = u.get_tile();
+					#print('PATROL_TILE ' + #to_string(year) + ' ' + #to_string(u.owner + 1) + ' ' +
+						#to_string(tile.x) + ' ' + #to_string(tile.y));
+				}
+			}
+		}
 	};
 	const steps = [{label:'planetfall',run:() => {
 		f = test.natural_startup_fixture(40,80,'flat-arid'); game = f.game;
-		#include('./_ai_opening_world')(f,true);
+		#include('./_ai_opening_world')(f,true,test.economy_starting_sites);
 		game.on('event_result',(e) => { if (!e.success) { failures :+ e.name + ''; } });
 		f.initialize_single_player('GAIANS','Citizen');
 		game.get_settings().global.rules.set_blind_research(true);
 		game.get_settings().global.map.type = 'mapfile'; f.start_world(); record(1);
 	}}];
 	const step = (year) => { return {label:'MY' + #to_string(2100 + year),run:() => {
+		if (#is_defined(test.economy_starting_sites)) {
+			for (u of game.um.get_units()) {
+				if (u.owner == 0 && u.needs_orders()) { game.event('unit_hold',{unit_id:u.id}); f.process_events(); }
+			}
+		}
 		if (#is_defined(test.economy_before_round)) { test.economy_before_round(f,year); }
 		game.event('complete_turn',{}); f.process_events();
 		let report = game.get_research_report(0);

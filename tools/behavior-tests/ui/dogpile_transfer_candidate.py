@@ -1,13 +1,14 @@
 """Replay Dogpile actor censuses, turn-file transfer, round and Believer UI.
 
-All world rows come from live native actors, not data injected by the replay.
-The candidate seed is applied at the Spartan confirmation. Its RNG and AI are
-independent of the two historical generators. Report exact Believer outcomes
-separately from stable city and human-unit fields.
+World rows come from live native actors. The candidate seed is applied at the
+Spartan confirmation. Compare the complete Believer roster to the witnessed
+outcomes of the same starting world, with an optional exact per-seed check.
 """
 import argparse
 from collections import Counter
+from functools import reduce
 import json
+from operator import and_
 from pathlib import Path
 import shutil
 import subprocess
@@ -17,6 +18,7 @@ import tempfile
 DIRECTORY = Path(__file__).resolve().parent
 sys.path.insert(0, str(DIRECTORY.parent))
 import fast
+from classic_dogpile_home_slots_contract import corrected_world
 
 FACTIONS = [None, 'GAIANS', 'HIVE', 'UNIVERSITY', 'MORGANITES', 'SPARTANS', 'BELIEVERS', 'PEACEKEEPERS']
 SCRIPT = 'GLSMAC_data/tests/dogpile_transfer.gls.js'
@@ -119,6 +121,28 @@ def campaign(actual, paint):
     return energy == int(paint['campaign']['energy']['digits']['label'])
 
 
+def native_actor_rows(world):
+    # The corrected home distinguishes both probes and all three Chaos Rovers.
+    standard = {0: 'ColonyPod', 1: 'Formers', 6: 'ProbeTeam', 11: 'UnityRover'}
+    orders = {0: 'NO_ORDERS', 2: 'HOLD', 4: 'farm', 9: 'road', 24: None}
+    for u in world['units']:
+        home = 'Independent' if u['home_slot'] == -1 else world['bases'][u['home_slot']]['name']
+        yield (FACTIONS[u['owner']], u['name'], standard.get(u['prototype_id'], f"Dogpile{u['prototype_id']}"),
+               home, u['raw_damage'], u['x'], u['y'], u['raw_moves_spent'], orders[u['raw_order']])
+
+
+def candidate_actor_rows(census):
+    for faction, name, x, y, spent, order, home, damage, design, work in census[2]:
+        yield (faction, name, design, home, damage, x, y, spent, work if order == 'TERRAFORM' else order)
+
+
+def matches_actor_rows(actual, observed):
+    # Order code 24 has no established candidate equivalent. All other fields
+    # are still required for those rows, including their movement expenditure.
+    return (Counter(row[:-1] for row in actual) == Counter(row[:-1] for row in observed)
+            and Counter(row for row in observed if row[-1] is not None) <= Counter(actual))
+
+
 def compare(records, sender, runs, require_exact_ai=False):
     receiver = runs[0]
     inp, transfer = records['pbem-transfer'][0]
@@ -178,48 +202,45 @@ def compare(records, sender, runs, require_exact_ai=False):
     print(f'hotseat-dogpile-round: both objective counts, two privacy screens and MY2251 campaigns match; '
           f'MY2252 Hive energy {receiver["next-hive"][3]}, match={final_energy}')
 
-    ai_matches = []
-    for (inputs, output), run_data in zip(records['hotseat-dogpile-seeded'], runs, strict=True):
+    seeded = records['hotseat-dogpile-seeded']
+    homes = {case['seed']: out['checkpoints'][0] for case, out in records['dogpile-home-slots'] if 'seed' in case}
+    observed = [list(native_actor_rows(corrected_world(out['checkpoints'][0]['state'], homes[case['seed']])))
+                for case, out in seeded]
+    rivals = [[row for row in actors if row[0] == 'BELIEVERS'] for actors in observed]
+    inventories = [Counter(row[:5] for row in actors) for actors in rivals]
+    positions = [Counter(row[:7] for row in actors) for actors in rivals]
+    stable_positions = reduce(and_, positions)
+    stable_spent = reduce(and_, (Counter(row[:8] for row in actors) for actors in rivals))
+    exact = []
+    witnessed = []
+    for ((case, output), run_data, reference, rival, projected) in zip(seeded, runs, observed, rivals, positions, strict=True):
         expected = output['checkpoints'][0]['state']
         got = run_data['next-world']
         ref_bases = [[FACTIONS[b['owner']], b['name'], b['x'], b['y'], b['population']] for b in expected['bases']]
         assert got[1] == ref_bases, 'post-round base population/position'
-        group = lambda owner: Counter(tuple(row[:4]) for row in got[2] if row[0] == owner)
-        for owner in ('HIVE', 'SPARTANS'):
-            ref = Counter((owner, u['name'], u['x'], u['y']) for u in expected['units'] if FACTIONS[u['owner']] == owner)
-            assert group(owner) == ref
-        # These forces retain their native home city. Compare the candidate
-        # home against the corrected transfer census, since this historical
-        # post-round dump's home_slot field was later superseded.
-        fixed = {'ECM Plasma Sentinels', 'Formers', 'Trained Chaos Penetrator', 'Trained Chaos Tactical', 'Chaos Battery'}
-        opening = {(row[1], row[2], row[3]):row for row in sender['hive-world'][2] if row[0] == 'BELIEVERS'}
-        for unit in expected['units']:
-            if unit['owner'] != 6:
-                continue
-            key = unit['name'], unit['x'], unit['y']
-            if unit['name'] not in fixed and key not in {
-                ('ECM Chaos Squad',22,26), ('Trained Chaos Rover',7,31),
-            }:
-                continue
-            row, = [u for u in got[2] if u[0] == 'BELIEVERS' and tuple(u[1:4]) == key]
-            assert row[6] == opening[key][6] and row[7] == unit['raw_damage'], key
-            assert row[4] == unit['raw_moves_spent'], (key, row[4], unit['raw_moves_spent'])
-            assert row[5] == {0:'NO_ORDERS', 2:'HOLD', 4:'TERRAFORM'}[unit['raw_order']], key
-        rival = Counter(('BELIEVERS', u['name'], u['x'], u['y']) for u in expected['units'] if u['owner'] == 6)
-        # The three recordings agree on the naval refit at the same coordinate.
-        destroyer = [row for row in got[2] if row[0] == 'BELIEVERS' and row[1] == 'Missile Destroyer']
-        navy = [u for u in expected['units'] if u['owner'] == 6 and u['name'] == 'Missile Destroyer']
-        assert len(destroyer) == len(navy) == 1
-        assert destroyer[0][2:5] == [navy[0]['x'], navy[0]['y'], navy[0]['raw_moves_spent']]
-        assert all(row[1] != 'AAA Missile Cruiser' for row in got[2] if row[0] == 'BELIEVERS')
-        actual_rival = group('BELIEVERS')
-        overlap = sum((actual_rival & rival).values())
-        ai_matches.append(actual_rival == rival)
-        print(f'hotseat-dogpile-seeded seed {inputs["seed"]}: 21/21 bases, 44/44 human units; '
-              f'Believer name/position {overlap}/{sum(rival.values())}, candidate total {sum(group("BELIEVERS").values())}')
-
-        print('  missing:', sorted((rival - actual_rival).elements()))
-        print('  extra:', sorted((actual_rival - rival).elements()))
+        actors = list(candidate_actor_rows(got))
+        assert matches_actor_rows([row for row in actors if row[0] != 'BELIEVERS'],
+                                  [row for row in reference if row[0] != 'BELIEVERS']), 'post-round human or neutral actor'
+        actual = [row for row in actors if row[0] == 'BELIEVERS']
+        inventory = Counter(row[:5] for row in actual)
+        at = Counter(row[:7] for row in actual)
+        spent = Counter(row[:8] for row in actual)
+        assert inventory in inventories, ('unobserved whole Believer inventory', inventory)
+        assert stable_positions <= at, ('missing invariant Believer endpoint', stable_positions - at)
+        exact.append(matches_actor_rows(actual, rival))
+        # Membership of a whole recorded outcome proves reachability under the
+        # shared prefix; independently mixing endpoints across seeds would not.
+        witnessed.append(any(matches_actor_rows(actual, branch) for branch in rivals))
+        print(f'hotseat-dogpile-seeded seed {case["seed"]}: 21/21 bases, 44/44 human units, '
+              f'inventory witnessed, {stable_positions.total()}/{stable_positions.total()} invariant home/design/positions, '
+              f'{(spent & stable_spent).total()}/{stable_spent.total()} invariant movement rows; '
+              f'per-seed positions {(at & projected).total()}/{projected.total()}, candidate total {len(actual)}')
+        if not exact[-1]:
+            print('  missing:', sorted((projected - at).elements()))
+            print('  extra:', sorted((at - projected).elements()))
+        for missing in sorted((stable_spent - spent).elements()):
+            actual_spent = [row[7] for row in actual if row[:7] == missing[:7]]
+            print(f'  {missing[1]} ({missing[3]}) spent {actual_spent} thirds, expected {missing[7]}')
 
     believer = {r['id']: r['locations'] for r in records['hotseat-dogpile-believer'][0][1]['trace']}
     for key, name in [('invitation', 'invitation-default'), ('profile-selected', 'profile-option-selected'),
@@ -248,15 +269,15 @@ def compare(records, sender, runs, require_exact_ai=False):
     assert credits == ref['overview'][6]['value']['value'] and votes == ref['overview'][7]['value']['value']
     print(f'hotseat-dogpile-believer: 6/6 stages, 5/5 base rows, 9/9 technology rows; '
           f'profile energy {credits}, expected {ref["overview"][6]["value"]["value"]}')
-
-
+    print(f'Complete witnessed Believer outcomes {sum(witnessed)}/{len(witnessed)}, exact by seed {sum(exact)}/{len(exact)}')
+    assert all(witnessed), 'Believer roster or movement outside the complete witnessed outcomes'
     if require_exact_ai:
-        assert all(ai_matches), f'exact post-round Believer roster matched {sum(ai_matches)}/3 seeds'
+        assert all(exact), 'post-round Believer roster differs at its declared seed'
 
 
 def replay(runtime, require_exact_ai):
     names = ['pbem-transfer', 'hotseat-dogpile-round', 'hotseat-dogpile-world',
-             'hotseat-dogpile-seeded', 'hotseat-dogpile-believer']
+             'hotseat-dogpile-seeded', 'hotseat-dogpile-believer', 'dogpile-home-slots']
     records = {name: load(name) for name in names}
     with tempfile.TemporaryDirectory() as work:
         root = Path(work)
