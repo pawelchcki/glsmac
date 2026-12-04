@@ -197,6 +197,7 @@ CLASS( Game, common::Module )
 	void SetMapGrid( std::vector<size_t> known, bool regular, bool ocean, bool bases );
 	bool Overview() const { return m_zoom.Overview(); }
 	bool BaseNamesEnabled() const { return m_show_base_names; }
+	int GetMapTilePitch() const { return m_zoom.Pitch(); }
 	bool ShowBaseNames() const { return m_show_base_names && !m_zoom.Overview(); }
 	void SetBaseNames( bool show );
 	bool production_captions = true;
@@ -311,7 +312,6 @@ private:
 	::types::Vec2<int> m_context_pointer = {};
 	viewport::MapZoom m_zoom;
 	bool m_minimap_frame_visible = false;
-	const tile::Tile* m_camera_target = nullptr;
 	actor::Actor* m_grid_actor = nullptr;
 	bool m_show_base_names = true;
 	types::Vec3 m_camera_position; // { x, y, zoom }

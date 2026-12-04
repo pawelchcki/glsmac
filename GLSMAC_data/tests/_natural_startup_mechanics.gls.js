@@ -46,7 +46,7 @@ return (f, declared_sources, declared_factions) => {
 		#include('../default/units/defs').define(game, rules);
 		game.on('create_world', (world) => {
 			const stock = game.get_stock_scenario();
-			if (stock == '') { #include('../default/game/world/default')(world.game); }
+			if (stock == '') { #include('../default/game/world/default')(world.game,sources.starting_sites); }
 			else { #include('../default/game/world/stock_scenario').prepare(world.game,stock); }
 		});
 	});

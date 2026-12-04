@@ -24,12 +24,16 @@ public:
 	~InstancedText();
 
 	void ShowAt( const types::Vec3& coords );
+	void ShowCaption(const types::Vec3& tile, int pitch, bool production);
 	void Hide();
 	const std::string& GetText() const { return m_text; }
 	size_t GetSymbolCount() const { return m_text_sprites.size(); }
 	size_t GetInstanceCount() const { return m_instance_ids.size(); }
 
 private:
+	InstancedFont* m_font;
+	types::Color m_color, m_shadow;
+	int m_caption_pitch = 0;
 	const std::string m_text = "";
 	std::vector< sprite::InstancedSprite* > m_text_sprites = {};
 	std::vector< size_t > m_instance_ids = {};

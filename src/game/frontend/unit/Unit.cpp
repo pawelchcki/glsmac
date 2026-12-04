@@ -11,6 +11,7 @@
 #include "SlotBadges.h"
 #include "UnitManager.h"
 #include "game/frontend/sprite/InstancedSprite.h"
+#include "game/frontend/viewport/MapSprite.h"
 #include "scene/actor/Instanced.h"
 #include "types/mesh/Rectangle.h"
 #include "scene/actor/Sprite.h"
@@ -158,7 +159,7 @@ const std::string Unit::GetMovesString() const {
 
 void Unit::Iterate() {
 	while ( m_render.badge.blink.timer.HasTicked() ) {
-		SetBlinkPhase( !IsBadgeVisible() );
+		SetBlinkPhase( !m_render.badge.blink.lit );
 	}
 	while ( m_mover.HasTicked() ) {
 		SetRenderCoords( m_mover.GetPosition() );
@@ -213,6 +214,10 @@ const bool Unit::IsBadgeVisible() const {
 
 void Unit::RefreshZoomBadge() {
 	if ( !m_render.is_rendered ) { return; }
+	if ( m_render.badge.blink.timer.IsRunning() ) {
+		SetBlinkPhase(m_render.badge.blink.lit);
+		return;
+	}
 	if ( m_um->Overview() ) {
 		GetSprite()->instanced_sprite->actor->SetInstance(m_render.instance_id, m_render.coords);
 		HideBadge();
@@ -226,8 +231,30 @@ void Unit::ShowBadge() {
 }
 
 void Unit::HideBadge() {
+	SetScoutHighlight(false);
 	m_render.badge.def->instanced_sprite->actor->RemoveInstance( m_render.badge.instance_id );
 	m_render.badge.healthbar.def->instanced_sprite->actor->RemoveInstance( m_render.badge.healthbar.instance_id );
+}
+
+void Unit::SetScoutHighlight( bool lit ) {
+	if (!lit && !m_render.highlight) { return; }
+	sprite::InstancedSprite* next = nullptr;
+	const int pitch = m_um->GetMapTilePitch();
+	if (lit && m_um->GetSelectedUnit() == this && m_def->GetIdForObservation() == "ScoutPatrol") {
+		next = m_badge_defs->GetScoutHighlight(*GetSprite()->instanced_sprite, pitch);
+	}
+	if (m_render.highlight && m_render.highlight != next) {
+		m_render.highlight->actor->RemoveInstance(m_render.highlight_instance);
+		m_render.highlight = nullptr;
+	}
+	if (next) {
+		const auto& pivot = next->actor->GetSpriteActor()->GetDstOffsets();
+		const auto at = viewport::MapSpriteCenter(m_render.coords, viewport::ScoutHighlightBox(pitch), pitch, pivot);
+		if (!m_render.highlight) {
+			m_render.highlight_instance = next->actor->AddInstance(at);
+			m_render.highlight = next;
+		} else { next->actor->UpdateInstance(m_render.highlight_instance, at); }
+	}
 }
 
 void Unit::ShowFakeBadge( const uint8_t offset ) {
@@ -250,13 +277,14 @@ void Unit::HideFakeBadge() {
 
 void Unit::SetBlinkPhase( const bool badge_on ) {
 	if ( !m_render.is_rendered ) { return; }
+	m_render.badge.blink.lit = badge_on;
 	auto* body = GetSprite()->instanced_sprite->actor;
 	if ( badge_on || !m_um->WholeUnitBlinks() || m_um->Overview() ) {
 		body->SetInstance( m_render.instance_id, m_render.coords );
 	} else {
 		body->RemoveInstance( m_render.instance_id );
 	}
-	if ( badge_on ) { ShowBadge(); } else { HideBadge(); }
+	if ( badge_on ) { ShowBadge(); SetScoutHighlight(true); } else { HideBadge(); }
 	PRESENTATION_EVENT( "unit.blink", std::to_string( m_id ),
 		std::string( "{\"body\":" ) + ( body->HasInstance( m_render.instance_id ) ? "true" : "false" ) +
 		",\"badge\":" + ( IsBadgeVisible() ? "true}" : "false}" ) );
@@ -269,6 +297,7 @@ void Unit::StartBadgeBlink() {
 
 void Unit::StopBadgeBlink( const bool is_badge_shown ) {
 	m_render.badge.blink.timer.Stop();
+	SetScoutHighlight(false);
 	if ( m_render.is_rendered ) { GetSprite()->instanced_sprite->actor->SetInstance( m_render.instance_id, m_render.coords ); }
 	if ( is_badge_shown ) {
 		ShowBadge();
@@ -478,6 +507,7 @@ void Unit::UpdateMeshTex( meshtex_t& meshtex, const sprite::InstancedSprite* spr
 
 void Unit::SetRenderCoords( const types::Vec3& coords ) {
 	m_render.coords = coords;
+	if (m_render.highlight) { SetScoutHighlight(true); }
 	m_def->GetSprite( m_morale )->instanced_sprite->actor->UpdateInstance(
 		m_render.instance_id, {
 			coords.x,

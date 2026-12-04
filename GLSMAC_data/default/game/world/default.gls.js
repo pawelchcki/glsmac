@@ -2,7 +2,7 @@
 	normal game start
  */
 
-return (game) => {
+return (game, starting_sites) => {
 
 	// variables
 	const players = game.get_players();
@@ -66,9 +66,19 @@ return (game) => {
 
 	// Find every starting tile before emitting events. A later placement failure
 	// must not leave earlier players with partial production choices or spawns.
+	if (#is_defined(starting_sites) && #sizeof(starting_sites) != players_count) {
+		throw Error('Expected one starting site per player');
+	}
 	for (player of players) {
 		const faction = player.get_faction();
-		tiles_with_bases :+ get_good_starting_base_location(faction.is_naval);
+		if (#is_defined(starting_sites)) {
+			const index = #sizeof(tiles_with_bases);
+			const site = starting_sites[index];
+			const tile = tm.get_tile(site[0],site[1]);
+			if (tile.is_water != faction.is_naval) { throw Error('Starting site has the wrong terrain for this faction'); }
+			for (other of tiles_with_bases) { if (other == tile) { throw Error('Duplicate starting site'); } }
+			tiles_with_bases :+ tile;
+		} else { tiles_with_bases :+ get_good_starting_base_location(faction.is_naval); }
 	}
 
 	// initialize each player in game

@@ -150,9 +150,10 @@ void Base::RefreshMapAppearance() {
 	}
 	if ( m_render.is_rendered && m_bm->m_game->ShowBaseNames() ) {
 		const auto& c = m_render.coords;
-		m_render.name_sprite->ShowAt( { c.x, c.y - 0.25f, c.z - 0.25f } );
+		const int pitch = m_bm->m_game->GetMapTilePitch();
+		m_render.name_sprite->ShowCaption(c, pitch, false);
 		if ( m_production_sprite && IsOwned() && m_bm->m_game->production_captions ) {
-			m_production_sprite->ShowAt( { c.x, c.y - 0.40f, c.z - 0.40f } );
+			m_production_sprite->ShowCaption(c, pitch, true);
 		} else if ( m_production_sprite ) { m_production_sprite->Hide(); }
 	} else {
 		m_render.name_sprite->Hide();

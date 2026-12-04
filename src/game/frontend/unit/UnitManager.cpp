@@ -26,6 +26,7 @@ UnitManager::UnitManager( Game* game )
 }
 
 bool UnitManager::Overview() const { return m_game->Overview(); }
+int UnitManager::GetMapTilePitch() const { return m_game->GetMapTilePitch(); }
 
 void UnitManager::RefreshZoomBadges() {
 	for ( const auto& [id,unit] : m_units ) { unit->RefreshZoomBadge(); }

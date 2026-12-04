@@ -1,7 +1,8 @@
 // Stock-equivalent inputs shared by ordinary solo and Hotseat startup.
-return (f, economy) => {
+return (f, economy, starting_sites) => {
 	const game = f.game;
 	const sources = #include('./_natural_first_city_sources_fixture')({text_profile:'stock'});
+	if (#is_defined(starting_sites)) { sources.starting_sites = starting_sites; }
 	if (economy == true) {
 		const lines = #split(sources.sources['morgan.txt'],'\n'); lines[3] = 'Economics,Free Market,nil';
 		let text = ''; for (line of lines) { text += line + '\n'; } sources.sources['morgan.txt'] = text; sources.reload();

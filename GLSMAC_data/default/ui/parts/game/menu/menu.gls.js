@@ -128,7 +128,7 @@ return {
 					const item = menu.button({
 						class: 'game-menu-item',
 						text: entry.label,
-						align: 'top left', left: child ? 0 : 5, right: child ? 0 : 7,
+						align: 'top left', left: child ? 0 : 5, right: child ? 0 : (compact ? 5 : 7),
 						font: compact && child ? 'arialnb.ttf:12' : 'arialnb.ttf:17',
 						textalign: 'left center', textleft: child ? 10 : 3,
 						height: child ? row_height : 17, top: top,

@@ -35,7 +35,21 @@ persist. The white highlight bounds for the other presets come from
 lit samples. The compact Standard Zoom Out production caption read normalizes
 the observed leading brace OCR error to an opening parenthesis.
 Other map sizes, off-center zooms and highlight timing remain open.
-GLSMAC preset replay remains open.
+
+## GLSMAC replay
+
+Run `python3 tools/behavior-tests/ui/pr110_candidate.py --runtime build/wasm/bin/GLSMAC.js`
+from the repository root. The zoom case dispatches all ten pointer inputs
+and five keys through the mounted menu and shortcut handlers at 800×600.
+It compares camera state, control bounds, selection, all seven players,
+bases, units and balances at each recorded boundary.
+
+The WASM worker samples atlas alpha at pixel centers from the native caption
+and lit Scout sprite instances. It uses the engine's bundled Terminus font
+and a synthetic Scout mask. This measures the positioned ink bounds and
+Full Zoom Out suppression independently of proprietary artwork. Window
+compositing, installed font glyph shapes, menu text rasterization and
+real-time blink phase are outside the replay.
 
 ## Re-record
 

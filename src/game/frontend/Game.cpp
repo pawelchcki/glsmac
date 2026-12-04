@@ -452,13 +452,13 @@ void Game::Iterate() {
 		bool is_camera_scale_updated = false;
 		while ( m_map_control.edge_scrolling.timer.HasTicked() ) {
 			if ( !edge_scroll_enabled || m_zoom.Overview() ) { continue; }
-			if ( !m_camera_target ) {
+			if ( !m_zoom.Target() ) {
 				const float u = 1 - m_map_data.range.percent_to_absolute.x.Unclamp( m_camera_position.x / m_camera_position.z / m_viewport.window_aspect_ratio );
 				const float v = 1 - m_map_data.range.percent_to_absolute.y.Unclamp( m_camera_position.y / m_camera_position.z / m_viewport.ratio.y / 0.5f );
 				const auto [x,y] = viewport::WorldMapTile(u,v,m_map_data.width,m_map_data.height);
-				m_camera_target = m_tm->GetTile(x,y);
+				m_zoom.Focus(x, y);
 			}
-			const auto& target = m_camera_target->GetCoords();
+			const auto& target = *m_zoom.Target();
 			const auto step = m_map_control.edge_scrolling.direction;
 			const auto [x,y] = viewport::EdgeTarget(target.x,target.y,step.x,step.y,m_map_data.width,m_map_data.height);
 			m_minimap_frame_visible = true;
@@ -565,8 +565,8 @@ void Game::CenterAtCoordinatePercents( const types::Vec2< float > position_perce
 	if ( !m_map_data.width || !m_map_data.height ) { return; }
 	m_minimap_frame_visible = true;
 	const auto [x, y] = viewport::WorldMapTile( position_percents.x, position_percents.y, m_map_data.width, m_map_data.height );
-	m_camera_target = m_tm->GetTile(x,y);
-	auto tc = GetTileWindowCoordinates( m_camera_target );
+	m_zoom.Focus(x, y);
+	auto tc = GetTileWindowCoordinates( m_tm->GetTile(x,y) );
 	m_scroller.Stop();
 	SetCameraPosition( { -tc.x, -tc.y, m_camera_position.z } );
 }
@@ -615,6 +615,8 @@ bool Game::ZoomMap( std::string_view command ) {
 		m_um->RefreshZoomBadges();
 		if ( m_zoom.Overview() ) { HideTileSelector(); }
 		else if ( m_tm->GetSelectedTile() && !m_um->GetSelectedUnit() ) { ShowTileSelector(); }
+	} else if (auto* selected = m_um->GetSelectedUnit()) {
+		selected->RefreshZoomBadge();
 	}
 	return true;
 }
@@ -637,7 +639,7 @@ bool Game::FocusOwnedBase( size_t id, types::Vec2< float >& screen ) {
 	const auto* base = m_bm ? m_bm->GetBaseById( id ) : nullptr;
 	if ( !m_is_initialized || !m_camera || !base || !base->IsOwned() ) { return false; }
 	const auto* tile = base->GetTile();
-	m_camera_target = tile;
+	m_zoom.Focus(tile->GetCoords().x, tile->GetCoords().y);
 	const auto target = GetTileWindowCoordinates( tile );
 	m_scroller.Stop();
 	SetCameraPosition( { -target.x, -target.y, m_camera_position.z } );
@@ -703,10 +705,10 @@ void Game::UpdateCameraPosition() {
 		FixCameraX();
 	}
 
-	const auto [columns,rows] = viewport::ViewSteps(m_viewport.window_width,m_viewport.window_height,m_zoom.Pitch());
-	const float anchor_x = m_zoom.Overview() ? 0.5f : float(columns * m_zoom.Pitch()) / (2 * m_viewport.window_width);
-	const float center_y = m_zoom.Overview() ? (m_viewport.window_height - 216.0f) / 2 : rows * m_zoom.Pitch() / 4.0f;
-	const float anchor_y = center_y / m_viewport.height;
+	const auto layout = m_zoom.Layout(m_viewport.window_width, m_viewport.window_height,
+		m_map_data.width, m_map_data.height);
+	const float anchor_x = layout.anchor_x / m_viewport.window_width;
+	const float anchor_y = layout.anchor_y / m_viewport.height;
 	m_camera->SetPosition(
 		{
 			( anchor_x + ( m_zoom.Overview() ? 0.0f : m_camera_position.x ) ) / m_viewport.window_aspect_ratio,
@@ -719,8 +721,8 @@ void Game::UpdateCameraPosition() {
 		1.0f - m_map_data.range.percent_to_absolute.x.Unclamp( m_camera_position.x / m_camera_position.z / m_viewport.window_aspect_ratio ),
 		1.0f - m_map_data.range.percent_to_absolute.y.Unclamp( m_camera_position.y / m_camera_position.z / m_viewport.ratio.y / 0.5f )
 	};
-	if ( m_camera_target ) {
-		const auto& tile = m_camera_target->GetCoords();
+	if ( m_zoom.Target() ) {
+		const auto& tile = *m_zoom.Target();
 		percents = { float(tile.x) / m_map_data.width, float(tile.y) / m_map_data.height };
 	}
 	const auto frame = viewport::OverviewFrame(m_viewport.window_width,m_viewport.window_height,m_zoom.Pitch(),
@@ -1550,7 +1552,7 @@ void Game::Initialize(
 						};
 						types::Vec2< float > drag = current_drag_position - m_map_control.last_drag_position;
 
-						m_camera_target = nullptr; m_minimap_frame_visible = true;
+						m_zoom.ClearTarget(); m_minimap_frame_visible = true;
 						m_camera_position.x += (float)drag.x;
 						m_camera_position.y += (float)drag.y;
 						UpdateCameraPosition();
@@ -1898,7 +1900,7 @@ void Game::Deinitialize() {
 	ASSERT( m_is_initialized, "not initialized" );
 
 	m_is_initialized = false;
-	m_camera_target = nullptr; m_minimap_frame_visible = false;
+	m_zoom.ClearTarget(); m_minimap_frame_visible = false;
 	if ( m_render_resources ) {
 		g_engine->GetGraphics()->NoRender( [ this ]() { m_render_resources->active.store( false ); } );
 		m_render_resources.reset();
@@ -2171,7 +2173,8 @@ void Game::ScrollTo( const types::Vec3& target ) {
 }
 
 void Game::ScrollToTile( const tile::Tile* tile, bool center_on_tile ) {
-	m_camera_target = center_on_tile ? tile : nullptr;
+	if (center_on_tile) { m_zoom.Focus(tile->GetCoords().x, tile->GetCoords().y); }
+	else { m_zoom.ClearTarget(); }
 
 	auto tc = GetTileWindowCoordinates( tile );
 
@@ -2388,7 +2391,7 @@ void Game::SmoothScroll( const types::Vec2< float > position, const float scroll
 	const float before = m_camera_position.z;
 	if ( scroll_value == 0 || !ZoomMap( scroll_value > 0 ? "in" : "out" ) ) { return; }
 	const float change = 1 - m_camera_position.z / before;
-	if ( change != 0 && ( m_clamp.x.Clamp(position.x) != 0 || m_clamp.y.Clamp(position.y) != 0 ) ) { m_camera_target = nullptr; }
+	if ( change != 0 && ( m_clamp.x.Clamp(position.x) != 0 || m_clamp.y.Clamp(position.y) != 0 ) ) { m_zoom.ClearTarget(); }
 	SetCameraPosition({
 		m_camera_position.x + m_clamp.x.Clamp(position.x) * change,
 		m_camera_position.y + m_clamp.y.Clamp(position.y) * change, m_camera_position.z

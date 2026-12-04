@@ -25,7 +25,21 @@ and the Gaian Scout stays on the base tile. The two cases add
 eleven checkpoints and 173 viewport rectangles. They build on
 the [original Game and Map Preferences trace](crossfire-game-map-preferences.md).
 Additional turns, other unit orders, network play, timing
-and GLSMAC replay remain open.
+and full-window rasterization remain open.
+
+## GLSMAC replay
+
+Run `python3 tools/behavior-tests/ui/pr110_candidate.py --runtime build/wasm/bin/GLSMAC.js`
+from the repository root. Each route starts a fresh native seven-faction
+world with round seed 1. The fixture supplies the seven recorded starting
+sites on flat arid terrain. The game applies planetfall, city production,
+research, rival orders and treasury changes. Process-local entity IDs are
+normalized to the opening city's and Scout's indices.
+
+Mounted Preferences and HUD controls receive Ctrl+P, pointer clicks and H.
+A deterministic display clock delivers two seconds of eligible callbacks
+after H. The replay compares the dialog, committed preferences, selection,
+year, complete world and seven treasuries at their recorded checkpoints.
 
 ## Re-record
 

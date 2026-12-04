@@ -38,7 +38,7 @@ return {
 			align: 'bottom',
 			bottom: 1,
 			left: 1,
-			right: 1,
+			right: p.ui.get_height() <= 600 ? 0 : 1,
 			height: 38,
 		});
 

@@ -6,6 +6,9 @@
 #include "game/frontend/sprite/InstancedSpriteManager.h"
 #include "game/backend/map/Consts.h"
 #include "game/frontend/sprite/InstancedSprite.h"
+#include "game/frontend/viewport/MapLabels.h"
+#include "scene/actor/Instanced.h"
+#include "scene/actor/Sprite.h"
 
 namespace game {
 namespace frontend {
@@ -19,6 +22,9 @@ BadgeDefs::BadgeDefs( sprite::InstancedSpriteManager* ism )
 }
 
 BadgeDefs::~BadgeDefs() {
+	for ( const auto& [key, highlight] : m_scout_highlights ) {
+		if ( highlight.sprite ) { m_ism->RemoveInstancedSpriteByKey( highlight.sprite->key ); }
+	}
 	for ( const auto& it : m_unitbadge_sprites ) {
 		for ( const auto& it2 : it.second ) {
 			m_ism->RemoveInstancedSpriteByKey( it2.second->key );
@@ -33,6 +39,64 @@ BadgeDefs::~BadgeDefs() {
 	for ( const auto& it : m_healthbar_textures ) {
 		delete it.second;
 	}
+}
+
+sprite::InstancedSprite* BadgeDefs::GetScoutHighlight( const sprite::InstancedSprite& body, int pitch ) {
+	const auto box = viewport::ScoutHighlightBox(pitch);
+	const int w = box[2] - box[0], h = box[3] - box[1];
+	if (w <= 0 || h <= 0) { return nullptr; }
+	const auto key = "ScoutHighlight_" + body.key + "_" + std::to_string(pitch);
+	auto [entry, inserted] = m_scout_highlights.try_emplace(key);
+	auto& highlight = entry->second;
+	if (!inserted) { return highlight.sprite; }
+
+	// Trim the transparent margin from this particular body/morale atlas cell.
+	const auto* source = body.actor->GetSpriteActor()->GetTexture();
+	if (!source || body.xy.x > source->GetWidth() || body.wh.x > source->GetWidth() - body.xy.x ||
+		body.xy.y > source->GetHeight() || body.wh.y > source->GetHeight() - body.xy.y) { return nullptr; }
+	const auto opaque = [&](unsigned x, unsigned y) {
+		return (source->GetPixel(body.xy.x + x, body.xy.y + y) >> 24) != 0;
+	};
+	unsigned left = body.wh.x, right = 0, top = body.wh.y, bottom = 0;
+	for (unsigned y = 0; y < body.wh.y; ++y) {
+		for (unsigned x = 0; x < body.wh.x; ++x) {
+			if (opaque(x,y)) {
+				left = std::min(left,x); right = std::max(right,x + 1);
+				top = std::min(top,y); bottom = std::max(bottom,y + 1);
+			}
+		}
+	}
+	if (left >= right || top >= bottom) { return nullptr; }
+
+	// Map each opaque source pixel's footprint onto the lit box. This retains
+	// narrow arms and legs even at pitches smaller than the source artwork.
+	const unsigned sw = right - left, sh = bottom - top;
+	const int stride = w + 2;
+	std::vector<uint8_t> mask(stride * (h + 2));
+	for (unsigned y = 0; y < sh; ++y) {
+		for (unsigned x = 0; x < sw; ++x) {
+			if (!opaque(left + x, top + y)) { continue; }
+			for (unsigned row = y * h / sh; row < ((y + 1) * h + sh - 1) / sh; ++row) {
+				const auto start = mask.begin() + (row + 1) * stride + 1;
+				std::fill(start + x * w / sw, start + ((x + 1) * w + sw - 1) / sw, 1);
+			}
+		}
+	}
+	highlight.texture = std::make_unique<types::texture::Texture>(key, w, h);
+	highlight.texture->Clear();
+	for (int y = 0; y < h; ++y) {
+		for (int x = 0; x < w; ++x) {
+			const int i = (y + 1) * stride + x + 1;
+			if (mask[i] && !(mask[i-1] && mask[i+1] && mask[i-stride] && mask[i+stride])) {
+				highlight.texture->SetPixel(x,y,types::Color::RGBA(255,255,255,255));
+			}
+		}
+	}
+	highlight.texture->FullUpdate();
+	highlight.sprite = m_ism->GetInstancedSprite(key, highlight.texture.get(), {0,0},
+		{unsigned(w),unsigned(h)}, {0,0}, {float(w) / pitch, 2.0f * h / pitch}, ZL_UNITS, 0.01f);
+	highlight.sprite->actor->SetRenderFlags(scene::actor::Actor::RF_IGNORE_LIGHTING);
+	return highlight.sprite;
 }
 
 const types::Vec3 BadgeDefs::GetBadgeCoords( const types::Vec3& unit_coords ) {

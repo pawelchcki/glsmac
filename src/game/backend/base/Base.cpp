@@ -661,6 +661,25 @@ WRAPIMPL_DESERIALIZE( Base )
 	return base->Wrap( GSE_CALL );
 }
 
+std::string Base::GetProductionCaption() const {
+	auto* player = m_owner->GetPlayer();
+	const auto& id = m_production.choice_id;
+	const auto* choice = player->GetProductionChoice( id );
+	if ( !choice ) { return {}; }
+	std::string name;
+	if ( choice->GetType() == production::Production::PT_UNIT ) {
+		const auto* recipe = static_cast<const production::Unit*>(choice);
+		const auto* design = player->GetWorkshop().FindChoice(id);
+		const auto* def = m_game->GetUM()->GetUnitDef(recipe->unit_id);
+		if ( design && design->slot >= 64 ) { name = design->name; }
+		else if ( def ) { name = def->m_name; }
+	} else if ( choice->GetType() == production::Production::PT_FACILITY ) {
+		const auto* def = m_game->GetBM()->GetFacilityDef(static_cast<const production::Facility*>(choice)->GetFacilityId());
+		if ( def ) { name = def->m_name; }
+	} else if ( id == "STOCKPILE_ENERGY" ) { name = "Stockpile Energy"; }
+	return name.empty() ? name : ( (m_governor.flags & 128) ? "(Gov: " : "(" ) + name + ")";
+}
+
 WRAPIMPL_DYNAMIC_GETTERS( Base )
 	WRAPIMPL_GET_CUSTOM( "id", Int, m_id )
 	WRAPIMPL_GET_CUSTOM( "name", String, m_name )
@@ -808,6 +827,9 @@ WRAPIMPL_DYNAMIC_GETTERS( Base )
 		try { return VALUE( gse::value::Int,, HurryMinerals( payment, price, missing ) ); }
 		catch ( const std::exception& error ) { GSE_ERROR( gse::EC.INVALID_CALL, error.what() ); }
 	} ) },
+	{ "get_production_caption", NATIVE_CALL( this ) {
+		N_EXPECT_ARGS(0); return VALUE(gse::value::String,, GetProductionCaption());
+	}) },
 	{ "get_production_choices", NATIVE_CALL( this ) {
 		N_EXPECT_ARGS( 1 ); N_GETVALUE( current, 0, Bool );
 		try { return m_owner->GetPlayer()->GetProductionChoices( GSE_CALL, this, current ); }

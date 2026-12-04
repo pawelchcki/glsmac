@@ -103,6 +103,8 @@ public:
 	static const types::Buffer Serialize( const Base* base );
 	static Base* Deserialize( GSE_CALLABLE, types::Buffer& buf, Game* game, const bool attach = true );
 
+	std::string GetProductionCaption() const;
+
 	WRAPDEFS_DYNAMIC( Base );
 
 	WRAPDEF_SERIALIZABLE;

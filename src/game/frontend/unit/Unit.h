@@ -149,6 +149,7 @@ protected:
 
 private:
 	void SetBlinkPhase( bool badge_on );
+	void SetScoutHighlight( bool lit );
 
 	UnitManager* m_um = nullptr;
 
@@ -170,11 +171,14 @@ private:
 			} healthbar;
 			struct {
 				util::Timer timer;
+				bool lit = false;
 			} blink;
 		} badge;
 		struct {
 			size_t instance_id = 0;
 		} fake_badge;
+		sprite::InstancedSprite* highlight = nullptr;
+		size_t highlight_instance = 0;
 	} m_render;
 
 	size_t m_owner_slot;

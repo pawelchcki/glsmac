@@ -5,6 +5,7 @@ namespace gse::tests::mocks { struct UnitBodyCensusFixture; }
 #endif
 
 #include <unordered_map>
+#include <memory>
 #include <vector>
 
 #include "types/Vec3.h"
@@ -45,6 +46,7 @@ public:
 	sprite::InstancedSprite* GetBadgeSprite( const badge_type_t badge_type, const backend::unit::morale_t morale );
 	sprite::InstancedSprite* GetFakeBadgeSprite();
 	sprite::Sprite* GetBadgeHealthbarSprite( const float health );
+	sprite::InstancedSprite* GetScoutHighlight( const sprite::InstancedSprite& body, int pitch );
 	const size_t GetBadgeBlinkInterval() const;
 
 	const types::Vec3 GetFakeBadgeCoords( const types::Vec3& coords, const uint8_t offset ) const;
@@ -109,6 +111,12 @@ private:
 
 	std::unordered_map< uint8_t, types::texture::Texture* > m_healthbar_textures = {};
 	std::unordered_map< uint8_t, sprite::Sprite > m_healthbar_sprites = {};
+
+	struct scout_highlight_t {
+		std::unique_ptr<types::texture::Texture> texture;
+		sprite::InstancedSprite* sprite = nullptr;
+	};
+	std::unordered_map<std::string,scout_highlight_t> m_scout_highlights;
 
 };
 

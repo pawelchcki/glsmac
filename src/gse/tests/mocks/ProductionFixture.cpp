@@ -2018,6 +2018,10 @@ static void UpdateWrappers( GSE_CALLABLE, FixtureObject* object ) {
 
 static void BindSelectionCycle( GSE_CALLABLE, FixtureObject* object ) {
 	const auto session = object->session;
+	object->Set( "selected_id", NATIVE_CALL( session ) {
+		N_EXPECT_ARGS( 0 ); const auto selected = session->current->selection.Selected();
+		return selected ? (Value*)VALUE( value::Int,, *selected ) : VALUE( value::Null );
+	} ), GSE_CALL );
 	object->Set( "selection_next", NATIVE_CALL( session ) {
 		N_EXPECT_ARGS( 1 ); N_GETVALUE( wait, 0, Bool );
 		auto& f = *session->current;
@@ -2292,10 +2296,6 @@ Value* MakeProductionFixture( GSE_CALLABLE, bool founding, bool selection, const
 	UpdateWrappers( GSE_CALL, object );
 	if ( selection ) {
 		BindSelectionCycle( GSE_CALL, object );
-		object->Set( "selected_id", NATIVE_CALL( session ) {
-			N_EXPECT_ARGS( 0 ); const auto selected = session->current->selection.Selected();
-			return selected ? (Value*)VALUE( value::Int,, *selected ) : VALUE( value::Null );
-		} ), GSE_CALL );
 		object->Set( "selection_navigate", NATIVE_CALL( session ) {
 			N_EXPECT_ARGS( 2 ); N_GET_CALLABLE( select_unit, 0 ); N_GET_CALLABLE( select_tile, 1 );
 			auto& f = *session->current;

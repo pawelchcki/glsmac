@@ -203,7 +203,7 @@ return {
 
 		this.line(''); // tmp workaround for 'cut-off' bottom in listview
 
-		const txt = '(' + #to_string(tile.x) + ' , ' + #to_string(tile.y) + ')';
+		const txt = '(' + #to_string(tile.x) + ', ' + #to_string(tile.y) + ')';
 		if (!#is_defined(this.bottom_line)) {
 			this.bottom_line = this.frame.text({
 				class: 'tile-preview-line',

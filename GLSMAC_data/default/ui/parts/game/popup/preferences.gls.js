@@ -13,7 +13,10 @@ return {
 		const data = p.create('', 772, 386, (body, finish) => { this.body = body; this.finish = finish; });
 		data.resize = () => {
 			this.layout = #js_call('ui/preferences','layout',{width:p.ui.get_width(),height:p.ui.get_height()});
-			data.el.align = 'top left'; data.el.left = this.layout.left - 3; data.el.top = this.layout.top - 3;
+			const padding = p.ui.get_height() <= 600 ? 0 : 3;
+			data.el.header_height = 0;
+			this.body.left = padding; this.body.top = padding;
+			data.el.align = 'top left'; data.el.left = this.layout.left - padding; data.el.top = this.layout.top - padding;
 			data.el.height = 390;
 			if (this.active == true) { this.draw(); }
 		};
@@ -103,10 +106,24 @@ return {
 		button('OK',33,footer + 23,214,() => { this.save(); });
 		button('CANCEL',33,footer + 46,214,() => { this.finish(false); });
 		const rows = #js_call('ui/preferences','rows',this.page); i = 0;
+		const compact_game = this.page == 'game' && this.p.ui.get_height() <= 600;
 		for (row of rows) {
-			const label = row.label + ''; const y = 12 + i * 24; const mark = this.draft[label] ? 'X' : '';
-			const check = body.button({class:'game-popup-button', left:256, top:y, width:18, height:18, text:mark});
-			const toggle = () => { this.draft[label] = !this.draft[label]; check.text = this.draft[label] ? 'X' : ''; return true; };
+			const label = row.label + ''; const y = 12 + i * 24;
+			const check = body.button({class:'game-popup-button', left:256, top:y, width:18, height:18});
+			const paint = () => {
+				const checked = this.draft[label];
+				check.text = checked ? 'X' : '';
+				if (compact_game) {
+					const inset = checked ? 0 : 1;
+					check.left = 256 + inset; check.top = y + 1 + inset;
+					check.width = 18 - 2 * inset; check.height = check.width;
+				}
+			};
+			paint();
+			const toggle = () => {
+				if (this.active) { this.draft[label] = !this.draft[label]; paint(); }
+				return true;
+			};
 			check.on('click', toggle);
 			const b = button(label,278,y,438,toggle); b.textalign = 'left center';
 			i++;

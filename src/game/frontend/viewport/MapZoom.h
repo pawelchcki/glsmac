@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <optional>
 #include <utility>
 #include <cstddef>
 #include <string_view>
@@ -69,9 +70,43 @@ public:
 	}
 
 	bool Overview() const { return m_level == -14; }
+	int Level() const { return m_level; }
+
+	struct TileTarget { int x, y; };
+	void Focus(int x, int y) { m_target = TileTarget{x, y}; }
+	void ClearTarget() { m_target.reset(); }
+	const std::optional<TileTarget>& Target() const { return m_target; }
+
+	struct CameraLayout {
+		int left_tile, top_tile, origin_x, origin_y;
+		float anchor_x, anchor_y;
+	};
+
+	CameraLayout Layout( int width, int height, int world_width, int world_height ) const {
+		const int dx = Pitch() / 2;
+		const int dy = Pitch() / 4;
+		if ( Overview() && world_width > 0 && world_height > 0 ) {
+			// A full-world view keeps its own projection origin while unit focus
+			// stays at the zoom target. Longitude starts one pitch west of the
+			// seam; latitude starts two pitches below the pole.
+			const int west = world_width >= 2 ? -2 : 0;
+			const int north = std::min(4, std::max(0,world_height - 1) & ~1);
+			const int x = (width - world_width * dx) / 2;
+			const int y = (height - 216 - (world_height - 1) * dy) / 2;
+			// The renderer centers its single mesh on the mean tile coordinate.
+			// Its GPU tile-ID pass uses this same camera matrix.
+			return {(world_width + west) % world_width, north, x, y,
+				x + ((world_width - 1) / 2.0f - west) * dx,
+				y + ((world_height - 1) / 2.0f - north) * dy};
+		}
+		const auto [columns,rows] = ViewSteps(width,height,Pitch());
+		const auto target = m_target.value_or(TileTarget{});
+		return {target.x - columns, target.y - rows, 0, 0, float(columns * dx), float(rows * dy)};
+	}
 
 private:
 	int m_level = 0;
+	std::optional<TileTarget> m_target;
 };
 
 }

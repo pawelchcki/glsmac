@@ -49,7 +49,7 @@ for (label of [
 ]) {
 	test.assert(has_line(label));
 }
-test.assert(state.coordinates.text == '(2 , 4)');
+test.assert(state.coordinates.text == '(2, 4)');
 
 // Sea improvements use their sea names, and replacing the preview removes old rows.
 state.lines = [];

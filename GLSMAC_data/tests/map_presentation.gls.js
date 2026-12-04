@@ -345,3 +345,124 @@ behavior.scenario('Laboratory card and dependent button locations follow the com
 		button.emit('click',{}); test.assert(input.diagram == 1); v.root.remove();
 	}
 });
+
+behavior.scenario('Compact map preset keys and pointer commands retain the opening world and selection', () => {
+	const f = #include('./_seeded_gaian_round')(1);
+	const view = mocks.display({width:800,height:600});
+	view.ui.get_width = () => { return 800; }; view.ui.get_height = () => { return 600; };
+	const home_tile = f.scout.get_tile();
+	const camera = test.map_zoom_control(home_tile.x,home_tile.y);
+	const p = {modules:{popup:{is_shown:() => { return false; }}}};
+	p.ui = view.ui; p.root = view.root; p.map = mocks.events(); p.game = f.game;
+	const source = #include('./_ingame_menu_text_fixture');
+	p.glsmac = {zoom_map:camera.apply,load_smac_text:(name,format) => {
+		return source(name,format,#undefined,true);
+	}};
+	const menu = #include('../default/ui/parts/game/menu/menu');
+	const bar = #include('../default/ui/parts/game/bottom_bar/bottom_bar');
+	p.modules.menu = menu; p.modules.bottom_bar = bar;
+	menu.init(p); bar.init(p);
+	#include('../default/ui/parts/game/map_shortcuts')(p);
+	const scout = f.scout;
+	f.selection_focus(scout.id); menu.selected_unit_id = scout.id + 0;
+	const target = scout.get_tile();
+	const preview = {}; preview.tile = target; p.map.emit('tile_preview',preview);
+	const city = target.get_base();
+	const root_menu = menu.menus.left_menu;
+	const menu_button = view.find('button','text','MENU');
+	const commlink = view.find('button','text','COMMLINK');
+	const turn = view.find('button','text','TURN COMPLETE');
+	const year = view.find('text','text','Mission Year ' + #to_string(p.game.get_year()));
+	const minimap = bar.pp.sections.mini_map.frame;
+	const pane = view.find('panel','height',38);
+	const hud_top = view.ui.get_height() - bar.height;
+	const header_rect = (button) => {
+		const el = root_menu.el;
+		const y = view.ui.get_height() - el.bottom - el.height + button.top;
+		return [el.left + button.left,y,el.left + el.width - button.right,y + button.height];
+	};
+	const row_rect = (row) => {
+		const el = menu.menus.left_menu_map.el;
+		const y = el.top + row.el.top - (row.entry.separator == true ? menu.item_height / 2 : 0);
+		return [el.left + 0,y,el.left + el.width,y + menu.item_height];
+	};
+	const inside = (x,y,rect) => { return x >= rect[0] && x < rect[2] && y >= rect[1] && y < rect[3]; };
+	const click = (x,y) => {
+		if (#is_defined(menu.menus.left_menu_map) && menu.menus.left_menu_map.is_open) {
+			for (row of menu.menus.left_menu_map.rows) {
+				if (row.entry.separator != true && row.el.is_visible() && inside(x,y,row_rect(row))) {
+					test.assert(row.el.emit('click',{})); return {target:#uppercase(row.el.text),point:[x,y]};
+				}
+			}
+		}
+		if (root_menu.is_open) {
+			for (header of root_menu.items) {
+				if (inside(x,y,header_rect(header.el))) { test.assert(header.el.emit('click',{})); return {target:header.el.text,point:[x,y]}; }
+			}
+		}
+		const face = #js_call('ui/world-layout','hudButtons',{width:view.ui.get_width(),height:bar.height}).menu;
+		const bx = menu_button.left + 0; const by = hud_top + menu_button.top;
+		test.assert(inside(x,y,[bx,by,bx+face.width,by+face.height]),'Pointer missed the mounted controls');
+		test.assert(menu_button.emit('click',{})); return {target:menu_button.text,point:[x,y]};
+	};
+	const sample = (id,input) => {
+		const state = f.world_snapshot();
+		const w = view.ui.get_width(); const h = view.ui.get_height();
+		const zoom = camera.state(w,h,state.world.map.width,state.world.map.height);
+		const pitch = zoom.pitch;
+		const half = [pitch / 2,pitch / 4];
+		const cam = {zoom_factor:zoom.level,pixels_per_tile_xy:[pitch,pitch / 2],pixels_per_half_tile_xy:half,
+			target_tile_xy:[zoom.target_x,zoom.target_y],pixel_origin_xy:[zoom.origin_x,zoom.origin_y],top_left_tile_xy:[zoom.left_tile,zoom.top_tile]};
+		const layer = {open:root_menu.el.is_visible(),child:false,headers:[],rows:[]};
+		if (layer.open) {
+			for (row of root_menu.items) { layer.headers :+ [row.el.text,row.el.active == true,header_rect(row.el)]; }
+			if (#is_defined(menu.menus.left_menu_map)) {
+				const cascade = menu.menus.left_menu_map;
+				layer.child = cascade.el.is_visible();
+				if (layer.child) {
+					const el = cascade.el;
+					layer.bounds = [el.left + 0,el.top + 0,el.left + el.width,el.top + el.height];
+					for (row of cascade.rows) {
+						if (row.el.is_visible()) {
+							const item = {bounds:row_rect(row),separator:row.entry.separator == true};
+							if (!item.separator) { item.label = #uppercase(row.el.text); item.shortcut = #uppercase(row.hint.text); }
+							layer.rows :+ item;
+						}
+					}
+				}
+			}
+		}
+		const focus = f.selected_id();
+		test.assert(focus == menu.selected_unit_id,'Menu and native selection disagree');
+		const selected = p.game.um.get_unit(focus);
+		const xy = selected.get_tile();
+		const selected_id = f.unit_runtime_id(selected.id);
+		const fx = w - minimap.right - minimap.width; const fy = hud_top + minimap.top;
+		const turn_rect = [fx + turn.left,fy + turn.top,fx + turn.left + turn.width,fy + turn.top + turn.height];
+		const pane_bottom = h - minimap.bottom - pane.bottom;
+		const pane_rect = [fx + pane.left,pane_bottom - pane.height,fx + minimap.width - pane.right,pane_bottom];
+		const hud = {menu:menu_button.text,commlink:commlink.text,mission_year:#uppercase(year.text),turn_complete:turn.text,
+			hud_anchor:bar.pp.sections.tile_preview.bottom_line.text,campaign_pane:pane_rect,turn_complete_button:turn_rect};
+		const name = city.name; const caption = city.get_production_caption();
+		const anchors = test.map_anchor_bounds(pitch,zoom.center_x,zoom.center_y,name,caption);
+		const actors = {scout:[xy.x,xy.y],base:[city.get_tile().x,city.get_tile().y],name:#uppercase(name),caption:#uppercase(caption),bounds:anchors};
+		#print('PRESET_WORLD ' + #json_text_exact([id,state]));
+		const selection = {active_unit_runtime_id:selected_id,active_mode:focus != null ? 1 : 0,modal_state:layer.child ? 1 : 0};
+		#print('PRESET_STEP ' + #json_text_exact([id,{camera:cam,menu:layer,selection:selection,actors:actors,hud:hud,input:input}]));
+	};
+	const key = (id,code,modifiers) => {
+		test.assert(p.root.emit('keydown',{code:code,modifiers:modifiers}));
+		sample(id,(modifiers == {ctrl:true} ? 'ctrl+' : 'shift+') + #lowercase(code));
+	};
+	sample('map',null);
+	key('key-full-out','X',{ctrl:true});
+	sample('menu',click(63,370));
+	for (preset of [['standard-in',198,311],['standard-out',202,325],['full-in',183,339],['full-out',187,353]]) {
+		sample('map-menu-before-' + preset[0],click(21,244));
+		sample('click-' + preset[0],click(preset[1],preset[2]));
+	}
+	sample('menu-closed',click(63,370));
+	key('key-standard-in','Z',{shift:true}); key('key-standard-out','X',{shift:true});
+	key('key-full-in','Z',{ctrl:true}); key('key-full-out-repeated','X',{ctrl:true});
+	view.root.remove(); f.retire();
+});

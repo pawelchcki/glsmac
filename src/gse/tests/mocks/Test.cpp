@@ -1,3 +1,4 @@
+#include "MapAnchorFixture.h"
 #include "game/frontend/viewport/MapZoom.h"
 #include "Test.h"
 #include "ProductionFixture.h"
@@ -101,9 +102,39 @@ static Value* MakeRulesFixture( GSE_CALLABLE, const std::shared_ptr< RulesFixtur
 	return VALUE( value::Object,, ctx, si, ep, properties );
 }
 
+static Value* MakeMapZoomControl( GSE_CALLABLE, int x, int y ) {
+	const auto zoom = std::make_shared<game::frontend::viewport::MapZoom>();
+	zoom->Focus(x, y);
+	value::object_properties_t properties;
+	properties["apply"] = NATIVE_CALL(zoom) {
+		N_EXPECT_ARGS(1); N_GETVALUE(command,0,String);
+		return VALUE(value::Bool,,zoom->Apply(command));
+	});
+	properties["state"] = NATIVE_CALL(zoom) {
+		N_EXPECT_ARGS(4); N_GETVALUE(width,0,Int); N_GETVALUE(height,1,Int);
+		N_GETVALUE(world_width,2,Int); N_GETVALUE(world_height,3,Int);
+		if (width <= 0 || width > 65535 || height <= 0 || height > 65535 ||
+			world_width <= 0 || world_width > 65535 || world_height <= 0 || world_height > 65535 ||
+			!zoom->Target() || zoom->Target()->x >= world_width || zoom->Target()->y >= world_height) {
+			GSE_ERROR(EC.INVALID_CALL,"Invalid viewport dimensions");
+		}
+		const auto layout = zoom->Layout(width,height,world_width,world_height);
+		return VALUEEXT(value::Object, GSE_CALL, (value::object_properties_t{
+			{ "level", VALUE(value::Int,,zoom->Level()) }, { "pitch", VALUE(value::Int,,zoom->Pitch()) },
+			{ "center_x", VALUE(value::Int,,static_cast<int>(layout.anchor_x)) },
+			{ "center_y", VALUE(value::Int,,static_cast<int>(layout.anchor_y)) },
+			{ "target_x", VALUE(value::Int,,zoom->Target()->x) }, { "target_y", VALUE(value::Int,,zoom->Target()->y) },
+			{ "left_tile", VALUE(value::Int,,layout.left_tile) }, { "top_tile", VALUE(value::Int,,layout.top_tile) },
+			{ "origin_x", VALUE(value::Int,,layout.origin_x) }, { "origin_y", VALUE(value::Int,,layout.origin_y) }
+		}));
+	});
+	return VALUEEXT(value::Object, GSE_CALL, properties);
+}
+
 void Test::AddMocks( gc::Space* const gc_space, context::GlobalContext* ctx, const test_info_t& test_info ) {
 	const auto rules_fixtures = std::make_shared< std::vector< std::shared_ptr< RulesFixture > > >();
 	auto* production_roots = VALUE( value::Array,, value::array_elements_t{} );
+	const auto anchors = std::make_shared<MapAnchorFixture>();
 	const auto legacy_players = std::make_shared< std::vector< std::shared_ptr< game::backend::Player > > >();
 	value::object_properties_t mocks = {
 		{ "map_audio_window", NATIVE_CALL() {
@@ -157,6 +188,9 @@ void Test::AddMocks( gc::Space* const gc_space, context::GlobalContext* ctx, con
 			const bool signal = std::any_of(output.begin(),output.end(),[](auto byte) { return byte != 0; });
 			return VALUE(value::Bool,,signal);
 		}) },
+		{ "map_zoom_control", NATIVE_CALL() { N_EXPECT_ARGS(2); N_GETVALUE(x,0,Int); N_GETVALUE(y,1,Int);
+			if (x < 0 || x > 65535 || y < 0 || y > 65535) { GSE_ERROR(EC.INVALID_CALL,"Invalid camera target"); }
+			return MakeMapZoomControl(GSE_CALL, x, y); }) },
 		{ "map_pitches", NATIVE_CALL() {
 			N_EXPECT_ARGS( 1 ); N_GETVALUE( commands, 0, Array );
 			game::frontend::viewport::MapZoom zoom;
@@ -169,6 +203,20 @@ void Test::AddMocks( gc::Space* const gc_space, context::GlobalContext* ctx, con
 			}
 			return VALUE( value::Array,, pitches );
 		} ) },
+		{ "map_anchor_bounds", NATIVE_CALL(anchors) {
+			N_EXPECT_ARGS(5); N_GETVALUE(pitch,0,Int); N_GETVALUE(x,1,Int); N_GETVALUE(y,2,Int);
+			N_GETVALUE(name,3,String); N_GETVALUE(project,4,String);
+			if (pitch < 8 || pitch > 200) { GSE_ERROR(EC.INVALID_CALL,"Invalid tile pitch"); }
+			value::array_elements_t result;
+			for (const auto& box : anchors->Sample(pitch, name, project)) {
+				value::array_elements_t edges;
+				if (box[0] < box[2] && box[1] < box[3]) {
+					for (size_t i = 0; i < box.size(); ++i) { edges.push_back(VALUE(value::Int,,box[i] + (i % 2 ? y : x))); }
+				}
+				result.push_back(VALUE(value::Array,,edges));
+			}
+			return VALUE(value::Array,,result);
+		}) },
 		{ "map_edge_target", NATIVE_CALL() {
 			N_EXPECT_ARGS(4); N_GETVALUE(tx,0,Int); N_GETVALUE(ty,1,Int); N_GETVALUE(dx,2,Int); N_GETVALUE(dy,3,Int);
 			const auto [x,y] = game::frontend::viewport::EdgeTarget(tx,ty,dx,dy,40,80);

@@ -103,6 +103,7 @@ CLASS( UnitManager, common::Class )
 
 	bool WholeUnitBlinks() const;
 	bool Overview() const;
+	int GetMapTilePitch() const;
 	void RefreshZoomBadges();
 
 private:
