@@ -58,6 +58,7 @@ Unit::Unit(
 	, m_morale( morale )
 	, m_health( health )
 	, m_moved_this_turn( moved_this_turn ) {
+	m_vehicle_slot = um->NextVehicleSlot();
 	if ( next_id <= id ) {
 		next_id = id + 1;
 	}
@@ -93,6 +94,7 @@ static bool IsConvoy( const order_t order ) {
 void Unit::SetOrder( const order_t order ) {
 	ASSERT( ( IsConvoy( order ) && CanConvoy() ) || order == order_t::NO_ORDERS || order == order_t::HOLD || order == order_t::SENTRY || ( order == order_t::TERRAFORM && !m_work.action.empty() ) || ( order == order_t::AUTOMATE && !m_automation.command.empty() ), "Invalid native unit order" );
 	m_order = order;
+	if ( order != order_t::SENTRY ) { m_boarded = false; }
 }
 
 void Unit::LoseCapturedHome( const base::Base* surviving ) {
@@ -169,19 +171,28 @@ const std::string& Unit::GetMoraleString() const {
 
 bool Unit::CanTransfer() const {
 	return !m_animation_id && m_tile && !m_tile->IsLocked() && m_automation.command.empty() &&
-		m_work.action.empty() && !m_terraform_home && !IsConvoy( m_order );
+		m_work.action.empty() && ( !m_terraform_home || ( !m_def->CanTerraform() && !m_def->m_id.starts_with( "WORKSHOP_" ) ) ) &&
+		!IsConvoy( m_order ) && !m_boarded && CarriedUnits().empty();
 }
 
-void Unit::Transfer( GSE_CALLABLE, slot::Slot* recipient ) {
+void Unit::Transfer( GSE_CALLABLE, slot::Slot* recipient, int64_t home ) {
 	if ( !CanTransfer() ) { GSE_ERROR( gse::EC.GAME_ERROR, "Unit has an active order or support commitment" ); }
 	auto* id = VALUE( gse::value::Int,, recipient->GetIndex() );
 	m_owner = recipient;
+	m_terraform_home = home;
 	for ( auto* wrapper : m_wrapobjs ) { wrapper->Assign( "owner", id ); }
 }
 
 void Unit::SetTile( GSE_CALLABLE, map::tile::Tile* tile ) {
 	if ( m_tile && m_tile != tile ) {
 		if ( IsConvoy( m_order ) ) { SetOrder( order_t::NO_ORDERS ); }
+		m_boarded = false;
+		for ( auto* passenger : CarriedUnits() ) {
+			const bool boarded = passenger->m_boarded;
+			passenger->SetTile( GSE_CALL, tile );
+			passenger->m_boarded = boarded;
+			m_um->RecreateView( passenger );
+		}
 		// Moving deliberately abandons paid or cooperative location-bound work.
 		// No automatic refund or
 		// transferable payment token survives; event undo restores full work.
@@ -238,6 +249,9 @@ const types::Buffer Unit::Serialize( const Unit* unit ) {
 		buf.WriteInt( plan.epoch ); buf.WriteInt( plan.owner ); buf.WriteInt( plan.issued_turn ); buf.WriteInt( plan.last_turn );
 		buf.WriteInt( plan.target_x ); buf.WriteInt( plan.target_y ); buf.WriteInt( plan.origin_x ); buf.WriteInt( plan.origin_y ); buf.WriteInt( plan.cursor ); buf.WriteInt( plan.phase );
 	}
+	buf.WriteString( "unit-vehicle-slot-v1" ); buf.WriteInt( unit->m_vehicle_slot );
+	if ( unit->m_away_turn ) { buf.WriteString( "unit-flight-v1" ); }
+	if ( unit->m_carrier >= 0 ) { buf.WriteString( "unit-cargo-v1" ); buf.WriteInt( unit->m_carrier ); buf.WriteBool( unit->m_boarded ); }
 	if ( unit->m_monolith_upgrade ) { buf.WriteString( "unit-monolith-v1" ); }
 	if ( unit->m_terraform_home != 0 ) { buf.WriteString( "unit-terraform-home-v1" ); buf.WriteInt( unit->m_terraform_home ); }
 	return buf;
@@ -266,7 +280,8 @@ Unit* Unit::Deserialize( GSE_CALLABLE, types::Buffer& buf, UnitManager* um ) {
 	auto order = order_t::NO_ORDERS;
 	work_state_t work;
 	automation_state_t plan;
-	bool upgraded = false;
+	bool upgraded = false, boarded = false, away_turn = false;
+	int64_t carrier = -1, vehicle_slot = -1;
 	int64_t terraform_home = 0, recovery_x = 0, recovery_y = 0; bool recovery = false, seen_height = false, seen_job = false;
 	if ( buf.lenr != buf.lenw ) {
 		const auto encoded = buf.ReadInt();
@@ -297,6 +312,14 @@ Unit* Unit::Deserialize( GSE_CALLABLE, types::Buffer& buf, UnitManager* um ) {
 				plan.origin_x = buf.ReadInt(); plan.origin_y = buf.ReadInt(); plan.cursor = buf.ReadInt();
 				plan.phase = tag == "unit-automation-v2" ? buf.ReadInt() : ( plan.command.empty() || plan.command == "auto_home_base" ? 0 : 1 );
 				if ( plan.epoch == 0 || !ValidAutomation( plan, um->GetMap(), slot->GetIndex() ) ) { THROW( "Invalid serialized automation plan" ); }
+			} else if ( tag == "unit-vehicle-slot-v1" && vehicle_slot < 0 ) {
+				vehicle_slot = buf.ReadInt();
+				if ( vehicle_slot < 0 ) { THROW( "Invalid serialized vehicle slot" ); }
+			} else if ( tag == "unit-cargo-v1" && carrier == -1 ) {
+				carrier = buf.ReadInt(); boarded = buf.ReadBool();
+				if ( carrier < 0 || ( boarded && ( order != order_t::SENTRY || def->GetMovementType() != MT_LAND ) ) ) { THROW( "Invalid serialized cargo" ); }
+			} else if ( tag == "unit-flight-v1" && !away_turn && def->abilities.chassis == 5 ) {
+				away_turn = true;
 			} else if ( tag == "unit-monolith-v1" && !upgraded ) {
 				upgraded = true;
 			} else if ( tag == "unit-terraform-home-v1" && !seen_home ) {
@@ -319,6 +342,8 @@ Unit* Unit::Deserialize( GSE_CALLABLE, types::Buffer& buf, UnitManager* um ) {
 	}
 	auto* unit = new Unit( GSE_CALL, um, id, def.get(), slot, tile, movement, morale, health, moved_this_turn );
 	def.release();
+	if ( vehicle_slot >= 0 ) { unit->m_vehicle_slot = vehicle_slot; }
+	unit->m_carrier = carrier; unit->m_boarded = boarded; unit->m_away_turn = away_turn;
 	unit->m_work = work;
 	unit->m_monolith_upgrade = upgraded;
 	unit->m_height_recovery = recovery; unit->m_height_recovery_x = recovery_x; unit->m_height_recovery_y = recovery_y;
@@ -378,6 +403,44 @@ WRAPIMPL_DYNAMIC_GETTERS( Unit )
 	WRAPIMPL_GET_CUSTOM( "is_water", Bool, m_def->GetMovementType() == MT_WATER )
 	WRAPIMPL_GET_CUSTOM( "is_air", Bool, m_def->GetMovementType() == MT_AIR )
 	WRAPIMPL_GET_CUSTOM( "can_convoy", Bool, CanConvoy() )
+	WRAPIMPL_GET_CUSTOM( "vehicle_slot", Int, m_vehicle_slot )
+	{ "get_spotting_mask", NATIVE_CALL( handle = m_order_handle ) {
+			N_EXPECT_ARGS( 0 ); auto* unit = *handle;
+			if ( !unit ) { GSE_ERROR( gse::EC.INVALID_CALL, "Unit no longer exists" ); }
+			return VALUE( gse::value::Int,, unit->SpottingMask() );
+		} ) },
+	WRAPIMPL_GET_CUSTOM( "field_subversion_cost", Int, FieldSubversionCost() )
+	WRAPIMPL_GET_CUSTOM( "cargo_capacity", Int, CargoCapacity() )
+	WRAPIMPL_GET_CUSTOM( "cargo_count", Int, Passengers().size() )
+	WRAPIMPL_GET_CUSTOM( "can_be_boarded_by_marines", Bool, m_def->GetMovementType() == MT_WATER && CarriedUnits().empty() )
+	WRAPIMPL_GET_CUSTOM( "carrier", Int, m_carrier )
+	WRAPIMPL_GET_CUSTOM( "boarded", Bool, m_boarded )
+	WRAPIMPL_GET_CUSTOM( "away_turn", Bool, m_away_turn )
+	WRAPIMPL_GET_CUSTOM( "can_refuel", Bool, m_def->GetMovementType() == MT_AIR && CanRefuel( *m_um->m_game ) )
+	{ "board_transport", NATIVE_CALL( handle = m_order_handle ) {
+		N_EXPECT_ARGS( 0 ); auto* unit = *handle;
+		if ( !unit ) { GSE_ERROR( gse::EC.INVALID_CALL, "Cargo unit no longer exists" ); }
+		unit->CheckLive( GSE_CALL ); unit->m_um->m_game->CheckRW( GSE_CALL ); unit->CheckCustomMutation( GSE_CALL );
+		unit->BoardTransport();
+		return VALUE( gse::value::Undefined );
+	} ) },
+	{ "capture_target", NATIVE_CALL( handle = m_order_handle ) {
+		N_EXPECT_ARGS(2); N_GETVALUE(target,0,Int); N_GETVALUE(marine,1,Bool);
+		if ( !*handle ) { GSE_ERROR( gse::EC.INVALID_CALL, "Capturing unit no longer exists" ); }
+		return VALUE( gse::value::Int,, (*handle)->CaptureTarget( GSE_CALL, target, marine ) );
+	} ) },
+	{ "undo_capture", NATIVE_CALL( handle = m_order_handle ) {
+		N_EXPECT_ARGS(1); N_GETVALUE(token,0,Int);
+		if ( !*handle ) { GSE_ERROR( gse::EC.INVALID_CALL, "Capturing unit no longer exists" ); }
+		(*handle)->UndoCapture( GSE_CALL, token ); return VALUE( gse::value::Undefined );
+	} ) },
+	{ "restore_cargo", NATIVE_CALL( handle = m_order_handle ) {
+		N_EXPECT_ARGS( 2 ); N_GETVALUE( carrier, 0, Int ); N_GETVALUE( boarded, 1, Bool ); auto* unit = *handle;
+		if ( !unit ) { GSE_ERROR( gse::EC.INVALID_CALL, "Cargo unit no longer exists" ); }
+		unit->CheckLive( GSE_CALL ); unit->m_um->m_game->CheckRW( GSE_CALL ); unit->CheckCustomMutation( GSE_CALL );
+		unit->RestoreCargo( carrier, boarded );
+		return VALUE( gse::value::Undefined );
+	} ) },
 	{ "get_home_base_id", NATIVE_CALL( handle = m_order_handle ) {
 		N_EXPECT_ARGS( 0 ); auto* unit = *handle;
 		if ( !unit ) { GSE_ERROR( gse::EC.INVALID_CALL, "Unit no longer exists" ); }

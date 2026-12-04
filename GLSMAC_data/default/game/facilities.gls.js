@@ -28,12 +28,12 @@ const result = {
 				for (source of document.rows(section)) {
 					index++;
 					const label = #trim(source[0]);
-					if (label == 'Command Center' || label == 'Skunkworks') {
-						const id = label == 'Command Center' ? 'COMMAND_CENTER' : 'SKUNKWORKS';
+					if (label == 'Command Center' || label == 'Skunkworks' || label == 'Perimeter Defense' || (label == 'The Neural Amplifier' || label == 'Neural Amplifier')) {
+						const id = label == 'Command Center' ? 'COMMAND_CENTER' : (label == 'Skunkworks' ? 'SKUNKWORKS' : (label == 'Perimeter Defense' ? 'PERIMETER_DEFENSE' : 'NEURAL_AMPLIFIER'));
 						const cost = #to_int(#trim(source[1]));
 						const digits = #to_string(index);
 						const file = (index < 10 ? 'fac00' : (index < 100 ? 'fac0' : 'fac')) + digits + '.pcx';
-						const effect = label == 'Command Center' ? '+2 Morale: Land' : 'Prototypes at normal mineral cost';
+						const effect = label == 'Command Center' ? '+2 Morale: Land' : (id == 'SKUNKWORKS' ? 'Prototypes at normal mineral cost' : (id == 'PERIMETER_DEFENSE' ? '+100% land defense' : '+50% psi defense'));
 						def(game, id, label, effect, effect, cost * 10, cost, file);
 						rows :+ {id: id, prerequisite: #trim(source[3])};
 					}

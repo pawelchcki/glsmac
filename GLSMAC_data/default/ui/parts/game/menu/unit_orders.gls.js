@@ -18,6 +18,10 @@ return (menu, p) => {
 			if (!completion.matched) { return; }
 			const package_id = #js_package();
 			state.pending = null;
+			if (completion.succeeded && pending.name == 'unit_unload' && p.game.get_um().has_unit(pending.passenger_id)) {
+				const passenger = p.game.get_um().get_unit(pending.passenger_id);
+				if (!passenger.boarded && passenger.owner == pending.caller && passenger.get_order() == 'NO_ORDERS') { p.game.select_unit(passenger); }
+			}
 			if (completion.succeeded && order_ui.close_menu(true,root.is_open,pending.child.is_open,p.modules.popup.is_shown(),package_id)) {
 				root.clear_active();
 			}
@@ -27,7 +31,22 @@ return (menu, p) => {
 		if (header.source == 'ACTION') {
 			const child_id = header.id;
 			for (entry of header.entries) {
-				if (#is_defined(entry.source_index)) {
+				if (entry.only_for_transport == true) {
+					entry.open = () => {
+						const child = menu.menus[child_id];
+						if (!state.alive || state.pending != null || !root.is_open || !child.is_open || p.modules.popup.is_shown()) { return; }
+						const ship = p.modules.bottom_bar.pp.sections.object_preview.get_order_unit(false);
+						if (ship == null || ship.cargo_count == 0) { return; }
+						let first = null;
+						for (unit of ship.get_tile().get_units()) {
+							if (unit.boarded == true && unit.carrier == ship.vehicle_slot && unit.owner == ship.owner &&
+								(first == null || unit.id < first)) { first = unit.id + 0; }
+						}
+						if (first == null) { return; }
+						state.pending = {name:'unit_unload',caller:ship.owner + 0,unit_id:ship.id + 0,passenger_id:first}; state.pending.child = child;
+						p.game.event('unit_unload',{unit_id:ship.id + 0});
+					};
+				} else if (#is_defined(entry.source_index)) {
 					for (binding of commands) {
 						if (entry.source_index == binding[0]) {
 							const command = binding[1];

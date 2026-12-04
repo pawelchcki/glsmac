@@ -16,6 +16,7 @@ UnitDef::UnitDef( sprite::InstancedSpriteManager* ism, const backend::unit::Def*
 	: m_ism( ism )
 	, m_id( unitdef->m_id )
 	, m_name( unitdef->m_name )
+	, m_pressure_hull( unitdef->abilities.Has( 6 ) )
 	, m_type( unitdef->m_type ) {
 
 	switch ( unitdef->m_type ) {

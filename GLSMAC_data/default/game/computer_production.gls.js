@@ -34,6 +34,18 @@ const proposal = (game, player) => {
 			}
 		}
 	}
+	if (player.get_faction().is_naval == true && choice(player,'WORKSHOP_3') != null) {
+		for (city of game.get_bm().get_bases()) {
+			if (city.get_owner().id == player.id && city.has_facility('HEADQUARTERS') &&
+				city.get_production().choice_id == 'SCOUT_PATROL' && city.get_production().minerals <= 10) {
+				for (unit of city.get_tile().get_units()) {
+					if (unit.owner == player.id && unit.def == 'ScoutPatrol') {
+						const result = {add_choice:false,rule:{choice:'WORKSHOP_3'}}; result.base = city; return result;
+					}
+				}
+			}
+		}
+	}
 	let former = null;
 	for (rule of rules) { if (rule.id == 'Formers') { former = rule; } }
 	if (former == null || former.prerequisite == 'Disable') { return null; }

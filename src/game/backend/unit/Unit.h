@@ -2,6 +2,7 @@
 
 #include <string>
 #include <memory>
+#include <vector>
 
 #include "gse/Wrappable.h"
 #include "game/backend/MapObject.h"
@@ -10,8 +11,11 @@
 
 #include "types/Buffer.h"
 
+namespace game::backend::diplomacy { class Knowledge; }
+
 namespace game {
 namespace backend {
+class Game;
 
 namespace base { class Base; }
 
@@ -67,9 +71,20 @@ public:
 	void SetOrder( order_t order );
 	bool CanTransfer() const;
 	bool CanConvoy() const;
-	int64_t GetTerraformHome() const { return m_terraform_home; }
-	void Transfer( GSE_CALLABLE, slot::Slot* recipient );
 	void LoseCapturedHome( const base::Base* surviving );
+	uint32_t SpottingMask() const;
+	bool CanRefuel( Game& game ) const;
+	std::vector<Unit*> CarriedUnits() const;
+	bool AdvanceFlight( Game& game );
+	void AdvanceDomainOrders( GSE_CALLABLE, Game& game, diplomacy::Knowledge& knowledge );
+	int64_t VehicleSlot() const { return m_vehicle_slot; }
+	int CargoCapacity() const;
+	int FieldSubversionCost() const;
+	std::vector<Unit*> Passengers() const;
+	void BoardTransport();
+	void RestoreCargo( int64_t carrier, bool boarded );
+	int64_t GetTerraformHome() const { return m_terraform_home; }
+	void Transfer( GSE_CALLABLE, slot::Slot* recipient, int64_t home = 0 );
 	void SetHomeFromProduction( const base::Base* base );
 	struct height_payment_t {
 		std::string policy, fee_policy, terrain_identity;
@@ -116,6 +131,24 @@ public:
 private:
 	friend class map::tile::TileManager;
 	UnitManager* const m_um;
+	int64_t m_vehicle_slot = -1;
+	int64_t m_carrier = -1;
+	bool m_boarded = false;
+	bool m_away_turn = false;
+	struct CaptureReceipt {
+		int64_t token = 0, home = 0, energy = 0;
+		size_t turn = 0;
+		std::shared_ptr<Unit*> target;
+		map::tile::Tile* origin = nullptr;
+		slot::Slot* owner = nullptr;
+		movement_t movement = 0;
+		bool moved = false;
+		order_t order = order_t::NO_ORDERS;
+		std::string actor_state, target_state;
+	} m_capture;
+	int64_t CaptureTarget( GSE_CALLABLE, int64_t target_id, bool marine );
+	void UndoCapture( GSE_CALLABLE, int64_t token );
+	void SetAllegiance( GSE_CALLABLE, slot::Slot* owner, int64_t home );
 	order_t m_order = order_t::NO_ORDERS;
 	work_state_t m_work;
 	struct {

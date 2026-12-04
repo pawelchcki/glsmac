@@ -45,7 +45,7 @@ int64_t Catalog::Slot( const std::string& choice ) {
 	const auto* last = choice.data() + ( end == std::string::npos ? choice.size() : end );
 	int64_t id = -1;
 	const auto parsed = std::from_chars( choice.data() + prefix.size(), last, id );
-	return parsed.ec == std::errc{} && parsed.ptr == last && id >= 64 && id < 512 ? id : -1;
+	return parsed.ec == std::errc{} && parsed.ptr == last && ( id == 3 || ( id >= 64 && id < 512 ) ) ? id : -1;
 }
 
 const Design* Catalog::FindChoice( const std::string& choice ) const {

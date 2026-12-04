@@ -54,6 +54,7 @@ public:
 	bool HasReadyUnit( size_t owner_id ) const;
 	bool HasPendingMovement( size_t owner_id ) const;
 
+	int64_t NextVehicleSlot() const;
 	void ProcessUnprocessed( GSE_CALLABLE );
 	void PushUpdates();
 

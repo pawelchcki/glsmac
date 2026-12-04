@@ -17,6 +17,7 @@ const validate_tiles = (actor, src_tile, dst_tile) => {
  if (src_tile == dst_tile) { return 'Source tile is same as destination tile'; }
  if (src_tile.is_locked()) { return 'Source tile is locked'; }
  if (dst_tile.is_locked()) { return 'Destination tile is locked'; }
+ if (actor.boarded == true) { return 'Unload the unit before moving'; }
  if (actor.is_immovable) { return 'Unit is immovable'; }
 };
 const validate_edge = (game, actor, src_tile, dst_tile) => {
@@ -25,6 +26,7 @@ const validate_edge = (game, actor, src_tile, dst_tile) => {
  if (actor.is_water && dst_tile.is_land) {
   if (!owned_port(game,actor,dst_tile) || (!src_tile.is_water && !owned_port(game,actor,src_tile))) { return 'Water units can\'t move to land tile'; }
  }
+ if (#include('../zone_of_control')(game,actor,src_tile,dst_tile)) { return 'Cannot move between enemy zones of control'; }
  for (occupant of dst_tile.get_units()) {
   if (!friendly(game, actor.owner, occupant.owner)) { return 'Destination tile contains foreign units (combat not implemented yet)'; }
  }

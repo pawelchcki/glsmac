@@ -134,7 +134,8 @@ const tick_apply = (game, unit, action, receipt, prepared_job) => {
 		prepared_height = height.plan(game,unit,action);
 		if (!prepared_height.supported || !#is_defined(previous.height) || previous.height.terrain_identity != prepared_height.identity) { throw Error('Paid elevation work no longer matches its sealed terrain'); }
 	}
-	if (completed + 2 >= required) {
+	const rate = #include('./unit_abilities').work_rate(unit, action);
+	if (completed + rate >= required) {
 		const worker_ids = [];
 		if (height.known(action)) { for (member of receipt.group) { worker_ids :+ (member.unit.id + 0); } } else if (cooperative_plan != null) { for (member of receipt.cohort) { worker_ids :+ (member.unit.id + 0); } } else { worker_ids :+ unit.id + 0; }
 		terrain_receipt = game.get_tm().apply_terrain(height.known(action) ? prepared_height.patches : (cooperative_plan != null ? cooperative_plan.patches : effects.plan(game,unit,action)),worker_ids);
@@ -153,13 +154,13 @@ const tick_apply = (game, unit, action, receipt, prepared_job) => {
 		unit.set_terraforming(empty());
 	} else {
 		const own_next = cooperative_plan != null ? own_completed : completed;
-		const next = {action: action, work_units: own_next + 2, required_work: required, last_turn: game.get_turn(),
+		const next = {action: action, work_units: own_next + rate, required_work: required, last_turn: game.get_turn(),
 			previous_work_units: own_next, previous_movement: movement, previous_moved: moved, tile_x: tile.x, tile_y: tile.y, active: true};
 		if (cooperative_plan != null) { next.job = cooperative_plan.job; }
 		if (height.known(action)) { next.height = previous.height; }
 		unit.set_terraforming(next);
 		if (height.known(action)) {
-			for (member of receipt.group) { if (member.unit.id != unit.id) { const shared = member.unit.get_terraforming(); shared.work_units = completed + 2; member.unit.set_terraforming(shared); } }
+			for (member of receipt.group) { if (member.unit.id != unit.id) { const shared = member.unit.get_terraforming(); shared.work_units = completed + rate; member.unit.set_terraforming(shared); } }
 		}
 	}
 	unit.movement = 0.0; unit.moved_this_turn = true;
@@ -194,7 +195,7 @@ return {
 		const error = validate_selection(e); if (#is_defined(error)) { return height.failure(error); }
 		return height.quote(e.game,#include('./unit_orders').resolve(e.game,e.data),e.data.action);
 	},
-	describe: describe,
+	describe: describe, eligible: eligible,
 	cohort_state:cooperation.state,
 	prerequisite_error: prerequisite_error,
 	needs_confirmation: needs_confirmation,

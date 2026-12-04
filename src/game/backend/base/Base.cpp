@@ -107,7 +107,7 @@ static const production::Unit* ResolveUnitProduction( Game* game, slot::Slot* ow
 	const auto* def = game->GetUM() ? game->GetUM()->GetUnitDef( recipe->unit_id ) : nullptr;
 	// Resolve the live price even for a same-project preview, so overflow is
 	// rejected consistently before selection or production state can change.
-	return def && def->m_type == unit::DT_STATIC && ( def->GetMovementType() == unit::MT_LAND || ( def->GetMovementType() == unit::MT_WATER && def->CanTerraform() ) || workshop::Catalog::Slot( recipe->unit_id ) >= 64 ) && recipe->GetMineralCost( game, owner->GetPlayer() ) >= 0 ? recipe : nullptr;
+	return def && def->CanProduce() && recipe->GetMineralCost( game, owner->GetPlayer() ) >= 0 ? recipe : nullptr;
 }
 
 void Base::ValidateInitialProduction( GSE_CALLABLE, Game* game, Player* player, const ProductionState& state ) {
@@ -213,7 +213,7 @@ int64_t Base::GetProductionSwitchLoss( GSE_CALLABLE, const std::string& choice_i
 	// can be built from idle, but cannot preview a retool charge.
 	const auto declared = []( const FacilityDef* facility ) {
 		return !facility || facility->m_cost_rows > 0 || facility->m_id == "HEADQUARTERS" || facility->m_id == "RECYCLING_TANKS" ||
-			facility->m_id == "COMMAND_CENTER" || facility->m_id == "SKUNKWORKS" || IsSecretProject( facility->m_id );
+			facility->m_id == "COMMAND_CENTER" || facility->m_id == "SKUNKWORKS" || facility->m_id == "PERIMETER_DEFENSE" || IsSecretProject( facility->m_id );
 	};
 	if ( !declared( def ) || !declared( previous_def ) ) { GSE_ERROR( gse::EC.GAME_ERROR, "Unclassified facility production switch" ); }
 	const auto role = m_owner->GetPlayer()->GetRole();

@@ -2,11 +2,11 @@ return {
 	init: (p) => {
 		this.rows = []; this.texts = []; this.generation = 0; this.selected = 0;
 		const data = p.create(' ', 500, 160, (body, cb) => { this.body = body; this.finish = cb; });
-		this.header = data.header_text;
+		this.header = data.header_text; this.layout = data; this.header_height = data.height - 160;
 		data.on_keydown = (e) => {
 			if (e.modifiers != {}) { return false; }
 			if (e.code == 'UP') { this.select(0); return true; }
-			if (e.code == 'DOWN') { this.select(1); return true; }
+			if (e.code == 'DOWN') { this.select(#sizeof(this.rows) > 1 ? 1 : 0); return true; }
 			if (e.code == 'ENTER') { this.finish(this.selected == 1); return true; }
 			return false;
 		};
@@ -37,7 +37,9 @@ return {
 			row.on('click', (e) => { if (this.generation == generation) { this.select(choice); } return true; });
 			this.rows :+ row; index++;
 		}
-		this.ok = this.body.button({class: 'game-popup-button', text: 'OK', top: 133, left: 10, right: 10, is_ok: true});
+		const button_top = #max(133,top + index * 24 + 6);
+		this.body.height = button_top + 27; this.layout.height = this.header_height + button_top + 27;
+		this.ok = this.body.button({class: 'game-popup-button', text: 'OK', top: button_top, left: 10, right: 10, is_ok: true});
 		this.ok.on('click', (e) => { if (this.generation == generation) { this.finish(this.selected == 1); } return true; });
 		this.select(0);
 	},

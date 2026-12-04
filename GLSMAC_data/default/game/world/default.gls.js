@@ -118,7 +118,12 @@ return (game) => {
 		});
 		let initial_project = #undefined;
 		let initial_rows = 0;
-		if (!faction.is_naval) {
+		if (faction.is_naval) {
+			const scout = starting_units[2];
+			game.event('add_production_choice',{player:player,id:scout.choice,data:{type:'unit',id:scout.id,
+				cost:scout.rows * 10,cost_rows:scout.rows,population_cost:0}});
+			initial_project = scout.choice + ''; initial_rows = scout.rows + 0;
+		} else {
 			for (unit of starting_units) {
 				let available = unit.prerequisite == 'None';
 				for (token of faction.starting_technologies) { if (token == unit.prerequisite) { available = true; } }
@@ -178,11 +183,20 @@ return (game) => {
 		}
 		game.event('spawn_base', headquarters);
 
-		// The basic land inventory is one conventional Scout; expansion pods
-		// are constructed. Naval starting inventory remains uncalibrated.
+		const spawn_grants = () => {
+			const grants = game.get('domain_starting_units');
+			if (#is_defined(grants) && #is_defined(grants[faction.id])) {
+				for (id of grants[faction.id]) {
+					game.event('spawn_unit',{owner:player,tile:tile,type:id + '',health:1.0,morale:1});
+				}
+			}
+		};
+		if (faction.is_naval) { spawn_grants(); }
+		// Naval openings use the installed Escape Pod and Unity Gunship.
 		let type = 'ScoutPatrol';
 		if (faction.is_naval) {
-			type = 'SeaLurk';
+			type = game.get_um().has_unit_definition('UnityGunship') ? 'UnityGunship' : 'SeaLurk';
+			if (game.get_um().has_unit_definition('SeaEscapePod')) { game.event('spawn_unit',{owner:player,tile:tile,type:'SeaEscapePod',health:1.0,morale:1}); }
 		}
 		game.event('spawn_unit', {
 			owner: player,
@@ -192,6 +206,7 @@ return (game) => {
 			morale: 1,
 		});
 
+		if (!faction.is_naval) { spawn_grants(); }
 		const colony_grants = game.get('starting_colony_pods');
 		if (tile.is_land && #is_defined(colony_grants) && #is_defined(colony_grants[faction.id])) {
 			for (let i = 0; i < colony_grants[faction.id]; i++) {

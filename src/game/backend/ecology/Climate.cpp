@@ -150,6 +150,11 @@ void TileManager::ChangeSeaLevel( GSE_CALLABLE, const int64_t old_level, const i
 					if ( occupant->m_def->GetMovementType() == unit::MT_LAND ) { drowned.push_back( id ); }
 				}
 			}
+			if ( tile->is_water_tile && !water && !tile->base ) {
+				for ( const auto& [id, occupant] : tile->units ) {
+					if ( occupant->m_def->GetMovementType() == unit::MT_WATER ) { drowned.push_back( id ); }
+				}
+			}
 			changes.push_back( { tile, static_cast< elevation_t >( center ), water, improvements } );
 			auto update = tile->PrepareWrappedTerrain( GSE_CALL, { static_cast< elevation_t >( center ), water,
 				tile->moisture, tile->rockiness, tile->features, tile->bonus, improvements } );

@@ -184,7 +184,7 @@ void Player::AddProductionChoice( GSE_CALLABLE, const std::string& id, const gse
 		const auto& unit_id = static_cast< gse::value::String* >( id_it->second )->value;
 		const auto* um = GetGame()->GetUM();
 		const auto* def = um ? um->GetUnitDef( unit_id ) : nullptr;
-		if ( !def || def->m_type != unit::DT_STATIC || ( def->GetMovementType() != unit::MT_LAND && !( def->GetMovementType() == unit::MT_WATER && def->CanTerraform() ) && workshop::Catalog::Slot( def->m_id ) < 64 ) ) { GSE_ERROR( gse::EC.GAME_ERROR, "Unit production requires a static land unit or naval worker" ); }
+		if ( !def || !def->CanProduce() ) { GSE_ERROR( gse::EC.GAME_ERROR, "Unsupported production unit definition" ); }
 		const auto integer = [ & ]( const std::string& key ) {
 			const auto it = data.find( key );
 			if ( it == data.end() || it->second->type != gse::VT_INT ) { GSE_ERROR( gse::EC.GAME_ERROR, "Unit production needs integer " + key ); }
@@ -269,8 +269,9 @@ gse::value::Array* Player::GetProductionChoices( GSE_CALLABLE, const base::Base*
 			const auto* recipe = static_cast< const base::production::Unit* >( choice );
 			const auto* um = GetGame()->GetUM();
 			const auto* def = um ? um->GetUnitDef( recipe->unit_id ) : nullptr;
-			if ( !def || def->m_type != unit::DT_STATIC || ( def->GetMovementType() != unit::MT_LAND && !( def->GetMovementType() == unit::MT_WATER && def->CanTerraform() ) && workshop::Catalog::Slot( def->m_id ) < 64 ) ) { continue; }
-			if ( city && !current && workshop::Catalog::Slot( recipe->unit_id ) >= 64 && !city->GetUnitProductionTile( def ) ) { continue; }
+			if ( !def || !def->CanProduce() ) { continue; }
+			const bool authored = workshop::Catalog::Slot( def->m_id ) >= 64;
+			if ( city && !current && ( authored || def->abilities.weapon == 19 ) && !city->GetUnitProductionTile( def ) ) { continue; }
 			choices.push_back( VALUEEXT( gse::value::Object, GSE_CALL, {
 				{ "id", VALUE( gse::value::String,, id ) }, { "type", VALUE( gse::value::String,, "unit" ) },
 				{ "unit_id", VALUE( gse::value::String,, recipe->unit_id ) }, { "name", VALUE( gse::value::String,, row && row->slot >= 64 ? row->name : def->m_name ) },

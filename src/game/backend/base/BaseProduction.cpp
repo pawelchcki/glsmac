@@ -28,12 +28,14 @@ map::tile::Tile* Base::GetUnitProductionTile( const unit::Def* def ) const {
 		for ( const auto& entry : tile->units ) { if ( entry.second->m_owner != m_owner ) { return false; } }
 		return true;
 	};
-	if ( def->GetMovementType() == unit::MT_LAND ) { return !m_tile->is_water_tile && !m_tile->IsLocked() ? m_tile : nullptr; }
+	if ( def->GetMovementType() == unit::MT_LAND ) { return ( !m_tile->is_water_tile || def->m_id == "ScoutPatrol" ) && !m_tile->IsLocked() ? m_tile : nullptr; }
 	if ( def->GetMovementType() == unit::MT_AIR && workshop::Catalog::Slot( def->m_id ) >= 64 ) { return allowed( m_tile ) ? m_tile : nullptr; }
-	if ( def->GetMovementType() != unit::MT_WATER || ( !def->CanTerraform() && workshop::Catalog::Slot( def->m_id ) < 64 ) ) { return nullptr; }
+	if ( def->GetMovementType() != unit::MT_WATER || ( !def->CanTerraform() && def->abilities.weapon != 19 && workshop::Catalog::Slot( def->m_id ) < 64 ) ) { return nullptr; }
 	if ( m_tile->is_water_tile ) { return allowed( m_tile ) ? m_tile : nullptr; }
 	for ( auto* tile : { m_tile->W, m_tile->NW, m_tile->N, m_tile->NE, m_tile->E, m_tile->SE, m_tile->S, m_tile->SW } ) {
-		if ( tile && tile->is_water_tile && allowed( tile ) ) { return tile; }
+		if ( tile && tile->is_water_tile && allowed( tile ) ) {
+			return def->abilities.chassis >= 0 && allowed( m_tile ) ? m_tile : tile;
+		}
 	}
 	return nullptr;
 }
@@ -103,6 +105,16 @@ Base::ProductionResult Base::CompleteUnitProduction( GSE_CALLABLE, const Product
 			!m_facilities.contains( "RECYCLING_TANKS" ) && m_owner->GetPlayer()->GetProductionChoice( "RECYCLING_TANKS" ) ) {
 			const auto* tanks = bm->GetFacilityDef( "RECYCLING_TANKS" );
 			if ( tanks && tanks->IsAvailable( m_game, m_owner->GetPlayer() ) ) { m_production.choice_id = "RECYCLING_TANKS"; }
+		}
+		if ( def->abilities.weapon == 19 && ( m_faction->m_flags & faction::Faction::FF_NAVAL ) && m_owner->GetPlayer()->GetRole() == Player::PR_COMPUTER &&
+			record->previous.waiting.empty() && m_production.choice_id == record->previous.choice_id ) {
+			for ( const auto& [slot, candidate] : catalog.designs ) {
+				const auto choice = "WORKSHOP_" + std::to_string( slot );
+				if ( !candidate.obsolete && candidate.chassis == 3 && candidate.weapon == 17 && m_owner->GetPlayer()->GetProductionChoice( choice ) ) {
+					m_production.choice_id = choice;
+					break;
+				}
+			}
 		}
 		created = std::make_unique< unit::Unit >( GSE_CALL, um, record->unit_id, def, m_owner, destination, def->m_movement_per_turn, morale, 1.0f, false );
 		created->SetHomeFromProduction( this );

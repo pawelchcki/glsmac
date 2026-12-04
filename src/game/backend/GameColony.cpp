@@ -31,7 +31,8 @@ std::string Game::ValidateFoundBaseUnit( const int64_t unit_id, const int64_t ca
 	const auto* unit = m_um->GetUnit( unit_id );
 	if ( !unit ) { return "Colony unit no longer exists"; }
 	if ( !unit->m_owner || unit->m_owner->GetIndex() != size_t( caller ) || !unit->m_owner->GetPlayer() ) { return "Colony unit belongs to another player"; }
-	if ( unit->m_def->m_id != "ColonyPod" || unit->m_def->GetMovementType() != unit::MT_LAND ) { return "Unit cannot found a land base"; }
+	const bool sea = unit->m_def->GetMovementType() == unit::MT_WATER;
+	if ( unit->m_def->m_id != "ColonyPod" && unit->m_def->m_id != "SeaEscapePod" && !unit->m_def->m_id.ends_with( "/colony" ) ) { return "Unit cannot found a land base"; }
 	const auto* player = unit->m_owner->GetPlayer();
 	// Offline rivals act during host upkeep after their automatic turn-complete marker.
 	const bool computer_upkeep = player->GetRole() == Player::PR_COMPUTER && m_state->IsMaster() &&
@@ -39,7 +40,7 @@ std::string Game::ValidateFoundBaseUnit( const int64_t unit_id, const int64_t ca
 	if ( player->IsTurnCompleted() && !computer_upkeep ) { return "Player has completed the turn"; }
 	if ( !std::isfinite( unit->m_movement ) || unit->m_movement <= 0 || !std::isfinite( unit->m_health ) || unit->m_health <= 0 || unit->m_animation_id ) { return "Colony unit is not ready"; }
 	const auto* tile = unit->GetTile();
-	if ( !tile || tile->is_water_tile || tile->base || tile->IsLocked() ) { return "Base needs an unlocked empty land tile"; }
+	if ( !tile || tile->is_water_tile != sea || tile->base || tile->IsLocked() ) { return sea ? "Sea base needs an unlocked empty water tile" : "Base needs an unlocked empty land tile"; }
 	for ( const auto& entry : tile->units ) {
 		if ( entry.second->m_owner != unit->m_owner ) { return "Foreign units occupy the founding tile"; }
 	}

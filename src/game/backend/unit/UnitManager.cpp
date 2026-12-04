@@ -146,6 +146,12 @@ void UnitManager::SpawnUnit( GSE_CALLABLE, Unit* unit ) {
 }
 
 void UnitManager::DespawnUnit( GSE_CALLABLE, const size_t unit_id ) {
+	if ( auto* ship = GetUnit( unit_id ) ) {
+		for ( auto* passenger : ship->CarriedUnits() ) {
+			passenger->SetOrder( order_t::NO_ORDERS );
+			RefreshUnit( GSE_CALL, passenger );
+		}
+	}
 	delete DetachUnit( GSE_CALL, unit_id );
 }
 
@@ -328,6 +334,22 @@ WRAPIMPL_BEGIN( UnitManager )
 				return VALUE( gse::value::Bool,, manager->HasReadyUnit( static_cast< size_t >( owner_id ) ) );
 			} )
 		},
+		{ "supported_units", NATIVE_CALL( this ) {
+			N_EXPECT_ARGS( 1 ); N_GETVALUE( home, 0, Int );
+			gse::value::array_elements_t result;
+			for ( const auto& [id, unit] : m_units ) {
+				if ( home > 0 && unit->GetTerraformHome() == home ) { result.push_back( unit->Wrap( GSE_CALL ) ); }
+			}
+			return VALUE( gse::value::Array,, result );
+		} ) },
+		{ "ordinary_support", NATIVE_CALL( this ) {
+			N_EXPECT_ARGS( 1 ); N_GETVALUE( home, 0, Int );
+			int64_t count = 0;
+			for ( const auto& [id, unit] : m_units ) {
+				if ( home > 0 && unit->GetTerraformHome() == home && !unit->m_def->abilities.Has( 16 ) ) { ++count; }
+			}
+			return VALUE( gse::value::Int,, count );
+		} ) },
 		{ "get_units_of_type", NATIVE_CALL( this ) {
 			N_EXPECT_ARGS(1); N_GETVALUE(id, 0, String);
 			gse::value::array_elements_t result;

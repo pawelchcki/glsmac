@@ -78,10 +78,12 @@ return (glsmac) => {
 			#include('ecology').configure(game);
 			#include('computer_production').configure(game);
 			#include('computer_colony').configure(game);
+			#include('domain_upkeep').configure(game);
 			#include('event/computer_social_policy').configure(game);
 
 			resources.define(game);
 			const starting_rules = unit_rules.parse(document);
+			if (#is_defined(starting_units.domains)) { game.set('domain_starting_units',starting_units.domains); }
 			#include('./probe_rules').configure(game, starting_units, starting_rules.probe_team);
 			game.set('starting_unit_rules', unit_rules.materialize(um, starting_rules));
 			#include('./computer_crawler').configure(game, starting_units.crawlers, starting_rules.crawler);

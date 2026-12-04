@@ -234,6 +234,7 @@
     {"id":"startup-production-epoch","script":"GLSMAC_data/tests/startup_production_epoch.gls.js","domains":["gameplay","economy"],"evidence":"glsmac-regression"},
     {"id":"startup-production-zero-credit","script":"GLSMAC_data/tests/startup_production_zero_credit.gls.js","domains":["gameplay","economy"],"evidence":"glsmac-regression"},
     {"id":"workshop-research-native","script":"GLSMAC_data/tests/workshop_research_native.gls.js","domains":["gameplay","economy"],"evidence":"glsmac-regression"},
+    {"id":"unit-domains-native","script":"GLSMAC_data/tests/unit_domains_native.gls.js","domains":["gameplay"],"evidence":"glsmac-regression"},
     {"id":"workshop-catalog-native","script":"GLSMAC_data/tests/workshop_catalog_native.gls.js","domains":["gameplay","economy","ui"],"evidence":"glsmac-regression"},
     {"id":"workshop-operations-native","script":"GLSMAC_data/tests/workshop_operations_native.gls.js","domains":["gameplay","economy","ui"],"evidence":"glsmac-regression"},
     {"id":"design-workshop-ui","script":"GLSMAC_data/tests/design_workshop_ui.gls.js","domains":["gameplay","economy","ui"],"evidence":"glsmac-regression"},

@@ -48,12 +48,13 @@ const order_state = (game,unit) => {
 	const tile = unit.get_tile();
 	return {version:1,id:unit.id + 0,owner:unit.owner + 0,turn:game.get_turn() + 0,x:tile.x + 0,y:tile.y + 0,
 		definition:unit.def,health:unit.health + 0.0,morale:unit.morale + 0,home:unit.get_terraform_home(),
-		order:unit.get_order(),plan:unit.get_automation(),work:unit.get_terraforming(),recovery:unit.get_terraforming_recovery(),
+		order:unit.get_order(),carrier:unit.carrier,boarded:unit.boarded,plan:unit.get_automation(),work:unit.get_terraforming(),recovery:unit.get_terraforming_recovery(),
 		movement:unit.movement + 0.0,moved:unit.moved_this_turn == true};
 };
 const restore_order_state = (unit,state) => {
 	unit.set_automation(state.plan); unit.set_terraforming(state.work); unit.set_terraforming_recovery(state.recovery);
 	if (state.order != 'TERRAFORM' && state.order != 'AUTOMATE') { unit.set_order(state.order); }
+	if (#typeof(unit.restore_cargo) == 'Callable') { unit.restore_cargo(state.carrier, state.boarded); }
 	unit.movement = state.movement; unit.moved_this_turn = state.moved;
 };
 const automation_cancel_error = (e,unit) => {
@@ -74,6 +75,7 @@ const ordinary_apply = (e,target,cancel_work) => {
 		if (operation.cancel_automation) { #include('./terraforming_automation').cancel(e.game,unit); }
 		else if (operation.cancel_terraforming) { #include('./terraforming').cancel(e.game,unit); }
 		unit.set_order(operation.order);
+		if (operation.order == 'SENTRY' && #typeof(unit.board_transport) == 'Callable') { unit.board_transport(); }
 	} catch { : (failure) => {
 		restore_order_state(unit,original); throw Error('Unit order failed: ' + failure.reason);
 	} }
@@ -93,6 +95,7 @@ const ordinary_rollback = (e) => {
 
 return {
 	resolve: resolve,
+	order_state: order_state,
 	validate: validate,
 	apply_unit: (e, movement_required) => {
 		const error = validate(e, movement_required);
