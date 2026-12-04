@@ -337,7 +337,8 @@ def replay(args):
         compiled = [(c["id"],*generate(s,c,r)) for s,c,r in selected]
         if not any(suite == args.case for suite, _, _ in selected):
             compiled.extend(row for row in flags_cases() if not args.case or args.case == "flags" or args.case in row[0])
-            compiled.extend(row for row in editor_cases() if not args.case or args.case == 'editors' or args.case in row[0])
+            if not args.skip_editors:
+                compiled.extend(row for row in editor_cases() if not args.case or args.case == 'editors' or args.case in row[0])
         if not compiled: raise ValueError("No matching cases")
         if args.validate_only:
             print(f"Validated {len(compiled)} case inputs (no candidate execution)")
@@ -429,6 +430,7 @@ def replay(args):
 if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runtime",type=Path,default=ROOT/"build/wasm/bin/GLSMAC.js")
+    parser.add_argument("--skip-editors", action="store_true", help="editor cases are being replayed separately")
     parser.add_argument("--case",help="run one suite or matching case IDs")
     parser.add_argument("--validate-only",action="store_true")
     replay(parser.parse_args())

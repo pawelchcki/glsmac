@@ -20,7 +20,7 @@ const prefs = (width,page) => {
 	const panel = manager.popup_defs.preferences;
 	const capture = (step) => {
 		const window = manager.popups.preferences.el; const controls = {}; const sliders = {};
-		const x = window.left + 3; const y = window.top + 3;
+		const x = window.left + panel.body.left; const y = window.top + panel.body.top;
 		let i = 0;
 		for (node of panel.body.children) {
 			if (!node.removed && node.kind == 'button' && node.text != '' && node.text != 'X') {

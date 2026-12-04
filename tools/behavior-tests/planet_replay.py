@@ -61,7 +61,7 @@ def sea_row(suite, fixture, checkpoints):
         height = int(re.search(r"\d+", entries[name]["label"])[0]) * (-1 if name == "depth" else 1)
     focused = next(r for r in sample if r[1:3] == focus)
     return dict(tiles=tiles, shore=shore, city=city, population=fixture.get("population", 1),
-                dome=fixture.get("pressure_dome_preinstalled", False),
+                nutrients=fixture.get("nutrients", 0), dome=fixture.get("pressure_dome_preinstalled", False),
                 pending=prepared["sea_level"]["pending"], progress=fixture["initial_progress"],
                 expected=dict(schedule=[schedule[k] for k in ("sea_level", "pending", "progress")],
                               tiles=[[r[1], r[2], r[3] >> 5 < 3] for r in sample],

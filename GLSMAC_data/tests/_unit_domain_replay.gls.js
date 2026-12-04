@@ -234,9 +234,20 @@ const production = (row) => {
 	if (!pirate) { catalog.designs :+ recipe; }
 	const definition = project + '/3/19/' + #to_string(recipe.armor) + '/1/-1/-1';
 	f.with_write(() => {
+		// Both projections start at the prepared MY2103 production boundary.
+		game.advance_turn(2); game.advance_turn(3);
 		const sea = pirate ? city : tm.get_tile(20,66);
 		tm.apply_terrain([{x:sea.x,y:sea.y,canonical:{is_water:true,elevation:(0 - 240)}}],[]);
-		base = game.bm.spawn_base(owner,city,{facilities:['HEADQUARTERS']}); base.create_pop({type:'DOCTOR'});
+		base = game.bm.spawn_base(owner,city,{facilities:['HEADQUARTERS']});
+		const pop = base.create_pop({type:'DOCTOR'});
+		if (pirate) {
+			// Supply the two worked minerals alongside the capital square's one.
+			const worked = tm.get_tile(city.x + 1,city.y + 1);
+			const improvements = tm.get_terrain_state(worked.x,worked.y).terraforming;
+			improvements.forest = true;
+			tm.apply_terrain([{x:worked.x,y:worked.y,terraforming:improvements}],[]);
+			game.get('f_base_pop_work_tile')(base,pop,worked);
+		}
 		service.sync(game,owner,null,catalog);
 		if (pirate) { owner.add_production_choice('SCOUT_PATROL',{type:'unit',id:'ScoutPatrol',cost:10,cost_rows:1,population_cost:0}); }
 		scout = game.um.spawn_unit({def:'ScoutPatrol',owner:owner,tile:city,health:1.0,morale:1});
@@ -245,25 +256,24 @@ const production = (row) => {
 			scout.set_order('SENTRY'); scout.board_transport();
 			game.um.despawn_unit(old.id);
 		}
-		base.restore_production({choice_id:pirate ? 'SCOUT_PATROL' : project,minerals:pirate ? 1 : row.stock,last_processed_turn:1},'');
+		base.restore_production({choice_id:pirate ? 'SCOUT_PATROL' : project,minerals:pirate ? row.before : row.stock,last_processed_turn:game.get_turn()},'');
 	});
 	game.set('technology_rules',[]); game.set('technologies_initialized',true);
 	let selection = ''; const slot = game.um.get_unit(scout.id).carrier + 0;
 	f.with_write(() => {
-		game.advance_turn(2);
 		if (pirate) {
-			const e = {caller:0,data:{turn_id:2,player_id:6}}; e.game = game;
+			const e = {caller:0,data:{turn_id:game.get_turn(),player_id:owner.id}}; e.game = game;
 			#include('../default/game/event/computer_base_production').apply(e);
 			selection = base.get_production().choice_id + '';
-			const before = base.get_production(); before.minerals = row.stock; base.restore_production(before,'');
+			const prepared = base.get_production();
+			test.assert(prepared.minerals == row.before,'Foil stock before the declared mineral input');
+			prepared.minerals = row.stock; base.restore_production(prepared,'');
 		}
-		game.advance_turn(3);
-		base.process_production(3,pirate ? 3 : 1);
+		game.advance_turn(4);
 	});
 	let ship = null; for (unit of city.get_units()) { if (unit.def == definition) { ship = unit; } }
 	if (pirate) {
 		test.assert(ship != null,'Pirate Foil was produced');
-		f.with_write(() => { game.advance_turn(4); });
 		const next = base.get_production().choice_id;
 		return {choice:selection,minerals:base.get_production().minerals,next:next,
 			tile:[ship.get_tile().x + 0,ship.get_tile().y + 0],home:ship.get_production_home() == base.id,
@@ -290,8 +300,8 @@ const support = (row) => {
 		owner.add_production_choice('WORKSHOP_64',{type:'unit',id:clean,cost:10,cost_rows:1,population_cost:0});
 		for (let n = 0; n < 3; n++) {
 			const project = n == 2 && row.clean ? 'WORKSHOP_64' : 'SCOUT_PATROL';
-			city.restore_production({choice_id:project,minerals:0,last_processed_turn:n + 1},'');
-			game.advance_turn(n + 2); city.process_production(n + 2,10);
+			city.restore_production({choice_id:project,minerals:10,last_processed_turn:n + 1},'');
+			game.advance_turn(n + 2);
 		}
 	});
 	return {roster:#sizeof(game.um.supported_units(city.id)),cost:city.get_consumption().MINERALS};

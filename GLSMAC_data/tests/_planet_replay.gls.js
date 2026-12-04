@@ -19,6 +19,7 @@ const prepare = (row) => {
 		}
 		const facilities = ['HEADQUARTERS']; if (row.dome) { facilities :+ 'PRESSURE_DOME'; }
 		const base = game.bm.spawn_base(player,center,{facilities:facilities});
+		if (#is_defined(row.nutrients)) { base.set('accumulated_nutrients',row.nutrients); }
 		for (let i = 0; i < row.population; i++) { base.create_pop({type:'DOCTOR'}); }
 		const tile = row.shore ? tm.get_tile(21,67) : center;
 		game.um.spawn_unit({def:'ScoutPatrol',owner:player,tile:tile,morale:1,health:1.0});

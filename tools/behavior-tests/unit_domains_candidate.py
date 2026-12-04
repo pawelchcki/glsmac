@@ -204,7 +204,7 @@ def main():
                 method = "production"
                 capital = next(b for b in state["bases"] if [b["x"], b["y"]] == fixture["capital"])
                 ship = next(u for u in state["units"] if u["prototype_id"] == 3)
-                setup = dict(mode="pirate", city=fixture["capital"], stock=fixture["after"])
+                setup = dict(mode="pirate", city=fixture["capital"], before=fixture["before"], stock=fixture["after"])
                 result = dict(choice=f"WORKSHOP_{fixture['project_id']}", minerals=capital["resources"]["minerals"],
                               next=f"WORKSHOP_{capital['project']['id']}", tile=[ship["x"], ship["y"]],
                               home=ship["home_native_slot"] == capital["native_slot"], spent=ship["movement_spent_thirds"])

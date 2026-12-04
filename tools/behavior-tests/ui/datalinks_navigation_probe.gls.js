@@ -1,6 +1,7 @@
 const behavior = #include('./_behavior');
 behavior.scenario('navigate the mounted Datalinks article browser', () => {
 	const display = #include('./_ui_mocks').display();
+	display.ui.get_width = () => { return compact ? 800 : 1024; };
 	display.ui.get_height = () => { return compact ? 600 : 768; };
 	const body = display.root.panel({}); const popup = #include('../default/ui/parts/game/popup/datalinks');
 	let closed = false;

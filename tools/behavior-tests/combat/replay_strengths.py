@@ -1,6 +1,7 @@
 """Replay all ordered raw-strength calls against the staged candidate policy."""
 import argparse
 import json
+import os
 from pathlib import Path
 import subprocess
 
@@ -35,7 +36,7 @@ process.stdout.write(JSON.stringify(results));
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--stage", type=Path, default=ROOT / "build/wasm/bin/scripts")
+    parser.add_argument("--stage", type=Path, default=Path(os.environ.get("WASM_APP_DIR", ROOT / "build/wasm/bin")) / "scripts")
     stage = parser.parse_args().stage
     package = json.loads((stage / "manifest.json").read_text())["root"]
     cases = json.loads((HERE / "basic-strengths-cases.json").read_text())["cases"]
