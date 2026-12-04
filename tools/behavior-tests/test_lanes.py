@@ -34,6 +34,9 @@ class LaneTests(unittest.TestCase):
 
     def test_hot_scope_is_bounded_and_pending_is_separate(self):
         self.assertEqual(set(self.manifest['kinds']['regression']['hot']), {
+            'ai-opening-variants', 'stock-colony-guides', 'campaign-subactions', 'classic-city-reports',
+            'compact-rename-replay', 'compact-report-replay', 'compact-restart-replay', 'editor-compact-replay',
+            'wave10-dogpile', 'wave10-multiplayer', 'media-traces', 'screen-layout', 'w12-world-locations', 'widget-registry',
             'ai-expansion-census', 'ai-land-orders', 'ai-opening-economy', 'ai-world-round', 'endgame-routes',
             'hotseat-resume', 'scenario-editor', 'stockpile-save', 'victory-conditions', 'wave7-hotseat', 'world-archive',
             'map-presentation', 'base-facilities-conquest', 'base-governor', 'base-management-reports', 'base-production-economy', 'unit-domains-native',
@@ -89,7 +92,7 @@ class LaneTests(unittest.TestCase):
                 self.assertFalse(identifiers & set(self.manifest['kinds'][kind]['hot']))
         self.assertEqual((len(self.manifest['kinds']['regression']['hot']),
                           len(self.manifest['kinds']['regression']['stable']),
-                          len(self.known['regression'])), (107, 110, 217))
+                          len(self.known['regression'])), (121, 110, 231))
         for lane, expected in [('hot', (11, 44)), ('stable', (49, 711)), ('all', (60, 755))]:
             inventory = lanes.describe('ui', lanes.select('ui', self.known['ui'], lane, self.manifest))
             self.assertEqual((inventory['suites'], inventory['cases']), expected)
