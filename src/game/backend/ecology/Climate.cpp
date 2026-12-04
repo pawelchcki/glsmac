@@ -177,19 +177,21 @@ void TileManager::ChangeSeaLevel( GSE_CALLABLE, const int64_t old_level, const i
 	map->m_dirty_tiles.swap( dirty );
 	Tile::PublishWrappedTerrain( wrappers );
 
-	for ( auto* city : flooded_cities ) {
-		city->ClearWorkedTiles();
-		if ( !city->m_facilities.contains( "PRESSURE_DOME" ) ) {
-			const auto survivors = city->m_pops.size() / 2;
-			if ( survivors == 0 ) {
-				bm->DespawnBase( GSE_CALL, city->m_id );
-				continue;
+	if ( bm ) {
+		for ( auto* city : flooded_cities ) {
+			city->ClearWorkedTiles();
+			if ( !city->m_facilities.contains( "PRESSURE_DOME" ) ) {
+				const auto survivors = city->m_pops.size() / 2;
+				if ( survivors == 0 ) {
+					bm->DespawnBase( GSE_CALL, city->m_id );
+					continue;
+				}
+				city->m_facilities.emplace( "PRESSURE_DOME", dome );
+				while ( city->m_pops.size() > survivors ) { city->RemovePop( city->m_pops.rbegin()->first ); }
 			}
-			city->m_facilities.emplace( "PRESSURE_DOME", dome );
-			while ( city->m_pops.size() > survivors ) { city->RemovePop( city->m_pops.rbegin()->first ); }
+			for ( const auto& [ id, pop ] : city->m_pops ) { city->ChangePopType( GSE_CALL, id, "DOCTOR" ); }
+			bm->RefreshBase( city );
 		}
-		for ( const auto& [ id, pop ] : city->m_pops ) { city->ChangePopType( GSE_CALL, id, "DOCTOR" ); }
-		bm->RefreshBase( city );
 	}
 	for ( const auto id : drowned ) { m_game->GetUM()->DespawnUnit( GSE_CALL, id ); }
 }

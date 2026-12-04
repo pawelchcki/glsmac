@@ -97,10 +97,11 @@ void World::ApplyEffects( GSE_CALLABLE, Game& game, Change& undo, const std::vec
 				}
 				break;
 			case EffectKind::TECHNOLOGY: {
+				if ( effect.to < 0 || effect.to >= 7 ) { throw std::invalid_argument( "Invalid technology recipient" ); }
 				auto& table = game.GetTechnologyTable();
 				auto row = table.Get( effect.value );
 				auto& owners = undo.technologies.try_emplace( effect.value, row.owners, row.owners ).first->second;
-				row.owners |= uint8_t( 2u << effect.to );
+				row.owners |= uint8_t( 2u << static_cast< unsigned >( effect.to ) );
 				table.Set( effect.value, row );
 				owners.second = row.owners;
 				break;

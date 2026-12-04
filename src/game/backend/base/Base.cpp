@@ -336,7 +336,7 @@ Base::ProductionResult Base::ProcessProduction( GSE_CALLABLE, const int64_t turn
 		}
 	}
 	// All validation and arithmetic complete before either state is changed.
-	if ( !result.added_facility.empty() ) {
+	if ( def && !result.added_facility.empty() ) {
 		m_facilities.emplace( def->m_id, def );
 		if ( def->m_id == "HEADQUARTERS" ) { RelocateHeadquarters(); }
 		if ( IsSecretProject( def->m_id ) ) {

@@ -19,10 +19,9 @@ int Unit::FieldSubversionCost() const {
 }
 
 void Unit::SetAllegiance( GSE_CALLABLE, slot::Slot* owner, int64_t home ) {
-	auto* number = VALUE( gse::value::Int, , owner->GetIndex() );
 	m_owner = owner;
 	m_terraform_home = home;
-	for ( auto* wrapper : m_wrapobjs ) { wrapper->Assign( "owner", number ); }
+	for ( auto* wrapper : m_wrapobjs ) { wrapper->Assign( "owner", VALUE( gse::value::Int, , owner->GetIndex() ) ); }
 	m_um->RecreateView( this );
 }
 

@@ -200,10 +200,9 @@ bool Unit::CanTransfer() const {
 
 void Unit::Transfer( GSE_CALLABLE, slot::Slot* recipient, int64_t home ) {
 	if ( !CanTransfer() ) { GSE_ERROR( gse::EC.GAME_ERROR, "Unit has an active order or support commitment" ); }
-	auto* id = VALUE( gse::value::Int, , recipient->GetIndex() );
 	m_owner = recipient;
 	m_terraform_home = home;
-	for ( auto* wrapper : m_wrapobjs ) { wrapper->Assign( "owner", id ); }
+	for ( auto* wrapper : m_wrapobjs ) { wrapper->Assign( "owner", VALUE( gse::value::Int, , recipient->GetIndex() ) ); }
 }
 
 void Unit::SetTile( GSE_CALLABLE, map::tile::Tile* tile ) {

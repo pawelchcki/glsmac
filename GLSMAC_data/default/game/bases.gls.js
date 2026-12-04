@@ -346,10 +346,11 @@ return (game, has_facility_catalog) => {
 				}
 			} else { process_city(base); }
 		};
+		let faction_processed_turn = 0;
 		game.on('local_city_turn', (e) => { process_city(e.base); });
-		game.on('faction_base_turn', (e) => { round_city(e.base); });
+		game.on('faction_base_turn', (e) => { faction_processed_turn = game.get_turn(); round_city(e.base); });
 		game.on('turn', (e) => {
-			if (e.factions_processed != true) {
+			if (e.factions_processed != true || faction_processed_turn != game.get_turn()) {
 				for (base of bm.get_bases()) { round_city(base); }
 			}
 		});

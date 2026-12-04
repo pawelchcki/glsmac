@@ -210,7 +210,7 @@ struct UnitBodyCensusFixture {
 	}
 
 	static uint32_t Bits( float value ) {
-		uint32_t bits;
+		uint32_t bits = 0;
 		static_assert( sizeof( bits ) == sizeof( value ) );
 		std::memcpy( &bits, &value, sizeof( bits ) );
 		return bits;
