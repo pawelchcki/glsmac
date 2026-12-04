@@ -210,6 +210,7 @@ behavior.scenario('Compact Operations Director amount editor cancels drafts and 
 behavior.scenario('Mounted compact queue keeps live edits open across a city refresh and restores canceled rows', () => {
 	const f = #include('./_base_operations_fixture')(); const screen = f.management; const bar = screen.sections.bottom_bar;
 	f.view.ui.get_width = () => { return 800; };
+	f.view.ui.get_height = () => { return 600; };
 	const queue = #include('../default/ui/parts/game/popup/base_screen/bottom_bar/queue');
 	const args = {}; args.body = bar.frame; args.game = f.events; args.ui = f.view.ui;
 	args.utils = {show_queue:screen.show_queue,show_hurry:screen.show_hurry,show_production_selection:screen.show_production_selection};
