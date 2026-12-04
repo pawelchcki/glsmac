@@ -33,5 +33,7 @@ return (screen) => {
 	};
 	title('Edit Base'); button('Increase Base Population',39,() => { submit('increase'); });
 	button('Decrease Base Population',66,() => { if (data.size > 1) { submit('decrease'); } });
-	button('Edit Minerals',93,stock); button('Cancel',145,close);
+	button('Edit Minerals',93,stock);
+	button('Edit Base Facilities',120,() => { close(); screen.sections.facilities.actions.edit(); });
+	button('Cancel',153,close);
 };

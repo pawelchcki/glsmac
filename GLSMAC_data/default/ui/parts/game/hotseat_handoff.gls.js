@@ -16,7 +16,10 @@ return (p, owner) => {
 		const caption = form.text({class: 'popup-text', align: 'top center', top: 5, text: 'HOTSEAT/EMAIL MULTIPLAYER'});
 		const title = form.text({class: 'popup-text', align: 'top center', top: 51, text: 'NEXT PLAYER TURN'});
 		const leader = form.text({class: 'popup-text', align: 'top center', top: 91, text: #uppercase(seat.leader)});
-		const year = form.text({class: 'popup-text', align: 'top center', top: 131, text: 'MISSION YEAR ' + #to_string(2100 + seat.turn)});
+		const scenario = p.game.get('scenario_settings');
+		const dogpile = #typeof(scenario) == 'Object' && scenario.stock == 'dogpile';
+		const displayed_year = dogpile && seat.turn == 1 ? 0 : p.game.get_year();
+		const year = form.text({class: 'popup-text', align: 'top center', top: 131, text: 'MISSION YEAR ' + #to_string(displayed_year)});
 		const prompt = seat.protected ? 'ENTER PASSWORD:' : 'SET PASSWORD OR PRESS ENTER:';
 		const label = form.text({class: 'popup-text', left: 10, top: 182, text: prompt});
 		const field = form.input({class: 'popup-input', left: seat.protected ? 127 : 230, right: 8, top: 182, height: 20, max_length: 64, password: true, value: ''});
@@ -41,7 +44,10 @@ return (p, owner) => {
 				verify = value; verify_form(true); return true;
 			}
 			if (next.action == 'reselect') { field.select_all(); return true; }
-			if (p.game.reveal_hotseat(seat.slot, seat.turn, value)) { clear(); }
+			if (p.game.reveal_hotseat(seat.slot, seat.turn, value)) {
+				clear();
+				if (dogpile) { #include('dogpile_seat')(p,seat); }
+			}
 			else { field.select_all(); }
 			return true;
 		};
@@ -54,11 +60,12 @@ return (p, owner) => {
 				if (!first) { suggested += (suggested == '' ? '' : ' ') + word; }
 				first = false;
 			}
-			saved_form = #include('save_game')(p, suggested + ', ' + #to_string(seat.turn + 2100) + '.SAV', (saved) => {
+			const draft = dogpile ? 'Scenario.SAV' : suggested + ', ' + #to_string(p.game.get_year()) + '.SAV';
+			saved_form = #include('save_game')(p, draft, (saved) => {
 				saved_form = null;
 				if (saved != null) { p.glsmac.exit(); }
 				else { cover.zindex = 0.99; form.show(); }
-			}, true);
+			}, true, dogpile);
 			return true;
 		});
 		ok = form.button({class: 'popup-button', left: 339, top: 215, width: 327, height: 20, text: 'OK'});
@@ -78,7 +85,7 @@ return (p, owner) => {
 			if (#is_defined(event) && event.status == 'turn_complete') {
 				if (banner == null || was_covered) {
 					clear_banner();
-					const text = was_covered ? 'MISSION YEAR ' + #to_string(2100 + seat.turn) + ': NO UNITS NEED NEW ORDERS. PRESS ENTER FOR NEXT TURN.' :
+					const text = was_covered ? 'MISSION YEAR ' + #to_string(p.game.get_year()) + ': NO UNITS NEED NEW ORDERS. PRESS ENTER FOR NEXT TURN.' :
 						'ALL UNITS HAVE MOVED. PRESS ENTER FOR NEXT TURN.';
 					banner = p.root.text({align: 'bottom center', bottom: 230, class: 'popup-text', text: text});
 				}

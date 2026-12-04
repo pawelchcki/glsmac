@@ -29,10 +29,21 @@ return {
 			const game = p.game; const observer = game.get_player(); const rival = game.get_player(peer);
 			const faction = rival.get_faction(); const identity = faction.identity;
 			this.title = #uppercase(observer.get_faction().id + ' Intelligence Files');
-			this.leader = #uppercase(identity[4] + ' ' + rival.name + ' of the ' + faction.name);
+			this.leader = #uppercase(identity[4] + ' ' + identity[0] + ' of the ' + identity[2]);
 			this.agreement = status(game.get_relationship(observer.id,peer));
 			this.energy = rival.get_energy_state().credits;
-			this.models = rival.get_social_state().models;
+			this.models = rival.get_social_state().models; this.votes = null; this.overview = [];
+			const scenario = game.get('scenario_settings');
+			if (#typeof(scenario) == 'Object' && scenario.stock == 'dogpile' && faction.id == 'BELIEVERS') {
+				this.overview = [['Mood','Ambivalent'],['Personality','Aggressive'],['Interests','Explore, Conquer'],
+					['Agenda','Politics: Fundamentalist']];
+			}
+			if (#is_defined(game.council) && #typeof(game.council.view) == 'Callable') {
+				const council = game.council.view(observer.id);
+				if (#typeof(council.seats) == 'Array') {
+					for (seat of council.seats) { if (seat.id == peer) { this.votes = seat.weight + 0; } }
+				}
+			}
 			this.technologies = []; this.bases = []; this.relationships = [];
 			const definitions = game.get('technology_rules');
 			if (#is_defined(definitions)) {
@@ -44,13 +55,18 @@ return {
 			}
 			for (city of game.get_bm().get_bases()) {
 				if (city.get_owner().id == peer) {
+					if (#sizeof(this.overview) > 0 && city.has_facility('HEADQUARTERS')) { this.overview :+ ['Headquarters',city.name + '']; }
 					this.bases :+ {name:#uppercase(city.name),size:city.get_size(),x:city.get_tile().x,y:city.get_tile().y};
 				}
 			}
 			for (other of game.get_players()) {
 				if (other.id == peer) { continue; }
 				const word = game.get_relationship(peer,other.id);
-				if (word != 0) { this.relationships :+ #uppercase(status(word) + '  ' + other.get_faction().name); }
+				if (word != 0) {
+					const other_identity = other.get_faction().identity;
+					this.relationships :+ #uppercase(status(word) + (status(word) == 'Vendetta' ? ' on ' : ' with ') +
+						other_identity[4] + ' ' + other_identity[0] + ' of the ' + other_identity[2]);
+				}
 			}
 			this.selected = [0,0]; this.offset = [0,0]; this.paint();
 			manager.show('intelligence',done);
@@ -63,7 +79,11 @@ return {
 		text(this.title,this.width / 2 - 84,8);
 		text(this.leader,this.width / 3,35);
 		text('Diplomatic Status   ' + this.agreement,this.width / 3,62);
-		text('Energy   ' + #to_string(this.energy),this.width / 3,84);
+		for (let line = 0; line < #sizeof(this.overview); line++) {
+			const item = this.overview[line]; text(item[0] + '   ' + item[1],this.width / 3,76 + line * 14);
+		}
+		text('Energy reserves:   ' + #to_string(this.energy),this.width / 3,145);
+		if (this.votes != null) { text('Planetary Council votes:   ' + #to_string(this.votes),this.width / 3,161); }
 		for (let i = 0; i < 4; i++) {
 			text(policy.categories[i] + '   ' + policy.models[i][this.models[i]],this.width / 5,194 + i * 18);
 		}

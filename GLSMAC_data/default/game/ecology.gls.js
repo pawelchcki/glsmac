@@ -42,7 +42,7 @@ const damage = (game, base, minerals, known_ranking) => {
 // The scoped captures do not measure random flare frequency or duration.
 // Ordinary campaigns use a late-opening eligibility window and a host roll.
 const solar_upkeep = (game) => {
-	if (game.get_turn() < 25) { return; }
+	if (game.get_turn() < 25 || #include('custom_rules').enabled(game,'no_random_events')) { return; }
 	const tm = game.get_tm(); const climate = tm.get_climate();
 	if (climate.sunspots != 0 || game.random.get_int(1,100) != 1) { return; }
 	game.event('schedule_climate',{pending:climate.pending,progress:climate.progress,threshold:climate.threshold,

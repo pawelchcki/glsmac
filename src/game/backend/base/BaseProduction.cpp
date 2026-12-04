@@ -136,6 +136,10 @@ Base::ProductionResult Base::CompleteUnitProduction( GSE_CALLABLE, const Product
 		}
 		created = std::make_unique< unit::Unit >( GSE_CALL, um, record->unit_id, def, m_owner, destination, def->m_movement_per_turn, morale, 1.0f, false );
 		created->SetHomeFromProduction( this );
+		if ( m_delivery_base ) {
+			const auto* delivery = bm->GetBase(m_delivery_base);
+			if ( delivery && delivery->m_owner == m_owner ) { created->SetDeliveryDestination(*delivery->GetTile(), m_game->GetTurnId()); }
+		}
 		record->identity = static_cast< gse::value::Object* >( created->Wrap( GSE_CALL ) );
 		// Lifecycle listeners may observe the completed state and consume random
 		// draws. Native field/custom setters and event queueing are guarded;

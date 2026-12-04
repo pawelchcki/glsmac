@@ -15,8 +15,9 @@ return (body, p, player) => {
 	};
 	summary_row('ENERGY RESERVES',player.get_energy_state().credits,30);
 	summary_row('TOTAL INCOME',total,58); summary_row('TOTAL MAINTENANCE',cost,72);
-	summary_row('TOTAL LOAN',0,86);
-	summary_row('NET INCOME',total - cost,114);
+	const annual_loans = #is_defined(p.game.diplomacy) ? p.game.diplomacy.annual_loan_balance(player.id) : 0;
+	summary_row('TOTAL LOAN',annual_loans,86);
+	summary_row('NET INCOME',total - cost + annual_loans,114);
 	const ledger = city_pane.scrollview({left:3,right:3,top:0,bottom:3,has_hscroll:false,vscroll_class:'default-scroll-v'});
 	let y = 0;
 	for (city of cities) {

@@ -98,6 +98,7 @@ return (p, section) => {
 		w.listen(p.game, 'update_base', (event) => { if (window == w && event.base == base) { draw(); } });
 		button(w, 'Toggle', 10, 279, 292, () => {
 			if (p.modules.menu.scenario_editor_enabled()) {
+				if (#is_defined(p.utils) && #typeof(p.utils.hold_editor_resource_view) == 'Callable') { p.utils.hold_editor_resource_view(base,selected); }
 				p.game.event('manage_facility', {action:'edit', base_id:base.id + 0, id:selected, present:base.has_facility(selected),
 					turn:turn, sale_turn:base.last_facility_sale});
 			}

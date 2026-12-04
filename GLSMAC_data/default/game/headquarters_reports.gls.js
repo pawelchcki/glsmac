@@ -1,3 +1,4 @@
+const losses = #include('military_losses');
 const allocation = #include('base_energy_allocation');
 const energy = #include('energy_income');
 return {
@@ -41,7 +42,7 @@ return {
 		return rows;
 	},
 	units: (game, player) => {
-		const rows = [];
+		const rows = []; const designs = game.get('starting_unit_rules');
 		for (choice of player.get_production_choices()) {
 			if (choice.type == 'unit') {
 				const active = []; let pending = 0;
@@ -58,8 +59,21 @@ return {
 				for (base of game.get_bm().get_bases()) {
 					if (base.get_owner().id == player.id && base.get_production().choice_id == choice.id) { pending++; }
 				}
-				if (#sizeof(active) > 0 || pending > 0) {
-					rows :+ {id: choice.id + '', name: choice.name + '', category: category, units: active, pending: pending};
+				const lost = losses.count(game,player.id,choice.unit_id);
+				if (#sizeof(active) > 0 || pending > 0 || lost > 0) {
+					let role = category; let preview = null;
+					if (#typeof(designs) == 'Array') {
+						for (design of designs) {
+							if (design.id == choice.unit_id) {
+								preview = #include('../units/render')(design);
+								if (design.weapon_mode == 9) { role = 'Planting/Terraforming'; }
+								if (design.id == 'ScoutPatrol') {
+									role = 'Explore/Defense, ' + #to_string(design.combat.offense) + '/' + #to_string(design.combat.defense) + '/' + #to_string(design.movement);
+								}
+							}
+						}
+					}
+					rows :+ {id:choice.id + '',name:choice.name + '',category:category,units:active,pending:pending,lost:lost,role:role,preview:preview};
 				}
 			}
 		}

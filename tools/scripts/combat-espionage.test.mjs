@@ -355,3 +355,19 @@ test("Operations Director mission rows and headquarters sabotage quotes", () => 
     );
   }
 });
+test("Operations Director dispatches city disruptions and restricts covert capture to field targets", () => {
+  const operation = {
+    research: false,
+    headquarters: true,
+    production: "",
+    facilities: [],
+    price: 7n,
+  };
+  const actions = (stage) =>
+    probe.choices({ ...operation, stage }).map((row) => row.action);
+  assert.deepEqual(actions("mission").slice(-2), ["riot", "assassinate"]);
+  assert.ok(actions("field").includes("covert"));
+  assert.ok(!actions("control").includes("covert"));
+  assert.equal(probe.covertCapture({ roll: 49n }), true);
+  assert.equal(probe.covertCapture({ roll: 50n }), false);
+});

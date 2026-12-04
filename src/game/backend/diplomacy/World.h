@@ -51,7 +51,7 @@ public:
 	int64_t revision = 0;
 	gse::Value* Wrap( GSE_CALLABLE, Game& game );
 	void Discover( GSE_CALLABLE, Game& game, unit::Unit& unit );
-	void Advance();
+	void Advance( GSE_CALLABLE, Game& game );
 	void ActAtCapital( GSE_CALLABLE, Game& game, unit::Unit& unit );
 	void Accept( const std::string& event );
 	void Clear();

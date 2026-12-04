@@ -27,7 +27,7 @@ return {
 		this.sections = {};
 		this.p = p;
 		this.is_open = false; this.guide = null; this.first_visit = true;
-		this.base_id = null;
+		this.base_id = null; this.editor_resource_view = null;
 		this.base = null;
 
 		this.production_selection = null;
@@ -147,6 +147,11 @@ return {
 					show_hurry: parent.parent.show_hurry,
 					show_citizen_selection: parent.parent.show_citizen_selection,
 					show_rename: parent.parent.show_rename,
+					hold_editor_resource_view: (base,id) => {
+						if ((id == 'RECYCLING_TANKS' || id == 'PRESSURE_DOME') && screen.editor_resource_view == null && screen.base == base && screen.is_open) {
+							screen.editor_resource_view = {id:base.id + 0,turn:p.game.get_turn(),bonus:screen.recycling_bonus(base)};
+						}
+					},
 					edit_base: () => { if (screen.base != null) { #include('base_screen/edit_base')(screen); } },
 				},
 			};
@@ -219,7 +224,16 @@ return {
 				loss: consumption.ENERGY,
 			},
 		};
-		this.sections.resources.set(resource_data);
+		// The open Resource tab keeps its pre-edit intake until the city reopens.
+		if (#typeof(this.editor_resource_view) == 'Object' && (base.id != this.editor_resource_view.id || game.get_turn() != this.editor_resource_view.turn)) {
+			this.editor_resource_view = null;
+		}
+		if (#typeof(this.editor_resource_view) != 'Object') { this.sections.resources.set(resource_data); }
+		else {
+			const shown = #clone(resource_data); const delta = this.editor_resource_view.bonus - this.recycling_bonus(base);
+			for (resource of ['nutrients','minerals','energy']) { shown[resource].profit = shown[resource].profit + delta; }
+			this.sections.resources.set(shown);
+		}
 
 		const total_energy = resource_data.energy.profit - resource_data.energy.loss;
 		const energy_data = #include('../../../../game/base_energy_allocation').get(base, total_energy);
@@ -235,7 +249,10 @@ return {
 		});
 	},
 
+	recycling_bonus: (base) => { return base.has_facility('RECYCLING_TANKS') || base.has_facility('PRESSURE_DOME') ? 1 : 0; },
+
 	on_hide: () => {
+		this.editor_resource_view = null;
 		if (this.guide != null) { this.guide.remove(); this.guide = null; }
 		const bottom = this.sections.bottom_bar;
 		if (#is_defined(bottom.parts) && #is_defined(bottom.parts.support) && #typeof(bottom.parts.support.close) == 'Callable') { bottom.parts.support.close(); }

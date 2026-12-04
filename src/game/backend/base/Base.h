@@ -152,6 +152,8 @@ private:
 	std::shared_ptr< Base* > m_rename_handle = std::make_shared< Base* >( this );
 	void Capture( GSE_CALLABLE, unit::Unit& invader );
 	int64_t m_former_owner = -1;
+	size_t m_delivery_base = 0;
+	int64_t m_riot_until = 0;
 	int64_t m_assimilation_until = 0;
 	void RelocateHeadquarters();
 	void RestoreHeadquarters( GSE_CALLABLE );

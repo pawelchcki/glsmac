@@ -21,7 +21,7 @@ Player* PlayerAt( Game& game, int64_t owner ) {
 
 gse::Value* Quote( GSE_CALLABLE, const State& state, Game& game, int64_t owner ) {
 	auto* player = PlayerAt( game, owner );
-	const bool eligible = player && game.CanUseCouncil() && player->GetRole() != Player::PR_COMPUTER && !player->IsTurnCompleted() &&
+	const bool eligible = player && game.GetState()->m_settings.global.rules.Enabled(rules::CustomRule::EconomicVictory) && game.CanUseCouncil() && player->GetRole() != Player::PR_COMPUTER && !player->IsTurnCompleted() &&
 		game.GetTechnologyTable().HasTech( 61, owner + 1 ) && state.Current( game ).kind.empty();
 	auto* input = VALUEEXT( Object, GSE_CALL, {
 		{ "turn", VALUE( Int,, game.GetTurnId() ) }, { "balance", VALUE( Int,, player ? player->GetEnergyCredits() : 0 ) },

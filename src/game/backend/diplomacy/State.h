@@ -31,6 +31,11 @@ struct Effect {
 	int from, to;
 	int64_t value = 0; // positive transfer amount or technology ID
 };
+struct Loan {
+	int borrower, lender;
+	int64_t installment;
+	int payments_left;
+};
 struct Session {
 	int actor = -1, peer = -1, target = -1;
 	int offered_tech = -1, requested_tech = -1;
@@ -56,6 +61,9 @@ public:
 	void SetSunspotUntil( int64_t turn );
 	int64_t SunspotUntil() const { return m_sunspot_until; }
 	void AdvanceTurn(); // decrement each positive observed bilateral counter
+	static constexpr int LOAN_TERM = 100;
+	static int64_t Installment( int64_t principal ) { return principal / 50 + ( principal % 50 != 0 ); }
+	std::vector<Loan> loans;
 	void Clear();
 	types::Buffer Serialize() const;
 	void Deserialize( types::Buffer buffer );

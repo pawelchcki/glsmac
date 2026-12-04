@@ -1520,14 +1520,10 @@ void Game::AdvanceTurn( const size_t turn_id ) {
 		if ( HasPendingActions( owner ) ) { THROW( "Wait for pending unit actions before advancing the turn" ); }
 	}
 	if ( m_current_turn.GetId() > 0 && turn_id > m_current_turn.GetId() ) {
-		m_diplomacy.Advance();
-		if ( m_autosave && m_state->HasOfflineSinglePlayerRoster() ) { m_autosave_pending = turn_id; }
+		m_state->WithGSE( this, [this]( GSE_CALLABLE ) { m_diplomacy.Advance( GSE_CALL, *this ); } );
+		if ( m_autosave && !m_state->m_settings.global.rules.Enabled(rules::CustomRule::IronMan) && m_state->HasOfflineSinglePlayerRoster() ) { m_autosave_pending = turn_id; }
 	}
-	if ( turn_id == 1 && !m_has_started_turn && !m_state->m_connection ) {
-		for ( auto& slot : m_state->m_slots->GetSlots() ) {
-			if ( slot.GetState() == slot::Slot::SS_PLAYER && slot.GetIndex() < 7 && slot.GetPlayer()->GetFaction() && slot.GetPlayer()->GetFaction()->m_id == "HIVE" ) { m_diplomacy.state.SetPersonality( slot.GetIndex(), 28 ); }
-		}
-	}
+	if ( turn_id == 1 && !m_has_started_turn && !m_state->m_connection ) { ApplyOpeningRules(); }
 	if ( m_state->IsHotseat() ) { SetHotseatRecipient( 0 ); }
 	m_has_started_turn = true;
 	m_current_turn.AdvanceTurn( turn_id );
@@ -2031,7 +2027,7 @@ void Game::InitGame( MT_Response& response, const bool interactive_opening, MT_C
 	ASSERT( !m_state || !m_state->m_connection || m_game_state == GS_NONE, "multiplayer game already initializing or running" );
 	ASSERT( m_game_state == GS_NONE, "game still initializing" );
 
-	m_opening_phase = interactive_opening ? OPENING_PREPARING : OPENING_NONE;
+	m_opening_phase = interactive_opening && !m_state->m_settings.global.rules.Enabled(rules::CustomRule::LookFirst) ? OPENING_PREPARING : OPENING_NONE;
 	m_auto_end_turn = interactive_opening;
 	m_opening_first_turn_dispatched = m_opening_first_turn_applied = false;
 	m_opening_base = nullptr; m_opening_base_id = 0; ++m_opening_session;

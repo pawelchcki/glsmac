@@ -1,6 +1,7 @@
 // The same selector is mounted over the title and over a running map.
 return (glsmac, previous, on_close, hotseat_only, from_title) => {
 	const ui = glsmac.ui; const game = glsmac.game;
+	const compact = #typeof(ui.get_width) == 'Callable' && ui.get_width() == 800 && ui.get_height() == 600;
 	let window = null; let field = null; let listing = null;
 	let automatic = false; let closed = false; let selected = previous;
 	const remove = () => { if (window != null) { window.remove(); window = null; } };
@@ -43,6 +44,11 @@ return (glsmac, previous, on_close, hotseat_only, from_title) => {
 			try { glsmac.load_game(selected,automatic); } catch { : (err) => { failure(err.reason); } }
 			if (window == null) { closed = true; on_close(selected); }
 		};
+		if (compact && from_title == true && record.hotseat != true && record.edition != 'classic') {
+			const w = frame(473,237,'game.load.summary');
+			const guarded = () => { if (!closed && window == w) { ok(); } };
+			#include('compact_load_summary')(w,record,guarded,close); keys(w,guarded,close); return;
+		}
 		if (from_title == true || hotseat_only == true) { ok(); return; }
 		const w = frame(680,300,'game.load.summary');
 		w.text({class:'popup-header-text',align:'top center',top:10,text:'LOAD GAME'});
@@ -55,6 +61,7 @@ return (glsmac, previous, on_close, hotseat_only, from_title) => {
 	let show = null;
 	show = () => {
 		const w = frame(320,381,'game.load');
+		if (compact && from_title == true) { w.align = 'top left'; w.left = 249; w.top = 199; }
 		w.text({class:'popup-header-text',align:'top center',top:6,text:'LOAD GAME'});
 		const files = game.list_saves(automatic);
 		const rows = [['..','..']];

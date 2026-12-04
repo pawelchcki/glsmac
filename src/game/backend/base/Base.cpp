@@ -291,7 +291,7 @@ Base::ProductionResult Base::ProcessProduction( GSE_CALLABLE, const int64_t turn
 	next.last_processed_turn = turn;
 	const FacilityDef* def = nullptr;
 
-	if ( !next.choice_id.empty() && !IsStockpile( m_owner->GetPlayer(), next.choice_id ) ) {
+	if ( turn > m_riot_until && !next.choice_id.empty() && !IsStockpile( m_owner->GetPlayer(), next.choice_id ) ) {
 		def = ResolveProduction( m_game, m_owner, next.choice_id );
 		const auto* recipe = ResolveUnitProduction( m_game, m_owner, next.choice_id );
 		if ( ( !def && !recipe ) || ( def && m_facilities.count( def->m_id ) ) ) { GSE_ERROR( gse::EC.GAME_ERROR, "Production choice is unavailable or already installed" ); }
@@ -470,6 +470,8 @@ const types::Buffer Base::Serialize( const Base* base ) {
 	for ( const auto& entry : work ) {
 		buf.WriteInt( entry.first ); buf.WriteInt( entry.second->coord.x ); buf.WriteInt( entry.second->coord.y );
 	}
+	if ( base->m_delivery_base ) { buf.WriteString("delivery-base-v1"); buf.WriteInt(base->m_delivery_base); }
+	if ( base->m_riot_until ) { buf.WriteString( "probe-riot-v1" ); buf.WriteInt( base->m_riot_until ); }
 	if ( base->m_last_facility_sale ) {
 		buf.WriteString( "facility-sale-v1" ); buf.WriteInt( base->m_last_facility_sale );
 	}
@@ -561,6 +563,18 @@ Base* Base::Deserialize( GSE_CALLABLE, types::Buffer& buf, Game* game, const boo
 		return buf.ReadString();
 	};
 	auto tag = read_tag();
+	size_t delivery = 0;
+	if ( tag == "delivery-base-v1" ) {
+		const auto target = buf.ReadInt();
+		if ( target <= 0 || target == id || uint64_t(target) > SIZE_MAX ) { THROW("Invalid delivery destination"); }
+		delivery = size_t(target); tag = read_tag();
+	}
+	int64_t riot_until = 0;
+	if ( tag == "probe-riot-v1" ) {
+		riot_until = buf.ReadInt();
+		if ( riot_until <= 0 ) { THROW( "Invalid drone riot end turn" ); }
+		tag = read_tag();
+	}
 	int64_t sale_turn = 0;
 	if ( tag == "facility-sale-v1" ) {
 		sale_turn = buf.ReadInt();
@@ -599,6 +613,7 @@ Base* Base::Deserialize( GSE_CALLABLE, types::Buffer& buf, Game* game, const boo
 	auto base = std::make_unique< Base >( game, id, slot, faction, tile, name, facilities, pops, next_pop_id, false );
 	base->m_production = production;
 	base->m_governor = governor;
+	base->m_riot_until = riot_until; base->m_delivery_base = delivery;
 	base->m_last_facility_sale = sale_turn; base->m_former_owner = former_owner; base->m_assimilation_until = assimilation_until;
 	base->m_snapshot_work = std::move( work );
 	try {
@@ -1041,7 +1056,18 @@ WRAPIMPL_DYNAMIC_GETTERS( Base )
 			return GetIntake( GSE_CALL );
 		} ),
 	},
-	{ "get_unit_support", NATIVE_CALL( this ) {
+	{ "delivery_base", NATIVE_CALL( this ) { N_EXPECT_ARGS(0); return VALUE(gse::value::Int,, m_delivery_base); } ) },
+		{ "set_delivery_base", NATIVE_CALL( this ) {
+			N_EXPECT_ARGS(2); N_GETVALUE(previous,0,Int); N_GETVALUE(next,1,Int);
+			m_game->CheckRW(GSE_CALL); CheckCustomMutation(GSE_CALL);
+			if ( previous < 0 || uint64_t(previous) != m_delivery_base || next < 0 || uint64_t(next) > SIZE_MAX || uint64_t(next) == m_id ) {
+				GSE_ERROR(gse::EC.INVALID_CALL, "Stale delivery route");
+			}
+			m_delivery_base = size_t(next);
+			return VALUE(gse::value::Undefined);
+		} ) },
+		{ "in_drone_riots", NATIVE_CALL( this ) { N_EXPECT_ARGS(0); return VALUE( gse::value::Bool,, m_riot_until > 0 && int64_t(m_game->GetTurnId()) <= m_riot_until ); } ) },
+		{ "get_unit_support", NATIVE_CALL( this ) {
 		N_EXPECT_ARGS( 0 );
 		return GetUnitSupport( GSE_CALL );
 	} ) },

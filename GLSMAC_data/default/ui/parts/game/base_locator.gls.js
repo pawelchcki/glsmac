@@ -22,7 +22,8 @@ return (p) => {
 		const selected = popup.popup_defs.base_locator.selected;
 		for (base of p.game.get_bm().get_bases()) {
 			if (base.get_owner().id == owner && base.id == selected) {
-				if (result == 'zoom') { p.game.select_base(base); } else { p.game.center_tile(base.get_tile()); }
+				p.game.center_tile(base.get_tile());
+				if (result == 'zoom') { p.game.select_base(base); }
 				return;
 			}
 		}

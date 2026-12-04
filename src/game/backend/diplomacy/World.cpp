@@ -76,7 +76,7 @@ std::vector<Effect> World::Plan( Game& game, State& next, int64_t actor, int64_t
 		throw std::invalid_argument( "This diplomatic conversation changed" );
 	}
 	auto context = Observe( game );
-	context.accept_goodwill = goodwill && !(options[peer][actor] & BETRAYAL_INTENT) &&
+	context.accept_goodwill = goodwill && !game.GetState()->m_settings.global.rules.Enabled(rules::CustomRule::IntenseRivalry) && !(options[peer][actor] & BETRAYAL_INTENT) &&
 		!(game.GetCouncilState().charter && HasGrievance(peer,actor));
 	if ( action == "open" ) {
 		if ( game.CommunicationsDisrupted() ) { throw std::invalid_argument( "Commlink disrupted by sunspot activity" ); }
@@ -275,7 +275,21 @@ void World::ActAtCapital( GSE_CALLABLE, Game& game, unit::Unit& scout ) {
 	}
 }
 
-void World::Advance() { state.AdvanceTurn(); ++revision; }
+void World::Advance( GSE_CALLABLE, Game& game ) {
+	// Insufficient reserves defer the whole installment. A retired faction
+	// can no longer collect or repay. Never debit on a rejected credit.
+	std::erase_if( state.loans, [&]( Loan& loan ) {
+		auto* borrower = Participant( game, loan.borrower );
+		auto* lender = Participant( game, loan.lender );
+		if ( !borrower || !lender ) { return true; }
+		if ( borrower->GetEnergyCredits() < loan.installment || lender->GetEnergyCredits() > INT64_MAX - loan.installment ) { return false; }
+		const auto receipt = borrower->ChangeEnergy( GSE_CALL, -loan.installment, borrower->GetEnergyCredits(), game.GetTurnId() );
+		try { lender->ChangeEnergy( GSE_CALL, loan.installment, lender->GetEnergyCredits(), game.GetTurnId() ); }
+		catch ( ... ) { borrower->RollbackEnergy( GSE_CALL, receipt ); throw; }
+		return --loan.payments_left == 0;
+	} );
+	state.AdvanceTurn(); ++revision;
+}
 void World::Clear() { state.Clear(); knowledge = {}; options = {}; changes.clear(); ++revision; }
 void World::Accept( const std::string& event ) {
 	std::erase_if( changes, [&]( const auto& item ) { return item.second.event == event; } );

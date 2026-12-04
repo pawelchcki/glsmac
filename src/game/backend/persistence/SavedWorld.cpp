@@ -74,7 +74,7 @@ public:
 bool IsCampaignMarker( std::string_view key ) {
 	constexpr std::array names{ "resume_unit", "resume_tile_x", "resume_tile_y", "replay_history", "combat_encounter", "combat_odds", "first_battle", "probe_operation",
 		"computer_production_next_receipt", "starvation_request_token", "technologies_initialized" };
-	constexpr std::array prefixes{ "eliminated_", "stockpile_income_", "battle_spotted_", "probe_thefts_", "computer_battle_turn_",
+	constexpr std::array prefixes{ "eliminated_", "stockpile_income_", "military_losses_", "battle_spotted_", "probe_thefts_", "computer_battle_turn_",
 		"colony_order_", "computer_production_turn_", "editor_tech_", "joint_attack_counter_" };
 	return std::ranges::find( names, key ) != names.end() ||
 		std::ranges::any_of( prefixes, [&]( auto prefix ){ return key.starts_with( prefix ); } );
@@ -654,6 +654,9 @@ void Game::BindPersistence( GSE_CALLABLE, gse::value::object_properties_t& prope
 					if ( details ) {
 						summary["leader"] = VALUE( gse::value::String,, archive.leader.empty() ? ( archive.recipient.empty() ? filename : archive.recipient ) : archive.leader );
 						summary["hotseat"] = VALUE( gse::value::Bool,, archive.IsHotseat() );
+					if ( archive.IsHotseat() && !archive.scenario_settings.empty() ) {
+						summary["scenario_handoff"] = VALUE( gse::value::Bool,, true );
+					}
 						summary["edition"] = VALUE( gse::value::String,, archive.edition );
 					}
 				}

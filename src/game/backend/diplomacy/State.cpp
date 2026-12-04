@@ -178,7 +178,7 @@ std::vector<std::string> State::Choices( const Context& c ) const {
 	if ( stage == "proposal" ) {
 		std::vector<std::string> choices{ "cancel", "gift" };
 		if ( Query( a, b, TREATY ) && !Query( a, b, PACT ) ) { choices.push_back( "pact" ); }
-		if ( c.credits[b] >= 3 ) { choices.push_back( "loan" ); }
+		if ( c.credits[b] >= 3 && std::ranges::none_of( loans, [&]( const Loan& loan ) { return loan.borrower == a && loan.lender == b; } ) ) { choices.push_back( "loan" ); }
 		if ( !Targets( c, "joint_attack" ).empty() && Tradable( c, a, b ) >= 0 ) { choices.push_back( "joint_attack" ); }
 		return choices;
 	}
@@ -367,7 +367,10 @@ std::vector<Effect> State::Choose( const std::string& action, const Context& c )
 		s.loan = c.credits[b] / 3;
 		s.stage = "loan_offer";
 	} else if ( stage == "loan_offer" ) {
-		if ( action == "accept" ) { effects.push_back( { EffectKind::ENERGY, b, a, s.loan } ); }
+		if ( action == "accept" ) {
+			effects.push_back( { EffectKind::ENERGY, b, a, s.loan } );
+			loans.push_back( { a, b, Installment( s.loan ), LOAN_TERM } );
+		}
 		business( true );
 	} else if ( stage == "pact_terms" ) {
 		if ( action == "threat" ) {

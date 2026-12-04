@@ -14,7 +14,7 @@
 
 namespace game::backend::unit {
 
-int64_t Unit::Subvert( GSE_CALLABLE, int64_t unit_id, int64_t base_id, int64_t home_id ) {
+int64_t Unit::Subvert( GSE_CALLABLE, int64_t unit_id, int64_t base_id, int64_t home_id, bool covert ) {
 	CheckLive( GSE_CALL );
 	auto* game = m_um->m_game;
 	game->CheckRW( GSE_CALL ); CheckCustomMutation( GSE_CALL );
@@ -22,7 +22,7 @@ int64_t Unit::Subvert( GSE_CALLABLE, int64_t unit_id, int64_t base_id, int64_t h
 	auto* base = base_id > 0 ? game->GetBM()->GetBase( base_id ) : nullptr;
 	auto* home = game->GetBM()->GetBase( home_id );
 	if ( !game->IsStarted() || m_def->m_id != "ProbeTeam" || m_owner->GetIndex() != game->GetSlotNum() ||
-		!NeedsOrders() || !home || home->m_owner != m_owner || (victim == nullptr) == (base == nullptr) ||
+		( covert && !victim ) || !NeedsOrders() || !home || home->m_owner != m_owner || (victim == nullptr) == (base == nullptr) ||
 		m_tile->IsLocked() || m_animation_id || m_subversion_token == std::numeric_limits<int64_t>::max() ) {
 		GSE_ERROR( gse::EC.INVALID_CALL, "Subversion is unavailable" );
 	}
@@ -39,8 +39,12 @@ int64_t Unit::Subvert( GSE_CALLABLE, int64_t unit_id, int64_t base_id, int64_t h
 			GSE_ERROR( gse::EC.INVALID_CALL, "Target protected by Hunter-Seeker Algorithm" );
 		}
 	}
+	// A covert operation consumes the team. Its surviving captive holds
+	// the receipt so undo still works after the team's restoration.
+	auto* keeper = covert ? victim : this;
+	if ( keeper->m_subversion_token == INT64_MAX ) { GSE_ERROR( gse::EC.INVALID_CALL, "Subversion receipts exhausted" ); }
 	auto receipt = std::make_unique<SubversionReceipt>(SubversionReceipt{
-		m_subversion_token + 1, game->GetTurnId(), base ? base->m_id : 0, home->m_id, donor->GetIndex(), base ? base->m_faction : nullptr,
+		keeper->m_subversion_token + 1, game->GetTurnId(), base ? base->m_id : 0, home->m_id, donor->GetIndex(), base ? base->m_faction : nullptr,
 		m_tile, m_movement, m_moved_this_turn, {}, {}, {}, {}
 	});
 	for ( const auto& [id, captive] : dest->units ) {
@@ -79,22 +83,25 @@ int64_t Unit::Subvert( GSE_CALLABLE, int64_t unit_id, int64_t base_id, int64_t h
 		captive->SetAllegiance(GSE_CALL, m_owner, base ? base_id : home_id);
 		record.expected = Serialize(captive).ToString();
 	}
-	SetTile(GSE_CALL, dest);
-	m_movement = 0; m_moved_this_turn = true;
-	m_um->RecreateView(this);
+	if ( !covert ) {
+		SetTile(GSE_CALL, dest);
+		m_movement = 0; m_moved_this_turn = true;
+		m_um->RecreateView(this);
+	}
 	receipt->expected_actor = Serialize(this).ToString();
-	m_subversion = std::move(receipt);
-	return ++m_subversion_token;
+	keeper->m_subversion = std::move(receipt);
+	return ++keeper->m_subversion_token;
 }
 
-void Unit::UndoSubversion( GSE_CALLABLE, int64_t token ) {
+void Unit::UndoSubversion( GSE_CALLABLE, int64_t token, int64_t covert_target ) {
 	CheckLive(GSE_CALL); auto* game = m_um->m_game;
 	game->CheckRW(GSE_CALL); CheckCustomMutation(GSE_CALL);
-	if ( !m_subversion || m_subversion->token != token || m_subversion->turn != game->GetTurnId() ||
-		m_subversion->origin->IsLocked() || m_tile->IsLocked() || Serialize(this).ToString() != m_subversion->expected_actor ) {
+	auto* keeper = covert_target ? m_um->GetUnit(covert_target) : this;
+	if ( !keeper || !keeper->m_subversion || keeper->m_subversion->token != token || keeper->m_subversion->turn != game->GetTurnId() ||
+		keeper->m_subversion->origin->IsLocked() || m_tile->IsLocked() || Serialize(this).ToString() != keeper->m_subversion->expected_actor ) {
 		GSE_ERROR(gse::EC.INVALID_CALL, "Subversion receipt is stale");
 	}
-	const auto& receipt = *m_subversion;
+	const auto& receipt = *keeper->m_subversion;
 	auto* base = receipt.base ? game->GetBM()->GetBase(receipt.base) : nullptr;
 	if (receipt.base && (!base || base::Base::Serialize(base).ToString() != receipt.expected_base)) {
 		GSE_ERROR(gse::EC.INVALID_CALL, "Captured base changed");
@@ -119,8 +126,8 @@ void Unit::UndoSubversion( GSE_CALLABLE, int64_t token ) {
 		auto* unit = m_um->GetUnit(record.id);
 		unit->SetAllegiance(GSE_CALL, donor, record.home);
 	}
-	SetTile(GSE_CALL, receipt.origin); m_movement = receipt.movement; m_moved_this_turn = receipt.moved;
-	m_um->RecreateView(this); m_subversion.reset();
+	if ( m_tile != receipt.origin ) { SetTile(GSE_CALL, receipt.origin); } m_movement = receipt.movement; m_moved_this_turn = receipt.moved;
+	m_um->RecreateView(this); keeper->m_subversion.reset();
 }
 
 }

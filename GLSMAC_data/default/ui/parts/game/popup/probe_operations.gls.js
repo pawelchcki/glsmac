@@ -8,7 +8,7 @@ return {
 			if (#sizeof(this.options) > 0) {
 				const action = this.options[this.selected].action;
 				if (action != '') { this.finish(action); }
-			} else { this.finish(this.stage == 'loss' || this.stage == 'survived' || this.stage == 'duel_result' ? 'close' : this.stage); }
+			} else { this.finish(this.stage == 'covert_result' || this.stage == 'loss' || this.stage == 'survived' || this.stage == 'duel_result' ? 'close' : this.stage); }
 		};
 		data.on_keydown = (e) => {
 			if (!this.active || e.modifiers != {}) { return false; }
@@ -69,6 +69,9 @@ return {
 			case 'security': { lines :+ state.sabotage.faction + ' headquarters'; lines :+ 'High security interlocks detected.'; break; }
 			case 'warning': { lines :+ (state.headquarters ? 'High security at enemy headquarters!' : 'Authorize viral activation?'); break; }
 			case 'compromised': { lines :+ 'Probe team has been compromised.'; lines :+ 'The team will be eliminated.'; break; }
+			case 'covert_result': { lines :+ (state.captured ? 'Unit captured. Probe Team lost.' : 'Capture failed. Probe Team lost.'); break; }
+			case 'rioting': { lines :+ ('Drone riots have interrupted production at ' + state.city); break; }
+			case 'assassinated': { lines :+ 'Researchers lost. Accumulated research has been destroyed.'; break; }
 			case 'disrupted': { lines :+ 'Sabotage successful.'; break; }
 			case 'drained': { lines :+ 'Drained ' + #to_string(state.amount) + ' energy credits from ' + state.city; break; }
 			case 'extraction': { lines :+ 'Files extracted from ' + state.city; lines :+ state.name; break; }

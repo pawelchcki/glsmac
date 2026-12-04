@@ -148,6 +148,16 @@ gse::Value* World::Wrap( GSE_CALLABLE, Game& game ) {
 				{ "personality", VALUE(Int,, state.Personality(b)) }, { "strategy", VALUE(Int,, state.Strategy(b)) },
 			});
 		}) },
+		{ "annual_loan_balance", NATIVE_CALL(this) {
+			N_EXPECT_ARGS(1); N_GETVALUE(actor, 0, Int);
+			if ( actor < 0 || actor >= 7 ) { GSE_ERROR(gse::EC.INVALID_CALL, "Invalid loan participant"); }
+			int64_t balance = 0;
+			for ( const auto& loan : state.loans ) {
+				if ( loan.lender == actor ) { balance += loan.installment; }
+				if ( loan.borrower == actor ) { balance -= loan.installment; }
+			}
+			return VALUE(Int,, balance);
+		}) },
 		{ "view", NATIVE_CALL(this, &game) {
 			N_EXPECT_ARGS(1); N_GETVALUE(actor, 0, Int);
 			const auto& session = state.Current();
@@ -157,6 +167,7 @@ gse::Value* World::Wrap( GSE_CALLABLE, Game& game ) {
 			return VALUEEXT(Object, GSE_CALL, {
 				{ "stage", VALUE(String,, own ? session.stage : "closed") }, { "peer", VALUE(Int,, own ? session.peer : -1) },
 				{ "target", VALUE(Int,, own ? session.target : -1) }, { "loan", VALUE(Int,, own ? session.loan : 0) },
+				{ "installment", VALUE(Int,, own ? State::Installment( session.loan ) : 0) },
 				{ "offered_tech", VALUE(Int,, own ? session.offered_tech : -1) }, { "requested_tech", VALUE(Int,, own ? session.requested_tech : -1) },
 				{ "choices", VALUE(Array,, rows) }, { "revision", VALUE(Int,, revision) },
 				{ "sunspots", VALUE(Bool,, game.CommunicationsDisrupted()) },

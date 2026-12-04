@@ -1,5 +1,6 @@
 // Initial actor coordinates, owners, home cities and production stores from
 // the clean Conquer launch observation. Faction slots are resolved at launch.
+const explore_capital = #include('explore_capital');
 const conquer_cities = [
 	['Sparta Command','SPARTANS',22,26,2,'',22],
 	['Gaia\'s High Garden','GAIANS',28,12,2,'FORMERS',0],
@@ -14,11 +15,16 @@ const conquer_units = [
 	['UnityRover',2,26,20],['UnityRover',2,23,21],['Formers',0,24,24],
 ];
 const prepare = (game,id) => {
-	game.set('scenario_year_offset',id == 'conquer' ? 68 : 11);
-	// Explore's custom design 320 has no observed name. Both designs have two moves.
-	game.event('define_unit',{id:id == 'conquer' ? 'UnityRover' : 'ScenarioDesign320',data:{name:id == 'conquer' ? 'Unity Rover' : '',morale:'STANDARD',type:'static',
-		movement_type:'land',movement_per_turn:2,combat:{kind:'conventional',offense:1,defense:1,reactor:1},
-		render:#include('../../units/render')({id:'UnityRover'})}});
+	if (id == 'dogpile') { #include('dogpile').prepare(game); }
+	else {
+		// The stock Explore grid has three nine-cell rows for a Spartan Colony Pod.
+		if (id == 'explore') { game.get_settings().global.map.preset_level = 0; }
+		game.set('scenario_year_offset',id == 'conquer' ? 68 : 11);
+		// Explore's custom design 320 has no observed name. Both designs have two moves.
+		game.event('define_unit',{id:id == 'conquer' ? 'UnityRover' : 'ScenarioDesign320',data:{name:id == 'conquer' ? 'Unity Rover' : '',morale:'STANDARD',type:'static',
+			movement_type:'land',movement_per_turn:2,combat:{kind:'conventional',offense:1,defense:1,reactor:1},
+			render:#include('../../units/render')({id:'UnityRover'})}});
+	}
 	for (player of game.get_players()) {
 		for (entry of game.get('starting_unit_rules')) {
 			game.event('add_production_choice',{player:player,id:entry.choice,data:{type:'unit',id:entry.id,cost:entry.rows * 10,cost_rows:entry.rows,population_cost:entry.population}});
@@ -27,6 +33,7 @@ const prepare = (game,id) => {
 };
 const start = (game,id) => {
 	if (#sizeof(game.bm.get_bases()) > 0) { return; }
+	if (id == 'dogpile') { #include('dogpile').start(game); return; }
 	const conquer = id == 'conquer'; const owners = {};
 	const terrain = [];
 	if (conquer) {
@@ -40,6 +47,7 @@ const start = (game,id) => {
 		}
 	}
 	if (#sizeof(terrain) > 0) { game.tm.apply_terrain(terrain,[]); }
+	if (!conquer) { explore_capital.prepare(game); }
 	for (actor of game.get_players()) { const faction = actor.get_faction().id; owners[faction] = actor; }
 	const sparta = owners.SPARTANS; const gaia = owners.GAIANS;
 	const cities = []; const rows = conquer ? conquer_cities : [['Sparta Command','SPARTANS',22,26,2,'COLONY_POD',22],['Gaia\'s High Garden','GAIANS',28,12,1,'FORMERS',0]];
@@ -47,7 +55,8 @@ const start = (game,id) => {
 		const tile = game.tm.get_tile(row[2],row[3]);
 		const facilities = []; if (#sizeof(cities) == 0) { facilities :+ 'HEADQUARTERS'; }
 		const faction = row[1]; const city = game.bm.spawn_base(owners[faction],tile,{name:row[0],facilities:facilities});
-		for (let i = 0; i < row[4]; i++) { city.create_pop({type:'DOCTOR'}); }
+		if (!conquer && #sizeof(cities) == 0) { explore_capital.populate(game,city); }
+		else { for (let i = 0; i < row[4]; i++) { city.create_pop({type:'DOCTOR'}); } }
 		city.restore_production({choice_id:row[5],minerals:row[6],last_processed_turn:game.get_turn()},'');
 		// The stock project identifier is visible even though its name and recipe are unknown.
 		if (conquer && #sizeof(cities) == 0) { city.set('scenario_starting_design',321); }

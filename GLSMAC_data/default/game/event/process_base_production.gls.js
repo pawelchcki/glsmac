@@ -25,7 +25,7 @@ return {
 		receipt.expected = base.get_production();
 		if (receipt.previous.choice_id == 'STOCKPILE_ENERGY') {
 			const key = 'stockpile_income_' + #to_string(base.id);
-			const amount = #include('../stockpile').income(e.data.minerals);
+			const amount = base.in_drone_riots() ? 0 : #include('../stockpile').income(e.data.minerals);
 			const owner = base.get_owner(); const balance = owner.get_energy_state().credits;
 			try {
 				if (amount > 0) { receipt.credit = owner.change_energy(amount,balance,e.data.turn_id); }

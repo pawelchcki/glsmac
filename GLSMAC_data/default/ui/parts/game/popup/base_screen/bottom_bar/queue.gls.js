@@ -59,8 +59,7 @@ return {
 					this.frame.button({class:'game-popup-button',text:'QUEUE',align:'bottom',bottom:48,left:2,right:2});
 				this.queue.on('click', () => { this.controls.show_queue(); return true; });
 			}
-			const orders = data.base.get_production_queue(); const offers = #typeof(data.base.get_production_choices) == 'Callable' ?
-				data.base.get_production_choices(true) : data.base.get_owner().get_production_choices();
+			const orders = data.base.get_production_queue(); const offers = data.base.get_owner().get_production_choices();
 			for (let slot = 0; slot < ((compact || native) ? 8 : #sizeof(orders)); slot++) {
 				let name = #to_string(slot + 1) + '. Empty Slot';
 				if (slot < #sizeof(orders)) {

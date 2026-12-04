@@ -3,7 +3,7 @@ const science = #include('../../../game/research');
 const categories = ['EXPLORE', 'DISCOVER', 'BUILD', 'CONQUER'];
 return {
 	init: (p) => {
-		const state = {alive: true, active: true, definition: null};
+		const state = {alive: true, active: true, definition: null, laboratory: {}};
 		const owner = p.modules.popup.popups.research.el;
 		owner.on('remove', () => { state.alive = false; });
 		owner.listen(p.game, 'turn_status', (e) => { state.active = e.status == 'active' || e.status == 'turn_complete'; });
@@ -45,6 +45,9 @@ return {
 			if (from_icon != true && #is_defined(definitions)) {
 				for (entry of definitions) { if (entry.name == 'Biogenetics') { diagram = entry.id + 0; } }
 			}
+			const owner_key = #to_string(player.id);
+			const previous = state.laboratory[owner_key];
+			if (from_icon == true && #is_defined(previous) && #is_defined(definitions) && #is_defined(definitions[previous.diagram])) { diagram = previous.diagram; }
 			if (diagram < 0) { diagram = 0; }
 			if (#is_defined(definitions) && research.target_id >= 0 && #is_defined(definitions[research.target_id])) { target = definitions[research.target_id].name + ''; }
 			let total = 0;
@@ -58,6 +61,7 @@ return {
 			data.progress = [];
 			for (let i = 0; i < 4; i++) { data.progress :+ (totals[i] == 0 ? 0 : (100 * known[i] + totals[i] / 2) / totals[i]); }
 			data.technologies = technologies; data.bases = bases; data.diagram = diagram; data.rules = definitions;
+			state.laboratory[owner_key] = data;
 			data.definition = source.load_laboratories(p.glsmac);
 			data.cost = #include('../../../game/research_policy').cost(p.game, player, research.target_id);
 			p.modules.popup.set('laboratories', data); p.modules.popup.show('laboratories', (result) => {

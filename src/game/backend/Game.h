@@ -448,6 +448,7 @@ private:
 	void BindEditorMaps( GSE_CALLABLE, gse::value::object_properties_t& properties );
 	void BindPersistence( GSE_CALLABLE, gse::value::object_properties_t& properties );
 	void BindCombat( GSE_CALLABLE, gse::value::object_properties_t& properties );
+	void ApplyOpeningRules();
 	void BindEspionage( GSE_CALLABLE, gse::value::object_properties_t& properties );
 	void BindRelationships( GSE_CALLABLE, gse::value::object_properties_t& properties );
 	social::Relationships m_relationships;
