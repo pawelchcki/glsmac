@@ -253,7 +253,15 @@ return {
 	},
 
 	start_colony_action: () => {
-		const unit = this.get_found_unit(); if (unit == null) { return true; }
+		const unit = this.get_found_unit();
+		if (unit == null) {
+			const focus = this.get_order_unit(false);
+			if (focus != null && focus.def == 'ColonyPod' && focus.movement <= 0.0 && focus.moved_this_turn &&
+				#typeof(this.p.game.message) == 'Callable') {
+				this.p.game.message('That unit has already moved this turn.');
+			}
+			return true;
+		}
 		if (unit.get_tile().get_base() == null && #is_defined(this.p.glsmac) && #typeof(this.p.glsmac.load_smac_text) == 'Callable') { return this.founding.open(); }
 		// Existing non-window callers and owned-city joins retain their path.
 		return this.found_selected_base();
@@ -424,6 +432,7 @@ return {
 				f_line(def.name, 13, 'center');
 
 				if (def.id == 'ColonyPod' || (#is_defined(def.combat) && def.combat.kind == 'civilian')) {
+					if (#is_defined(def.combat)) { f_line(this.p.get_stats_str(object), 12, 'center'); }
 					f_line('Civilian', 12, 'left');
 				} else {
 					f_line(this.p.get_stats_str(object), 12, 'center');
@@ -632,6 +641,9 @@ return {
 			}
 		});
 
+		if (#typeof(p.game.get_stock_scenario) == 'Callable' && p.game.get_stock_scenario() == 'explore') {
+			#include('../colony_guide')(p,this.frame);
+		}
 		#include('../field_encounter')(this.frame,p);
 		this.offer_airdrop = (e) => {
 			const unit = this.get_order_unit(false);

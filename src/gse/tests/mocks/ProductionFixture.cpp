@@ -1,4 +1,5 @@
 #include "game/backend/editor/MapFile.h"
+#include "game/backend/editor/ScenarioTerrain.h"
 #include "ProductionFixture.h"
 #include "game/frontend/unit/SelectionController.h"
 #include "gse/value/Null.h"
@@ -383,6 +384,14 @@ struct ProductionFixture : gc::Object {
 		const auto before = world.Serialize().ToString();
 		world.Deserialize( before, game.GetMap()->GetWidth(), game.GetMap()->GetHeight() );
 		if ( world.Serialize().ToString() != before ) { THROW( "Diplomacy snapshot failed to roundtrip" ); }
+	}
+	void DeclareStockScenario( GSE_CALLABLE, const std::string& scenario ) {
+		if ( game.m_game_state != backend::Game::GS_NONE || ( scenario != "explore" && scenario != "conquer" ) ) {
+			GSE_ERROR( EC.INVALID_CALL, "Declare a stock scenario before startup" );
+		}
+		state->m_stock_scenario = scenario;
+		const common::mt_flag_t canceled{ false };
+		backend::editor::PrepareScenarioTerrain( *game.GetMap()->GetTilesPtr(), scenario, canceled );
 	}
 	void PrepareNaturalStartup( const std::string& terrain ) {
 		backend::map::tile::moisture_t moisture;
@@ -1997,6 +2006,27 @@ static void UpdateWrappers( GSE_CALLABLE, FixtureObject* object ) {
 	object->Set( "owner", f->owner->Wrap( GSE_CALL ), GSE_CALL );
 }
 
+static void BindSelectionCycle( GSE_CALLABLE, FixtureObject* object ) {
+	const auto session = object->session;
+	object->Set( "selection_next", NATIVE_CALL( session ) {
+		N_EXPECT_ARGS( 1 ); N_GETVALUE( wait, 0, Bool );
+		auto& f = *session->current;
+		const auto local_slot = f.owner ? f.owner->GetSlot()->GetIndex() : f.game.GetSlotNum();
+		game::frontend::unit::SelectionController::Candidates candidates;
+		for ( const auto& entry : f.game.GetUM()->GetUnits() ) {
+			auto* unit = entry.second; const auto* tile = unit->GetTile();
+			candidates.push_back( { unit->m_id, unit->m_owner && unit->m_owner->GetIndex() == local_slot && unit->NeedsOrders(), (int)tile->coord.x, (int)tile->coord.y } );
+		}
+		const auto selected = f.selection.Next( candidates, wait );
+		return selected ? (Value*)VALUE( value::Int,, *selected ) : VALUE( value::Null );
+	} ), GSE_CALL );
+	object->Set( "selection_focus", NATIVE_CALL( session ) {
+		N_EXPECT_ARGS( 1 ); N_GETVALUE( id, 0, Int );
+		if ( !session->current->game.GetUM()->GetUnit( id ) ) { GSE_ERROR( EC.INVALID_CALL, "Unknown selection unit" ); }
+		session->current->selection.Focus( id ); return VALUE( value::Undefined );
+	} ), GSE_CALL );
+}
+
 Value* MakeWorldStartupFixture( GSE_CALLABLE, size_t width, size_t height ) {
 	const auto session = std::make_shared< ProductionSession >();
 	session->current = std::make_shared< ProductionFixture >( GSE_CALL, false, false, "", width, height );
@@ -2058,6 +2088,12 @@ Value* MakeNaturalStartupFixture( GSE_CALLABLE, size_t width, size_t height, con
 	auto* object = static_cast< FixtureObject* >( MakeWorldStartupFixture( GSE_CALL, width, height ) );
 	const auto session = object->session;
 	session->current->PrepareNaturalStartup( terrain );
+	BindSelectionCycle( GSE_CALL, object );
+	object->Set( "declare_stock_scenario", NATIVE_CALL( session ) {
+		N_EXPECT_ARGS( 1 ); N_GETVALUE( scenario, 0, String );
+		session->current->DeclareStockScenario( GSE_CALL, scenario );
+		return VALUE( value::Undefined );
+	} ), GSE_CALL );
 	object->Set( "energy_journal_counts", NATIVE_CALL( session ) {
 		N_EXPECT_ARGS( 0 ); return session->current->EnergyJournalCounts( GSE_CALL );
 	} ), GSE_CALL );
@@ -2222,17 +2258,7 @@ Value* MakeProductionFixture( GSE_CALLABLE, bool founding, bool selection, const
 	auto* object = new FixtureObject( GSE_CALL, session );
 	UpdateWrappers( GSE_CALL, object );
 	if ( selection ) {
-		object->Set( "selection_next", NATIVE_CALL( session ) {
-			N_EXPECT_ARGS( 1 ); N_GETVALUE( wait, 0, Bool );
-			auto& f = *session->current;
-			game::frontend::unit::SelectionController::Candidates candidates;
-			for ( const auto& entry : f.game.GetUM()->GetUnits() ) {
-				auto* unit = entry.second; const auto* tile = unit->GetTile();
-				candidates.push_back( { unit->m_id, unit->m_owner == f.owner->GetSlot() && unit->NeedsOrders(), (int)tile->coord.x, (int)tile->coord.y } );
-			}
-			const auto selected = f.selection.Next( candidates, wait );
-			return selected ? (Value*)VALUE( value::Int,, *selected ) : VALUE( value::Null );
-		} ), GSE_CALL );
+		BindSelectionCycle( GSE_CALL, object );
 		object->Set( "selected_id", NATIVE_CALL( session ) {
 			N_EXPECT_ARGS( 0 ); const auto selected = session->current->selection.Selected();
 			return selected ? (Value*)VALUE( value::Int,, *selected ) : VALUE( value::Null );
@@ -2271,11 +2297,6 @@ Value* MakeProductionFixture( GSE_CALLABLE, bool founding, bool selection, const
 		object->Set( "is_deferred", NATIVE_CALL( session ) {
 			N_EXPECT_ARGS( 1 ); N_GETVALUE( id, 0, Int );
 			return VALUE( value::Bool,, session->current->selection.IsDeferred( id ) );
-		} ), GSE_CALL );
-		object->Set( "selection_focus", NATIVE_CALL( session ) {
-			N_EXPECT_ARGS( 1 ); N_GETVALUE( id, 0, Int );
-			if ( !session->current->game.GetUM()->GetUnit( id ) ) { GSE_ERROR( EC.INVALID_CALL, "Unknown selection unit" ); }
-			session->current->selection.Focus( id ); return VALUE( value::Undefined );
 		} ), GSE_CALL );
 		object->Set( "selection_reset", NATIVE_CALL( session ) {
 			N_EXPECT_ARGS( 0 ); session->current->selection.Reset(); return VALUE( value::Undefined );

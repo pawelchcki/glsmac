@@ -4,7 +4,7 @@ const signed = (value) => { return (value > 0 ? '+' : '') + #to_string(value); }
 
 return {
 	init: (p) => {
-		this.p = p; this.active = false; this.waiting = null; this.generation = 0;
+		this.p = p; this.active = false; this.waiting = null; this.generation = 0; this.request_token = 0;
 		this.sessions = {}; this.notice = '';
 		const window = p.ui.root.window({id: 'social-engineering', align: 'top left', left: 0, top: 0,
 			header_height: 0, blocker: 'rgba(0, 0, 0, 120)'});
@@ -14,7 +14,7 @@ return {
 		window.listen(p.game, 'event_result', (e) => {
 			const sent = this.waiting;
 			if (sent == null || e.name != 'set_social_policy' || e.caller != this.caller ||
-				e.data.turn != this.turn || sent.models != e.data.models || sent.allocation != e.data.allocation) { return; }
+				e.data.turn != this.turn || e.data.request_token != sent.token) { return; }
 			this.waiting = null;
 			if (e.success && sent.close) {
 				this.finished = true;
@@ -59,7 +59,7 @@ return {
 			if (!#is_defined(this.sessions[id])) { this.sessions[id] = {seen: false, locks: [false, false, false]}; }
 			this.session = this.sessions[id];
 			this.tour = !this.session.seen; this.tour_page = 0; this.factor = 0; this.notice = ''; this.waiting = null;
-			this.finished = false; this.initial = player.get_social_state(); this.draft = policy.open(this.initial);
+			this.last_arrow = ''; this.finished = false; this.initial = player.get_social_state(); this.draft = policy.open(this.initial);
 			manager.show('social_engineering'); return true;
 		};
 		p.modules.social_engineering = this;
@@ -82,8 +82,10 @@ return {
 	},
 	send: (models, rates, close) => {
 		const turn = this.turn;
-		const request = {models: models, allocation: rates, turn: turn};
-		this.waiting = {models: models, allocation: rates, close: close};
+		// Native event results carry scalar request fields. The model and rate arrays stay in the command.
+		this.request_token = this.request_token + 1;
+		const request = {models: models, allocation: rates, turn: turn, request_token: this.request_token};
+		this.waiting = {token: this.request_token, close: close};
 		this.p.game.event('set_social_policy', request);
 	},
 	edit_rates: () => {
@@ -116,7 +118,7 @@ return {
 				left: x, top: y, width: w, height: h, font: 'arialnb.ttf:14'});
 			if (chosen) { el.border = 'rgb(120,164,212),2'; }
 			el.on('click', () => {
-				if (this.active && this.waiting == null && this.generation == generation) { action(); }
+				if (this.active && this.waiting == null && this.generation == generation) { this.last_arrow = ''; action(); }
 				return true;
 			});
 		};
@@ -172,23 +174,23 @@ return {
 		label(policy.ratings[factor] + '  ' + signed(preview.ratings[factor]), width - 218, height - 162);
 		label('Current  ' + signed(this.initial.ratings[factor]), width - 218, height - 140);
 		label('Pending  ' + signed(this.initial.pending_ratings[factor]), width - 218, height - 118);
-		const stride = (width - 272) / 3;
+		const stride = (width - 271) / 3;
 		for (let i = 0; i < 3; i++) {
 			const index = i + 0; const x = 14 + stride * index;
 			const id = 'social-' + #lowercase(allocation_labels[index]); const rate = this.draft.allocation[index];
 			label(allocation_labels[index] + ' ' + #to_string(rate) + '%', x + 32, height - 55);
-			button(id + '-decrease', '<', x, height - 59, 20, 20, false, () => {
-				policy.adjust(this.draft, this.session.locks, index, false); this.edit_rates();
+			button(id + '-decrease', '<', x, height - 59, 20, 20, this.last_arrow == id + '-decrease', () => {
+				this.last_arrow = id + '-decrease'; policy.adjust(this.draft, this.session.locks, index, false); this.edit_rates();
 			});
-			button(id + '-increase', '>', x + stride - 29, height - 59, 20, 20, false, () => {
-				policy.adjust(this.draft, this.session.locks, index, true); this.edit_rates();
+			button(id + '-increase', '>', x + stride - 29, height - 59, 20, 20, this.last_arrow == id + '-increase', () => {
+				this.last_arrow = id + '-increase'; policy.adjust(this.draft, this.session.locks, index, true); this.edit_rates();
 			});
 			button(id + '-lock', this.session.locks[index] ? 'X' : '', x, height - 29, 24, 14, this.session.locks[index], () => {
 				this.session.locks[index] = !this.session.locks[index]; this.draw();
 			});
-			const bar_width = stride - 32;
+			const bar_width = stride - 33;
 			body.panel({class: 'default-panel', left: x + 24, top: height - 29, width: bar_width, height: 14});
-			if (rate > 0) { body.surface({background: 'rgb(92,124,188)', left: x + 24, top: height - 29, width: bar_width * rate / 100, height: 14}); }
+			if (rate > 0) { body.surface({background: 'rgb(92,124,188)', left: x + 24, top: height - 29, width: #min(bar_width, (bar_width + 2) * rate / 100), height: 14}); }
 		}
 	},
 };

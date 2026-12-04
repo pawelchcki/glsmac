@@ -33,8 +33,12 @@ def outside_late_projection(year, slot, field):
     if slot == 4 and year >= 28:
         return field in ('project', 'minerals')
     if slot == 2:
+        if field in ('workers', 'worked_mask', 'nutrients'):
+            return year >= (29 if field == 'nutrients' else 28)
         return (field == 'minerals' and year >= 29) or (field == 'accumulated' and year >= 27)
     if slot == 7:
+        if field in ('workers', 'worked_mask', 'nutrients'):
+            return year >= (30 if field == 'nutrients' else 29)
         return (field == 'minerals' and year >= 30) or (field == 'accumulated' and year >= 29)
     return False
 
@@ -51,6 +55,9 @@ def compare_world(ledger):
                     live = ledger[year, slot]
                     project = city['project']['name'].replace('-', '_').upper()
                     expected = dict(project=project, minerals=city['resources']['minerals'], **state['research'][owner])
+                    expected.update(workers=city['jobs']['workers'], worked_mask=city['worked_tile_mask'])
+                    if 'nutrients' in city['resources']:
+                        expected['nutrients'] = city['resources']['nutrients']
                     if 'energy_credits' in state:
                         expected['energy'] = state['energy_credits'][owner]
                     if 'social_engineering' in state:
@@ -72,32 +79,35 @@ def compare_world(ledger):
                 print(f'PASS {case["id"]}: {counts}')
 
 
-def compare(runtime):
-    script = 'GLSMAC_data/tests/ai_opening_economy.gls.js'
+def run_worker(runtime, scripts, script):
     with tempfile.TemporaryDirectory(prefix='rival-economy-') as tmp:
         snapshot = Path(tmp) / 'snapshot.json'
-        scripts = create_snapshot(ROOT)
-        # Reuse the shipped-suite scenario and continue its real campaign.
-        scripts[script] = 'test.economy_years = 32;\n' + scripts[script]
         snapshot.write_text(json.dumps(scripts))
-        request = dict(script=script, runtime=str(runtime.resolve()), snapshot=str(snapshot), prefix=tmp)
+        # Native GLSMAC Random::SetSeed(1). The reference uses its own PRNG;
+        # these runs compare economic state independently of capital positions.
+        request = dict(script=script, runtime=str(runtime.resolve()), snapshot=str(snapshot), prefix=tmp,
+                       initial_seed='2457529638:320841987:1963630008:2794910341')
         worker = subprocess.run(['node', str(TOOLS / 'gse-worker.cjs')], input=json.dumps(request),
                                 capture_output=True, text=True, timeout=480, cwd=ROOT)
     output = worker.stdout + worker.stderr
     if worker.returncode or 'TEST FAILED' in output:
         raise RuntimeError(output[-6000:])
     parse_output(output)
+    return output
+
+
+def read_ledger(output):
     actual = {}
     ledger = {}
     for line in output.splitlines():
         if 'W07_LEDGER ' in line:
-            year, slot, project, minerals, target, labs, owned, energy, pending, model = line.split('W07_LEDGER ', 1)[1].split()
+            year, slot, project, minerals, target, labs, owned, energy, pending, model, food, workers, mask = line.split('W07_LEDGER ', 1)[1].split()
             key = int(year), int(slot)
             if key in ledger:
                 raise ValueError(f'duplicate world readback {key}')
             ledger[key] = dict(project=project, minerals=int(minerals), target_id=int(target), accumulated=int(labs),
                                owned_tech_ids=[int(x) for x in owned.strip(',').split(',')], energy=int(energy),
-                               pending=int(pending), model=int(model))
+                               pending=int(pending), model=int(model), nutrients=int(food), workers=int(workers), worked_mask=int(mask))
         elif 'W07_' in line:
             marker, relation, turn, item, amount = line[line.index('W07_'):].strip().split()
             key = marker, int(relation), int(turn)
@@ -106,6 +116,15 @@ def compare(runtime):
             actual[key] = item, int(amount)
     if len(ledger) != 32 * 7:
         raise ValueError(f'expected 224 world states, got {len(ledger)}')
+    return ledger, actual
+
+
+def compare(runtime):
+    script = 'GLSMAC_data/tests/ai_opening_economy.gls.js'
+    scripts = create_snapshot(ROOT)
+    # Reuse the shipped-suite scenario and continue its real campaign.
+    scripts[script] = 'test.economy_years = 32;\n' + scripts[script]
+    ledger, actual = read_ledger(run_worker(runtime, scripts, script))
     compare_world(ledger)
     seen = set()
     for stem in ['ai-later-opening-turns', 'ai-hive-guard-second', 'ai-research-completion',

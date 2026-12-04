@@ -140,7 +140,9 @@ const choose_growth_assignment = (game, base) => {
 		for (tile of eligible) { if (tile != ne && tile != east) { ordered :+ tile; } }
 	}
 	const best_tile = (find_best_or_worst_tiles(base, ordered, 1, 1))[0];
-	if (#is_defined(best_tile) && get_tile_score(base, best_tile) > 0) { return {type: 'WORKER', worked_tile: best_tile}; }
+	if (#is_defined(best_tile) && (get_tile_score(base, best_tile) > 0 || #include('computer_workforce').tile_energy_bonus(base))) {
+		return {type: 'WORKER', worked_tile: best_tile};
+	}
 	return {type: 'DOCTOR'};
 };
 

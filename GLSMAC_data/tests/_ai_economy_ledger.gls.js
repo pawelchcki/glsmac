@@ -12,9 +12,22 @@ return (behavior, last_year) => {
 				if (choice.id == name && choice.name == 'Scout Rover') { name = 'SCOUT_ROVER'; }
 			}
 			const social = p.get_social_state();
+			const workers = city.get_worked_tiles();
+			const center = city.get_tile();
+			let worked_mask = 1;
+			for (tile of workers) {
+				let bit = 2; let found = false;
+				for (neighbor of [center.get_NE(),center.get_E(),center.get_SE(),center.get_S(),center.get_SW(),center.get_W(),center.get_NW(),center.get_N()]) {
+					if (neighbor == tile) { worked_mask += bit; found = true; break; }
+					bit *= 2;
+				}
+				test.assert(found,'Opening census contains a Worker outside the measured inner ring');
+			}
+			const stock = city.get('accumulated_nutrients');
 			#print('W07_LEDGER ' + #to_string(year) + ' ' + #to_string(slot) + ' ' + name + ' ' + #to_string(prod.minerals) +
 				' ' + #to_string(rs.target_id) + ' ' + #to_string(science.accumulated) + ' ' + owned + ' ' + #to_string(p.get_energy_state().credits) +
-				' ' + #to_string(social.pending_models[1]) + ' ' + #to_string(social.models[1]));
+				' ' + #to_string(social.pending_models[1]) + ' ' + #to_string(social.models[1]) +
+				' ' + #to_string(stock) + ' ' + #to_string(#sizeof(workers)) + ' ' + #to_string(worked_mask));
 		}
 	};
 	const steps = [{label:'planetfall',run:() => {
@@ -26,6 +39,7 @@ return (behavior, last_year) => {
 		game.get_settings().global.map.type = 'mapfile'; f.start_world(); record(1);
 	}}];
 	const step = (year) => { return {label:'MY' + #to_string(2100 + year),run:() => {
+		if (#is_defined(test.economy_before_round)) { test.economy_before_round(f,year); }
 		game.event('complete_turn',{}); f.process_events();
 		let report = game.get_research_report(0);
 		while (report.stage > 0) {
@@ -34,7 +48,9 @@ return (behavior, last_year) => {
 			f.process_events(); const next = game.get_research_report(0);
 			test.assert(next.stage != report.stage); report = next;
 		}
-		record(year); if (year == finish) { f.retire(); }
+		record(year);
+		if (#is_defined(test.economy_after_round)) { test.economy_after_round(f,year); }
+		if (year == finish) { f.retire(); }
 	}}; };
 	for (let year = 2; year <= finish; year++) { steps :+ step(year); }
 	behavior.scenario_staged('Seven capital projects and owner research ledgers through MY' + #to_string(2100 + finish),steps);

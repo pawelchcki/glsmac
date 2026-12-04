@@ -1,5 +1,6 @@
 const scenario = #include('../scenario');
 const read = (game,d) => {
+	if (d.kind == 'editor_used') { return game.victory.view().cheated; }
 	if (d.kind == 'year') { return game.get_year(); }
 	if (d.kind == 'energy') { return game.get_player(d.player).get_energy_state().credits; }
 	if (d.kind == 'custom') {
@@ -17,6 +18,10 @@ const read = (game,d) => {
 const validate = (e) => {
 	const d = e.data;
 	if (e.caller != 0 || !e.game.is_started() || !#include('../computer_production').offline(e.game) || d.turn != e.game.get_turn()) { return 'Scenario edit requires the current single-player turn'; }
+	if (d.kind == 'editor_used') {
+		if (d.before != false || d.after != true || read(e.game,d) != d.before) { return 'Invalid editor activation'; }
+		return;
+	}
 	if (d.kind != 'rules' && d.kind != 'victory' && d.kind != 'parameters' && d.kind != 'year' && d.kind != 'energy' && d.kind != 'custom') { return 'Unknown scenario setting'; }
 	if (d.kind == 'energy') {
 		let live = false; for (player of e.game.get_players()) { if (d.player == player.id) { live = true; } }
@@ -48,6 +53,9 @@ return {
 		const error = validate(e); if (#is_defined(error)) { throw Error(error); }
 		const d = e.data; const game = e.game;
 		const receipt = {};
+		if (d.kind == 'editor_used') {
+			const config = game.victory.view(); config.cheated = true; configure(game,config); return receipt;
+		}
 		if (d.kind == 'energy') {
 			if (d.after != d.before) { receipt.energy = game.get_player(d.player).change_energy(d.after-d.before,d.before,d.turn); }
 		} else {
@@ -83,6 +91,9 @@ return {
 	rollback:(e) => {
 		const game = e.game; const d = e.data; const r = e.applied;
 		if (d.turn != game.get_turn() || read(game,d) != d.after) { throw Error('Scenario edit has expired'); }
+		if (d.kind == 'editor_used') {
+			const config = game.victory.view(); config.cheated = d.before; configure(game,config); return;
+		}
 		if (#is_defined(r.energy)) { game.get_player(d.player).rollback_energy(r.energy); }
 		if (d.kind == 'year') { game.set('scenario_year_offset',d.before-2100-d.turn); }
 		if (d.kind == 'custom') { custom(game.get_settings().global.rules,d.before); }

@@ -102,7 +102,7 @@ bool Game::AdvanceFactionObjects( GSE_CALLABLE ) {
 		const auto update_bases = [&] {
 			for ( const auto id : group.bases ) {
 				auto* base = m_bm->GetBase( id );
-				if ( !base ) { continue; }
+				if ( !base || ( ordered && base->m_owner->GetIndex() != owner ) ) { continue; }
 				m_state->TriggerObject( m_bm, "base_turn", ARGS_F( base ) { { "base", base->Wrap( GSE_CALL ) } }; } );
 				if ( ordered ) {
 					m_state->TriggerObject( this, "faction_base_turn", ARGS_F( base ) { { "base", base->Wrap( GSE_CALL ) } }; } );
@@ -128,6 +128,8 @@ bool Game::AdvanceFactionObjects( GSE_CALLABLE ) {
 		for ( const auto id : group.units ) {
 			auto* actor = m_um->GetUnit( id );
 			if ( !actor ) { continue; }
+			if ( ordered && computer && slot && m_state->m_settings.local.game_mode == settings::LocalSettings::GM_SINGLEPLAYER &&
+				base::Base::TryRivalConquest( GSE_CALL, *this, *actor ) ) { continue; }
 			if ( ordered ) { m_diplomacy.ActAtCapital( GSE_CALL, *this, *actor ); }
 			if ( ordered && computer && slot && actor->m_def->GetMovementType() == unit::MT_LAND ) {
 				ai::AdvanceLandOrder( GSE_CALL, *this, *actor, m_diplomacy.knowledge );

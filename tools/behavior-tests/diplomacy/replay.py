@@ -335,8 +335,9 @@ def replay(args):
         dest = Path(temp)
         selected = [(s,c,r) for s,c,r in cases() if not args.case or args.case in c["id"] or s == args.case]
         compiled = [(c["id"],*generate(s,c,r)) for s,c,r in selected]
-        compiled.extend(row for row in flags_cases() if not args.case or args.case == "flags" or args.case in row[0])
-        compiled.extend(row for row in editor_cases() if not args.case or args.case == 'editors' or args.case in row[0])
+        if not any(suite == args.case for suite, _, _ in selected):
+            compiled.extend(row for row in flags_cases() if not args.case or args.case == "flags" or args.case in row[0])
+            compiled.extend(row for row in editor_cases() if not args.case or args.case == 'editors' or args.case in row[0])
         if not compiled: raise ValueError("No matching cases")
         if args.validate_only:
             print(f"Validated {len(compiled)} case inputs (no candidate execution)")

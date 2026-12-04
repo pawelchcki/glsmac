@@ -17,7 +17,6 @@
 
 #include <algorithm>
 #include <limits>
-#include <set>
 
 namespace game::backend::base {
 namespace {
@@ -82,18 +81,13 @@ bool Base::TryConquest( GSE_CALLABLE, unit::Unit& actor, const bool allow_approa
 	return true;
 }
 
-void Base::ResolveConquests( GSE_CALLABLE, Game& game ) {
-	if ( !game.GetUM() || !game.GetBM() ) { return; }
-	std::set<size_t> used;
+bool Base::TryRivalConquest( GSE_CALLABLE, Game& game, unit::Unit& actor ) {
+	// Resolve an exposed base during the invader's orders. Capture spends its
+	// movement, and a faction losing its last base can miss its upcoming turn.
 	for ( const auto& [ id, city ] : game.GetBM()->GetBases() ) {
-		for ( const auto& [ unit_id, actor ] : game.GetUM()->GetUnits() ) {
-			if ( actor->m_owner->GetIndex() < 7 && actor->m_owner->GetState() == slot::Slot::SS_PLAYER && actor->m_owner->GetPlayer()->GetRole() == Player::PR_COMPUTER &&
-				!used.contains( unit_id ) && city->TryConquest( GSE_CALL, *actor, true ) ) {
-				used.insert( unit_id );
-				break;
-			}
-		}
+		if ( city->TryConquest( GSE_CALL, actor, true ) ) { return true; }
 	}
+	return false;
 }
 
 void Base::Capture( GSE_CALLABLE, unit::Unit& invader ) {

@@ -787,7 +787,7 @@ const Map::error_code_t Map::Generate( settings::MapSettings* map_settings, MT_C
 	ASSERT( !m_tiles, "tiles already set" );
 	NEW( m_tiles, tile::Tiles, this, dimensions.first, dimensions.second );
 	generator.Generate( m_tiles, map_settings, MT_C );
-	if ( !canceled && state && !state->m_stock_scenario.empty() ) { editor::PrepareScenarioTerrain( *m_tiles, state->m_stock_scenario ); }
+	if ( !canceled && state && !state->m_stock_scenario.empty() ) { editor::PrepareScenarioTerrain( *m_tiles, state->m_stock_scenario, canceled ); }
 	if ( canceled ) {
 		Log( "Map generation canceled" );
 		DELETE( m_tiles );

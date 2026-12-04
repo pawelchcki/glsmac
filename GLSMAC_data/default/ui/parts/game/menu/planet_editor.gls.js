@@ -3,6 +3,10 @@ return (menu,p) => {
 	menu.scenario_editor_enabled = () => { return enabled; };
 	menu.set_scenario_editor_enabled = (value) => {
 		enabled = value;
+		const game = menu.game;
+		if (enabled && game != null && #is_defined(game.victory) && !game.victory.view().cheated) {
+			game.event('edit_scenario',{kind:'editor_used',before:false,after:true,turn:game.get_turn()});
+		}
 		for (entry of controls) { entry.dark = !enabled; }
 		for (child of ['left_menu_editor','left_menu_scenario']) {
 			if (#is_defined(menu.menus[child])) {

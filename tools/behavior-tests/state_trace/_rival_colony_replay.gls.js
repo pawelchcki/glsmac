@@ -60,7 +60,11 @@ for (ref of checkpoints) {
 	test.assert(#sizeof(pods) == #sizeof(ref.pods), 'all colony actors');
 	for (wanted of ref.pods) {
 		let actor = null; for (pod of pods) { if (pod.owner == wanted[0]) { actor = pod; } }
-		test.assert(actor != null && actor.health == 1.0,'live undamaged Pod');
+		test.assert(actor != null && #round((1.0 - actor.health) * 100.0) == wanted[6],'live Pod damage');
+		if (!ridge) {
+			test.assert(wanted[4] == 0 && actor.get_order() == 'NO_ORDERS','settled produced Pod order');
+			test.assert(#round(3.0 * (actor.get_def().movement_per_turn - actor.movement)) == wanted[5],'Pod movement spent in thirds');
+		}
 		const site = actor.get_tile(); const home = homes[wanted[0]];
 		test.assert(actor.get_production_home() == (wanted[3] < 0 ? 0 : home.id),'native production home');
 		test.assert(site.x == wanted[1] && site.y == wanted[2],'Pod owner ' + #to_string(wanted[0]) + ' MY' + #to_string(2100+ref.turn) + ' at ' + #to_string(site.x) + ',' + #to_string(site.y));

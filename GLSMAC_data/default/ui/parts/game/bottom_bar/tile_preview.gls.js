@@ -160,7 +160,7 @@ return {
 				}
 				this.line('Depth: ' + #to_string(this.SEA_LEVEL - tile.elevation));
 			} else {
-				this.line('Elev:' + #to_string(tile.elevation - this.SEA_LEVEL));
+				this.line('Elev: ' + #to_string(tile.elevation - this.SEA_LEVEL) + 'm');
 				let tilestr = '';
 				if (tile.rockiness < #sizeof(this.ROCKINESS_LEVELS)) {
 					tilestr += this.ROCKINESS_LEVELS[tile.rockiness];

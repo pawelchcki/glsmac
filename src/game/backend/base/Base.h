@@ -91,7 +91,7 @@ public:
 	void RollbackRename( GSE_CALLABLE, int64_t receipt );
 
 	// End-of-turn conquest resolves before any unit or city collects income.
-	static void ResolveConquests( GSE_CALLABLE, Game& game );
+	static bool TryRivalConquest( GSE_CALLABLE, Game& game, unit::Unit& actor );
 	bool TryConquest( GSE_CALLABLE, unit::Unit& invader, bool allow_approach = false );
 	const size_t m_id;
 	slot::Slot* m_owner;

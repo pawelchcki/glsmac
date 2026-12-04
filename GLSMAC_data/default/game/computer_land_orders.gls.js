@@ -10,7 +10,7 @@ const garrison = (game,unit) => {
 	const base = unit.get_tile().get_base();
 	if (base == null || base.get_owner().id != unit.owner) { return false; }
 	for (peer of game.get_players()) {
-		if (peer.id != unit.owner && (game.get_relationship(unit.owner,peer.id) / 16) % 2 == 1) { return true; }
+		if (peer.id != unit.owner && peer.is_alive() && (game.get_relationship(unit.owner,peer.id) / 16) % 2 == 1) { return true; }
 	}
 	if (armored_patrol(unit)) {
 		// In the arid census the defender stayed home while its Scout
@@ -54,6 +54,9 @@ const choose = (game,unit) => {
 			if (city.get_owner().id == unit.owner && city.has_facility('HEADQUARTERS')) { home = city.get_tile(); break; }
 		}
 		if (home == null) { return null; }
+		// A patrol departing a newly acquired city begins a sweep there as well.
+		const base = src.get_base();
+		if (base != null && base.get_owner().id == unit.owner) { home = src; }
 		desired = #js_call('game/ai-land-orders','patrolHeading',{x:src.x,y:src.y,homeX:home.x,homeY:home.y,width:tm.get_map_width()});
 	}
 	let best = null; let best_score = (0 - 1);

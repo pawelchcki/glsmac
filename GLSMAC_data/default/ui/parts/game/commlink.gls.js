@@ -97,10 +97,10 @@ return (p) => {
 					buttons: [{label: 'Close', run: (j) => { close(false); if (#is_defined(p.modules.endgame)) { p.modules.endgame.open('diplomatic',game.victory.view()); } }}]});
 			};
 			const chronicle = (i) => {
-				show({id: 'chronicle', title: 'Memorial Chronicle', message: 'MY ' + year + '    ' + leader + ' is proclaimed Supreme Leader.', rows: [],
+				show({id: 'chronicle', title: 'Memorial Chronicle', message: 'MY ' + year + '    ' + leader + ' unifies all of Planet under the ' + game.get_player(vote.winner).get_faction().identity[3] + ' banner.', rows: [],
 					buttons: [{label: 'Back', run: memorial}], escape: memorial});
 			};
-			show({id: 'victory', title: 'Diplomatic Victory!', message: 'The factions of Planet unite behind ' + leader + '.', rows: [],
+			show({id: 'victory', title: 'Diplomatic Victory!', message: '', lines: ['All factions unite behind you as Supreme Leader! Planet is yours!', 'Congratulations!'], rows: [],
 				buttons: [{label: 'OK', run: chronicle}]});
 		} else if (state.welcome) {
 			state.welcome = false;
@@ -205,7 +205,7 @@ return (p) => {
 			}
 			return true;
 		});
-		controls.text({class: 'game-popup-text', align: 'bottom center', bottom: 0, text: 'Votes ' + #to_string(weight), font: 'arialnb.ttf:14'});
+		controls.text({class: 'game-popup-text', align: 'bottom center', bottom: 0, text: 'Votes: ' + #to_string(weight), font: 'arialnb.ttf:14'});
 	};
 	menu.draw_contacts = draw;
 	if (#is_defined(menu.headers)) { menu.faction_editor = #include('diplomacy_editor')(p, show, close); }

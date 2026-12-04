@@ -1544,7 +1544,6 @@ void Game::AdvanceTurn( const size_t turn_id ) {
 	}
 
 	m_state->WithGSE( this, [ this ]( GSE_CALLABLE ) {
-		if ( GetTurnId() > 1 && m_state->m_settings.local.game_mode == settings::LocalSettings::GM_SINGLEPLAYER && !m_state->m_connection ) { base::Base::ResolveConquests( GSE_CALL, *this ); }
 		if ( m_tm ) { m_tm->AdvanceClimate( GSE_CALL, GetTurnId() ); }
 		const bool ordered = AdvanceFactionObjects( GSE_CALL );
 

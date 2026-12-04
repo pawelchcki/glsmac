@@ -39,6 +39,7 @@ return (p, show, close, submit) => {
 		}
 		let title = 'Planetary Council'; let effect = '';
 		for (motion of state.agenda) { if (motion.id == state.proposal) { title = motion.label + ''; effect = motion.effect + ''; } }
+		if (state.proposal == 1) { effect = 'Victory: ' + name(state.convener); }
 		const tallies = [];
 		if (state.proposal == 0) {
 			for (id of state.candidates) { tallies :+ (name(id) + ': ' + #to_string(state.totals[id])); }
@@ -50,7 +51,7 @@ return (p, show, close, submit) => {
 		const buttons = [];
 		if (state.phase == 'result') {
 			if (state.proposal == 0 && state.governor >= 0 && state.outcome > 0) { message = name(state.governor) + ' Elected'; }
-			else if (state.proposal == 1 && state.winner >= 0) { message = 'Victory: ' + name(state.winner) + '!'; }
+			else if (state.proposal == 1 && state.winner >= 0) { message = 'Victory: ' + name(state.winner) + '!!!'; }
 			else { message = state.outcome > 0 ? 'Measure Passes' : (state.proposal == 1 ? 'Measure Fails (3/4 Needed)' : 'Measure Fails'); }
 			if (state.convener == actor || game.get_player(state.convener).type == 'computer') {
 				buttons :+ {label: 'OK', run: (index) => { command('ack', 0); }};

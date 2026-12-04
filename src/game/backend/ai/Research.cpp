@@ -56,10 +56,14 @@ int Game::ChooseCampaignResearch( const technology::Table& table, int faction_id
 		// The paired opening diverged after the first rival encountered a
 		// Vendetta. Global conflict is a deterministic campaign tie-break.
 		bool war = false;
-		for ( int i = 0; i < 7 && !war; ++i ) {
-			for ( int j = 0; j < 7 && !war; ++j ) {
-				war = i != j && GetDiplomacy().Query( i, j, diplomacy::State::VENDETTA );
+		for ( const auto& from : world->m_slots->GetSlots() ) {
+			if ( from.GetState() != slot::Slot::SS_PLAYER || from.HasPlayerFlag( slot::PF_ELIMINATED ) ) { continue; }
+			for ( const auto& to : world->m_slots->GetSlots() ) {
+				if ( to.GetState() == slot::Slot::SS_PLAYER && !to.HasPlayerFlag( slot::PF_ELIMINATED ) &&
+					from.GetIndex() != to.GetIndex() && from.GetIndex() < 7 && to.GetIndex() < 7 &&
+					GetDiplomacy().Query( from.GetIndex(), to.GetIndex(), diplomacy::State::VENDETTA ) ) { war = true; break; }
 			}
+			if ( war ) { break; }
 		}
 		if ( !computer ) {
 			if ( !owns( "Centauri Ecology" ) || !owns( "Biogenetics" ) ) { return fallback(); }

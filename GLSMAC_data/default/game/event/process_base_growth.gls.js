@@ -20,10 +20,19 @@ return {
 		e.game.get('f_base_process_growth')(e.game, e.data.base);
 		const receipt = { old_nutrients: old_nutrients };
 		receipt.old_pending = old_pending; receipt.new_pending = e.data.base.get('pending_starvation');
+		const workforce = #include('../computer_workforce');
+		if (!#is_defined(receipt.new_pending) && workforce.tile_energy_bonus(e.data.base)) {
+			receipt.assignment = workforce.reassign(e.game,e.data.base);
+		}
 		return receipt;
 	},
 
 	rollback: (e) => {
+		if (#is_defined(e.applied.assignment)) {
+			const job = e.applied.assignment;
+			if (job.pop.get('worked_tile') != job.tile || job.tile.get('working_pop') != job.pop) { throw Error('Computer worker assignment changed before rollback'); }
+			e.game.get('f_base_pop_unwork_tile')(e.data.base,job.pop,'DOCTOR');
+		}
 		if (#is_defined(e.applied.new_pending)) {
 			const pending = e.data.base.get('pending_starvation');
 			if (!#is_defined(pending) || pending.request_token != e.applied.new_pending.request_token) { throw Error('Growth starvation decision changed before rollback'); }

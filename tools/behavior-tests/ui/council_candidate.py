@@ -3,8 +3,10 @@
 
 The fixture authors the seven capitals, research, commlinks, treasuries and
 elapsed date/population. It exercises normal Council events, persisted votes,
-weights, agenda, refusal, resolution and award. Pixel geometry, intervening
-turn simulation and non-Council world fields are outside this projection.
+weights, agenda, refusal, resolution and award. Supreme Leader uses the mounted
+Commlink with the native city editor event, each population readback, ballot
+control rectangles and the ending controls. Rasterization, intervening turn
+simulation and unrelated actors remain outside these projections.
 """
 import argparse
 import hashlib
@@ -48,12 +50,15 @@ def fixture(suite, case):
     fixture = case['input'].get('fixture', case['input'])
     technologies = [TECHS[fixture[k]] for k in ('gaian_added_technology', 'gaian_alternate_motion_technology') if k in fixture]
     population = fixture.get('capital_population', 1)
+    supreme = suite.startswith('supreme-leader')
     if suite == 'council-elapsed':
         technologies = [61]
     if suite == 'governor-charter-choice':
         technologies, population = [17, 61], 3
     contacts = [n - 1 for n in fixture.get('gaian_known_contacts', range(2, 8))]
-    commands = [f'const f = fixture({literal(technologies)}, {population}, {literal(contacts)});', 'let v = f.view();']
+    commands = [f'const f = fixture({literal(technologies)}, {1 if supreme else population}, {literal(contacts)});', 'let v = f.view();']
+    if supreme:
+        commands.append(f"const route = #include('./_supreme_leader_fixture')(f, {population}, {literal(contacts)});")
     if suite in ('incoming-governor', 'council-elapsed'):
         commands.extend(play(3))
     if suite == 'council-elapsed':
@@ -66,7 +71,7 @@ def fixture(suite, case):
 
 
 def act(suite, case, checkpoint):
-    motion = 1 if suite.startswith('supreme-leader') else MOTIONS.get(suite)
+    motion = MOTIONS.get(suite)
     if checkpoint == 'open-ballot':
         return [f"f.act('open', {motion});"]
     if checkpoint in ('cast-yea', 'cast', '2101-trade-veto', 'cast-vote', 'cast-deirdre', 'cast-deirdre-vote'):
@@ -86,9 +91,10 @@ def act(suite, case, checkpoint):
     return []
 
 
-def project(suite, case, cp):
+def project(suite, case, cp, increments=None):
     name = cp['id']
-    command = act(suite, case, name)
+    supreme = suite.startswith('supreme-leader')
+    command = [f'route.act({literal(name)});', 'ui = route.sample();'] if supreme else act(suite, case, name)
     assertions = []
     paint = cp.get('paint', cp.get('main_paint')) or {}
     election = cp.get('election', cp.get('native', {}).get('election', {}))
@@ -118,9 +124,16 @@ def project(suite, case, cp):
     if name in denied:
         message = ' '.join(x['text'] for x in paint['message'])
         assertions.append((f"#uppercase(f.reason('open', {denied[name]}))", message))
-    balances = cp.get('world', {}).get('diplomacy', {}).get('relationships', {})
+    diplomacy = cp.get('world', {}).get('diplomacy', {})
+    if supreme:
+        diplomacy = cp.get('diplomacy', diplomacy)
+    balances = diplomacy.get('relationships', {})
     if balances:
         assertions.append(('f.contacts()', [[bool(value & 8) for value in balances[f'player:{i}']['status'][1:]] for i in range(1,8)]))
+    if supreme:
+        assertions.extend(supreme_checks(cp, paint))
+        if name == 'grown-base':
+            assertions.append(('route.sizes', increments))
     if suite == 'salvage-vote':
         assertions.append(('f.credits()', [balances[f'player:{i}']['energy'] for i in range(1,8)]))
     if suite in ('council-locations', 'governor-cooldown', 'governor-vote', 'governor-charter-choice', 'incoming-governor'):
@@ -173,12 +186,55 @@ def project(suite, case, cp):
     return command, assertions
 
 
+def supreme_checks(cp, paint):
+    name = cp['id']
+    bases = sorted(cp['world']['bases'], key=lambda base: base['owner'])
+    checks = [('ui.populations', [base['population'] for base in bases])]
+    if 'editor' in cp:
+        checks.extend([('ui.editor', cp['editor']['active']), ('ui.editor_used', cp['editor']['used'])])
+    if name in ('editor-warning', 'editor-consent'):
+        checks.extend([('ui.title', paint['caption']['text']), ('ui.rows', [r['text'] for r in paint['choices']]),
+                       ('ui.selected', next(i for i, row in enumerate(paint['choices']) if row['highlighted']))])
+    drawer = paint.get('commlink') or {}
+    if drawer:
+        checks.append(('ui.contacts', [r['id'] for r in drawer['contacts']]))
+        if 'votes_text' in drawer:
+            checks.append(('ui.commlink_votes', drawer['votes_text']))
+    if name in ('open-commlink', 'close-result', 'close-failed-result'):
+        checks.append(('ui.screen', 'commlink'))
+    if name in ('open-agenda', 'highlight-supreme-leader'):
+        checks.extend([('ui.screen', 'agenda'), ('ui.title', paint['caption']),
+                       ('ui.selected', next(r['index'] for r in paint['choices'] if r['highlighted']))])
+    if name in ('open-ballot', 'cast-yea'):
+        buttons = sorted(paint['buttons'], key=lambda k: paint['buttons'][k][0])
+        checks.extend([('ui.screen', 'ballot' if name == 'open-ballot' else 'result'),
+                       ('ui.title', paint['motion']['text']), ('ui.effect', paint['candidate']['text']),
+                       ('ui.buttons', [k.upper() for k in buttons]),
+                       ('ui.rectangles', [paint['buttons'][k] for k in buttons]),
+                       ('ui.seats', [s['id'] for s in paint['seats']]),
+                       ('ui.weights', [s['weight'] for s in paint['seats']]),
+                       ('ui.markers', [(s['choice'] or {}).get('label', '') for s in paint['seats']]),
+                       ('ui.tallies', [paint['tally'][k]['text'] for k in ('yea', 'nay')])])
+        if paint['outcome']:
+            checks.append(('ui.message', paint['outcome']['text']))
+    if name == 'victory-notice':
+        checks.extend([('ui.screen', 'victory'), ('ui.title', paint['caption']['text']),
+                       ('ui.lines', [paint['message']['text'], paint['congratulations']['text']])])
+    if name in ('victory-chronicle', 'memorial'):
+        checks.extend([('ui.screen', 'chronicle' if name == 'victory-chronicle' else 'memorial'),
+                       ('ui.buttons', [paint['button']['text']])])
+        if 'chronicle' in paint:
+            checks.append(('ui.message', {'topics': paint['chronicle']['topics']}))
+    return checks
+
 
 def generate(suite, case, observation):
     commands = fixture(suite, case)
+    if suite.startswith('supreme-leader') and case['input']['actions'] != [s['id'] for s in observation['trace']]:
+        raise ValueError(f"Recorded actions changed for {case['id']}")
     expected = {}
     for cp in observation.get('trace', observation.get('boundary', [])):
-        calls, assertions = project(suite, case, cp)
+        calls, assertions = project(suite, case, cp, observation.get('population_increments'))
         commands.extend(calls)
         if assertions:
             expected[cp['id']] = assertions
@@ -239,6 +295,9 @@ def main():
                     observed.append(cp)
                     actual = json.loads(data)
                     for (field, wanted), got in zip(expected[cp], actual, strict=True):
+                        if isinstance(wanted, dict) and 'topics' in wanted:
+                            if all(topic in got for topic in wanted['topics']):
+                                continue
                         if got != wanted:
                             raise ValueError(f"{case['id']}/{cp} {field}: expected {wanted!r}, got {got!r}")
                 if observed != list(expected): raise ValueError(f"Incomplete checkpoints for {case['id']}")

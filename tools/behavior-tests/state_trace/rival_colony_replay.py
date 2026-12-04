@@ -17,6 +17,7 @@ TOOLS = DIRECTORY.parent
 ROOT = TOOLS.parents[1]
 sys.path.insert(0, str(TOOLS))
 from fast import create_snapshot, parse_output
+from protocol import fingerprint, probe_request
 from ui.headless import gse_literal
 
 
@@ -29,9 +30,13 @@ def run(runtime, selected):
     script = 'GLSMAC_data/tests/rival_colony_replay.gls.js'
     driver = (DIRECTORY / '_rival_colony_replay.gls.js').read_text()
     for suite in selected or ('ai-rival-founding', 'ai-rival-pods'):
-        case = json.loads((DIRECTORY / 'cases' / f'{suite}.json').read_text())['cases'][0]
-        record = DIRECTORY / 'observations' / f'smacx-gog-2.0-{suite}.json'
-        reference = next(row for row in json.loads(record.read_text())['observations'] if row['id'] == case['id'])
+        request = probe_request(json.loads((DIRECTORY / 'cases' / f'{suite}.json').read_text()))
+        case, = request['cases']
+        frozen = json.loads((DIRECTORY / 'observations' / f'smacx-gog-2.0-{suite}.json').read_text())
+        reference, = frozen['observations']
+        if (reference['id'] != case['id'] or frozen['suite_sha256'] != fingerprint(request)
+                or reference['case_sha256'] != fingerprint(case)):
+            raise ValueError(f'{suite}: recording and case inputs disagree')
         rows = reference['output']['checkpoints']
         opening = rows[0]['state']
         capitals = [[b['x'], b['y']] for b in sorted(opening['bases'], key=owner)]
@@ -42,7 +47,8 @@ def run(runtime, selected):
             state = row['state']
             checkpoints.append(dict(action=row['after_action'], turn=state['turn'],
                                     cities=[[owner(b), b['x'], b['y']] for b in state['bases']],
-                                    pods=[[owner(u), u['x'], u['y'], u['home_native_slot']]
+                                    pods=[[owner(u), u['x'], u['y'], u['home_native_slot'], u['order_code'],
+                                           u['movement_spent_thirds'], u['damage']]
                                           for u in state['units'] if u['prototype_id'] == 0]))
         inputs = dict(profile=case['input']['fixture']['profile'], capitals=capitals,
                       climate=climate, checkpoints=checkpoints)
