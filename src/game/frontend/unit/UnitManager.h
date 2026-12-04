@@ -99,6 +99,10 @@ CLASS( UnitManager, common::Class )
 
 	const types::Vec3 GetCloserCoords( const types::Vec3& coords, const types::Vec3& ref_coords ) const;
 
+	bool WholeUnitBlinks() const;
+	bool Overview() const;
+	void RefreshZoomBadges();
+
 private:
 #if defined( DEBUG ) || defined( FASTDEBUG )
 	friend struct ::gse::tests::mocks::UnitBodyCensusFixture;

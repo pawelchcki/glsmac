@@ -2,6 +2,7 @@
 
 #include "Actor.h"
 #include <atomic>
+#include <algorithm>
 
 #include "util/Timer.h"
 
@@ -19,6 +20,13 @@ CLASS( Sound, Actor )
 	static void SetEffectsEnabled(bool enabled) { s_effects_enabled.store(enabled,std::memory_order_relaxed); }
 	static bool MusicEnabled() { return s_music_enabled.load(std::memory_order_relaxed); }
 	static void SetMusicEnabled(bool enabled) { s_music_enabled.store(enabled,std::memory_order_relaxed); }
+	static void SetChannelVolumes( bool main_enabled, int main, int effects, int music, int voice ) {
+		s_main_gain.store( main_enabled ? main / 127.0f : 0.0f );
+		s_effect_gain.store( effects / 95.0f );
+		s_music_gain.store( music / 63.0f );
+		s_voice_gain.store( voice / 85.0f );
+	}
+	static float VoiceGain() { return std::min(1.0f, s_main_gain.load() * s_voice_gain.load()); }
 	~Sound();
 
 	const types::Sound* GetSound() const;
@@ -45,6 +53,7 @@ CLASS( Sound, Actor )
 	void GetNextBuffer( uint8_t* buffer, int len );
 
 private:
+	inline static std::atomic<float> s_main_gain{1}, s_effect_gain{1}, s_music_gain{1}, s_voice_gain{1};
 	inline static std::atomic_bool s_effects_enabled{true};
 	inline static std::atomic_bool s_music_enabled{true};
 	const bool m_effect;

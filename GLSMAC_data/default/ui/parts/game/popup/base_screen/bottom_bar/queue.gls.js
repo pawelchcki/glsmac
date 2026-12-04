@@ -20,14 +20,17 @@ return {
 		this.controls = p.utils;
 		this.queue = null;
 		this.hurry = null;
-		this.frame.button({
+		this.ui = p.ui;
+		const change = this.frame.button({
 			class: 'game-popup-button',
 			text: 'CHANGE',
 			align: 'bottom',
 			bottom: 23,
 			left: 2,
 			right: 2,
-		}).on('click', (e) => {
+		});
+		#include('../../../tooltip')(change,p.ui,'CHANGES THIS BASE\'S PRODUCTION ORDERS',215,() => { return 80; },() => { return 54; });
+		change.on('click', (e) => {
 			p.utils.show_production_selection();
 			return true;
 		});
@@ -46,6 +49,7 @@ return {
 		if (#typeof(data.base.workshop_hurry_quote) == 'Callable' && active != '' && active != 'STOCKPILE_ENERGY') {
 			if (this.hurry == null) {
 				this.hurry = this.frame.button({class: 'game-popup-button', text: 'HURRY', align: 'bottom', bottom: 1, left: 2, right: 2});
+				#include('../../../tooltip')(this.hurry,this.ui,'HURRIES THIS BASE\'S PRODUCTION',167,() => { return 104; },() => { return 32; });
 				this.hurry.on('click', () => { this.controls.show_hurry(); return true; });
 			}
 		} else if (this.hurry != null) { this.hurry.remove(); this.hurry = null; }

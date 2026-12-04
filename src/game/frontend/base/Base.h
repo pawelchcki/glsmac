@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstddef>
+#include <memory>
 
 #include "game/frontend/TileObject.h"
 
@@ -76,6 +77,8 @@ public:
 
 	sprite::Sprite* GetSprite() const;
 
+	void RefreshMapAppearance();
+	void SetProductionCaption( const std::string& caption );
 	void Show();
 	void Hide();
 	void Update();
@@ -104,6 +107,7 @@ private:
 
 	size_t m_id = 0;
 	std::string m_name = "";
+	std::unique_ptr<text::InstancedText> m_production_sprite;
 
 	faction::Faction* m_faction = nullptr;
 

@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <limits>
 
 #define SDL_MAIN_HANDLED 1
 #include <SDL.h>
@@ -194,17 +195,19 @@ void SDL2::Mix( Uint8* stream, int len ) {
 		std::lock_guard guard( m_actors_mutex );
 #endif
 
+		const auto mix_gain = AUDIO_VOLUME * pow( AUDIO_VOLUME_LOWERING_FROM_ACTORS, m_actors.size() );
 		for ( auto& actor : m_actors ) {
 			if ( actor.second->IsActive() ) {
+				const auto gain = actor.second->GetVolume() * mix_gain;
 				actor.second->GetNextBuffer( (uint8_t*)m_buffer, len );
 				for ( size_t i = 0 ; i < m_buffer_length ; i++ ) {
-					m_mix_buffer[ i ] = m_mix_buffer[ i ] + m_buffer[ i ] * actor.second->GetVolume() * AUDIO_VOLUME * pow( AUDIO_VOLUME_LOWERING_FROM_ACTORS, m_actors.size() );
+					m_mix_buffer[ i ] += m_buffer[ i ] * gain;
 				}
 			}
 		}
 	}
 	for ( size_t i = 0 ; i < m_buffer_length ; i++ ) {
-		m_buffer[ i ] = floor( m_mix_buffer[ i ] );
+		m_buffer[ i ] = std::clamp<double>(floor(m_mix_buffer[i]), std::numeric_limits<AUDIO_SAMPLE_TYPE>::min(), std::numeric_limits<AUDIO_SAMPLE_TYPE>::max());
 	}
 
 	SDL_memcpy( stream, (uint8_t*)m_buffer, len );

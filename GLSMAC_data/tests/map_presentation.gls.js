@@ -1,0 +1,323 @@
+const behavior = #include('./_behavior');
+const mocks = #include('./_ui_mocks');
+
+behavior.scenario('Six Map menu commands and shortcuts dispatch the same camera actions', () => {
+	const map = #include('../default/ui/parts/game/menu/map_view');
+	const commands = [
+		['Z','Z',{},'in'], ['X','X',{},'out'],
+		['Shift+Z','Z',{shift:true},'standard_in'], ['Shift+X','X',{shift:true},'standard_out'],
+		['Ctrl+Z','Z',{ctrl:true},'full_in'], ['Ctrl+X','X',{ctrl:true},'full_out'],
+	];
+	const entries = []; for (row of commands) { entries :+ {shortcut:row[0]}; }
+	const menu = {headers:[{source:'MAP',entries:entries}],menus:{left_menu:{is_open:true,clear_active:() => {}},left_menu_map:{is_open:true}}};
+	const calls = [];
+	menu.close = (name) => { test.assert(name == 'left_menu_map'); menu.menus.left_menu_map.is_open = false; };
+	map.bind(menu,{glsmac:{zoom_map:(action) => { calls :+ (action + ''); return true; }}});
+	let i = 0;
+	for (row of commands) {
+		menu.menus.left_menu_map.is_open = true; menu.headers[0].entries[i].open();
+		test.assert(calls[i] == row[3] && !menu.menus.left_menu_map.is_open && menu.menus.left_menu.is_open);
+		test.assert(map.key(row[1],row[2]) == calls[i]); i++;
+	}
+	test.assert(map.key('X',{alt:true}) == null);
+});
+
+behavior.scenario('Checkbox drafts survive tabs, Cancel discards and OK applies', () => {
+	const view = mocks.display(); view.ui.get_width = () => { return 800; }; view.ui.get_height = () => { return 600; };
+	const state = {names:true, blink:false, sfx:true, music:true, main:true, level:95};
+	const p = {modules:{bottom_bar:{height:256},menu:{close_all:() => {}}},game:{}};
+	p.ui = view.ui;
+	p.glsmac = {
+		map_display_preferences:(names,blink,edge,production) => { state.names = names; state.blink = blink; },
+		audio_levels:(enabled,main,effects,music,voice) => { state.main = enabled; state.level = effects; },
+		sfx_enabled:(on) => { if (#is_defined(on)) { state.sfx = on; } return state.sfx; },
+		music_enabled:(on) => { if (#is_defined(on)) { state.music = on; } return state.music; },
+	};
+	const manager = #include('../default/ui/parts/game/popup/popup');
+	manager.available_popups = ['preferences']; manager.no_sliding = true; manager.init(p);
+	const click = (text) => { view.find('button','text',text).emit('click',{}); };
+	const prefs = manager.popup_defs.preferences;
+	p.modules.preferences.open('game'); click('PAUSE AT END OF TURN.'); click('MAP PREFERENCES'); click('SHOW BASE NAMES.');
+	click('PREFERENCES'); test.assert(prefs.draft['PAUSE AT END OF TURN.'] && state.names);
+	click('CANCEL'); p.modules.preferences.open('map'); test.assert(prefs.draft['SHOW BASE NAMES.'] && !prefs.draft['PAUSE AT END OF TURN.']);
+	click('SHOW BASE NAMES.'); click('WARNING PREFERENCES'); click('MORE'); test.assert(prefs.page == 'warning-continuation');
+	click('BACK'); click('STOP FOR NEW FACILITIES BUILT.'); click('AUTOMATION PREFERENCES'); click('OK');
+	test.assert(!state.names && !prefs.committed['STOP FOR NEW FACILITIES BUILT.']);
+	p.modules.preferences.open('audio'); click('WHOLE UNIT BLINKS.'); test.assert(!state.blink);
+	view.find('scrollbar','value',95.0).emit('change',{value:23.0}); test.assert(state.level == 23);
+	click('MAIN ON'); test.assert(!state.main && !state.sfx && !state.music);
+	click('CANCEL'); p.modules.preferences.open('audio'); test.assert(!prefs.draft['WHOLE UNIT BLINKS.'] && prefs.volumes.SFX == 23);
+	click('MAIN OFF'); click('WHOLE UNIT BLINKS.'); click('OK'); test.assert(state.blink && state.main && state.music);
+	view.root.remove();
+});
+
+
+behavior.scenario('Native camera pitch and World Map picks in the compact viewport', () => {
+	const commands = ['in','out','out','in','standard_out','full_in','in','full_out','out','standard_in'];
+	const pitches = test.map_pitches(commands);
+	test.assert(pitches == [96,112,96,88,96,64,200,200,8,8,96]);
+	const east = test.map_edge_target(19,67,1,0); test.assert(east == [23,67]);
+	#print('EDGE_PAN ' + #to_string(east[0]) + ' ' + #to_string(east[1]));
+	test.assert(test.map_edge_target(1,1,(0 - 1),(0 - 1)) == [37,1]);
+	for (row of [[671,482,19,33],[711,528,25,65]]) {
+		const tile = test.world_map_tile(#to_float(row[0] - 556) / 239.0,#to_float(row[1] - 432) / 119.0,40,80);
+		test.assert(tile == [row[2],row[3]]);
+		#print('WORLD_MAP_PICK ' + #to_string(row[0]) + ' ' + #to_string(row[1]) + ' ' + #to_string(tile[0]) + ' ' + #to_string(tile[1]));
+	}
+	for (preset of [[64,13,13],[200,5,5],[96,9,9]]) {
+		test.assert(test.map_view_steps(800,600,preset[0]) == [preset[1],preset[2]]);
+	}
+	for (let i = 0; i < #sizeof(pitches); i++) { #print('MAP_PITCH ' + #to_string(i) + ' ' + #to_string(pitches[i])); }
+});
+
+behavior.scenario('Map cascade fits the two measured viewports', () => {
+	const source = #include('./_ingame_menu_text_fixture');
+	for (size of [[800,600,139,247,251,14],[1024,768,140,1,313,20]]) {
+		const view = mocks.display(); const width = size[0] + 0; const height = size[1] + 0;
+		view.ui.get_width = () => { return width; }; view.ui.get_height = () => { return height; };
+		const menu = #include('../default/ui/parts/game/menu/menu');
+		const p = {glsmac:{load_smac_text:source}}; p.ui = view.ui;
+		menu.init(p); menu.open('left_menu'); view.find('button','text','MAP').emit('click',{});
+		const child = menu.menus.left_menu_map.el;
+		test.assert(child.left == size[2] && child.top == size[3] && child.width == size[4]);
+		let index = 0;
+		for (row of menu.menus.left_menu_map.rows) {
+			if (index >= 2 && index < 8) {
+				const y = child.top + row.el.top;
+				test.assert(row.el.height == size[5]);
+				#print('MAP_MENU_ROW ' + #to_string(width) + ' ' + #to_string(index) + ' ' + #to_string(child.left) + ' ' +
+					#to_string(y) + ' ' + #to_string(child.left + child.width) + ' ' + #to_string(y + row.el.height));
+			}
+			index++;
+		}
+		const full_height = child.height + 0;
+		menu.modules = {preferences:{enabled:(name) => { return false; }}};
+		menu.apply_menu_mode('left_menu_map'); test.assert(child.height < full_height);
+		for (let j = 2; j < 8; j++) { test.assert(menu.menus.left_menu_map.rows[j].el.is_visible()); }
+		view.root.remove();
+	}
+});
+
+behavior.scenario('TCP Host and Join submit names, retry enumeration and return to the title', () => {
+	for (role of ['server','client']) {
+		const fixture = mocks.menu_popup(); const view = fixture.view;
+		const settings = {local:{account:{}},global:{}};
+		const i = {steps:{},attempts:0}; i.ui = view.ui; i.ui.get_width = () => { return 1024; };
+		i.settings = settings; i.popup = fixture.popup; i.glsmac = fixture.m.glsmac; i.glsmac.tcp_address_entry = false;
+		i.glsmac.game = mocks.events(); i.glsmac.game.get_settings = () => { return settings; };
+		i.glsmac.connect = () => {
+			i.attempts = i.attempts + 1; const connection = mocks.events();
+			connection.open = (callback) => {}; connection.close = () => {}; return connection;
+		};
+		for (name of ['type','role','host','join','lobby']) { i.steps['multiplayer_' + name] = #include('../default/ui/parts/mainmenu/steps/multiplayer_' + name); }
+		i.popup.show({title:'TITLE',width:10,height:10,generator:(body) => {}});
+		i.steps.multiplayer_type(i);
+		const button = (text) => { view.find('button','text',text).emit('click',{}); };
+		button('OK'); const lists = view.live('choicelist'); lists[0].value = role; button('OK');
+		const fields = view.live('input'); test.assert(#sizeof(fields) == (role == 'server' ? 2 : 1));
+		fields[0].value = role == 'server' ? 'Trace Session' : 'Trace Guest';
+		if (role == 'server') { fields[1].value = 'Trace Host'; }
+		button('OK'); test.assert(i.attempts == 1);
+		i.connection.emit('error',{message:'provider unavailable'});
+		if (role == 'client') {
+			test.assert(settings.local.remote_address == '127.0.0.1' && settings.local.player_name == 'Trace Guest');
+			const error = view.live('window'); test.assert(error[0].title == 'Game Not Found');
+			button('Try Again'); test.assert(i.attempts == 2);
+			i.connection.emit('error',{message:'provider unavailable'}); button('OK');
+		} else { test.assert(settings.global.game_name == 'Trace Session' && settings.local.player_name == 'Trace Host'); }
+		const title = view.live('window'); test.assert(title[0].title == 'TITLE'); view.root.remove();
+	}
+});
+
+behavior.scenario('Viewport origin offsets and movement mixer gain across the observed commands', () => {
+	for (width of [800,1024]) {
+		const height = width == 800 ? 600 : 768;
+		for (pitch of [96,112,88,64,200]) {
+			const steps = test.map_view_steps(width,height,pitch);
+			test.assert((steps[0] + steps[1]) % 2 == 0);
+			#print('VIEW_STEPS ' + #to_string(width) + ' ' + #to_string(pitch) + ' ' + #to_string(steps[0]) + ' ' + #to_string(steps[1]));
+		}
+	}
+	for (width of [800,1024]) {
+		const height = width == 800 ? 600 : 768;
+		const origin_y = width == 800 ? 432 : 599;
+		for (tile of [[19,33],[19,35],[25,65],[19,67]]) {
+			const frame = test.map_frame_bounds(width,height,96,tile[0],tile[1]);
+			#print('MINIMAP_FRAME ' + #to_string(width) + ' ' + #to_string(tile[0]) + ' ' + #to_string(tile[1]) + ' ' +
+				#to_string(width - 244 + frame[0]) + ' ' + #to_string(origin_y + frame[1]) + ' ' +
+				#to_string(width - 244 + frame[2]) + ' ' + #to_string(origin_y + frame[3]));
+		}
+	}
+	for (level of [95,23,0]) {
+		const gain = test.map_sfx_level(level);
+		test.assert(gain >= 0.0 && gain <= 1.0);
+		#print('SFX_PERCENT ' + #to_string(level) + ' ' + #to_string(#round(gain * 100.0)));
+	}
+});
+
+behavior.scenario('Capital context menus restore focus and open the owned base', () => {
+	const v = mocks.display(); v.ui.get_width = () => { return 1024; };
+	const state = {detailed:false,opened:false};
+	const city = {id:8,get_tile:() => { return {x:19,y:67}; },get_owner:() => { return {id:1}; },get_production:() => { return {choice_id:'unit'}; },
+		get_production_choices:(all) => { return [{id:'unit',name:'Formers'}]; }};
+	const p = {modules:{menu:{menus:{left_menu:{}}},popup:{is_shown:() => { return false; }}}};
+	p.ui = v.ui; p.modules.menu.menus.left_menu.el = v.root;
+	p.modules.preferences = {enabled:(key) => { return key == 'DETAILED RIGHT-CLICK MENUS.' ? state.detailed : true; }};
+	p.game = mocks.events(); p.game.get_player = () => { return {id:1}; }; p.game.get_bm = () => { return {get_bases:() => { return [city]; }}; };
+	p.game.select_base = (base) => { state.opened = base.id == city.id; };
+	#include('../default/ui/parts/game/menu/base_context')(p);
+	for (mode of [false,true]) {
+		state.detailed = mode;
+		p.game.emit('base_context',{base_id:8,x:507,y:312}); const buttons = v.live('button');
+		test.assert(#sizeof(buttons) == (mode ? 19 : 17));
+		const panels = v.live('panel'); const panel = panels[0];
+		test.assert(panel.top == (mode ? 1 : 314));
+		for (b of buttons) { #print('CONTEXT_ROW ' + (mode ? 'detailed' : 'simple') + ' ' + #to_string(b.top / 20) + ' ' + b.text); }
+		if (mode) { v.find('button','text','ZOOM TO BASE').emit('click',{}); test.assert(state.opened); }
+		else { const windows = v.live('window'); windows[0].emit('keydown',{code:'ESCAPE'}); }
+		test.assert(#sizeof(v.live('window')) == 0);
+	}
+	p.modules.bottom_bar = {pp:{sections:{object_preview:{offer_airdrop:(tile) => { return tile.x == 19 && tile.y == 67; }}}}};
+	p.game.emit('base_context',{base_id:8,x:507,y:312}); test.assert(#sizeof(v.live('window')) == 0);
+	v.root.remove();
+});
+
+behavior.scenario('Stock faction rows keep their name bands and selection through Down', () => {
+	const fixture = #include('./_faction_controls_fixture'); const f = fixture.create(); fixture.show(f.m);
+	const windows = f.view.live('window'); const picker = windows[0]; const rows = [];
+	for (b of f.view.live('button')) {
+		for (cls of #split(b.class,' ')) { if (cls == 'faction-row') { rows :+ b; } }
+	}
+	test.assert(#sizeof(rows) == 7 && picker.left == 0 && picker.top == 8);
+	for (let i = 0; i < 7; i++) { test.assert(rows[i].height == 19 && rows[i].top == 99 + i * 19); }
+	const name = rows[1].text + '';
+	picker.emit('keydown',{code:'DOWN',modifiers:{}});
+	test.assert(rows[1].text == name && rows[1].class == 'popup-list-button faction-row faction-row-active popup-choice-active');
+	f.view.root.remove();
+});
+
+behavior.scenario('Credits scroll upwards and a background click restores the title', () => {
+	const f = mocks.menu_popup(); f.m.ui = f.view.ui; f.m.ui.get_width = () => { return 1024; };
+	f.popup.show({title:'TITLE',width:10,height:10,generator:(body) => {}}); f.m.popup = f.popup;
+	#include('../default/ui/parts/mainmenu/steps/credits')(f.m);
+	const heading = f.view.find('text','text','GLSMAC');
+	const before = heading.top + 0;
+	const timer = f.view.timers[#sizeof(f.view.timers) - 1]; timer.tick();
+	test.assert(heading.top == before - 1);
+	for (panel of f.view.live('panel')) { if (panel.handler_count('mousedown') > 0) { panel.emit('mousedown',{}); break; } }
+	const windows = f.view.live('window'); test.assert(windows[0].title == 'TITLE'); f.view.root.remove();
+});
+
+behavior.scenario('Report side panes, summary and footer adapt to both stock viewports', () => {
+	for (size of [[800,600],[1024,768]]) {
+		const v = mocks.display(); const w = size[0] + 0; const h = size[1] + 0;
+		v.ui.get_width = () => { return w; }; v.ui.get_height = () => { return h; };
+		const p = {}; p.ui = v.ui;
+		const panes = #include('../default/ui/parts/game/report_panes')(p,'Summary'); let clicked = false;
+		const close = panes.action('Close',248,() => { clicked = true; });
+		for (name of ['left','middle','right']) {
+			const el = panes[name]; const y = h - el.bottom - el.height;
+			#print('REPORT_REGION ' + #to_string(w) + ' ' + name + ' ' + #to_string(el.left) + ' ' + #to_string(y) + ' ' +
+				#to_string(el.left + el.width) + ' ' + #to_string(y + el.height));
+		}
+		close.emit('click',{}); test.assert(clicked && close.width == 246 && close.height == 20);
+		panes.close(); test.assert(#sizeof(v.live('panel')) == 0); v.root.remove();
+	}
+});
+
+behavior.scenario('Gamma preview and Cancel preserve the previous setting', () => {
+	const v = mocks.display(); let value = 100;
+	const mount = () => { return #include('../default/ui/parts/game/preferences/gamma')(v.ui,value,(chosen) => { value = chosen; }); };
+	mount(); test.assert(v.find('text','text','1.000000').is_visible());
+	const bar = v.find('scrollbar','value',100.0); bar.emit('change',{value:101.0});
+	test.assert(v.find('text','text','1.010000').is_visible());
+	v.find('button','text','CANCEL').emit('click',{}); test.assert(value == 100);
+	mount(); test.assert(v.find('text','text','1.000000').is_visible()); v.root.remove();
+});
+
+behavior.scenario('World and Detail Map clicks switch the surface and own their hover tips', () => {
+	const v = mocks.display(); v.ui.get_width = () => { return 800; }; v.ui.get_height = () => { return 600; };
+	const g = mocks.events(); g.get_year = () => { return 2101; };
+	g.get_player = () => { return {id:0,get_energy_state:() => { return {credits:11}; }}; };
+	const p = {modules:{popup:{}}}; p.game = g; p.ui = v.ui; p.el = v.root;
+	#include('../default/ui/parts/game/bottom_bar/mini_map').init(p);
+	const world = v.find('widget','type','minimap'); const detail = v.find('panel','width',239);
+	for (row of [['World Map',674],['Detail Map',730]]) {
+		const b = v.find('button','text',row[0]); b.emit('mouseover',{});
+		const tip = v.find('panel','width',65); test.assert(tip.left == row[1] && tip.bottom == 42 && tip.height == 14);
+		b.emit('mouseout',{}); test.assert(tip.removed); b.emit('click',{});
+	}
+	test.assert(detail.is_visible() && !world.is_visible() && detail.emit('mousedown',{}));
+	v.find('button','text','World Map').emit('click',{}); test.assert(world.is_visible() && !detail.is_visible()); v.root.remove();
+});
+
+behavior.scenario('Custom Rules checkbox drafts, Cancel and Standard Rules restore the surveyed rows', () => {
+	const fixtures = #include('./_faction_controls_fixture'); const f = fixtures.create();
+	const text = #include('./_research_text_fixture');
+	f.m.glsmac.load_smac_text = (name,format) => { return test.parse_smac_text(name == 'script.txt' ? text.script : text.labels,format); };
+	f.native.game.get_settings().global.rules.set_blind_research(true);
+	const open = #include('../default/ui/parts/mainmenu/steps/customize_rules');
+	const checks = () => {
+		const result = [];
+		for (b of f.view.live('button')) { if (b.width == 18 && b.height == 18) { result :+ b; } }
+		test.assert(#sizeof(result) == 18); return result;
+	};
+	const sample = (step,rows) => { let s = ''; for (b of rows) { s += (b.text == 'X' ? '1' : '0'); } #print('RULE_CHECKS ' + step + ' ' + s); };
+	open(f.m); let rows = checks(); sample('custom-rules-open',rows);
+	rows[11].emit('click',{}); sample('survey-unchecked',rows);
+	f.view.find('button','text','Never mind').emit('click',{});
+	open(f.m); rows = checks(); test.assert(rows[11].text == 'X');
+	rows[11].emit('click',{}); f.view.find('button','text','Restore Standard').emit('click',{}); sample('reset',rows);
+	f.view.root.remove();
+});
+
+behavior.scenario('Regular and base grid follow menu, preference and world changes', () => {
+	const v = mocks.display(); const p = {game:mocks.events(),glsmac:{}}; p.root = v.root;
+	p.game.get_player = () => { return {id:2}; };
+	p.game.get_known_tiles = (id,seen) => { test.assert(id == 2 && seen); return [[19,67]]; };
+	const calls = [];
+	p.glsmac.map_grid = (tiles,regular,ocean,bases) => { calls :+ [#sizeof(tiles),regular,ocean,bases]; };
+	const grid = #include('../default/ui/parts/game/menu/map_grid')(p);
+	grid.toggle('regular'); grid.toggle('bases'); p.game.emit('turn',{});
+	const old = {}; const next = {};
+	for (key of ['SHOW MAP GRID.','SHOW MAP GRID IN OCEAN SQUARES.','SHOW BASE GRID.']) { old[key] = false; next[key] = false; }
+	next['SHOW MAP GRID IN OCEAN SQUARES.'] = true; grid.apply(next,old);
+	grid.toggle('regular'); grid.toggle('bases'); p.game.emit('unit_move',{});
+	test.assert(calls == [[1,true,false,false],[1,true,false,true],[1,true,false,true],
+		[1,true,true,true],[1,false,true,true],[0,false,true,false]]);
+	v.root.remove();
+});
+
+behavior.scenario('City production buttons show and release the two surveyed tooltip shells', () => {
+	const v = mocks.display(); const queue = #include('../default/ui/parts/game/popup/base_screen/bottom_bar/queue');
+	const p = {utils:{}}; p.body = v.root; p.ui = v.ui; queue.init(p);
+	queue.set({base:{get_production:() => { return {choice_id:'Formers'}; },get_production_choices:(all) => { return []; },workshop_hurry_quote:() => {}}});
+	for (row of [['HURRY',167],['CHANGE',215]]) {
+		const b = v.find('button','text',row[0]); b.emit('mouseover',{});
+		const tip = v.find('panel','width',row[1]); const y = 768 - tip.bottom - tip.height;
+		#print('CITY_TIP ' + row[0] + ' ' + #to_string(tip.left) + ' ' + #to_string(y) + ' ' + #to_string(tip.left + tip.width) + ' ' + #to_string(y + tip.height));
+		b.emit('mouseout',{}); test.assert(tip.removed);
+	}
+	v.root.remove();
+});
+
+behavior.scenario('Laboratory card and dependent button locations follow the compact and wide report', () => {
+	for (size of [[800,600,3],[1024,768,2]]) {
+		const v = mocks.display(); const h = size[1] + 0; const w = size[0] + 0;
+		const p = {game:{technologies:{category:(id) => { return 1; }}}}; p.ui = v.ui; p.ui.get_height = () => { return h; };
+		const rules = [{id:0,name:'Current',prerequisites:[(0 - 1),(0 - 1)]}];
+		for (let i = 0; i < size[2]; i++) { rules :+ {id:i + 1,name:'Linked ' + #to_string(i),prerequisites:[0,(0 - 1)]}; }
+		const input = {diagram:0}; input.rules = rules;
+		#include('../default/ui/parts/game/popup/laboratory_diagram')(v.root,p,input,() => { return true; });
+		const panels = v.live('panel'); const graph = panels[0]; const card = panels[1];
+		const origin = (w - 638) / 2; const y = (w == 800 ? 18 : 6) + 30 + graph.top;
+		const col = v.live('scrollview'); const button = v.find('button','text','Linked 0');
+		const x = origin + col[0].left; const top = y + col[0].top;
+		#print('LAB_CARD ' + #to_string(w) + ' ' + #to_string(origin + card.left) + ' ' + #to_string(y) + ' ' + #to_string(origin + card.left + card.width) + ' ' + #to_string(y + graph.height));
+		for (let j = 0; j < size[2]; j++) {
+			const link = v.find('button','text','Linked ' + #to_string(j)); const ly = top + link.top;
+			#print('LAB_LINK ' + #to_string(w) + ' ' + #to_string(j) + ' ' + #to_string(x) + ' ' + #to_string(ly) + ' ' + #to_string(x + link.width) + ' ' + #to_string(ly + link.height));
+		}
+		button.emit('click',{}); test.assert(input.diagram == 1); v.root.remove();
+	}
+});

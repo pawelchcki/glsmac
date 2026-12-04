@@ -126,7 +126,7 @@ return (i) => {
 		}); return true;
 	};
 	i.popup.show({
-		title: setup.caption, width: 800, height: 340, cancel_through: 'rules',
+		title: setup.caption, position:{align:'top left',left:0,top:8}, width: 800, height: 292, cancel_through: 'rules',
 		on_keydown: (e) => {
 			if (e.code == 'UP' || e.code == 'DOWN') {
 				let next = preview;
@@ -151,10 +151,10 @@ return (i) => {
 			}
 			for (let index = 0; index < 7; index++) {
 				const slot = index;
-				const row = body.button({class: 'popup-list-button faction-row', text: '', left: 260, right: 40, top: 50 + index * 27, height: 26, textalign: 'left center', textleft: 8});
+				const row = body.button({class: 'popup-list-button faction-row', text: '', left: 328, right: 40, top: 99 + index * 19, height: 19, font:'arialnb.ttf:14', textalign: 'left center', textleft: 8});
 				row.on('click', (e) => { return select_slot(slot); }); row_buttons :+ row;
-				const role = body.text({class: 'popup-text faction-role', text: '', color: 'rgb(13,23,36)', font: 'arialnb.ttf:17', left: 540, top: 54 + index * 27}); roles :+ role;
-				const arrow = body.button({class: 'popup-list-button faction-dropdown', text: 'v', align: 'right top', right: 10, width: 26, top: 50 + index * 27, height: 26});
+				const role = body.text({class: 'popup-text faction-role', text: '', color: 'rgb(13,23,36)', font: 'arialnb.ttf:17', left: 573, top: 100 + index * 19}); roles :+ role;
+				const arrow = body.button({class: 'popup-list-button faction-dropdown', text: 'v', align: 'right top', right: 10, width: 26, top: 99 + index * 19, height: 19});
 				arrow.on('click', (e) => { return edit_roster(slot); });
 			}
 			refresh = () => {

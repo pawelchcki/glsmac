@@ -83,7 +83,11 @@ return {
 		});
 
 		const controller = this;
-		const row_height = this.item_height;
+		const compact = p.ui.get_height() <= 600;
+		this.menu_width = compact ? 139 : 140;
+		this.child_widths = compact ? [251,251,251,251,251,251,251,251,251] : [281,283,256,313,278,310,287,335,276];
+		this.item_height = compact ? 14 : 20;
+		this.compact = compact;
 		const root_width = this.menu_width;
 		const pp = {
 			glsmac: p.glsmac,
@@ -91,7 +95,9 @@ return {
 			maybe_quit: p.maybe_quit,
 			create: (entries, width) => {
 
-				let top = 0;
+				const child = #is_defined(width);
+				const row_height = child ? controller.item_height : 18;
+				let top = child ? 0 : 3;
 				const items = [];
 				const rows = [];
 
@@ -99,7 +105,7 @@ return {
 					class: 'game-menu',
 					zindex: 0.9,
 					width: #is_defined(width) ? width : root_width,
-					height: #sizeof(entries) * row_height,
+					height: #sizeof(entries) * row_height + (child && !compact ? 0 : 4),
 				});
 				menu.hide();
 				menu.surface({
@@ -123,10 +129,17 @@ return {
 					const item = menu.button({
 						class: 'game-menu-item',
 						text: entry.label,
-						top: top,
+						align: 'top left', left: child ? 0 : 5, right: child ? 0 : 6,
+						font: compact && child ? 'arialnb.ttf:12' : 'arialnb.ttf:17',
+						textalign: 'left center', textleft: child ? 10 : 3,
+						height: child ? row_height : 17, top: top,
 					});
+					let hint = null;
+					if (child && #typeof(entry.shortcut) == 'String' && entry.shortcut != '') {
+						hint = menu.text({text:entry.shortcut,align:'top right',right:8,top:top,font:compact ? 'arialnb.ttf:12' : 'arialnb.ttf:16',color:'rgb(176,212,235)'});
+					}
 					if (#is_defined(entry.dark) && entry.dark) { item.color = 'black'; }
-					const control = {}; control.entry = entry; control.el = item; items :+ control;
+					const control = {}; control.entry = entry; control.el = item; control.hint = hint; items :+ control;
 					rows :+ control;
 					item.on('click', (e) => {
 						const toggling = #is_defined(entry.toggle) && entry.toggle && active_entry == entry;
@@ -190,6 +203,8 @@ return {
 		#include('base_operations')(this, p);
 		#include('workshop_orders')(this, p);
 		#include('planet_editor')(this, p);
+		#include('map_view').bind(this, p);
+		#include('preference_orders')(this, p);
 		if (this.game != null) {
 			const frame = this.menus.left_menu.el;
 			frame.listen(this.game, 'unit_select', (e) => {
@@ -218,13 +233,15 @@ return {
 	open_child: (id) => {
 		const root_menu = this.menus.left_menu;
 		if (!root_menu.is_open) { return; }
+		let index = 0;
+		for (header of this.headers) { if (header.id == id) { break; } index++; }
 		let child = this.menus[id];
 		if (!#is_defined(child)) {
 			// All definitions have already validated. Mount a list only when
 			// selected, then retain those actual controls for subsequent visits.
 			for (header of this.headers) {
 				if (header.id == id) {
-					child = this.create_menu(header.entries, this.child_width);
+					child = this.create_menu(header.entries, this.child_widths[index]);
 					this.menus[id] = child;
 					this.bind_child(id, child);
 				}
@@ -233,14 +250,17 @@ return {
 		if (!#is_defined(child)) { throw Error('Unknown in-game child menu: ' + id); }
 		if (id == 'left_menu_action') { this.refresh_action(); }
 		if (id == 'left_menu_terraform') { this.refresh_terrain(); }
-		// Keep source-driven lists within the viewport. Exact artwork and
-		// original menu geometry are outside the navigation contract.
-		let top = this.ui.get_height() - root_menu.el.bottom - root_menu.el.height;
-		const last_top = this.ui.get_height() - child.el.height - 4;
-		if (top > last_top) { top = last_top; }
-		if (top < 4) { top = 4; }
+		if (id == 'left_menu_map') { this.apply_menu_mode(id); }
+		let top = this.ui.get_height() - root_menu.el.bottom - root_menu.el.height + 16 + index * 18;
+		if (this.ui.get_height() <= 600) { top--; }
+		if (top + child.el.height > this.ui.get_height()) { top = 1; }
 		const left = this.menu_width;
 		this.open(id, {align: 'top left', left: left, top: top});
+	},
+
+	apply_menu_mode: (id) => {
+		const detailed = !#is_defined(this.modules) || !#is_defined(this.modules.preferences) || this.modules.preferences.enabled('DETAILED MAIN MENUS.');
+		if (!detailed || id == 'left_menu_map') { #include('simple_menu')(this,this.menus[id],id,detailed); }
 	},
 
 	refresh_action: () => {
@@ -282,13 +302,15 @@ return {
 		}
 		let top = 0;
 		for (row of child.rows) {
-			if (!row.visible) { row.el.hide(); }
+			if (!row.visible) { row.el.hide(); if (#is_defined(row.hint) && row.hint != null) { row.hint.hide(); } }
 			else {
 				row.el.top = top + (#is_defined(row.entry.separator) ? this.item_height / 2 : 0);
+				if (#is_defined(row.hint) && row.hint != null) { row.hint.top = top; row.hint.show(); }
 				row.el.show(); top += this.item_height;
 			}
 		}
 		child.el.height = top;
+		this.apply_menu_mode('left_menu_action');
 	},
 
 	refresh_complete_terrain: (unit) => {
@@ -299,7 +321,7 @@ return {
 		const rules = this.game.get('terraforming_rules');
 		const abilities = #include('../../../../game/unit_abilities');
 		for (row of child.rows) {
-			const entry = row.entry;
+			const entry = row.entry; row.visible = true;
 			if (#is_defined(entry.terrain_index)) {
 				let label = water ? entry.water_label : entry.land_label;
 				if (#is_defined(entry.terraform_action) && #typeof(rules) == 'Object' && #is_defined(rules[entry.terraform_action])) {
@@ -319,9 +341,11 @@ return {
 				row.el.color = enabled ? 'rgb(176, 212, 235)' : 'black';
 			}
 			row.el.top = top + (#is_defined(entry.separator) ? this.item_height / 2 : 0);
+			if (#is_defined(row.hint) && row.hint != null) { row.hint.top = top; row.hint.show(); }
 			row.el.show(); top += this.item_height;
 		}
 		child.el.height = top;
+		this.apply_menu_mode('left_menu_terraform');
 	},
 
 	refresh_terrain: () => {
@@ -359,7 +383,8 @@ return {
 			const entry = row.entry;
 			const terrain = #is_defined(entry.terrain_index);
 			const omit = former && !water && terrain && (entry.terrain_index == 1 || entry.terrain_index == 6);
-			if (omit) { row.el.hide(); }
+			row.visible = !omit;
+			if (omit) { row.el.hide(); if (#is_defined(row.hint) && row.hint != null) { row.hint.hide(); } }
 			else {
 				if (terrain) {
 					let label = water ? entry.water_label : entry.land_label;
@@ -381,10 +406,12 @@ return {
 					row.el.color = light ? 'rgb(176, 212, 235)' : 'black';
 				}
 				row.el.top = top + (#is_defined(entry.separator) ? this.item_height / 2 : 0);
+				if (#is_defined(row.hint) && row.hint != null) { row.hint.top = top; row.hint.show(); }
 				row.el.show(); top += this.item_height;
 			}
 		}
 		child.el.height = top;
+		this.apply_menu_mode('left_menu_terraform');
 	},
 
 	show_commlink: (no_contacts) => {

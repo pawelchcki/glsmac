@@ -26,10 +26,10 @@ return {
 		const minimap = this.frame.widget({
 			type: 'minimap',
 			align: 'top left',
-			top: 36,
-			height: 112,
-			left: 0,
-			width: 236,
+			top: p.ui.get_height() <= 600 ? 29 : 28,
+			height: 119,
+			left: -1,
+			width: 239,
 		});
 
 		// the block under minimap
@@ -77,7 +77,10 @@ return {
 			if (#is_defined(e.player_id) && e.player_id == p.game.get_player().id) { info_energy.text = energy_text(); }
 		});
 
-		// minimap-related buttons (no functionality yet)
+		const detail = this.frame.panel({align:'top left',left: -1,top:minimap.top,width:239,height:119,background:'black'});
+		for (let x = 0; x < 239; x += 16) { detail.surface({left:x,top:0,width:1,height:119,background:'rgb(49,78,44)'}); }
+		for (let y = 0; y < 119; y += 12) { detail.surface({left:0,top:y,width:239,height:1,background:'rgb(49,78,44)'}); }
+		detail.on('mousedown',() => { return true; }); detail.hide();
 
 		// TODO: make _hover and _active work without class
 		p.ui.class('bottombar-minimap-button-left').extend('bottombar-minimap-button').set({
@@ -89,12 +92,16 @@ return {
 				background: 'interface.pcx:crop(532, 209, 585, 240)',
 			},
 		});
-		control_panel.button({
+		const world_button = control_panel.button({
 			class: 'bottombar-minimap-button-left',
-			text: 'button1',
+			text: 'World Map',
 			group: 'minimap-mode',
-			left: 120,
-		}).on('click', (e) => {
+			left: 122,
+		});
+		world_button.active = true;
+		#include('../tooltip')(world_button,p.ui,'WORLD MAP',65,() => { return p.ui.get_width() - 126; },() => { return 42; });
+		world_button.on('click', (e) => {
+			detail.hide();
 			minimap.show();
 			return true;
 		});
@@ -108,12 +115,15 @@ return {
 				background: 'interface.pcx:crop(587, 209, 640, 240)',
 			},
 		});
-		control_panel.button({
+		const detail_button = control_panel.button({
 			class: 'bottombar-minimap-button-right',
-			text: 'button2',
+			text: 'Detail Map',
 			group: 'minimap-mode',
-			left: 175,
-		}).on('click', (e) => {
+			left: 178,
+		});
+		#include('../tooltip')(detail_button,p.ui,'DETAIL MAP',65,() => { return p.ui.get_width() - 70; },() => { return 42; });
+		detail_button.on('click', (e) => {
+			detail.show();
 			minimap.hide();
 			return true;
 		});

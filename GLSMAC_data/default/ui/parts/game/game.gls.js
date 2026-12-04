@@ -84,6 +84,8 @@ return (m) => {
 			#include('city_production_report')(p);
 
 			#include('map_shortcuts')(p);
+			#include('menu/base_context')(p);
+			p.modules.map_grid = #include('menu/map_grid')(p);
 
 			for (m of messages_buffer) {
 				p.process_message(m);

@@ -36,6 +36,19 @@ Faction::Faction( const backend::faction::Faction* def, sprite::InstancedSpriteM
 	//
 }
 
+sprite::Sprite* Faction::GetOverviewMarker() {
+	if ( !m_overview_marker.instanced_sprite ) {
+		auto* color = g_engine->GetTextureLoader()->GetColorTexture( m_colors.border );
+		// Half a tile at the eight-pixel pitch. The single-color texture is
+		// constant across the centered quad, including its outer texels.
+		m_overview_marker.instanced_sprite = m_ism->GetInstancedSprite(
+			"Overview marker " + m_id, color, {0, 0}, {2, 2}, {1, 1},
+			{0.5f, 0.5f}, ZL_TERRAIN_TEXT
+		);
+	}
+	return &m_overview_marker;
+}
+
 sprite::Sprite* Faction::GetBaseSprite( const bool is_water, const uint8_t size, const uint8_t perimeter_level ) {
 	ASSERT( size < 4, "base size overflow ( " + std::to_string( size ) + " >= 4 )" );
 	ASSERT( perimeter_level < 3, "base perimeter level overflow ( " + std::to_string( perimeter_level ) + " >= 3 )" );

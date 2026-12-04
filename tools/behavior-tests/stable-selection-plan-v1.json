@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "inventory_sha256": "42ddc06f0b46faa81d48c37e2a62720195b2018f149efa48c38e1791ade2feb4",
+  "inventory_sha256": "6b2e8f03340268d3c7d668385aabba7848e70a7f3b65984f703095c7c0f38d5c",
   "hot_regression": [
     "aquifer-plan-reuse",
     "aquifer-routing",
@@ -25,6 +25,7 @@
     "land-resource-sources",
     "land-unit-production",
     "mag-tube-movement",
+    "map-presentation",
     "native-input-state",
     "natural-first-city-lifecycle",
     "opening-dialog",

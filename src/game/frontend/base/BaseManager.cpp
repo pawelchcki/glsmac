@@ -154,6 +154,10 @@ void BaseManager::DespawnBase( const size_t base_id ) {
 	m_game->RefreshSelectedTile();
 }
 
+void BaseManager::RefreshMapAppearance() {
+	for ( auto& [id, base] : m_bases ) { base->RefreshMapAppearance(); }
+}
+
 void BaseManager::RefreshBase( Base* base ) {
 	m_game->RenderTile( base->GetTile(), m_game->GetUM()->GetSelectedUnit() );
 	m_game->UpdateRelatedWidgets( ui::WT_BASE_PREVIEW, base->GetId(), base );

@@ -52,7 +52,7 @@ return {
 	load_rules: (glsmac) => {
 		const document = glsmac.load_smac_text('script.txt', 'dialogs');
 		const definition = block(document, 'RULES', 18, 1);
-		return {caption: definition.caption, blind: definition.lines[9], do_or_die: definition.lines[5], reset: definition.buttons[0],
+		return {caption: definition.caption, rows: definition.lines, reset: definition.buttons[0],
 			labels: labels(glsmac.load_smac_text('labels.txt', 'dialogs'))};
 	},
 };

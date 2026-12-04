@@ -1,6 +1,7 @@
 {
   "version": 1,
   "suites": [
+    {"id":"map-presentation","script":"GLSMAC_data/tests/map_presentation.gls.js","domains":["ui","ux"],"evidence":"glsmac-regression"},
     {"id":"base-management-reports","script":"GLSMAC_data/tests/base_management_reports.gls.js","domains":["gameplay","ui","economy"],"evidence":"glsmac-regression"},
     {"id":"base-facilities-conquest","script":"GLSMAC_data/tests/base_facilities_conquest.gls.js","domains":["gameplay","economy"],"evidence":"glsmac-regression"},
     {"id":"base-production-economy","script":"GLSMAC_data/tests/base_production_economy.gls.js","domains":["gameplay","economy","ui"],"evidence":"glsmac-regression","execution_timeout":{"seconds":90,"reason":"Nine native city scenarios include two seven-faction startups and exercise the mounted compact picker across live city refreshes."}},

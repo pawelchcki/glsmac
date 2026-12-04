@@ -82,6 +82,7 @@ FrontendRequest::FrontendRequest( const FrontendRequest& other )
 			break;
 		}
 		case FR_BASE_UPDATE: {
+			NEW( data.base_update.production_caption, std::string, *other.data.base_update.production_caption );
 			NEW( data.base_update.name, std::string, *other.data.base_update.name );
 			NEW( data.base_update.faction_id, std::string, *other.data.base_update.faction_id );
 			NEW( data.base_update.pops, base_pops_t, *other.data.base_update.pops );
@@ -178,6 +179,7 @@ FrontendRequest::~FrontendRequest() {
 			break;
 		}
 		case FR_BASE_UPDATE: {
+			DELETE( data.base_update.production_caption );
 			DELETE( data.base_update.name );
 			DELETE( data.base_update.faction_id );
 			DELETE( data.base_update.pops );

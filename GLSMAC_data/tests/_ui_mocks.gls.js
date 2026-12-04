@@ -123,7 +123,7 @@ const display = (defaults) => {
 		// from its body (Window.cpp / Container::ForwardFactories).
 		const factories = kind == 'window'
 			? ['surface', 'group', 'panel', 'window', 'text', 'button', 'input', 'sound']
-			: ['area', 'panel', 'window', 'surface', 'text', 'input', 'button', 'scrollview', 'listview', 'choicelist', 'widget', 'sound'];
+			: ['area', 'panel', 'window', 'surface', 'text', 'input', 'button', 'scrollbar', 'scrollview', 'listview', 'choicelist', 'widget', 'sound'];
 		for (tag of factories) {
 			const child_kind = tag;
 			if (!#is_defined(node[child_kind])) {

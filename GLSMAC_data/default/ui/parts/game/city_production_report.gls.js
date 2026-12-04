@@ -70,6 +70,6 @@ return (p) => {
 	owner.listen(game,'city_production_built',(e) => {
 		if (e.player_id != game.get_player().id && !e.project) { return; }
 		p.process_message(message(e));
-		if (e.project || (facility_popups && #typeof(e.facility) == 'String' && e.facility != '')) { if (active) { pending :+ e; } else { open(e); } }
+		if (e.project || (facility_popups && (!#is_defined(p.modules.preferences) || p.modules.preferences.enabled('STOP FOR NEW FACILITIES BUILT.')) && #typeof(e.facility) == 'String' && e.facility != '')) { if (active) { pending :+ e; } else { open(e); } }
 	});
 };

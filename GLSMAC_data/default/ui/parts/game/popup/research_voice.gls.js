@@ -27,6 +27,7 @@ return {
 		};
 		this.stop = () => { if (#is_defined(p.glsmac) && #typeof(p.glsmac.research_voice) == 'Callable') { p.glsmac.research_voice(''); } };
 		this.open = () => {
+			if (#is_defined(p.modules.preferences)) { return p.modules.preferences.open('audio'); }
 			if (manager.is_shown()) { return; }
 			this.music_on = !#is_defined(p.glsmac) || #typeof(p.glsmac.music_enabled) != 'Callable' || p.glsmac.music_enabled();
 			this.effects = !#is_defined(p.glsmac) || #typeof(p.glsmac.sfx_enabled) != 'Callable' || p.glsmac.sfx_enabled();

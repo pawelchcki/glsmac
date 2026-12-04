@@ -24,21 +24,29 @@ return {
 			p.modules.popup.show('datalinks', (result) => { if (return_to_laboratory == true) { this.open_laboratories(); } });
 			return true;
 		};
-		this.open_laboratories = () => {
+		this.open_laboratories = (from_icon) => {
 			if (!can_open() || #typeof(p.game.get_research_science) != 'Callable') { return false; }
 			const player = p.game.get_player(); const research = p.game.get_research_state(player.id);
 			const definitions = p.game.get('technology_rules'); const technologies = []; const bases = [];
 			let diagram = research.target_id;
 			let target = '';
+			const totals = [0,0,0,0]; const known = [0,0,0,0];
 			if (#is_defined(definitions)) {
 				for (entry of definitions) {
+					const category = p.game.technologies.category(entry.id);
+					if (category >= 0 && category < 4) { totals[category] = totals[category] + 1; }
 					if (p.game.technologies.has_tech(entry.id, player.id + 1)) {
-						technologies :+ (entry.name + ''); if (diagram < 0) { diagram = entry.id + 0; }
+						if (category >= 0 && category < 4) { known[category] = known[category] + 1; }
+						if (diagram < 0 || (from_icon == true && #sizeof(technologies) == 0)) { diagram = entry.id + 0; }
+						technologies :+ (entry.name + '');
 					}
 				}
 			}
+			if (from_icon != true && #is_defined(definitions)) {
+				for (entry of definitions) { if (entry.name == 'Biogenetics') { diagram = entry.id + 0; } }
+			}
 			if (diagram < 0) { diagram = 0; }
-			if (#is_defined(definitions) && #is_defined(definitions[diagram])) { target = definitions[diagram].name + ''; }
+			if (#is_defined(definitions) && research.target_id >= 0 && #is_defined(definitions[research.target_id])) { target = definitions[research.target_id].name + ''; }
 			let total = 0;
 			for (base of p.game.get_bm().get_bases()) {
 				if (base.get_owner().id == player.id) {
@@ -47,6 +55,8 @@ return {
 				}
 			}
 			const data = {target: target, accumulated: p.game.get_research_science(player.id).accumulated, per_turn: total};
+			data.progress = [];
+			for (let i = 0; i < 4; i++) { data.progress :+ (totals[i] == 0 ? 0 : (100 * known[i] + totals[i] / 2) / totals[i]); }
 			data.technologies = technologies; data.bases = bases; data.diagram = diagram; data.rules = definitions;
 			data.definition = source.load_laboratories(p.glsmac);
 			data.cost = #include('../../../game/research_policy').cost(p.game, player, research.target_id);

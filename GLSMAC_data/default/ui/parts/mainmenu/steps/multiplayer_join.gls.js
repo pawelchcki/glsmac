@@ -1,13 +1,15 @@
 return (i) => {
+	const local_search = i.glsmac.tcp_address_entry == false;
 	let l_address = null;
 	let l_yourname = null;
 	let settings = i.glsmac.game.get_settings();
 	let account = settings.local.account;
 	i.popup.show({
 		title: 'Join Multiplayer Game',
-		width: 480,
-		height: 130,
+		width: 502,
+		height: local_search ? 114 : 137,
 		generator: (body) => {
+			if (!local_search) {
 			body.text({
 				class: 'popup-text',
 				text: 'Enter address:',
@@ -22,19 +24,20 @@ return (i) => {
 				width: 310,
 				value: account.remote_address,
 			});
+			}
 			body.text({
 				class: 'popup-text',
 				text: 'Enter your name:',
 				align: 'left',
-				top: 40,
+				top: local_search ? 13 : 40,
 				left: 15,
 			});
 			l_yourname = body.input({
 				class: 'popup-input',
-				top: 39,
+				top: local_search ? 12 : 39,
 				left: 150,
 				width: 310,
-				value: account.player_name,
+				value: local_search ? '' : account.player_name,
 			});
 		},
 		buttons: [
@@ -45,9 +48,9 @@ return (i) => {
 					is_ok: true,
 				},
 				onclick: (x) => {
-					account.remote_address = #trim(l_address.value);
+					if (!local_search) { account.remote_address = #trim(l_address.value); }
 					account.player_name = #trim(l_yourname.value);
-					if (account.remote_address == '') {
+					if (!local_search && account.remote_address == '') {
 						i.popup.error('Enter address!');
 						return true;
 					}
@@ -55,7 +58,7 @@ return (i) => {
 						i.popup.error('Enter your name!');
 						return true;
 					}
-					settings.local.remote_address = account.remote_address;
+					settings.local.remote_address = local_search ? '127.0.0.1' : account.remote_address;
 					settings.local.player_name = account.player_name;
 					i.steps.multiplayer_lobby(i);
 					return true;

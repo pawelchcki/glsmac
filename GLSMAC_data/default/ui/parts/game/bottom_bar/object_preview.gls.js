@@ -624,9 +624,9 @@ return {
 		});
 
 		#include('../field_encounter')(this.frame,p);
-		this.frame.listen(p.game, 'unit_context', (e) => {
+		this.offer_airdrop = (e) => {
 			const unit = this.get_order_unit(false);
-			if (unit == null || e.unit_id != unit.id || !#include('../../../../game/unit_abilities').has(unit,16)) { return; }
+			if (unit == null || (#is_defined(e.unit_id) && e.unit_id != unit.id) || !#include('../../../../game/unit_abilities').has(unit,16)) { return false; }
 			const data = {unit_id:unit.id + 0, x:e.x + 0, y:e.y + 0, from_x:unit.get_tile().x + 0,
 				from_y:unit.get_tile().y + 0, turn:p.game.get_turn()};
 			const args = {caller:unit.owner + 0}; args.data = data; args.game = p.game;
@@ -637,7 +637,9 @@ return {
 			p.modules.popup.show('terraforming_replacement',(accepted) => {
 				if (accepted == true && !#is_defined(error)) { p.game.event('unit_airdrop',data); }
 			});
-		});
+			return true;
+		};
+		this.frame.listen(p.game, 'unit_context', this.offer_airdrop);
 		this.frame.listen(p.game, 'unit_select', (e) => {
 			this.work_request_token = this.work_request_token + 1;
 			this.selected_unit_id = e.unit.id;
