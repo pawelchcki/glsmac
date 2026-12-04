@@ -3427,12 +3427,33 @@ view-cursor bounds at both positions.
 [Alien Crossfire compact Map zoom and pick](ui/crossfire-map-zoom.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-map-zoom.json)
 
+The original compact Map zoom presets add 16 checkpoints and
+536 viewport rectangles. Actual menu clicks and shortcuts reach
+the same Standard In (0), Standard Out (−6), Full In (16) and
+Full Out (−14) native zoom values with the target at (19, 67).
+Full Out measures an 8 × 4 tile pitch and a (320, 113) pixel origin.
+The city and production captions disappear in that view. All seven
+factions, their units, bases and treasuries retain their observed state.
+[Alien Crossfire compact zoom presets](ui/crossfire-map-zoom-presets.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-map-zoom-presets.json)
+
+The original compact Pause at End of Turn trace adds two repeat-2
+cases with eleven checkpoints and 173 viewport rectangles. Both
+check the same draft and issue Hold to the last ready Scout. Cancel
+retains the setting off and the original advances to MY2102.
+OK leaves the game at MY2101 until a click on Turn Complete.
+The six rival units keep their MY2101 positions during the pause
+and move during the round. The two paths agree on the observed
+MY2102 world and all seven treasuries.
+[Alien Crossfire Pause at End](ui/crossfire-pause-at-turn-end.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-pause-at-turn-end.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
 | --- | --- | --- |
 | Launch, setup and first-city journey | Menu selection/navigation including separate classic Start Game, map size, difficulty, custom rules, faction identity and Planetfall geometry, custom dimensions, roster/faction identity, first base and one turn, opening backdrop samples, sampled pod landing and tutorial paths. [UI inventory](ui/README.md) · [Opening sequence](ui/opening-sequence-contract.md) · [Setup controls](state_trace/setup-controls/contract-v1.md) | Intro playback and skip, complete menu/option branch transitions, map/scenario/save selectors, min/max and rejected inputs, stock expansion and mixed rosters, preference side effects and launch/return paths. |
-| Map and exploration | Bounded distance routines, selected generated-world dimensions, road and full-movement fungus traces, first-city tile census, rendered anchors, three zoom levels, eastward pan, and viewport and minimap picking. [Helper contracts](contracts.md) · [Road network](ui/road-network-contract.md) · [Fungus entry](ui/reference-drafts/fungus-full-entry-contract.md) | Additional generation, topology, picking and scroll contexts, additional fog, reveal and shared visibility, altitude and coastlines, landmarks, pods and artifacts, pathfinding and wrapping, map/scenario editor and file round trips. |
+| Map and exploration | Bounded distance routines, selected generated-world dimensions, road and full-movement fungus traces, first-city tile census, rendered anchors, relative and preset zoom stops, eastward pan, and viewport and minimap picking. [Helper contracts](contracts.md) · [Road network](ui/road-network-contract.md) · [Fungus entry](ui/reference-drafts/fungus-full-entry-contract.md) | Additional generation, topology, picking and scroll contexts, additional fog, reveal and shared visibility, altitude and coastlines, landmarks, pods and artifacts, pathfinding and wrapping, map/scenario editor and file round trips. |
 | Terrain, terraforming and ecology | Declared land yields and a subset of Former execution, AI Forest completion, menus and road interactions. [Economy contracts](economy/README.md) · [Former work](ui/former-work-contract.md) · [Terraform menu](ui/terraform-menu-work-contract.md) | Sea and advanced orders, work cooperation and automation, completion/cancellation, transport and network infrastructure, height and adjacent effects, ecological damage, random phenomena, sea level and native growth/encounters. |
 | Unit orders, travel and support | Selection, Hold/Skip/Wait/Sentry and scoped activation/movement, disbanding and recycling. [UI inventory](ui/README.md) · [Former movement](ui/former-movement-contract.md) · [Unit recycling](ui/unit-recycling-contract.md) | Order/context discovery across unit classes, durable automation, queued routes, stacking and zone restrictions, further naval and air travel, fuel exhaustion, further transport and cargo variants, healing, morale, support/home base, and probe operations. |
 | Combat and conquest | Original helper odds and morale, human and Hive attacks, psi, native life, and an ordinary defeated defender followed by a separate Classic ownership transfer. [Defended base capture](ui/classic-conquer-capture.md) | Further air, naval, artillery and stacked combat, retreat, base defense and capture variants, scenario objective completion and conquest victory. |

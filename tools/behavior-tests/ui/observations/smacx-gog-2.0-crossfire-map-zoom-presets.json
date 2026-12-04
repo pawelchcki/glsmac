@@ -1,0 +1,5764 @@
+{
+  "captured_at": "2026-12-03T11:06:39.584322+00:00",
+  "observations": [
+    {
+      "case_sha256": "0de6aeefedc3649a0a42d0383f9d296def949eb65ae4352a639efef9858a90be",
+      "id": "crossfire-map-zoom-presets-800",
+      "output": {
+        "audio_route": "private-null-sink",
+        "desktop": {
+          "current": [
+            800,
+            600
+          ],
+          "maximum": [
+            800,
+            600
+          ]
+        },
+        "energy_reserves": {
+          "1": 11,
+          "2": 10,
+          "3": 10,
+          "4": 110,
+          "5": 10,
+          "6": 10,
+          "7": 10
+        },
+        "size": [
+          800,
+          600
+        ],
+        "space": "viewport-pixels-top-left",
+        "trace": [
+          {
+            "action": null,
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                10,
+                58
+              ],
+              "zoom_factor": 0
+            },
+            "id": "map",
+            "menu": null,
+            "native_selection": {
+              "active_mode": 1,
+              "active_unit_runtime_id": 0,
+              "modal_state": 0
+            },
+            "scene": {
+              "base_label": {
+                "bounds": [
+                  392,
+                  235,
+                  473,
+                  246
+                ],
+                "id": "base:player:1:19:67:0",
+                "label": "GAIA'S LANDING",
+                "tile_offset_bytes": 59356,
+                "tile_xy": [
+                  19,
+                  67
+                ],
+                "visible": true
+              },
+              "hud": {
+                "campaign_pane": {
+                  "bounds": [
+                    558,
+                    555,
+                    793,
+                    593
+                  ]
+                },
+                "commlink": {
+                  "bounds": [
+                    699,
+                    367,
+                    776,
+                    377
+                  ],
+                  "label": "COMMLINK"
+                },
+                "hud_anchor": {
+                  "bounds": [
+                    194,
+                    516,
+                    232,
+                    525
+                  ],
+                  "label": "(19, 67)"
+                },
+                "menu": {
+                  "bounds": [
+                    43,
+                    365,
+                    83,
+                    375
+                  ],
+                  "label": "MENU"
+                },
+                "mission_year": {
+                  "bounds": [
+                    565,
+                    562,
+                    665,
+                    577
+                  ],
+                  "label": "MISSION YEAR 2101"
+                },
+                "turn_complete": {
+                  "bounds": [
+                    615,
+                    412,
+                    733,
+                    422
+                  ],
+                  "label": "TURN COMPLETE"
+                },
+                "turn_complete_button": {
+                  "bounds": [
+                    559,
+                    405,
+                    792,
+                    428
+                  ]
+                }
+              },
+              "production_label": {
+                "bounds": [
+                  393,
+                  249,
+                  473,
+                  260
+                ],
+                "label": "(GOV: FORMERS)"
+              },
+              "scout_highlight": {
+                "bounds": [
+                  423,
+                  177,
+                  436,
+                  204
+                ],
+                "id": "unit:player:1:scout-patrol:19:67:0",
+                "label": "Scout Patrol highlight",
+                "tile_offset_bytes": 59356,
+                "tile_xy": [
+                  19,
+                  67
+                ],
+                "visible": true
+              }
+            }
+          },
+          {
+            "action": {
+              "key": "ctrl+x"
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                320,
+                113
+              ],
+              "pixels_per_half_tile_xy": [
+                4,
+                2
+              ],
+              "pixels_per_tile_xy": [
+                8,
+                4
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                38,
+                4
+              ],
+              "zoom_factor": -14
+            },
+            "id": "key-full-out",
+            "menu": null,
+            "native_selection": {
+              "active_mode": 1,
+              "active_unit_runtime_id": 0,
+              "modal_state": 0
+            },
+            "scene": {
+              "base_label": {
+                "bounds": null,
+                "id": "base:player:1:19:67:0",
+                "label": "GAIA'S LANDING",
+                "tile_offset_bytes": 59356,
+                "tile_xy": [
+                  19,
+                  67
+                ],
+                "visible": false
+              },
+              "hud": {
+                "campaign_pane": {
+                  "bounds": [
+                    558,
+                    555,
+                    793,
+                    593
+                  ]
+                },
+                "commlink": {
+                  "bounds": [
+                    699,
+                    367,
+                    776,
+                    377
+                  ],
+                  "label": "COMMLINK"
+                },
+                "hud_anchor": {
+                  "bounds": [
+                    194,
+                    516,
+                    232,
+                    525
+                  ],
+                  "label": "(19, 67)"
+                },
+                "menu": {
+                  "bounds": [
+                    43,
+                    365,
+                    83,
+                    375
+                  ],
+                  "label": "MENU"
+                },
+                "mission_year": {
+                  "bounds": [
+                    565,
+                    562,
+                    665,
+                    577
+                  ],
+                  "label": "MISSION YEAR 2101"
+                },
+                "turn_complete": {
+                  "bounds": [
+                    615,
+                    412,
+                    733,
+                    422
+                  ],
+                  "label": "TURN COMPLETE"
+                },
+                "turn_complete_button": {
+                  "bounds": [
+                    559,
+                    405,
+                    792,
+                    428
+                  ]
+                }
+              },
+              "production_label": null,
+              "scout_highlight": {
+                "bounds": null,
+                "id": "unit:player:1:scout-patrol:19:67:0",
+                "label": "Scout Patrol highlight",
+                "tile_offset_bytes": 59356,
+                "tile_xy": [
+                  19,
+                  67
+                ],
+                "visible": false
+              }
+            }
+          },
+          {
+            "action": {
+              "input_viewport_point": [
+                63,
+                370
+              ],
+              "target": "menu"
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                320,
+                113
+              ],
+              "pixels_per_half_tile_xy": [
+                4,
+                2
+              ],
+              "pixels_per_tile_xy": [
+                8,
+                4
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                38,
+                4
+              ],
+              "zoom_factor": -14
+            },
+            "id": "menu",
+            "menu": {
+              "bounds": [
+                0,
+                181,
+                137,
+                351
+              ],
+              "cascade": null,
+              "headers": [
+                {
+                  "bounds": [
+                    5,
+                    181,
+                    134,
+                    198
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    186,
+                    41,
+                    195
+                  ],
+                  "id": "game",
+                  "label": "GAME",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    199,
+                    134,
+                    216
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    204,
+                    25,
+                    215
+                  ],
+                  "id": "hq",
+                  "label": "HQ",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    217,
+                    134,
+                    234
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    222,
+                    67,
+                    231
+                  ],
+                  "id": "network",
+                  "label": "NETWORK",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    235,
+                    134,
+                    252
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    240,
+                    34,
+                    249
+                  ],
+                  "id": "map",
+                  "label": "MAP",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    253,
+                    134,
+                    270
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    258,
+                    50,
+                    267
+                  ],
+                  "id": "action",
+                  "label": "ACTION",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    271,
+                    134,
+                    288
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    276,
+                    78,
+                    285
+                  ],
+                  "id": "terraform",
+                  "label": "TERRAFORM",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    289,
+                    134,
+                    306
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    294,
+                    67,
+                    303
+                  ],
+                  "id": "scenario",
+                  "label": "SCENARIO",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    307,
+                    134,
+                    324
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    312,
+                    62,
+                    321
+                  ],
+                  "id": "edit map",
+                  "label": "EDIT MAP",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    325,
+                    134,
+                    342
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    330,
+                    38,
+                    339
+                  ],
+                  "id": "help",
+                  "label": "HELP",
+                  "selected": false
+                }
+              ]
+            },
+            "native_selection": {
+              "active_mode": 1,
+              "active_unit_runtime_id": 0,
+              "modal_state": 0
+            },
+            "scene": {
+              "base_label": {
+                "bounds": null,
+                "id": "base:player:1:19:67:0",
+                "label": "GAIA'S LANDING",
+                "tile_offset_bytes": 59356,
+                "tile_xy": [
+                  19,
+                  67
+                ],
+                "visible": false
+              },
+              "hud": {
+                "campaign_pane": {
+                  "bounds": [
+                    558,
+                    555,
+                    793,
+                    593
+                  ]
+                },
+                "commlink": {
+                  "bounds": [
+                    699,
+                    367,
+                    776,
+                    377
+                  ],
+                  "label": "COMMLINK"
+                },
+                "hud_anchor": {
+                  "bounds": [
+                    194,
+                    516,
+                    232,
+                    525
+                  ],
+                  "label": "(19, 67)"
+                },
+                "menu": {
+                  "bounds": [
+                    43,
+                    365,
+                    83,
+                    375
+                  ],
+                  "label": "MENU"
+                },
+                "mission_year": {
+                  "bounds": [
+                    565,
+                    562,
+                    665,
+                    577
+                  ],
+                  "label": "MISSION YEAR 2101"
+                },
+                "turn_complete": {
+                  "bounds": [
+                    615,
+                    412,
+                    733,
+                    422
+                  ],
+                  "label": "TURN COMPLETE"
+                },
+                "turn_complete_button": {
+                  "bounds": [
+                    559,
+                    405,
+                    792,
+                    428
+                  ]
+                }
+              },
+              "production_label": null,
+              "scout_highlight": {
+                "bounds": null,
+                "id": "unit:player:1:scout-patrol:19:67:0",
+                "label": "Scout Patrol highlight",
+                "tile_offset_bytes": 59356,
+                "tile_xy": [
+                  19,
+                  67
+                ],
+                "visible": false
+              }
+            }
+          },
+          {
+            "action": {
+              "input_viewport_point": [
+                21,
+                244
+              ],
+              "target": "map"
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                320,
+                113
+              ],
+              "pixels_per_half_tile_xy": [
+                4,
+                2
+              ],
+              "pixels_per_tile_xy": [
+                8,
+                4
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                38,
+                4
+              ],
+              "zoom_factor": -14
+            },
+            "id": "map-menu-before-standard-in",
+            "menu": {
+              "bounds": [
+                0,
+                181,
+                137,
+                351
+              ],
+              "cascade": {
+                "bounds": [
+                  139,
+                  247,
+                  390,
+                  587
+                ],
+                "rows": [
+                  {
+                    "bounds": [
+                      139,
+                      247,
+                      390,
+                      261
+                    ],
+                    "glyph_bounds": [
+                      150,
+                      251,
+                      203,
+                      261
+                    ],
+                    "id": "view-map",
+                    "index": 0,
+                    "label": "VIEW MAP",
+                    "shortcut": "V",
+                    "shortcut_bounds": [
+                      371,
+                      251,
+                      378,
+                      260
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      261,
+                      390,
+                      275
+                    ],
+                    "index": 1,
+                    "separator": true
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      275,
+                      390,
+                      289
+                    ],
+                    "glyph_bounds": [
+                      150,
+                      279,
+                      194,
+                      288
+                    ],
+                    "id": "zoom-in",
+                    "index": 2,
+                    "label": "ZOOM IN",
+                    "shortcut": "Z",
+                    "shortcut_bounds": [
+                      372,
+                      279,
+                      379,
+                      288
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      289,
+                      390,
+                      303
+                    ],
+                    "glyph_bounds": [
+                      150,
+                      293,
+                      202,
+                      302
+                    ],
+                    "id": "zoom-out",
+                    "index": 3,
+                    "label": "ZOOM OUT",
+                    "shortcut": "X",
+                    "shortcut_bounds": [
+                      372,
+                      293,
+                      377,
+                      302
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      303,
+                      390,
+                      317
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      307,
+                      245,
+                      316
+                    ],
+                    "id": "standard-zoom-in",
+                    "index": 4,
+                    "label": "STANDARD ZOOM IN",
+                    "shortcut": "SHIFT+Z",
+                    "shortcut_bounds": [
+                      342,
+                      307,
+                      379,
+                      316
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      317,
+                      390,
+                      331
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      321,
+                      253,
+                      330
+                    ],
+                    "id": "standard-zoom-out",
+                    "index": 5,
+                    "label": "STANDARD ZOOM OUT",
+                    "shortcut": "SHIFT+X",
+                    "shortcut_bounds": [
+                      341,
+                      321,
+                      377,
+                      330
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      331,
+                      390,
+                      345
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      335,
+                      215,
+                      344
+                    ],
+                    "id": "full-zoom-in",
+                    "index": 6,
+                    "label": "FULL ZOOM IN",
+                    "shortcut": "CTRL+Z",
+                    "shortcut_bounds": [
+                      347,
+                      335,
+                      379,
+                      344
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      345,
+                      390,
+                      359
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      349,
+                      223,
+                      358
+                    ],
+                    "id": "full-zoom-out",
+                    "index": 7,
+                    "label": "FULL ZOOM OUT",
+                    "shortcut": "CTRL+X",
+                    "shortcut_bounds": [
+                      346,
+                      349,
+                      377,
+                      358
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      359,
+                      390,
+                      373
+                    ],
+                    "index": 8,
+                    "separator": true
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      373,
+                      390,
+                      387
+                    ],
+                    "glyph_bounds": [
+                      150,
+                      377,
+                      275,
+                      387
+                    ],
+                    "id": "flattened-terrain",
+                    "index": 9,
+                    "label": "TOGGLE FLATTENED TERRAIN",
+                    "shortcut": "CTRL+SHIFT+X",
+                    "shortcut_bounds": [
+                      315,
+                      377,
+                      377,
+                      386
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      387,
+                      390,
+                      401
+                    ],
+                    "glyph_bounds": [
+                      150,
+                      391,
+                      239,
+                      401
+                    ],
+                    "id": "map-grid",
+                    "index": 10,
+                    "label": "TOGGLE MAP GRID",
+                    "shortcut": "CTRL+G",
+                    "shortcut_bounds": [
+                      345,
+                      391,
+                      378,
+                      400
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      401,
+                      390,
+                      415
+                    ],
+                    "glyph_bounds": [
+                      150,
+                      405,
+                      242,
+                      415
+                    ],
+                    "id": "base-grid",
+                    "index": 11,
+                    "label": "TOGGLE BASE GRID",
+                    "shortcut": "CTRL+SHIFT+G",
+                    "shortcut_bounds": [
+                      314,
+                      405,
+                      378,
+                      414
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      415,
+                      390,
+                      429
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      419,
+                      286,
+                      428
+                    ],
+                    "id": "autoforward-routes",
+                    "index": 12,
+                    "label": "SHOW AUTOFORWARD ROUTES",
+                    "shortcut": "CTRL+SHIFT+B",
+                    "shortcut_bounds": [
+                      315,
+                      419,
+                      378,
+                      428
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      429,
+                      390,
+                      443
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      433,
+                      253,
+                      443
+                    ],
+                    "id": "patrol-orders",
+                    "index": 13,
+                    "label": "SHOW PATROL ORDERS",
+                    "shortcut": "SHIFT+P",
+                    "shortcut_bounds": [
+                      341,
+                      433,
+                      378,
+                      442
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      443,
+                      390,
+                      457
+                    ],
+                    "index": 14,
+                    "separator": true
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      457,
+                      390,
+                      471
+                    ],
+                    "glyph_bounds": [
+                      150,
+                      461,
+                      228,
+                      471
+                    ],
+                    "id": "terrain-survey",
+                    "index": 15,
+                    "label": "TERRAIN SURVEY",
+                    "shortcut": "T",
+                    "shortcut_bounds": [
+                      372,
+                      461,
+                      379,
+                      470
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      471,
+                      390,
+                      485
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      475,
+                      326,
+                      484
+                    ],
+                    "id": "names-production",
+                    "index": 16,
+                    "label": "HIDE/SHOW NAMES & PRODUCTION",
+                    "shortcut": "CTRL+N",
+                    "shortcut_bounds": [
+                      345,
+                      475,
+                      378,
+                      484
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      485,
+                      390,
+                      499
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      489,
+                      243,
+                      498
+                    ],
+                    "id": "name-landmark",
+                    "index": 17,
+                    "label": "NAME LANDMARK",
+                    "shortcut": "SHIFT+N",
+                    "shortcut_bounds": [
+                      340,
+                      489,
+                      378,
+                      498
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      499,
+                      390,
+                      513
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      503,
+                      242,
+                      512
+                    ],
+                    "id": "erase-landmark",
+                    "index": 18,
+                    "label": "ERASE LANDMARK",
+                    "shortcut": "CTRL+SHIFT+N",
+                    "shortcut_bounds": [
+                      314,
+                      503,
+                      378,
+                      512
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      513,
+                      390,
+                      527
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      517,
+                      227,
+                      526
+                    ],
+                    "id": "locate-base",
+                    "index": 19,
+                    "label": "LOCATE BASE...",
+                    "shortcut": "CTRL+B",
+                    "shortcut_bounds": [
+                      346,
+                      517,
+                      378,
+                      526
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      527,
+                      390,
+                      541
+                    ],
+                    "index": 20,
+                    "separator": true
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      541,
+                      390,
+                      555
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      545,
+                      286,
+                      554
+                    ],
+                    "id": "previous-cursor",
+                    "index": 21,
+                    "label": "PREVIOUS CURSOR POSITION",
+                    "shortcut": "BACKSPACE",
+                    "shortcut_bounds": [
+                      306,
+                      545,
+                      376,
+                      554
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      555,
+                      390,
+                      569
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      559,
+                      262,
+                      568
+                    ],
+                    "id": "next-cursor",
+                    "index": 22,
+                    "label": "NEXT CURSOR POSITION",
+                    "shortcut": "SHIFT+BACKSPACE",
+                    "shortcut_bounds": [
+                      275,
+                      559,
+                      376,
+                      568
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      569,
+                      390,
+                      583
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      573,
+                      227,
+                      582
+                    ],
+                    "id": "center",
+                    "index": 23,
+                    "label": "CENTER SCREEN",
+                    "shortcut": "C",
+                    "shortcut_bounds": [
+                      371,
+                      573,
+                      378,
+                      582
+                    ]
+                  }
+                ]
+              },
+              "headers": [
+                {
+                  "bounds": [
+                    5,
+                    181,
+                    134,
+                    198
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    186,
+                    41,
+                    195
+                  ],
+                  "id": "game",
+                  "label": "GAME",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    199,
+                    134,
+                    216
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    204,
+                    25,
+                    215
+                  ],
+                  "id": "hq",
+                  "label": "HQ",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    217,
+                    134,
+                    234
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    222,
+                    67,
+                    231
+                  ],
+                  "id": "network",
+                  "label": "NETWORK",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    235,
+                    134,
+                    253
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    240,
+                    34,
+                    249
+                  ],
+                  "id": "map",
+                  "label": "MAP",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    5,
+                    253,
+                    134,
+                    270
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    258,
+                    50,
+                    267
+                  ],
+                  "id": "action",
+                  "label": "ACTION",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    271,
+                    134,
+                    288
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    276,
+                    78,
+                    285
+                  ],
+                  "id": "terraform",
+                  "label": "TERRAFORM",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    289,
+                    134,
+                    306
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    294,
+                    67,
+                    303
+                  ],
+                  "id": "scenario",
+                  "label": "SCENARIO",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    307,
+                    134,
+                    324
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    312,
+                    62,
+                    321
+                  ],
+                  "id": "edit map",
+                  "label": "EDIT MAP",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    325,
+                    134,
+                    342
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    330,
+                    38,
+                    339
+                  ],
+                  "id": "help",
+                  "label": "HELP",
+                  "selected": false
+                }
+              ]
+            },
+            "native_selection": {
+              "active_mode": 1,
+              "active_unit_runtime_id": 0,
+              "modal_state": 1
+            },
+            "scene": null
+          },
+          {
+            "action": {
+              "input_viewport_point": [
+                198,
+                311
+              ],
+              "target": "standard-zoom-in"
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                10,
+                58
+              ],
+              "zoom_factor": 0
+            },
+            "id": "click-standard-in",
+            "menu": {
+              "bounds": [
+                0,
+                181,
+                137,
+                351
+              ],
+              "cascade": null,
+              "headers": [
+                {
+                  "bounds": [
+                    5,
+                    181,
+                    134,
+                    198
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    186,
+                    41,
+                    195
+                  ],
+                  "id": "game",
+                  "label": "GAME",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    199,
+                    134,
+                    216
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    204,
+                    25,
+                    215
+                  ],
+                  "id": "hq",
+                  "label": "HQ",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    217,
+                    134,
+                    234
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    222,
+                    67,
+                    231
+                  ],
+                  "id": "network",
+                  "label": "NETWORK",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    235,
+                    134,
+                    252
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    240,
+                    34,
+                    249
+                  ],
+                  "id": "map",
+                  "label": "MAP",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    253,
+                    134,
+                    270
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    258,
+                    50,
+                    267
+                  ],
+                  "id": "action",
+                  "label": "ACTION",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    271,
+                    134,
+                    288
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    276,
+                    78,
+                    285
+                  ],
+                  "id": "terraform",
+                  "label": "TERRAFORM",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    289,
+                    134,
+                    306
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    294,
+                    67,
+                    303
+                  ],
+                  "id": "scenario",
+                  "label": "SCENARIO",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    307,
+                    134,
+                    324
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    312,
+                    62,
+                    321
+                  ],
+                  "id": "edit map",
+                  "label": "EDIT MAP",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    325,
+                    134,
+                    342
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    330,
+                    38,
+                    339
+                  ],
+                  "id": "help",
+                  "label": "HELP",
+                  "selected": false
+                }
+              ]
+            },
+            "native_selection": {
+              "active_mode": 1,
+              "active_unit_runtime_id": 0,
+              "modal_state": 0
+            },
+            "scene": {
+              "base_label": {
+                "bounds": [
+                  392,
+                  235,
+                  473,
+                  246
+                ],
+                "id": "base:player:1:19:67:0",
+                "label": "GAIA'S LANDING",
+                "tile_offset_bytes": 59356,
+                "tile_xy": [
+                  19,
+                  67
+                ],
+                "visible": true
+              },
+              "hud": {
+                "campaign_pane": {
+                  "bounds": [
+                    558,
+                    555,
+                    793,
+                    593
+                  ]
+                },
+                "commlink": {
+                  "bounds": [
+                    699,
+                    367,
+                    776,
+                    377
+                  ],
+                  "label": "COMMLINK"
+                },
+                "hud_anchor": {
+                  "bounds": [
+                    194,
+                    516,
+                    232,
+                    525
+                  ],
+                  "label": "(19, 67)"
+                },
+                "menu": {
+                  "bounds": [
+                    43,
+                    365,
+                    83,
+                    375
+                  ],
+                  "label": "MENU"
+                },
+                "mission_year": {
+                  "bounds": [
+                    565,
+                    562,
+                    665,
+                    577
+                  ],
+                  "label": "MISSION YEAR 2101"
+                },
+                "turn_complete": {
+                  "bounds": [
+                    615,
+                    412,
+                    733,
+                    422
+                  ],
+                  "label": "TURN COMPLETE"
+                },
+                "turn_complete_button": {
+                  "bounds": [
+                    559,
+                    405,
+                    792,
+                    428
+                  ]
+                }
+              },
+              "production_label": {
+                "bounds": [
+                  393,
+                  249,
+                  473,
+                  260
+                ],
+                "label": "(GOV: FORMERS)"
+              },
+              "scout_highlight": {
+                "bounds": [
+                  423,
+                  177,
+                  436,
+                  204
+                ],
+                "id": "unit:player:1:scout-patrol:19:67:0",
+                "label": "Scout Patrol highlight",
+                "tile_offset_bytes": 59356,
+                "tile_xy": [
+                  19,
+                  67
+                ],
+                "visible": true
+              }
+            }
+          },
+          {
+            "action": {
+              "input_viewport_point": [
+                21,
+                244
+              ],
+              "target": "map"
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                10,
+                58
+              ],
+              "zoom_factor": 0
+            },
+            "id": "map-menu-before-standard-out",
+            "menu": {
+              "bounds": [
+                0,
+                181,
+                137,
+                351
+              ],
+              "cascade": {
+                "bounds": [
+                  139,
+                  247,
+                  390,
+                  587
+                ],
+                "rows": [
+                  {
+                    "bounds": [
+                      139,
+                      247,
+                      390,
+                      261
+                    ],
+                    "glyph_bounds": [
+                      150,
+                      251,
+                      203,
+                      261
+                    ],
+                    "id": "view-map",
+                    "index": 0,
+                    "label": "VIEW MAP",
+                    "shortcut": "V",
+                    "shortcut_bounds": [
+                      371,
+                      251,
+                      378,
+                      260
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      261,
+                      390,
+                      275
+                    ],
+                    "index": 1,
+                    "separator": true
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      275,
+                      390,
+                      289
+                    ],
+                    "glyph_bounds": [
+                      150,
+                      279,
+                      194,
+                      288
+                    ],
+                    "id": "zoom-in",
+                    "index": 2,
+                    "label": "ZOOM IN",
+                    "shortcut": "Z",
+                    "shortcut_bounds": [
+                      372,
+                      279,
+                      379,
+                      288
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      289,
+                      390,
+                      303
+                    ],
+                    "glyph_bounds": [
+                      150,
+                      293,
+                      202,
+                      302
+                    ],
+                    "id": "zoom-out",
+                    "index": 3,
+                    "label": "ZOOM OUT",
+                    "shortcut": "X",
+                    "shortcut_bounds": [
+                      372,
+                      293,
+                      377,
+                      302
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      303,
+                      390,
+                      317
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      307,
+                      245,
+                      316
+                    ],
+                    "id": "standard-zoom-in",
+                    "index": 4,
+                    "label": "STANDARD ZOOM IN",
+                    "shortcut": "SHIFT+Z",
+                    "shortcut_bounds": [
+                      342,
+                      307,
+                      379,
+                      316
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      317,
+                      390,
+                      331
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      321,
+                      253,
+                      330
+                    ],
+                    "id": "standard-zoom-out",
+                    "index": 5,
+                    "label": "STANDARD ZOOM OUT",
+                    "shortcut": "SHIFT+X",
+                    "shortcut_bounds": [
+                      341,
+                      321,
+                      377,
+                      330
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      331,
+                      390,
+                      345
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      335,
+                      215,
+                      344
+                    ],
+                    "id": "full-zoom-in",
+                    "index": 6,
+                    "label": "FULL ZOOM IN",
+                    "shortcut": "CTRL+Z",
+                    "shortcut_bounds": [
+                      347,
+                      335,
+                      379,
+                      344
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      345,
+                      390,
+                      359
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      349,
+                      223,
+                      358
+                    ],
+                    "id": "full-zoom-out",
+                    "index": 7,
+                    "label": "FULL ZOOM OUT",
+                    "shortcut": "CTRL+X",
+                    "shortcut_bounds": [
+                      346,
+                      349,
+                      377,
+                      358
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      359,
+                      390,
+                      373
+                    ],
+                    "index": 8,
+                    "separator": true
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      373,
+                      390,
+                      387
+                    ],
+                    "glyph_bounds": [
+                      150,
+                      377,
+                      275,
+                      387
+                    ],
+                    "id": "flattened-terrain",
+                    "index": 9,
+                    "label": "TOGGLE FLATTENED TERRAIN",
+                    "shortcut": "CTRL+SHIFT+X",
+                    "shortcut_bounds": [
+                      315,
+                      377,
+                      377,
+                      386
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      387,
+                      390,
+                      401
+                    ],
+                    "glyph_bounds": [
+                      150,
+                      391,
+                      239,
+                      401
+                    ],
+                    "id": "map-grid",
+                    "index": 10,
+                    "label": "TOGGLE MAP GRID",
+                    "shortcut": "CTRL+G",
+                    "shortcut_bounds": [
+                      345,
+                      391,
+                      378,
+                      400
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      401,
+                      390,
+                      415
+                    ],
+                    "glyph_bounds": [
+                      150,
+                      405,
+                      242,
+                      415
+                    ],
+                    "id": "base-grid",
+                    "index": 11,
+                    "label": "TOGGLE BASE GRID",
+                    "shortcut": "CTRL+SHIFT+G",
+                    "shortcut_bounds": [
+                      314,
+                      405,
+                      378,
+                      414
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      415,
+                      390,
+                      429
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      419,
+                      286,
+                      428
+                    ],
+                    "id": "autoforward-routes",
+                    "index": 12,
+                    "label": "SHOW AUTOFORWARD ROUTES",
+                    "shortcut": "CTRL+SHIFT+B",
+                    "shortcut_bounds": [
+                      315,
+                      419,
+                      378,
+                      428
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      429,
+                      390,
+                      443
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      433,
+                      253,
+                      443
+                    ],
+                    "id": "patrol-orders",
+                    "index": 13,
+                    "label": "SHOW PATROL ORDERS",
+                    "shortcut": "SHIFT+P",
+                    "shortcut_bounds": [
+                      341,
+                      433,
+                      378,
+                      442
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      443,
+                      390,
+                      457
+                    ],
+                    "index": 14,
+                    "separator": true
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      457,
+                      390,
+                      471
+                    ],
+                    "glyph_bounds": [
+                      150,
+                      461,
+                      228,
+                      471
+                    ],
+                    "id": "terrain-survey",
+                    "index": 15,
+                    "label": "TERRAIN SURVEY",
+                    "shortcut": "T",
+                    "shortcut_bounds": [
+                      372,
+                      461,
+                      379,
+                      470
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      471,
+                      390,
+                      485
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      475,
+                      326,
+                      484
+                    ],
+                    "id": "names-production",
+                    "index": 16,
+                    "label": "HIDE/SHOW NAMES & PRODUCTION",
+                    "shortcut": "CTRL+N",
+                    "shortcut_bounds": [
+                      345,
+                      475,
+                      378,
+                      484
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      485,
+                      390,
+                      499
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      489,
+                      243,
+                      498
+                    ],
+                    "id": "name-landmark",
+                    "index": 17,
+                    "label": "NAME LANDMARK",
+                    "shortcut": "SHIFT+N",
+                    "shortcut_bounds": [
+                      340,
+                      489,
+                      378,
+                      498
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      499,
+                      390,
+                      513
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      503,
+                      242,
+                      512
+                    ],
+                    "id": "erase-landmark",
+                    "index": 18,
+                    "label": "ERASE LANDMARK",
+                    "shortcut": "CTRL+SHIFT+N",
+                    "shortcut_bounds": [
+                      314,
+                      503,
+                      378,
+                      512
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      513,
+                      390,
+                      527
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      517,
+                      227,
+                      526
+                    ],
+                    "id": "locate-base",
+                    "index": 19,
+                    "label": "LOCATE BASE...",
+                    "shortcut": "CTRL+B",
+                    "shortcut_bounds": [
+                      346,
+                      517,
+                      378,
+                      526
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      527,
+                      390,
+                      541
+                    ],
+                    "index": 20,
+                    "separator": true
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      541,
+                      390,
+                      555
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      545,
+                      286,
+                      554
+                    ],
+                    "id": "previous-cursor",
+                    "index": 21,
+                    "label": "PREVIOUS CURSOR POSITION",
+                    "shortcut": "BACKSPACE",
+                    "shortcut_bounds": [
+                      306,
+                      545,
+                      376,
+                      554
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      555,
+                      390,
+                      569
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      559,
+                      262,
+                      568
+                    ],
+                    "id": "next-cursor",
+                    "index": 22,
+                    "label": "NEXT CURSOR POSITION",
+                    "shortcut": "SHIFT+BACKSPACE",
+                    "shortcut_bounds": [
+                      275,
+                      559,
+                      376,
+                      568
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      569,
+                      390,
+                      583
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      573,
+                      227,
+                      582
+                    ],
+                    "id": "center",
+                    "index": 23,
+                    "label": "CENTER SCREEN",
+                    "shortcut": "C",
+                    "shortcut_bounds": [
+                      371,
+                      573,
+                      378,
+                      582
+                    ]
+                  }
+                ]
+              },
+              "headers": [
+                {
+                  "bounds": [
+                    5,
+                    181,
+                    134,
+                    198
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    186,
+                    41,
+                    195
+                  ],
+                  "id": "game",
+                  "label": "GAME",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    199,
+                    134,
+                    216
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    204,
+                    25,
+                    215
+                  ],
+                  "id": "hq",
+                  "label": "HQ",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    217,
+                    134,
+                    234
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    222,
+                    67,
+                    231
+                  ],
+                  "id": "network",
+                  "label": "NETWORK",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    235,
+                    134,
+                    253
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    240,
+                    34,
+                    249
+                  ],
+                  "id": "map",
+                  "label": "MAP",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    5,
+                    253,
+                    134,
+                    270
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    258,
+                    50,
+                    267
+                  ],
+                  "id": "action",
+                  "label": "ACTION",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    271,
+                    134,
+                    288
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    276,
+                    78,
+                    285
+                  ],
+                  "id": "terraform",
+                  "label": "TERRAFORM",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    289,
+                    134,
+                    306
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    294,
+                    67,
+                    303
+                  ],
+                  "id": "scenario",
+                  "label": "SCENARIO",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    307,
+                    134,
+                    324
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    312,
+                    62,
+                    321
+                  ],
+                  "id": "edit map",
+                  "label": "EDIT MAP",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    325,
+                    134,
+                    342
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    330,
+                    38,
+                    339
+                  ],
+                  "id": "help",
+                  "label": "HELP",
+                  "selected": false
+                }
+              ]
+            },
+            "native_selection": {
+              "active_mode": 1,
+              "active_unit_runtime_id": 0,
+              "modal_state": 1
+            },
+            "scene": null
+          },
+          {
+            "action": {
+              "input_viewport_point": [
+                202,
+                325
+              ],
+              "target": "standard-zoom-out"
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                32,
+                16
+              ],
+              "pixels_per_tile_xy": [
+                64,
+                32
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                6,
+                54
+              ],
+              "zoom_factor": -6
+            },
+            "id": "click-standard-out",
+            "menu": {
+              "bounds": [
+                0,
+                181,
+                137,
+                351
+              ],
+              "cascade": null,
+              "headers": [
+                {
+                  "bounds": [
+                    5,
+                    181,
+                    134,
+                    198
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    186,
+                    41,
+                    195
+                  ],
+                  "id": "game",
+                  "label": "GAME",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    199,
+                    134,
+                    216
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    204,
+                    25,
+                    215
+                  ],
+                  "id": "hq",
+                  "label": "HQ",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    217,
+                    134,
+                    234
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    222,
+                    67,
+                    231
+                  ],
+                  "id": "network",
+                  "label": "NETWORK",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    235,
+                    134,
+                    252
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    240,
+                    34,
+                    249
+                  ],
+                  "id": "map",
+                  "label": "MAP",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    253,
+                    134,
+                    270
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    258,
+                    50,
+                    267
+                  ],
+                  "id": "action",
+                  "label": "ACTION",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    271,
+                    134,
+                    288
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    276,
+                    78,
+                    285
+                  ],
+                  "id": "terraform",
+                  "label": "TERRAFORM",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    289,
+                    134,
+                    306
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    294,
+                    67,
+                    303
+                  ],
+                  "id": "scenario",
+                  "label": "SCENARIO",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    307,
+                    134,
+                    324
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    312,
+                    62,
+                    321
+                  ],
+                  "id": "edit map",
+                  "label": "EDIT MAP",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    325,
+                    134,
+                    342
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    330,
+                    38,
+                    339
+                  ],
+                  "id": "help",
+                  "label": "HELP",
+                  "selected": false
+                }
+              ]
+            },
+            "native_selection": {
+              "active_mode": 1,
+              "active_unit_runtime_id": 0,
+              "modal_state": 0
+            },
+            "scene": {
+              "base_label": {
+                "bounds": [
+                  381,
+                  221,
+                  451,
+                  230
+                ],
+                "id": "base:player:1:19:67:0",
+                "label": "GAIA'S LANDING",
+                "tile_offset_bytes": 59356,
+                "tile_xy": [
+                  19,
+                  67
+                ],
+                "visible": true
+              },
+              "hud": {
+                "campaign_pane": {
+                  "bounds": [
+                    558,
+                    555,
+                    793,
+                    593
+                  ]
+                },
+                "commlink": {
+                  "bounds": [
+                    699,
+                    367,
+                    776,
+                    377
+                  ],
+                  "label": "COMMLINK"
+                },
+                "hud_anchor": {
+                  "bounds": [
+                    194,
+                    516,
+                    232,
+                    525
+                  ],
+                  "label": "(19, 67)"
+                },
+                "menu": {
+                  "bounds": [
+                    43,
+                    365,
+                    83,
+                    375
+                  ],
+                  "label": "MENU"
+                },
+                "mission_year": {
+                  "bounds": [
+                    565,
+                    562,
+                    665,
+                    577
+                  ],
+                  "label": "MISSION YEAR 2101"
+                },
+                "turn_complete": {
+                  "bounds": [
+                    615,
+                    412,
+                    733,
+                    422
+                  ],
+                  "label": "TURN COMPLETE"
+                },
+                "turn_complete_button": {
+                  "bounds": [
+                    559,
+                    405,
+                    792,
+                    428
+                  ]
+                }
+              },
+              "production_label": {
+                "bounds": [
+                  382,
+                  232,
+                  449,
+                  241
+                ],
+                "label": "(GOV: FORMERS)"
+              },
+              "scout_highlight": {
+                "bounds": [
+                  408,
+                  181,
+                  417,
+                  195
+                ],
+                "id": "unit:player:1:scout-patrol:19:67:0",
+                "label": "Scout Patrol highlight",
+                "tile_offset_bytes": 59356,
+                "tile_xy": [
+                  19,
+                  67
+                ],
+                "visible": true
+              }
+            }
+          },
+          {
+            "action": {
+              "input_viewport_point": [
+                21,
+                244
+              ],
+              "target": "map"
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                32,
+                16
+              ],
+              "pixels_per_tile_xy": [
+                64,
+                32
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                6,
+                54
+              ],
+              "zoom_factor": -6
+            },
+            "id": "map-menu-before-full-in",
+            "menu": {
+              "bounds": [
+                0,
+                181,
+                137,
+                351
+              ],
+              "cascade": {
+                "bounds": [
+                  139,
+                  247,
+                  390,
+                  587
+                ],
+                "rows": [
+                  {
+                    "bounds": [
+                      139,
+                      247,
+                      390,
+                      261
+                    ],
+                    "glyph_bounds": [
+                      150,
+                      251,
+                      203,
+                      261
+                    ],
+                    "id": "view-map",
+                    "index": 0,
+                    "label": "VIEW MAP",
+                    "shortcut": "V",
+                    "shortcut_bounds": [
+                      371,
+                      251,
+                      378,
+                      260
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      261,
+                      390,
+                      275
+                    ],
+                    "index": 1,
+                    "separator": true
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      275,
+                      390,
+                      289
+                    ],
+                    "glyph_bounds": [
+                      150,
+                      279,
+                      194,
+                      288
+                    ],
+                    "id": "zoom-in",
+                    "index": 2,
+                    "label": "ZOOM IN",
+                    "shortcut": "Z",
+                    "shortcut_bounds": [
+                      372,
+                      279,
+                      379,
+                      288
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      289,
+                      390,
+                      303
+                    ],
+                    "glyph_bounds": [
+                      150,
+                      293,
+                      202,
+                      302
+                    ],
+                    "id": "zoom-out",
+                    "index": 3,
+                    "label": "ZOOM OUT",
+                    "shortcut": "X",
+                    "shortcut_bounds": [
+                      372,
+                      293,
+                      377,
+                      302
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      303,
+                      390,
+                      317
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      307,
+                      245,
+                      316
+                    ],
+                    "id": "standard-zoom-in",
+                    "index": 4,
+                    "label": "STANDARD ZOOM IN",
+                    "shortcut": "SHIFT+Z",
+                    "shortcut_bounds": [
+                      342,
+                      307,
+                      379,
+                      316
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      317,
+                      390,
+                      331
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      321,
+                      253,
+                      330
+                    ],
+                    "id": "standard-zoom-out",
+                    "index": 5,
+                    "label": "STANDARD ZOOM OUT",
+                    "shortcut": "SHIFT+X",
+                    "shortcut_bounds": [
+                      341,
+                      321,
+                      377,
+                      330
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      331,
+                      390,
+                      345
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      335,
+                      215,
+                      344
+                    ],
+                    "id": "full-zoom-in",
+                    "index": 6,
+                    "label": "FULL ZOOM IN",
+                    "shortcut": "CTRL+Z",
+                    "shortcut_bounds": [
+                      347,
+                      335,
+                      379,
+                      344
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      345,
+                      390,
+                      359
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      349,
+                      223,
+                      358
+                    ],
+                    "id": "full-zoom-out",
+                    "index": 7,
+                    "label": "FULL ZOOM OUT",
+                    "shortcut": "CTRL+X",
+                    "shortcut_bounds": [
+                      346,
+                      349,
+                      377,
+                      358
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      359,
+                      390,
+                      373
+                    ],
+                    "index": 8,
+                    "separator": true
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      373,
+                      390,
+                      387
+                    ],
+                    "glyph_bounds": [
+                      150,
+                      377,
+                      275,
+                      387
+                    ],
+                    "id": "flattened-terrain",
+                    "index": 9,
+                    "label": "TOGGLE FLATTENED TERRAIN",
+                    "shortcut": "CTRL+SHIFT+X",
+                    "shortcut_bounds": [
+                      315,
+                      377,
+                      377,
+                      386
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      387,
+                      390,
+                      401
+                    ],
+                    "glyph_bounds": [
+                      150,
+                      391,
+                      239,
+                      401
+                    ],
+                    "id": "map-grid",
+                    "index": 10,
+                    "label": "TOGGLE MAP GRID",
+                    "shortcut": "CTRL+G",
+                    "shortcut_bounds": [
+                      345,
+                      391,
+                      378,
+                      400
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      401,
+                      390,
+                      415
+                    ],
+                    "glyph_bounds": [
+                      150,
+                      405,
+                      242,
+                      415
+                    ],
+                    "id": "base-grid",
+                    "index": 11,
+                    "label": "TOGGLE BASE GRID",
+                    "shortcut": "CTRL+SHIFT+G",
+                    "shortcut_bounds": [
+                      314,
+                      405,
+                      378,
+                      414
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      415,
+                      390,
+                      429
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      419,
+                      286,
+                      428
+                    ],
+                    "id": "autoforward-routes",
+                    "index": 12,
+                    "label": "SHOW AUTOFORWARD ROUTES",
+                    "shortcut": "CTRL+SHIFT+B",
+                    "shortcut_bounds": [
+                      315,
+                      419,
+                      378,
+                      428
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      429,
+                      390,
+                      443
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      433,
+                      253,
+                      443
+                    ],
+                    "id": "patrol-orders",
+                    "index": 13,
+                    "label": "SHOW PATROL ORDERS",
+                    "shortcut": "SHIFT+P",
+                    "shortcut_bounds": [
+                      341,
+                      433,
+                      378,
+                      442
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      443,
+                      390,
+                      457
+                    ],
+                    "index": 14,
+                    "separator": true
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      457,
+                      390,
+                      471
+                    ],
+                    "glyph_bounds": [
+                      150,
+                      461,
+                      228,
+                      471
+                    ],
+                    "id": "terrain-survey",
+                    "index": 15,
+                    "label": "TERRAIN SURVEY",
+                    "shortcut": "T",
+                    "shortcut_bounds": [
+                      372,
+                      461,
+                      379,
+                      470
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      471,
+                      390,
+                      485
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      475,
+                      326,
+                      484
+                    ],
+                    "id": "names-production",
+                    "index": 16,
+                    "label": "HIDE/SHOW NAMES & PRODUCTION",
+                    "shortcut": "CTRL+N",
+                    "shortcut_bounds": [
+                      345,
+                      475,
+                      378,
+                      484
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      485,
+                      390,
+                      499
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      489,
+                      243,
+                      498
+                    ],
+                    "id": "name-landmark",
+                    "index": 17,
+                    "label": "NAME LANDMARK",
+                    "shortcut": "SHIFT+N",
+                    "shortcut_bounds": [
+                      340,
+                      489,
+                      378,
+                      498
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      499,
+                      390,
+                      513
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      503,
+                      242,
+                      512
+                    ],
+                    "id": "erase-landmark",
+                    "index": 18,
+                    "label": "ERASE LANDMARK",
+                    "shortcut": "CTRL+SHIFT+N",
+                    "shortcut_bounds": [
+                      314,
+                      503,
+                      378,
+                      512
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      513,
+                      390,
+                      527
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      517,
+                      227,
+                      526
+                    ],
+                    "id": "locate-base",
+                    "index": 19,
+                    "label": "LOCATE BASE...",
+                    "shortcut": "CTRL+B",
+                    "shortcut_bounds": [
+                      346,
+                      517,
+                      378,
+                      526
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      527,
+                      390,
+                      541
+                    ],
+                    "index": 20,
+                    "separator": true
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      541,
+                      390,
+                      555
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      545,
+                      286,
+                      554
+                    ],
+                    "id": "previous-cursor",
+                    "index": 21,
+                    "label": "PREVIOUS CURSOR POSITION",
+                    "shortcut": "BACKSPACE",
+                    "shortcut_bounds": [
+                      306,
+                      545,
+                      376,
+                      554
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      555,
+                      390,
+                      569
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      559,
+                      262,
+                      568
+                    ],
+                    "id": "next-cursor",
+                    "index": 22,
+                    "label": "NEXT CURSOR POSITION",
+                    "shortcut": "SHIFT+BACKSPACE",
+                    "shortcut_bounds": [
+                      275,
+                      559,
+                      376,
+                      568
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      569,
+                      390,
+                      583
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      573,
+                      227,
+                      582
+                    ],
+                    "id": "center",
+                    "index": 23,
+                    "label": "CENTER SCREEN",
+                    "shortcut": "C",
+                    "shortcut_bounds": [
+                      371,
+                      573,
+                      378,
+                      582
+                    ]
+                  }
+                ]
+              },
+              "headers": [
+                {
+                  "bounds": [
+                    5,
+                    181,
+                    134,
+                    198
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    186,
+                    41,
+                    195
+                  ],
+                  "id": "game",
+                  "label": "GAME",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    199,
+                    134,
+                    216
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    204,
+                    25,
+                    215
+                  ],
+                  "id": "hq",
+                  "label": "HQ",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    217,
+                    134,
+                    234
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    222,
+                    67,
+                    231
+                  ],
+                  "id": "network",
+                  "label": "NETWORK",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    235,
+                    134,
+                    253
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    240,
+                    34,
+                    249
+                  ],
+                  "id": "map",
+                  "label": "MAP",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    5,
+                    253,
+                    134,
+                    270
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    258,
+                    50,
+                    267
+                  ],
+                  "id": "action",
+                  "label": "ACTION",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    271,
+                    134,
+                    288
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    276,
+                    78,
+                    285
+                  ],
+                  "id": "terraform",
+                  "label": "TERRAFORM",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    289,
+                    134,
+                    306
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    294,
+                    67,
+                    303
+                  ],
+                  "id": "scenario",
+                  "label": "SCENARIO",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    307,
+                    134,
+                    324
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    312,
+                    62,
+                    321
+                  ],
+                  "id": "edit map",
+                  "label": "EDIT MAP",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    325,
+                    134,
+                    342
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    330,
+                    38,
+                    339
+                  ],
+                  "id": "help",
+                  "label": "HELP",
+                  "selected": false
+                }
+              ]
+            },
+            "native_selection": {
+              "active_mode": 1,
+              "active_unit_runtime_id": 0,
+              "modal_state": 1
+            },
+            "scene": null
+          },
+          {
+            "action": {
+              "input_viewport_point": [
+                183,
+                339
+              ],
+              "target": "full-zoom-in"
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                100,
+                50
+              ],
+              "pixels_per_tile_xy": [
+                200,
+                100
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                14,
+                62
+              ],
+              "zoom_factor": 16
+            },
+            "id": "click-full-in",
+            "menu": {
+              "bounds": [
+                0,
+                181,
+                137,
+                351
+              ],
+              "cascade": null,
+              "headers": [
+                {
+                  "bounds": [
+                    5,
+                    181,
+                    134,
+                    198
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    186,
+                    41,
+                    195
+                  ],
+                  "id": "game",
+                  "label": "GAME",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    199,
+                    134,
+                    216
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    204,
+                    25,
+                    215
+                  ],
+                  "id": "hq",
+                  "label": "HQ",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    217,
+                    134,
+                    234
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    222,
+                    67,
+                    231
+                  ],
+                  "id": "network",
+                  "label": "NETWORK",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    235,
+                    134,
+                    252
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    240,
+                    34,
+                    249
+                  ],
+                  "id": "map",
+                  "label": "MAP",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    253,
+                    134,
+                    270
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    258,
+                    50,
+                    267
+                  ],
+                  "id": "action",
+                  "label": "ACTION",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    271,
+                    134,
+                    288
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    276,
+                    78,
+                    285
+                  ],
+                  "id": "terraform",
+                  "label": "TERRAFORM",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    289,
+                    134,
+                    306
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    294,
+                    67,
+                    303
+                  ],
+                  "id": "scenario",
+                  "label": "SCENARIO",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    307,
+                    134,
+                    324
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    312,
+                    62,
+                    321
+                  ],
+                  "id": "edit map",
+                  "label": "EDIT MAP",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    325,
+                    134,
+                    342
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    330,
+                    38,
+                    339
+                  ],
+                  "id": "help",
+                  "label": "HELP",
+                  "selected": false
+                }
+              ]
+            },
+            "native_selection": {
+              "active_mode": 1,
+              "active_unit_runtime_id": 0,
+              "modal_state": 0
+            },
+            "scene": {
+              "base_label": {
+                "bounds": [
+                  460,
+                  288,
+                  541,
+                  299
+                ],
+                "id": "base:player:1:19:67:0",
+                "label": "GAIA'S LANDING",
+                "tile_offset_bytes": 59356,
+                "tile_xy": [
+                  19,
+                  67
+                ],
+                "visible": true
+              },
+              "hud": {
+                "campaign_pane": {
+                  "bounds": [
+                    558,
+                    555,
+                    793,
+                    593
+                  ]
+                },
+                "commlink": {
+                  "bounds": [
+                    699,
+                    367,
+                    776,
+                    377
+                  ],
+                  "label": "COMMLINK"
+                },
+                "hud_anchor": {
+                  "bounds": [
+                    194,
+                    516,
+                    232,
+                    525
+                  ],
+                  "label": "(19, 67)"
+                },
+                "menu": {
+                  "bounds": [
+                    43,
+                    365,
+                    83,
+                    375
+                  ],
+                  "label": "MENU"
+                },
+                "mission_year": {
+                  "bounds": [
+                    565,
+                    562,
+                    665,
+                    577
+                  ],
+                  "label": "MISSION YEAR 2101"
+                },
+                "turn_complete": {
+                  "bounds": [
+                    615,
+                    412,
+                    733,
+                    422
+                  ],
+                  "label": "TURN COMPLETE"
+                },
+                "turn_complete_button": {
+                  "bounds": [
+                    559,
+                    405,
+                    792,
+                    428
+                  ]
+                }
+              },
+              "production_label": {
+                "bounds": [
+                  461,
+                  302,
+                  541,
+                  313
+                ],
+                "label": "(GOV: FORMERS)"
+              },
+              "scout_highlight": {
+                "bounds": [
+                  478,
+                  167,
+                  505,
+                  223
+                ],
+                "id": "unit:player:1:scout-patrol:19:67:0",
+                "label": "Scout Patrol highlight",
+                "tile_offset_bytes": 59356,
+                "tile_xy": [
+                  19,
+                  67
+                ],
+                "visible": true
+              }
+            }
+          },
+          {
+            "action": {
+              "input_viewport_point": [
+                21,
+                244
+              ],
+              "target": "map"
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                100,
+                50
+              ],
+              "pixels_per_tile_xy": [
+                200,
+                100
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                14,
+                62
+              ],
+              "zoom_factor": 16
+            },
+            "id": "map-menu-before-full-out",
+            "menu": {
+              "bounds": [
+                0,
+                181,
+                137,
+                351
+              ],
+              "cascade": {
+                "bounds": [
+                  139,
+                  247,
+                  390,
+                  587
+                ],
+                "rows": [
+                  {
+                    "bounds": [
+                      139,
+                      247,
+                      390,
+                      261
+                    ],
+                    "glyph_bounds": [
+                      150,
+                      251,
+                      203,
+                      261
+                    ],
+                    "id": "view-map",
+                    "index": 0,
+                    "label": "VIEW MAP",
+                    "shortcut": "V",
+                    "shortcut_bounds": [
+                      371,
+                      251,
+                      378,
+                      260
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      261,
+                      390,
+                      275
+                    ],
+                    "index": 1,
+                    "separator": true
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      275,
+                      390,
+                      289
+                    ],
+                    "glyph_bounds": [
+                      150,
+                      279,
+                      194,
+                      288
+                    ],
+                    "id": "zoom-in",
+                    "index": 2,
+                    "label": "ZOOM IN",
+                    "shortcut": "Z",
+                    "shortcut_bounds": [
+                      372,
+                      279,
+                      379,
+                      288
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      289,
+                      390,
+                      303
+                    ],
+                    "glyph_bounds": [
+                      150,
+                      293,
+                      202,
+                      302
+                    ],
+                    "id": "zoom-out",
+                    "index": 3,
+                    "label": "ZOOM OUT",
+                    "shortcut": "X",
+                    "shortcut_bounds": [
+                      372,
+                      293,
+                      377,
+                      302
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      303,
+                      390,
+                      317
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      307,
+                      245,
+                      316
+                    ],
+                    "id": "standard-zoom-in",
+                    "index": 4,
+                    "label": "STANDARD ZOOM IN",
+                    "shortcut": "SHIFT+Z",
+                    "shortcut_bounds": [
+                      342,
+                      307,
+                      379,
+                      316
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      317,
+                      390,
+                      331
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      321,
+                      253,
+                      330
+                    ],
+                    "id": "standard-zoom-out",
+                    "index": 5,
+                    "label": "STANDARD ZOOM OUT",
+                    "shortcut": "SHIFT+X",
+                    "shortcut_bounds": [
+                      341,
+                      321,
+                      377,
+                      330
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      331,
+                      390,
+                      345
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      335,
+                      215,
+                      344
+                    ],
+                    "id": "full-zoom-in",
+                    "index": 6,
+                    "label": "FULL ZOOM IN",
+                    "shortcut": "CTRL+Z",
+                    "shortcut_bounds": [
+                      347,
+                      335,
+                      379,
+                      344
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      345,
+                      390,
+                      359
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      349,
+                      223,
+                      358
+                    ],
+                    "id": "full-zoom-out",
+                    "index": 7,
+                    "label": "FULL ZOOM OUT",
+                    "shortcut": "CTRL+X",
+                    "shortcut_bounds": [
+                      346,
+                      349,
+                      377,
+                      358
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      359,
+                      390,
+                      373
+                    ],
+                    "index": 8,
+                    "separator": true
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      373,
+                      390,
+                      387
+                    ],
+                    "glyph_bounds": [
+                      150,
+                      377,
+                      275,
+                      387
+                    ],
+                    "id": "flattened-terrain",
+                    "index": 9,
+                    "label": "TOGGLE FLATTENED TERRAIN",
+                    "shortcut": "CTRL+SHIFT+X",
+                    "shortcut_bounds": [
+                      315,
+                      377,
+                      377,
+                      386
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      387,
+                      390,
+                      401
+                    ],
+                    "glyph_bounds": [
+                      150,
+                      391,
+                      239,
+                      401
+                    ],
+                    "id": "map-grid",
+                    "index": 10,
+                    "label": "TOGGLE MAP GRID",
+                    "shortcut": "CTRL+G",
+                    "shortcut_bounds": [
+                      345,
+                      391,
+                      378,
+                      400
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      401,
+                      390,
+                      415
+                    ],
+                    "glyph_bounds": [
+                      150,
+                      405,
+                      242,
+                      415
+                    ],
+                    "id": "base-grid",
+                    "index": 11,
+                    "label": "TOGGLE BASE GRID",
+                    "shortcut": "CTRL+SHIFT+G",
+                    "shortcut_bounds": [
+                      314,
+                      405,
+                      378,
+                      414
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      415,
+                      390,
+                      429
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      419,
+                      286,
+                      428
+                    ],
+                    "id": "autoforward-routes",
+                    "index": 12,
+                    "label": "SHOW AUTOFORWARD ROUTES",
+                    "shortcut": "CTRL+SHIFT+B",
+                    "shortcut_bounds": [
+                      315,
+                      419,
+                      378,
+                      428
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      429,
+                      390,
+                      443
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      433,
+                      253,
+                      443
+                    ],
+                    "id": "patrol-orders",
+                    "index": 13,
+                    "label": "SHOW PATROL ORDERS",
+                    "shortcut": "SHIFT+P",
+                    "shortcut_bounds": [
+                      341,
+                      433,
+                      378,
+                      442
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      443,
+                      390,
+                      457
+                    ],
+                    "index": 14,
+                    "separator": true
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      457,
+                      390,
+                      471
+                    ],
+                    "glyph_bounds": [
+                      150,
+                      461,
+                      228,
+                      471
+                    ],
+                    "id": "terrain-survey",
+                    "index": 15,
+                    "label": "TERRAIN SURVEY",
+                    "shortcut": "T",
+                    "shortcut_bounds": [
+                      372,
+                      461,
+                      379,
+                      470
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      471,
+                      390,
+                      485
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      475,
+                      326,
+                      484
+                    ],
+                    "id": "names-production",
+                    "index": 16,
+                    "label": "HIDE/SHOW NAMES & PRODUCTION",
+                    "shortcut": "CTRL+N",
+                    "shortcut_bounds": [
+                      345,
+                      475,
+                      378,
+                      484
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      485,
+                      390,
+                      499
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      489,
+                      243,
+                      498
+                    ],
+                    "id": "name-landmark",
+                    "index": 17,
+                    "label": "NAME LANDMARK",
+                    "shortcut": "SHIFT+N",
+                    "shortcut_bounds": [
+                      340,
+                      489,
+                      378,
+                      498
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      499,
+                      390,
+                      513
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      503,
+                      242,
+                      512
+                    ],
+                    "id": "erase-landmark",
+                    "index": 18,
+                    "label": "ERASE LANDMARK",
+                    "shortcut": "CTRL+SHIFT+N",
+                    "shortcut_bounds": [
+                      314,
+                      503,
+                      378,
+                      512
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      513,
+                      390,
+                      527
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      517,
+                      227,
+                      526
+                    ],
+                    "id": "locate-base",
+                    "index": 19,
+                    "label": "LOCATE BASE...",
+                    "shortcut": "CTRL+B",
+                    "shortcut_bounds": [
+                      346,
+                      517,
+                      378,
+                      526
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      527,
+                      390,
+                      541
+                    ],
+                    "index": 20,
+                    "separator": true
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      541,
+                      390,
+                      555
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      545,
+                      286,
+                      554
+                    ],
+                    "id": "previous-cursor",
+                    "index": 21,
+                    "label": "PREVIOUS CURSOR POSITION",
+                    "shortcut": "BACKSPACE",
+                    "shortcut_bounds": [
+                      306,
+                      545,
+                      376,
+                      554
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      555,
+                      390,
+                      569
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      559,
+                      262,
+                      568
+                    ],
+                    "id": "next-cursor",
+                    "index": 22,
+                    "label": "NEXT CURSOR POSITION",
+                    "shortcut": "SHIFT+BACKSPACE",
+                    "shortcut_bounds": [
+                      275,
+                      559,
+                      376,
+                      568
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      139,
+                      569,
+                      390,
+                      583
+                    ],
+                    "glyph_bounds": [
+                      151,
+                      573,
+                      227,
+                      582
+                    ],
+                    "id": "center",
+                    "index": 23,
+                    "label": "CENTER SCREEN",
+                    "shortcut": "C",
+                    "shortcut_bounds": [
+                      371,
+                      573,
+                      378,
+                      582
+                    ]
+                  }
+                ]
+              },
+              "headers": [
+                {
+                  "bounds": [
+                    5,
+                    181,
+                    134,
+                    198
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    186,
+                    41,
+                    195
+                  ],
+                  "id": "game",
+                  "label": "GAME",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    199,
+                    134,
+                    216
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    204,
+                    25,
+                    215
+                  ],
+                  "id": "hq",
+                  "label": "HQ",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    217,
+                    134,
+                    234
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    222,
+                    67,
+                    231
+                  ],
+                  "id": "network",
+                  "label": "NETWORK",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    235,
+                    134,
+                    253
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    240,
+                    34,
+                    249
+                  ],
+                  "id": "map",
+                  "label": "MAP",
+                  "selected": true
+                },
+                {
+                  "bounds": [
+                    5,
+                    253,
+                    134,
+                    270
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    258,
+                    50,
+                    267
+                  ],
+                  "id": "action",
+                  "label": "ACTION",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    271,
+                    134,
+                    288
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    276,
+                    78,
+                    285
+                  ],
+                  "id": "terraform",
+                  "label": "TERRAFORM",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    289,
+                    134,
+                    306
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    294,
+                    67,
+                    303
+                  ],
+                  "id": "scenario",
+                  "label": "SCENARIO",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    307,
+                    134,
+                    324
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    312,
+                    62,
+                    321
+                  ],
+                  "id": "edit map",
+                  "label": "EDIT MAP",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    325,
+                    134,
+                    342
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    330,
+                    38,
+                    339
+                  ],
+                  "id": "help",
+                  "label": "HELP",
+                  "selected": false
+                }
+              ]
+            },
+            "native_selection": {
+              "active_mode": 1,
+              "active_unit_runtime_id": 0,
+              "modal_state": 1
+            },
+            "scene": null
+          },
+          {
+            "action": {
+              "input_viewport_point": [
+                187,
+                353
+              ],
+              "target": "full-zoom-out"
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                320,
+                113
+              ],
+              "pixels_per_half_tile_xy": [
+                4,
+                2
+              ],
+              "pixels_per_tile_xy": [
+                8,
+                4
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                38,
+                4
+              ],
+              "zoom_factor": -14
+            },
+            "id": "click-full-out",
+            "menu": {
+              "bounds": [
+                0,
+                181,
+                137,
+                351
+              ],
+              "cascade": null,
+              "headers": [
+                {
+                  "bounds": [
+                    5,
+                    181,
+                    134,
+                    198
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    186,
+                    41,
+                    195
+                  ],
+                  "id": "game",
+                  "label": "GAME",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    199,
+                    134,
+                    216
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    204,
+                    25,
+                    215
+                  ],
+                  "id": "hq",
+                  "label": "HQ",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    217,
+                    134,
+                    234
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    222,
+                    67,
+                    231
+                  ],
+                  "id": "network",
+                  "label": "NETWORK",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    235,
+                    134,
+                    252
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    240,
+                    34,
+                    249
+                  ],
+                  "id": "map",
+                  "label": "MAP",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    253,
+                    134,
+                    270
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    258,
+                    50,
+                    267
+                  ],
+                  "id": "action",
+                  "label": "ACTION",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    271,
+                    134,
+                    288
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    276,
+                    78,
+                    285
+                  ],
+                  "id": "terraform",
+                  "label": "TERRAFORM",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    289,
+                    134,
+                    306
+                  ],
+                  "glyph_bounds": [
+                    8,
+                    294,
+                    67,
+                    303
+                  ],
+                  "id": "scenario",
+                  "label": "SCENARIO",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    307,
+                    134,
+                    324
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    312,
+                    62,
+                    321
+                  ],
+                  "id": "edit map",
+                  "label": "EDIT MAP",
+                  "selected": false
+                },
+                {
+                  "bounds": [
+                    5,
+                    325,
+                    134,
+                    342
+                  ],
+                  "glyph_bounds": [
+                    9,
+                    330,
+                    38,
+                    339
+                  ],
+                  "id": "help",
+                  "label": "HELP",
+                  "selected": false
+                }
+              ]
+            },
+            "native_selection": {
+              "active_mode": 1,
+              "active_unit_runtime_id": 0,
+              "modal_state": 0
+            },
+            "scene": {
+              "base_label": {
+                "bounds": null,
+                "id": "base:player:1:19:67:0",
+                "label": "GAIA'S LANDING",
+                "tile_offset_bytes": 59356,
+                "tile_xy": [
+                  19,
+                  67
+                ],
+                "visible": false
+              },
+              "hud": {
+                "campaign_pane": {
+                  "bounds": [
+                    558,
+                    555,
+                    793,
+                    593
+                  ]
+                },
+                "commlink": {
+                  "bounds": [
+                    699,
+                    367,
+                    776,
+                    377
+                  ],
+                  "label": "COMMLINK"
+                },
+                "hud_anchor": {
+                  "bounds": [
+                    194,
+                    516,
+                    232,
+                    525
+                  ],
+                  "label": "(19, 67)"
+                },
+                "menu": {
+                  "bounds": [
+                    43,
+                    365,
+                    83,
+                    375
+                  ],
+                  "label": "MENU"
+                },
+                "mission_year": {
+                  "bounds": [
+                    565,
+                    562,
+                    665,
+                    577
+                  ],
+                  "label": "MISSION YEAR 2101"
+                },
+                "turn_complete": {
+                  "bounds": [
+                    615,
+                    412,
+                    733,
+                    422
+                  ],
+                  "label": "TURN COMPLETE"
+                },
+                "turn_complete_button": {
+                  "bounds": [
+                    559,
+                    405,
+                    792,
+                    428
+                  ]
+                }
+              },
+              "production_label": null,
+              "scout_highlight": {
+                "bounds": null,
+                "id": "unit:player:1:scout-patrol:19:67:0",
+                "label": "Scout Patrol highlight",
+                "tile_offset_bytes": 59356,
+                "tile_xy": [
+                  19,
+                  67
+                ],
+                "visible": false
+              }
+            }
+          },
+          {
+            "action": {
+              "input_viewport_point": [
+                63,
+                370
+              ],
+              "target": "menu"
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                320,
+                113
+              ],
+              "pixels_per_half_tile_xy": [
+                4,
+                2
+              ],
+              "pixels_per_tile_xy": [
+                8,
+                4
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                38,
+                4
+              ],
+              "zoom_factor": -14
+            },
+            "id": "menu-closed",
+            "menu": null,
+            "native_selection": {
+              "active_mode": 1,
+              "active_unit_runtime_id": 0,
+              "modal_state": 0
+            },
+            "scene": {
+              "base_label": {
+                "bounds": null,
+                "id": "base:player:1:19:67:0",
+                "label": "GAIA'S LANDING",
+                "tile_offset_bytes": 59356,
+                "tile_xy": [
+                  19,
+                  67
+                ],
+                "visible": false
+              },
+              "hud": {
+                "campaign_pane": {
+                  "bounds": [
+                    558,
+                    555,
+                    793,
+                    593
+                  ]
+                },
+                "commlink": {
+                  "bounds": [
+                    699,
+                    367,
+                    776,
+                    377
+                  ],
+                  "label": "COMMLINK"
+                },
+                "hud_anchor": {
+                  "bounds": [
+                    194,
+                    516,
+                    232,
+                    525
+                  ],
+                  "label": "(19, 67)"
+                },
+                "menu": {
+                  "bounds": [
+                    43,
+                    365,
+                    83,
+                    375
+                  ],
+                  "label": "MENU"
+                },
+                "mission_year": {
+                  "bounds": [
+                    565,
+                    562,
+                    665,
+                    577
+                  ],
+                  "label": "MISSION YEAR 2101"
+                },
+                "turn_complete": {
+                  "bounds": [
+                    615,
+                    412,
+                    733,
+                    422
+                  ],
+                  "label": "TURN COMPLETE"
+                },
+                "turn_complete_button": {
+                  "bounds": [
+                    559,
+                    405,
+                    792,
+                    428
+                  ]
+                }
+              },
+              "production_label": null,
+              "scout_highlight": {
+                "bounds": null,
+                "id": "unit:player:1:scout-patrol:19:67:0",
+                "label": "Scout Patrol highlight",
+                "tile_offset_bytes": 59356,
+                "tile_xy": [
+                  19,
+                  67
+                ],
+                "visible": false
+              }
+            }
+          },
+          {
+            "action": {
+              "key": "shift+z"
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                48,
+                24
+              ],
+              "pixels_per_tile_xy": [
+                96,
+                48
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                10,
+                58
+              ],
+              "zoom_factor": 0
+            },
+            "id": "key-standard-in",
+            "menu": null,
+            "native_selection": {
+              "active_mode": 1,
+              "active_unit_runtime_id": 0,
+              "modal_state": 0
+            },
+            "scene": {
+              "base_label": {
+                "bounds": [
+                  392,
+                  235,
+                  473,
+                  246
+                ],
+                "id": "base:player:1:19:67:0",
+                "label": "GAIA'S LANDING",
+                "tile_offset_bytes": 59356,
+                "tile_xy": [
+                  19,
+                  67
+                ],
+                "visible": true
+              },
+              "hud": {
+                "campaign_pane": {
+                  "bounds": [
+                    558,
+                    555,
+                    793,
+                    593
+                  ]
+                },
+                "commlink": {
+                  "bounds": [
+                    699,
+                    367,
+                    776,
+                    377
+                  ],
+                  "label": "COMMLINK"
+                },
+                "hud_anchor": {
+                  "bounds": [
+                    194,
+                    516,
+                    232,
+                    525
+                  ],
+                  "label": "(19, 67)"
+                },
+                "menu": {
+                  "bounds": [
+                    43,
+                    365,
+                    83,
+                    375
+                  ],
+                  "label": "MENU"
+                },
+                "mission_year": {
+                  "bounds": [
+                    565,
+                    562,
+                    665,
+                    577
+                  ],
+                  "label": "MISSION YEAR 2101"
+                },
+                "turn_complete": {
+                  "bounds": [
+                    615,
+                    412,
+                    733,
+                    422
+                  ],
+                  "label": "TURN COMPLETE"
+                },
+                "turn_complete_button": {
+                  "bounds": [
+                    559,
+                    405,
+                    792,
+                    428
+                  ]
+                }
+              },
+              "production_label": {
+                "bounds": [
+                  393,
+                  249,
+                  473,
+                  260
+                ],
+                "label": "(GOV: FORMERS)"
+              },
+              "scout_highlight": {
+                "bounds": [
+                  423,
+                  177,
+                  436,
+                  204
+                ],
+                "id": "unit:player:1:scout-patrol:19:67:0",
+                "label": "Scout Patrol highlight",
+                "tile_offset_bytes": 59356,
+                "tile_xy": [
+                  19,
+                  67
+                ],
+                "visible": true
+              }
+            }
+          },
+          {
+            "action": {
+              "key": "shift+x"
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                32,
+                16
+              ],
+              "pixels_per_tile_xy": [
+                64,
+                32
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                6,
+                54
+              ],
+              "zoom_factor": -6
+            },
+            "id": "key-standard-out",
+            "menu": null,
+            "native_selection": {
+              "active_mode": 1,
+              "active_unit_runtime_id": 0,
+              "modal_state": 0
+            },
+            "scene": {
+              "base_label": {
+                "bounds": [
+                  381,
+                  221,
+                  451,
+                  230
+                ],
+                "id": "base:player:1:19:67:0",
+                "label": "GAIA'S LANDING",
+                "tile_offset_bytes": 59356,
+                "tile_xy": [
+                  19,
+                  67
+                ],
+                "visible": true
+              },
+              "hud": {
+                "campaign_pane": {
+                  "bounds": [
+                    558,
+                    555,
+                    793,
+                    593
+                  ]
+                },
+                "commlink": {
+                  "bounds": [
+                    699,
+                    367,
+                    776,
+                    377
+                  ],
+                  "label": "COMMLINK"
+                },
+                "hud_anchor": {
+                  "bounds": [
+                    194,
+                    516,
+                    232,
+                    525
+                  ],
+                  "label": "(19, 67)"
+                },
+                "menu": {
+                  "bounds": [
+                    43,
+                    365,
+                    83,
+                    375
+                  ],
+                  "label": "MENU"
+                },
+                "mission_year": {
+                  "bounds": [
+                    565,
+                    562,
+                    665,
+                    577
+                  ],
+                  "label": "MISSION YEAR 2101"
+                },
+                "turn_complete": {
+                  "bounds": [
+                    615,
+                    412,
+                    733,
+                    422
+                  ],
+                  "label": "TURN COMPLETE"
+                },
+                "turn_complete_button": {
+                  "bounds": [
+                    559,
+                    405,
+                    792,
+                    428
+                  ]
+                }
+              },
+              "production_label": {
+                "bounds": [
+                  382,
+                  232,
+                  449,
+                  241
+                ],
+                "label": "(GOV: FORMERS)"
+              },
+              "scout_highlight": {
+                "bounds": [
+                  408,
+                  181,
+                  417,
+                  195
+                ],
+                "id": "unit:player:1:scout-patrol:19:67:0",
+                "label": "Scout Patrol highlight",
+                "tile_offset_bytes": 59356,
+                "tile_xy": [
+                  19,
+                  67
+                ],
+                "visible": true
+              }
+            }
+          },
+          {
+            "action": {
+              "key": "ctrl+z"
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                0,
+                0
+              ],
+              "pixels_per_half_tile_xy": [
+                100,
+                50
+              ],
+              "pixels_per_tile_xy": [
+                200,
+                100
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                14,
+                62
+              ],
+              "zoom_factor": 16
+            },
+            "id": "key-full-in",
+            "menu": null,
+            "native_selection": {
+              "active_mode": 1,
+              "active_unit_runtime_id": 0,
+              "modal_state": 0
+            },
+            "scene": {
+              "base_label": {
+                "bounds": [
+                  460,
+                  288,
+                  541,
+                  299
+                ],
+                "id": "base:player:1:19:67:0",
+                "label": "GAIA'S LANDING",
+                "tile_offset_bytes": 59356,
+                "tile_xy": [
+                  19,
+                  67
+                ],
+                "visible": true
+              },
+              "hud": {
+                "campaign_pane": {
+                  "bounds": [
+                    558,
+                    555,
+                    793,
+                    593
+                  ]
+                },
+                "commlink": {
+                  "bounds": [
+                    699,
+                    367,
+                    776,
+                    377
+                  ],
+                  "label": "COMMLINK"
+                },
+                "hud_anchor": {
+                  "bounds": [
+                    194,
+                    516,
+                    232,
+                    525
+                  ],
+                  "label": "(19, 67)"
+                },
+                "menu": {
+                  "bounds": [
+                    43,
+                    365,
+                    83,
+                    375
+                  ],
+                  "label": "MENU"
+                },
+                "mission_year": {
+                  "bounds": [
+                    565,
+                    562,
+                    665,
+                    577
+                  ],
+                  "label": "MISSION YEAR 2101"
+                },
+                "turn_complete": {
+                  "bounds": [
+                    615,
+                    412,
+                    733,
+                    422
+                  ],
+                  "label": "TURN COMPLETE"
+                },
+                "turn_complete_button": {
+                  "bounds": [
+                    559,
+                    405,
+                    792,
+                    428
+                  ]
+                }
+              },
+              "production_label": {
+                "bounds": [
+                  461,
+                  302,
+                  541,
+                  313
+                ],
+                "label": "(GOV: FORMERS)"
+              },
+              "scout_highlight": {
+                "bounds": [
+                  478,
+                  167,
+                  505,
+                  223
+                ],
+                "id": "unit:player:1:scout-patrol:19:67:0",
+                "label": "Scout Patrol highlight",
+                "tile_offset_bytes": 59356,
+                "tile_xy": [
+                  19,
+                  67
+                ],
+                "visible": true
+              }
+            }
+          },
+          {
+            "action": {
+              "key": "ctrl+x"
+            },
+            "camera": {
+              "pixel_origin_xy": [
+                320,
+                113
+              ],
+              "pixels_per_half_tile_xy": [
+                4,
+                2
+              ],
+              "pixels_per_tile_xy": [
+                8,
+                4
+              ],
+              "target_tile_xy": [
+                19,
+                67
+              ],
+              "top_left_tile_xy": [
+                38,
+                4
+              ],
+              "zoom_factor": -14
+            },
+            "id": "key-full-out-repeated",
+            "menu": null,
+            "native_selection": {
+              "active_mode": 1,
+              "active_unit_runtime_id": 0,
+              "modal_state": 0
+            },
+            "scene": {
+              "base_label": {
+                "bounds": null,
+                "id": "base:player:1:19:67:0",
+                "label": "GAIA'S LANDING",
+                "tile_offset_bytes": 59356,
+                "tile_xy": [
+                  19,
+                  67
+                ],
+                "visible": false
+              },
+              "hud": {
+                "campaign_pane": {
+                  "bounds": [
+                    558,
+                    555,
+                    793,
+                    593
+                  ]
+                },
+                "commlink": {
+                  "bounds": [
+                    699,
+                    367,
+                    776,
+                    377
+                  ],
+                  "label": "COMMLINK"
+                },
+                "hud_anchor": {
+                  "bounds": [
+                    194,
+                    516,
+                    232,
+                    525
+                  ],
+                  "label": "(19, 67)"
+                },
+                "menu": {
+                  "bounds": [
+                    43,
+                    365,
+                    83,
+                    375
+                  ],
+                  "label": "MENU"
+                },
+                "mission_year": {
+                  "bounds": [
+                    565,
+                    562,
+                    665,
+                    577
+                  ],
+                  "label": "MISSION YEAR 2101"
+                },
+                "turn_complete": {
+                  "bounds": [
+                    615,
+                    412,
+                    733,
+                    422
+                  ],
+                  "label": "TURN COMPLETE"
+                },
+                "turn_complete_button": {
+                  "bounds": [
+                    559,
+                    405,
+                    792,
+                    428
+                  ]
+                }
+              },
+              "production_label": null,
+              "scout_highlight": {
+                "bounds": null,
+                "id": "unit:player:1:scout-patrol:19:67:0",
+                "label": "Scout Patrol highlight",
+                "tile_offset_bytes": 59356,
+                "tile_xy": [
+                  19,
+                  67
+                ],
+                "visible": false
+              }
+            }
+          }
+        ],
+        "world": {
+          "bases": [
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 1,
+              "population": 1,
+              "project_id": 1,
+              "raw_minerals": 9,
+              "raw_nutrients": 0,
+              "runtime_id": 0,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 2,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 1,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 3,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 2,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 4,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 3,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 5,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 4,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 6,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 5,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "doctor_codes": [
+                1
+              ],
+              "owner": 7,
+              "population": 1,
+              "project_id": 2,
+              "raw_minerals": 5,
+              "raw_nutrients": 0,
+              "runtime_id": 6,
+              "specialists": 1,
+              "worked_mask": 1,
+              "workers": 0,
+              "x": 14,
+              "y": 60
+            }
+          ],
+          "map": {
+            "height": 80,
+            "width": 40
+          },
+          "players": [
+            {
+              "alive": true,
+              "faction_filename": "GAIANS",
+              "id": 1,
+              "identity": {
+                "adjective": "Gaian",
+                "formal_name": "Gaia's Stepdaughters",
+                "leader_description": "beautiful",
+                "leader_name": "Deirdre",
+                "leader_title": "Lady",
+                "noun": "Gaians"
+              },
+              "is_human": true,
+              "owned_tech_ids": [
+                6
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "HIVE",
+              "id": 2,
+              "identity": {
+                "adjective": "Hive",
+                "formal_name": "Human Hive",
+                "leader_description": "ruthless",
+                "leader_name": "Yang",
+                "leader_title": "Chairman",
+                "noun": "Hive"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                43
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "UNIV",
+              "id": 3,
+              "identity": {
+                "adjective": "University",
+                "formal_name": "University of Planet",
+                "leader_description": "brilliant",
+                "leader_name": "Zakharov",
+                "leader_title": "Provost",
+                "noun": "University"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                2
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "MORGAN",
+              "id": 4,
+              "identity": {
+                "adjective": "Morganic",
+                "formal_name": "Morgan Industries",
+                "leader_description": "shrewd",
+                "leader_name": "Morgan",
+                "leader_title": "CEO",
+                "noun": "Morganites"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                1
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "SPARTANS",
+              "id": 5,
+              "identity": {
+                "adjective": "Spartan",
+                "formal_name": "Spartan Federation",
+                "leader_description": "vigilant",
+                "leader_name": "Santiago",
+                "leader_title": "Colonel",
+                "noun": "Spartans"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                5
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "BELIEVE",
+              "id": 6,
+              "identity": {
+                "adjective": "Believing",
+                "formal_name": "The Lord's Believers",
+                "leader_description": "pious",
+                "leader_name": "Miriam",
+                "leader_title": "Sister",
+                "noun": "Believers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                4
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            },
+            {
+              "alive": true,
+              "faction_filename": "PEACE",
+              "id": 7,
+              "identity": {
+                "adjective": "Peacekeeper",
+                "formal_name": "Peacekeeping Forces",
+                "leader_description": "humane",
+                "leader_name": "Lal",
+                "leader_title": "Brother",
+                "noun": "Peacekeepers"
+              },
+              "is_human": false,
+              "owned_tech_ids": [
+                0
+              ],
+              "research_accumulated": 0,
+              "research_target": -1
+            }
+          ],
+          "turn": 1,
+          "units": [
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 1,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 0,
+              "work": 0,
+              "x": 19,
+              "y": 67
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 2,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 1,
+              "work": 0,
+              "x": 1,
+              "y": 3
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 3,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 2,
+              "work": 0,
+              "x": 12,
+              "y": 8
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 4,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 3,
+              "work": 0,
+              "x": 37,
+              "y": 53
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 5,
+              "prototype_id": 320,
+              "prototype_name": "Scout Rover",
+              "runtime_id": 4,
+              "work": 0,
+              "x": 32,
+              "y": 20
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 6,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 5,
+              "work": 0,
+              "x": 9,
+              "y": 13
+            },
+            {
+              "damage": 0,
+              "movement_spent": 0,
+              "order_code": 0,
+              "owner": 7,
+              "prototype_id": 2,
+              "prototype_name": "Scout Patrol",
+              "runtime_id": 6,
+              "work": 0,
+              "x": 14,
+              "y": 60
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "reference": {
+    "adapter_sha256": "5d401c180c412444a0d849467c6411b7e2729c88da27c62221f8729be72e8e60",
+    "adapter_version": 1,
+    "assets_sha256": "5bbb71a4b2a36f54601d346b0c3d68a867d4a664b65d2cdc9cf4c433c6c2c76a",
+    "contract": "ui.crossfire_map_zoom_presets.v1",
+    "engine": "wine-xvfb",
+    "engine_version": "wine-11.20",
+    "executable_sha256": "01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf",
+    "kind": "original-executable",
+    "map_sha256": "b561f828c7bb1108cb02732d2e9ffcfcc9e920f93e48356dcca7ec85e37c7628",
+    "name": "smacx-original-ui",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_version": "5.5.2"
+  },
+  "repeat": 2,
+  "suite_sha256": "3039418821ffb1fec8ad4c86aba72dd7bb69a5fa13fd375f5ce438c76ef435bf",
+  "version": 1
+}
