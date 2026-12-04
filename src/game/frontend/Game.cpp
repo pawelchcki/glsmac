@@ -1807,7 +1807,7 @@ void Game::Initialize(
 						}
 						case input::MB_RIGHT: {
 							if ( m_is_turn_active ) {
-								m_context_pointer = { c.x, c.y };
+								m_context_pointer = { static_cast< int >( c.x ), static_cast< int >( c.y ) };
 								SelectTileAtPoint( backend::TQP_UNIT_CONTEXT, c.x, c.y );
 							}
 							break;
