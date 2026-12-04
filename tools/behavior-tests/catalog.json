@@ -45,7 +45,7 @@
     {"id":"terraform-automation","script":"GLSMAC_data/tests/terraform_automation.gls.js","domains":["gameplay","decision-logic"],"evidence":"glsmac-regression"},
     {"id":"terraforming-height","script":"GLSMAC_data/tests/terraforming_height.gls.js","domains":["gameplay","decision-logic"],"evidence":"glsmac-regression"},
     {"id":"terraforming-support","script":"GLSMAC_data/tests/terraforming_support.gls.js","domains":["gameplay","decision-logic"],"evidence":"glsmac-regression"},
-    {"id":"terraforming-controls-all","script":"GLSMAC_data/tests/terraforming_controls_all.gls.js","domains":["gameplay","ui","ux"],"evidence":"glsmac-regression"},
+    {"id":"terraforming-controls-all","script":"GLSMAC_data/tests/terraforming_controls_all.gls.js","domains":["gameplay","ui","ux"],"evidence":"glsmac-regression","execution_timeout":{"seconds":180,"reason":"The 22 mounted land and sea cases completed all 154 assertions but the four-worker run exceeded 120 seconds during teardown."}},
     {"id":"aquifer-capacity","script":"GLSMAC_data/tests/aquifer_capacity.gls.js","domains":["gameplay","decision-logic"],"evidence":"glsmac-regression"},
     {"id":"aquifer-routing","script":"GLSMAC_data/tests/aquifer_routing.gls.js","domains":["gameplay","decision-logic"],"evidence":"glsmac-regression"},
     {"id":"terrain-geometry","script":"GLSMAC_data/tests/terrain_geometry.gls.js","domains":["gameplay","decision-logic"],"evidence":"glsmac-regression"},
