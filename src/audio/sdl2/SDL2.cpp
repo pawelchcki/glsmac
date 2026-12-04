@@ -127,6 +127,7 @@ void SDL2::Stop() {
 	SDL_CloseAudio();
 #endif
 	m_is_sound_enabled = false;
+	m_monitor.Reset();
 
 	free( m_buffer );
 	free( m_mix_buffer );
@@ -189,6 +190,7 @@ void SDL2::Mix( Uint8* stream, int len ) {
 		std::unique_lock guard( m_actors_mutex, std::try_to_lock );
 		if ( !guard.owns_lock() ) {
 			SDL_memset( stream, 0, len );
+			m_monitor.Observe( nullptr, m_buffer_length );
 			return;
 		}
 #else
@@ -210,6 +212,7 @@ void SDL2::Mix( Uint8* stream, int len ) {
 		m_buffer[ i ] = std::clamp<double>(floor(m_mix_buffer[i]), std::numeric_limits<AUDIO_SAMPLE_TYPE>::min(), std::numeric_limits<AUDIO_SAMPLE_TYPE>::max());
 	}
 
+	m_monitor.Observe( m_buffer, m_buffer_length );
 	SDL_memcpy( stream, (uint8_t*)m_buffer, len );
 }
 

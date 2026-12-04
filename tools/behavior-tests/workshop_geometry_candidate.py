@@ -67,11 +67,11 @@ def candidate(runtime, frozen_snapshot):
     for line in result.stdout.splitlines():
         if "WORKSHOP_GEOMETRY {" in line:
             data = json.loads(line.split("WORKSHOP_GEOMETRY ", 1)[1])
-            captures[data["width"]] = data
+            captures[data["width"], data["edition"]] = data
         elif "WORKSHOP_TEXT {" in line:
             data = json.loads(line.split("WORKSHOP_TEXT ", 1)[1])
             text_states[data["step"]] = data
-    if set(captures) != {800, 1024}:
+    if set(captures) != {(800, "classic"), (800, "crossfire"), (1024, "crossfire")}:
         raise ValueError(f"Incomplete candidate captures: {list(captures)}")
     return captures, text_states
 
@@ -119,19 +119,13 @@ def main():
     matches = total = unexpected = 0
     for name, width, step in ROUTES:
         passed = count = 0
-        for key, expected, actual in rectangles(reference(name, step), views[width]):
+        for key, expected, actual in rectangles(reference(name, step), views[width, "classic" if width == 800 and name.startswith("classic-") else "crossfire"]):
             count += 1
             if actual == expected:
                 passed += 1
             else:
-                # The game exposes installation distribution, but no edition
-                # switch. Two compact Classic painted faces differ from the
-                # otherwise common controls. Report these as gaps, never passes.
-                known = name == "classic-workshop-viewport" and (
-                    (key == "done" and actual == [131, 347, 236, 367] and expected == [136, 347, 236, 367])
-                    or (key == "cancel" and actual == [563, 347, 668, 367] and expected == [563, 347, 667, 367]))
-                print(f"{'GAP' if known else 'FAIL'} {name}/{key}: original {expected}, candidate {actual}")
-                unexpected += not known
+                print(f"FAIL {name}/{key}: original {expected}, candidate {actual}")
+                unexpected += 1
         if not count:
             raise ValueError(f"{name}: no measured controls")
         print(f"{name}: {passed}/{count} matching rectangles")

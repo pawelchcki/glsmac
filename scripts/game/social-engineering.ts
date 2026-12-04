@@ -16,9 +16,15 @@ export function adjust(input: unknown): EnergyRates {
   const delta = input.increase ? 10n : -10n;
   const next = input.rates[target] + delta;
   if (input[`${target}_locked`] || next < 0n || next > 100n) return input.rates;
-  const partner = keys.find(
+  // Decreasing Psych credits Labs first, decreasing Labs credits Economy.
+  // An increase takes the reverse path. Skip a locked or exhausted neighbour.
+  const index = Number(input.index);
+  const partnerOrder = input.increase
+    ? [keys[(index + 2) % 3], keys[(index + 1) % 3]]
+    : [keys[(index + 1) % 3], keys[(index + 2) % 3]];
+  const partner = partnerOrder.find(
     (key) =>
-      key !== target &&
+      key !== undefined &&
       !input[`${key}_locked`] &&
       input.rates[key] - delta >= 0n &&
       input.rates[key] - delta <= 100n,

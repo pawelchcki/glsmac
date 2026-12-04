@@ -46,9 +46,10 @@ return (m) => {
 				window_class += '-noheader';
 			}
 
+			const fullscreen = data.fullscreen == true;
 			current_menublock = m.root.window({
-				class: window_class,
-				title: data.title,
+				class: fullscreen ? 'window-noheader' : window_class,
+				title: fullscreen ? '' : data.title,
 				width: data.width,
 				height: data.height,
 				blocker: 'transparent',
@@ -64,9 +65,9 @@ return (m) => {
 			if (!#is_defined(data.buttons)) {
 				body_class += ' popup-body-nofooter';
 			}
-			const body = current_menublock.panel({
-				class: body_class,
-			});
+			const body = current_menublock.panel(fullscreen ? {
+				top: 0, bottom: 0, left: 0, right: 0, background: 'xopeninga.pcx:stretch()',
+			} : {class: body_class});
 
 			if (#is_defined(current_menublock.presentation_part)) { current_menublock.presentation_part(body, 'body'); }
 

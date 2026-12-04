@@ -81,6 +81,10 @@ return {
 	},
 	draw: () => {
 		const body = this.body; body.clear(); this.paint_audio = {};
+		if (#is_defined(this.p.modules) && #is_defined(this.p.modules.widget_registry)) {
+			const page = this.page;
+			this.p.modules.widget_registry.update({action:'page',target:page});
+		}
 		const button = (label,x,y,w,click) => {
 			const b = body.button({class:'game-popup-button', align:'top left', text:label, left:x, top:y, width:w, height:20, font:'arialnb.ttf:14'});
 			b.on('click', () => { if (this.active) { click(); } return true; }); return b;

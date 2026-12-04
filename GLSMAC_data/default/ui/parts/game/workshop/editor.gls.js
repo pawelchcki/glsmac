@@ -9,6 +9,7 @@ return (p, current, on_close, initial_choice, defer_reopen, prototype_facility) 
 	const game = p.game; const player = game.get_player();
 	const s = {owner: player.id, turn: game.get_turn(), modal: null, pending: null, offset: 0, closed: false, cached_usage: null};
 	s.ui = p.ui; s.width = p.ui.get_width(); s.height = p.ui.get_height();
+	s.compact_classic = s.width == 800 && s.height == 600 && #is_defined(p.glsmac) && #is_defined(p.glsmac.config) && p.glsmac.config['ui-edition'] == 'classic';
 	s.layout = #js_call('ui/workshop', 'layout', {width: s.width, height: s.height});
 	s.refresh = () => {
 		s.state = service.state(game, player); s.tech = service.technologies(game, player);

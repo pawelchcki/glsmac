@@ -40,7 +40,7 @@ return {
 		};
 
 		let left = button_padding;
-		this.pages = {};
+		this.pages = {}; this.tab_buttons = [];
 		for (p of this.available_pages) {
 			const page = #include('middle_area/' + p);
 			page.init(pp);
@@ -52,6 +52,7 @@ return {
 				left: left,
 				text: #uppercase(p),
 			});
+			this.tab_buttons :+ btn;
 			btn.on('on', (e) => {
 				page.el.show();
 				return true;

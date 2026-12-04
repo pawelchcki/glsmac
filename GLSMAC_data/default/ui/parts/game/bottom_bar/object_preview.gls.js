@@ -421,7 +421,7 @@ return {
 				this.rendered_movement = object.movement + 0.0;
 				this.rendered_health = object.health + 0.0; this.rendered_morale = object.morale + 0;
 				this.rendered_cargo = object.cargo_count; this.rendered_away = object.away_turn;
-				this.rendered_order = object.get_order();
+				this.rendered_order = #include('../../../../game/patrol').display_order(object);
 				this.rendered_work = #clone(object.get_terraforming());
 				if (#is_defined(this.rendered_work.job)) {
 					this.rendered_work_signature = work_progress.signature(this.p.game,object);
@@ -705,7 +705,7 @@ return {
 				let plan = null; if (#typeof(unit.get_automation) == 'Callable') { plan = unit.get_automation(); }
 				let signature = null;
 				if (#is_defined(unit.get_terraforming().job)) { signature = work_progress.signature(p.game,unit); }
-				if ((#typeof(unit.get_home_base_id) == 'Callable' && unit.get_home_base_id() != this.rendered_home) || unit.cargo_count != this.rendered_cargo || unit.away_turn != this.rendered_away || unit.health != this.rendered_health || unit.morale != this.rendered_morale || unit.movement != this.rendered_movement || unit.get_order() != this.rendered_order || unit.get_terraforming() != this.rendered_work || plan != this.rendered_plan || signature != this.rendered_work_signature) { this.set_lines(unit); }
+				if ((#typeof(unit.get_home_base_id) == 'Callable' && unit.get_home_base_id() != this.rendered_home) || unit.cargo_count != this.rendered_cargo || unit.away_turn != this.rendered_away || unit.health != this.rendered_health || unit.morale != this.rendered_morale || unit.movement != this.rendered_movement || #include('../../../../game/patrol').display_order(unit) != this.rendered_order || unit.get_terraforming() != this.rendered_work || plan != this.rendered_plan || signature != this.rendered_work_signature) { this.set_lines(unit); }
 			}
 			return true;
 		});

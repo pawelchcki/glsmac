@@ -1,8 +1,8 @@
 // Capture the real Workshop controls and their viewport rectangles with the
 // display fixture. The Python comparator binds them to the recorded evidence.
 const fixture = #include('./_design_workshop_ui_fixture');
-for (size of [[800, 600], [1024, 768]]) {
-	const f = fixture('Ecology');
+for (size of [[800, 600, 'classic'], [800, 600, 'crossfire'], [1024, 768, 'crossfire']]) {
+	const f = fixture('Ecology', 8, 'Citizen', size[2]);
 	f.view.ui.get_width = () => { return size[0]; }; f.view.ui.get_height = () => { return size[1]; };
 	const editor = f.open(); const rows = {}; const roster = [];
 	for (b of editor.surface.children) {
@@ -18,7 +18,7 @@ for (size of [[800, 600], [1024, 768]]) {
 			rows[b.text] = [x, y, x + b.width, y + b.height];
 		}
 	}
-	#print('WORKSHOP_GEOMETRY ' + #json_text_exact({width: size[0], rows: rows, roster: roster}));
+	#print('WORKSHOP_GEOMETRY ' + #json_text_exact({width: size[0], edition: size[2], rows: rows, roster: roster}));
 	editor.close();
 }
 test.assert(true);

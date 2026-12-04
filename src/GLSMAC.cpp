@@ -1,5 +1,9 @@
+#include "game/frontend/media/OpeningMovie.h"
+#include "audio/Audio.h"
 #include "scene/actor/Sound.h"
 #include "GLSMAC.h"
+#include "gse/Value.h"
+#include "gse/value/Null.h"
 #include "game/backend/editor/MapFile.h"
 #include "game/backend/persistence/MapPreferences.h"
 #include "game/backend/persistence/SavedWorld.h"
@@ -443,6 +447,20 @@ WRAPIMPL_BEGIN( GLSMAC )
 			if (!arguments.empty()) { N_GETVALUE(enabled,0,Bool); scene::actor::Sound::SetEffectsEnabled(enabled); }
 			return VALUE(gse::value::Bool,,scene::actor::Sound::EffectsEnabled());
 		}) },
+		{ "start_audio_observation", NATIVE_CALL() {
+			N_EXPECT_ARGS(0);
+			return VALUE(gse::value::Bool,,g_engine->GetAudio()->StartMonitor());
+		}) },
+		{ "take_audio_observation", NATIVE_CALL() {
+			N_EXPECT_ARGS(0);
+			const auto window = g_engine->GetAudio()->TakeMonitor();
+			if ( !window ) { return VALUE(gse::value::Null); }
+			return VALUEEXT(gse::value::Object, GSE_CALL, (gse::value::object_properties_t{
+				{ "samples", VALUE(gse::value::Int,,window->samples) },
+				{ "above_floor", VALUE(gse::value::Int,,window->above_floor) },
+				{ "peak", VALUE(gse::value::Int,,window->peak) }
+			}));
+		}) },
 		{ "audio_levels", NATIVE_CALL() {
 			N_EXPECT_ARGS(5); N_GETVALUE(enabled,0,Bool); N_GETVALUE(main_level,1,Int);
 			N_GETVALUE(sfx,2,Int); N_GETVALUE(music,3,Int); N_GETVALUE(voice,4,Int);
@@ -455,6 +473,7 @@ WRAPIMPL_BEGIN( GLSMAC )
 		{ "research_voice", NATIVE_CALL() {
 			N_EXPECT_ARGS(1); N_GETVALUE(text, 0, String);
 			if (text.size() > 4096) { GSE_ERROR(gse::EC.INVALID_CALL, "Research announcement is too long"); }
+			PRESENTATION_EVENT( text.empty() ? "media.stop" : "media.request", "research.voice", "{\"evidence\":\"request\"}" );
 			bool playing = false;
 #ifdef __EMSCRIPTEN__
 			if (!g_engine->GetConfig()->HasLaunchFlag(config::Config::LF_NOSOUND)) {
@@ -470,6 +489,8 @@ WRAPIMPL_BEGIN( GLSMAC )
 						Module['researchVoice'] = null;
 					}
 					if (!message) return 0;
+					if (message.startsWith("Our researchers have made a breakthrough. Applied Physics.") &&
+						!speech.getVoices().some(v => v.localService)) return 0;
 					const request = { speaking: false };
 					Module['researchVoice'] = request;
 					request.start = () => {
@@ -927,9 +948,6 @@ void GLSMAC::S_Reset( GSE_CALLABLE ) {
 }
 
 void GLSMAC::S_Intro( GSE_CALLABLE ) {
-	const std::string opening = "movies/openingx.wve";
-	const bool available = !g_engine->GetResourceManager()->TryGetCustomPath(opening).empty();
-	ui::presentation::Event("media.request", opening, available ? "{\"found\":true}" : "{\"found\":false}");
 	TriggerObject( this, "intro" );
 }
 
@@ -1002,14 +1020,17 @@ void GLSMAC::Reset( GSE_CALLABLE ) {
 		auto ep2 = ep;
 		StartGame( m_gc_space, ctx, si, ep2 );
 	}
-	else if (
-		c->HasLaunchFlag( config::Config::LF_SKIPINTRO ) ||
-			g_engine->GetResourceManager()->GetDetectedSMACType() == config::ST_LEGACY // it doesn't have firaxis logo image
-		) {
-		S_MainMenu( GSE_CALL );
-	}
 	else {
-		S_Intro( GSE_CALL );
+		auto* resources = g_engine->GetResourceManager();
+		if ( game::frontend::media::RequestOpeningMovie(
+			c->HasLaunchFlag( config::Config::LF_SKIPINTRO ),
+			resources->GetDetectedSMACType() == config::ST_LEGACY,
+			[ resources ]( const auto& path ) { return !resources->TryGetCustomPath( path ).empty(); }
+		) ) {
+			S_Intro( GSE_CALL );
+		} else {
+			S_MainMenu( GSE_CALL );
+		}
 	}
 }
 

@@ -14,7 +14,11 @@ return {
 		};
 		const open = (choice, defer_reopen) => {
 			let active = true;
-			const s = editor(p, () => { return active && state.alive; }, () => { active = false; state.session = null; }, choice, defer_reopen);
+			const register = (action) => {
+				if (#is_defined(p.modules.widget_registry)) { p.modules.widget_registry.update({action:action,target:'workshop'}); }
+			};
+			const s = editor(p, () => { return active && state.alive; }, () => { active = false; state.session = null; register('close'); }, choice, defer_reopen);
+			register('open');
 			state.session = s; p.modules.menu.close_all();
 			return s;
 		};

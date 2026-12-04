@@ -15,9 +15,10 @@ return (p, previous, on_close, on_restart, from_root) => {
 	const live = () => { return !closed && p.game.get_player().id == owner.id && p.game.get_turn() == turn; };
 	const compact = #typeof(p.ui.get_width) == 'Callable' && p.ui.get_width() == 800 && p.ui.get_height() == 600 &&
 		#typeof(on_restart) != 'Callable' && from_root != true;
-	const frame = p.ui.root.window({class:'default-panel',align:'center',width:316,height:392,header_height:0,
+	const layout = #js_call('ui/world-layout','fileSelector',{width:p.ui.get_width(),height:p.ui.get_height()});
+	const outline = compact ? {left:242,top:(0-30),width:316,height:392} : layout.outline;
+	const frame = p.ui.root.window(outline + {class:'default-panel',align:'top left',header_height:0,
 		zindex:0.98,blocker:'rgba(0,0,0,120)'});
-	if (compact) { frame.align = 'top left'; frame.left = 242; frame.top = (0-30); }
 	if (#is_defined(frame.presentation_role)) { frame.presentation_role('dialog','game.save'); }
 	const dismiss = () => { if (warning != null) { warning.remove(); warning = null; } };
 	const finish = (saved) => {
@@ -31,7 +32,8 @@ return (p, previous, on_close, on_restart, from_root) => {
 		toggle.on('click',() => { restart = !restart; toggle.active = restart; return true; });
 	}
 	const area = body.scrollview({left:0,right:0,top:0,bottom:0,has_hscroll:false,vscroll_class:'default-scroll-v'});
-	const field = frame.input({class:'popup-input',left:8,right:8,bottom:48,height:20,max_length:255,value:name});
+	const filename = compact ? {left:8,right:8,bottom:48,height:20} : layout.filename;
+	const field = frame.input(filename + {class:'popup-input',max_length:255,value:name});
 	const replace_name = (text) => { field.value = text; if (#is_defined(field.select_all)) { field.select_all(); } };
 	let folder = from_root == true ? 'root' : 'saves'; let list = null;
 	const browse = (initial) => {
@@ -93,8 +95,10 @@ return (p, previous, on_close, on_restart, from_root) => {
 		w.on('keydown',(e) => { if (warning == w && e.code == 'ESCAPE') { dismiss(); } return true; });
 	};
 	field.on('input',() => { submit(); return true; });
-	frame.button({class:'popup-button',text:compact ? 'OK' : 'SAVE',left:compact ? 10 : 8,bottom:compact ? 24 : 8,width:146,height:compact ? 18 : 20}).on('click',() => { submit(); return true; });
-	frame.button({class:'popup-button',text:'CANCEL',left:compact ? 159 : 161,bottom:compact ? 24 : 8,width:compact ? 147 : 146,height:compact ? 18 : 20}).on('click',() => {
+	const ok = compact ? {left:10,bottom:24,width:146,height:18} : layout.ok;
+	const cancel = compact ? {left:159,bottom:24,width:147,height:18} : layout.cancel;
+	frame.button(ok + {class:'popup-button',text:compact ? 'OK' : 'SAVE'}).on('click',() => { submit(); return true; });
+	frame.button(cancel + {class:'popup-button',text:'CANCEL'}).on('click',() => {
 		if (warning == null) { finish(null); } return true;
 	});
 	frame.on('keydown',(e) => {

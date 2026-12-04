@@ -77,7 +77,7 @@ return {
 			text: 'DISCOVER',
 		});
 
-		this.buttons.button({
+		const previous = this.buttons.button({
 			class: 'base-screen-top-button-dropdown',
 			align: 'left',
 			left: 230,
@@ -88,7 +88,7 @@ return {
 			width: 170,
 			text: 'GOVERNOR',
 		});
-		this.buttons.button({
+		const next = this.buttons.button({
 			class: 'base-screen-top-button-dropdown',
 			align: 'right',
 			right: 230,
@@ -107,6 +107,7 @@ return {
 			text: 'CONQUER',
 		});
 
+		this.all_buttons = [this.controls[0], this.controls[1], previous, this.controls[2], next, this.controls[3], this.controls[4]];
 		const actions = [1, 2, 0, 4, 8];
 		for (let i = 0; i < 5; i++) {
 			const action = actions[i];

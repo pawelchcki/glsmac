@@ -154,6 +154,7 @@ const display = (defaults) => {
 	result.root = create('root', {});
 	result.ui = events();
 	result.ui.root = result.root;
+	result.ui.get_width = () => { return 1024; };
 	result.ui.get_height = () => { return 768; };
 	result.ui.class = (name) => {
 		if (!#is_defined(result.styles[name])) {

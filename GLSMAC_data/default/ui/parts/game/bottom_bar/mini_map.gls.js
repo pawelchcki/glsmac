@@ -104,6 +104,7 @@ return {
 		world_button.active = true;
 		#include('../tooltip')(world_button,p.ui,'WORLD MAP',65,() => { return p.ui.get_width() - 126; },() => { return 42; });
 		world_button.on('click', (e) => {
+			if (#is_defined(p.modules) && #is_defined(p.modules.widget_registry)) { p.modules.widget_registry.update({action:'surface',target:'world-map'}); }
 			detail.hide();
 			minimap.show();
 			return true;
@@ -126,6 +127,7 @@ return {
 		});
 		#include('../tooltip')(detail_button,p.ui,'DETAIL MAP',65,() => { return p.ui.get_width() - 70; },() => { return 42; });
 		detail_button.on('click', (e) => {
+			if (#is_defined(p.modules) && #is_defined(p.modules.widget_registry)) { p.modules.widget_registry.update({action:'surface',target:'detail-map'}); }
 			detail.show();
 			minimap.hide();
 			return true;

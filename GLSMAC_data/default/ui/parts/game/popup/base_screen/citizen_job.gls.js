@@ -97,31 +97,31 @@ return {
 		this.p.ui.class('base-screen-citizen-job-doctor-effect').extend('base-screen-frame-text').set({});
 		this.p.ui.class('base-screen-citizen-job-confirm').extend('game-popup-button').set({});
 		this.p.ui.class('base-screen-citizen-job-cancel').extend('game-popup-button').set({});
-		const window = this.p.ui.root.window({
-			class: 'base-screen-citizen-job', width: 340, height: 230,
-			align: 'center', zindex: 0.95, blocker: 'rgba(0,0,0,120)', header_height: 0,
+		const ui = this.p.ui; const layout = #js_call('ui/world-layout','citizenChooser',{width:ui.get_width(),height:ui.get_height()});
+		const window = this.p.ui.root.window(layout.window + {
+			class: 'base-screen-citizen-job', align: 'top left', zindex: 0.95, blocker: 'rgba(0,0,0,120)', header_height: 0,
 		});
 		this.window = window;
 		window.on('remove', (e) => { if (this.window == window) { this.window = null; this.session = null; } });
-		window.text({ class: 'base-screen-frame-title', align: 'top center', top: 18, text: 'Citizen job' });
+		window.panel(layout.title).text({ class: 'base-screen-frame-title', align: 'center', text: 'Citizen job' });
 		// Window forwards panel factories, while ChoiceList belongs to an inner
 		// Container. Keep the same list bounds and the explicit title above it.
-		const list = window.panel({ left: 20, right: 20, top: 48, height: 60 });
+		const list = window.panel(layout.choices);
 		this.choices = list.choicelist({
-			class: 'base-screen-citizen-job-choices', left: 0, right: 0, top: 0, height: 60,
-			itemclass: 'popup-list-button', itemheight: 27, itempadding: 2,
+			class: 'base-screen-citizen-job-choices', left: 0, right: 0, top: 0, height: layout.choices.height,
+			itemclass: 'popup-list-button', itemheight: 20, itempadding: 2,
 			items: [['WORKER', 'Worker'], ['DOCTOR', 'Doctor']], value: type, keyboard: false,
 		});
 		this.doctor_effect = window.text({
-			class: 'base-screen-citizen-job-doctor-effect', align: 'top center', top: 118,
+			class: 'base-screen-citizen-job-doctor-effect', align: 'top right', right: 6, top: 104,
 			text: '+' + #to_string(bonus.for_job('DOCTOR').psych) + ' PSYCH',
 		});
-		this.message = window.text({ class: 'base-screen-frame-text', align: 'top center', top: 145, text: '' });
-		this.confirm_button = window.button({
-			class: 'base-screen-citizen-job-confirm', text: 'OK', align: 'bottom left', left: 20, bottom: 16, width: 140, height: 24,
+		this.message = window.panel(layout.message).text({ class: 'base-screen-frame-text', align: 'center', text: '' });
+		this.confirm_button = window.button(layout.ok + {
+			class: 'base-screen-citizen-job-confirm', text: 'OK',
 		});
-		const cancel = window.button({
-			class: 'base-screen-citizen-job-cancel', text: 'CANCEL', align: 'bottom right', right: 20, bottom: 16, width: 140, height: 24,
+		const cancel = window.button(layout.cancel + {
+			class: 'base-screen-citizen-job-cancel', text: 'CANCEL',
 		});
 		this.choices.on('select', (e) => { this.refresh(session); return true; });
 		this.confirm_button.on('click', (e) => { this.commit(session); return true; });

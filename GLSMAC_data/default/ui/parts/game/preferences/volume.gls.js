@@ -4,7 +4,7 @@ return (body, prefs, top) => {
 		const name = channel + '';
 		const y = top + i * 22;
 		const button = body.button({class: 'game-popup-button', left: 259, top: y + 2, width: 120, height: 20});
-		const paint = () => { button.text = name + (prefs.audio[name] ? ' ON' : ' OFF'); };
+		const paint = () => { button.active = prefs.audio[name]; button.text = name + (prefs.audio[name] ? ' ON' : ' OFF'); };
 		prefs.paint_audio[name] = paint; paint();
 		button.on('click', () => {
 			const enabled = !prefs.audio[name];

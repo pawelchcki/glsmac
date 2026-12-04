@@ -123,7 +123,9 @@ return {
 			});
 		};
 		if (this.tour) {
-			body.panel({class: 'default-panel', left: 12, top: height - 206, width: 430, height: 193});
+			const compact = width <= 800;
+			const guide_width = compact ? 430 : 639; const btn_width = compact ? 198 : 297;
+			body.panel({class: 'default-panel', left: compact ? 12 : 4, top: height - (compact ? 206 : 198), width: guide_width, height: compact ? 193 : 191});
 			label('Social Engineering', 23, height - 185);
 			const pages = [
 				'Choose a society model in each of the four categories.',
@@ -132,14 +134,26 @@ return {
 				'OK submits the draft. The models take effect on the following turn.',
 			];
 			label(pages[this.tour_page], 23, height - 155);
-			button('social-tour', this.tour_page == 0 ? 'Tour' : 'Next', 24, height - 43, 198, 20, false, () => {
+			button('social-tour', this.tour_page == 0 ? 'Tour' : 'Next', 24, height - 43, btn_width, 20, false, () => {
 				if (this.tour_page + 1 == #sizeof(pages)) { this.continue_tour(); }
 				else { this.tour_page = this.tour_page + 1; this.draw(); }
 			});
-			button('social-continue', 'Continue', 226, height - 43, 198, 20, false, () => { this.continue_tour(); });
+			button('social-continue', 'Continue', compact ? 226 : 327, height - 43, btn_width, 20, false, () => { this.continue_tour(); });
 			return;
 		}
 		const preview = this.player.preview_social_models(this.draft.models);
+		if (#is_defined(this.p.modules) && #is_defined(this.p.modules.widget_registry)) {
+			const choices = [];
+			for (let row = 0; row < 4; row++) {
+				const names = [];
+				for (let col = 0; col < 4; col++) {
+					names :+ (this.initial.available[row][col] ? policy.models[row][col] : '');
+				}
+				choices :+ names;
+			}
+			const models = this.draft.models;
+			this.p.modules.widget_registry.update({action:'choices',choices:choices,models:models});
+		}
 		body.panel({class: 'default-panel', left: left + 18, top: top, width: 760, height: 304});
 		for (let category = 0; category < 4; category++) {
 			const row = category + 0; const y = top + 29 + row * 73;
@@ -149,6 +163,7 @@ return {
 				if (this.initial.available[row][choice]) {
 					button('social-model-' + #to_string(row) + '-' + #to_string(choice), policy.models[row][choice],
 						left + 29 + choice * 148, y, 146, 20, this.draft.models[row] == choice, () => {
+							if (#is_defined(this.p.modules) && #is_defined(this.p.modules.widget_registry)) { this.p.modules.widget_registry.update({action:'policy',target:policy.models[row][choice]}); }
 							this.draft.models[row] = choice; this.notice = ''; this.draw();
 						});
 				}
@@ -188,9 +203,9 @@ return {
 			button(id + '-lock', this.session.locks[index] ? 'X' : '', x, height - 29, 24, 14, this.session.locks[index], () => {
 				this.session.locks[index] = !this.session.locks[index]; this.draw();
 			});
-			const bar_width = stride - 33;
+			const bar_width = stride - (width > 800 ? 33 : 32);
 			body.panel({class: 'default-panel', left: x + 24, top: height - 29, width: bar_width, height: 14});
-			if (rate > 0) { body.surface({background: 'rgb(92,124,188)', left: x + 24, top: height - 29, width: #min(bar_width, (bar_width + 2) * rate / 100), height: 14}); }
+			if (rate > 0) { body.surface({background: 'rgb(92,124,188)', left: x + 24, top: height - 29, width: #min(bar_width,((bar_width + 5) / 10) * (rate / 10)), height: 14}); }
 		}
 	},
 };

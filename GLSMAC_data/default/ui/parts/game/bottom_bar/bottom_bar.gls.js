@@ -96,11 +96,13 @@ return {
 			color: 'rgb(232,212,140)',
 		});
 
+		const bar_height = this.height; const classic = #is_defined(p.glsmac) && #is_defined(p.glsmac.config) && p.glsmac.config['ui-edition'] == 'classic';
+		const faces = #js_call('ui/world-layout','hudButtons',{width:p.ui.get_width(),height:bar_height,classic:classic});
 		const btn_left_menu = this.el.button({
 			class: 'bottombar-menu-button',
 			align: 'top left',
-			left: 11,
-			top: 20,
+			left: faces.menu.left,
+			top: faces.menu.top,
 			sound: 'amenu2.wav',
 			volume: 0.4,
 			text: 'MENU',
@@ -124,8 +126,8 @@ return {
 		const btn_right_menu = this.el.button({
 			class: 'bottombar-menu-button',
 			align: 'top right',
-			right: 11,
-			top: 22,
+			right: p.ui.get_width() - faces.commlink.left - faces.commlink.width,
+			top: faces.commlink.top,
 			sound: 'mmenu.wav',
 			volume: 0.2,
 			text: 'COMMLINK',

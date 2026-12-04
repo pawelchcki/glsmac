@@ -186,7 +186,7 @@ The first complete hot run passed 80 of 84 suites, with 794 scenarios and 6,334 
 
 The compiled JavaScript SHA-256 is `5e06f9380b4d8f4e876992580cbdb1f5f114ea5e0f7cc3cf7f5780348937dc46`. The WASM SHA-256 is `778e2922c6e35c6762e9afa891273aa6b9953445817e2c8c9847a2d12774e07c`. The GSE and standard-JS input snapshot SHA-256 is `6127d858b37df4e882c673017216407a557f3e0d2f8467d6893d6d3dc2bf24c8`.
 
-The independent geometry and text replay produced the following comparisons. The two Classic rectangles are counted as differences.
+Wave 1 recorded the following geometry and text comparisons. Wave 12 corrected the Classic Done and Cancel edges and reran this replay. The current result is 192/192 rectangles. [Wave 12 verification](wave12-verification.md)
 
 ```text
 classic-workshop-locations: 37/37 matching rectangles

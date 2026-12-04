@@ -330,6 +330,16 @@ struct UnitBodyCensusFixture {
         application->m_game = frontend_game.get();
     }
 
+    void InstallBlinkScene() {
+        application = std::make_unique<GLSMAC>();
+        Owner( [ & ]( GSE_CALLABLE ) {
+            state = new CensusFixtureState( gc_space, ctx, application.get() );
+            application->m_state = state;
+            state->SetGame( &backend_game );
+            InstallBodies();
+        } );
+    }
+
     void Run() {
         application = std::make_unique< GLSMAC >(); // normal registration, not RunMain/start_game
         // Public Start supplies the real eager Random wrapper prerequisite.
@@ -420,6 +430,24 @@ struct UnitBodyCensusFixture {
             ",\"synthetic_texture_inputs\":true,\"normal_startup\":false,\"gpu_pixels\":false}";
     }
 };
+
+std::string ObserveUnitBlink( bool whole ) {
+    UnitBodyCensusFixture fixture;
+    fixture.InstallBlinkScene();
+    fixture.frontend_game->whole_unit_blinks = whole;
+    auto* unit = fixture.actors[0];
+    const auto frame = [ unit ]() {
+        return std::string( "{\"body\":" ) + ( unit->CopyBodyForObservation().instance_present ? "true" : "false" ) +
+            ",\"badge\":" + ( unit->IsBadgeVisible() ? "true}" : "false}" );
+    };
+    unit->StopBadgeBlink( true );
+    const auto common = frame();
+    unit->StartBadgeBlink();
+    const auto alternate = frame();
+    unit->StopBadgeBlink( true );
+    fixture.Retire();
+    return "[" + common + "," + alternate + "]";
+}
 
 std::string RunUnitBodyCensusFixture() {
     try {

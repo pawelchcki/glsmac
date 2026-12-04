@@ -89,7 +89,9 @@ return (s) => {
 	if (#is_defined(s.actions.presentation_role)) { s.actions.presentation_role('group', 'game.design_workshop.actions'); }
 	for (spec of actions) {
 		const action = spec[0] + '';
-		const b = button(#uppercase(action), 27 + spec[1] * 108, spec[2], 105, 20, () => { s.act(action); }, s.actions);
+		const inset = s.compact_classic && action == 'done' ? 5 : 0;
+		const right_inset = s.compact_classic && action == 'cancel' ? 1 : 0;
+		const b = button(#uppercase(action), 27 + spec[1] * 108 + inset, spec[2], 105 - inset - right_inset, 20, () => { s.act(action); }, s.actions);
 		if (action == '') { b.hide(); }
 		else {
 			if (#is_defined(b.presentation_role)) { b.presentation_role('button', 'game.design_workshop.' + action); }

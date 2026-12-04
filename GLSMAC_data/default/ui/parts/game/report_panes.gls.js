@@ -12,9 +12,10 @@ return (p, heading) => {
 	const middle = panel(compact ? 255 : 266,compact ? 80 : 89,width - (compact ? 514 : 531),compact ? 122 : 98);
 	const text = (pane,caption,y) => { pane.text({class:'game-popup-text',font:'arialnb.ttf:14',align:'top center',top:y,text:caption}); };
 	if (heading != '') { text(middle,#uppercase(heading),compact ? 17 : 5); }
-	const actions = panel(width / 2 - 247,238,494,20);
+	const classic_footer = compact && #is_defined(p.glsmac) && #is_defined(p.glsmac.config) && p.glsmac.config['ui-edition'] == 'classic';
+	const actions = panel(width / 2 - (classic_footer ? 240 : 247),238,494,20);
 	const action = (label,x,cb) => {
-		const b = actions.button({class:'game-popup-button',text:label,align:'top left',left:x,top:0,width:246,height:20}); b.on('click',() => { cb(); return true; }); return b;
+		const b = actions.button({class:'game-popup-button',text:label,align:'top left',left:classic_footer && x > 0 ? 250 : x,top:0,width:classic_footer ? (x == 0 ? 248 : 227) : 246,height:20}); b.on('click',() => { cb(); return true; }); return b;
 	};
 	const result = {text:text,action:action,close:() => { for (el of roots) { el.remove(); } }};
 	result.left = left; result.right = right; result.middle = middle; return result;

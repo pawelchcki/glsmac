@@ -2,6 +2,9 @@ const datalinks = #include('../../../../game/datalinks');
 return {
 	init: (p) => {
 		this.active = false; this.generation = 0;
+		this.update_registry = (event) => {
+			if (#is_defined(p.modules) && #is_defined(p.modules.widget_registry)) { p.modules.widget_registry.update(event); }
+		};
 		const dimensions = () => {
 			const height = p.ui.get_height();
 			return {width: #is_defined(p.ui.get_width) ? p.ui.get_width() : (height <= 600 ? 800 : 1024), height: height};
@@ -56,7 +59,7 @@ return {
 			const right = id >= 8; const row = right ? 15 - id : id;
 			const x = right ? width - 241 : 8; const y = height - 198 + 24 * row + (right && this.slots == 20 ? 1 : 0);
 			const button = add(#uppercase(categories[id]), x, y, 233, 22, () => {
-				if (v.category_select(id)) { this.paint(); }
+				if (v.category_select(id)) { this.update_registry({action:'category',category:id}); this.paint(); }
 			});
 			button.active = v.category == id;
 		}
@@ -77,6 +80,8 @@ return {
 			this.body.panel({class: 'game-popup-block', left: left + 181, top: thumb_y, width: 18, height: 18});
 		}
 		const address = #to_string(v.article); const article = this.library.articles[address];
+		this.update_registry({action:'article',category:v.category,technology:article.category == 14,
+			left:#sizeof(article.prerequisites),right:#sizeof(article.dependents)});
 		this.body.text({class: 'game-popup-text', text: #uppercase(article.title), left: article_x + 12, top: top + 8});
 		if (article.summary != '') {
 			this.body.text({class: 'game-popup-text', text: article.summary, left: article_x + 8, top: top + 38});
@@ -87,11 +92,11 @@ return {
 			for (link of links) {
 				const key = link + 0; const other = #to_string(key);
 				add(this.library.articles[other].title, x, y, 150, 40, () => { if (v.link(key)) { this.paint(); } });
-				y += 45;
+				y += 56;
 			}
 		}
 		const footer = height - 266;
-		add('BACK', (width - 496) / 2, footer, 246, 20, () => { if (v.back()) { this.paint(); } else { this.finish(false); } });
+		add('BACK', (width - 496) / 2, footer, 246, 20, () => { if (v.back()) { this.update_registry({action:'back'}); this.paint(); } else { this.finish(false); } });
 		add('EXIT', (width + 4) / 2, footer, 246, 20, () => { this.finish(false); });
 	},
 	on_show: () => { this.active = true; },

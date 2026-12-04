@@ -1,9 +1,10 @@
 return (i) => {
 	let choices = null;
+	const layout = #js_call('ui/world-layout','multiplayer',{width:i.ui.get_width(),role:false});
 	i.popup.show({
 		title: 'Multiplayer Setup', cancel_scope: 'multiplayer',
-		width: i.ui.get_width() <= 800 ? 342 : 502,
-		height: i.ui.get_width() <= 800 ? 193 : 200,
+		width: layout.width,
+		height: layout.height,
 		generator: (body) => {
 			body.text({
 				class: 'popup-text',
