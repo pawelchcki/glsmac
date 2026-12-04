@@ -7,6 +7,7 @@
 #include "PrototypeCost.h"
 
 #include "game/backend/Game.h"
+#include "game/backend/base/Base.h"
 #include "game/backend/map/Map.h"
 #include "game/backend/animation/AnimationManager.h"
 #include "game/backend/State.h"
@@ -791,13 +792,14 @@ const std::string* UnitManager::MoveUnitToTile( GSE_CALLABLE, Unit* unit, map::t
 	};
 	const auto unit_id = unit->m_id;
 	const auto token = ++m_next_movement_token;
-	m_pending_movements.insert_or_assign( unit_id, pending_movement_t { unit, token } );
+	m_pending_movements.insert_or_assign( unit_id, pending_movement_t { unit, token, m_game->m_applying_event_id } );
 	fr.data.unit_move.running_animation_id = unit->m_animation_id = am->AddAnimationCallback(
 		[ this, handle = m_ready_handle, unit_id, token, tm, tiles_to_lock, on_complete, unit, dst_tile, ctx, gc_space, ep, si ]( const size_t animation_id ) {
 			if ( *handle != this ) { return; }
 			const auto moving = m_pending_movements.find( unit_id );
 			const auto live = m_units.find( unit_id );
 			if ( moving == m_pending_movements.end() || moving->second.token != token || live == m_units.end() || live->second != unit ) { return; }
+			const bool accepted = moving->second.accepted;
 			const auto finish = [ this, unit_id, token ]() {
 				const auto pending = m_pending_movements.find( unit_id );
 				if ( pending != m_pending_movements.end() && pending->second.token == token ) { m_pending_movements.erase( pending ); }
@@ -811,6 +813,9 @@ const std::string* UnitManager::MoveUnitToTile( GSE_CALLABLE, Unit* unit, map::t
 				unit->SetTile( gc_space, ctx, si, ep2 , dst_tile );
 				m_game->m_diplomacy.Discover( gc_space, ctx, si, ep2, *m_game, *unit );
 				on_complete();
+				if ( accepted && dst_tile->base && GetUnit( unit_id ) == unit && unit->GetTile() == dst_tile ) {
+					dst_tile->base->TryConquest( gc_space, ctx, si, ep2, *unit );
+				}
 			} catch ( ... ) { finish(); throw; }
 			// after_move enqueues the next real step synchronously inside on_complete.
 			// Never advertise completion between unlock, debit and that continuation.

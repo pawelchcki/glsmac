@@ -1,7 +1,7 @@
 // Declared equivalent source inputs; actual native seven-owner world and menus.
 const mocks = #include('./_ui_mocks');
 const menu_source = #include('./_ingame_menu_text_fixture');
-return (edited) => {
+return (edited, reports) => {
  const f = {}; f.native = test.natural_startup_fixture(16, 16, 'flat-arid'); f.game = f.native.game;
  f.source = #include('./_startup_faction_sources_fixture')({});
  const labels = #split(f.source.sources['labels.txt'], '\n');
@@ -101,7 +101,8 @@ return (edited) => {
  const bar = #include('../default/ui/parts/game/popup/base_screen/bottom_bar');
  management.available_sections = ['energy', 'bottom_bar', 'buttons']; bar.available_parts = ['middle_area', 'production'];
  f.popup = #include('../default/ui/parts/game/popup/popup'); p.modules.popup = f.popup;
- f.popup.available_popups = ['base_screen', 'base_operations', 'turn_confirmation']; f.popup.no_sliding = true; f.popup.init(p);
+ f.popup.available_popups = ['base_screen', 'base_operations', 'turn_confirmation']; if (reports == true) { f.popup.available_popups = f.popup.available_popups + ['headquarters','base_locator','advanced_preferences']; }
+ f.popup.no_sliding = true; f.popup.init(p);
  for (name of ['nutrients', 'economy', 'game_state', 'facilities', 'resources', 'middle_area']) {
   management.sections[name] = {set: (data) => {}, set_commerce: (data) => {}, set_energy_grid: (data) => {}};
  }

@@ -6,6 +6,7 @@
 #include "base/Base.h"
 #include "base/BaseManager.h"
 #include "base/PopDef.h"
+#include "base/SecretProjects.h"
 #include "faction/Faction.h"
 #include "unit/Unit.h"
 #include "unit/UnitManager.h"
@@ -93,45 +94,49 @@ gse::Value* Game::FoundBase( GSE_CALLABLE, const int64_t unit_id, const int64_t 
 	std::unique_ptr< base::Base > created;
 	try {
 		created = std::make_unique< base::Base >( this, record.base_id, unit->m_owner, unit->m_owner->GetPlayer()->GetFaction(), tile, name ? *name : "", base::Base::facilities_t{}, base::Base::pops_t{} );
-		gse::Value* plan_value = nullptr;
-		// A chooser describes a citizen; game mutation remains native-owned.
-		const auto write_depth = m_rw_counter.exchange( 0 );
-		try { plan_value = chooser->Run( GSE_CALL, { created->Wrap( GSE_CALL ) } ); }
-		catch ( ... ) { m_rw_counter = write_depth; throw; }
-		m_rw_counter = write_depth;
-		if ( !plan_value || plan_value->type != gse::VT_OBJECT ) { GSE_ERROR( gse::EC.GAME_ERROR, "Citizen plan must be an object" ); }
-		const auto& plan = static_cast< gse::value::Object* >( plan_value )->value;
-		const auto type_it = plan.find( "type" );
-		if ( type_it == plan.end() || type_it->second->type != gse::VT_STRING ) { GSE_ERROR( gse::EC.GAME_ERROR, "Citizen plan needs a type" ); }
-		const auto& type = static_cast< gse::value::String* >( type_it->second )->value;
-		if ( type != "WORKER" && type != "DOCTOR" ) { GSE_ERROR( gse::EC.GAME_ERROR, "Unsupported founding citizen" ); }
-		const auto* def = m_bm->GetPopDef( type );
-		if ( !def ) { GSE_ERROR( gse::EC.GAME_ERROR, "Founding citizen definition is missing" ); }
-		map::tile::Tile* worked = nullptr;
-		if ( type == "WORKER" ) {
-			const auto worked_it = plan.find( "worked_tile" );
-			if ( worked_it == plan.end() || worked_it->second->type != gse::VT_OBJECT || static_cast< gse::value::Object* >( worked_it->second )->object_class != "Tile" ) { GSE_ERROR( gse::EC.GAME_ERROR, "Worker plan needs a tile" ); }
-			worked = map::tile::Tile::Unwrap( worked_it->second );
-			bool eligible = false;
-			for ( auto* candidate : created->GetWorkableTiles( GSE_CALL )->value ) { if ( map::tile::Tile::Unwrap( candidate ) == worked ) { eligible = true; break; } }
-			if ( !eligible || worked->tiles != m_map->GetTilesPtr() || worked == tile || worked->base || worked->CustomHas( "working_pop" ) || worked->IsLocked() ) { GSE_ERROR( gse::EC.GAME_ERROR, "Worker tile is not available to this base" ); }
-		}
-		const auto& renders = created->m_faction->m_flags & faction::Faction::FF_PROGENITOR ? def->m_renders_progenitor : def->m_renders_human;
-		if ( renders.empty() || renders.size() > 256 ) { GSE_ERROR( gse::EC.GAME_ERROR, "Founding citizen has no valid render variants" ); }
-		auto* pop = created->AddPop( base::Pop( created.get(), created->m_next_pop_id++, def, m_random->GetUInt( 0, renders.size() - 1 ) ) );
-		created->CustomSet( "accumulated_nutrients", VALUE( gse::value::Int,, 0 ) );
-		if ( worked ) {
-			pop->CustomSet( "worked_tile", worked->Wrap( GSE_CALL ) );
-			worked->CustomSet( "working_pop", pop->Wrap( GSE_CALL ) );
-			created->m_worked_tiles.insert( worked );
-			record.worked_x = worked->coord.x; record.worked_y = worked->coord.y;
+		const size_t founding_size = base::HasFactionProject( this, unit->m_owner, "PLANETARY_TRANSIT_SYSTEM" ) ? 3 : 1;
+		const auto starting_facilities = created->m_facilities;
+		for ( size_t citizen = 0; citizen < founding_size; ++citizen ) {
+			gse::Value* plan_value = nullptr;
+			// A chooser describes a citizen; game mutation remains native-owned.
+			const auto write_depth = m_rw_counter.exchange( 0 );
+			try { plan_value = chooser->Run( GSE_CALL, { created->Wrap( GSE_CALL ) } ); }
+			catch ( ... ) { m_rw_counter = write_depth; throw; }
+			m_rw_counter = write_depth;
+			if ( !plan_value || plan_value->type != gse::VT_OBJECT ) { GSE_ERROR( gse::EC.GAME_ERROR, "Citizen plan must be an object" ); }
+			const auto& plan = static_cast< gse::value::Object* >( plan_value )->value;
+			const auto type_it = plan.find( "type" );
+			if ( type_it == plan.end() || type_it->second->type != gse::VT_STRING ) { GSE_ERROR( gse::EC.GAME_ERROR, "Citizen plan needs a type" ); }
+			const auto& type = static_cast< gse::value::String* >( type_it->second )->value;
+			if ( type != "WORKER" && type != "DOCTOR" ) { GSE_ERROR( gse::EC.GAME_ERROR, "Unsupported founding citizen" ); }
+			const auto* def = m_bm->GetPopDef( type );
+			if ( !def ) { GSE_ERROR( gse::EC.GAME_ERROR, "Founding citizen definition is missing" ); }
+			map::tile::Tile* worked = nullptr;
+			if ( type == "WORKER" ) {
+				const auto worked_it = plan.find( "worked_tile" );
+				if ( worked_it == plan.end() || worked_it->second->type != gse::VT_OBJECT || static_cast< gse::value::Object* >( worked_it->second )->object_class != "Tile" ) { GSE_ERROR( gse::EC.GAME_ERROR, "Worker plan needs a tile" ); }
+				worked = map::tile::Tile::Unwrap( worked_it->second );
+				bool eligible = false;
+				for ( auto* candidate : created->GetWorkableTiles( GSE_CALL )->value ) { if ( map::tile::Tile::Unwrap( candidate ) == worked ) { eligible = true; break; } }
+				if ( !eligible || worked->tiles != m_map->GetTilesPtr() || worked == tile || worked->base || worked->CustomHas( "working_pop" ) || worked->IsLocked() ) { GSE_ERROR( gse::EC.GAME_ERROR, "Worker tile is not available to this base" ); }
+			}
+			const auto& renders = created->m_faction->m_flags & faction::Faction::FF_PROGENITOR ? def->m_renders_progenitor : def->m_renders_human;
+			if ( renders.empty() || renders.size() > 256 ) { GSE_ERROR( gse::EC.GAME_ERROR, "Founding citizen has no valid render variants" ); }
+			auto* pop = created->AddPop( base::Pop( created.get(), created->m_next_pop_id++, def, m_random->GetUInt( 0, renders.size() - 1 ) ) );
+			created->CustomSet( "accumulated_nutrients", VALUE( gse::value::Int,, 0 ) );
+			if ( worked ) {
+				pop->CustomSet( "worked_tile", worked->Wrap( GSE_CALL ) );
+				worked->CustomSet( "working_pop", pop->Wrap( GSE_CALL ) );
+				created->m_worked_tiles.insert( worked );
+				if ( citizen == 0 ) { record.worked_x = worked->coord.x; record.worked_y = worked->coord.y; }
+			}
 		}
 		if ( unit->m_owner->GetPlayer()->GetRole() == Player::PR_COMPUTER &&
 			unit->m_owner->GetPlayer()->GetProductionChoice( "SCOUT_PATROL" ) ) {
 			created->m_production = { "SCOUT_PATROL", 10, static_cast<int64_t>(GetTurnId()) };
 		}
 		m_bm->SpawnBase( GSE_CALL, created.get() );
-		if ( created->m_pops.size() != 1 || !created->m_facilities.empty() ) { GSE_ERROR( gse::EC.GAME_ERROR, "Founding initialization changed the initial citizen or facilities" ); }
+		if ( created->m_pops.size() != founding_size || created->m_facilities != starting_facilities ) { GSE_ERROR( gse::EC.GAME_ERROR, "Founding initialization changed the initial citizen or facilities" ); }
 		// Keep the detached pod alive until all receipt allocation/bookkeeping
 		// succeeds. Its final destruction is the last step of this transaction.
 		detached.reset( m_um->DetachUnit( GSE_CALL, unit_id ) );

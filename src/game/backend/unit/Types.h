@@ -28,6 +28,9 @@ enum class order_t : uint8_t {
 	// Append new orders: prior candidate snapshots retain their numeric values.
 	SENTRY = 3,
 	AUTOMATE = 4,
+	CONVOY_NUTRIENTS = 5,
+	CONVOY_MINERALS = 6,
+	CONVOY_ENERGY = 7,
 };
 
 typedef float movement_t;

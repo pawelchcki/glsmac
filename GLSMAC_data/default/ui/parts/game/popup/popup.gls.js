@@ -5,9 +5,13 @@ return {
 		'please_dont_go',
 		'base_screen',
 		'base_operations',
+		'base_locator',
+		'advanced_preferences',
+		'headquarters',
 		'terraforming_replacement',
 		'terraforming_height',
 		'unit_activation',
+		'unit_logistics',
 		'explore_site',
 		'research_channel',
 		'intelligence',
@@ -234,8 +238,8 @@ return {
 		// their widget trees on first use. Register every requested popup so
 		// restricted sets keep their normal lookup and lifetime semantics.
 		const deferred = {
-			research_breakthrough: true, research_monument: true, laboratories: true,
-			datalinks: true, planet_editor: true, map_landmark: true,
+			headquarters: true, base_locator: true, advanced_preferences: true, research_breakthrough: true, research_monument: true, laboratories: true,
+			datalinks: true, planet_editor: true, map_landmark: true, unit_logistics: true,
 		};
 		this.mount = (popup) => {
 			if (#is_defined(this.popups[popup])) { return; }
@@ -245,6 +249,7 @@ return {
 			const actual_popup = this.popups[popup].el;
 			if (#is_defined(actual_popup.presentation_role)) { actual_popup.presentation_role('dialog', 'game.popup.' + popup); }
 		};
+		this.reports = null;
 		const first_popup = this.available_popups[0];
 		for (popup of this.available_popups) {
 			this.popup_defs[popup] = #include(popup);
@@ -261,6 +266,9 @@ return {
 		if (#is_defined(this.popup_defs.planet_notice)) { this.popup_defs.planet_notice.attach(p, this); }
 		if (#is_defined(this.popup_defs.starvation)) { this.popup_defs.starvation.attach(p, this); }
 
+		if (#is_defined(this.popup_defs.headquarters)) {
+			this.reports = #include('../headquarters')(p, this); p.modules.headquarters = this.reports;
+		}
 		const resize_owner = this.popups[first_popup];
 		resize_owner.el.listen(p.ui, 'resize', (e) => {
 			this.viewport_size = {
@@ -347,6 +355,7 @@ return {
 		if (suspended != null) {
 			this.popup = suspended.data; this.popup_def = suspended.definition; this.popup_cb = suspended.callback;
 			this.popup_result = null; this.popup_hiding = false; this.popup_def.on_show();
+			if (this.reports != null) { this.reports.show(this.popup.id); }
 			return;
 		}
 		if (callback != null && result != null) {
@@ -355,6 +364,7 @@ return {
 	},
 
 	clear: () => {
+		if (this.reports != null) { this.reports.close(); }
 		if (this.suspended != null) { this.suspended.data.el.hide(); this.suspended = null; }
 		if (this.popup != null) {
 			this.sliding_stop();
@@ -444,6 +454,7 @@ return {
 		}
 
 		this.popup.el.show();
+		if (this.reports != null) { this.reports.show(popup); }
 	},
 
 	is_shown: () => {

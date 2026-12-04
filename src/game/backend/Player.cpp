@@ -19,6 +19,7 @@
 #include "game/backend/base/BaseManager.h"
 #include "game/backend/base/Base.h"
 #include "game/backend/base/FacilityDef.h"
+#include "game/backend/base/SecretProjects.h"
 #include "game/backend/base/ProductionCost.h"
 #include "game/backend/base/production/Facility.h"
 #include "game/backend/base/production/Custom.h"
@@ -45,7 +46,8 @@ Player::Player(
 	, m_difficulty_level( difficulty_level ) {}
 
 Player::Player( const Player* const other )
-	: m_workshop( other->m_workshop )
+	: m_queue_templates( other->m_queue_templates )
+	, m_workshop( other->m_workshop )
 	, m_social( other->m_social )
 	, m_is_connected( other->m_is_connected )
 	, m_name( other->m_name )
@@ -288,12 +290,15 @@ gse::value::Array* Player::GetProductionChoices( GSE_CALLABLE, const base::Base*
 		const auto& facility_id = static_cast< const base::production::Facility* >( choice )->GetFacilityId();
 		const auto* def = bm->GetFacilityDef( facility_id );
 		if ( !def ) { continue; }
+		if ( city && !( include_current && city->GetProductionState().choice_id == id ) &&
+			( !def->IsAvailable( GetGame(), this ) || !base::CanBuildProject( GetGame(), facility_id ) ) ) { continue; }
 		const auto cost = def->GetMineralCost( GetGame(), this );
 		if ( cost <= 0 && !base::HasDeclaredMineralCost( GetGame(), this, def->m_cost_rows ) ) { continue; }
 		choices.push_back( VALUEEXT( gse::value::Object, GSE_CALL, {
 			{ "id", VALUE( gse::value::String,, id ) },
 			{ "type", VALUE( gse::value::String,, "facility" ) },
 			{ "facility_id", VALUE( gse::value::String,, facility_id ) },
+			{ "project", VALUE( gse::value::Bool,, base::IsSecretProject( facility_id ) ) },
 			{ "name", VALUE( gse::value::String,, def->m_name ) },
 			{ "description", VALUE( gse::value::String,, def->m_description ) },
 			{ "cost", VALUE( gse::value::Int,, cost ) },
@@ -428,6 +433,13 @@ WRAPIMPL_BEGIN( Player )
 				try { m_workshop = workshop::Catalog::Read( GSE_CALL, arguments[0]->Deref(), m_slotnum + 1 ); }
 				catch ( const std::invalid_argument& error ) { GSE_ERROR( gse::EC.INVALID_CALL, error.what() ); }
 				return VALUE( gse::value::Undefined );
+			} ) },
+			{ "has_project", NATIVE_CALL( this, game ) {
+				N_EXPECT_ARGS( 1 ); N_GETVALUE( id, 0, String );
+				return VALUE( gse::value::Bool,, base::IsSecretProject( id ) && base::HasFactionProject( game, m_slot, id ) );
+			} ) },
+			{ "is_alive", NATIVE_CALL( this ) {
+				N_EXPECT_ARGS( 0 ); return VALUE( gse::value::Bool,, m_slot && !m_slot->HasPlayerFlag( slot::PF_ELIMINATED ) );
 			} ) },
 			{ "get_mineral_row_cost", NATIVE_CALL( this, game ) {
 				N_EXPECT_ARGS( 0 ); return VALUE( gse::value::Int,, base::DeclaredMineralCost( game, this, 10, 1 ) );
@@ -610,6 +622,7 @@ WRAPIMPL_BEGIN( Player )
 			},
 		};
 	BindSocial( GSE_CALL, properties );
+	BindQueueTemplates( GSE_CALL, properties );
 WRAPIMPL_END_PTR()
 
 UNWRAPIMPL_PTR( Player )
@@ -634,11 +647,13 @@ const types::Buffer Player::Serialize() const {
 		m_production_choices.at( id )->Serialize( buf );
 	}
 
-	if ( m_workshop.faction || m_social != social::State{} || m_energy_initialized || m_energy_initialization_allowed || m_energy_credits != 0 || m_energy_income_turn != 0 ) {
+	const bool templates = m_queue_templates != base::QueueTemplates{};
+	if ( templates || m_workshop.faction || m_social != social::State{} || m_energy_initialized || m_energy_initialization_allowed || m_energy_credits != 0 || m_energy_income_turn != 0 ) {
 		buf.WriteString( "energy-ledger-v2" ); buf.WriteBool( m_energy_initialized ); buf.WriteBool( m_energy_initialization_allowed ); buf.WriteInt( m_energy_credits ); buf.WriteInt( m_energy_income_turn );
 	}
 	if ( m_workshop.faction ) { buf.WriteString( "workshop-v1" ); m_workshop.Serialize( buf ); }
 	if ( m_social != social::State{} ) { WriteSocialState(buf); }
+	if ( templates ) { base::WriteQueueTemplates( buf, m_queue_templates ); }
 	return buf;
 }
 
@@ -672,18 +687,22 @@ void Player::Deserialize( types::Buffer buf ) {
 	}
 	workshop::Catalog catalog;
 	social::State social;
+	base::QueueTemplates templates;
 	if ( buf.lenr != buf.lenw ) {
-		const auto version = buf.ReadString();
+		auto version = buf.ReadString();
 		if ( version == "workshop-v1" ) {
 			catalog = workshop::Catalog::Deserialize( buf );
-			if ( buf.lenr != buf.lenw ) {
-				if ( buf.ReadString() != "player-social-v1" ) { THROW( "Unknown player social snapshot" ); }
-				social = ReadSocialState(buf);
-			}
-		} else if ( version == "player-social-v1" ) { social = ReadSocialState(buf); }
-		else { THROW( "Unknown player snapshot extension" ); }
+			version = buf.lenr != buf.lenw ? buf.ReadString() : "";
+		}
+		if ( version == "player-social-v1" ) {
+			social = ReadSocialState( buf );
+			version = buf.lenr != buf.lenw ? buf.ReadString() : "";
+		}
+		if ( version == "queue-templates-v1" ) { templates = base::ReadQueueTemplates( buf ); }
+		else if ( !version.empty() ) { THROW( "Unknown player snapshot extension" ); }
 	}
 	if ( buf.lenr != buf.lenw ) { THROW( "trailing player snapshot data" ); }
+	m_queue_templates = std::move( templates );
 	m_workshop = std::move( catalog );
 	m_social = social; m_social_receipts.clear(); m_social_revision = 0;
 	m_energy_credits = energy; m_energy_income_turn = income_turn; m_energy_initialized = initialized; m_energy_initialization_allowed = allowed; m_energy_receipts.clear(); m_energy_revision = 0;

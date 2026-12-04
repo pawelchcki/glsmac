@@ -3,6 +3,8 @@
   "kinds": {
     "regression": {
       "hot": [
+        "base-production-economy",
+        "base-facilities-conquest",
         "unit-stack-health",
         "unit-workshop",
         "workshop-catalog-native",
@@ -37,6 +39,8 @@
         "native-input-state",
         "unit-work-state",
         "trace-float-transport",
+        "base-governor",
+        "base-management-reports",
         "base-operations",
         "base-operations-lifecycle",
         "base-operations-selection",
@@ -127,6 +131,9 @@
         "gse-classic-for-return",
         "unit-orders-events",
         "unit-orders-controls",
+        "base-unit-logistics",
+        "base-queue-persistence",
+        "base-probe-sabotage",
         "unit-orders-native",
         "smac-text-loader",
         "smac-data-menu",

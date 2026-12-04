@@ -950,6 +950,18 @@ WRAPIMPL_BEGIN( Game )
 			} )
 		},
 		{
+			"center_tile",
+			NATIVE_CALL( this ) {
+				N_EXPECT_ARGS( 1 ); N_GETVALUE_UNWRAP( tile, 0, map::tile::Tile );
+				if ( !m_map || tile->tiles != m_map->GetTilesPtr() ) { GSE_ERROR( gse::EC.INVALID_CALL, "Cannot center on a tile from another map" ); }
+				auto fr = FrontendRequest( FrontendRequest::FR_TILE_CENTER );
+				fr.data.tile_select.x = tile->coord.x;
+				fr.data.tile_select.y = tile->coord.y;
+				AddFrontendRequest( fr );
+				return VALUE( gse::value::Undefined );
+			} )
+		},
+		{
 			"select_tile",
 			NATIVE_CALL( this ) {
 				N_EXPECT_ARGS( 1 );
@@ -1447,7 +1459,7 @@ void Game::AdvanceTurn( const size_t turn_id ) {
 	m_has_started_turn = true;
 	m_current_turn.AdvanceTurn( turn_id );
 	for (const auto& slot : m_state->m_slots->GetSlots()) {
-		if (slot.GetState() == slot::Slot::SS_PLAYER) { slot.GetPlayer()->AdvanceSocialPolicy(turn_id); }
+		if (slot.GetState() == slot::Slot::SS_PLAYER && !slot.HasPlayerFlag( slot::PF_ELIMINATED )) { slot.GetPlayer()->AdvanceSocialPolicy(turn_id); }
 	}
 	m_is_turn_complete = false;
 	MTModule::Log( "Turn started: " + std::to_string( turn_id ) );
@@ -1459,6 +1471,7 @@ void Game::AdvanceTurn( const size_t turn_id ) {
 	}
 
 	m_state->WithGSE( this, [ this ]( GSE_CALLABLE ) {
+		if ( GetTurnId() > 1 && m_state->m_settings.local.game_mode == settings::LocalSettings::GM_SINGLEPLAYER && !m_state->m_connection ) { base::Base::ResolveConquests( GSE_CALL, *this ); }
 		if ( m_tm ) { m_tm->AdvanceClimate( GSE_CALL, GetTurnId() ); }
 		for ( auto& it : m_um->GetUnits() ) {
 			auto* unit = it.second;
@@ -1507,6 +1520,7 @@ void Game::AdvanceTurn( const size_t turn_id ) {
 	for ( const auto& slot : m_state->m_slots->GetSlots() ) {
 		if ( slot.GetState() == slot::Slot::SS_PLAYER ) {
 			auto* player = slot.GetPlayer();
+			if ( slot.HasPlayerFlag( slot::PF_ELIMINATED ) ) { player->CompleteTurn(); continue; }
 			player->UncompleteTurn();
 			// Offline computer participants have no socket from which to receive
 			// completion. Their current controller submits no orders; per-turn
@@ -1734,6 +1748,12 @@ gse::Value* Game::ApplyEventWithContext( const event::Event* event, const std::f
 }
 
 void Game::FinalizeAcceptedEvent( const event::Event* event, gse::Value* applied ) {
+	if ( m_um && event->GetEventName() == "move_unit" && !m_state->m_connection &&
+		m_state->m_settings.local.game_mode == settings::LocalSettings::GM_SINGLEPLAYER ) {
+		for ( auto& [ id, move ] : m_um->m_pending_movements ) {
+			if ( move.event_id == event->GetId() ) { move.accepted = true; }
+		}
+	}
 	std::erase_if( m_workshop_operations, [ & ]( const auto& entry ) { return entry.second.event_id == event->GetId(); } );
 	FinalizeUnitDisbandEvent( event, applied );
 	m_diplomacy.Accept( event->GetId() );

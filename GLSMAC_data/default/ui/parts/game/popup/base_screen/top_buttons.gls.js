@@ -1,7 +1,9 @@
+const governor = #include('../../../../../game/base_governor');
 return {
 
 	init: (p) => {
 
+		this.p = p; this.base = null; this.controls = [];
 		this.buttons = p.body.panel({
 			align: 'top',
 			top: 3,
@@ -62,13 +64,13 @@ return {
 			},
 		});
 
-		this.buttons.button({
+		this.controls :+ this.buttons.button({
 			class: 'base-screen-top-button-1',
 			align: 'left',
 			left: 3,
 			text: 'EXPLORE',
 		});
-		this.buttons.button({
+		this.controls :+ this.buttons.button({
 			class: 'base-screen-top-button-1',
 			align: 'left',
 			left: 116,
@@ -80,7 +82,7 @@ return {
 			align: 'left',
 			left: 230,
 		});
-		this.buttons.button({
+		this.controls :+ this.buttons.button({
 			class: 'base-screen-top-button-2',
 			align: 'center',
 			width: 170,
@@ -92,20 +94,36 @@ return {
 			right: 230,
 		});
 
-		this.buttons.button({
+		this.controls :+ this.buttons.button({
 			class: 'base-screen-top-button-1',
 			align: 'right',
 			right: 116,
 			text: 'BUILD',
 		});
-		this.buttons.button({
+		this.controls :+ this.buttons.button({
 			class: 'base-screen-top-button-1',
 			align: 'right',
 			right: 3,
 			text: 'CONQUER',
 		});
 
+		const actions = [1, 2, 0, 4, 8];
+		for (let i = 0; i < 5; i++) {
+			const action = actions[i];
+			this.controls[i].on('click', () => {
+				if (this.base != null && this.base.get_owner().id == p.game.get_player().id) {
+					governor.submit(p.game, [governor.snapshot(this.base)], action == 0 ? 'toggle' : 'objective', action);
+				}
+				return true;
+			});
+		}
 		return this.buttons;
 	},
 
+	set: (base) => {
+		this.base = base;
+		const flags = base.get_governor().flags;
+		const bits = [0, 1, 7, 2, 3];
+		for (let i = 0; i < 5; i++) { this.controls[i].active = flags >= 128 && governor.enabled(flags, bits[i]); }
+	},
 };

@@ -22,7 +22,8 @@ public:
 		const std::string& description,
 		const size_t cost,
 		const RenderInfo& render_info,
-		const int64_t cost_rows = 0
+		const int64_t cost_rows = 0,
+		int64_t maintenance = 0, int prerequisite = -1, std::vector< std::string > grants = {}
 	);
 	virtual ~FacilityDef() = default;
 
@@ -32,6 +33,11 @@ public:
 	const size_t m_cost; // explicit mineral fallback
 	const int64_t m_cost_rows; // optional declared row units, never inferred
 	const RenderInfo m_render_info;
+	const int64_t m_maintenance;
+	const int m_prerequisite;
+	const std::vector< std::string > m_grants;
+	bool GrantedTo( const Player* player ) const;
+	bool IsAvailable( const Game* game, const Player* player ) const;
 
 	int64_t GetMineralCost( const Game* game, const Player* player ) const;
 

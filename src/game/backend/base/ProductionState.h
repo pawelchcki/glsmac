@@ -14,9 +14,11 @@ struct ProductionState {
 	int64_t minerals = 0;
 	int64_t last_processed_turn = 0;
 	std::vector< std::string > waiting;
+	int64_t last_hurry_turn = 0;
+	int64_t governor_retool_turn = 0;
 
 	bool operator==( const ProductionState& other ) const {
-		return choice_id == other.choice_id && minerals == other.minerals && last_processed_turn == other.last_processed_turn && waiting == other.waiting;
+		return choice_id == other.choice_id && minerals == other.minerals && last_processed_turn == other.last_processed_turn && waiting == other.waiting && last_hurry_turn == other.last_hurry_turn && governor_retool_turn == other.governor_retool_turn;
 	}
 	void Serialize( types::Buffer& buf ) const {
 		buf.WriteString( choice_id );

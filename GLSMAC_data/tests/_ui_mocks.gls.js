@@ -132,6 +132,7 @@ const display = (defaults) => {
 					if (child_kind == 'input' && result.native_input_factory != null) {
 						child.input_state = result.native_input_factory(props);
 						child.value = child.input_state.get_value();
+						child.select_all = child.input_state.select_all;
 						// Platform delivery only: the shared production native buffer
 						// owns all editing, including any field-specific maximum.
 						child.raw_key = (code, printable, modifiers, clipboard) => {

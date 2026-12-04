@@ -1,0 +1,161 @@
+#include "Base.h"
+
+#include "BaseManager.h"
+#include "game/backend/Game.h"
+#include "game/backend/Player.h"
+#include "game/backend/State.h"
+#include "game/backend/faction/Faction.h"
+#include "game/backend/map/Map.h"
+#include "game/backend/map/tile/Geometry.h"
+#include "game/backend/slot/Slot.h"
+#include "game/backend/unit/StaticDef.h"
+#include "game/backend/unit/Unit.h"
+#include "game/backend/unit/UnitManager.h"
+#include "gse/value/Bool.h"
+#include "gse/value/Int.h"
+#include "gse/value/Object.h"
+
+#include <algorithm>
+#include <limits>
+#include <set>
+
+namespace game::backend::base {
+namespace {
+using Tile = map::tile::Tile;
+
+// The trace locates the restart stack but does not establish a placement
+// algorithm. Choose a free land tile furthest from the nearest occupied city.
+Tile* RestartSite( Game& game ) {
+	auto* map = game.GetMap();
+	Tile* selected = nullptr;
+	size_t best = 0;
+	for ( size_t y = 0; y < map->GetHeight(); ++y ) {
+		for ( size_t x = y % 2; x < map->GetWidth(); x += 2 ) {
+			auto* tile = map->GetTile( x, y );
+			if ( tile->is_water_tile || tile->base || !tile->units.empty() || tile->IsLocked() ) { continue; }
+			size_t nearest = std::numeric_limits<size_t>::max();
+			for ( const auto& [ id, city ] : game.GetBM()->GetBases() ) {
+				const auto& center = city->GetTile()->coord;
+				nearest = std::min( nearest, map::tile::GetTileDistance( x, y, center.x, center.y, map->GetWidth() ) );
+			}
+			if ( !selected || nearest > best ) { selected = tile; best = nearest; }
+		}
+	}
+	return selected;
+}
+}
+
+bool Base::TryConquest( GSE_CALLABLE, unit::Unit& actor, const bool allow_approach ) {
+	auto& game = *m_game;
+	auto* tile = GetTile();
+	const auto* slot = actor.m_owner;
+	if ( m_pops.size() < 2 || tile->IsLocked() || m_owner == slot || slot->GetIndex() >= 7 || m_owner->GetIndex() >= 7 ||
+		actor.m_health <= 0 || actor.m_animation_id || actor.GetTile()->IsLocked() || actor.m_def->GetMovementType() != unit::MT_LAND ||
+		( actor.m_def->m_id != "ScoutPatrol" && actor.m_def->GetCombat().offense <= 0 ) ) { return false; }
+	if ( actor.GetTile() != tile && ( !allow_approach || !actor.HasMovesLeft() || !actor.GetTile()->IsAdjactentTo( tile ) ) ) { return false; }
+	if ( !game.GetDiplomacy().Query( slot->GetIndex(), m_owner->GetIndex(), diplomacy::State::VENDETTA ) ||
+		std::ranges::any_of( tile->units, [slot]( const auto& occupant ){ return occupant.second->m_owner != slot; } ) ) { return false; }
+	const auto* defeated = m_owner;
+	game.WithRW( [&]{ Capture( GSE_CALL, actor ); } );
+	if ( defeated == m_owner ) { return false; }
+	if ( game.HasNamedHandlers( "faction_eradicated" ) &&
+		std::ranges::none_of( game.GetBM()->GetBases(), [defeated]( const auto& entry ){ return entry.second->m_owner == defeated; } ) ) {
+		const auto victor = m_owner->GetIndex(), loser = defeated->GetIndex();
+		const auto restart = !defeated->HasPlayerFlag( slot::PF_ELIMINATED );
+		game.GetState()->TriggerObject( &game, "faction_eradicated", ARGS_F( victor, loser, restart ) {
+			{ "victor", VALUE( gse::value::Int,, victor ) }, { "defeated", VALUE( gse::value::Int,, loser ) },
+			{ "restart", VALUE( gse::value::Bool,, restart ) },
+		}; } );
+	}
+	return true;
+}
+
+void Base::ResolveConquests( GSE_CALLABLE, Game& game ) {
+	if ( !game.GetUM() || !game.GetBM() ) { return; }
+	std::set<size_t> used;
+	for ( const auto& [ id, city ] : game.GetBM()->GetBases() ) {
+		for ( const auto& [ unit_id, actor ] : game.GetUM()->GetUnits() ) {
+			if ( actor->m_owner->GetIndex() < 7 && actor->m_owner->GetState() == slot::Slot::SS_PLAYER && actor->m_owner->GetPlayer()->GetRole() == Player::PR_COMPUTER &&
+				!used.contains( unit_id ) && city->TryConquest( GSE_CALL, *actor, true ) ) {
+				used.insert( unit_id );
+				break;
+			}
+		}
+	}
+}
+
+void Base::Capture( GSE_CALLABLE, unit::Unit& invader ) {
+	auto* prior = m_owner;
+	auto* conqueror = invader.m_owner;
+	auto* um = m_game->GetUM();
+	auto* bm = m_game->GetBM();
+	Base* remaining = nullptr;
+	for ( const auto& [ id, city ] : bm->GetBases() ) {
+		if ( city != this && city->m_owner == prior && ( !remaining || city->m_pops.size() > remaining->m_pops.size() ) ) { remaining = city; }
+	}
+	const bool restart = !remaining && !m_game->GetState()->m_settings.global.rules.DoOrDie();
+	std::vector<unit::StaticDef*> replacements;
+	Tile* site = nullptr;
+	if ( restart ) {
+		site = RestartSite( *m_game );
+		for ( const auto* id : { "ColonyPod", "ColonyPod", "Formers", "ScoutPatrol" } ) {
+			auto* def = um->GetUnitDef( id );
+			if ( !site || !def || def->m_type != unit::DT_STATIC ) { return; }
+			replacements.push_back( static_cast<unit::StaticDef*>( def ) );
+		}
+	}
+
+	const auto turn = m_game->GetTurnId();
+	auto* victor = conqueror->GetPlayer();
+	// The observed net payment at the last-base transfer is twenty credits.
+	if ( !remaining ) { victor->ChangeEnergy( GSE_CALL, 20, victor->GetEnergyCredits(), turn ); }
+	if ( invader.GetTile() != m_tile ) { invader.SetTile( GSE_CALL, m_tile ); um->RecreateView( &invader ); }
+	invader.m_movement = 0; invader.m_moved_this_turn = true;
+	const auto& last = *m_pops.rbegin();
+	if ( auto* worked = m_pops.at( last.first ).CustomGet( "worked_tile" ) ) {
+		auto* tile = Tile::Unwrap( worked ); tile->CustomUnset( "working_pop" ); m_worked_tiles.erase( tile );
+	}
+	RemovePop( last.first );
+	m_former_owner = prior->GetIndex();
+	m_assimilation_until = turn + 50;
+	m_owner = conqueror; m_faction = victor->GetFaction();
+	const auto headquarters = m_facilities.extract( "HEADQUARTERS" );
+	if ( remaining && !headquarters.empty() ) {
+		remaining->m_facilities.emplace( "HEADQUARTERS", headquarters.mapped() );
+		remaining->ProductionChanged();
+	}
+	if ( !victor->GetProductionChoice( m_production.choice_id ) ) { m_production.choice_id = victor->GetProductionChoice( "SCOUT_PATROL" ) ? "SCOUT_PATROL" : ""; }
+	m_production.minerals = 0; m_production.waiting.clear(); m_production.last_processed_turn = turn; m_production.last_hurry_turn = 0;
+	m_unit_production.reset();
+	CustomSet( "accumulated_nutrients", VALUE( gse::value::Int,, 0 ) );
+	bm->RecreateView( this ); TriggerUpdate();
+
+	std::vector<size_t> retired;
+	for ( const auto& [ id, unit ] : um->GetUnits() ) {
+		if ( unit->m_owner == prior ) {
+			if ( !remaining ) { retired.push_back( id ); }
+			else if ( unit->GetTerraformHome() == int64_t( m_id ) ) { unit->LoseCapturedHome( remaining ); }
+		}
+	}
+	for ( const auto id : retired ) { um->DespawnUnit( GSE_CALL, id ); }
+	if ( !remaining ) {
+		// At the recorded last-city transfer both commlinks are lost. Preserve
+		// vendetta in each direction and the defeated faction's grievance bits.
+		auto& relations = m_game->GetDiplomacy();
+		auto outgoing = relations.Get( conqueror->GetIndex(), prior->GetIndex() );
+		auto incoming = relations.Get( prior->GetIndex(), conqueror->GetIndex() );
+		outgoing.status = diplomacy::State::VENDETTA;
+		incoming.status = diplomacy::State::VENDETTA | 0x2020u;
+		relations.Set( conqueror->GetIndex(), prior->GetIndex(), outgoing );
+		relations.Set( prior->GetIndex(), conqueror->GetIndex(), incoming );
+		if ( restart ) {
+			for ( auto* def : replacements ) {
+				auto* unit = new unit::Unit( GSE_CALL, um, unit::Unit::GetNextId(), def, prior, site, def->m_movement_per_turn, 1, 1.0f, false );
+				um->SpawnUnit( GSE_CALL, unit );
+			}
+		} else { prior->SetPlayerFlag( slot::PF_ELIMINATED ); }
+		m_game->Message( prior->GetPlayer()->GetFaction()->m_name + ( restart ? " escaped in a Colony Pod." : " has been eradicated." ) );
+	}
+}
+
+}

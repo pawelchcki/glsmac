@@ -28,14 +28,17 @@ return {
 			if (!can_open() || #typeof(p.game.get_research_science) != 'Callable') { return false; }
 			const player = p.game.get_player(); const research = p.game.get_research_state(player.id);
 			const definitions = p.game.get('technology_rules'); const technologies = []; const bases = [];
-			const diagram = research.target_id >= 0 ? research.target_id : 0;
+			let diagram = research.target_id;
 			let target = '';
 			if (#is_defined(definitions)) {
 				for (entry of definitions) {
-					if (entry.id == diagram) { target = entry.name + ''; }
-					if (p.game.technologies.has_tech(entry.id, player.id + 1)) { technologies :+ (entry.name + ''); }
+					if (p.game.technologies.has_tech(entry.id, player.id + 1)) {
+						technologies :+ (entry.name + ''); if (diagram < 0) { diagram = entry.id + 0; }
+					}
 				}
 			}
+			if (diagram < 0) { diagram = 0; }
+			if (#is_defined(definitions) && #is_defined(definitions[diagram])) { target = definitions[diagram].name + ''; }
 			let total = 0;
 			for (base of p.game.get_bm().get_bases()) {
 				if (base.get_owner().id == player.id) {
@@ -44,11 +47,11 @@ return {
 				}
 			}
 			const data = {target: target, accumulated: p.game.get_research_science(player.id).accumulated, per_turn: total};
-			data.technologies = technologies; data.bases = bases;
+			data.technologies = technologies; data.bases = bases; data.diagram = diagram; data.rules = definitions;
 			data.definition = source.load_laboratories(p.glsmac);
 			data.cost = #include('../../../game/research_policy').cost(p.game, player, research.target_id);
 			p.modules.popup.set('laboratories', data); p.modules.popup.show('laboratories', (result) => {
-				if (result == 'datalinks') { this.open_datalinks(140000 + diagram, true); }
+				if (result == 'datalinks') { this.open_datalinks(140000 + data.diagram, true); }
 				if (result == 'score' && #is_defined(p.modules.score)) { p.modules.score.open(); }
 			}); return true;
 		};

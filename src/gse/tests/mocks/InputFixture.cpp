@@ -1,4 +1,5 @@
 #include "InputFixture.h"
+#include "gse/value/Undefined.h"
 
 #include <memory>
 #include "ui/dom/InputState.h"
@@ -30,6 +31,9 @@ Value* MakeInputState( GSE_CALLABLE, const std::string& initial_value, const siz
 	state->SetMaxLength( max_length );
 	state->SetValue( initial_value );
 	const value::object_properties_t properties = {
+		{ "select_all", NATIVE_CALL( state ) {
+			N_EXPECT_ARGS( 0 ); state->SelectAll(); return VALUE( value::Undefined );
+		} ) },
 		{ "get_value", NATIVE_CALL( state ) {
 			N_EXPECT_ARGS( 0 );
 			return VALUE( value::String,, state->GetValue() );

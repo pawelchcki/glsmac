@@ -90,14 +90,16 @@ return (game) => {
 		}
 
 		// initial production choices (TODO: technologies)
-		game.event('add_production_choice', {
-			player: player,
-			id: 'RECYCLING_TANKS',
-			data: {
-				type: 'facility',
-				id: 'RECYCLING_TANKS',
-			},
-		});
+		const catalog = #typeof(game.has) == 'Callable' && game.has('facility_catalog') ? game.get('facility_catalog') : undefined;
+		if (#typeof(catalog) == 'Array') {
+			for (entry of catalog) {
+				let eligible = entry.token == 'None';
+				for (tech of faction.starting_technologies) { if (tech == entry.token) { eligible = true; } }
+				if (eligible) { game.event('add_production_choice', {player:player,id:entry.id,data:{type:'facility',id:entry.id}}); }
+			}
+		} else {
+			game.event('add_production_choice', {player:player,id:'RECYCLING_TANKS',data:{type:'facility',id:'RECYCLING_TANKS'}});
+		}
 		game.event('add_production_choice', {
 			player: player,
 			id: 'STOCKPILE_ENERGY',
@@ -167,7 +169,12 @@ return (game) => {
 				// A creation plan precedes the first production tick. Ordinary
 				// active-turn selections retain their existing processing epoch.
 				headquarters.initial_production = {choice_id: initial_project + '', minerals: bonus + 0};
-			} else { headquarters.production_choice = initial_project + ''; }
+			} else {
+				headquarters.production_choice = initial_project + '';
+				if (player.type == 'computer' && (faction.id == 'MORGANITES' || faction.id == 'SPARTANS')) {
+					headquarters.opening_garrison = true;
+				}
+			}
 		}
 		game.event('spawn_base', headquarters);
 
@@ -189,6 +196,19 @@ return (game) => {
 		if (tile.is_land && #is_defined(colony_grants) && #is_defined(colony_grants[faction.id])) {
 			for (let i = 0; i < colony_grants[faction.id]; i++) {
 				game.event('spawn_unit', {owner:player, tile:tile, type:'ColonyPod', health:1.0, morale:1});
+			}
+		}
+		const crawler = game.get('supply_crawler_rule');
+		if (tile.is_land && #is_defined(crawler)) {
+			let available = crawler.prerequisite == 'None';
+			for (token of faction.starting_technologies) { if (token == crawler.prerequisite) { available = true; } }
+			if (available) { game.event('add_production_choice', {player:player, id:'SUPPLY_CRAWLER',
+				data:#include('../crawler').recipe(crawler)}); }
+			const grants = game.get('starting_supply_crawlers');
+			if (#is_defined(grants) && #is_defined(grants[faction.id])) {
+				for (let i = 0; i < grants[faction.id]; i++) {
+					game.event('spawn_unit', {owner:player, tile:tile, type:'SupplyCrawler', health:1.0, morale:1});
+				}
 			}
 		}
 		const probe_grants = game.get('starting_probe_teams');

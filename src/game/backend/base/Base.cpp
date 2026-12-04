@@ -1,5 +1,6 @@
 #include "Base.h"
-#include "game/backend/workshop/Hurry.h"
+#include "Hurry.h"
+#include "SecretProjects.h"
 #include "gse/value/Null.h"
 
 #include "gse/context/Context.h"
@@ -75,6 +76,11 @@ Base::Base(
 	}
 	if ( attach_tile ) {
 		ASSERT( !tile->base, "tile already has base" );
+		if ( auto* manager = game->GetBM() ) {
+			for ( const auto& [ id, def ] : manager->m_base_facilitydefs ) {
+				if ( def->GrantedTo( owner->GetPlayer() ) ) { m_facilities.emplace( id, def ); }
+			}
+		}
 		tile->base = this;
 	}
 	m_tile = tile;
@@ -143,6 +149,8 @@ static gse::value::Object* WrapProduction( GSE_CALLABLE, const ProductionState& 
 		{ "minerals", VALUE( gse::value::Int,, state.minerals ) },
 		{ "last_processed_turn", VALUE( gse::value::Int,, state.last_processed_turn ) },
 	};
+	if ( state.governor_retool_turn ) { data["governor_retool_turn"] = VALUE( gse::value::Int,, state.governor_retool_turn ); }
+	if ( state.last_hurry_turn ) { data["last_hurry_turn"] = VALUE( gse::value::Int,, state.last_hurry_turn ); }
 	if ( !state.waiting.empty() ) { data["waiting"] = WrapQueue( GSE_CALL, state.waiting ); }
 	return VALUEEXT( gse::value::Object, GSE_CALL, data );
 }
@@ -150,6 +158,22 @@ static gse::value::Object* WrapProduction( GSE_CALLABLE, const ProductionState& 
 static bool IsStockpile( const Player* player, const std::string& id ) {
 	const auto* choice = player->GetProductionChoice( id );
 	return id == "STOCKPILE_ENERGY" && choice && choice->GetType() == production::Production::PT_CUSTOM;
+}
+
+std::string Base::PromoteWaiting( ProductionState& state, const std::string& installing ) const {
+	const auto* player = m_owner->GetPlayer();
+	while ( !state.waiting.empty() ) {
+		auto id = std::move( state.waiting.front() );
+		state.waiting.erase( state.waiting.begin() );
+		const auto* def = ResolveProduction( m_game, m_owner, id );
+		if ( def && def->m_id != installing && !m_facilities.contains( def->m_id ) &&
+			def->IsAvailable( m_game, player ) && CanBuildProject( m_game, def->m_id ) ) { return id; }
+		if ( IsStockpile( player, id ) ) { return id; }
+		const auto* recipe = ResolveUnitProduction( m_game, m_owner, id );
+		const auto* design = player->GetWorkshop().FindChoice( id );
+		if ( recipe && ( !design || !design->obsolete ) && GetUnitProductionTile( m_game->GetUM()->GetUnitDef( recipe->unit_id ) ) ) { return id; }
+	}
+	return {};
 }
 
 void Base::ProductionChanged() {
@@ -175,23 +199,30 @@ int64_t Base::GetProductionSwitchLoss( GSE_CALLABLE, const std::string& choice_i
 			GSE_ERROR( gse::EC.GAME_ERROR, "Sea worker requires an unlocked friendly launch tile" );
 		}
 	}
+	if ( def && ( !def->IsAvailable( m_game, m_owner->GetPlayer() ) || !CanBuildProject( m_game, def->m_id ) ) ) {
+		GSE_ERROR( gse::EC.GAME_ERROR, "Production prerequisite is unavailable or project completed" );
+	}
 	if ( def && m_facilities.count( def->m_id ) ) { GSE_ERROR( gse::EC.GAME_ERROR, "Facility is already installed" ); }
 	if ( m_facilities.contains( "SKUNKWORKS" ) && m_owner->GetPlayer()->GetWorkshop().faction ) { return 0; }
 	if ( m_production.choice_id.empty() || stockpile || IsStockpile( m_owner->GetPlayer(), m_production.choice_id ) ) { return 0; }
 	const auto* previous_def = ResolveProduction( m_game, m_owner, m_production.choice_id );
 	const auto* previous_recipe = ResolveUnitProduction( m_game, m_owner, m_production.choice_id );
 	if ( SameProduction( previous_def, previous_recipe, def, recipe ) ) { return 0; }
-	const auto role = m_owner->GetPlayer()->GetRole();
-	const auto supported_item = []( const FacilityDef* facility, const production::Unit* unit ) {
-		return ( facility && ( facility->m_id == "RECYCLING_TANKS" || facility->m_id == "COMMAND_CENTER" || facility->m_id == "SKUNKWORKS" ) ) || unit;
+	// Only definitions with installed rows (or known legacy recipes) carry a
+	// production category. Synthetic custom facilities without that metadata
+	// can be built from idle, but cannot preview a retool charge.
+	const auto declared = []( const FacilityDef* facility ) {
+		return !facility || facility->m_cost_rows > 0 || facility->m_id == "HEADQUARTERS" || facility->m_id == "RECYCLING_TANKS" ||
+			facility->m_id == "COMMAND_CENTER" || facility->m_id == "SKUNKWORKS" || IsSecretProject( facility->m_id );
 	};
-	// This application models declared basic land units, Tanks and human rules.
-	// Installed Headquarters is ordinary application state, not new original
-	// evidence. Other categories and Skunkworks require separate contracts.
+	if ( !declared( def ) || !declared( previous_def ) ) { GSE_ERROR( gse::EC.GAME_ERROR, "Unclassified facility production switch" ); }
+	const auto role = m_owner->GetPlayer()->GetRole();
+	if ( role == Player::PR_COMPUTER && m_faction->m_id == "UNIVERSITY" && previous_def && previous_def->m_id == "RECYCLING_TANKS" &&
+		recipe && recipe->unit_id == "Formers" && m_production.minerals <= 13 ) { return 0; }
 	const bool computer_unit_switch = role == Player::PR_COMPUTER && previous_recipe && recipe;
 	if ( computer_unit_switch && m_production.minerals > 10 ) { GSE_ERROR( gse::EC.GAME_ERROR, "Computer production switching above the opening mineral range is unsupported" ); }
 	if ( ( role != Player::PR_SINGLE && role != Player::PR_HOST && role != Player::PR_PLAYER && !computer_unit_switch ) ||
-		m_facilities.count( "SKUNKWORKS" ) || !supported_item( previous_def, previous_recipe ) || !supported_item( def, recipe ) ||
+		m_facilities.count( "SKUNKWORKS" ) || ( !previous_def && !previous_recipe ) ||
 		m_production.minerals < 0 || m_production.minerals > 1000000 ) {
 		GSE_ERROR( gse::EC.GAME_ERROR, "Production switching is unsupported for this context" );
 	}
@@ -205,21 +236,24 @@ int64_t Base::GetProductionSwitchLoss( GSE_CALLABLE, const std::string& choice_i
 	// The recorded basic-item arithmetic depends only on equality, not which
 	// differing basic item is chosen. Representative basic codes keep application
 	// definition IDs separate from original fixture table indices.
-	const auto lost = BasicProductionSwitchLoss( previous_def ? -1 : 0, def ? -1 : 0, int( m_production.minerals ) );
+	const auto lost = BasicProductionSwitchLoss( previous_def ? -1 : 0, def ? -2 : 1, int( m_production.minerals ) );
 	// The bounded opening computer observations preserve their mineral store.
 	// Charged computer switches and facility decisions remain unsupported.
 	if ( computer_unit_switch && lost != 0 ) { GSE_ERROR( gse::EC.GAME_ERROR, "Charged computer production switching is unsupported" ); }
 	return lost;
 }
 
-ProductionState Base::SelectProduction( GSE_CALLABLE, const std::string& choice_id ) {
+ProductionState Base::SelectProduction( GSE_CALLABLE, const std::string& choice_id, bool governor ) {
 	m_game->CheckRW( GSE_CALL );
-	const auto lost = GetProductionSwitchLoss( GSE_CALL, choice_id );
+	auto lost = GetProductionSwitchLoss( GSE_CALL, choice_id );
+	const auto turn = int64_t( m_game->GetTurnId() );
+	if ( governor && m_production.governor_retool_turn == turn ) { lost = 0; }
 	const auto* def = ResolveProduction( m_game, m_owner, choice_id );
 	const auto* recipe = ResolveUnitProduction( m_game, m_owner, choice_id );
 	const auto previous = m_production;
 	if ( SameProduction( ResolveProduction( m_game, m_owner, m_production.choice_id ), ResolveUnitProduction( m_game, m_owner, m_production.choice_id ), def, recipe ) ) { return previous; }
 	m_production.choice_id = choice_id;
+	if ( governor && lost ) { m_production.governor_retool_turn = turn; }
 	m_production.minerals -= lost;
 	m_production.last_processed_turn = m_game->GetTurnId();
 	m_unit_production.reset();
@@ -236,6 +270,7 @@ Base::ProductionResult Base::ProcessProduction( GSE_CALLABLE, const int64_t turn
 	auto next = m_production;
 	next.last_processed_turn = turn;
 	const FacilityDef* def = nullptr;
+
 	if ( !next.choice_id.empty() && !IsStockpile( m_owner->GetPlayer(), next.choice_id ) ) {
 		def = ResolveProduction( m_game, m_owner, next.choice_id );
 		const auto* recipe = ResolveUnitProduction( m_game, m_owner, next.choice_id );
@@ -249,23 +284,35 @@ Base::ProductionResult Base::ProcessProduction( GSE_CALLABLE, const int64_t turn
 				// until another citizen exists; this is explicit application policy.
 				if ( m_pops.size() > size_t( recipe->population_cost ) ) {
 					next.minerals -= cost;
-					if ( !next.waiting.empty() ) { next.choice_id = next.waiting.front(); next.waiting.erase( next.waiting.begin() ); }
+					const auto promoted = PromoteWaiting( next );
+					const auto governor = promoted.empty() ? NextGovernorProduction() : std::string{};
+					if ( !promoted.empty() ) { next.choice_id = promoted; }
+					else if ( !governor.empty() ) { next.choice_id = governor; }
 					else if ( !m_owner->GetPlayer()->GetWorkshop().FindChoice( next.choice_id ) ) { next.choice_id.clear(); }
 					return CompleteUnitProduction( GSE_CALL, next );
 				}
 			} else {
-			next.minerals -= cost;
-			next.choice_id.clear();
-			result.added_facility = def->m_id;
-			if ( !next.waiting.empty() ) {
-				next.choice_id = next.waiting.front();
-				next.waiting.erase( next.waiting.begin() );
-			}
+				next.minerals -= cost;
+				next.choice_id = PromoteWaiting( next, def->m_id );
+				result.added_facility = def->m_id;
+				if ( next.choice_id.empty() && def->m_id == "HEADQUARTERS" && IsStockpile( m_owner->GetPlayer(), "STOCKPILE_ENERGY" ) ) {
+					next.choice_id = "STOCKPILE_ENERGY"; next.minerals = 0;
+				}
+				if ( next.choice_id.empty() && m_owner->GetPlayer()->GetRole() == Player::PR_COMPUTER &&
+					m_faction->m_id == "UNIVERSITY" && def->m_id == "RECYCLING_TANKS" && ResolveUnitProduction( m_game, m_owner, "COLONY_POD" ) ) {
+					next.choice_id = "COLONY_POD";
+				}
 			}
 		}
 	}
 	// All validation and arithmetic complete before either state is changed.
-	if ( !result.added_facility.empty() ) { m_facilities.emplace( def->m_id, def ); }
+	if ( !result.added_facility.empty() ) {
+		m_facilities.emplace( def->m_id, def );
+		if ( def->m_id == "HEADQUARTERS" ) { RelocateHeadquarters(); }
+		if ( IsSecretProject( def->m_id ) ) {
+			try { RedirectProject( def->m_id ); } catch ( ... ) { m_facilities.erase( def->m_id ); throw; }
+		}
+	}
 	m_production = std::move( next );
 	m_unit_production.reset();
 	ProductionChanged();
@@ -274,19 +321,23 @@ Base::ProductionResult Base::ProcessProduction( GSE_CALLABLE, const int64_t turn
 
 void Base::RestoreProduction( GSE_CALLABLE, const ProductionState& previous, const std::string& added_facility ) {
 	m_game->CheckRW( GSE_CALL );
-	if ( previous.minerals < 0 || previous.last_processed_turn < 0 || uint64_t( previous.last_processed_turn ) > m_game->GetTurnId() ) {
+	if ( previous.governor_retool_turn < 0 || uint64_t( previous.governor_retool_turn ) > m_game->GetTurnId() || previous.last_hurry_turn < 0 || uint64_t( previous.last_hurry_turn ) > m_game->GetTurnId() || previous.minerals < 0 || previous.last_processed_turn < 0 || uint64_t( previous.last_processed_turn ) > m_game->GetTurnId() ) {
 		GSE_ERROR( gse::EC.GAME_ERROR, "Invalid production restore state" );
 	}
 	const auto* def = previous.choice_id.empty() ? nullptr : ResolveProduction( m_game, m_owner, previous.choice_id );
 	const auto* recipe = previous.choice_id.empty() ? nullptr : ResolveUnitProduction( m_game, m_owner, previous.choice_id );
 	if ( !previous.choice_id.empty() && !def && !recipe && !IsStockpile( m_owner->GetPlayer(), previous.choice_id ) ) { GSE_ERROR( gse::EC.GAME_ERROR, "Unknown production restore choice" ); }
 	if ( !added_facility.empty() ) {
-		if ( !def || def->m_id != added_facility || ( previous.waiting.empty() ? !m_production.choice_id.empty() : m_production.choice_id != previous.waiting.front() ) || !m_facilities.count( added_facility ) ) {
+		if ( !def || def->m_id != added_facility || !m_facilities.count( added_facility ) ) {
 			GSE_ERROR( gse::EC.GAME_ERROR, "Production rollback facility does not match the previous project" );
 		}
 	} else if ( def && m_facilities.count( def->m_id ) ) { GSE_ERROR( gse::EC.GAME_ERROR, "Restored production facility is already installed" ); }
 	if ( previous == m_production && added_facility.empty() ) { return; }
-	if ( !added_facility.empty() ) { m_facilities.erase( added_facility ); }
+	if ( !added_facility.empty() ) {
+		if ( added_facility == "HEADQUARTERS" ) { RestoreHeadquarters( GSE_CALL ); }
+		if ( IsSecretProject( added_facility ) ) { RestoreRedirectedProjects( GSE_CALL, added_facility ); }
+		m_facilities.erase( added_facility );
+	}
 	m_production = previous;
 	m_unit_production.reset();
 	ProductionChanged();
@@ -381,10 +432,25 @@ const types::Buffer Base::Serialize( const Base* base ) {
 	for ( const auto& entry : work ) {
 		buf.WriteInt( entry.first ); buf.WriteInt( entry.second->coord.x ); buf.WriteInt( entry.second->coord.y );
 	}
-	if ( !base->m_production.waiting.empty() ) {
+	if ( base->m_last_facility_sale ) {
+		buf.WriteString( "facility-sale-v1" ); buf.WriteInt( base->m_last_facility_sale );
+	}
+	if ( base->m_former_owner >= 0 ) {
+		buf.WriteString( "conquest-v1" ); buf.WriteInt( base->m_former_owner ); buf.WriteInt( base->m_assimilation_until );
+	}
+	if ( base->m_governor.flags != Governor::initial_flags || base->m_governor.options != Governor::initial_options ) {
+		buf.WriteString( "GLSMAC_GOVERNOR_V1" );
+		buf.WriteInt( base->m_governor.flags );
+		buf.WriteInt( base->m_governor.options );
+	}
+	if ( !base->m_production.waiting.empty() || base->m_production.last_hurry_turn || base->m_production.governor_retool_turn ) {
 		buf.WriteString( "GLSMAC_BASE_QUEUE_V1" );
 		buf.WriteInt( base->m_production.waiting.size() );
 		for ( const auto& id : base->m_production.waiting ) { buf.WriteString( id ); }
+		if ( base->m_production.last_hurry_turn || base->m_production.governor_retool_turn ) {
+			buf.WriteString( "GLSMAC_BASE_PAYMENTS_V1" );
+			buf.WriteInt( base->m_production.last_hurry_turn ); buf.WriteInt( base->m_production.governor_retool_turn );
+		}
 	}
 	return buf;
 }
@@ -451,8 +517,32 @@ Base* Base::Deserialize( GSE_CALLABLE, types::Buffer& buf, Game* game, const boo
 		if ( it == pops.end() || !( it->second.m_def->m_flags & PopDef::PF_TILE_WORKER ) || !workers.insert( pop_id ).second ) { THROW( "invalid base worker population reference" ); }
 		work.emplace_back( pop_id, get_tile( x, y ) );
 	}
-	if ( buf.lenr < buf.lenw ) {
-		if ( buf.ReadString() != "GLSMAC_BASE_QUEUE_V1" ) { THROW( "unsupported production queue snapshot" ); }
+	Governor governor;
+	const auto read_tag = [&]() -> std::optional<std::string> {
+		if ( buf.lenr == buf.lenw ) { return std::nullopt; }
+		return buf.ReadString();
+	};
+	auto tag = read_tag();
+	int64_t sale_turn = 0;
+	if ( tag == "facility-sale-v1" ) {
+		sale_turn = buf.ReadInt();
+		if ( sale_turn <= 0 ) { THROW( "invalid saved facility sale turn" ); }
+		tag = read_tag();
+	}
+	int64_t former_owner = -1, assimilation_until = 0;
+	if ( tag == "conquest-v1" ) {
+		former_owner = buf.ReadInt(); assimilation_until = buf.ReadInt();
+		if ( former_owner < 0 || uint64_t( former_owner ) >= game->GetState()->m_slots->GetCount() || assimilation_until <= 0 ) { THROW( "invalid saved conquest" ); }
+		tag = read_tag();
+	}
+	if ( tag == "GLSMAC_GOVERNOR_V1" ) {
+		governor.flags = buf.ReadInt();
+		governor.options = buf.ReadInt();
+		if ( !governor.IsValid() ) { THROW( "invalid saved governor settings" ); }
+		tag = read_tag();
+	}
+	if ( tag ) {
+		if ( tag != "GLSMAC_BASE_QUEUE_V1" ) { THROW( "unsupported production queue snapshot" ); }
 		const auto count = buf.ReadInt();
 		if ( count < 0 || count > 8 ) { THROW( "invalid waiting production count" ); }
 		for ( int i = 0; i < count; ++i ) {
@@ -461,10 +551,17 @@ Base* Base::Deserialize( GSE_CALLABLE, types::Buffer& buf, Game* game, const boo
 			production.waiting.push_back( id );
 		}
 	}
+	if ( buf.lenr != buf.lenw ) {
+		if ( buf.ReadString() != "GLSMAC_BASE_PAYMENTS_V1" ) { THROW( "trailing base snapshot data" ); }
+		production.last_hurry_turn = buf.ReadInt(); production.governor_retool_turn = buf.ReadInt();
+		if ( production.last_hurry_turn < 0 || production.governor_retool_turn < 0 ) { THROW( "invalid base payment turn" ); }
+	}
 	if ( buf.lenr != buf.lenw ) { THROW( "trailing base snapshot data" ); }
 	const auto previous_next_id = GetNextId();
 	auto base = std::make_unique< Base >( game, id, slot, faction, tile, name, facilities, pops, next_pop_id, false );
 	base->m_production = production;
+	base->m_governor = governor;
+	base->m_last_facility_sale = sale_turn; base->m_former_owner = former_owner; base->m_assimilation_until = assimilation_until;
 	base->m_snapshot_work = std::move( work );
 	try {
 		if ( has_nutrients ) { base->CustomSet( "accumulated_nutrients", VALUE( gse::value::Int,, nutrients ) ); }
@@ -514,9 +611,31 @@ WRAPIMPL_DESERIALIZE( Base )
 WRAPIMPL_DYNAMIC_GETTERS( Base )
 	WRAPIMPL_GET_CUSTOM( "id", Int, m_id )
 	WRAPIMPL_GET_CUSTOM( "name", String, m_name )
+	WRAPIMPL_GET_CUSTOM( "last_facility_sale", Int, m_last_facility_sale )
 	WRAPIMPL_LINK( "get_owner", m_owner )
 	WRAPIMPL_LINK( "get_tile", m_tile )
 	WRAPIMPL_CUSTOM_SETTERS
+	{ "change_facility", NATIVE_CALL( handle = m_rename_handle ) {
+		N_EXPECT_ARGS( 6 ); N_GETVALUE( caller, 0, Int ); N_GETVALUE( turn, 1, Int ); N_GETVALUE( id, 2, String );
+		N_GETVALUE( install, 3, Bool ); N_GETVALUE( editor, 4, Bool ); N_GETVALUE( sale_turn, 5, Int );
+		if ( !*handle ) { GSE_ERROR( gse::EC.GAME_ERROR, "Facility base is stale" ); }
+		( *handle )->ChangeFacility( GSE_CALL, caller, turn, id, install, editor, sale_turn );
+		return VALUE( gse::value::Undefined );
+	} ) },
+	{ "get_governor", NATIVE_CALL( handle = m_rename_handle ) {
+		N_EXPECT_ARGS( 0 );
+		if ( !*handle ) { GSE_ERROR( gse::EC.GAME_ERROR, "Governor base is stale" ); }
+		const auto& state = ( *handle )->m_governor;
+		return VALUEEXT( gse::value::Object, GSE_CALL, {
+			{ "flags", VALUE( gse::value::Int,, state.flags ) }, { "options", VALUE( gse::value::Int,, state.options ) }
+		} );
+	} ) },
+	{ "set_governor", NATIVE_CALL( handle = m_rename_handle ) {
+		N_EXPECT_ARGS( 4 ); N_GETVALUE( caller, 0, Int ); N_GETVALUE( turn, 1, Int ); N_GETVALUE( flags, 2, Int ); N_GETVALUE( options, 3, Int );
+		if ( !*handle ) { GSE_ERROR( gse::EC.GAME_ERROR, "Governor base is stale" ); }
+		( *handle )->SetGovernor( GSE_CALL, caller, turn, { flags, options } );
+		return VALUE( gse::value::Undefined );
+	} ) },
 	{
 		"validate_rename", NATIVE_CALL( handle = m_rename_handle ) {
 			N_EXPECT_ARGS( 4 ); N_GETVALUE( caller, 0, Int ); N_GETVALUE( turn, 1, Int ); N_GETVALUE( previous, 2, String ); N_GETVALUE( name, 3, String );
@@ -574,6 +693,9 @@ WRAPIMPL_DYNAMIC_GETTERS( Base )
 			const auto* player = m_owner->GetPlayer();
 			if ( !state || !player ) { return VALUE( gse::value::Undefined ); }
 			const auto role = player->GetRole();
+			if ( role == Player::PR_COMPUTER && player->GetDifficultyLevel() == "Citizen" ) {
+				return VALUE( gse::value::Int,, state->m_settings.global.rules.GetNutrientCostFactor() );
+			}
 			if ( role != Player::PR_SINGLE && role != Player::PR_HOST && role != Player::PR_PLAYER ) { return VALUE( gse::value::Undefined ); }
 			const auto& map = state->m_settings.global.map;
 			if ( !settings::MapSettings::IsKnownSizeKind( map.GetRuleSizeKind() ) ) { return VALUE( gse::value::Undefined ); }
@@ -612,15 +734,25 @@ WRAPIMPL_DYNAMIC_GETTERS( Base )
 		N_EXPECT_ARGS( 0 );
 		const auto* player = m_owner->GetPlayer();
 		const auto* recipe = ResolveUnitProduction( m_game, m_owner, m_production.choice_id );
-		if ( !recipe ) { return VALUE( gse::value::Null ); }
+		const auto* facility = ResolveProduction( m_game, m_owner, m_production.choice_id );
+		if ( !recipe && !facility ) { return VALUE( gse::value::Null ); }
 		try {
-			const auto missing = recipe->GetMineralCost( m_game, player, m_facilities.contains( "SKUNKWORKS" ) ) - m_production.minerals;
+			const auto total = recipe ? recipe->GetMineralCost( m_game, player, m_facilities.contains( "SKUNKWORKS" ) ) : facility->GetMineralCost( m_game, player );
+			const auto missing = total - m_production.minerals;
 			if ( missing <= 0 ) { return VALUE( gse::value::Null ); }
+			const auto kind = recipe ? HurryKind::Unit : IsSecretProject( facility->m_id ) ? HurryKind::Project : HurryKind::Facility;
+			const auto row = std::max< int64_t >( 1, DeclaredMineralCost( m_game, player, 10, 1 ) );
 			return VALUEEXT( gse::value::Object, GSE_CALL, {
 				{ "project", VALUE( gse::value::String,, m_production.choice_id ) }, { "minerals", VALUE( gse::value::Int,, missing ) },
-				{ "cost", VALUE( gse::value::Int,, workshop::UnitHurryPrice( missing ) ) }, { "credits", VALUE( gse::value::Int,, player->GetEnergyCredits() ) },
+				{ "cost", VALUE( gse::value::Int,, HurryPrice( kind, total, m_production.minerals, row ) ) }, { "credits", VALUE( gse::value::Int,, player->GetEnergyCredits() ) },
+				{ "paid", VALUE( gse::value::Bool,, m_production.last_hurry_turn == int64_t( m_game->GetTurnId() ) ) },
 			} );
 		} catch ( const std::exception& error ) { GSE_ERROR( gse::EC.GAME_ERROR, error.what() ); }
+	} ) },
+	{ "hurry_minerals", NATIVE_CALL( this ) {
+		N_EXPECT_ARGS( 3 ); N_GETVALUE( payment, 0, Int ); N_GETVALUE( price, 1, Int ); N_GETVALUE( missing, 2, Int );
+		try { return VALUE( gse::value::Int,, HurryMinerals( payment, price, missing ) ); }
+		catch ( const std::exception& error ) { GSE_ERROR( gse::EC.INVALID_CALL, error.what() ); }
 	} ) },
 	{ "get_production_choices", NATIVE_CALL( this ) {
 		N_EXPECT_ARGS( 1 ); N_GETVALUE( current, 0, Bool );
@@ -642,8 +774,9 @@ WRAPIMPL_DYNAMIC_GETTERS( Base )
 	},
 	{
 		"select_production", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 1 ); N_GETVALUE( choice, 0, String );
-			try { return WrapProduction( GSE_CALL, SelectProduction( GSE_CALL, choice ) ); }
+			N_EXPECT_ARGS_MIN_MAX( 1, 2 ); N_GETVALUE( choice, 0, String );
+			bool governed = false; if ( arguments.size() == 2 ) { N_GETVALUE( governor, 1, Bool ); governed = governor; }
+			try { return WrapProduction( GSE_CALL, SelectProduction( GSE_CALL, choice, governed ) ); }
 			catch ( const std::overflow_error& error ) { GSE_ERROR( gse::EC.GAME_ERROR, error.what() ); }
 		} )
 	},
@@ -679,7 +812,9 @@ WRAPIMPL_DYNAMIC_GETTERS( Base )
 			N_GETPROP( minerals, data, "minerals", Int );
 			N_GETPROP( turn, data, "last_processed_turn", Int );
 			N_GETPROP_OPT( gse::value::array_elements_t, queue, data, "waiting", Array, {} );
-			try { RestoreProduction( GSE_CALL, { choice, minerals, turn, ReadQueue( GSE_CALL, queue ) }, added ); }
+			N_GETPROP_OPT( int64_t, hurry, data, "last_hurry_turn", Int, 0 );
+			N_GETPROP_OPT( int64_t, retool, data, "governor_retool_turn", Int, 0 );
+			try { RestoreProduction( GSE_CALL, { choice, minerals, turn, ReadQueue( GSE_CALL, queue ), hurry, retool }, added ); }
 			catch ( const std::overflow_error& error ) { GSE_ERROR( gse::EC.GAME_ERROR, error.what() ); }
 			return VALUE( gse::value::Undefined );
 		} )
@@ -787,7 +922,9 @@ WRAPIMPL_DYNAMIC_GETTERS( Base )
 	{
 		"get_facilities",
 		NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 0 );
+			N_EXPECT_ARGS_MIN_MAX( 0, 1 );
+			bool detailed = false;
+			if ( arguments.size() == 1 ) { N_GETVALUE( requested, 0, Bool ); detailed = requested; }
 
 			gse::value::object_properties_t result = {};
 
@@ -795,15 +932,30 @@ WRAPIMPL_DYNAMIC_GETTERS( Base )
 				int64_t cost;
 				try { cost = it.second->GetMineralCost( m_game, m_owner->GetPlayer() ); }
 				catch ( const std::overflow_error& error ) { GSE_ERROR( gse::EC.GAME_ERROR, error.what() ); }
-				result.insert( { it.first, VALUEEXT( gse::value::Object, GSE_CALL, {
+				gse::value::object_properties_t fields = {
 					{ "name", VALUE( gse::value::String,, it.second->m_name ) },
 					{ "description", VALUE( gse::value::String,, it.second->m_description ) },
 					{ "cost", VALUE( gse::value::Int,, cost ) },
-				} ) } );
+				};
+				if ( detailed ) {
+					fields["project"] = VALUE( gse::value::Bool,, IsSecretProject( it.first ) );
+					fields["refund"] = VALUE( gse::value::Int,, it.second->m_cost_rows > 0 ? 5 * it.second->m_cost_rows : cost / 2 );
+					fields["maintenance"] = VALUE( gse::value::Int,, it.second->GrantedTo( m_owner->GetPlayer() ) ? 0 : it.second->m_maintenance );
+				}
+				result[it.first] = VALUEEXT( gse::value::Object, GSE_CALL, fields );
 			}
 
 			return VALUEEXT( gse::value::Object, GSE_CALL, result );
 		} ),
+	},
+	{
+		"get_assimilation", NATIVE_CALL( this ) {
+			N_EXPECT_ARGS( 0 );
+			return VALUEEXT( gse::value::Object, GSE_CALL, {
+				{ "former_owner", VALUE( gse::value::Int,, m_former_owner ) },
+				{ "turns", VALUE( gse::value::Int,, std::max< int64_t >( 0, m_assimilation_until - int64_t( m_game->GetTurnId() ) ) ) },
+			} );
+		} )
 	},
 	{
 		"has_facility",
@@ -850,6 +1002,10 @@ WRAPIMPL_DYNAMIC_GETTERS( Base )
 			return GetIntake( GSE_CALL );
 		} ),
 	},
+	{ "get_unit_support", NATIVE_CALL( this ) {
+		N_EXPECT_ARGS( 0 );
+		return GetUnitSupport( GSE_CALL );
+	} ) },
 	{
 		"get_consumption",
 		NATIVE_CALL( this ) {

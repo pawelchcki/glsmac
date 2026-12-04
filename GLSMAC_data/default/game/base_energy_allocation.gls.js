@@ -20,6 +20,15 @@ return {
 			allocation: #to_float(rates[0]) / 100.0,
 			value: total_energy - result.labs.value - result.psych.value, bonus: bonuses.economy,
 		};
+		if (#typeof(base.has_facility) == 'Callable') {
+			if (base.has_facility('NETWORK_NODE')) { result.labs.bonus = result.labs.bonus + (result.labs.value + result.labs.bonus + 1) / 2; }
+			let commercial = 0;
+			for (id of ['ENERGY_BANK','TREE_FARM','HYBRID_FOREST']) { if (base.has_facility(id)) { commercial++; } }
+			result.economy.bonus = result.economy.bonus + ((result.economy.value + result.economy.bonus) * commercial + 1) / 2;
+			let multiplier = 0;
+			for (id of ['HOLOGRAM_THEATRE','TREE_FARM','HYBRID_FOREST']) { if (base.has_facility(id)) { multiplier++; } }
+			result.psych.bonus = result.psych.bonus + ((result.psych.value + result.psych.bonus) * multiplier + 1) / 2;
+		}
 		return result;
 	},
 };

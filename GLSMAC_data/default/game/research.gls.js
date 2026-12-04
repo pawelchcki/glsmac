@@ -50,6 +50,7 @@ return {
 				const blind = game.get_settings().global.rules.get_blind_research();
 				const rules = game.get('research_rules');
 				for (player of game.get_players()) {
+					if (#typeof(player.is_alive) == 'Callable' && !player.is_alive()) { continue; }
 					const difficulty = player.get_difficulty_level(); const first = first_credit_turn[difficulty];
 					const state = game.get_research_state(player.id);
 					if (#is_defined(rules) && game.get('technologies_initialized') == true) {

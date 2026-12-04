@@ -81,6 +81,7 @@ return (m) => {
 			if (#is_defined(p.game.diplomacy) && #is_defined(p.game.council)) { #include('commlink')(p); }
 			p.modules.workshop = #include('workshop/workshop');
 			p.modules.workshop.init(p);
+			#include('city_production_report')(p);
 
 			#include('map_shortcuts')(p);
 

@@ -60,7 +60,7 @@ return (menu,p) => {
 					if (label == 'NAME LANDMARK') { entry.open = () => { name_landmark('name'); }; }
 					if (label == 'ERASE LANDMARK') { entry.open = () => { name_landmark('erase'); }; }
 				}
-				if (header.source == 'SCENARIO' && index == 5) { entry.planet_edit = true; controls :+ entry; }
+				if (header.source == 'SCENARIO' && (index == 5 || entry.planet_edit == true)) { entry.planet_edit = true; controls :+ entry; }
 				if (header.source == 'SCENARIO' && index == 0) { entry.open = () => { edit(0-1); }; }
 				if (header.source == 'EDITOR' && (index == 2 || index == 9 || index == 10 || index == 12 || index == 13)) {
 					entry.open = () => { edit(index); }; entry.planet_edit = true; controls :+ entry;

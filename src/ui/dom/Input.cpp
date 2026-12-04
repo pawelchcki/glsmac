@@ -1,7 +1,9 @@
 #include "Input.h"
+#include "gse/value/Undefined.h"
 #include "ui/PresentationTrace.h"
 
 #include "Text.h"
+#include "Surface.h"
 #include "ui/geometry/Geometry.h"
 #include "engine/Engine.h"
 #include "input/Input.h"
@@ -16,6 +18,12 @@ Input::Input( DOM_ARGS )
 	, Focusable() {
 
 	TraceConstructorRole( "text-editor" );
+	m_selection = new Surface( GSE_CALL, ui, this, { { "background", VALUE( gse::value::String,, "rgb(46,72,131)" ) } } );
+	m_selection->GetGeometry()->SetAlign( geometry::Geometry::ALIGN_LEFT_CENTER );
+	m_selection->GetGeometry()->SetLeft( 4 );
+	m_selection->GetGeometry()->SetHeight( 17 );
+	Embed( m_selection );
+	m_selection->Hide();
 	m_text = new Text( GSE_CALL, ui, this, {} );
 	m_text->GetGeometry()->SetAlign( geometry::Geometry::ALIGN_LEFT_CENTER );
 	m_text->GetGeometry()->SetLeft( 4 ); // TODO: configurable?
@@ -47,6 +55,12 @@ Input::Input( DOM_ARGS )
 		}
 	);
 
+	Method( GSE_CALL, "select_all", NATIVE_CALL( this ) {
+		N_EXPECT_ARGS( 0 );
+		m_ui->Focus( this );
+		m_state.SelectAll(); UpdateText(); TraceNativeState();
+		return VALUE( gse::value::Undefined );
+	} ) );
 	ForwardProperty( GSE_CALL, "color", m_text );
 	ForwardProperty( GSE_CALL, "font", m_text );
 
@@ -93,6 +107,7 @@ void Input::OnFocus() {
 void Input::OnDefocus() {
 	if ( m_is_focused ) {
 		m_is_focused = false;
+		m_state.ClearSelection(); m_selection->Hide();
 		m_blinker.Stop();
 		if ( m_is_blink_cursor_visible ) {
 			m_is_blink_cursor_visible = false;
@@ -123,8 +138,10 @@ const bool Input::ProcessEventImpl( GSE_CALLABLE, const input::Event& event ) {
 				if ( event.data.key.code == input::K_INSERT && ( event.data.key.modifiers & input::KM_SHIFT ) ) {
 					clipboard = g_engine->GetInput()->GetClipboardText();
 				}
+				const auto was_selected = m_state.IsSelected();
 				const auto result = m_state.KeyDown( event.data.key.code, event.data.key.is_printable, event.data.key.key, event.data.key.modifiers, clipboard );
 				if ( result.changed ) { ValueChanged( GSE_CALL ); }
+				else if ( was_selected != m_state.IsSelected() ) { UpdateText(); TraceNativeState(); }
 				if ( result.submitted ) {
 					input::Event e;
 					e.SetType( input::EV_INPUT );
@@ -173,6 +190,7 @@ void Input::WrapEvent( GSE_CALLABLE, const input::Event& e, gse::value::object_p
 void Input::TraceNativeState() const {
 	if ( !presentation::Get().Enabled() ) { return; }
 	TraceField( "value", presentation::Quote( m_state.GetValue() ) );
+	TraceField( "all_selected", m_state.IsSelected() ? "true" : "false" );
 	TraceField( "max_length", std::to_string( m_state.GetMaxLength() ) );
 }
 
@@ -204,6 +222,13 @@ void Input::FixAlign() {
 }
 
 void Input::UpdateText() {
+	if ( m_state.IsSelected() ) {
+		m_text->SetText( m_state.GetValue() );
+		m_selection->GetGeometry()->SetWidth( m_text->GetGeometry()->m_area.width );
+		m_selection->Show();
+		return;
+	}
+	m_selection->Hide();
 	m_text->SetText(
 		m_state.GetValue() + ( m_is_blink_cursor_visible
 			? "_"

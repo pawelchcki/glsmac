@@ -1,6 +1,8 @@
 #include "Base.h"
 
 #include "BaseManager.h"
+#include "SecretProjects.h"
+#include "FacilityDef.h"
 #include "production/Unit.h"
 #include "game/backend/Game.h"
 #include "game/backend/Player.h"
@@ -81,7 +83,7 @@ Base::ProductionResult Base::CompleteUnitProduction( GSE_CALLABLE, const Product
 		const bool authored = design && design->slot >= 64;
 		const bool first = authored && !design->prototyped;
 		const bool trained = design && ( design->ability1 == 14 || design->ability2 == 14 );
-		const bool command_center = def->GetMovementType() == unit::MT_LAND && m_facilities.contains( "COMMAND_CENTER" );
+		const bool command_center = def->GetMovementType() == unit::MT_LAND && ( m_facilities.contains( "COMMAND_CENTER" ) || HasFactionProject( m_game, m_owner, "COMMAND_NEXUS" ) );
 		const unit::morale_t morale = 1 + int( first ) + int( trained ) + ( command_center ? 2 : 0 );
 		if ( first ) {
 			record->previous_catalog = catalog;
@@ -91,13 +93,19 @@ Base::ProductionResult Base::CompleteUnitProduction( GSE_CALLABLE, const Product
 		m_production = next;
 		// The three recorded computer homes choose their next project at
 		// completion. Keep the choice in the production receipt and its undo.
-		if (recipe->unit_id == "ColonyPod" && m_owner->GetPlayer()->GetRole() == Player::PR_COMPUTER) {
+		if (record->previous.waiting.empty() && recipe->unit_id == "ColonyPod" && m_owner->GetPlayer()->GetRole() == Player::PR_COMPUTER) {
 			if (m_faction->m_id == "HIVE") { m_production.choice_id = record->previous.choice_id; }
 			else if ((m_faction->m_id == "UNIVERSITY" || m_faction->m_id == "PEACEKEEPERS") &&
 				m_owner->GetPlayer()->GetProductionChoice("SCOUT_PATROL")) { m_production.choice_id = "SCOUT_PATROL"; }
 		}
+		if ( record->previous.waiting.empty() && m_owner->GetPlayer()->GetRole() == Player::PR_COMPUTER &&
+			m_faction->m_id == "UNIVERSITY" && recipe->unit_id == "ScoutPatrol" &&
+			!m_facilities.contains( "RECYCLING_TANKS" ) && m_owner->GetPlayer()->GetProductionChoice( "RECYCLING_TANKS" ) ) {
+			const auto* tanks = bm->GetFacilityDef( "RECYCLING_TANKS" );
+			if ( tanks && tanks->IsAvailable( m_game, m_owner->GetPlayer() ) ) { m_production.choice_id = "RECYCLING_TANKS"; }
+		}
 		created = std::make_unique< unit::Unit >( GSE_CALL, um, record->unit_id, def, m_owner, destination, def->m_movement_per_turn, morale, 1.0f, false );
-		if ( def->CanTerraform() || authored || def->m_id == "ColonyPod" ) { created->SetHomeFromProduction( this ); }
+		created->SetHomeFromProduction( this );
 		record->identity = static_cast< gse::value::Object* >( created->Wrap( GSE_CALL ) );
 		// Lifecycle listeners may observe the completed state and consume random
 		// draws. Native field/custom setters and event queueing are guarded;

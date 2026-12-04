@@ -1,6 +1,10 @@
 {
   "version": 1,
   "suites": [
+    {"id":"base-management-reports","script":"GLSMAC_data/tests/base_management_reports.gls.js","domains":["gameplay","ui","economy"],"evidence":"glsmac-regression"},
+    {"id":"base-facilities-conquest","script":"GLSMAC_data/tests/base_facilities_conquest.gls.js","domains":["gameplay","economy"],"evidence":"glsmac-regression"},
+    {"id":"base-production-economy","script":"GLSMAC_data/tests/base_production_economy.gls.js","domains":["gameplay","economy","ui"],"evidence":"glsmac-regression","execution_timeout":{"seconds":90,"reason":"Nine native city scenarios include two seven-faction startups and exercise the mounted compact picker across live city refreshes."}},
+    {"id":"base-governor","script":"GLSMAC_data/tests/base_governor.gls.js","domains":["gameplay","ui","decision-logic"],"evidence":"glsmac-regression"},
     {"id":"unit-workshop", "script":"GLSMAC_data/tests/unit_workshop.gls.js", "domains":["gameplay","ui","ux"], "evidence":"glsmac-regression"},
     {"id":"unit-stack-health", "script":"GLSMAC_data/tests/unit_stack_health_native.gls.js", "domains":["gameplay","decision-logic"], "evidence":"glsmac-regression"},
     {"id":"workshop-observation-native", "script":"GLSMAC_data/tests/workshop_observation_native.gls.js", "domains":["gameplay","ui","decision-logic"], "evidence":"glsmac-regression"},
@@ -153,6 +157,9 @@
     {"id":"gse-classic-for-return","script":"GLSMAC_data/tests/gse_classic_for_return.gls.js","domains":["decision-logic"],"evidence":"glsmac-regression"},
     {"id":"unit-orders-events", "script":"GLSMAC_data/tests/unit_orders_events.gls.js", "domains":["gameplay"], "evidence":"glsmac-regression"},
     {"id":"unit-orders-controls", "script":"GLSMAC_data/tests/unit_orders_controls.gls.js", "domains":["gameplay","ui","ux"], "evidence":"glsmac-regression"},
+    {"id":"base-unit-logistics", "script":"GLSMAC_data/tests/base_unit_logistics.gls.js", "domains":["gameplay","economy"], "evidence":"glsmac-regression"},
+    {"id":"base-queue-persistence", "script":"GLSMAC_data/tests/base_queue_persistence.gls.js", "domains":["gameplay","economy"], "evidence":"glsmac-regression"},
+    {"id":"base-probe-sabotage", "script":"GLSMAC_data/tests/base_probe_sabotage.gls.js", "domains":["gameplay","economy"], "evidence":"glsmac-regression"},
     {"id":"unit-orders-native", "script":"GLSMAC_data/tests/unit_orders_native.gls.js", "domains":["gameplay"], "evidence":"glsmac-regression"},
     {"id":"smac-text-loader", "script":"GLSMAC_data/tests/smac_text_loader.gls.js", "domains":["gameplay","ui"], "evidence":"glsmac-regression"},
     {"id":"smac-data-menu", "script":"GLSMAC_data/tests/smac_data_menu.gls.js", "domains":["ui","ux"], "evidence":"glsmac-regression"},

@@ -36,6 +36,7 @@ return (f, declared_sources, declared_factions) => {
 		const rules = #is_defined(sources.unit_document) ? #include('../default/game/unit_rules').parse(sources.unit_document) :
 			#include('./_startup_unit_rules_fixture').parse(sources.former_rows);
 		#include('../default/game/probe_rules').configure(game,starting_units,rules.probe_team);
+		#include('../default/game/computer_crawler').configure(game,starting_units.crawlers,rules.crawler);
 		game.set('starting_unit_rules', #include('../default/game/unit_rules').materialize(game.um, rules));
 		#include('../default/units/defs').define(game, rules);
 		game.on('create_world', (world) => { #include('../default/game/world/default')(world.game); });

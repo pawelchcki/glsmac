@@ -1080,6 +1080,10 @@ void Game::ProcessRequest( const FrontendRequest* request ) {
 			AbortAnimation( request->data.animation_abort.running_animation_id );
 			break;
 		}
+		case FrontendRequest::FR_TILE_CENTER: {
+			ScrollToTile( m_tm->GetTile( request->data.tile_select.x, request->data.tile_select.y ), true );
+			break;
+		}
 		case FrontendRequest::FR_TILE_SELECT: {
 			auto* const tile = m_tm->GetTile( request->data.tile_select.x, request->data.tile_select.y );
 			ASSERT( tile, "tile not found" );

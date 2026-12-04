@@ -28,7 +28,7 @@ Player* Participant( Game& game, int64_t id ) {
 	auto* state = game.GetState();
 	if ( !state || id < 0 || id >= 7 || size_t(id) >= state->m_slots->GetCount() ) { return nullptr; }
 	auto& slot = state->m_slots->GetSlot( id );
-	return slot.GetState() == slot::Slot::SS_PLAYER ? slot.GetPlayer() : nullptr;
+	return slot.GetState() == slot::Slot::SS_PLAYER && !slot.HasPlayerFlag( slot::PF_ELIMINATED ) ? slot.GetPlayer() : nullptr;
 }
 
 int Distance( const map::tile::Tile& a, const map::tile::Tile& b, int width ) {

@@ -16,11 +16,18 @@ return (i) => {
 		// Keep the displayed roster and the human-selection mode distinct.
 		// Native initialization moves the eventual human to local slot zero.
 		const participants = {factions: #clone(roster), human_slot: selected_slot, random_human: random};
-		let previous_research_mode = null;
+		let previous_research_mode = null; let previous_do_or_die = null; let previous_classic = null;
 		try {
 			if (#is_defined(i.pending_research_blind)) {
 				previous_research_mode = i.settings.global.rules.get_blind_research();
 				i.settings.global.rules.set_blind_research(i.pending_research_blind);
+			}
+			if (#is_defined(i.pending_do_or_die) && #typeof(i.settings.global.rules.set_do_or_die) == 'Callable') {
+				previous_do_or_die = i.settings.global.rules.get_do_or_die();
+				i.settings.global.rules.set_do_or_die(i.pending_do_or_die);
+			}
+			if (#is_defined(i.pending_classic_governors) && #typeof(i.settings.global.rules.set_classic_governors) == 'Callable') {
+				previous_classic = i.settings.global.rules.get_classic_governors(); i.settings.global.rules.set_classic_governors(i.pending_classic_governors);
 			}
 			i.settings.local.player_name = name;
 			if (id == 'RANDOM') { i.glsmac.start_game(id + '', null, participants); }
@@ -32,6 +39,8 @@ return (i) => {
 			}
 			starting = true;
 		} catch { GSEGameError: (error) => {
+			if (previous_classic != null) { i.settings.global.rules.set_classic_governors(previous_classic); }
+			if (previous_do_or_die != null) { i.settings.global.rules.set_do_or_die(previous_do_or_die); }
 			if (previous_research_mode != null) { i.settings.global.rules.set_blind_research(previous_research_mode); }
 			i.popup.error(error.reason);
 		} }

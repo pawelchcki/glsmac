@@ -21,6 +21,23 @@ const income = (game, owner) => {
 	}
 	return total;
 };
+const maintenance = (game, owner) => {
+	// At the opening settlement only the budget is surveyed. The first debit
+	// appears during the following round of upkeep in both recorded controls.
+	if (game.get_turn() < 2) { return 0; }
+	let fee = 0;
+	for (base of game.get_bm().get_bases()) {
+		if (base.get_owner().id == owner && #typeof(base.get_facilities) == 'Callable') {
+			for (facility of base.get_facilities(true)) {
+				if (#typeof(facility.maintenance) == 'Int') {
+					if (facility.maintenance > 9223372036854775807 - fee) { throw Error('Facility maintenance overflow'); }
+					fee += facility.maintenance;
+				}
+			}
+		}
+	}
+	return fee;
+};
 const plan = (game) => {
 	const result = [];
 	// A world without cities generates no budget. This also keeps the ordinary
@@ -28,6 +45,7 @@ const plan = (game) => {
 	if (#sizeof(game.get_bm().get_bases()) == 0) { return result; }
 	const turn = game.get_turn();
 	for (player of game.get_players()) {
+		if (#typeof(player.is_alive) == 'Callable' && !player.is_alive()) { continue; }
 		if (!game.is_turn_complete(player.id)) { throw Error('Energy collection requires every completed turn'); }
 		const state = player.get_energy_state();
 		if (state.last_income_turn > turn) { throw Error('Energy ledger belongs to a future turn'); }
@@ -40,7 +58,7 @@ const plan = (game) => {
 	return result;
 };
 return {
-	resolve: resolve, income: income, plan: plan,
+	resolve: resolve, income: income, maintenance: maintenance, plan: plan,
 	enqueue: (game) => {
 		// Compute every owner's complete plan before publishing any event.
 		const rows = plan(game);

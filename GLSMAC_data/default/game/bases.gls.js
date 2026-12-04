@@ -74,7 +74,18 @@ const reset_nutrients = (game, base) => {
 
 const get_tile_score = (base, tile) => {
 	const resources = tile.get_resources(base.get_owner());
-	return resources.NUTRIENTS * 3 + resources.MINERALS * 2 + resources.ENERGY; // simple logic for now, TODO: improve based on what base needs
+	// Keep the default assignment weights for open games and ungoverned cities.
+	let food = 3; let minerals = 2; let energy = 1;
+	if (#typeof(base.get_governor) == 'Callable') {
+		const state = base.get_governor();
+		const enabled = #include('base_governor').enabled;
+		if (state.flags >= 128 && enabled(state.options, 3)) {
+			if (enabled(state.flags, 0)) { food += 2; }
+			if (enabled(state.flags, 1)) { energy += 3; }
+			if (enabled(state.flags, 2) || enabled(state.flags, 3)) { minerals += 2; }
+		}
+	}
+	return resources.NUTRIENTS * food + resources.MINERALS * minerals + resources.ENERGY * energy;
 };
 
 const find_best_or_worst_tiles = (base, tiles, count, modifier) => { // modifier 1 to find best tiles, -1 to find worst tiles
@@ -118,7 +129,17 @@ const choose_growth_assignment = (game, base) => {
 	for (tile of base.get_unworked_tiles()) {
 		if (base_work.workable_tile(game, base, tile) && !tile.has('working_pop') && !base.is_tile_worked(tile)) { eligible :+ tile; }
 	}
-	const best_tile = (find_best_or_worst_tiles(base, eligible, 1, 1))[0];
+	// The observed rival worker mask starts NE, then E. Keep these
+	// priorities for tied rival vacancies without changing yield scores.
+	let ordered = eligible;
+	if (base.get_owner().type == 'computer') {
+		const center = base.get_tile();
+		const ne = center.get_NE(); const east = center.get_E(); ordered = [];
+		for (tile of eligible) { if (tile == ne) { ordered :+ tile; } }
+		for (tile of eligible) { if (tile == east && east != ne) { ordered :+ tile; } }
+		for (tile of eligible) { if (tile != ne && tile != east) { ordered :+ tile; } }
+	}
+	const best_tile = (find_best_or_worst_tiles(base, ordered, 1, 1))[0];
 	if (#is_defined(best_tile) && get_tile_score(base, best_tile) > 0) { return {type: 'WORKER', worked_tile: best_tile}; }
 	return {type: 'DOCTOR'};
 };
@@ -131,6 +152,9 @@ const process_growth = (game, base) => {
 	if (!#is_defined(accumulated)) {
 		accumulated = 0;
 	}
+	const entering_stock = accumulated;
+	const owner = base.get_owner();
+	const rival_growth = owner.type == 'computer' && base.get_size() > 0;
 	accumulated += get_pending_growth(base);
 	if (accumulated < 0) {
 		// The stage is replicated; only the actual host emits population events.
@@ -169,14 +193,20 @@ const process_growth = (game, base) => {
 	}
 
 	if (!grow) {
-		if (accumulated >= get_nutrients_for_growth(game, base)) {
+		const threshold = get_nutrients_for_growth(game, base);
+		if ((rival_growth ? entering_stock : accumulated) >= threshold) {
 			grow = true; // growth from nutrients
 		}
 	}
 
+	if (grow && #typeof(base.has_facility) == 'Callable') {
+		const size = base.get_size();
+		if ((size >= 7 && !base.has_facility('HAB_COMPLEX')) || (size >= 14 && !base.has_facility('HABITATION_DOME'))) { grow = false; }
+	}
 	if (grow && game.is_master()) {
 		const assignment = choose_growth_assignment(game, base);
 		const request = {base: base, type: assignment.type, automatic_growth: true};
+		if (rival_growth) { request.recalculate_growth = true; }
 		if (#is_defined(assignment.worked_tile)) { request.worked_tile = assignment.worked_tile; }
 		game.event('add_base_pop', request);
 	}
@@ -229,7 +259,7 @@ const pop_unwork = (base, pop, new_type) => {
 	}
 };
 
-return (game) => {
+return (game, has_facility_catalog) => {
 
 	const bm = game.get_bm();
 
@@ -252,8 +282,15 @@ return (game) => {
 		f_add_tile(e.base.get_tile());
 		for (tile of e.base.get_worked_tiles()) {
 			f_add_tile(tile);
+			if (#is_defined(tile.terraforming) && tile.terraforming.forest == true && #typeof(e.base.has_facility) == 'Callable') {
+				if (e.base.has_facility('TREE_FARM')) { result.NUTRIENTS = result.NUTRIENTS + 1; }
+				if (e.base.has_facility('HYBRID_FOREST')) {
+					result.NUTRIENTS = result.NUTRIENTS + 1; result.ENERGY = result.ENERGY + 1;
+				}
+			}
 		}
 
+		if (#typeof(e.base.get_unit_support) == 'Callable') { #include('./crawler').intake(e.base, result); }
 		return result;
 	});
 
@@ -264,7 +301,7 @@ return (game) => {
 			ENERGY: 0,
 		};
 
-		// TODO: supported units
+		if (#typeof(e.base.get_unit_support) == 'Callable') { result.MINERALS = e.base.get_unit_support().minerals; }
 
 		return result;
 	});
@@ -272,7 +309,7 @@ return (game) => {
 	bm.on('get_base_workable_tiles', (e) => { return #include('./base_workable_tiles')(e.base); });
 
 	pops.define(game);
-	facilities.define(game);
+	facilities.define(game, has_facility_catalog == true ? game.get('facility_catalog') : undefined);
 
 	game.on('start', (e) => {
 

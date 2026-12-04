@@ -21,6 +21,44 @@ return (technologies, population, contacts) => {
 		}
 	});
 	f.view = () => { return game.council.view(0); };
+	// Exercise the shipping dialog presenter, including the Vote -> picker
+	// callback. Only the native drawing surface is replaced by this collector.
+	f.dialog = (screen) => {
+		let model = null; const p = {}; p.game = game;
+		const presenter = #include('../default/ui/parts/game/council_dialog')(p,(view) => { model = view; },(drawer) => {},(event,data) => {});
+		const view = f.view();
+		if (screen == 'welcome') { presenter.welcome((i) => {}); }
+		else if (screen == 'incoming') { presenter.incoming(view); }
+		else if (screen == 'agenda') { presenter.agenda(); }
+		else { presenter.board(view); if (screen == 'candidates') { model.buttons[0].run(0); } }
+		const result = {title:#uppercase(model.title),rows:[],buttons:[],seats:[],votes:[],lines:[],tallies:[]};
+		if (model.id == 'result') { result.outcome = #uppercase(model.message); }
+		for (value of model.rows) { result.rows :+ #uppercase(value); }
+		for (button of model.buttons) { result.buttons :+ #uppercase(button.label); }
+		if (#is_defined(model.hud) || #is_defined(model.picker)) {
+			const picker = #is_defined(model.picker);
+			const left = picker ? model.picker.left : (1024 - model.hud.width + 1) / 2;
+			const top = picker ? model.picker.top : 768 - model.hud.bottom - model.hud.height;
+			result.rectangles = [];
+			for (button of model.buttons) {
+				const r = button.bounds;
+				result.rectangles :+ [left+r[0],top+r[1],left+r[0]+r[2],top+r[1]+r[3]];
+			}
+			if (picker) {
+				result.row_rectangles = [];
+				for (let i = 0; i < #sizeof(model.rows); i++) {
+					const y = top + i * model.picker.stride; result.row_rectangles :+ [left,y,left + model.picker.width,y + 20];
+				}
+			}
+		}
+		if (#is_defined(model.effect)) { result.effect = #uppercase(model.effect); }
+		if (#is_defined(model.seats)) {
+			for (seat of model.seats) { result.seats :+ #uppercase(seat.name); result.votes :+ #uppercase(seat.vote); }
+		}
+		if (#is_defined(model.lines)) { for (line of model.lines) { result.lines :+ #uppercase(line); } }
+		if (#is_defined(model.tallies)) { for (line of model.tallies) { result.tallies :+ #uppercase(line); } }
+		return result;
+	};
 	f.contacts = () => {
 		const rows = []; for (let i = 0; i < 7; i++) {
 			const row = []; for (let j = 0; j < 7; j++) { const flags = game.diplomacy.flags(i,j); row :+ ((flags / 8) % 2 == 1); }

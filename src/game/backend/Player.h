@@ -9,6 +9,7 @@
 #include "types/Serializable.h"
 #include "workshop/Catalog.h"
 #include "social/Policy.h"
+#include "base/Queue.h"
 #include "gse/Wrappable.h"
 
 namespace gse::value { class Array; }
@@ -113,6 +114,8 @@ private:
 	friend struct gse::tests::mocks::ProductionFixture;
 	friend class base::Base;
 
+	base::QueueTemplates m_queue_templates;
+	void BindQueueTemplates( GSE_CALLABLE, gse::value::object_properties_t& properties );
 	workshop::Catalog m_workshop;
 	social::State m_social;
 	struct SocialReceipt { social::State previous; int64_t energy_token, turn, previous_revision; std::string acceptance_context; };

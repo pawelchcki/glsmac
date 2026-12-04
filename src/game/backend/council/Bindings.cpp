@@ -81,7 +81,7 @@ Properties Snapshot( GSE_CALLABLE, const State& s, Game& game, int64_t caller ) 
 			}
 		}
 		for ( auto& slot : world->m_slots->GetSlots() ) {
-			if ( slot.GetState() != slot::Slot::SS_PLAYER || slot.GetIndex() >= population.size() ) { continue; }
+			if ( slot.GetState() != slot::Slot::SS_PLAYER || slot.HasPlayerFlag( slot::PF_ELIMINATED ) || slot.GetIndex() >= population.size() ) { continue; }
 			auto* player = slot.GetPlayer(); const auto id = slot.GetIndex();
 			const auto* faction = player->GetFaction(); if ( !faction ) { continue; }
 			const auto identity = faction->GetIdentity();
@@ -111,7 +111,7 @@ gse::Value* Policy( GSE_CALLABLE, const std::string& function, const Properties&
 Player* Participant( Game& game, size_t i ) {
 	auto* world = game.GetState();
 	if ( !world || world->m_slots->GetCount() <= i ) { return nullptr; }
-	auto& slot = world->m_slots->GetSlot( i ); return slot.GetState() == slot::Slot::SS_PLAYER ? slot.GetPlayer() : nullptr;
+	auto& slot = world->m_slots->GetSlot( i ); return slot.GetState() == slot::Slot::SS_PLAYER && !slot.HasPlayerFlag( slot::PF_ELIMINATED ) ? slot.GetPlayer() : nullptr;
 }
 void UndoEffects( GSE_CALLABLE, Game& game, const Council::Receipt& receipt ) {
 	if ( receipt.introduced && game.GetDiplomacyRevision() != receipt.diplomacy_revision + 1 ) { GSE_ERROR( gse::EC.GAME_ERROR, "Diplomatic contacts changed after the Council opened" ); }

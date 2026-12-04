@@ -1,7 +1,7 @@
 const resolve = #include('../energy_income').resolve;
 const offline = #include('../computer_production').offline;
 const proposal = (game, player) => {
-	if (player == null || player.type != 'computer') { return null; }
+	if (player == null || player.type != 'computer' || (#typeof(player.is_alive) == 'Callable' && !player.is_alive())) { return null; }
 	const faction = player.get_faction();
 	if (!#is_defined(faction) || faction.id != 'MORGANITES') { return null; }
 	const state = player.get_social_state();

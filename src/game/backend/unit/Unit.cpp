@@ -79,9 +79,26 @@ const bool Unit::NeedsOrders() const {
 
 order_t Unit::GetOrder() const { return m_order; }
 
+bool Unit::CanConvoy() const {
+	if ( m_def->m_id == "SupplyCrawler" ) { return true; }
+	if ( m_owner->GetState() != slot::Slot::SS_PLAYER ) { return false; }
+	const auto* design = m_owner->GetPlayer()->GetWorkshop().FindChoice( m_def->m_id );
+	return design && design->weapon == 20;
+}
+
+static bool IsConvoy( const order_t order ) {
+	return order >= order_t::CONVOY_NUTRIENTS && order <= order_t::CONVOY_ENERGY;
+}
+
 void Unit::SetOrder( const order_t order ) {
-	ASSERT( order == order_t::NO_ORDERS || order == order_t::HOLD || order == order_t::SENTRY || ( order == order_t::TERRAFORM && !m_work.action.empty() ) || ( order == order_t::AUTOMATE && !m_automation.command.empty() ), "Invalid native unit order" );
+	ASSERT( ( IsConvoy( order ) && CanConvoy() ) || order == order_t::NO_ORDERS || order == order_t::HOLD || order == order_t::SENTRY || ( order == order_t::TERRAFORM && !m_work.action.empty() ) || ( order == order_t::AUTOMATE && !m_automation.command.empty() ), "Invalid native unit order" );
 	m_order = order;
+}
+
+void Unit::LoseCapturedHome( const base::Base* surviving ) {
+	m_terraform_home = surviving ? surviving->m_id : 0;
+	m_home_undo = {};
+	if ( IsConvoy( m_order ) ) { SetOrder( order_t::NO_ORDERS ); }
 }
 
 void Unit::SetHomeFromProduction( const base::Base* base ) {
@@ -152,7 +169,7 @@ const std::string& Unit::GetMoraleString() const {
 
 bool Unit::CanTransfer() const {
 	return !m_animation_id && m_tile && !m_tile->IsLocked() && m_automation.command.empty() &&
-		m_work.action.empty() && !m_terraform_home;
+		m_work.action.empty() && !m_terraform_home && !IsConvoy( m_order );
 }
 
 void Unit::Transfer( GSE_CALLABLE, slot::Slot* recipient ) {
@@ -164,6 +181,7 @@ void Unit::Transfer( GSE_CALLABLE, slot::Slot* recipient ) {
 
 void Unit::SetTile( GSE_CALLABLE, map::tile::Tile* tile ) {
 	if ( m_tile && m_tile != tile ) {
+		if ( IsConvoy( m_order ) ) { SetOrder( order_t::NO_ORDERS ); }
 		// Moving deliberately abandons paid or cooperative location-bound work.
 		// No automatic refund or
 		// transferable payment token survives; event undo restores full work.
@@ -252,7 +270,7 @@ Unit* Unit::Deserialize( GSE_CALLABLE, types::Buffer& buf, UnitManager* um ) {
 	int64_t terraform_home = 0, recovery_x = 0, recovery_y = 0; bool recovery = false, seen_height = false, seen_job = false;
 	if ( buf.lenr != buf.lenw ) {
 		const auto encoded = buf.ReadInt();
-		if ( encoded < static_cast< int64_t >( order_t::NO_ORDERS ) || encoded > static_cast< int64_t >( order_t::AUTOMATE ) ) { THROW( "Invalid serialized unit order" ); }
+		if ( encoded < static_cast< int64_t >( order_t::NO_ORDERS ) || encoded > static_cast< int64_t >( order_t::CONVOY_ENERGY ) ) { THROW( "Invalid serialized unit order" ); }
 		order = static_cast< order_t >( encoded );
 		bool seen_work = false, seen_plan = false, seen_home = false, seen_recovery = false;
 		while ( buf.lenr != buf.lenw ) {
@@ -295,6 +313,10 @@ Unit* Unit::Deserialize( GSE_CALLABLE, types::Buffer& buf, UnitManager* um ) {
 	if ( !plan.command.empty() && order != order_t::AUTOMATE && order != order_t::TERRAFORM ) { THROW( "Inactive order with active automation plan" ); }
 
 	if ( order == order_t::TERRAFORM && ( work.action.empty() || work.last_turn == 0 ) ) { THROW( "Missing active unit work" ); }
+	if ( IsConvoy( order ) && def->m_id != "SupplyCrawler" ) {
+		const auto* design = slot->GetState() == slot::Slot::SS_PLAYER ? slot->GetPlayer()->GetWorkshop().FindChoice( def->m_id ) : nullptr;
+		if ( !design || design->weapon != 20 ) { THROW( "Invalid convoy unit" ); }
+	}
 	auto* unit = new Unit( GSE_CALL, um, id, def.get(), slot, tile, movement, morale, health, moved_this_turn );
 	def.release();
 	unit->m_work = work;
@@ -355,6 +377,7 @@ WRAPIMPL_DYNAMIC_GETTERS( Unit )
 	WRAPIMPL_GET_CUSTOM( "is_land", Bool, m_def->GetMovementType() == MT_LAND )
 	WRAPIMPL_GET_CUSTOM( "is_water", Bool, m_def->GetMovementType() == MT_WATER )
 	WRAPIMPL_GET_CUSTOM( "is_air", Bool, m_def->GetMovementType() == MT_AIR )
+	WRAPIMPL_GET_CUSTOM( "can_convoy", Bool, CanConvoy() )
 	{ "get_home_base_id", NATIVE_CALL( handle = m_order_handle ) {
 		N_EXPECT_ARGS( 0 ); auto* unit = *handle;
 		if ( !unit ) { GSE_ERROR( gse::EC.INVALID_CALL, "Unit no longer exists" ); }
@@ -382,6 +405,9 @@ WRAPIMPL_DYNAMIC_GETTERS( Unit )
 			auto* unit = *handle;
 			if ( !unit ) { GSE_ERROR( gse::EC.INVALID_CALL, "Unit no longer exists" ); }
 			unit->CheckLive( GSE_CALL );
+			if ( unit->GetOrder() == order_t::CONVOY_NUTRIENTS ) { return VALUE( gse::value::String,, "CONVOY_NUTRIENTS" ); }
+			if ( unit->GetOrder() == order_t::CONVOY_MINERALS ) { return VALUE( gse::value::String,, "CONVOY_MINERALS" ); }
+			if ( unit->GetOrder() == order_t::CONVOY_ENERGY ) { return VALUE( gse::value::String,, "CONVOY_ENERGY" ); }
 			return VALUE( gse::value::String,, unit->GetOrder() == order_t::AUTOMATE ? "AUTOMATE" : ( unit->GetOrder() == order_t::TERRAFORM ? "TERRAFORM" : ( unit->GetOrder() == order_t::SENTRY ? "SENTRY" : ( unit->GetOrder() == order_t::HOLD ? "HOLD" : "NO_ORDERS" ) ) ) );
 		} )
 	},
@@ -406,6 +432,9 @@ WRAPIMPL_DYNAMIC_GETTERS( Unit )
 			if ( name == "NO_ORDERS" ) { order = order_t::NO_ORDERS; }
 			else if ( name == "HOLD" ) { order = order_t::HOLD; }
 			else if ( name == "SENTRY" ) { order = order_t::SENTRY; }
+			else if ( name == "CONVOY_NUTRIENTS" && unit->CanConvoy() ) { order = order_t::CONVOY_NUTRIENTS; }
+			else if ( name == "CONVOY_MINERALS" && unit->CanConvoy() ) { order = order_t::CONVOY_MINERALS; }
+			else if ( name == "CONVOY_ENERGY" && unit->CanConvoy() ) { order = order_t::CONVOY_ENERGY; }
 			else { GSE_ERROR( gse::EC.INVALID_CALL, "Unsupported unit order: " + name ); }
 			if ( !unit->m_automation.command.empty() ) { GSE_ERROR( gse::EC.INVALID_CALL, "Cancel automation before assigning an ordinary order" ); }
 			if ( unit->GetOrder() != order ) { unit->SetOrder( order ); unit->m_um->RefreshUnit( GSE_CALL, unit ); }
@@ -537,6 +566,7 @@ WRAPIMPL_DYNAMIC_GETTERS( Unit )
 			if ( unit->m_home_revision >= std::numeric_limits< int64_t >::max() - 1 ) { GSE_ERROR( gse::EC.INVALID_CALL, "Terraforming home identities exhausted" ); }
 			unit->m_home_undo = { ++unit->m_home_revision, unit->m_terraform_home, id };
 			unit->m_terraform_home = id;
+			unit->m_um->RefreshUnit( GSE_CALL, unit );
 			return VALUE( gse::value::Int,, unit->m_home_revision );
 		} )
 	},
@@ -561,6 +591,7 @@ WRAPIMPL_DYNAMIC_GETTERS( Unit )
 				GSE_ERROR( gse::EC.INVALID_CALL, "Terraforming home receipt is stale" );
 			}
 			unit->m_terraform_home = unit->m_home_undo.previous; ++unit->m_home_revision; unit->m_home_undo.token = 0;
+			unit->m_um->RefreshUnit( GSE_CALL, unit );
 			return VALUE( gse::value::Undefined );
 		} )
 	},

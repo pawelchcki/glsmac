@@ -10,6 +10,7 @@ namespace ui {
 namespace dom {
 
 class Text;
+class Surface;
 
 class Input : public Panel, public Focusable {
 public:
@@ -34,6 +35,7 @@ private:
 	InputState m_state;
 
 	Text* m_text;
+	Surface* m_selection;
 
 	bool m_is_blink_cursor_visible = false;
 	util::Timer m_blinker;

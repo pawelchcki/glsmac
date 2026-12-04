@@ -94,7 +94,7 @@ return {
 			align: 'center',
 		});
 
-		return p.create('', 680, 442, (body, cb) => {
+		const dialog = p.create('', 680, 442, (body, cb) => {
 
 			this.body = body;
 			const screen = this;
@@ -156,7 +156,8 @@ return {
 			}
 
 		});
-
+		#include('base_screen/viewport')(this,dialog,p);
+		return dialog;
 	},
 
 	set: (data) => {
@@ -166,14 +167,16 @@ return {
 		const owner = base.get_owner();
 		const faction = owner.get_faction();
 
+		const editing_queue = this.queue_live == true && this.base_id == base.id && this.queue_editor != null;
 		this.base_id = base.id;
 		this.base = base;
+		if (#is_defined(this.sections.top_buttons) && #typeof(base.get_governor) == 'Callable') { this.sections.top_buttons.set(base); }
 		if (#is_defined(this.rename_controller) && this.rename_controller != null) { this.rename_controller.refresh(); }
 
 		const intake = base.get_intake();
 		const consumption = base.get_consumption();
 
-		this.hide_production_selection();
+		if (!editing_queue) { this.hide_production_selection(); }
 		this.hide_citizen_selection();
 
 		this.sections.nutrients.set({
@@ -194,17 +197,11 @@ return {
 		const ecology = game.get('city_eco_damage');
 		this.sections.game_state.set({
 			year: game.get_year(),
-			energy: 0, // TODO
+			energy: #typeof(owner.get_energy_state) == 'Callable' ? owner.get_energy_state().credits : 0,
 			ecodamage: #is_defined(ecology) ? ecology(game,base,intake.MINERALS) : 0,
 		});
 
-		let facilities = [];
-		const ff = base.get_facilities();
-		for (f in ff) {
-			facilities :+ff[f].name;
-		}
-
-		this.sections.facilities.set(facilities);
+		this.sections.facilities.set(base.get_facilities(), base);
 
 		const resource_data = {
 			nutrients: {
@@ -236,6 +233,9 @@ return {
 	},
 
 	on_hide: () => {
+		const bottom = this.sections.bottom_bar;
+		if (#is_defined(bottom.parts) && #is_defined(bottom.parts.support) && #typeof(bottom.parts.support.close) == 'Callable') { bottom.parts.support.close(); }
+		if (#is_defined(this.sections.facilities) && #is_defined(this.sections.facilities.actions)) { this.sections.facilities.actions.close(); }
 		if (#is_defined(this.rename_controller) && this.rename_controller != null) { this.rename_controller.cancel(); }
 		this.hide_citizen_selection();
 		this.sections.bottom_bar.frame.hide();
@@ -316,7 +316,7 @@ return {
 			this.production_selection_base_id = null;
 			this.sections.buttons.show_default();
 			for (s in this.sections) {
-				if (!#is_defined(this.production_selection_no_hiding[s])) {
+				if (!#is_defined(this.production_selection_no_hiding[s]) && !(s == 'energy' && this.compact)) {
 					this.sections[s].body.show();
 				}
 			}
@@ -476,27 +476,24 @@ return {
 			base.get_owner().id != this.p.game.get_player().id || #typeof(base.workshop_hurry_quote) != 'Callable') { return; }
 		const quote = base.workshop_hurry_quote(); if (quote == null) { return; }
 		const turn = this.p.game.get_turn(); const owner = base.get_owner().id;
-		const s = {modal: null}; s.ui = this.p.ui;
-		s.live = () => { return screen.is_open && screen.base == base && screen.p.game.get_turn() == turn && screen.p.game.get_player().id == owner; };
-		const dialog = #include('../workshop/modal')(s);
-		const done = () => { dialog.close(); screen.queue_editor = null; };
-		this.queue_editor = done;
 		let project = quote.project;
 		for (row of this.get_production_choices()) { if (row.id == quote.project) { project = row.name; } }
-		const lines = [base.name + ' can complete ' + project + ' rapidly at an energy cost of ' + #to_string(quote.cost) + '.',
-			'We have ' + #to_string(quote.credits) + ' energy credits in reserve.'];
-		if (quote.credits < quote.cost) { dialog.notice('OPERATIONS DIRECTOR', lines, done); return; }
-		dialog.confirm('OPERATIONS DIRECTOR', lines, 'Spend ' + #to_string(quote.cost) + ' energy credits.', () => {
-			done(); screen.p.game.event('workshop_hurry', {base: base, expected: quote, turn_id: turn});
-		}, done);
+		this.queue_editor = #include('base_screen/hurry')(this.p.ui, base, quote, project,
+			() => { return screen.is_open && screen.base == base && screen.p.game.get_turn() == turn && screen.p.game.get_player().id == owner; },
+			() => { screen.queue_editor = null; }, (payment) => {
+				const request = {turn_id: turn, expected: quote}; request.base = base;
+				if (#is_defined(payment)) { request.payment = payment; }
+				screen.p.game.event('workshop_hurry', request);
+			});
 	},
 
-	show_queue: () => {
+	show_queue: (index, context) => {
 		if (!this.is_open || this.production_selection != null || this.queue_editor != null) { return; }
 		const base = this.base; const screen = this;
 		if (base == null || base.get_owner().id != this.p.game.get_player().id || #typeof(base.get_production_queue) != 'Callable') { return; }
+		this.queue_live = true;
 		this.queue_editor = #include('base_screen/queue')(this.p, base, this.get_production_choices(),
-			() => { return screen.is_open && screen.base == base; }, () => { screen.queue_editor = null; });
+			() => { return screen.is_open && screen.base == base; }, () => { screen.queue_live = false; screen.queue_editor = null; }, index, (row) => { const pane = screen.sections.bottom_bar.parts.queue; if (#typeof(pane.highlight) == 'Callable') { pane.highlight(row); } },context);
 	},
 
 	show_workshop: () => {

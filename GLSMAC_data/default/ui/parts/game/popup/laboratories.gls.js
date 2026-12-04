@@ -19,6 +19,29 @@ return {
 		this.target = this.body.text({class: 'game-popup-text', text: input.target, left: 15, top: 50});
 		this.accumulated = this.body.text({class: 'game-popup-text', text: input.definition.accumulated + ': ' + #to_string(input.accumulated) + (#is_defined(input.cost) && input.cost > 0 ? ' / ' + #to_string(input.cost) : ''), left: 15, top: 88});
 		this.per_turn = this.body.text({class: 'game-popup-text', text: input.definition.per_turn + ': ' + #to_string(input.per_turn), left: 15, top: 120});
+		if (#is_defined(input.rules) && #is_defined(input.rules[input.diagram])) {
+			const graph = this.body.panel({class: 'game-popup-block', top: 33, right: 10, width: 395, height: 116});
+			const draw_card = (id) => {
+				input.diagram = id;
+				const entry = input.rules[id]; graph.clear();
+				graph.text({class: 'game-popup-text', align: 'top center', top: 2, text: entry.name});
+				const links = (left) => {
+					const column = graph.scrollview({left: left ? 2 : 199, width: 194, top: 24, bottom: 2, has_hscroll: false, vscroll_class: 'default-scroll-v'});
+					let y = 0;
+					for (other of input.rules) {
+						const dest = other.id + 0;
+						const adjacent = left ? entry.prerequisites : other.prerequisites;
+						const match = left ? dest : id;
+						if (adjacent[0] == match || adjacent[1] == match) {
+							const link = column.button({class: 'game-popup-button', left: 1, right: 1, top: y, height: 24, text: other.name});
+							link.on('click', () => { if (this.active && generation == this.generation) { draw_card(dest); } return true; }); y += 25;
+						}
+					}
+				};
+				links(true); links(false);
+			};
+			draw_card(input.diagram);
+		}
 		this.content = this.body.panel({class: 'game-popup-block', top: 155, left: 10, right: 10, height: 141});
 		const render = (tab, top) => {
 			this.content.clear();

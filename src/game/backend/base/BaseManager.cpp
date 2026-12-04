@@ -11,6 +11,9 @@
 #include "Base.h"
 #include "PopDef.h"
 #include "FacilityDef.h"
+#include "SecretProjects.h"
+#include <algorithm>
+#include "game/backend/technology/Table.h"
 #include "production/Facility.h"
 
 #include "gse/context/Context.h"
@@ -355,6 +358,23 @@ void BaseManager::PushUpdates() {
 WRAPIMPL_BEGIN( BaseManager )
 	WRAPIMPL_PROPS
 	WRAPIMPL_TRIGGERS
+		{ "get_editable_facilities", NATIVE_CALL( this ) {
+			N_EXPECT_ARGS( 0 );
+			std::vector<const FacilityDef*> definitions;
+			for ( const auto& [id, def] : m_base_facilitydefs ) {
+				if ( !IsSecretProject( id ) ) { definitions.push_back( def ); }
+			}
+			std::ranges::sort( definitions, []( const auto* a, const auto* b ) {
+				return std::tie( a->m_render_info.file, a->m_id ) < std::tie( b->m_render_info.file, b->m_id );
+			} );
+			gse::value::array_elements_t rows;
+			for ( const auto* def : definitions ) {
+				rows.push_back( VALUEEXT( gse::value::Object, GSE_CALL, {
+					{ "id", VALUE( gse::value::String,, def->m_id ) }, { "name", VALUE( gse::value::String,, def->m_name ) }
+				} ) );
+			}
+			return VALUE( gse::value::Array,, rows );
+		} ) },
 		{
 			"define_pop",
 			NATIVE_CALL( this ) {
@@ -456,7 +476,16 @@ WRAPIMPL_BEGIN( BaseManager )
 				N_GETPROP( render, def, "render", Object );
 				const auto r = RenderInfo::FromValue( GSE_CALL, render );
 
-				DefineFacility( new FacilityDef( id, name, description, cost, r, cost_rows ) );
+				N_GETPROP_OPT( int64_t, maintenance, def, "maintenance", Int, 0 );
+				N_GETPROP_OPT( int64_t, prerequisite, def, "prerequisite", Int, -1 );
+				N_GETPROP_OPT( gse::value::array_elements_t, grants, def, "grants", Array, {} );
+				if ( maintenance < 0 || prerequisite < -2 || prerequisite >= technology::Table::COUNT || grants.size() > 256 ) { GSE_ERROR( gse::EC.GAME_ERROR, "Invalid facility rules" ); }
+				std::vector< std::string > grant_ids;
+				for ( const auto* grant : grants ) {
+					if ( grant->type != gse::VT_STRING ) { GSE_ERROR( gse::EC.GAME_ERROR, "Invalid facility grant" ); }
+					grant_ids.push_back( static_cast< const gse::value::String* >( grant )->value );
+				}
+				DefineFacility( new FacilityDef( id, name, description, cost, r, cost_rows, maintenance, prerequisite, std::move( grant_ids ) ) );
 
 				return VALUE( gse::value::Undefined );
 			} )
@@ -527,7 +556,7 @@ WRAPIMPL_BEGIN( BaseManager )
 					owner->GetSlot(),
 					owner->GetFaction(),
 					tile,
-					m_name,
+					name,
 					facilities,
 					{}
 				);

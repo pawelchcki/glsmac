@@ -427,7 +427,8 @@ return {
 				if (!object.is_immovable) {
 					this.movement_label = f_line(object.movement > 0.0 ? 'Moves: ' + this.format_movement(object.movement) : 'ALREADY MOVED', 12, 'left');
 				}
-				if (this.rendered_order != 'NO_ORDERS' && this.rendered_order != 'HOLD' && this.rendered_order != 'SENTRY' && this.rendered_order != 'TERRAFORM' && this.rendered_order != 'AUTOMATE') { throw Error('Unknown unit order: ' + this.rendered_order); }
+				const convoy = #include('../../../../game/crawler').resource_for(this.rendered_order);
+				if (convoy == null && this.rendered_order != 'NO_ORDERS' && this.rendered_order != 'HOLD' && this.rendered_order != 'SENTRY' && this.rendered_order != 'TERRAFORM' && this.rendered_order != 'AUTOMATE') { throw Error('Unknown unit order: ' + this.rendered_order); }
 				let label = this.rendered_order == 'SENTRY' ? 'SENTRY' : (this.rendered_order == 'HOLD' ? 'HOLD' : 'NO ORDERS');
 				if (this.rendered_order == 'TERRAFORM') {
 					const state = object.get_terraforming(); const rule = work.describe(this.p.game, object, state.action);
@@ -436,12 +437,11 @@ return {
 				if (this.rendered_order == 'AUTOMATE') {
 					const plan = object.get_automation(); label = this.plan_label(plan.command);
 				}
+				if (convoy != null) { label = 'CONVOY ' + convoy; }
 				this.order_label = f_line(label, 12, 'left');
 				if (#typeof(object.get_home_base_id) == 'Callable') {
-					const home = object.get_home_base_id();
-					if (home > 0) {
-						for (city of this.p.game.get_bm().get_bases()) { if (city.id == home) { f_line(city.name, 12, 'left'); } }
-					}
+					this.rendered_home = object.get_home_base_id();
+					f_line(#include('../../../../game/unit_home')(this.p.game,object), 12, 'left');
 				}
 				if (this.rendered_order == 'TERRAFORM' && this.rendered_work.required_work > 0) {
 					this.work_progress_label = f_line(work_progress.text(this.rendered_work,this.rendered_cohort), 11, 'left');
@@ -597,6 +597,7 @@ return {
 			if (e.code == 'B' && e.modifiers == {} && !this.p.modules.popup.is_shown()) {
 				return this.start_colony_action();
 			}
+			if (e.code == 'H' && e.modifiers == {ctrl:true} && this.is_turn_active) { return p.modules.menu.unit_logistics('set_unit_home'); }
 			if (e.code == 'D' && e.modifiers == {shift: true}) { return this.disband.open(); }
 			return false;
 		});
@@ -659,7 +660,7 @@ return {
 				let plan = null; if (#typeof(unit.get_automation) == 'Callable') { plan = unit.get_automation(); }
 				let signature = null;
 				if (#is_defined(unit.get_terraforming().job)) { signature = work_progress.signature(p.game,unit); }
-				if (unit.movement != this.rendered_movement || unit.get_order() != this.rendered_order || unit.get_terraforming() != this.rendered_work || plan != this.rendered_plan || signature != this.rendered_work_signature) { this.set_lines(unit); }
+				if ((#typeof(unit.get_home_base_id) == 'Callable' && unit.get_home_base_id() != this.rendered_home) || unit.movement != this.rendered_movement || unit.get_order() != this.rendered_order || unit.get_terraforming() != this.rendered_work || plan != this.rendered_plan || signature != this.rendered_work_signature) { this.set_lines(unit); }
 			}
 			return true;
 		});

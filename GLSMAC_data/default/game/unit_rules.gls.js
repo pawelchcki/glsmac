@@ -57,6 +57,17 @@ return {
 				combat: {kind: mode == 0 ? 'conventional' : 'civilian', offense: offense, defense: defense, reactor: 1},
 			};
 		}
+		let crawler = null;
+		if (#sizeof(rows) > 6 && #sizeof(weapons) > 20 && field(rows[6], 2) == field(weapons[20], 1)) {
+			const row = rows[6];
+			const c = find(chassis, 0, field(row, 1)).row;
+			const w = find(weapons, 1, field(row, 2)).row;
+			const a = find(armors, 1, field(row, 3)).row;
+			crawler = {id:'SupplyCrawler', name:field(row,0), prerequisite:field(row,7),
+				movement:integer(c,8,1,8), weapon_mode:integer(w,3,0,14),
+				declared_rows:integer(row,5,0,100), chassis_cost:integer(c,12,1,32), weapon_cost:integer(w,4,1,32), armor_cost:integer(a,4,1,32),
+				combat:{kind:'civilian', offense:0, defense:integer(a,2,1,99), reactor:1}};
+		}
 		let sea_former = null;
 		// Foil is the fourth installed chassis. Compact legacy source profiles may
 		// omit naval components; they do not acquire an invented fallback hull.
@@ -80,7 +91,7 @@ return {
 			if (normal_name == '' || native_name == '') { throw Error('Missing SMAC morale name'); }
 			standard :+ {name: normal_name}; native :+ {name: native_name};
 		}
-		return {definitions: definitions, probe_team: #include('./probe_rules').parse(document), sea_former: sea_former, standard_morale: standard, native_morale: native};
+		return {definitions: definitions, crawler: crawler, probe_team: #include('./probe_rules').parse(document), sea_former: sea_former, standard_morale: standard, native_morale: native};
 	},
 	materialize_sea_former: (um, rules) => {
 		if (!#is_defined(rules.sea_former) || rules.sea_former == null) { return null; }

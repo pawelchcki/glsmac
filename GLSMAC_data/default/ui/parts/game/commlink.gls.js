@@ -105,7 +105,7 @@ return (p) => {
 		} else if (state.welcome) {
 			state.welcome = false;
 			const done = (i) => { close(!state.resume_turn); if (state.resume_turn) { state.resume_turn = false; game.event('complete_turn', {}); } };
-			show({id: 'governor', title: 'Planetary Governor', message: 'You have been elected Planetary Governor.', rows: [], buttons: [{label: 'OK', run: done}]});
+			council.welcome(done);
 		} else if (state.resume_turn) {
 			state.resume_turn = false; close(false); game.event('complete_turn', {});
 		} else { close(state.council); }

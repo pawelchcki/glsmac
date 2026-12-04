@@ -53,6 +53,10 @@ const proposal = (game, player) => {
 			if (project != null && project.type == 'unit' && project.unit_id == 'Formers') { return null; }
 			// Computer switch-loss behavior above the uncharged opening range,
 			// other project categories, sea bases and growth decisions are gaps.
+			if (player.get_faction().id == 'UNIVERSITY' && base.get_tile().is_land && base.has_facility('HEADQUARTERS') &&
+				production.choice_id == 'RECYCLING_TANKS' && production.minerals <= 13 && #sizeof(base.get_production_queue()) == 0) {
+				if (selected == null || base.id < selected.id) { selected = base; }
+			}
 			if (base.get_tile().is_land && base.get_size() == 1 && !base.has_facility('SKUNKWORKS') &&
 				production.minerals >= 0 && production.minerals <= 10 && project != null && project.type == 'unit' &&
 				project.unit_id == 'ColonyPod' && project.population_cost >= base.get_size()) {
@@ -81,7 +85,7 @@ return {
 			game.on('turn', (turn) => {
 				if (game.is_master() && offline(game) && game.get_turn() > 1 && game.get('technologies_initialized') == true) {
 					for (player of game.get_players()) {
-						if (player.type == 'computer') { game.event('computer_base_production', {player_id: player.id + 0, turn_id: game.get_turn() + 0}); }
+						if (player.type == 'computer' && (#typeof(player.is_alive) != 'Callable' || player.is_alive())) { game.event('computer_base_production', {player_id: player.id + 0, turn_id: game.get_turn() + 0}); }
 					}
 				}
 			});

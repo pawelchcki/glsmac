@@ -2,6 +2,7 @@ const starvation = #include('../base_starvation');
 return {
 
 	validate: (e) => {
+		if (#include('../transcendence').winner(e.game) != null) { return 'Ascent to Transcendence completed'; }
 		if (e.caller != 0) {
 			return 'Only host can advance turn';
 		}

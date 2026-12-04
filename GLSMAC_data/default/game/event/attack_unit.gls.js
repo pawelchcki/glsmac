@@ -17,7 +17,8 @@ const get_spawn_descriptor = (unit) => {
 	const order = unit.get_order();
 	// Ordinary orders need no additional work/automation payload. Those
 	// separate lifecycles are not reconstructed by this casualty descriptor.
-	if (order == 'NO_ORDERS' || order == 'HOLD' || order == 'SENTRY') { descriptor.order = order; }
+	if (order == 'NO_ORDERS' || order == 'HOLD' || order == 'SENTRY' || #include('../crawler').resource_for(order) != null) { descriptor.order = order; }
+	if (#typeof(unit.get_home_base_id) == 'Callable' && unit.get_home_base_id() > 0) { descriptor.home = unit.get_home_base_id(); }
 	return descriptor;
 };
 
@@ -125,6 +126,11 @@ return {
 		const psi = is_psi(attacker, 'offense') || is_psi(defender, 'defense');
 		let attack_power = get_unit_attack_power(attacker, psi);
 		let defence_power = get_unit_defence_power(defender, psi);
+		const tile = defender.get_tile();
+		if (!psi && attacker.is_land == true && #typeof(tile.get_base) == 'Callable') {
+			const city = tile.get_base();
+			if (city != null && city.get_owner().id == defender.owner && city.has_facility('PERIMETER_DEFENSE')) { defence_power = defence_power * 2.0; }
+		}
 		// Declared application stacking multiplies the two documented bonuses.
 		// Exact original terrain/psi/stacking odds require independent probes.
 		const support = #include('../terraforming_support').defense(e.game,defender);
@@ -190,6 +196,13 @@ return {
 		if (e.resolved.defender_dead) {
 			defender_spawn = get_spawn_descriptor(defender);
 		}
+		for (side of ['attacker', 'defender']) {
+			const unit = e.data[side];
+			const order = unit.get_order();
+			if (#include('../crawler').resource_for(order) != null) {
+				applied.backup[side + '_convoy'] = order; unit.set_order('NO_ORDERS');
+			}
+		}
 		for (step of e.resolved.sequence) {
 			const s = step;
 			if (step[0]) {
@@ -248,6 +261,7 @@ return {
 			e.game.event('spawn_unit', a.backup.attacker);
 		}
 		else {
+			if (#is_defined(a.backup.attacker_convoy)) { e.data.attacker.set_order(a.backup.attacker_convoy); }
 			e.data.attacker.movement = a.backup.attacker_movement;
 			e.data.attacker.health = a.backup.attacker_health;
 		}
@@ -256,6 +270,7 @@ return {
 			e.game.event('spawn_unit', a.backup.defender);
 		}
 		else {
+			if (#is_defined(a.backup.defender_convoy)) { e.data.defender.set_order(a.backup.defender_convoy); }
 			e.data.defender.health = a.backup.defender_health;
 		}
 	},

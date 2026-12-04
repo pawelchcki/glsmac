@@ -46,7 +46,10 @@ void Game::PresentWorkshopNotice( GSE_CALLABLE, const event::Event* event, gse::
 	if ( ( name != "advance_research" && name != "credit_research_income" && name != "process_base_production" ) || !applied || applied->type != gse::VT_OBJECT ) { return; }
 	auto* notice = static_cast< gse::value::Object* >( applied )->Get( "notice" );
 	if ( !notice || notice->type != gse::VT_OBJECT ) { return; }
-	try { Trigger( GSE_CALL, name == "process_base_production" ? "workshop_built" : "workshop_proposal", static_cast< gse::value::Object* >( notice ) ); }
+	auto* report = static_cast< gse::value::Object* >( notice );
+	const auto channel = name != "process_base_production" ? "workshop_proposal" :
+		report->value.contains( "city_item" ) ? "city_production_built" : "workshop_built";
+	try { Trigger( GSE_CALL, channel, report ); }
 	catch ( const std::exception& error ) { MTModule::Log( "Workshop listener failed: " + std::string( error.what() ) ); }
 }
 

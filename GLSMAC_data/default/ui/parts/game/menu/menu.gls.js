@@ -183,6 +183,7 @@ return {
 		#include('unit_orders')(this, p);
 		#include('terraform_orders')(this, p);
 		#include('colony_orders')(this, p);
+		#include('unit_logistics')(this, p);
 		#include('disband_orders')(this, p);
 		#include('research_orders')(this, p);
 		#include('base_operations')(this, p);
@@ -244,11 +245,16 @@ return {
 	refresh_action: () => {
 		let former = false;
 		let colony = false;
-		let colony_base = false;
+		let colony_base = false; let home = false; let convoy = false;
 		if (this.game != null && this.selected_unit_id != null) {
 			const units = this.game.get_um();
 			if (units.has_unit(this.selected_unit_id)) {
 				const unit = units.get_unit(this.selected_unit_id);
+				if (#typeof(unit.get_home_base_id) == 'Callable') {
+					const city = unit.get_tile().get_base();
+					home = city != null && city.get_owner().id == unit.owner && unit.owner == this.game.get_player().id;
+					convoy = unit.can_convoy == true && city == null;
+				}
 				former = unit.get_def().can_terraform;
 				colony = unit.def == 'ColonyPod' && unit.is_land;
 				colony_base = colony && unit.get_tile().get_base() != null;
@@ -264,7 +270,7 @@ return {
 			else {
 				const omit = (former && row.entry.omit_for_former) || (colony && row.entry.omit_for_colony) || (!colony && row.entry.only_for_colony) ||
 					(colony_base && row.entry.only_for_free_colony) || (!colony_base && row.entry.only_for_base_colony);
-				if (!omit) {
+				if (!omit && (!#is_defined(row.entry.logistics_action) || (row.entry.logistics_action == 'set_unit_home' ? home : convoy))) {
 					row.visible = true;
 					if (separator != null && has_visible) { separator.visible = true; }
 					separator = null; has_visible = true;

@@ -123,6 +123,48 @@ def project(suite, case, cp):
         assertions.append(('f.contacts()', [[bool(value & 8) for value in balances[f'player:{i}']['status'][1:]] for i in range(1,8)]))
     if suite == 'salvage-vote':
         assertions.append(('f.credits()', [balances[f'player:{i}']['energy'] for i in range(1,8)]))
+    if suite in ('council-locations', 'governor-cooldown', 'governor-vote', 'governor-charter-choice', 'incoming-governor'):
+        screen = None
+        rows = paint.get('rows', paint.get('choices', []))
+        if paint.get('seats'):
+            screen = 'board'
+            seats = paint['seats']
+            assertions.append(('ui.seats', [s['id'].upper() for s in seats]))
+            if all('choice' in s for s in seats):
+                assertions.append(('ui.votes', [(s['choice'] or {}).get('text', '') for s in seats]))
+            effect = paint.get('effect')
+            if isinstance(effect, dict):
+                assertions.append(('ui.effect', effect['text']))
+            heading = paint.get('motion', {}).get('text', paint.get('proposal'))
+            if heading:
+                assertions.append(('ui.title', heading))
+            if isinstance(paint.get('outcome'), dict):
+                assertions.append(('ui.outcome', paint['outcome']['text']))
+            tally = paint.get('tally') or {}
+            if tally:
+                groups = ('yea', 'nay') if 'yea' in tally else LEADERS
+                lines = [tally[k]['text'] for k in groups if k in tally]
+                if lines:
+                    assertions.append(('ui.tallies', lines))
+        elif name == 'turn-complete-yang-call' or name == 'governor-welcome':
+            screen = 'incoming' if name == 'turn-complete-yang-call' else 'welcome'
+            assertions.append(('ui.lines', [line['text'] for line in paint['message']]))
+        elif rows and (rows[0].get('label', rows[0].get('id', '')).upper() == 'ABSTAIN'):
+            screen = 'candidates'
+            assertions.append(('ui.rows', [row.get('label', row.get('id')).upper() for row in rows]))
+            assertions.append(('ui.row_rectangles', [row['bounds'] for row in rows]))
+        elif name == 'open-council':
+            screen = 'agenda'
+            assertions.append(('ui.title', paint['caption']))
+        if screen is not None:
+            command.append(f"ui = f.dialog('{screen}');")
+            buttons = paint.get('buttons', {})
+            if buttons:
+                assertions.append(('ui.buttons', [k.upper() for k in sorted(buttons, key=lambda k: buttons[k][0])]))
+            if screen in ('board', 'candidates'):
+                controls = sorted(buttons.values(), key=lambda box: box[0]) or [paint.get('vote', paint.get('ok'))]
+                if all(isinstance(box, list) for box in controls):
+                    assertions.append(('ui.rectangles', controls))
     if assertions:
         command.append('v = f.view();')
     if assertions:
@@ -143,7 +185,7 @@ def generate(suite, case, observation):
     if not expected:
         raise ValueError(f"Empty candidate projection for {case['id']}")
     commands.extend(['f.retire();', f"#print({literal('COUNCIL_MATCH ' + case['id'])});"])
-    source = "const fixture = #include('./_council_fixture');\nconst agenda = (v) => { const names = []; for (row of v.agenda) { names :+ #uppercase(row.label); } return names; };\n" + '\n'.join(commands)
+    source = "const fixture = #include('./_council_fixture');\nlet ui = null;\nconst agenda = (v) => { const names = []; for (row of v.agenda) { names :+ #uppercase(row.label); } return names; };\n" + '\n'.join(commands)
     return source, expected
 
 

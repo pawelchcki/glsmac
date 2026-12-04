@@ -22,6 +22,21 @@ return {
 	apply: (e) => {
 		const base = e.data.base;
 		const receipt = base.process_production(e.data.turn_id, e.data.minerals);
+		receipt.expected = base.get_production();
+		if (receipt.added_facility != '' || #is_defined(receipt.unit_receipt)) {
+			const completed = receipt.previous.choice_id;
+			let name = completed;
+			for (choice of base.get_owner().get_production_choices()) { if (choice.id == completed) { name = choice.name + ''; } }
+			let waiting = #sizeof(base.get_production_queue());
+			if (#is_defined(receipt.previous.waiting) && base.get_production().choice_id != '') { waiting++; }
+			let project = false;
+			if (receipt.added_facility != '') {
+				const facilities = base.get_facilities(true); const facility = facilities[receipt.added_facility];
+				name = facility.name + ''; project = facility.project == true;
+			}
+			receipt.notice = {player_id:base.get_owner().id + 0,base_id:base.id + 0,base_name:base.name + '',
+				city_item:completed, governor:base.get_governor().flags >= 128, name:name, project:project, facility:receipt.added_facility, waiting:waiting, year:e.game.get_year()};
+		}
 		if (#is_defined(receipt.unit_id)) {
 			const player = base.get_owner();
 			const unit = e.game.get_um().get_unit(receipt.unit_id);
@@ -32,6 +47,7 @@ return {
 	},
 
 	rollback: (e) => {
+		if (e.data.base.get_production() != e.applied.expected) { throw Error('Base production receipt is stale'); }
 		if (#is_defined(e.applied.unit_receipt)) {
 			e.data.base.rollback_unit_production(e.applied.unit_receipt);
 		} else {

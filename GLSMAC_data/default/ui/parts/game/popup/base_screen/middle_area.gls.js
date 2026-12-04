@@ -68,6 +68,8 @@ return {
 	},
 
 	set: (data) => {
+		if (#is_defined(this.pages.psych) && #typeof(this.pages.psych.set) == 'Callable') { this.pages.psych.set(data); }
+		if (#is_defined(this.pages.support) && #typeof(this.pages.support.set) == 'Callable') { this.pages.support.set(data); }
 		this.pages.resource.set({
 			base: data.base,
 		});

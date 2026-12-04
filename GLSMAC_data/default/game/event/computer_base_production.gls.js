@@ -8,7 +8,7 @@ const validate = (e) => {
 	if (#typeof(e.data.player_id) != 'Int' || #typeof(e.data.turn_id) != 'Int') { return 'Computer production requires integer identities'; }
 	if (!e.game.is_started() || e.data.turn_id <= 1 || e.data.turn_id != e.game.get_turn()) { return 'Computer production requires the current ordinary turn'; }
 	const player = resolve(e.game, e.data.player_id);
-	if (player == null || player.type != 'computer') { return 'Computer production requires a live computer participant'; }
+	if (player == null || player.type != 'computer' || (#typeof(player.is_alive) == 'Callable' && !player.is_alive())) { return 'Computer production requires a live computer participant'; }
 	if (e.game.get('technologies_initialized') != true) { return 'Computer production requires initialized technologies'; }
 	const previous = e.game.get(policy.key(player.id));
 	if (#is_defined(previous) && previous.turn_id >= e.data.turn_id) { return 'Computer production already processed this turn'; }
@@ -37,7 +37,7 @@ return {
 				receipt.expected = plan.base.get_production();
 			} catch { : (failure) => {
 				if (receipt.added_choice != '') { player.remove_production_choice(receipt.added_choice); }
-				throw failure;
+				throw Error(failure.reason);
 			} }
 		}
 		e.game.set('computer_production_next_receipt', receipt.token + 0);

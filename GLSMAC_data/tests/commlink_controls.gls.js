@@ -8,7 +8,7 @@ behavior.scenario('Commlink selection is local until OK and stale rows cannot re
 	game.get_player = (id) => { return id == 1 ? peer : me; }; game.get_turn = () => { return 1; };
 	const state = {flags: 8, sent: [], dip: {stage: 'closed', peer: 1, revision: 1, choices: []},
 		council: {eligible: true, phase: 'idle', agenda: [{id: 0, label: 'Elect Planetary Governor', effect: ''}],
-			seats: [{id: 0, weight: 1, vote: 0}, {id: 1, weight: 2, vote: 2}], candidates: [0, 1], revision: 1, proposal: 0, convener: 0, governor: (0 - 1), yea: 0, nay: 0}};
+			seats: [{id: 0, weight: 1, vote: 0}, {id: 1, weight: 2, vote: 2}], candidates: [0, 1], totals:[0,2], revision: 1, proposal: 0, convener: 0, governor: (0 - 1), yea: 0, nay: 0}};
 	game.diplomacy = {view: (id) => { return state.dip; }, flags: (a, b) => { return state.flags; }};
 	game.council = {view: (id) => { return state.council; }, revision: () => { return state.council.revision; }, validate: (a, t, r, k, v) => { return undefined; }};
 	game.diplomacy.allied_report = (a, b) => { test.assert(a == 0 && b == 1); return {bases: [{name: 'The Hive', population: 2, project: 'Colony Pod', minerals: 6}], units: [{definition: 'Scout Patrol', x: 1, y: 3}]}; };

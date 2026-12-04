@@ -90,6 +90,7 @@ const sync = (game, player, before, after) => {
 };
 const undo = (game, player, receipt) => {
 	if (player.get_workshop() != receipt.expected) { throw Error('Workshop catalog changed after the command'); }
+	if (receipt.crawler == true) { player.remove_production_choice('SUPPLY_CRAWLER'); }
 	if (#is_defined(receipt.facilities)) {
 		for (id of receipt.facilities) { player.remove_production_choice(id); }
 	}
@@ -125,6 +126,14 @@ const discovery = (game, player, token) => {
 	const owned = technologies(game, player);
 	const changed = policy(game, 'research', {state: state(game, player), technologies: owned, discovery: token});
 	const catalog = publish(game, player, player.get_workshop(), changed.state, owned);
+	const crawler = game.get('supply_crawler_rule');
+	if (#is_defined(crawler) && crawler.prerequisite == token) {
+		let missing = true; for (choice of player.get_production_choices()) { if (choice.id == 'SUPPLY_CRAWLER') { missing = false; } }
+		if (missing) {
+			try { player.add_production_choice('SUPPLY_CRAWLER',#include('crawler').recipe(crawler)); catalog.crawler = true; }
+			catch { : (err) => { undo(game,player,catalog); throw Error(err.reason); } }
+		}
+	}
 	return {catalog: catalog, proposal: changed.proposal};
 };
 const initialize = (game, player) => {

@@ -21,7 +21,7 @@ const append_groups = (result, items, ranges, exclusions) => {
 			if (index >= #sizeof(items)) { throw Error('Missing installed in-game source slot'); }
 			let include = true;
 			for (excluded of exclusions) { if (excluded == index) { include = false; } }
-			if (include) { result :+ items[index]; }
+			if (include || #is_defined(items[index].logistics_action)) { result :+ items[index]; }
 		}
 	}
 };
@@ -40,6 +40,11 @@ return (id, source, terrain) => {
 		entry.only_for_colony = id == 'ACTION' && (entry.source_index == 0 || entry.source_index == 1);
 		entry.only_for_free_colony = id == 'ACTION' && entry.source_index == 0;
 		entry.only_for_base_colony = id == 'ACTION' && entry.source_index == 1;
+		if (id == 'ACTION') {
+			const text = #uppercase(entry.label);
+			if (text == 'SET HOME BASE') { entry.logistics_action = 'set_unit_home'; }
+			if (text == 'CONVOY RESOURCES' || text == 'SUPPLY CONVOY' || text == 'SUPPLY CONVOY...' || text == 'CONVOY RESOURCES...') { entry.logistics_action = 'unit_convoy'; }
+		}
 		items :+ entry;
 	}
 	const result = [];

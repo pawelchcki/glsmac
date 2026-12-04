@@ -3,6 +3,7 @@ const starvation = #include('../base_starvation');
 return {
 
 	validate: (e) => {
+		if (#include('../transcendence').winner(e.game) != null) { return 'Ascent to Transcendence completed'; }
 		if (probes.pending(e.game) != null) { return 'Acknowledge the Operations Director report'; }
 		if (starvation.pending(e.game)) { return 'Confirm pending starvation before completing turn'; }
 		if (e.game.has_pending_actions(e.caller)) { return 'Wait for accepted unit actions to finish'; }
