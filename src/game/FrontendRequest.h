@@ -31,6 +31,7 @@ public:
 		FR_ERROR,
 		FR_UPDATE_TILES,
 		FR_TURN_STATUS,
+		FR_HOTSEAT_HANDOFF,
 		FR_TURN_ADVANCE,
 		FR_FACTION_DEFINE,
 		FR_SLOT_DEFINE,
@@ -92,6 +93,7 @@ public:
 	typedef std::vector< std::pair< std::string, size_t > > tile_yields_t;
 
 	union {
+		struct { size_t slot; } hotseat;
 		struct {
 			const std::string* reason;
 		} quit;

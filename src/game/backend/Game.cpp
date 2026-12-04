@@ -1,4 +1,5 @@
 #include "Game.h"
+#include "victory/HallOfFame.h"
 #include "persistence/SavedWorld.h"
 #include <memory>
 
@@ -295,7 +296,21 @@ void Game::Iterate() {
 				std::lock_guard guard( m_startup_mutex );
 				if ( generation != m_startup_generation || !m_state ) { return; }
 
-				if ( m_state->IsMaster() ) {
+				if ( m_saved_world ) {
+					try {
+						m_saved_world->RestoreActors( GSE_CALL, *this );
+						InitComplete( GSE_CALL );
+						if ( !IsRunning() ) { return; }
+						m_saved_world->RestoreProgress( GSE_CALL, *this );
+						m_saved_world.reset();
+						auto fr = FrontendRequest( FrontendRequest::FR_TURN_ADVANCE );
+						fr.data.turn_advance.turn_id = GetTurnId();
+						AddFrontendRequest( fr );
+						SetTurnStatus( m_player->IsTurnCompleted() ? turn::TS_WAITING_FOR_PLAYERS : turn::TS_TURN_ACTIVE );
+						RestoreSavedSelection();
+					} catch ( const std::exception& error ) { InitFailed( error.what() ); return; }
+				}
+				else if ( m_state->IsMaster() ) {
 					try {
 						m_state->TriggerObject(
 							this, "create_world", ARGS_F( this ) {
@@ -346,6 +361,7 @@ void Game::Iterate() {
 			if ( generation != m_startup_generation || !m_state ) { return; }
 			if ( m_bm ) { m_bm->TriggerUpdates( GSE_CALL ); }
 			UpdateOpening( GSE_CALL );
+			TryAutosave();
 			// These operations can call WithGSE themselves. On the owner thread
 			// nested accumulation is immediate, avoiding a reverse pending lock.
 			if ( m_um ) { m_um->PushUpdates(); }
@@ -447,32 +463,7 @@ WRAPIMPL_BEGIN( Game )
 	WRAPIMPL_PROPS
 	WRAPIMPL_TRIGGERS
 	WRAPIMPL_CUSTOM_SETTERS
-		{ "save_game", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS_MIN_MAX( 1, 2 ); N_GETVALUE( name, 0, String );
-			bool overwrite = false;
-			if ( arguments.size() == 2 ) { N_GETVALUE( confirmed, 1, Bool ); overwrite = confirmed; }
-			try {
-				const auto filename = persistence::SavedWorld::Filename( name );
-				persistence::SavedWorld::Capture( *this ).Write( persistence::SavedWorld::Directory(), filename, overwrite );
-				return VALUE( gse::value::String,, filename );
-			} catch ( const std::exception& e ) { GSE_ERROR( gse::EC.GAME_ERROR, e.what() ); }
-		} ) },
-		{ "has_save", NATIVE_CALL() {
-			N_EXPECT_ARGS( 1 ); N_GETVALUE( name, 0, String );
-			try { return VALUE( gse::value::Bool,, persistence::SavedWorld::Exists( persistence::SavedWorld::Directory(), name ) ); }
-			catch ( const std::exception& e ) { GSE_ERROR( gse::EC.GAME_ERROR, e.what() ); }
-		} ) },
-		{ "inspect_save", NATIVE_CALL() {
-			N_EXPECT_ARGS( 1 ); N_GETVALUE( name, 0, String );
-			try {
-				const auto filename = persistence::SavedWorld::Filename( name );
-				const auto archive = persistence::SavedWorld::Read( persistence::SavedWorld::Directory(), filename );
-				return VALUEEXT( gse::value::Object, GSE_CALL, {
-					{ "filename", VALUE( gse::value::String,, filename ) }, { "difficulty", VALUE( gse::value::String,, archive.difficulty ) },
-					{ "turn", VALUE( gse::value::Int,, archive.turn ) }, { "year", VALUE( gse::value::Int,, archive.turn + 2100 ) },
-				} );
-			} catch ( const std::exception& e ) { GSE_ERROR( gse::EC.GAME_ERROR, e.what() ); }
-		} ) },
+		{ "hall_of_fame", victory::WrapHallOfFame( GSE_CALL ) },
 		{ "workshop_quote", NATIVE_CALL( this ) {
 			N_EXPECT_ARGS( 5 ); N_GETVALUE( owner, 0, Int ); N_GETVALUE( turn, 1, Int ); N_GETVALUE( source, 2, String ); N_GETVALUE( target, 3, String ); N_GETVALUE( unit_id, 4, Int );
 			const auto quote = WorkshopQuote( { owner, turn, source, target, unit_id } );
@@ -573,6 +564,7 @@ WRAPIMPL_BEGIN( Game )
 			return VALUE( gse::value::Undefined );
 		} ) },
 		{ "diplomacy", m_diplomacy.Wrap( GSE_CALL, *this ) },
+		{ "victory", m_victory.Wrap( GSE_CALL, *this ) },
 		{ "council", council::Wrap( GSE_CALL, m_council, *this ) },
 		{ "technologies", technology::WrapTable( GSE_CALL, m_technologies, this ) },
 		{ "get_research_state", NATIVE_CALL( this ) { N_EXPECT_ARGS( 1 ); N_GETVALUE( player, 0, Int ); return GetResearchState( GSE_CALL, player ); } ) },
@@ -714,11 +706,15 @@ WRAPIMPL_BEGIN( Game )
 				return VALUE( gse::value::Int,, m_current_turn.GetId() );
 			} )
 		},
+		{ "get_stock_scenario", NATIVE_CALL( this ) {
+				N_EXPECT_ARGS( 0 );
+				return VALUE( gse::value::String,, m_state ? m_state->m_stock_scenario : "" );
+			} ) },
 		{
 			"get_year",
 			NATIVE_CALL( this ) {
 				N_EXPECT_ARGS( 0 );
-				return VALUE( gse::value::Int,, m_current_turn.GetId() + 2100 /* TODO: better way to define starting year? */ );
+				return VALUE( gse::value::Int,, GetMissionYear() );
 			} )
 		},
 		{
@@ -900,6 +896,9 @@ WRAPIMPL_BEGIN( Game )
 			NATIVE_CALL( this ) {
 				N_EXPECT_ARGS( 2 );
 				CheckCustomMutation( GSE_CALL );
+				if ( m_hotseat.covered && m_state && m_state->HasOfflineHotseatRoster() && IsRunning() && GetTurnId() && !m_rw_counter ) {
+					GSE_ERROR( gse::EC.INVALID_CALL, "Unlock the current Hotseat recipient first" );
+				}
 				N_GETVALUE( name, 0, String );
 				{
 					std::lock_guard guard( m_event_handlers_mutex );
@@ -912,7 +911,11 @@ WRAPIMPL_BEGIN( Game )
 				if ( !args->object_class.empty() ) {
 					GSE_ERROR( gse::EC.GAME_ERROR, "Invalid event data - expected: primitive object, found: " + args->object_class );
 				}
-				AddEvent( new event::Event( this, event::Event::ES_LOCAL, m_slot_num, GSE_CALL, name, args->value ) );
+				// The archive supplies authoritative definitions. Configure still installs all
+				// script callbacks and animation assets for this receiving frontend.
+				if ( !m_saved_world || !name.starts_with( "define_" ) || name == "define_animation" ) {
+					AddEvent( new event::Event( this, event::Event::ES_LOCAL, m_slot_num, GSE_CALL, name, args->value ) );
+				}
 				return VALUE( gse::value::Undefined );
 			} )
 		},
@@ -1004,6 +1007,9 @@ WRAPIMPL_BEGIN( Game )
 	};
 	BindRelationships(GSE_CALL, properties);
 	BindEspionage(GSE_CALL, properties);
+	BindPersistence(GSE_CALL, properties);
+	BindEditorMaps( GSE_CALL, properties );
+	BindHotseat( GSE_CALL, properties );
 	BindCombat(GSE_CALL, properties);
 	if ( m_tm ) {
 		properties.insert(
@@ -1141,7 +1147,7 @@ const MT_Response Game::ProcessRequest( const MT_Request& request, MT_CANCELABLE
 			QueueStartupInitialize();
 			//m_state->SetGame( this );
 
-			const bool interactive = request.data.init.interactive_opening;
+			const bool interactive = request.data.init.interactive_opening && !m_saved_world && m_state->m_stock_scenario.empty() && m_state->m_settings.local.network_type != settings::LocalSettings::NT_HOTSEAT;
 			if ( interactive && ( m_state->m_connection || m_state->m_settings.local.game_mode != settings::LocalSettings::GM_SINGLEPLAYER || g_engine->GetConfig()->GetWorldScript() != "default" ) ) {
 				response.result = R_ERROR; NEW( response.data.error.error_text, std::string, "Interactive opening requires a new offline single-player world" ); break;
 			}
@@ -1365,6 +1371,11 @@ void Game::OnGSEError( const gse::Exception& err ) {
 	AddFrontendRequest( fr );
 }
 
+int64_t Game::GetMissionYear() {
+	const auto* offset = CustomGet( "scenario_year_offset" );
+	return 2100 + int64_t( GetTurnId() ) + ( offset && offset->type == gse::VT_INT ? static_cast<const gse::value::Int*>( offset )->value : 0 );
+}
+
 const size_t Game::GetTurnId() const {
 	return m_current_turn.GetId();
 }
@@ -1389,7 +1400,7 @@ bool Game::CommunicationsDisrupted() const {
 bool Game::HasPendingActions( const size_t owner_id ) {
 	const auto& channel = m_diplomacy.state.Current();
 	if ( channel.actor == int64_t(owner_id) && channel.stage != "closed" ) { return true; }
-	if ( m_council.state.winner >= 0 || m_council.state.phase != "idle" ) { return true; }
+	if ( ( m_council.state.winner >= 0 && !m_victory.continued ) || m_council.state.phase != "idle" ) { return true; }
 	if ( owner_id < technology::Research::PLAYERS && m_research.Get( owner_id ).report_stage != technology::Research::NONE ) { return true; }
 	if ( !m_um ) { return false; }
 	if ( m_um->HasPendingMovement( owner_id ) ) { return true; }
@@ -1432,6 +1443,10 @@ void Game::CompleteTurn( GSE_CALLABLE, const size_t slot_num ) {
 	ASSERT( player, "slot player not set" );
 	player->CompleteTurn();
 	SetTurnStatus( turn::TS_WAITING_FOR_PLAYERS );
+	if ( m_state->HasOfflineHotseatRoster() && slot_num == m_slot_num ) {
+		PassHotseat();
+		if ( !m_player->IsTurnCompleted() ) { m_is_turn_complete = false; SetTurnStatus( turn::TS_TURN_ACTIVE ); CheckTurnComplete(); }
+	}
 }
 
 void Game::UncompleteTurn( const size_t slot_num ) {
@@ -1457,7 +1472,10 @@ void Game::AdvanceTurn( const size_t turn_id ) {
 	for ( size_t owner = 0; owner < m_state->m_slots->GetSlots().size(); ++owner ) {
 		if ( HasPendingActions( owner ) ) { THROW( "Wait for pending unit actions before advancing the turn" ); }
 	}
-	if ( m_current_turn.GetId() > 0 && turn_id > m_current_turn.GetId() ) { m_diplomacy.Advance(); }
+	if ( m_current_turn.GetId() > 0 && turn_id > m_current_turn.GetId() ) {
+		m_diplomacy.Advance();
+		if ( m_autosave && m_state->HasOfflineSinglePlayerRoster() ) { m_autosave_pending = turn_id; }
+	}
 	if ( turn_id == 1 && !m_has_started_turn && !m_state->m_connection ) {
 		for ( auto& slot : m_state->m_slots->GetSlots() ) {
 			if ( slot.GetState() == slot::Slot::SS_PLAYER && slot.GetIndex() < 7 && slot.GetPlayer()->GetFaction() && slot.GetPlayer()->GetFaction()->m_id == "HIVE" ) { m_diplomacy.state.SetPersonality( slot.GetIndex(), 28 ); }
@@ -1484,6 +1502,7 @@ void Game::AdvanceTurn( const size_t turn_id ) {
 		const auto& units = m_um->GetUnits();
 		for ( auto it = units.begin(); it != units.end(); ) {
 			auto* unit = (it++)->second;
+			if ( GetTurnId() > 1 ) { unit->AdvanceEditorCountdown(); }
 			if ( GetTurnId() > 1 && !unit->AdvanceFlight( *this ) ) {
 				m_um->DespawnUnit( GSE_CALL, unit->m_id );
 				continue;
@@ -1528,11 +1547,12 @@ void Game::AdvanceTurn( const size_t turn_id ) {
 			m_bm->RefreshBase( base );
 		}
 
+		m_victory.Advance( *this );
 		if ( m_state->IsMaster() ) {
 			m_state->TriggerObject( this, "turn", ARGS_F( this ) {
 				{
 					"year",
-					VALUE( gse::value::Int,, m_current_turn.GetId() + 2100 /* TODO: better way to define starting year? */ ),
+					VALUE( gse::value::Int,, GetMissionYear() ),
 				},
 			}; } );
 		}
@@ -2125,6 +2145,7 @@ void Game::InitGame( MT_Response& response, const bool interactive_opening, MT_C
 					buf.WriteString( m_diplomacy.Serialize().ToString() );
 					buf.WriteString( m_council.Serialize().ToString() );
 					m_relationships.Write(buf);
+					buf.WriteString( "victory-v1" ); buf.WriteString( m_victory.Serialize().ToString() );
 
 					return buf.ToString();
 				};
@@ -2198,7 +2219,7 @@ void Game::InitGame( MT_Response& response, const bool interactive_opening, MT_C
 		};
 
 	}
-	else {
+	else if ( !m_saved_world ) {
 		m_slot_num = 0;
 	}
 	m_player = m_state->m_slots->GetSlot( m_slot_num ).GetPlayer();
@@ -2226,7 +2247,7 @@ void Game::InitGame( MT_Response& response, const bool interactive_opening, MT_C
 		map::Map::error_code_t ec = map::Map::EC_UNKNOWN;
 
 #ifdef DEBUG
-		if ( !connection && config->HasDebugFlag( config::Config::DF_QUICKSTART_MAP_DUMP ) ) {
+		if ( !m_saved_world && !connection && config->HasDebugFlag( config::Config::DF_QUICKSTART_MAP_DUMP ) ) {
 			const std::string& filename = config->GetQuickstartMapDump();
 			ASSERT( util::FS::FileExists( filename ), "map dump file \"" + filename + "\" not found" );
 			MTModule::Log( (std::string)"Loading map dump from " + filename );
@@ -2240,7 +2261,11 @@ void Game::InitGame( MT_Response& response, const bool interactive_opening, MT_C
 		else
 #endif
 		{
-			if ( !connection && config->HasLaunchFlag( config::Config::LF_QUICKSTART_MAP_FILE ) ) {
+			if ( m_saved_world ) {
+				types::Buffer terrain( m_saved_world->terrain );
+				ec = m_map->LoadFromBuffer( terrain );
+			}
+			else if ( !connection && config->HasLaunchFlag( config::Config::LF_QUICKSTART_MAP_FILE ) ) {
 				const std::string& filename = config->GetQuickstartMapFile();
 				ec = m_map->LoadFromFile( filename );
 			}
@@ -2277,7 +2302,7 @@ void Game::InitGame( MT_Response& response, const bool interactive_opening, MT_C
 		if ( !ec ) {
 			// Validate the actual map after import or CLI overrides, before any
 			// world entities are created. Setup dimensions may describe another map.
-			const auto error = GetStartupMapError();
+			const auto error = m_saved_world ? std::string{} : GetStartupMapError();
 			if ( !error.empty() ) {
 				InitFailed( error );
 				response.result = R_ERROR;
@@ -2369,6 +2394,7 @@ void Game::InitGame( MT_Response& response, const bool interactive_opening, MT_C
 								diplomacy::World diplomacy;
 								council::Council council;
 								social::Relationships relationships;
+								victory::State victory;
 								const size_t tile_count = m_map->GetWidth() / 2 * m_map->GetHeight();
 								if ( buf.lenr != buf.lenw ) {
 									const auto extension = buf.ReadString();
@@ -2378,7 +2404,13 @@ void Game::InitGame( MT_Response& response, const bool interactive_opening, MT_C
 										diplomacy.Deserialize( extension, m_map->GetWidth(), m_map->GetHeight() );
 										if ( buf.lenr != buf.lenw ) { council.Deserialize( buf.ReadString() ); }
 										if ( buf.lenr != buf.lenw ) {
-											relationships = social::Relationships::Read( buf, buf.ReadString(), tile_count, diplomacy.state );
+											auto tag = buf.ReadString();
+											if ( tag != "victory-v1" ) {
+												relationships = social::Relationships::Read( buf, tag, tile_count, diplomacy.state );
+												tag = buf.lenr != buf.lenw ? buf.ReadString() : "";
+											}
+											if ( tag == "victory-v1" ) { victory.Deserialize( buf.ReadString() ); }
+											else if ( !tag.empty() ) { THROW( "Unknown world snapshot extension" ); }
 										}
 									}
 								}
@@ -2398,6 +2430,7 @@ void Game::InitGame( MT_Response& response, const bool interactive_opening, MT_C
 								}
 								m_diplomacy = std::move( diplomacy );
 								m_council = std::move( council );
+								m_victory = std::move( victory );
 
 								m_game_state = GS_INITIALIZING;
 
@@ -2444,11 +2477,18 @@ void Game::ResetGame() {
 	++m_startup_generation;
 	m_diplomacy.Clear();
 	m_council.Clear();
+	m_victory = {};
+	m_hotseat = {};
 	m_relationships = {};
+	m_saved_world.reset();
+	m_autosave_pending = 0;
+	m_autosave = true;
+	CustomUnset( "scenario_settings" );
+	CustomUnset( "scenario_year_offset" );
 	m_technologies.Clear();
 	m_research.Clear();
 	for ( auto& receipt : m_research_receipts ) { receipt.reset(); }
-	CustomUnset( "technologies_initialized" );
+	ClearCampaignMarkers();
 	CustomUnset( "research_discovery_percent" );
 
 	ClearHandlers();
@@ -2558,6 +2598,30 @@ const bool Game::IsMapReady() const {
 
 const std::string Game::GenerateEventId() {
 	return std::to_string( m_slot_num ) + "_" + std::to_string( ++m_next_event_id );
+}
+
+void Game::StageSavedWorld( std::shared_ptr<const persistence::SavedWorld> archive ) {
+	std::lock_guard guard( m_startup_mutex );
+	if ( !archive || !m_state || m_game_state != GS_NONE ) { THROW( "Load needs a fresh game session" ); }
+	archive->RestoreRoster( *m_state );
+	archive->RestoreSeat( *this );
+	m_saved_world = std::move( archive );
+}
+
+void Game::TryAutosave() {
+	if ( !m_autosave_pending || !IsRunning() || m_autosave_pending != GetTurnId() || IsOpeningPending() ) { return; }
+	{
+		std::lock_guard guard( m_pending_events_mutex );
+		if ( !m_pending_events.empty() || !m_processing_event_batches.empty() || m_rw_counter ) { return; }
+	}
+	for ( const auto& slot : m_state->m_slots->GetSlots() ) {
+		if ( m_um->HasPendingMovement( slot.GetIndex() ) ) { return; }
+	}
+	m_autosave_pending = 0;
+	try {
+		auto save = persistence::SavedWorld::Capture( *this );
+		save.RotateAutosaves( persistence::SavedWorld::Directory( persistence::SavedWorld::Kind::Automatic ) );
+	} catch ( const std::exception& error ) { Message( "Autosave failed: " + std::string( error.what() ) ); }
 }
 
 void Game::SetState( State* const state ) {

@@ -40,7 +40,16 @@ return (i) => {
 					if (i.settings.local.network_type == 'simple_tcpip') {
 						i.steps.multiplayer_role(i);
 					} else {
-						i.steps.notimpl(i);
+						i.sliding.show({title:'Hotseat/Play-by-Email',entries:[
+							['New Hotseat Game',() => {
+								i.settings.local.game_mode = 'single';
+								i.faction_roster = ['GAIANS','HIVE','UNIVERSITY','MORGANITES','SPARTANS','BELIEVERS','PEACEKEEPERS'];
+								i.steps.start_game(i);
+							}],
+							['Load Multiplayer Game',() => {
+								#include('../../game/load_game')(i.glsmac,'',(name) => {},true);
+							}],
+						]});
 					}
 					return true;
 				},

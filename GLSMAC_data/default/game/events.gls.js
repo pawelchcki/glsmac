@@ -50,6 +50,9 @@ return (game) => {
 		'unit_disband',
 		'set_unit_home',
 		'edit_unit_home',
+		'edit_vehicle',
+		'edit_scenario',
+		'edit_city',
 		'unit_convoy',
 		'computer_crawler_action',
 		'define_base_pop',
@@ -89,6 +92,9 @@ return (game) => {
 		'diplomacy_action',
 		'diplomacy_edit',
 		'council_action',
+		'energy_market',
+		'review_scenario_capture',
+		'victory_continue',
 	]) {
 		game.register_event(e, #include('event/' + e));
 	}

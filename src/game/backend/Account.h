@@ -10,7 +10,7 @@ namespace backend {
 
 CLASS2( Account, common::Class, gse::Wrappable )
 
-	Account();
+	Account( bool use_profile = true );
 
 	// getter-setter model because we want every update to be saved to file
 

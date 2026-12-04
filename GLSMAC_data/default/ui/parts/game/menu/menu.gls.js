@@ -189,16 +189,22 @@ return {
 		#include('research_orders')(this, p);
 		#include('base_operations')(this, p);
 		#include('workshop_orders')(this, p);
+		#include('scenario_commands')(this, p);
 		#include('planet_editor')(this, p);
 		if (this.game != null) {
 			const frame = this.menus.left_menu.el;
 			frame.listen(this.game, 'unit_select', (e) => {
 				this.selected_unit_id = e.unit.id + 0; this.selected_tile = null;
+				if (#typeof(this.game.set) == 'Callable') { this.game.set('resume_unit', e.unit.id + 0); }
 				if (#is_defined(this.menus.left_menu_action) && this.menus.left_menu_action.is_open) { this.refresh_action(); }
 				if (#is_defined(this.menus.left_menu_terraform) && this.menus.left_menu_terraform.is_open) { this.refresh_terrain(); }
 			});
 			frame.listen(this.game, 'tile_select', (e) => {
 				this.selected_unit_id = null; this.selected_tile = e.tile;
+				if (#typeof(this.game.set) == 'Callable') {
+					this.game.set('resume_unit', 0);
+					this.game.set('resume_tile_x', e.tile.x + 0); this.game.set('resume_tile_y', e.tile.y + 0);
+				}
 				if (#is_defined(this.menus.left_menu_action) && this.menus.left_menu_action.is_open) { this.refresh_action(); }
 				if (#is_defined(this.menus.left_menu_terraform) && this.menus.left_menu_terraform.is_open) { this.refresh_terrain(); }
 			});
@@ -218,6 +224,7 @@ return {
 	open_child: (id) => {
 		const root_menu = this.menus.left_menu;
 		if (!root_menu.is_open) { return; }
+		if (#typeof(this.prepare_victory) == 'Callable') { this.prepare_victory(id); }
 		let child = this.menus[id];
 		if (!#is_defined(child)) {
 			// All definitions have already validated. Mount a list only when
@@ -233,6 +240,15 @@ return {
 		if (!#is_defined(child)) { throw Error('Unknown in-game child menu: ' + id); }
 		if (id == 'left_menu_action') { this.refresh_action(); }
 		if (id == 'left_menu_terraform') { this.refresh_terrain(); }
+		if (id == 'left_menu_hq' && this.game != null) {
+			const omit = #include('../../../../game/scenario').restricted(this.game,16384);
+			let row_top = 0;
+			for (row of child.rows) {
+				if (omit && row.entry.source_index == 0) { row.el.hide(); }
+				else { row.el.top = row_top + (row.entry.separator == true ? this.item_height / 2 : 0); row.el.show(); row_top += this.item_height; }
+			}
+			child.el.height = row_top;
+		}
 		// Keep source-driven lists within the viewport. Exact artwork and
 		// original menu geometry are outside the navigation contract.
 		let top = this.ui.get_height() - root_menu.el.bottom - root_menu.el.height;

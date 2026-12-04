@@ -257,6 +257,11 @@ const types::Buffer Unit::Serialize( const Unit* unit ) {
 	buf.WriteString( "unit-vehicle-slot-v1" ); buf.WriteInt( unit->m_vehicle_slot );
 	if ( unit->m_away_turn ) { buf.WriteString( "unit-flight-v1" ); }
 	if ( unit->m_carrier >= 0 ) { buf.WriteString( "unit-cargo-v1" ); buf.WriteInt( unit->m_carrier ); buf.WriteBool( unit->m_boarded ); }
+	if ( unit->m_editor_flags || unit->m_lurking_turns || unit->m_excess_damage || unit->m_excess_moves ) {
+		buf.WriteString( "unit-editor-v1" );
+		buf.WriteInt( unit->m_editor_flags ); buf.WriteInt( unit->m_lurking_turns );
+		buf.WriteInt( unit->m_excess_damage ); buf.WriteInt( unit->m_excess_moves );
+	}
 	if ( unit->m_monolith_upgrade ) { buf.WriteString( "unit-monolith-v1" ); }
 	if ( unit->m_terraform_home != 0 ) { buf.WriteString( "unit-terraform-home-v1" ); buf.WriteInt( unit->m_terraform_home ); }
 	return buf;
@@ -265,6 +270,7 @@ const types::Buffer Unit::Serialize( const Unit* unit ) {
 Unit* Unit::Deserialize( GSE_CALLABLE, types::Buffer& buf, UnitManager* um ) {
 	ASSERT( um, "um is null" );
 	const auto id = buf.ReadInt();
+	if ( id <= 0 || uint64_t( id ) >= std::numeric_limits<size_t>::max() ) { THROW( "Invalid serialized unit id" ); }
 	auto defbuf = types::Buffer( buf.ReadString() );
 	std::unique_ptr< Def > def( Def::Deserialize( defbuf, um ) );
 	const auto owner = buf.ReadInt();
@@ -274,7 +280,9 @@ Unit* Unit::Deserialize( GSE_CALLABLE, types::Buffer& buf, UnitManager* um ) {
 	auto* slot = um->GetSlot( owner );
 	const auto pos_x = buf.ReadInt();
 	const auto pos_y = buf.ReadInt();
-	auto* tile = um->GetMap()->GetTile( pos_x, pos_y );
+	auto* map = um->GetMap();
+	if ( pos_x < 0 || pos_y < 0 || uint64_t( pos_x ) >= map->GetWidth() || uint64_t( pos_y ) >= map->GetHeight() || (pos_x & 1) != (pos_y & 1) ) { THROW( "Invalid serialized unit location" ); }
+	auto* tile = map->GetTile( pos_x, pos_y );
 	const auto movement = (movement_t)buf.ReadFloat();
 	const auto morale = (morale_t)buf.ReadInt();
 	const auto health = (health_t)buf.ReadFloat();
@@ -287,6 +295,8 @@ Unit* Unit::Deserialize( GSE_CALLABLE, types::Buffer& buf, UnitManager* um ) {
 	automation_state_t plan;
 	bool upgraded = false, boarded = false, away_turn = false;
 	int64_t carrier = -1, vehicle_slot = -1;
+	bool seen_editor = false;
+	int64_t flags = 0, lurking = 0, excess_damage = 0, excess_moves = 0;
 	int64_t terraform_home = 0, recovery_x = 0, recovery_y = 0; bool recovery = false, seen_height = false, seen_job = false;
 	if ( buf.lenr != buf.lenw ) {
 		const auto encoded = buf.ReadInt();
@@ -327,6 +337,10 @@ Unit* Unit::Deserialize( GSE_CALLABLE, types::Buffer& buf, UnitManager* um ) {
 				if ( carrier < 0 || ( boarded && ( order != order_t::SENTRY || def->GetMovementType() != MT_LAND ) ) ) { THROW( "Invalid serialized cargo" ); }
 			} else if ( tag == "unit-flight-v1" && !away_turn && def->abilities.chassis == 5 ) {
 				away_turn = true;
+			} else if ( tag == "unit-editor-v1" && !seen_editor ) {
+				seen_editor = true;
+				flags = buf.ReadInt(); lurking = buf.ReadInt(); excess_damage = buf.ReadInt(); excess_moves = buf.ReadInt();
+				if ( flags < 0 || flags > 63 || lurking < 0 || lurking > 255 || excess_damage < 0 || excess_damage > 32767 || excess_moves < 0 || excess_moves > 32767 ) { THROW( "Invalid serialized vehicle editor state" ); }
 			} else if ( tag == "unit-monolith-v1" && !upgraded ) {
 				upgraded = true;
 			} else if ( tag == "unit-terraform-home-v1" && !seen_home ) {
@@ -348,12 +362,20 @@ Unit* Unit::Deserialize( GSE_CALLABLE, types::Buffer& buf, UnitManager* um ) {
 		const auto* design = slot->GetState() == slot::Slot::SS_PLAYER ? slot->GetPlayer()->GetWorkshop().FindChoice( def->m_id ) : nullptr;
 		if ( !design || design->weapon != 20 ) { THROW( "Invalid convoy unit" ); }
 	}
-	auto* unit = new Unit( GSE_CALL, um, id, def.get(), slot, tile, movement, morale, health, moved_this_turn );
-	def.release();
+	// Normal units refer to registry definitions. Keep legacy per-actor
+	// definitions alive in the manager when the saved design differs.
+	auto* definition = um->GetUnitDef( def->m_id );
+	if ( !definition || Def::Serialize( definition ).ToString() != defbuf.ToString() ) {
+		definition = def.get();
+		um->m_retired_unit_defs.push_back( std::move( def ) );
+	}
+	auto* unit = new Unit( GSE_CALL, um, id, definition, slot, tile, movement, morale, health, moved_this_turn );
 	if ( vehicle_slot >= 0 ) { unit->m_vehicle_slot = vehicle_slot; }
 	unit->m_carrier = carrier; unit->m_boarded = boarded; unit->m_away_turn = away_turn;
 	unit->m_work = work;
 	unit->m_monolith_upgrade = upgraded;
+	unit->m_editor_flags = flags; unit->m_lurking_turns = lurking;
+	unit->m_excess_damage = excess_damage; unit->m_excess_moves = excess_moves;
 	unit->m_height_recovery = recovery; unit->m_height_recovery_x = recovery_x; unit->m_height_recovery_y = recovery_y;
 	unit->m_automation = plan;
 	unit->m_terraform_home = terraform_home;
@@ -489,6 +511,22 @@ WRAPIMPL_DYNAMIC_GETTERS( Unit )
 		if ( !unit ) { GSE_ERROR( gse::EC.INVALID_CALL, "Cargo unit no longer exists" ); }
 		unit->CheckLive( GSE_CALL ); unit->m_um->m_game->CheckRW( GSE_CALL ); unit->CheckCustomMutation( GSE_CALL );
 		unit->RestoreCargo( carrier, boarded );
+		return VALUE( gse::value::Undefined );
+	} ) },
+	{ "get_editor_data", NATIVE_CALL( handle = m_order_handle ) {
+		N_EXPECT_ARGS( 0 );
+		if ( !*handle ) { GSE_ERROR( gse::EC.INVALID_CALL, "Unit no longer exists" ); }
+		return (*handle)->EditorData( GSE_CALL );
+	} ) },
+	{ "edit_vehicle", NATIVE_CALL( handle = m_order_handle ) {
+		N_EXPECT_ARGS( 1 ); N_GETVALUE( draft, 0, Object );
+		if ( !*handle ) { GSE_ERROR( gse::EC.INVALID_CALL, "Unit no longer exists" ); }
+		return VALUE( gse::value::Int,, (*handle)->EditVehicle( GSE_CALL, draft ) );
+	} ) },
+	{ "undo_edit_vehicle", NATIVE_CALL( handle = m_order_handle ) {
+		N_EXPECT_ARGS( 1 ); N_GETVALUE( token, 0, Int );
+		if ( !*handle ) { GSE_ERROR( gse::EC.INVALID_CALL, "Unit no longer exists" ); }
+		(*handle)->UndoEditVehicle( GSE_CALL, token );
 		return VALUE( gse::value::Undefined );
 	} ) },
 	{ "get_home_base_id", NATIVE_CALL( handle = m_order_handle ) {

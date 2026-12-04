@@ -67,11 +67,13 @@ public:
 	const size_t GetId() const;
 
 	const std::string& GetName() const;
+	void RefreshNameVisibility();
 	void SetName( const std::string& name );
 	const text::InstancedText* GetNameSprite() const { return m_render.name_sprite; }
 
 	faction::Faction* const GetFaction() const;
 	const bool IsOwned() const;
+	void SetLocalSeat( size_t slot ) { m_is_owned = m_owner_slot == slot; }
 	tile::Tile* GetTile() const;
 
 	sprite::Sprite* GetSprite() const;
@@ -123,7 +125,8 @@ private:
 
 	bool m_is_guarded = false;
 
-	const bool m_is_owned = false;
+	size_t m_owner_slot = 0;
+	bool m_is_owned = false;
 
 	render_data_t m_render_data = {};
 

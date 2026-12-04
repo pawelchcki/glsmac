@@ -9,6 +9,7 @@
 #include "Types.h"
 
 namespace gse::tests::mocks { struct ProductionFixture; }
+namespace game::backend::persistence { struct SavedWorld; }
 
 namespace game {
 namespace backend {
@@ -60,7 +61,7 @@ public:
 
 	WRAPDEFS_PTR( UnitManager )
 
-	void Serialize( types::Buffer& buf ) const;
+	void Serialize( types::Buffer& buf, bool include_actors = true ) const;
 	void Deserialize( GSE_CALLABLE, types::Buffer& buf );
 
 public:
@@ -74,6 +75,7 @@ public:
 
 private:
 	friend struct gse::tests::mocks::ProductionFixture;
+	friend struct game::backend::persistence::SavedWorld;
 	friend class game::backend::Game;
 	friend class game::backend::base::Base;
 	UnitManager( Game* game, const bool register_with_gc );

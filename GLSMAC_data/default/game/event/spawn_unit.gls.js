@@ -27,6 +27,7 @@ return {
 		}
 		const unit = e.game.um.spawn_unit(descriptor);
 		try {
+			if (e.data.type == 'UnityRover' && e.data.morale == 6) { unit.movement = unit.get_def().movement_per_turn + 1.0; }
 			if (#is_defined(e.data.home)) { unit.set_terraform_home(e.data.home); }
 			if (#is_defined(e.data.movement)) {
 				unit.movement = e.data.movement;
@@ -37,6 +38,7 @@ return {
 			if (#is_defined(e.data.order) && e.data.order != 'NO_ORDERS') {
 				unit.set_order(e.data.order);
 			}
+			if (e.data.select == true && unit.owner == e.game.get_player().id) { e.game.select_unit(unit); }
 		} catch { : (failure) => {
 			e.game.um.despawn_unit(unit); throw failure;
 		} }

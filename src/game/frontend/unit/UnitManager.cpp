@@ -289,6 +289,19 @@ void UnitManager::SelectUnit( Unit* unit, const bool actually_select_unit ) {
 	}
 }
 
+void UnitManager::ChangeLocalSeat( size_t slot ) {
+	DeselectUnit();
+	m_previously_deselected_unit = nullptr;
+	m_selectable_units.clear();
+	m_selection.Reset();
+	for ( const auto& [ id, unit ] : m_units ) {
+		unit->SetLocalSeat( slot );
+		if ( unit->IsActive() ) { m_selectable_units.push_back( unit ); }
+	}
+	m_fresh_turn_selection = false;
+	SelectNextUnitMaybe();
+}
+
 void UnitManager::DeselectUnit() {
 	m_previously_deselected_unit = m_selected_unit;
 	if ( m_selected_unit ) {

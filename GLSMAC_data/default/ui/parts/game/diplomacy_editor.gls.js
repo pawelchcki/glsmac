@@ -113,7 +113,8 @@ return (p, show, close) => {
 					if (id == 17) { entry.open = () => { edit('status'); }; }
 					if (id == 18) { entry.open = () => { edit('personality'); }; }
 					if (id == 19) { entry.open = () => { edit('strategy'); }; }
-					if (id == 22) { entry.open = parameters; }
+					if (id == 22) { entry.open = #typeof(menu.edit_scenario_parameters) == 'Callable' ?
+						() => { if (state.enabled) { menu.edit_scenario_parameters(); } } : parameters; }
 				}
 			}
 		}
@@ -125,5 +126,5 @@ return (p, show, close) => {
 		if (e.success) { close(false); }
 		else { if (data.kind == 'sunspots') { parameters(); } else { options(data.kind, data.from); } p.process_message('Faction settings changed. Review the current values before saving.'); }
 	});
-	return state;
+	state.enable = set_enabled; return state;
 };

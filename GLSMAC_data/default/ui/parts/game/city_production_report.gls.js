@@ -41,6 +41,7 @@ return (p) => {
 			return;
 		}
 		const score = (index) => {
+			if (#is_defined(p.modules.endgame)) { finish(); p.modules.endgame.open('transcendence',{}); return; }
 			const tally = #include('../../../game/transcendence').score(game,player);
 			page('transcendence_score','ALPHA CENTAURI SCORE',player.get_faction().name,[
 				'Population    +' + #to_string(tally.population),'Technology    +' + #to_string(tally.technology),

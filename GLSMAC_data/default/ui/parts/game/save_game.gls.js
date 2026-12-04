@@ -1,44 +1,84 @@
-// The native save API validates the basename, serializes the live world and
-// atomically publishes the archive. Keep the text editor open on write errors.
-return (p, previous, on_close) => {
-	const owner = p.game.get_player().id; const turn = p.game.get_turn();
-	const s = {modal: null}; s.ui = p.ui;
-	const frame = p.ui.root.window({class: 'default-panel', align: 'center', width: 470, height: 170, header_height: 0,
-		zindex: 0.96, blocker: 'rgba(0,0,0,120)'});
-	if (#is_defined(frame.presentation_role)) { frame.presentation_role('dialog', 'game.save'); }
-	let closed = false; let saved = null;
-	s.live = () => { return !closed && p.game.get_player().id == owner && p.game.get_turn() == turn; };
-	const dialogs = #include('workshop/modal')(s);
-	const close = () => {
-		if (!closed) { closed = true; dialogs.close(); frame.remove(); on_close(saved); }
+return (p, previous, on_close, on_restart) => {
+	const owner = p.game.get_player(); const turn = p.game.get_turn();
+	let restart = false;
+	let name = previous; let warning = null; let closed = false;
+	if (name == '' && #typeof(owner.name) == 'String' && #typeof(p.game.get_year) == 'Callable') {
+		let stem = owner.name + '';
+		if (#typeof(owner.get_faction) == 'Callable') {
+			const identity = owner.get_faction().identity;
+			if (#typeof(identity) == 'Array' && #sizeof(identity) > 2 && identity[0] != '' && identity[2] != '') {
+				stem = identity[0] + ' of the ' + identity[2];
+			}
+		}
+		name = stem + ', ' + #to_string(p.game.get_year()) + '.SAV';
+	}
+	const live = () => { return !closed && p.game.get_player().id == owner.id && p.game.get_turn() == turn; };
+	const frame = p.ui.root.window({class:'default-panel',align:'center',width:316,height:392,header_height:0,
+		zindex:0.98,blocker:'rgba(0,0,0,120)'});
+	if (#is_defined(frame.presentation_role)) { frame.presentation_role('dialog','game.save'); }
+	const dismiss = () => { if (warning != null) { warning.remove(); warning = null; } };
+	const finish = (saved) => {
+		if (!closed) { closed = true; dismiss(); frame.remove(); on_close(saved); }
 	};
-	frame.text({class: 'base-screen-frame-title', align: 'top center', top: 10, text: 'SAVE GAME'});
-	frame.text({class: 'base-screen-frame-text-important', align: 'top left', left: 15, top: 50, text: 'Filename:'});
-	const field = frame.input({class: 'popup-input', left: 85, top: 44, width: 365, height: 25, max_length: 255, value: previous});
-	const error_line = frame.text({class: 'base-screen-frame-text-important', left: 15, top: 85, text: ''});
-	const save = (name, overwrite) => {
-		if (!s.live() || s.modal != null || saved != null) { return; }
-		try { saved = p.game.save_game(name, overwrite); } catch { : (err) => { error_line.text = err.reason; } }
-		if (saved != null) { dialogs.notice('SAVE GAME', ['Game saved as ' + saved + '.'], close); }
+	frame.text({class:'popup-header-text',align:'top center',top:8,text:'SAVE GAME'});
+	const extra = #typeof(on_restart) == 'Callable';
+	const body = frame.panel({left:5,right:5,top:32,bottom:extra ? 105 : 78});
+	if (extra) {
+		const toggle = frame.button({class:'popup-button',text:'Restart after saving',left:8,right:8,bottom:76,height:20});
+		toggle.on('click',() => { restart = !restart; toggle.active = restart; return true; });
+	}
+	const area = body.scrollview({left:0,right:0,top:0,bottom:0,has_hscroll:false,vscroll_class:'default-scroll-v'});
+	const rows = [['..','..']]; let selected = '..';
+	if (#typeof(p.game.list_saves) == 'Callable') {
+		for (file of p.game.list_saves()) { rows :+ [file + '',file + '']; if (file == name) { selected = file; } }
+	}
+	const list = area.choicelist({left:0,right:16,top:0,height:#sizeof(rows) * 22,keyboard:true,
+		itemclass:'popup-list-button',itemheight:21,itempadding:1,items:rows});
+	list.value = selected;
+	const field = frame.input({class:'popup-input',left:8,right:8,bottom:48,height:20,max_length:255,value:name});
+	if (#is_defined(field.select_all)) { field.select_all(); }
+	list.on('select',(e) => {
+		if (e.value != '..') { field.value = e.value; if (#is_defined(field.select_all)) { field.select_all(); } }
+		return true;
+	});
+	const error_line = frame.text({class:'popup-text',align:'bottom left',left:8,bottom:30,text:''});
+	const write = (value, replace) => {
+		if (!live()) { return; }
+		let saved = null;
+		try { saved = p.game.save_game(value,replace); } catch { : (err) => { error_line.text = err.reason; } }
+		if (saved != null) { finish(saved); if (restart) { on_restart(saved); } }
 	};
 	const submit = () => {
-		if (!s.live() || s.modal != null || saved != null) { return; }
-		const name = field.value; let exists = null;
-		try { exists = p.game.has_save(name); } catch { : (err) => { error_line.text = err.reason; } }
+		if (!live() || warning != null) { return; }
+		const value = field.value; let exists = null;
+		try { exists = p.game.has_save(value); } catch { : (err) => { error_line.text = err.reason; } }
 		if (exists == null) { return; }
-		if (exists) {
-			dialogs.confirm('SAVE GAME', ['Replace the existing save file ' + name + '?'], 'Replace file.', () => { save(name, true); });
-		} else { save(name, false); }
+		if (!exists) { write(value,false); return; }
+		const w = p.ui.root.window({class:'default-panel',align:'center',width:502,height:291,header_height:0,
+			zindex:0.99,blocker:'rgba(0,0,0,80)'});
+		warning = w;
+		if (#is_defined(w.presentation_role)) { w.presentation_role('dialog','game.save.overwrite'); }
+		w.text({class:'popup-header-text',align:'top center',top:10,text:'WARNING'});
+		w.text({class:'popup-text',align:'top center',top:38,text:value + ' already exists. Overwrite?'});
+		w.button({class:'popup-button',text:'OK',left:10,top:67,width:237,height:20}).on('click',() => {
+			if (live() && warning == w) { dismiss(); write(value,true); } return true;
+		});
+		w.button({class:'popup-button',text:'Cancel',left:253,top:67,width:237,height:20}).on('click',() => {
+			if (warning == w) { dismiss(); } return true;
+		});
+		w.on('keydown',(e) => { if (warning == w && e.code == 'ESCAPE') { dismiss(); } return true; });
 	};
-	field.on('input', () => { submit(); return true; });
-	frame.button({class: 'game-popup-button', text: 'SAVE', left: 15, top: 128, width: 213, height: 22}).on('click', () => { submit(); return true; });
-	frame.button({class: 'game-popup-button', text: 'CANCEL', left: 237, top: 128, width: 213, height: 22}).on('click', () => { if (s.modal == null) { close(); } return true; });
-	frame.on('keydown', (e) => {
-		if (s.modal == null && e.modifiers == {}) {
-			if (e.code == 'ESCAPE') { close(); } else if (e.code == 'ENTER') { submit(); }
+	field.on('input',() => { submit(); return true; });
+	frame.button({class:'popup-button',text:'SAVE',left:8,bottom:8,width:146,height:20}).on('click',() => { submit(); return true; });
+	frame.button({class:'popup-button',text:'CANCEL',left:161,bottom:8,width:146,height:20}).on('click',() => {
+		if (warning == null) { finish(null); } return true;
+	});
+	frame.on('keydown',(e) => {
+		if (warning == null && e.modifiers == {}) {
+			if (e.code == 'ESCAPE') { finish(null); } else if (e.code == 'ENTER') { submit(); }
 		}
 		return true;
 	});
-	frame.listen(p.game, 'turn', close);
-	return {close: close};
+	frame.listen(p.game,'turn',() => { finish(null); });
+	return {close:() => { finish(null); }};
 };

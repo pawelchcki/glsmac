@@ -94,7 +94,7 @@ return (p) => {
 			const year = #to_string(vote.year);
 			const memorial = (i) => {
 				show({id: 'memorial', title: 'Faction Memorial', message: leader + ' • MY ' + year, rows: [],
-					buttons: [{label: 'Close', run: (j) => { close(false); }}]});
+					buttons: [{label: 'Close', run: (j) => { close(false); if (#is_defined(p.modules.endgame)) { p.modules.endgame.open('diplomatic',game.victory.view()); } }}]});
 			};
 			const chronicle = (i) => {
 				show({id: 'chronicle', title: 'Memorial Chronicle', message: 'MY ' + year + '    ' + leader + ' is proclaimed Supreme Leader.', rows: [],

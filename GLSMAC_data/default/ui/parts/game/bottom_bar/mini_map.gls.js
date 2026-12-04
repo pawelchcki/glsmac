@@ -72,7 +72,10 @@ return {
 			info_year.text = 'Mission Year ' + #to_string(e.year);
 			info_energy.text = energy_text();
 		});
-		this.frame.listen(p.game, 'event_result', (e) => { info_energy.text = energy_text(); });
+		this.frame.listen(p.game, 'event_result', (e) => {
+			info_energy.text = energy_text();
+			if (e.name == 'edit_scenario' && e.success) { info_year.text = 'Mission Year ' + #to_string(p.game.get_year()); }
+		});
 		this.frame.listen(p.game, 'energy_changed', (e) => {
 			if (#is_defined(e.player_id) && e.player_id == p.game.get_player().id) { info_energy.text = energy_text(); }
 		});

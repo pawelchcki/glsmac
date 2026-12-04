@@ -23,6 +23,16 @@ return {
 		const base = e.data.base;
 		const receipt = base.process_production(e.data.turn_id, e.data.minerals);
 		receipt.expected = base.get_production();
+		if (receipt.previous.choice_id == 'STOCKPILE_ENERGY') {
+			const key = 'stockpile_income_' + #to_string(base.id);
+			const amount = #include('../stockpile').income(e.data.minerals);
+			const owner = base.get_owner(); const balance = owner.get_energy_state().credits;
+			try {
+				if (amount > 0) { receipt.credit = owner.change_energy(amount,balance,e.data.turn_id); }
+			} catch { : (err) => { base.restore_production(receipt.previous,''); throw Error(err.reason); } }
+			receipt.old_income = e.game.get(key);
+			e.game.set(key,[e.data.turn_id + 0,amount + 0,owner.id + 0]);
+		}
 		if (receipt.added_facility != '' || #is_defined(receipt.unit_receipt)) {
 			const completed = receipt.previous.choice_id;
 			let name = completed;
@@ -48,6 +58,11 @@ return {
 
 	rollback: (e) => {
 		if (e.data.base.get_production() != e.applied.expected) { throw Error('Base production receipt is stale'); }
+		if (e.applied.previous.choice_id == 'STOCKPILE_ENERGY') {
+			const owner = e.data.base.get_owner();
+			if (#is_defined(e.applied.credit)) { owner.rollback_energy(e.applied.credit); }
+			e.game.set('stockpile_income_' + #to_string(e.data.base.id),e.applied.old_income);
+		}
 		if (#is_defined(e.applied.unit_receipt)) {
 			e.data.base.rollback_unit_production(e.applied.unit_receipt);
 		} else {

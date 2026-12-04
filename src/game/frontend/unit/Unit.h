@@ -67,6 +67,7 @@ public:
 
 	const size_t GetId() const;
 	const bool IsOwned() const;
+	void SetLocalSeat( size_t slot );
 	bool IsProbeTeam() const;
 	bool IsConcealed() const;
 	bool IsPlanetOwned() const { return m_planet_owned; }
@@ -174,7 +175,8 @@ private:
 		} fake_badge;
 	} m_render;
 
-	const bool m_is_owned = false;
+	size_t m_owner_slot = 0;
+	bool m_is_owned = false;
 	const bool m_planet_owned = false;
 	bool m_is_active = false;
 	backend::unit::movement_t m_movement = 0.0f;

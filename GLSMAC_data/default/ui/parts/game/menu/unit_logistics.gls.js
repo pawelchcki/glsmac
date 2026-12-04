@@ -1,6 +1,20 @@
 return (menu, p) => {
 	const open = (kind, selected_id) => {
 		const id = #is_defined(selected_id) ? selected_id : menu.selected_unit_id;
+		if (id == null && kind == 'edit_unit_home' && menu.game != null && menu.game.is_master() &&
+			menu.scenario_editor_enabled() && menu.selected_tile != null && !p.modules.popup.is_shown()) {
+			const choices = [];
+			for (actor of menu.selected_tile.get_units()) {
+				if (!actor.planet_owned) { choices :+ {label:actor.get_def().name,value:actor.id + 0}; }
+			}
+			if (#sizeof(choices) == 1) { return menu.unit_logistics(kind,choices[0].value); }
+			if (#sizeof(choices) > 1) {
+				menu.close_all();
+				p.modules.popup.set('unit_logistics',{title:'Select Unit',choices:choices,selected:0});
+				p.modules.popup.show('unit_logistics',(choice) => { if (#typeof(choice) == 'Object') { menu.unit_logistics(kind,choice.value); } });
+				return true;
+			}
+		}
 		if (menu.game == null || id == null || !menu.game.get_um().has_unit(id) || p.modules.popup.is_shown()) { return false; }
 		const game = menu.game; const unit = game.get_um().get_unit(id);
 		const tile = unit.get_tile();
@@ -44,8 +58,11 @@ return (menu, p) => {
 		};
 		if (editor) {
 			const city = tile.get_base();
-			popup.set('unit_logistics', {title:'Editing Unit (' + (city == null ? unit.get_def().name : city.name) + ')',choices:[{label:'Home',value:'home'}],selected:0,editor:true});
-			popup.show('unit_logistics', (action) => { if (#typeof(action) == 'Object' && action.value == 'home') { choose(); } });
+			popup.set('unit_logistics', {title:'Editing Unit (' + (city == null ? unit.get_def().name : city.name) + ')',choices:[{label:'Home',value:'home'},{label:'Data',value:'data'},{label:'Morale',value:'morale'},{label:'Player',value:'player'},{label:'Flags',value:'flags'}],selected:0,editor:true});
+			popup.show('unit_logistics', (action) => { if (#typeof(action) == 'Object') {
+				if (action.value == 'home') { choose(); }
+				else { #include('edit_vehicle')(game,popup,unit,request,action.value); }
+			} });
 		} else { choose(); }
 		return true;
 	};

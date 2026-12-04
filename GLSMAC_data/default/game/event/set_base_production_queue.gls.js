@@ -4,11 +4,13 @@ const validate = (e) => {
 	if (#typeof(e.data.queue) != 'Array' || #sizeof(e.data.queue) > 8 || e.data.previous != base.get_production_queue()) { return 'Production queue changed'; }
 	const choices = base.get_production_choices(false);
 	const active = #is_defined(e.data.active) ? e.data.active : base.get_production().choice_id;
+	if (#is_defined(e.data.active) && active != base.get_production().choice_id && !#include('../scenario').allowed(e.game,active)) { return 'Colony Pods are restricted in this scenario'; }
 	if (#is_defined(e.data.active) && active != base.get_production().choice_id) {
 		try { base.get_production_switch_loss(active); } catch { : (err) => { return err.reason; } }
 	}
 	const facilities = {};
 	for (id of e.data.queue) {
+		if (!#include('../scenario').allowed(e.game,id)) { return 'Colony Pods are restricted in this scenario'; }
 		let available = false;
 		for (choice of choices) {
 			if (id == choice.id) {

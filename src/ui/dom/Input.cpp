@@ -1,4 +1,5 @@
 #include "Input.h"
+#include "gse/value/Bool.h"
 #include "gse/value/Undefined.h"
 #include "ui/PresentationTrace.h"
 
@@ -47,6 +48,18 @@ Input::Input( DOM_ARGS )
 		}
 	);
 
+	Property(
+		GSE_CALL, "masked", gse::VT_BOOL, VALUE( gse::value::Bool,, false ), PF_NONE,
+		[ this ]( GSE_CALLABLE, gse::Value* const value ) {
+			m_masked = static_cast<gse::value::Bool*>( value )->value;
+			UpdateText(); return nullptr;
+		}
+	);
+	Method( GSE_CALL, "read_secret", NATIVE_CALL( this ) {
+		N_EXPECT_ARGS( 0 );
+		if ( !m_masked ) { GSE_ERROR( gse::EC.INVALID_CALL, "Expected a masked entry" ); }
+		return VALUE( gse::value::String,, m_state.GetValue() );
+	} ) );
 	Property(
 		GSE_CALL, "value", gse::VT_STRING, VALUE( gse::value::String, , "" ), PF_NONE,
 		[ this ]( GSE_CALLABLE, gse::Value* const v ) {
@@ -145,7 +158,7 @@ const bool Input::ProcessEventImpl( GSE_CALLABLE, const input::Event& event ) {
 				if ( result.submitted ) {
 					input::Event e;
 					e.SetType( input::EV_INPUT );
-					e.data.value.change_select.text = new std::string( m_state.GetValue() );
+					e.data.value.change_select.text = new std::string( DisplayValue() );
 					ProcessEvent( GSE_CALL, e );
 					delete e.data.value.change_select.text;
 				}
@@ -189,7 +202,7 @@ void Input::WrapEvent( GSE_CALLABLE, const input::Event& e, gse::value::object_p
 
 void Input::TraceNativeState() const {
 	if ( !presentation::Get().Enabled() ) { return; }
-	TraceField( "value", presentation::Quote( m_state.GetValue() ) );
+	TraceField( "value", presentation::Quote( DisplayValue() ) );
 	TraceField( "all_selected", m_state.IsSelected() ? "true" : "false" );
 	TraceField( "max_length", std::to_string( m_state.GetMaxLength() ) );
 }
@@ -201,11 +214,11 @@ void Input::SetValue( GSE_CALLABLE, const std::string& value ) {
 
 void Input::ValueChanged( GSE_CALLABLE ) {
 	UpdateText();
-	UpdateProperty( "value", VALUE( gse::value::String, , m_state.GetValue() ) );
+	UpdateProperty( "value", VALUE( gse::value::String, , DisplayValue() ) );
 	TraceNativeState();
 	input::Event e;
 	e.SetType( input::EV_CHANGE );
-	e.data.value.change_select.text = new std::string( m_state.GetValue() );
+	e.data.value.change_select.text = new std::string( DisplayValue() );
 	ProcessEvent( GSE_CALL, e );
 	delete e.data.value.change_select.text;
 	FixAlign();
@@ -221,16 +234,20 @@ void Input::FixAlign() {
 	}
 }
 
+std::string Input::DisplayValue() const {
+	return m_masked ? std::string( m_state.GetValue().size(), '*' ) : m_state.GetValue();
+}
+
 void Input::UpdateText() {
 	if ( m_state.IsSelected() ) {
-		m_text->SetText( m_state.GetValue() );
+		m_text->SetText( DisplayValue() );
 		m_selection->GetGeometry()->SetWidth( m_text->GetGeometry()->m_area.width );
 		m_selection->Show();
 		return;
 	}
 	m_selection->Hide();
 	m_text->SetText(
-		m_state.GetValue() + ( m_is_blink_cursor_visible
+		DisplayValue() + ( m_is_blink_cursor_visible
 			? "_"
 			: " "
 		)

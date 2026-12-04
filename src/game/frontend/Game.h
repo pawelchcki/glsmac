@@ -183,6 +183,7 @@ CLASS( Game, common::Module )
 	tile::TileManager* GetTM() const;
 	unit::UnitManager* GetUM() const;
 	base::BaseManager* GetBM() const;
+	bool HasBaseManager() const { return m_bm != nullptr; }
 	resource::ResourceManager* GetRM() const;
 	sprite::InstancedSpriteManager* GetISM() const;
 	text::InstancedTextManager* GetITM() const;

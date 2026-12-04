@@ -49,6 +49,7 @@ Unit::Unit(
 			{}
 		}
 	)
+	, m_owner_slot( slot->GetIndex() )
 	, m_is_owned( is_owned )
 	, m_planet_owned( slot->GetIndex() == backend::unit::PLANET_OWNER )
 	, m_movement( movement )
@@ -86,6 +87,12 @@ const size_t Unit::GetId() const {
 bool Unit::IsConcealed() const { return !m_is_owned && m_def->HasPressureHull() && m_tile && m_tile->IsWater(); }
 
 bool Unit::IsProbeTeam() const { return m_def->GetIdForObservation() == "ProbeTeam"; }
+
+void Unit::SetLocalSeat( size_t slot ) {
+	m_is_owned = m_owner_slot == slot;
+	m_need_refresh = true;
+	Refresh();
+}
 
 const bool Unit::IsOwned() const {
 	return m_is_owned;

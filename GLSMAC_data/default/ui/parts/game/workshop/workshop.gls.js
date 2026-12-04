@@ -27,12 +27,22 @@ return {
 			}
 			return true;
 		};
-		this.save = () => {
+		this.save = (restart) => {
 			if (!ready() || #typeof(p.game.save_game) != 'Callable') { return false; }
 			p.modules.menu.close_all();
+			const reopen = (name) => { p.glsmac.load_game(name); };
 			state.session = #include('../save_game')(p, state.filename, (saved) => {
-				state.session = null; if (saved != null) { state.filename = saved; }
-			});
+				state.session = null; if (saved != null) {
+					state.filename = saved;
+					if (restart == true) { reopen(saved); }
+				}
+			},restart == true ? null : reopen);
+			return true;
+		};
+		this.load = () => {
+			if (!ready() || #typeof(p.glsmac.load_game) != 'Callable') { return false; }
+			p.modules.menu.close_all();
+			state.session = #include('../load_game')(p.glsmac, state.filename,(name) => { state.session = null; state.filename = name; });
 			return true;
 		};
 		this.preferences = () => {
@@ -67,6 +77,7 @@ return {
 			return false;
 		};
 		this.handle_key = (e) => {
+			if (e.code == 'L' && e.modifiers == {ctrl: true}) { return this.load(); }
 			if (e.code == 'S' && e.modifiers == {ctrl: true}) { return this.save(); }
 			if (e.code == 'U' && e.modifiers == {}) { return this.open(); }
 			if (e.code == 'U' && e.modifiers == {ctrl: true}) { return this.upgrade(); }

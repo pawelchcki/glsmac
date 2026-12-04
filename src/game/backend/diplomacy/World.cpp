@@ -69,7 +69,7 @@ Context World::Observe( Game& game ) const {
 std::vector<Effect> World::Plan( Game& game, State& next, int64_t actor, int64_t peer, const std::string& action, int64_t expected, bool goodwill ) const {
 	auto* player = Participant( game, actor );
 	if ( !game.CanUseCouncil() || !player || !Participant( game, peer ) || player->IsTurnCompleted() ||
-		game.m_council.state.phase != "idle" || game.m_council.state.winner >= 0 ) {
+		game.m_council.state.phase != "idle" || ( game.m_council.state.winner >= 0 && !game.m_victory.continued ) ) {
 		throw std::invalid_argument( "Diplomacy requires two participants and an unfinished turn" );
 	}
 	if ( revision != expected || revision >= std::numeric_limits<int64_t>::max() - 1 ) {

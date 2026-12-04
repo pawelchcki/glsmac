@@ -18,7 +18,7 @@ const result = {
 				}
 			}
 			if (!def.is_immovable) {
-				e.unit.movement = def.movement_per_turn;
+				e.unit.movement = def.id == 'UnityRover' && e.unit.morale == 6 ? def.movement_per_turn + 1.0 : def.movement_per_turn;
 			}
 		});
 

@@ -3,6 +3,7 @@ return {
 	validate: (e) => {
 		const base = e.data.base;
 		const owner = base.get_owner();
+		if (#is_defined(e.game) && !#include('../scenario').allowed(e.game,e.data.choice_id)) { return 'Colony Pods are restricted in this scenario'; }
 		if (e.caller != owner.id) {
 			return 'Only base owner can select production';
 		}

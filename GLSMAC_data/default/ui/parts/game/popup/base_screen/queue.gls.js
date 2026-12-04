@@ -111,6 +111,10 @@ return (p, base, offers, current, on_close, index, highlight, context) => {
 				if (occupied) {
 					const surplus = p.game.get('f_base_get_pending_production')(base);
 					const cost = offers[ordinal].cost;
+					if (id == 'STOCKPILE_ENERGY') {
+						const income = #include('../../../../../game/stockpile').income(surplus);
+						panel.text({class:'base-screen-frame-text',align:'top left',left:left+3,top:top+70,width:126,text:#to_string(income)+' Energy per turn'});
+					}
 					const detail = id == 'STOCKPILE_ENERGY' ? 'Minerals to Energy' : (surplus > 0 ? #to_string((cost + surplus - 1) / surplus) + ' turns' : #to_string(cost) + ' minerals');
 					panel.text({class:'base-screen-frame-text',align:'top left',left:left + 3,top:top + 82,width:126,text:detail});
 				}

@@ -1,5 +1,8 @@
 #include "scene/actor/Sound.h"
 #include "GLSMAC.h"
+#include "game/backend/editor/MapFile.h"
+#include "game/backend/persistence/MapPreferences.h"
+#include "game/backend/persistence/SavedWorld.h"
 #include <cmath>
 #include <algorithm>
 #include <cstring>
@@ -550,6 +553,40 @@ WRAPIMPL_BEGIN( GLSMAC )
 				} );
 			} )
 		},
+		{ "show_base_names", NATIVE_CALL( this ) {
+			N_EXPECT_ARGS( 0 );
+			if ( m_is_game_running && m_game && m_game->HasBaseManager() ) {
+				return VALUE( gse::value::Bool,, m_game->GetBM()->NamesVisible() );
+			}
+			try { return VALUE( gse::value::Bool,, game::backend::persistence::MapPreferences( g_engine->GetConfig()->GetPrefix() ).ShowBaseNames() ); }
+			catch ( const std::exception& e ) { GSE_ERROR( gse::EC.GAME_ERROR, e.what() ); }
+		} ) },
+		{ "set_base_names", NATIVE_CALL( this ) {
+			N_EXPECT_ARGS( 1 ); N_GETVALUE( show, 0, Bool );
+			if ( !m_is_game_running || !m_game || !m_game->HasBaseManager() ) { GSE_ERROR( gse::EC.INVALID_CALL, "Map preferences require an active map" ); }
+			try { game::backend::persistence::MapPreferences( g_engine->GetConfig()->GetPrefix() ).SetShowBaseNames( show ); }
+			catch ( const std::exception& e ) { GSE_ERROR( gse::EC.GAME_ERROR, e.what() ); }
+			m_game->GetBM()->SetNamesVisible( show ); return VALUE( gse::value::Undefined );
+		} ) },
+		{ "load_game", NATIVE_CALL( this ) {
+			N_EXPECT_ARGS_MIN_MAX( 1, 3 ); N_GETVALUE( filename, 0, String );
+			bool automatic = false;
+			if ( arguments.size() >= 2 ) { N_GETVALUE( auto_slot, 1, Bool ); automatic = auto_slot; }
+			std::string edition = "candidate";
+			if ( arguments.size() == 3 ) { N_GETVALUE( target, 2, String ); edition = target; }
+			RequestSavedGame( GSE_CALL, filename, automatic, false, edition );
+			return VALUE( gse::value::Undefined );
+		} ) },
+		{ "load_editor_map", NATIVE_CALL( this ) {
+			N_EXPECT_ARGS( 1 ); N_GETVALUE( filename, 0, String );
+			RequestSavedGame( GSE_CALL, filename, false, false, "candidate", true );
+			return VALUE( gse::value::Undefined );
+		} ) },
+		{ "load_scenario", NATIVE_CALL( this ) {
+			N_EXPECT_ARGS( 1 ); N_GETVALUE( filename, 0, String );
+			RequestSavedGame( GSE_CALL, filename, false, true );
+			return VALUE( gse::value::Undefined );
+		} ) },
 		{
 			"start_game",
 			NATIVE_CALL( this ) {
@@ -577,10 +614,18 @@ WRAPIMPL_BEGIN( GLSMAC )
 					}
 				}
 				std::vector< game::backend::faction::Faction* > roster;
+				std::string stock_scenario;
 				bool random_human = false;
 				if ( arguments.size() == 3 ) {
 					N_GETVALUE( setup, 2, Object );
 					roster = m_state->ParseSinglePlayerRoster( GSE_CALL, setup, faction, random_human );
+					if ( setup.contains( "stock_scenario" ) ) {
+						N_GETPROP( id, setup, "stock_scenario", String );
+						if ( ( id != "conquer" && id != "explore" ) || !faction || faction->m_id != "SPARTANS" ) {
+							GSE_ERROR( gse::EC.INVALID_CALL, "Invalid stock scenario or active faction" );
+						}
+						stock_scenario = id;
+					}
 				}
 				if ( m_state->m_slots->GetSlots().empty() ) {
 					const auto error = m_state->GetSinglePlayerMapError();
@@ -598,6 +643,7 @@ WRAPIMPL_BEGIN( GLSMAC )
 				}
 				if ( m_state->m_slots->GetSlots().empty() ) {
 					AddSinglePlayerSlot( faction, has_identity || arguments.size() == 3, roster, random_human, has_identity ? &identity : nullptr );
+					m_state->m_stock_scenario = stock_scenario;
 				}
 				StartGame( GSE_CALL );
 				return VALUE( gse::value::Undefined );
@@ -860,7 +906,15 @@ void GLSMAC::Reset( GSE_CALLABLE ) {
 		m_game->Stop();
 	}
 
-	if ( c->HasLaunchFlag( config::Config::LF_QUICKSTART ) ) {
+	if ( m_requested_save ) {
+		try { StartSavedGame( GSE_CALL ); }
+		catch ( const std::exception& e ) {
+			m_requested_save.reset();
+			S_MainMenu( GSE_CALL );
+			ShowError( e.what(), [](){} );
+		}
+	}
+	else if ( c->HasLaunchFlag( config::Config::LF_QUICKSTART ) ) {
 		InitGameState( GSE_CALL );
 		m_state->m_settings.local.game_mode = game::backend::settings::LocalSettings::GM_SINGLEPLAYER;
 		m_state->m_settings.global.Initialize();
@@ -933,6 +987,38 @@ void GLSMAC::AddSinglePlayerSlot( game::backend::faction::Faction* const faction
 	const auto& difficulty = rules.m_difficulty_levels.GetString( m_state->m_settings.global.difficulty_level );
 	Log( "Single-player setup: faction=" + ( faction ? faction->m_id : "RANDOM" ) + ", difficulty=" + difficulty );
 	m_state->AddSinglePlayerSlot( faction, name_confirmed, roster, random_human, identity );
+}
+
+void GLSMAC::RequestSavedGame( GSE_CALLABLE, const std::string& filename, bool automatic, bool scenario, const std::string& edition, bool editor_map ) {
+	using Archive = game::backend::persistence::SavedWorld;
+	if ( !m_state || m_is_loading || m_requested_save || m_state->m_connection ) {
+		GSE_ERROR( gse::EC.GAME_ERROR, "Load requires an available local session" );
+	}
+	const auto kind = scenario ? Archive::Kind::Scenario : ( automatic ? Archive::Kind::Automatic : Archive::Kind::Manual );
+	try {
+		if ( editor_map ) {
+			const auto available = game::backend::editor::MapFiles();
+			const auto found = available.find( filename );
+			if ( !m_is_game_running || found == available.end() ) { throw std::runtime_error( "Select a map from the editor" ); }
+			m_requested_save = std::make_shared<Archive>( Archive::WithMap( *g_engine->GetGame(), found->second.string() ) );
+		} else {
+			m_requested_save = std::make_shared<Archive>( Archive::Read( Archive::Directory( kind ), filename, kind ) );
+		}
+		m_requested_save->RequireCompatible( edition );
+		m_requested_save->ValidateForLoad( GSE_CALL, *g_engine->GetGame() );
+		if ( m_is_game_running ) { S_Reset( GSE_CALL ); }
+		else { StartSavedGame( GSE_CALL ); }
+	} catch ( const std::exception& e ) {
+		m_requested_save.reset();
+		GSE_ERROR( gse::EC.GAME_ERROR, e.what() );
+	}
+}
+
+void GLSMAC::StartSavedGame( GSE_CALLABLE ) {
+	auto archive = std::move( m_requested_save );
+	InitGameState( GSE_CALL );
+	g_engine->GetGame()->StageSavedWorld( std::move( archive ) );
+	StartGame( GSE_CALL );
 }
 
 void GLSMAC::StartGame( GSE_CALLABLE ) {
