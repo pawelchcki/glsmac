@@ -1,6 +1,7 @@
 const behavior = #include('./_behavior');
 // Release each mounted city fixture at the native collection boundary.
-const scenario = (name,run) => { behavior.group_staged([{name:name,run:run}]); };
+const cases = [];
+const scenario = (name,run) => { cases :+ {name:name,run:run}; };
 const fixture = #include('./_base_operations_fixture');
 const model = #include('../default/game/base_governor');
 const handler = #include('../default/game/event/set_base_governor');
@@ -98,3 +99,4 @@ const completion = (active) => {
 	});
 };
 completion(true); completion(false);
+behavior.group_staged(cases);
