@@ -12,6 +12,19 @@
 
 namespace game::backend::base {
 
+namespace {
+bool HasSupportAbility(const unit::Unit& unit, int ability) {
+	if (unit.m_def->abilities.Has(ability)) { return true; }
+	if (unit.m_owner->GetState() != slot::Slot::SS_PLAYER) { return false; }
+	const auto* design = unit.m_owner->GetPlayer()->GetWorkshop().FindChoice(unit.m_def->m_id);
+	return design && (design->ability1 == ability || design->ability2 == ability);
+}
+}
+
+bool RequiresMineralSupport(const unit::Unit& unit) {
+	return !unit.CanConvoy() && unit.m_def->m_id != "ProbeTeam" && !HasSupportAbility(unit, 16);
+}
+
 gse::value::Object* Base::GetUnitSupport(GSE_CALLABLE) const {
 	gse::value::array_elements_t roster;
 	int chargeable = 0, police = 0, enhanced = 0;
@@ -22,18 +35,14 @@ gse::value::Object* Base::GetUnitSupport(GSE_CALLABLE) const {
 		for (const auto& [id, unit] : manager->GetUnits()) {
 			if (unit->m_owner != m_owner) { continue; }
 			const auto& definition = *unit->m_def;
-			const auto* design = player->GetWorkshop().FindChoice(definition.m_id);
-			const auto has_ability = [&definition, design](int ability) {
-				return definition.abilities.Has(ability) || (design && (design->ability1 == ability || design->ability2 == ability));
-			};
 			if (unit->GetTerraformHome() == static_cast<int64_t>(m_id)) {
 				roster.push_back(unit->Wrap(GSE_CALL));
-				if (!unit->CanConvoy() && definition.m_id != "ProbeTeam" && !has_ability(16)) { ++chargeable; }
+				if (RequiresMineralSupport(*unit)) { ++chargeable; }
 			}
 			if (unit->GetTile() == m_tile && definition.GetCombat().kind != "civilian" &&
 				definition.GetMovementType() == unit::MT_LAND && unit->m_health >= unit::Unit::MINIMUM_HEALTH_TO_KEEP) {
 				++police;
-				if (has_ability(22)) { ++enhanced; }
+				if (HasSupportAbility(*unit, 22)) { ++enhanced; }
 			}
 		}
 	}

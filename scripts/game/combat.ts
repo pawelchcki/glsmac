@@ -57,6 +57,7 @@ interface Engagement {
   fortified: bigint;
   sensor: bigint;
   gas: boolean;
+  present?: boolean;
   neuralAmplifier?: boolean;
   transportTarget?: boolean;
 }
@@ -112,9 +113,10 @@ export function strength(input: Engagement) {
   }
   defense *=
     (1 + Number(input.fortified) / 100) * (1 + Number(input.sensor) / 100);
+  const powers = { attack: Math.fround(attack), defense: Math.fround(defense) };
+  if (!input.present) return powers;
   return {
-    attack: Math.fround(attack),
-    defense: Math.fround(defense),
+    ...powers,
     modifiers: input.psi
       ? []
       : modifierLabels({

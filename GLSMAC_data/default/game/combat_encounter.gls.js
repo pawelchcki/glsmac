@@ -8,8 +8,8 @@ const signal = (game,data) => { game.trigger('combat_presentation',data); };
 const quote = (e,state) => {
 	const a = e.data.attacker; const d = e.data.defender;
 	const psi = attack.is_psi(a,'offense') || attack.is_psi(d,'defense');
-	const powers = rules.strength(e,psi,false);
-	const citizen = e.game.get_player(a.owner).get_difficulty_level() == 'Citizen';
+	const powers = rules.strength(e,psi,false,true);
+	const citizen = psi ? (a.owner >= 0 && a.owner < 7 && e.game.get_player(a.owner).get_difficulty_level() == 'Citizen') : rules.citizen_attack(e);
 	const forecast = {attack:powers.attack,defense:powers.defense,citizen:citizen,
 		attacker_hp:#round(a.health * 10.0 * (psi ? 1.0 : #to_float(a.get_def().combat.reactor))),
 		defender_hp:#round(d.health * 10.0 * (psi ? 1.0 : #to_float(d.get_def().combat.reactor)))};

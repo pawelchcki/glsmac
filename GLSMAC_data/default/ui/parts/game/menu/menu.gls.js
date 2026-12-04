@@ -296,14 +296,21 @@ return {
 		// A docked naval worker retains sea labels; preflight still rejects
 		// incompatible base/terrain operations instead of granting land work.
 		const water = unit.is_water; let top = 0;
+		const rules = this.game.get('terraforming_rules');
+		const abilities = #include('../../../../game/unit_abilities');
 		for (row of child.rows) {
 			const entry = row.entry;
 			if (#is_defined(entry.terrain_index)) {
 				let label = water ? entry.water_label : entry.land_label;
-				if (#is_defined(entry.terraform_action) && entry.nominal_turns != null && entry.nominal_turns > 0) {
-					const rate = #include('../../../../game/unit_abilities').work_rate(unit,entry.terraform_action);
-					const turns = (2 * entry.nominal_turns + rate - 1) / rate;
-					label += ' (' + #to_string(turns) + (turns == 1 ? ' turn)' : ' turns)');
+				if (#is_defined(entry.terraform_action) && #typeof(rules) == 'Object' && #is_defined(rules[entry.terraform_action])) {
+					const rule = water ? rules[entry.terraform_action].sea : rules[entry.terraform_action];
+					// A one-tick job completes immediately. Longer jobs quote the
+					// active scenario rules and the selected worker's actual rate.
+					if (rule.turns > 1) {
+						const rate = abilities.work_rate(unit,entry.terraform_action);
+						const turns = (2 * rule.turns + rate - 1) / rate;
+						label += ' (' + #to_string(turns) + (turns <= 2 ? ' turn)' : ' turns)');
+					}
 				}
 				row.el.text = label;
 			}

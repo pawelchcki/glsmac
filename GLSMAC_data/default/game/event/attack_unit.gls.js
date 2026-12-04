@@ -41,7 +41,7 @@ const combat = #include('../combat');
 const retreat_tile = (e) => {
 	const a=e.data.attacker; const d=e.data.defender;
 	const speed=d.get_def().movement_per_turn;
-	if (!d.is_land || !a.is_land || !#is_defined(speed) || !#is_defined(a.get_def().movement_per_turn) ||
+	if (d.is_land != true || a.is_land != true || !#is_defined(speed) || !#is_defined(a.get_def().movement_per_turn) ||
 		speed<=a.get_def().movement_per_turn || d.get_tile().get_base()!=null || #sizeof(d.get_tile().get_units())!=1) { return null; }
 	const tm=e.game.get_tm(); const origin=d.get_tile();
 	for (tile of origin.get_surrounding_tiles()) {
@@ -53,7 +53,7 @@ const retreat_tile = (e) => {
 };
 const damage_roll = (e,scale) => {
 	const rolled=e.game.random.get_float(MIN_DAMAGE_VALUE,MAX_DAMAGE_VALUE);
-	return #to_float(#round(rolled*10.0))/(10.0*scale);
+	return rolled / scale;
 };
 const resolve = (e, duel) => {
 		const attacker = e.data.attacker;
@@ -61,7 +61,7 @@ const resolve = (e, duel) => {
 
 		const psi = is_psi(attacker, 'offense') || is_psi(defender, 'defense');
 		const powers = combat.strength(e, psi, duel);
-		const attack_power = #to_float(powers.attack); const defence_power = #to_float(powers.defense);
+		const attack_power = #to_float(powers.attack) * (!psi && !duel && combat.citizen_attack(e) ? 2.0 : 1.0); const defence_power = #to_float(powers.defense);
 
 		let attacker_health = attacker.health;
 		let defender_health = defender.health;

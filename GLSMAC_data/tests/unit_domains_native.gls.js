@@ -49,6 +49,18 @@ for (heavy of [false,true]) {
 		test.assert(f.game.um.get_unit(replacement.id).cargo_count == 1 && f.game.um.get_unit(scouts[0].id).carrier == slot);
 	});
 }
+behavior.scenario('Reversing a transport casualty restores its identity and passenger orders', () => {
+	const f = test.founding_fixture(); const tile = f.base.get_tile();
+	const ship = actor(f,'WORKSHOP_68/3/19/0/1/-1/-1','water',3,tile);
+	const scout = actor(f,'Scout','land',1,tile); apply(f,sentry,scout);
+	const id = ship.id + 0; const slot = ship.vehicle_slot + 0; const restore = ship.casualty_restorer();
+	f.with_write(() => { f.game.um.despawn_unit(id); });
+	test.assert(!f.game.um.has_unit(id) && scout.get_order() == 'NO_ORDERS');
+	f.with_write(() => { restore(); });
+	const passenger = f.game.um.get_unit(scout.id); const restored = f.game.um.get_unit(id);
+	test.assert(restored.vehicle_slot == slot && restored.cargo_count == 1);
+	test.assert(passenger.carrier == slot && passenger.boarded && passenger.get_order() == 'SENTRY');
+});
 behavior.scenario('Worker modules apply to their own actions and both design slots', () => {
 	const f = test.founding_fixture(); const tile = f.base.get_tile();
 	const fungicide = actor(f,'WORKSHOP_65/0/18/0/1/-1/13','land',1,tile);

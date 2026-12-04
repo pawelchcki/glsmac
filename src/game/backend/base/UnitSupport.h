@@ -3,7 +3,11 @@
 #include <algorithm>
 #include <cstddef>
 
+namespace game::backend::unit { class Unit; }
+
 namespace game::backend::base {
+
+bool RequiresMineralSupport(const unit::Unit& unit);
 
 inline int FreeSupport(int rating, int population) {
 	if (rating >= 3) { return std::max(4, population); }

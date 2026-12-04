@@ -116,7 +116,7 @@ behavior.scenario('waiting orders support owner-bound queue commits and undo and
 	const e = {caller: f.owner.id, data: {turn_id: 1, previous: f.base.get_production_queue(), queue: ['ScoutPatrol', 'LaserSquad']}};
 	e.game = f.game; e.data.base = f.base;
 	test.assert(!#is_defined(queue_event.validate(e)));
-	f.with_write(() => { queue_event.apply(e); });
+	f.with_write(() => { e.applied = queue_event.apply(e); });
 	test.assert(f.base.get_production_queue() == e.data.queue && #is_defined(queue_event.validate(e)));
 	f.with_write(() => { queue_event.rollback(e); }); test.assert(f.snapshot() == before);
 	e.caller = 0; test.assert(#is_defined(queue_event.validate(e)));

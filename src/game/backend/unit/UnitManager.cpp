@@ -8,6 +8,8 @@
 
 #include "game/backend/Game.h"
 #include "game/backend/base/Base.h"
+#include "game/backend/base/BaseManager.h"
+#include "game/backend/base/UnitSupport.h"
 #include "game/backend/map/Map.h"
 #include "game/backend/animation/AnimationManager.h"
 #include "game/backend/State.h"
@@ -336,17 +338,19 @@ WRAPIMPL_BEGIN( UnitManager )
 		},
 		{ "supported_units", NATIVE_CALL( this ) {
 			N_EXPECT_ARGS( 1 ); N_GETVALUE( home, 0, Int );
+			const auto* city = home > 0 && m_game->GetBM() ? m_game->GetBM()->GetBase(home) : nullptr;
 			gse::value::array_elements_t result;
 			for ( const auto& [id, unit] : m_units ) {
-				if ( home > 0 && unit->GetTerraformHome() == home ) { result.push_back( unit->Wrap( GSE_CALL ) ); }
+				if ( city && city->m_owner == unit->m_owner && unit->GetTerraformHome() == home ) { result.push_back( unit->Wrap( GSE_CALL ) ); }
 			}
 			return VALUE( gse::value::Array,, result );
 		} ) },
 		{ "ordinary_support", NATIVE_CALL( this ) {
 			N_EXPECT_ARGS( 1 ); N_GETVALUE( home, 0, Int );
+			const auto* city = home > 0 && m_game->GetBM() ? m_game->GetBM()->GetBase(home) : nullptr;
 			int64_t count = 0;
 			for ( const auto& [id, unit] : m_units ) {
-				if ( home > 0 && unit->GetTerraformHome() == home && !unit->m_def->abilities.Has( 16 ) ) { ++count; }
+				if ( city && city->m_owner == unit->m_owner && unit->GetTerraformHome() == home && base::RequiresMineralSupport(*unit) ) { ++count; }
 			}
 			return VALUE( gse::value::Int,, count );
 		} ) },

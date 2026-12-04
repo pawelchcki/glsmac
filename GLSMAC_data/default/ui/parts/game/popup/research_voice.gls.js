@@ -7,7 +7,7 @@ return {
 			this.sfx = body.button({class:'game-popup-button',top:43,left:20,right:20,text:'Sound Effects On'});
 			this.sfx.on('click',() => { this.effects = !this.effects; this.paint(); return true; });
 			this.music = body.button({class:'game-popup-button',top:72,left:20,right:20,text:'Music On'});
-			this.music.on('click',() => { this.music_on=!this.music_on; this.paint(); return true; });
+			this.music.on('click',() => { this.music_on = !this.music_on; this.paint(); return true; });
 			this.ok = body.button({class:'game-popup-button',text:'OK',top:122,left:201,right:20});
 			this.ok.on('click',() => { finish(true); return true; });
 			body.button({class:'game-popup-button',text:'Cancel',top:122,left:20,right:201}).on('click',() => { finish(false); return true; });

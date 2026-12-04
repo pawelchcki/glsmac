@@ -74,8 +74,8 @@ return {
 		const stage=s.stage == 'probe_call' ? 'call' : s.stage; this.quiet_close = stage == 'call';
 		switch (stage) {
 			case 'odds': { msg=s.attacker + ' attacks ' + s.defender + '. Odds ' + #to_string(s.odds.numerator) + ' to ' + #to_string(s.odds.denominator);
-				msg += '\n' + s.attacker + ' ' + s.odds.attackLabel + '    ' + s.defender + ' ' + s.odds.defenseLabel;
-				for (label of s.modifiers) { msg += '    ' + label; }
+				if (#typeof(s.odds.attackLabel) == 'String') { msg += '\n' + s.attacker + ' ' + s.odds.attackLabel + '    ' + s.defender + ' ' + s.odds.defenseLabel; }
+				if (#typeof(s.modifiers) == 'Array') { for (label of s.modifiers) { msg += '    ' + label; } }
 				this.options=[['cancel','No. Call off the attack.'],['proceed','Proceed with attack.']]; break; }
 			case 'gas': { this.header.text='Operations Director'; msg='Use Nerve Gas Pods?';
 				this.options=[['plain','Negative, conventional attack only.'],['armed','Authorize nerve gas attack.']]; break; }

@@ -25,9 +25,17 @@ const has = (unit, mask) => {
 	const flags = unit.get_def().ability_flags;
 	return #is_defined(flags) && (flags / mask) % 2 == 1;
 };
+const citizen_attack = (e) => {
+	const a = e.data.attacker; const d = e.data.defender;
+	if (#typeof(e.game.get_player) != 'Callable' || #typeof(a.owner) != 'Int' || a.owner < 0 || a.owner >= 7 ||
+		#typeof(d.owner) != 'Int' || d.owner < 0 || d.owner >= 7) { return false; }
+	const owner = e.game.get_player(a.owner);
+	return #typeof(owner.get_difficulty_level) == 'Callable' && owner.type != 'computer' &&
+		owner.get_difficulty_level() == 'Citizen' && e.game.get_player(d.owner).type == 'computer';
+};
 return {
-	has:has,
-	strength:(e, psi, duel) => {
+	has:has, citizen_attack:citizen_attack,
+	strength:(e, psi, duel, present) => {
 		const a = e.data.attacker; const d = e.data.defender;
 		const tile = #typeof(d.get_tile) == 'Callable' ? d.get_tile() : null;
 		const base = tile != null ? tile.get_base() : null;
@@ -46,7 +54,7 @@ return {
 		}
 		return #js_call('game/combat','strength',{
 			attacker:combatant(e.game,a), defender:combatant(e.game,d), psi:psi, duel:duel == true,
-			base:base != null, perimeter:perimeter, neuralAmplifier:amplifier, transportTarget:d.get_def().weapon == 19,
+			present:present == true, base:base != null, perimeter:perimeter, neuralAmplifier:amplifier, transportTarget:d.get_def().weapon == 19,
 			height:height, river:src != null && tile != null && src.features.river != true && tile.features.river == true,
 			rough:tile != null && tile.rockiness >= 3, fungus:tile != null && tile.features.xenofungus == true,
 			fortified:cover.bunker_percent, sensor:cover.sensor_percent, gas:e.data.nerve_gas == true});
