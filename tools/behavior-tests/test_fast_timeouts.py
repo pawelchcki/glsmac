@@ -22,12 +22,13 @@ def suite(name, declared=False):
 
 
 class TimeoutContractTests(unittest.TestCase):
-    def test_only_capacity_declares_headroom_and_native_case_bytes_are_unchanged(self):
+    def test_declared_budgets_and_capacity_case_bytes_are_unchanged(self):
         rows = fast.load_catalog(fast.DEFAULT_CATALOG)['suites']
-        declared = [row for row in rows if 'execution_timeout' in row]
-        self.assertEqual([row['id'] for row in declared], ['terraforming-cooperation-capacity'])
-        self.assertEqual(declared[0]['execution_timeout']['seconds'], 240)
-        self.assertEqual(hashlib.sha256((fast.ROOT / declared[0]['script']).read_bytes()).hexdigest(),
+        declared = {row['id']: row for row in rows if 'execution_timeout' in row}
+        self.assertEqual({name: row['execution_timeout']['seconds'] for name, row in declared.items()},
+                         {'base-production-economy': 90, 'terraforming-cooperation-capacity': 240})
+        capacity = declared['terraforming-cooperation-capacity']
+        self.assertEqual(hashlib.sha256((fast.ROOT / capacity['script']).read_bytes()).hexdigest(),
                          '70056250da9314593e04fa2be65536eea60b76284b28bf1d14a8f59e96732b81')
 
     def test_invalid_or_ambiguous_declared_budgets_are_rejected(self):

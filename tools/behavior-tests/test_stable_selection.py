@@ -36,13 +36,13 @@ class StableSelectionTests(unittest.TestCase):
         self.assertFalse(plan['candidate_executed'])
         self.assertFalse(plan['gate_satisfied'])
         self.assertTrue(plan['execution_required_before_merge'])
-        for kind, expected in [('regression', 184), ('ui', 60), ('economy', 2), ('helper', 22)]:
+        for kind, expected in [('regression', 205), ('ui', 60), ('economy', 2), ('helper', 22)]:
             hot, stable = set(plan['always_hot'][kind]), set(plan['required_stable'][kind])
             self.assertFalse(hot & stable)
             self.assertEqual(len(hot | stable), expected)
             self.assertEqual(hot | stable, set(self.current['ids'][kind]))
-        self.assertEqual(len(plan['always_hot']['regression']), 49)
-        self.assertEqual(len(plan['required_stable']['regression']), 135)
+        self.assertEqual(len(plan['always_hot']['regression']), 64)
+        self.assertEqual(len(plan['required_stable']['regression']), 141)
         retained = {'unit-workshop', 'workshop-observation-native', 'unit-stack-health', 'typescript-boundary'}
         self.assertTrue(retained <= set(plan['always_hot']['regression']))
         self.assertFalse(retained & set(plan['required_stable']['regression']))
@@ -60,7 +60,7 @@ class StableSelectionTests(unittest.TestCase):
         plan = self.plan([dict(status='M', path='GLSMAC_data/default/game/terraforming.gls.js')])
         self.assert_complete(plan)
         old_hot = set(self.current['manifest']['kinds']['regression']['hot'])
-        self.assertEqual(len(old_hot), 80)
+        self.assertEqual(len(old_hot), 95)
         self.assertEqual(len(self.profile['moved_regression']), 31)
         self.assertEqual(set(plan['required_stable']['regression']) -
                          set(self.current['manifest']['kinds']['regression']['stable']),
