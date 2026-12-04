@@ -5,7 +5,9 @@
 
 namespace game::backend::base {
 
-enum class HurryKind { Unit, Facility, Project };
+enum class HurryKind { Unit,
+					   Facility,
+					   Project };
 
 // Work in whole credits. Scaling a partial payment must truncate only after
 // multiplying by the entire outstanding mineral balance.
@@ -29,4 +31,4 @@ inline int64_t HurryMinerals( int64_t payment, int64_t price, int64_t missing ) 
 	return static_cast< int64_t >( ( static_cast< __int128 >( payment ) * missing ) / price );
 }
 
-}
+}// namespace game::backend::base

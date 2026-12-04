@@ -12,7 +12,6 @@ static const player_flag_t PF_READY = 1 << 0;
 static const player_flag_t PF_MAP_DOWNLOADED = 1 << 1;
 static const player_flag_t PF_GAME_INITIALIZED = 1 << 2;
 static const player_flag_t PF_ELIMINATED = 1 << 3;
-
 }
 }
 }

@@ -15,7 +15,6 @@ namespace base {
 
 class FacilityDef {
 public:
-
 	FacilityDef(
 		const std::string& id,
 		const std::string& name,
@@ -23,8 +22,7 @@ public:
 		const size_t cost,
 		const RenderInfo& render_info,
 		const int64_t cost_rows = 0,
-		int64_t maintenance = 0, int prerequisite = -1, std::vector< std::string > grants = {}
-	);
+		int64_t maintenance = 0, int prerequisite = -1, std::vector< std::string > grants = {} );
 	virtual ~FacilityDef() = default;
 
 	const std::string m_id;

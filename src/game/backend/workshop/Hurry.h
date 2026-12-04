@@ -15,4 +15,4 @@ inline int64_t UnitHurryPrice( int64_t missing ) {
 	return 4 * missing + missing * missing / 10;
 }
 
-}
+}// namespace game::backend::workshop

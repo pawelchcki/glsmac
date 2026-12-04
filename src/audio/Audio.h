@@ -1,7 +1,7 @@
 #pragma once
 
-#include <vector>
 #include "PcmMonitor.h"
+#include <vector>
 
 #include "common/Module.h"
 
@@ -20,7 +20,7 @@ CLASS( Audio, common::Module )
 	virtual void RemoveActor( scene::actor::Sound* actor ) = 0;
 
 	virtual bool StartMonitor() { return false; }
-	std::optional<PcmMonitor::Window> TakeMonitor() { return m_monitor.Take(); }
+	std::optional< PcmMonitor::Window > TakeMonitor() { return m_monitor.Take(); }
 
 	void Iterate() override;
 

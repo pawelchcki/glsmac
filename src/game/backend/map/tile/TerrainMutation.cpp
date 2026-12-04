@@ -18,7 +18,7 @@ namespace game::backend::map::tile {
 int64_t TileManager::ApplyTerrain( GSE_CALLABLE, const std::vector< gse::Value* >& patches, const std::vector< gse::Value* >& workers, const bool apply, const bool whole_planet ) {
 	if ( apply ) { m_game->CheckRW( GSE_CALL ); CheckCustomMutation( GSE_CALL ); }
 	auto* map = GetMap( GSE_CALL ); map->ValidateTerrainMutation();
-	if ( patches.empty() || patches.size() > (whole_planet ? size_t(map->GetWidth() / 2) * map->GetHeight() : MAX_TERRAIN_PATCHES) || workers.size() > 64 || m_next_terrain_receipt == std::numeric_limits< int64_t >::max() ) {
+	if ( patches.empty() || patches.size() > ( whole_planet ? size_t( map->GetWidth() / 2 ) * map->GetHeight() : MAX_TERRAIN_PATCHES ) || workers.size() > 64 || m_next_terrain_receipt == std::numeric_limits< int64_t >::max() ) {
 		GSE_ERROR( gse::EC.INVALID_CALL, "Invalid terrain patch count or receipt capacity" );
 	}
 	struct Patch { Tile* tile; moisture_t moisture; rockiness_t rockiness; feature_t features; terraforming_t terraforming; std::array< int8_t, 13 > owners; };
@@ -71,13 +71,23 @@ int64_t TileManager::ApplyTerrain( GSE_CALLABLE, const std::vector< gse::Value* 
 		};
 		if ( object.count( "features" ) ) {
 			patch.features = flags( "features", {
-				{ "river", FEATURE_RIVER }, { "monolith", FEATURE_MONOLITH }, { "xenofungus", FEATURE_XENOFUNGUS },
-				{ "jungle", FEATURE_JUNGLE }, { "uranium", FEATURE_URANIUM }, { "geothermal", FEATURE_GEOTHERMAL },
-				{ "unity_pod", FEATURE_UNITY_POD }, { "volcano", FEATURE_VOLCANO }, { "sunny_mesa", FEATURE_SUNNY_MESA },
-				{ "garland_crater", FEATURE_GARLAND_CRATER }, { "fossil_field_ridge", FEATURE_FOSSIL_FIELD_RIDGE },
-				{ "unity_energy", FEATURE_UNITY_ENERGY }, { "unity_chopper", FEATURE_UNITY_CHOPPER },
-				{ "unity_radar", FEATURE_UNITY_RADAR }, { "dunes", FEATURE_DUNES }, { "new_sargasso", FEATURE_NEW_SARGASSO },
-			} );
+													{ "river", FEATURE_RIVER },
+													{ "monolith", FEATURE_MONOLITH },
+													{ "xenofungus", FEATURE_XENOFUNGUS },
+													{ "jungle", FEATURE_JUNGLE },
+													{ "uranium", FEATURE_URANIUM },
+													{ "geothermal", FEATURE_GEOTHERMAL },
+													{ "unity_pod", FEATURE_UNITY_POD },
+													{ "volcano", FEATURE_VOLCANO },
+													{ "sunny_mesa", FEATURE_SUNNY_MESA },
+													{ "garland_crater", FEATURE_GARLAND_CRATER },
+													{ "fossil_field_ridge", FEATURE_FOSSIL_FIELD_RIDGE },
+													{ "unity_energy", FEATURE_UNITY_ENERGY },
+													{ "unity_chopper", FEATURE_UNITY_CHOPPER },
+													{ "unity_radar", FEATURE_UNITY_RADAR },
+													{ "dunes", FEATURE_DUNES },
+													{ "new_sargasso", FEATURE_NEW_SARGASSO },
+												} );
 		}
 		if ( object.count( "terraforming" ) ) {
 			patch.terraforming = ( tile->terraforming & ~uint16_t( 0x1fff ) ) | flags( "terraforming", {

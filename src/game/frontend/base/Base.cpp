@@ -34,22 +34,20 @@ Base::Base(
 	Slot* slot,
 	tile::Tile* tile,
 	const types::Vec3& render_coords,
-	text::InstancedText* render_name_sprite
-)
+	text::InstancedText* render_name_sprite )
 	: TileObject( TOT_BASE, tile )
 	, m_bm( bm )
 	, m_id( id )
 	, m_name( name )
 	, m_faction( slot->GetFaction() )
 	, m_render(
-		{
-			render_coords,
-			nullptr,
-			render_name_sprite,
-			false,
-			0,
-		}
-	)
+		  {
+			  render_coords,
+			  nullptr,
+			  render_name_sprite,
+			  false,
+			  0,
+		  } )
 	, m_owner_slot( slot->GetIndex() )
 	, m_is_guarded( !m_tile->GetUnits().empty() )
 	, m_slot_badges( m_bm->GetSlotBadges( slot->GetIndex() ) ) {
@@ -129,7 +127,10 @@ void Base::Show() {
 }
 
 void Base::SetProductionCaption( const std::string& caption ) {
-	if ( caption.empty() ) { m_production_sprite.reset(); return; }
+	if ( caption.empty() ) {
+		m_production_sprite.reset();
+		return;
+	}
 	if ( m_production_sprite && m_production_sprite->GetText() == caption ) { return; }
 	m_production_sprite.reset( m_bm->m_game->GetITM()->CreateInstancedText( caption, m_bm->m_name_font, m_faction->m_colors.text, m_faction->m_colors.text_shadow ) );
 	RefreshMapAppearance();
@@ -151,11 +152,13 @@ void Base::RefreshMapAppearance() {
 	if ( m_render.is_rendered && m_bm->m_game->ShowBaseNames() ) {
 		const auto& c = m_render.coords;
 		const int pitch = m_bm->m_game->GetMapTilePitch();
-		m_render.name_sprite->ShowCaption(c, pitch, false);
+		m_render.name_sprite->ShowCaption( c, pitch, false );
 		if ( m_production_sprite && IsOwned() && m_bm->m_game->production_captions ) {
-			m_production_sprite->ShowCaption(c, pitch, true);
-		} else if ( m_production_sprite ) { m_production_sprite->Hide(); }
-	} else {
+			m_production_sprite->ShowCaption( c, pitch, true );
+		}
+		else if ( m_production_sprite ) { m_production_sprite->Hide(); }
+	}
+	else {
 		m_render.name_sprite->Hide();
 		if ( m_production_sprite ) { m_production_sprite->Hide(); }
 	}

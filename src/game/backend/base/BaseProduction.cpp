@@ -1,19 +1,19 @@
 #include "Base.h"
 
 #include "BaseManager.h"
-#include "SecretProjects.h"
 #include "FacilityDef.h"
-#include "production/Unit.h"
+#include "SecretProjects.h"
 #include "game/backend/Game.h"
 #include "game/backend/Player.h"
-#include "game/backend/faction/Faction.h"
 #include "game/backend/Random.h"
+#include "game/backend/faction/Faction.h"
 #include "game/backend/slot/Slot.h"
-#include "game/backend/unit/Unit.h"
 #include "game/backend/unit/StaticDef.h"
+#include "game/backend/unit/Unit.h"
 #include "game/backend/unit/UnitManager.h"
 #include "gse/value/Object.h"
 #include "gse/value/Undefined.h"
+#include "production/Unit.h"
 #include <algorithm>
 #include <limits>
 
@@ -96,37 +96,30 @@ Base::ProductionResult Base::CompleteUnitProduction( GSE_CALLABLE, const Product
 		m_production = next;
 		// The three recorded computer homes choose their next project at
 		// completion. Keep the choice in the production receipt and its undo.
-		if (record->previous.waiting.empty() && recipe->unit_id == "ColonyPod" && m_owner->GetPlayer()->GetRole() == Player::PR_COMPUTER) {
-			if (m_faction->m_id == "HIVE") { m_production.choice_id = record->previous.choice_id; }
-			else if ((m_faction->m_id == "UNIVERSITY" || m_faction->m_id == "PEACEKEEPERS") &&
-				m_owner->GetPlayer()->GetProductionChoice("SCOUT_PATROL")) { m_production.choice_id = "SCOUT_PATROL"; }
+		if ( record->previous.waiting.empty() && recipe->unit_id == "ColonyPod" && m_owner->GetPlayer()->GetRole() == Player::PR_COMPUTER ) {
+			if ( m_faction->m_id == "HIVE" ) { m_production.choice_id = record->previous.choice_id; }
+			else if ( ( m_faction->m_id == "UNIVERSITY" || m_faction->m_id == "PEACEKEEPERS" ) && m_owner->GetPlayer()->GetProductionChoice( "SCOUT_PATROL" ) ) { m_production.choice_id = "SCOUT_PATROL"; }
 		}
-		if ( record->previous.waiting.empty() && m_owner->GetPlayer()->GetRole() == Player::PR_COMPUTER &&
-			m_faction->m_id == "UNIVERSITY" && recipe->unit_id == "ScoutPatrol" &&
-			!m_facilities.contains( "RECYCLING_TANKS" ) && m_owner->GetPlayer()->GetProductionChoice( "RECYCLING_TANKS" ) ) {
+		if ( record->previous.waiting.empty() && m_owner->GetPlayer()->GetRole() == Player::PR_COMPUTER && m_faction->m_id == "UNIVERSITY" && recipe->unit_id == "ScoutPatrol" && !m_facilities.contains( "RECYCLING_TANKS" ) && m_owner->GetPlayer()->GetProductionChoice( "RECYCLING_TANKS" ) ) {
 			const auto* tanks = bm->GetFacilityDef( "RECYCLING_TANKS" );
 			if ( tanks && tanks->IsAvailable( m_game, m_owner->GetPlayer() ) ) { m_production.choice_id = "RECYCLING_TANKS"; }
 		}
-		if ( record->previous.waiting.empty() && m_owner->GetPlayer()->GetRole() == Player::PR_COMPUTER &&
-			m_owner->GetPlayer()->GetProductionChoice( "COLONY_POD" ) ) {
+		if ( record->previous.waiting.empty() && m_owner->GetPlayer()->GetRole() == Player::PR_COMPUTER && m_owner->GetPlayer()->GetProductionChoice( "COLONY_POD" ) ) {
 			const bool scout = recipe->unit_id == "ScoutPatrol";
-			const bool field_unit = recipe->unit_id == "Formers" || ( design && design->weapon == 0 &&
-				( design->chassis == 1 || design->armor == 1 ) );
+			const bool field_unit = recipe->unit_id == "Formers" || ( design && design->weapon == 0 && ( design->chassis == 1 || design->armor == 1 ) );
 			if ( ( scout && ( m_faction->m_id == "HIVE" || m_faction->m_id == "SPARTANS" ) ) || field_unit ) {
 				m_production.choice_id = "COLONY_POD";
 			}
-			if ( m_faction->m_id == "MORGANITES" && design && design->chassis == 0 && design->armor == 1 &&
-				!m_facilities.contains( "RECYCLING_TANKS" ) && m_owner->GetPlayer()->GetProductionChoice( "RECYCLING_TANKS" ) ) {
+			if ( m_faction->m_id == "MORGANITES" && design && design->chassis == 0 && design->armor == 1 && !m_facilities.contains( "RECYCLING_TANKS" ) && m_owner->GetPlayer()->GetProductionChoice( "RECYCLING_TANKS" ) ) {
 				const auto* tanks = bm->GetFacilityDef( "RECYCLING_TANKS" );
-				const bool reinforced = std::ranges::any_of( um->GetUnits(), [&]( const auto& entry ) {
+				const bool reinforced = std::ranges::any_of( um->GetUnits(), [ & ]( const auto& entry ) {
 					return entry.second->m_owner == m_owner && entry.second->m_def == def && entry.second->GetTerraformHome() == int64_t( m_id );
 				} );
 				if ( reinforced && tanks && tanks->IsAvailable( m_game, m_owner->GetPlayer() ) ) { m_production.choice_id = "RECYCLING_TANKS"; }
 			}
 		}
-		if ( def->abilities.weapon == 19 && ( m_faction->m_flags & faction::Faction::FF_NAVAL ) && m_owner->GetPlayer()->GetRole() == Player::PR_COMPUTER &&
-			record->previous.waiting.empty() && m_production.choice_id == record->previous.choice_id ) {
-			for ( const auto& [slot, candidate] : catalog.designs ) {
+		if ( def->abilities.weapon == 19 && ( m_faction->m_flags & faction::Faction::FF_NAVAL ) && m_owner->GetPlayer()->GetRole() == Player::PR_COMPUTER && record->previous.waiting.empty() && m_production.choice_id == record->previous.choice_id ) {
+			for ( const auto& [ slot, candidate ] : catalog.designs ) {
 				const auto choice = "WORKSHOP_" + std::to_string( slot );
 				if ( !candidate.obsolete && candidate.chassis == 3 && candidate.weapon == 17 && m_owner->GetPlayer()->GetProductionChoice( choice ) ) {
 					m_production.choice_id = choice;
@@ -137,8 +130,8 @@ Base::ProductionResult Base::CompleteUnitProduction( GSE_CALLABLE, const Product
 		created = std::make_unique< unit::Unit >( GSE_CALL, um, record->unit_id, def, m_owner, destination, def->m_movement_per_turn, morale, 1.0f, false );
 		created->SetHomeFromProduction( this );
 		if ( m_delivery_base ) {
-			const auto* delivery = bm->GetBase(m_delivery_base);
-			if ( delivery && delivery->m_owner == m_owner ) { created->SetDeliveryDestination(*delivery->GetTile(), m_game->GetTurnId()); }
+			const auto* delivery = bm->GetBase( m_delivery_base );
+			if ( delivery && delivery->m_owner == m_owner ) { created->SetDeliveryDestination( *delivery->GetTile(), m_game->GetTurnId() ); }
 		}
 		record->identity = static_cast< gse::value::Object* >( created->Wrap( GSE_CALL ) );
 		// Lifecycle listeners may observe the completed state and consume random
@@ -153,7 +146,7 @@ Base::ProductionResult Base::CompleteUnitProduction( GSE_CALLABLE, const Product
 		record->expected_unit = unit::Unit::Serialize( created.get() ).ToString();
 		record->expected_rng = m_game->GetRandom()->GetStateString();
 		record->next_unit_id = unit::Unit::GetNextId();
-		ProductionResult result { record->previous, "", record->token, first, authored ? record->unit_id : 0 };
+		ProductionResult result{ record->previous, "", record->token, first, authored ? record->unit_id : 0 };
 		m_next_production_receipt = record->token;
 		m_unit_production = std::move( record );
 		created.release();

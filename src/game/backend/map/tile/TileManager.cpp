@@ -1,8 +1,8 @@
 #include "TileManager.h"
-#include <limits>
 #include "Geometry.h"
 #include "Tiles.h"
 #include "gse/value/String.h"
+#include <limits>
 
 #include "game/backend/Game.h"
 #include "game/backend/State.h"
@@ -234,60 +234,87 @@ void TileManager::ReleaseTileLocks( const size_t initiator_slot ) {
 
 WRAPIMPL_BEGIN( TileManager )
 	WRAPIMPL_PROPS
-	WRAPIMPL_TRIGGERS
-		{ "get_ecology_history", NATIVE_CALL( handle = m_live_handle ) {
-			N_EXPECT_ARGS( 1 ); N_GETVALUE( player, 0, Int );
-			auto* tm = *handle;
-			if ( !tm || tm->m_game->GetTM() != tm ) { GSE_ERROR( gse::EC.INVALID_CALL, "Tile manager no longer exists" ); }
-			return tm->EcologyState( GSE_CALL, player );
-		} ) },
-		{ "set_ecology_history", NATIVE_CALL( handle = m_live_handle ) {
-			N_EXPECT_ARGS( 3 ); N_GETVALUE( player, 0, Int ); N_GETVALUE( clean, 1, Int ); N_GETVALUE( accumulator, 2, Int );
-			auto* tm = *handle;
-			if ( !tm || tm->m_game->GetTM() != tm ) { GSE_ERROR( gse::EC.INVALID_CALL, "Tile manager no longer exists" ); }
-			tm->SetEcologyHistory( GSE_CALL, player, clean, accumulator );
-			return VALUE( gse::value::Undefined );
-		} ) },
-		{ "get_landmark", NATIVE_CALL( handle = m_live_handle ) {
-			N_EXPECT_ARGS( 2 ); N_GETVALUE( x, 0, Int ); N_GETVALUE( y, 1, Int ); auto* tm = *handle;
-			if ( !tm || tm->m_game->GetTM() != tm ) { GSE_ERROR( gse::EC.INVALID_CALL, "Tile manager no longer exists" ); }
-			tm->GetTileAt( GSE_CALL, x, y );
-			auto* tiles = tm->GetMap( GSE_CALL )->GetTilesPtr();
-			return VALUE( gse::value::String,, tiles->landmarks.Get( y * ( tiles->GetWidth() / 2 ) + x / 2 ) );
-		} ) },
-		{ "set_landmark", NATIVE_CALL( handle = m_live_handle ) {
-			N_EXPECT_ARGS( 4 ); N_GETVALUE( x, 0, Int ); N_GETVALUE( y, 1, Int );
-			N_GETVALUE( before, 2, String ); N_GETVALUE( after, 3, String ); auto* tm = *handle;
-			if ( !tm || tm->m_game->GetTM() != tm ) { GSE_ERROR( gse::EC.INVALID_CALL, "Tile manager no longer exists" ); }
-			tm->m_game->CheckRW( GSE_CALL ); tm->CheckCustomMutation( GSE_CALL ); tm->GetTileAt( GSE_CALL, x, y );
-			auto* tiles = tm->GetMap( GSE_CALL )->GetTilesPtr();
-			try { tiles->landmarks.Replace( y * ( tiles->GetWidth() / 2 ) + x / 2, before, after ); }
-			catch ( const std::invalid_argument& error ) { GSE_ERROR( gse::EC.INVALID_CALL, error.what() ); }
-			auto* map = tm->GetMap( GSE_CALL );
-			if ( map->m_map_state ) { map->m_dirty_tiles.emplace( y, x ); }
-			return VALUE( gse::value::Undefined );
-		} ) },
-		{ "get_climate", NATIVE_CALL( handle = m_live_handle ) {
-			N_EXPECT_ARGS( 0 );
-			auto* tm = *handle;
-			if ( !tm || tm->m_game->GetTM() != tm ) { GSE_ERROR( gse::EC.INVALID_CALL, "Tile manager no longer exists" ); }
-			return tm->ClimateState( GSE_CALL );
-		} ) },
-		{ "schedule_climate", NATIVE_CALL( handle = m_live_handle ) {
-			N_EXPECT_ARGS( 5 );
-			N_GETVALUE( pending, 0, Int ); N_GETVALUE( progress, 1, Int ); N_GETVALUE( increment, 2, Int );
-			N_GETVALUE( threshold, 3, Int ); N_GETVALUE( sunspots, 4, Int );
-			auto* tm = *handle;
-			if ( !tm || tm->m_game->GetTM() != tm ) { GSE_ERROR( gse::EC.INVALID_CALL, "Tile manager no longer exists" ); }
-			tm->ScheduleClimate( GSE_CALL, pending, progress, increment, threshold, sunspots );
-			return VALUE( gse::value::Undefined );
-		} ) },
-		{
-			"validate_terrain", NATIVE_CALL( handle = m_live_handle ) {
-				N_EXPECT_ARGS( 2 ); N_GETVALUE( patches, 0, Array ); N_GETVALUE( workers, 1, Array ); auto* tm = *handle;
-				if ( !tm || tm->m_game->GetTM() != tm ) { GSE_ERROR( gse::EC.INVALID_CALL, "Tile manager no longer exists" ); }
-				tm->ApplyTerrain( GSE_CALL, patches, workers, false ); return VALUE( gse::value::Undefined );
-			} )
+	WRAPIMPL_TRIGGERS{ "get_ecology_history", NATIVE_CALL( handle = m_live_handle ){ N_EXPECT_ARGS( 1 );
+	N_GETVALUE( player, 0, Int );
+	auto* tm = *handle;
+	if ( !tm || tm->m_game->GetTM() != tm ) { GSE_ERROR( gse::EC.INVALID_CALL, "Tile manager no longer exists" ); }
+	return tm->EcologyState( GSE_CALL, player );
+	} )
+	}
+	,
+		{ "set_ecology_history", NATIVE_CALL( handle = m_live_handle ){ N_EXPECT_ARGS( 3 );
+	N_GETVALUE( player, 0, Int );
+	N_GETVALUE( clean, 1, Int );
+	N_GETVALUE( accumulator, 2, Int );
+	auto* tm = *handle;
+	if ( !tm || tm->m_game->GetTM() != tm ) { GSE_ERROR( gse::EC.INVALID_CALL, "Tile manager no longer exists" ); }
+	tm->SetEcologyHistory( GSE_CALL, player, clean, accumulator );
+	return VALUE( gse::value::Undefined );
+	} )
+	}
+	,
+		{ "get_landmark", NATIVE_CALL( handle = m_live_handle ){ N_EXPECT_ARGS( 2 );
+	N_GETVALUE( x, 0, Int );
+	N_GETVALUE( y, 1, Int );
+	auto* tm = *handle;
+	if ( !tm || tm->m_game->GetTM() != tm ) { GSE_ERROR( gse::EC.INVALID_CALL, "Tile manager no longer exists" ); }
+	tm->GetTileAt( GSE_CALL, x, y );
+	auto* tiles = tm->GetMap( GSE_CALL )->GetTilesPtr();
+	return VALUE( gse::value::String, , tiles->landmarks.Get( y*( tiles->GetWidth() / 2 ) + x / 2 ) );
+	} )
+	}
+	,
+		{ "set_landmark", NATIVE_CALL( handle = m_live_handle ){ N_EXPECT_ARGS( 4 );
+	N_GETVALUE( x, 0, Int );
+	N_GETVALUE( y, 1, Int );
+	N_GETVALUE( before, 2, String );
+	N_GETVALUE( after, 3, String );
+	auto* tm = *handle;
+	if ( !tm || tm->m_game->GetTM() != tm ) { GSE_ERROR( gse::EC.INVALID_CALL, "Tile manager no longer exists" ); }
+	tm->m_game->CheckRW( GSE_CALL );
+	tm->CheckCustomMutation( GSE_CALL );
+	tm->GetTileAt( GSE_CALL, x, y );
+	auto* tiles = tm->GetMap( GSE_CALL )->GetTilesPtr();
+	try {
+		tiles->landmarks.Replace( y * ( tiles->GetWidth() / 2 ) + x / 2, before, after );
+	}
+	catch ( const std::invalid_argument& error ) {
+		GSE_ERROR( gse::EC.INVALID_CALL, error.what() );
+	}
+	auto* map = tm->GetMap( GSE_CALL );
+	if ( map->m_map_state ) { map->m_dirty_tiles.emplace( y, x ); }
+	return VALUE( gse::value::Undefined );
+	} )
+	}
+	,
+		{ "get_climate", NATIVE_CALL( handle = m_live_handle ){ N_EXPECT_ARGS( 0 );
+	auto* tm = *handle;
+	if ( !tm || tm->m_game->GetTM() != tm ) { GSE_ERROR( gse::EC.INVALID_CALL, "Tile manager no longer exists" ); }
+	return tm->ClimateState( GSE_CALL );
+	} )
+	}
+	,
+		{ "schedule_climate", NATIVE_CALL( handle = m_live_handle ){ N_EXPECT_ARGS( 5 );
+	N_GETVALUE( pending, 0, Int );
+	N_GETVALUE( progress, 1, Int );
+	N_GETVALUE( increment, 2, Int );
+	N_GETVALUE( threshold, 3, Int );
+	N_GETVALUE( sunspots, 4, Int );
+	auto* tm = *handle;
+	if ( !tm || tm->m_game->GetTM() != tm ) { GSE_ERROR( gse::EC.INVALID_CALL, "Tile manager no longer exists" ); }
+	tm->ScheduleClimate( GSE_CALL, pending, progress, increment, threshold, sunspots );
+	return VALUE( gse::value::Undefined );
+	} )
+	}
+	,
+		{ "validate_terrain", NATIVE_CALL( handle = m_live_handle ){ N_EXPECT_ARGS( 2 );
+	N_GETVALUE( patches, 0, Array );
+	N_GETVALUE( workers, 1, Array );
+	auto* tm = *handle;
+	if ( !tm || tm->m_game->GetTM() != tm ) { GSE_ERROR( gse::EC.INVALID_CALL, "Tile manager no longer exists" ); }
+	tm->ApplyTerrain( GSE_CALL, patches, workers, false );
+	return VALUE( gse::value::Undefined );
+	} )
 		},
 		{
 			"validate_terrain_rollback", NATIVE_CALL( handle = m_live_handle ) {

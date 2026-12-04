@@ -1,9 +1,9 @@
 #pragma once
 
+#include "types/Buffer.h"
 #include <cstdint>
 #include <string>
 #include <vector>
-#include "types/Buffer.h"
 
 namespace game::backend::base {
 

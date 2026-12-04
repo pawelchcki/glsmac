@@ -24,7 +24,7 @@ public:
 	~InstancedText();
 
 	void ShowAt( const types::Vec3& coords );
-	void ShowCaption(const types::Vec3& tile, int pitch, bool production);
+	void ShowCaption( const types::Vec3& tile, int pitch, bool production );
 	void Hide();
 	const std::string& GetText() const { return m_text; }
 	size_t GetSymbolCount() const { return m_text_sprites.size(); }

@@ -1,11 +1,11 @@
 #include "TileManager.h"
 
+#include "engine/Engine.h"
+#include "game/backend/map/Consts.h"
 #include "game/frontend/Game.h"
 #include "game/frontend/text/InstancedText.h"
 #include "game/frontend/text/InstancedTextManager.h"
-#include "engine/Engine.h"
 #include "loader/font/FontLoader.h"
-#include "game/backend/map/Consts.h"
 #include "util/FS.h"
 
 namespace game {
@@ -20,15 +20,19 @@ TileManager::TileManager( Game* game )
 TileManager::~TileManager() = default;
 
 void TileManager::SetLandmark( Tile* tile, const std::string& label ) {
-	if ( label.empty() ) { m_landmarks.erase( tile ); return; }
-	auto& sprite = m_landmarks[tile];
+	if ( label.empty() ) {
+		m_landmarks.erase( tile );
+		return;
+	}
+	auto& sprite = m_landmarks[ tile ];
 	if ( !sprite || sprite->GetText() != label ) {
 		auto* text = m_game->GetITM();
 		auto* font = text->GetInstancedFont( g_engine->GetFontLoader()->LoadFont( ::resource::TTF_ARIALN, 48 ) );
 		sprite.reset( text->CreateInstancedText( label, font, types::Color( 0.9f, 0.95f, 0.85f ), types::Color( 0.1f, 0.1f, 0.1f ) ) );
 	}
 	auto coords = tile->GetRenderData().coords;
-	coords.y -= 0.25f; coords.z -= 0.25f;
+	coords.y -= 0.25f;
+	coords.z -= 0.25f;
 	sprite->ShowAt( coords );
 }
 

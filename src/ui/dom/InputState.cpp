@@ -25,7 +25,7 @@ bool InputState::SetMaxLength( const size_t max_length ) {
 }
 
 InputState::KeyResult InputState::KeyDown( const input::key_code_t code, const bool is_printable, const char key, const input::key_modifier_t modifiers, const std::string& clipboard ) {
-	const auto replace = [this]( const std::string& text ) {
+	const auto replace = [ this ]( const std::string& text ) {
 		const auto next = m_selected ? text : m_value + text;
 		m_selected = false;
 		return SetValue( next );

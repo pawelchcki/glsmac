@@ -2,8 +2,8 @@
 
 #include "game/backend/base/ProductionState.h"
 
-#include <string>
 #include <memory>
+#include <string>
 #include <vector>
 
 #include "gse/Wrappable.h"
@@ -13,14 +13,18 @@
 
 #include "types/Buffer.h"
 
-namespace game::backend::diplomacy { class Knowledge; }
+namespace game::backend::diplomacy {
+class Knowledge;
+}
 
 namespace game {
 namespace backend {
 class Game;
 
 namespace base { class Base; }
-namespace faction { class Faction; }
+namespace faction {
+class Faction;
+}
 
 namespace slot {
 class Slot;
@@ -77,7 +81,7 @@ public:
 	void LoseCapturedHome( const base::Base* surviving );
 	uint32_t SpottingMask() const;
 	bool CanRefuel( Game& game ) const;
-	std::vector<Unit*> CarriedUnits() const;
+	std::vector< Unit* > CarriedUnits() const;
 	bool AdvanceFlight( Game& game );
 	bool CountsAsObjective() const { return ( m_editor_flags & 1 ) != 0; }
 	void AdvanceEditorCountdown();
@@ -85,7 +89,7 @@ public:
 	int64_t VehicleSlot() const { return m_vehicle_slot; }
 	int CargoCapacity() const;
 	int FieldSubversionCost() const;
-	std::vector<Unit*> Passengers() const;
+	std::vector< Unit* > Passengers() const;
 	void BoardTransport();
 	void RestoreCargo( int64_t carrier, bool boarded );
 	int64_t GetTerraformHome() const { return m_terraform_home; }
@@ -145,7 +149,7 @@ private:
 	struct CaptureReceipt {
 		int64_t token = 0, home = 0, energy = 0;
 		size_t turn = 0;
-		std::shared_ptr<Unit*> target;
+		std::shared_ptr< Unit* > target;
 		map::tile::Tile* origin = nullptr;
 		slot::Slot* owner = nullptr;
 		movement_t movement = 0;
@@ -167,24 +171,28 @@ private:
 		bool moved = false;
 	} m_probe_return;
 	struct SubversionReceipt {
-		struct Captive { size_t id; int64_t home; std::string expected; };
+		struct Captive {
+			size_t id;
+			int64_t home;
+			std::string expected;
+		};
 		int64_t token;
 		size_t turn, base, home, donor;
 		faction::Faction* previous_faction;
 		map::tile::Tile* origin;
 		movement_t movement;
 		bool moved;
-		std::vector<Captive> captives;
+		std::vector< Captive > captives;
 		std::string expected_actor, expected_base;
 		base::ProductionState previous_production;
 	};
-	std::unique_ptr<SubversionReceipt> m_subversion;
+	std::unique_ptr< SubversionReceipt > m_subversion;
 	int64_t m_subversion_token = 0;
 	int64_t Subvert( GSE_CALLABLE, int64_t unit_id, int64_t base_id, int64_t home_id, bool covert = false );
 	void UndoSubversion( GSE_CALLABLE, int64_t token, int64_t covert_target = 0 );
 	gse::Value* CasualtyRestorer( GSE_CALLABLE, bool complete );
-	int64_t ReturnProbe(GSE_CALLABLE, int64_t target_id, int64_t home_id);
-	void UndoProbeReturn(GSE_CALLABLE, int64_t token);
+	int64_t ReturnProbe( GSE_CALLABLE, int64_t target_id, int64_t home_id );
+	void UndoProbeReturn( GSE_CALLABLE, int64_t token );
 	int64_t m_editor_flags = 0, m_lurking_turns = 0, m_excess_damage = 0, m_excess_moves = 0;
 	struct EditorReceipt {
 		int64_t token = 0, flags = 0, lurking = 0, damage = 0, moves = 0, home = 0;
@@ -196,7 +204,7 @@ private:
 		slot::Slot* owner = nullptr;
 		std::string expected;
 	};
-	std::unique_ptr<EditorReceipt> m_editor_receipt;
+	std::unique_ptr< EditorReceipt > m_editor_receipt;
 	int64_t m_editor_revision = 0;
 	gse::Value* EditorData( GSE_CALLABLE ) const;
 	int64_t EditVehicle( GSE_CALLABLE, const gse::value::object_properties_t& draft );

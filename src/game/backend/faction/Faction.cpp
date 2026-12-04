@@ -96,8 +96,8 @@ std::array< int, 2 > Faction::ParseSocialRatings( GSE_CALLABLE, const gse::value
 
 void Faction::SetSocialRatings( const int growth, const int industry ) {
 	if ( growth < -8 || growth > 10 || industry < -8 || industry > 10 ) { THROW( "Invalid faction social ratings" ); }
-	m_social_profile.base[social::Growth] = growth;
-	m_social_profile.base[social::Industry] = industry;
+	m_social_profile.base[ social::Growth ] = growth;
+	m_social_profile.base[ social::Industry ] = industry;
 	m_growth = growth;
 	m_industry = industry;
 }
@@ -178,22 +178,26 @@ const types::Buffer Faction::Serialize() const {
 	buf.WriteInt( m_starting_technologies.size() );
 	for ( const auto& token : m_starting_technologies ) { buf.WriteString( token ); }
 	auto extended = m_social_profile;
-	extended.base[social::Growth] = extended.base[social::Industry] = 0;
+	extended.base[ social::Growth ] = extended.base[ social::Industry ] = 0;
 	const bool has_social = extended != social::Profile{};
 	if ( has_social || m_economy_bonuses.research_per_base || m_economy_bonuses.starting_energy || m_economy_bonuses.terraform_cost_halved ) {
 		buf.WriteString( "faction-economy-v1" ); buf.WriteInt( m_economy_bonuses.starting_energy ); buf.WriteBool( m_economy_bonuses.terraform_cost_halved );
-		if ( m_economy_bonuses.research_per_base ) { buf.WriteString( "faction-research-v1" ); buf.WriteInt( m_economy_bonuses.research_per_base ); }
+		if ( m_economy_bonuses.research_per_base ) {
+			buf.WriteString( "faction-research-v1" );
+			buf.WriteInt( m_economy_bonuses.research_per_base );
+		}
 	}
 
 	if ( has_social ) {
 		buf.WriteString( "faction-social-v2" );
-		for (auto value : m_social_profile.base) { buf.WriteInt(value); }
-		for (auto value : m_social_profile.immunity) { buf.WriteBool(value); }
-		for (auto value : m_social_profile.robust) { buf.WriteBool(value); }
-		buf.WriteInt(m_social_profile.impunity);
-		buf.WriteInt(m_social_profile.penalty);
-		for (auto pref : {m_social_profile.agenda, m_social_profile.opposition}) {
-			buf.WriteInt(pref.category); buf.WriteInt(pref.model);
+		for ( auto value : m_social_profile.base ) { buf.WriteInt( value ); }
+		for ( auto value : m_social_profile.immunity ) { buf.WriteBool( value ); }
+		for ( auto value : m_social_profile.robust ) { buf.WriteBool( value ); }
+		buf.WriteInt( m_social_profile.impunity );
+		buf.WriteInt( m_social_profile.penalty );
+		for ( auto pref : { m_social_profile.agenda, m_social_profile.opposition } ) {
+			buf.WriteInt( pref.category );
+			buf.WriteInt( pref.model );
 		}
 	}
 	return buf;
@@ -255,30 +259,30 @@ void Faction::Deserialize( types::Buffer buf ) {
 	}
 	if ( !extension.empty() ) {
 		if ( extension != "faction-social-v1" && extension != "faction-social-v2" ) { THROW( "Unknown faction social profile" ); }
-		for (auto& value : m_social_profile.base) {
+		for ( auto& value : m_social_profile.base ) {
 			const auto raw = buf.ReadInt();
-			if (raw < -8 || raw > 10) { THROW("Invalid faction rating"); }
-			value = int(raw);
+			if ( raw < -8 || raw > 10 ) { THROW( "Invalid faction rating" ); }
+			value = int( raw );
 		}
-		if (m_social_profile.base[social::Growth] != growth || m_social_profile.base[social::Industry] != industry) {
-			THROW("Conflicting faction growth or industry");
+		if ( m_social_profile.base[ social::Growth ] != growth || m_social_profile.base[ social::Industry ] != industry ) {
+			THROW( "Conflicting faction growth or industry" );
 		}
-		for (auto& value : m_social_profile.immunity) { value = buf.ReadBool(); }
-		if (extension == "faction-social-v2") {
-			for (auto& value : m_social_profile.robust) { value = buf.ReadBool(); }
-			for (auto* mask : {&m_social_profile.impunity, &m_social_profile.penalty}) {
+		for ( auto& value : m_social_profile.immunity ) { value = buf.ReadBool(); }
+		if ( extension == "faction-social-v2" ) {
+			for ( auto& value : m_social_profile.robust ) { value = buf.ReadBool(); }
+			for ( auto* mask : { &m_social_profile.impunity, &m_social_profile.penalty } ) {
 				const auto raw = buf.ReadInt();
 				// The zero model in each category carries no modifiers.
-				if (raw < 0 || raw > 65535 || (raw & 0x1111)) { THROW("Invalid faction model modifier mask"); }
-				*mask = uint16_t(raw);
+				if ( raw < 0 || raw > 65535 || ( raw & 0x1111 ) ) { THROW( "Invalid faction model modifier mask" ); }
+				*mask = uint16_t( raw );
 			}
 		}
-		for (auto* pref : {&m_social_profile.agenda, &m_social_profile.opposition}) {
+		for ( auto* pref : { &m_social_profile.agenda, &m_social_profile.opposition } ) {
 			const auto category = buf.ReadInt(), model = buf.ReadInt();
-			if (!(category == -1 && model == -1) && !(category >= 0 && category < 4 && model >= 1 && model < 4)) {
-				THROW("Invalid faction social preference");
+			if ( !( category == -1 && model == -1 ) && !( category >= 0 && category < 4 && model >= 1 && model < 4 ) ) {
+				THROW( "Invalid faction social preference" );
 			}
-			*pref = {int(category), int(model)};
+			*pref = { int( category ), int( model ) };
 		}
 	}
 	if ( buf.lenr != buf.lenw ) { THROW( "Trailing faction data" ); }
@@ -288,53 +292,36 @@ void Faction::Deserialize( types::Buffer buf ) {
 }
 
 WRAPIMPL_BEGIN( Faction )
-	WRAPIMPL_PROPS
-			{
-				"id",
-				VALUE( gse::value::String, , m_id )
-			},
-			{
-				"name",
-				VALUE( gse::value::String, , m_name )
-			},
-			{
-				"identity",
-				[ & ] () {
-					std::vector< gse::Value* > fields;
-					for ( const auto& text : GetIdentity() ) { fields.push_back( VALUE( gse::value::String,, text ) ); }
-					return VALUE( gse::value::Array,, fields );
-				}()
-			},
-			{
-				"social_ratings",
-				VALUEEXT( gse::value::Object, GSE_CALL, {
-					{ "growth", VALUE( gse::value::Int,, m_growth ) },
-					{ "industry", VALUE( gse::value::Int,, m_industry ) },
-				} )
-			},
-			{ "base_economy_rating", VALUE( gse::value::Int,, m_social_profile.base[social::Economy] ) },
-			{ "research_per_base", VALUE( gse::value::Int,, m_economy_bonuses.research_per_base ) },
-			{ "economy_bonuses", VALUEEXT( gse::value::Object, GSE_CALL, {
-				{ "starting_energy", VALUE( gse::value::Int,, m_economy_bonuses.starting_energy ) },
-				{ "terraform_cost_halved", VALUE( gse::value::Bool,, m_economy_bonuses.terraform_cost_halved ) },
-			} ) },
-			{ "starting_technologies", [ & ]() {
-				std::vector< gse::Value* > tokens;
-				for ( const auto& token : m_starting_technologies ) { tokens.push_back( VALUE( gse::value::String,, token ) ); }
-				return VALUE( gse::value::Array,, tokens );
-			}() },
-			{
-				"text_color",
-				m_colors.text.Wrap( GSE_CALL ),
-			},
-			{
-				"is_naval",
-				VALUE( gse::value::Bool, , m_flags & Faction::FF_NAVAL )
-			},
-			{
-				"is_progenitor",
-				VALUE( gse::value::Bool, , m_flags & Faction::FF_PROGENITOR )
-			},
+WRAPIMPL_PROPS{
+	"id",
+	VALUE( gse::value::String, , m_id ) },
+	{ "name",
+	  VALUE( gse::value::String, , m_name ) },
+	{ "identity",
+	  [ & ]() {
+		  std::vector< gse::Value* > fields;
+		  for ( const auto& text : GetIdentity() ) { fields.push_back( VALUE( gse::value::String, , text ) ); }
+		  return VALUE( gse::value::Array, , fields );
+	  }() },
+	{ "social_ratings",
+	  VALUEEXT( gse::value::Object, GSE_CALL, {
+												  { "growth", VALUE( gse::value::Int, , m_growth ) },
+												  { "industry", VALUE( gse::value::Int, , m_industry ) },
+											  } ) },
+	{ "base_economy_rating", VALUE( gse::value::Int, , m_social_profile.base[ social::Economy ] ) }, { "research_per_base", VALUE( gse::value::Int, , m_economy_bonuses.research_per_base ) }, { "economy_bonuses", VALUEEXT( gse::value::Object, GSE_CALL, {
+																																																																{ "starting_energy", VALUE( gse::value::Int, , m_economy_bonuses.starting_energy ) },
+																																																																{ "terraform_cost_halved", VALUE( gse::value::Bool, , m_economy_bonuses.terraform_cost_halved ) },
+																																																															} ) },
+	{ "starting_technologies", [ & ]() {
+		 std::vector< gse::Value* > tokens;
+		 for ( const auto& token : m_starting_technologies ) { tokens.push_back( VALUE( gse::value::String, , token ) ); }
+		 return VALUE( gse::value::Array, , tokens );
+	 }() },
+	{
+		"text_color",
+		m_colors.text.Wrap( GSE_CALL ),
+	},
+	{ "is_naval", VALUE( gse::value::Bool, , m_flags& Faction::FF_NAVAL ) }, { "is_progenitor", VALUE( gse::value::Bool, , m_flags& Faction::FF_PROGENITOR ) },
 		};
 WRAPIMPL_END_PTR()
 

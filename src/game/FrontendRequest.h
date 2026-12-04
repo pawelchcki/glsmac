@@ -24,7 +24,6 @@ class Faction;
 
 class FrontendRequest {
 public:
-
 	enum request_type_t {
 		FR_NONE,
 		FR_QUIT,
@@ -93,7 +92,9 @@ public:
 	typedef std::vector< std::pair< std::string, size_t > > tile_yields_t;
 
 	union {
-		struct { size_t slot; } hotseat;
+		struct {
+			size_t slot;
+		} hotseat;
 		struct {
 			const std::string* reason;
 		} quit;

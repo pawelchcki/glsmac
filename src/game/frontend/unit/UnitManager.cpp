@@ -29,7 +29,7 @@ bool UnitManager::Overview() const { return m_game->Overview(); }
 int UnitManager::GetMapTilePitch() const { return m_game->GetMapTilePitch(); }
 
 void UnitManager::RefreshZoomBadges() {
-	for ( const auto& [id,unit] : m_units ) { unit->RefreshZoomBadge(); }
+	for ( const auto& [ id, unit ] : m_units ) { unit->RefreshZoomBadge(); }
 }
 
 bool UnitManager::WholeUnitBlinks() const { return m_game->whole_unit_blinks; }
@@ -420,7 +420,7 @@ void UnitManager::ChangeLocalSeat() {
 	DeselectUnit();
 	m_previously_deselected_unit = nullptr;
 	m_selectable_units.clear();
-	for ( auto& [id, unit] : m_units ) {
+	for ( auto& [ id, unit ] : m_units ) {
 		unit->RefreshOwnership( m_game->GetMySlotIndex() );
 	}
 }

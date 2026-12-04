@@ -2,8 +2,8 @@
 
 #include <string>
 
-#include "Types.h"
 #include "Abilities.h"
+#include "Types.h"
 #include "types/Buffer.h"
 
 #include "game/backend/map/tile/Types.h"
@@ -49,7 +49,7 @@ public:
 	void SetCombat( const combat_t& combat );
 	const combat_t& GetCombat() const { return m_combat; }
 	bool CanProduce() const;
-	static constexpr int64_t MAX_ABILITY_FLAGS = (int64_t{1} << 28) - 1;
+	static constexpr int64_t MAX_ABILITY_FLAGS = ( int64_t{ 1 } << 28 ) - 1;
 	void SetAbilityFlags( int64_t flags );
 	int64_t GetAbilityFlags() const { return abilities.mask; }
 	bool CanTerraform() const { return m_can_terraform; }

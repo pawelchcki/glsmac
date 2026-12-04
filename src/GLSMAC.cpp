@@ -1,16 +1,16 @@
-#include "game/frontend/media/OpeningMovie.h"
-#include "audio/Audio.h"
-#include "scene/actor/Sound.h"
 #include "GLSMAC.h"
-#include "gse/Value.h"
-#include "gse/value/Null.h"
+#include "audio/Audio.h"
 #include "game/backend/editor/MapFile.h"
 #include "game/backend/persistence/MapPreferences.h"
 #include "game/backend/persistence/SavedWorld.h"
-#include <cmath>
+#include "game/frontend/media/OpeningMovie.h"
+#include "gse/Value.h"
+#include "gse/value/Null.h"
+#include "scene/actor/Sound.h"
 #include <algorithm>
-#include <cstring>
+#include <cmath>
 #include <cstdint>
+#include <cstring>
 #include <iomanip>
 #include <limits>
 #include <locale>
@@ -45,14 +45,14 @@
 #include "gse/value/Bool.h"
 
 #include "game/backend/Game.h"
-#include "game/backend/State.h"
-#include "game/backend/turn/Dogpile.h"
-#include "game/backend/slot/Slots.h"
 #include "game/backend/Player.h"
+#include "game/backend/State.h"
+#include "game/backend/connection/Client.h"
+#include "game/backend/connection/Server.h"
 #include "game/backend/faction/Faction.h"
 #include "game/backend/faction/FactionManager.h"
-#include "game/backend/connection/Server.h"
-#include "game/backend/connection/Client.h"
+#include "game/backend/slot/Slots.h"
+#include "game/backend/turn/Dogpile.h"
 
 #include "game/frontend/Game.h"
 #include "game/frontend/base/BaseManager.h"
@@ -377,23 +377,23 @@ WRAPIMPL_BEGIN( GLSMAC )
 				S_Reset( GSE_CALL );
 				return VALUE( gse::value::Undefined );
 			} )
-		},
-		{
-			"game",
-			game ? game->Wrap( GSE_CALL ) : VALUE( gse::value::Undefined ),
-		},
+			}
+			,
+				{
+					"game",
+					game ? game->Wrap( GSE_CALL ) : VALUE( gse::value::Undefined ),
+				},
 #ifdef __EMSCRIPTEN__
-		{ "tcp_address_entry", VALUE( gse::value::Bool,, false ) },
+				{ "tcp_address_entry", VALUE( gse::value::Bool, , false ) },
 #else
-		{ "tcp_address_entry", VALUE( gse::value::Bool,, true ) },
+				{ "tcp_address_entry", VALUE( gse::value::Bool, , true ) },
 #endif
-		{
-			"connect",
-			NATIVE_CALL( this ) {
-				N_EXPECT_ARGS( 0 );
-				if ( !m_state ) {
-					GSE_ERROR( gse::EC.GAME_ERROR, "Game not initialized" );
-				}
+				{ "connect",
+				  NATIVE_CALL( this ){
+					  N_EXPECT_ARGS( 0 );
+			if ( !m_state ) {
+				GSE_ERROR( gse::EC.GAME_ERROR, "Game not initialized" );
+			}
 				if ( m_state->GetConnection() ) {
 					GSE_ERROR( gse::EC.GAME_ERROR, "Connection is already established" );
 				}
@@ -436,48 +436,60 @@ WRAPIMPL_BEGIN( GLSMAC )
 				}
 				return VALUE( gse::value::Array,, maps );
 			} )
-		},
-		{ "music_enabled", NATIVE_CALL() {
-			N_EXPECT_ARGS_MAX(1);
-			if (!arguments.empty()) { N_GETVALUE(enabled,0,Bool); scene::actor::Sound::SetMusicEnabled(enabled); }
-			return VALUE(gse::value::Bool,,scene::actor::Sound::MusicEnabled());
-		}) },
-		{ "sfx_enabled", NATIVE_CALL() {
-			N_EXPECT_ARGS_MAX(1);
-			if (!arguments.empty()) { N_GETVALUE(enabled,0,Bool); scene::actor::Sound::SetEffectsEnabled(enabled); }
-			return VALUE(gse::value::Bool,,scene::actor::Sound::EffectsEnabled());
-		}) },
-		{ "start_audio_observation", NATIVE_CALL() {
-			N_EXPECT_ARGS(0);
-			return VALUE(gse::value::Bool,,g_engine->GetAudio()->StartMonitor());
-		}) },
-		{ "take_audio_observation", NATIVE_CALL() {
-			N_EXPECT_ARGS(0);
-			const auto window = g_engine->GetAudio()->TakeMonitor();
-			if ( !window ) { return VALUE(gse::value::Null); }
-			return VALUEEXT(gse::value::Object, GSE_CALL, (gse::value::object_properties_t{
-				{ "samples", VALUE(gse::value::Int,,window->samples) },
-				{ "above_floor", VALUE(gse::value::Int,,window->above_floor) },
-				{ "peak", VALUE(gse::value::Int,,window->peak) }
-			}));
-		}) },
-		{ "audio_levels", NATIVE_CALL() {
-			N_EXPECT_ARGS(5); N_GETVALUE(enabled,0,Bool); N_GETVALUE(main_level,1,Int);
-			N_GETVALUE(sfx,2,Int); N_GETVALUE(music,3,Int); N_GETVALUE(voice,4,Int);
-			for ( auto level : {main_level, sfx, music, voice} ) {
-				if ( level < 0 || level > 127 ) { GSE_ERROR(gse::EC.INVALID_CALL, "Volume outside 0..127"); }
 			}
-			scene::actor::Sound::SetChannelVolumes(enabled, main_level, sfx, music, voice);
-			return VALUE(gse::value::Undefined);
-		}) },
-		{ "research_voice", NATIVE_CALL() {
-			N_EXPECT_ARGS(1); N_GETVALUE(text, 0, String);
-			if (text.size() > 4096) { GSE_ERROR(gse::EC.INVALID_CALL, "Research announcement is too long"); }
+			,
+				{ "music_enabled", NATIVE_CALL(){ N_EXPECT_ARGS_MAX( 1 );
+			if ( !arguments.empty() ) {
+				N_GETVALUE( enabled, 0, Bool );
+				scene::actor::Sound::SetMusicEnabled( enabled );
+			}
+			return VALUE( gse::value::Bool, , scene::actor::Sound::MusicEnabled() );
+			})
+			}
+			,
+				{ "sfx_enabled", NATIVE_CALL(){ N_EXPECT_ARGS_MAX( 1 );
+			if ( !arguments.empty() ) {
+				N_GETVALUE( enabled, 0, Bool );
+				scene::actor::Sound::SetEffectsEnabled( enabled );
+			}
+			return VALUE( gse::value::Bool, , scene::actor::Sound::EffectsEnabled() );
+			})
+			}
+			,
+				{ "start_audio_observation", NATIVE_CALL(){ N_EXPECT_ARGS( 0 );
+			return VALUE( gse::value::Bool, , g_engine->GetAudio()->StartMonitor() );
+			})
+			}
+			,
+				{ "take_audio_observation", NATIVE_CALL(){ N_EXPECT_ARGS( 0 );
+			const auto window = g_engine->GetAudio()->TakeMonitor();
+			if ( !window ) { return VALUE( gse::value::Null ); }
+			return VALUEEXT( gse::value::Object, GSE_CALL, ( gse::value::object_properties_t{ { "samples", VALUE( gse::value::Int, , window->samples ) }, { "above_floor", VALUE( gse::value::Int, , window->above_floor ) }, { "peak", VALUE( gse::value::Int, , window->peak ) } } ) );
+			})
+			}
+			,
+				{ "audio_levels", NATIVE_CALL(){ N_EXPECT_ARGS( 5 );
+			N_GETVALUE( enabled, 0, Bool );
+			N_GETVALUE( main_level, 1, Int );
+			N_GETVALUE( sfx, 2, Int );
+			N_GETVALUE( music, 3, Int );
+			N_GETVALUE( voice, 4, Int );
+			for ( auto level : { main_level, sfx, music, voice } ) {
+				if ( level < 0 || level > 127 ) { GSE_ERROR( gse::EC.INVALID_CALL, "Volume outside 0..127" ); }
+			}
+			scene::actor::Sound::SetChannelVolumes( enabled, main_level, sfx, music, voice );
+			return VALUE( gse::value::Undefined );
+			})
+			}
+			,
+				{ "research_voice", NATIVE_CALL(){ N_EXPECT_ARGS( 1 );
+			N_GETVALUE( text, 0, String );
+			if ( text.size() > 4096 ) { GSE_ERROR( gse::EC.INVALID_CALL, "Research announcement is too long" ); }
 			PRESENTATION_EVENT( text.empty() ? "media.stop" : "media.request", "research.voice", "{\"evidence\":\"request\"}" );
 			bool playing = false;
 #ifdef __EMSCRIPTEN__
-			if (!g_engine->GetConfig()->HasLaunchFlag(config::Config::LF_NOSOUND)) {
-				playing = MAIN_THREAD_EM_ASM_INT({
+			if ( !g_engine->GetConfig()->HasLaunchFlag( config::Config::LF_NOSOUND ) ) {
+				playing = MAIN_THREAD_EM_ASM_INT( {
 					const speech = globalThis['speechSynthesis'];
 					if (!speech || !globalThis['SpeechSynthesisUtterance']) return 0;
 					const message = UTF8ToString($0);
@@ -510,34 +522,37 @@ WRAPIMPL_BEGIN( GLSMAC )
 					};
 					speech.addEventListener('voiceschanged', request.start);
 					request.start();
-					return 1;
-				}, text.c_str(), static_cast<double>(scene::actor::Sound::VoiceGain()));
+					return 1; }, text.c_str(), static_cast< double >( scene::actor::Sound::VoiceGain() ) );
 			}
 #endif
-			return VALUE(gse::value::Bool,, playing);
-		} ) },
-		{
-			"load_flic_info",
-			NATIVE_CALL() {
-				N_EXPECT_ARGS( 1 ); N_GETVALUE( filename, 0, String );
-				try {
-					const auto& animation = g_engine->GetTextureLoader()->LoadFlic( filename );
-					gse::value::array_elements_t durations;
-					for ( const auto& frame : animation.frames ) { durations.push_back( VALUE( gse::value::Int,, frame.duration_ms ) ); }
-					gse::value::array_elements_t palette;
-					for ( const auto& color : animation.frames.front().palette ) {
-						palette.push_back( VALUE( gse::value::Array,, ( gse::value::array_elements_t{
-							VALUE( gse::value::Int,, color[0] ), VALUE( gse::value::Int,, color[1] ), VALUE( gse::value::Int,, color[2] ),
-						} ) ) );
-					}
-					return VALUEEXT( gse::value::Object, GSE_CALL, ( gse::value::object_properties_t{
-						{ "width", VALUE( gse::value::Int,, animation.width ) },
-						{ "height", VALUE( gse::value::Int,, animation.height ) },
-						{ "frames", VALUE( gse::value::Int,, animation.frames.size() ) },
-						{ "durations_ms", VALUE( gse::value::Array,, durations ) },
-						{ "palette_rgb", VALUE( gse::value::Array,, palette ) },
-					} ) );
+			return VALUE( gse::value::Bool, , playing );
+			} )
+			}
+			,
+				{ "load_flic_info",
+				  NATIVE_CALL(){
+					  N_EXPECT_ARGS( 1 );
+			N_GETVALUE( filename, 0, String );
+			try {
+				const auto& animation = g_engine->GetTextureLoader()->LoadFlic( filename );
+				gse::value::array_elements_t durations;
+				for ( const auto& frame : animation.frames ) { durations.push_back( VALUE( gse::value::Int, , frame.duration_ms ) ); }
+				gse::value::array_elements_t palette;
+				for ( const auto& color : animation.frames.front().palette ) {
+					palette.push_back( VALUE( gse::value::Array, , ( gse::value::array_elements_t{
+																	   VALUE( gse::value::Int, , color[ 0 ] ),
+																	   VALUE( gse::value::Int, , color[ 1 ] ),
+																	   VALUE( gse::value::Int, , color[ 2 ] ),
+																   } ) ) );
 				}
+				return VALUEEXT( gse::value::Object, GSE_CALL, ( gse::value::object_properties_t{
+																   { "width", VALUE( gse::value::Int, , animation.width ) },
+																   { "height", VALUE( gse::value::Int, , animation.height ) },
+																   { "frames", VALUE( gse::value::Int, , animation.frames.size() ) },
+																   { "durations_ms", VALUE( gse::value::Array, , durations ) },
+																   { "palette_rgb", VALUE( gse::value::Array, , palette ) },
+															   } ) );
+			}
 				catch ( const std::exception& error ) { GSE_ERROR( gse::EC.LOADER_ERROR, error.what() ); }
 			} )
 		},
@@ -566,23 +581,34 @@ WRAPIMPL_BEGIN( GLSMAC )
 				}
 				catch ( const std::exception& ) { return VALUE( gse::value::String,, BodyUnavailable( "observation-copy-unavailable" ) ); }
 			} )
-		},
-		{ "zoom_map", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 1 ); N_GETVALUE( command, 0, String );
-			return VALUE( gse::value::Bool,, m_game && command != "resize" && m_game->ZoomMap( command ) );
-		} ) },
-		{ "map_grid", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS(4); N_GETVALUE(tiles,0,Array); N_GETVALUE(regular,1,Bool); N_GETVALUE(ocean,2,Bool); N_GETVALUE(bases,3,Bool);
-			std::vector<size_t> indices;
-			for ( const auto* tile : tiles ) {
-				if ( tile->type != gse::VT_INT ) { GSE_ERROR(gse::EC.INVALID_CALL,"Invalid map grid tile"); }
-				indices.push_back( ((const gse::value::Int*)tile)->value );
 			}
-			if ( m_game ) { m_game->SetMapGrid(std::move(indices), regular, ocean, bases); }
-			return VALUE(gse::value::Undefined);
-		}) },
-		{ "map_display_preferences", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 4 ); N_GETVALUE( production, 3, Bool ); N_GETVALUE( names, 0, Bool ); N_GETVALUE( blink, 1, Bool ); N_GETVALUE( edge, 2, Bool );
+			,
+				{ "zoom_map", NATIVE_CALL( this ){ N_EXPECT_ARGS( 1 );
+			N_GETVALUE( command, 0, String );
+			return VALUE( gse::value::Bool, , m_game&& command != "resize" && m_game->ZoomMap( command ) );
+			} )
+			}
+			,
+				{ "map_grid", NATIVE_CALL( this ){ N_EXPECT_ARGS( 4 );
+			N_GETVALUE( tiles, 0, Array );
+			N_GETVALUE( regular, 1, Bool );
+			N_GETVALUE( ocean, 2, Bool );
+			N_GETVALUE( bases, 3, Bool );
+			std::vector< size_t > indices;
+			for ( const auto* tile : tiles ) {
+				if ( tile->type != gse::VT_INT ) { GSE_ERROR( gse::EC.INVALID_CALL, "Invalid map grid tile" ); }
+				indices.push_back( ( (const gse::value::Int*)tile )->value );
+			}
+			if ( m_game ) { m_game->SetMapGrid( std::move( indices ), regular, ocean, bases ); }
+			return VALUE( gse::value::Undefined );
+			})
+			}
+			,
+				{ "map_display_preferences", NATIVE_CALL( this ){ N_EXPECT_ARGS( 4 );
+			N_GETVALUE( production, 3, Bool );
+			N_GETVALUE( names, 0, Bool );
+			N_GETVALUE( blink, 1, Bool );
+			N_GETVALUE( edge, 2, Bool );
 			if ( m_game ) {
 				m_game->production_captions = production;
 				m_game->SetBaseNames( names );
@@ -590,16 +616,17 @@ WRAPIMPL_BEGIN( GLSMAC )
 				m_game->edge_scroll_enabled = edge;
 			}
 			return VALUE( gse::value::Undefined );
-		} ) },
-		{
-			"focus_owned_base", NATIVE_CALL( this ) {
-				N_EXPECT_ARGS( 1 ); N_GETVALUE( id, 0, Int );
-				types::Vec2< float > screen;
-				if ( !m_game || id <= 0 || !m_game->FocusOwnedBase( id, screen ) ) { GSE_ERROR( gse::EC.INVALID_CALL, "Only a live owned base in the current rendered game can be focused" ); }
-				return VALUEEXT( gse::value::Object, GSE_CALL, {
-					{ "x", VALUE( gse::value::Int,, static_cast< int >( std::round( screen.x ) ) ) },
-					{ "y", VALUE( gse::value::Int,, static_cast< int >( std::round( screen.y ) ) ) },
-				} );
+			} )
+			}
+			,
+				{ "focus_owned_base", NATIVE_CALL( this ){ N_EXPECT_ARGS( 1 );
+			N_GETVALUE( id, 0, Int );
+			types::Vec2< float > screen;
+			if ( !m_game || id <= 0 || !m_game->FocusOwnedBase( id, screen ) ) { GSE_ERROR( gse::EC.INVALID_CALL, "Only a live owned base in the current rendered game can be focused" ); }
+			return VALUEEXT( gse::value::Object, GSE_CALL, {
+															   { "x", VALUE( gse::value::Int, , static_cast< int >( std::round( screen.x ) ) ) },
+															   { "y", VALUE( gse::value::Int, , static_cast< int >( std::round( screen.y ) ) ) },
+														   } );
 			} )
 		},
 		{
@@ -614,71 +641,102 @@ WRAPIMPL_BEGIN( GLSMAC )
 					{ "instances", VALUE( gse::value::Int,, label->GetInstanceCount() ) },
 				} );
 			} )
-		},
-		{ "load_hotseat", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 1 ); N_GETVALUE( filename, 0, String );
+			}
+			,
+				{ "load_hotseat", NATIVE_CALL( this ){ N_EXPECT_ARGS( 1 );
+			N_GETVALUE( filename, 0, String );
 			if ( !m_state || m_is_loading || m_is_game_running ) { GSE_ERROR( gse::EC.GAME_ERROR, "Load from Hotseat setup" ); }
 			RequestSavedGame( GSE_CALL, filename, false, false, "candidate", false, true );
 			return VALUE( gse::value::Undefined );
-		} ) },
-		{ "start_dogpile", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 0 );
+			} )
+			}
+			,
+				{ "start_dogpile", NATIVE_CALL( this ){ N_EXPECT_ARGS( 0 );
 			if ( !m_state || m_is_game_running || m_is_loading || !m_state->IsHotseat() ) {
 				GSE_ERROR( gse::EC.GAME_ERROR, "Choose Dogpile from Hotseat multiplayer setup" );
 			}
 			game::backend::turn::StartDogpile( GSE_CALL, *m_state );
 			StartGame( GSE_CALL );
 			return VALUE( gse::value::Undefined );
-		} ) },
-		{ "start_hotseat", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 4 ); N_GETVALUE( first, 0, String ); N_GETVALUE( name1, 1, String );
-			N_GETVALUE( second, 2, String ); N_GETVALUE( name2, 3, String );
+			} )
+			}
+			,
+				{ "start_hotseat", NATIVE_CALL( this ){ N_EXPECT_ARGS( 4 );
+			N_GETVALUE( first, 0, String );
+			N_GETVALUE( name1, 1, String );
+			N_GETVALUE( second, 2, String );
+			N_GETVALUE( name2, 3, String );
 			if ( !m_state || m_is_game_running || m_is_loading ) { GSE_ERROR( gse::EC.GAME_ERROR, "Hotseat setup requires a new game" ); }
 			m_state->AddHotseatPlayers( GSE_CALL, first, name1, second, name2 );
 			StartGame( GSE_CALL );
 			return VALUE( gse::value::Undefined );
-		} ) },
-		{ "show_base_names", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 0 );
-			if ( m_is_game_running && m_game && m_game->HasBaseManager() ) {
-				return VALUE( gse::value::Bool,, m_game->BaseNamesEnabled() );
+			} )
 			}
-			try { return VALUE( gse::value::Bool,, game::backend::persistence::MapPreferences( g_engine->GetConfig()->GetPrefix() ).ShowBaseNames() ); }
-			catch ( const std::exception& e ) { GSE_ERROR( gse::EC.GAME_ERROR, e.what() ); }
-		} ) },
-		{ "set_base_names", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 1 ); N_GETVALUE( show, 0, Bool );
+			,
+				{ "show_base_names", NATIVE_CALL( this ){ N_EXPECT_ARGS( 0 );
+			if ( m_is_game_running && m_game && m_game->HasBaseManager() ) {
+				return VALUE( gse::value::Bool, , m_game->BaseNamesEnabled() );
+			}
+			try {
+				return VALUE( gse::value::Bool, , game::backend::persistence::MapPreferences( g_engine->GetConfig()->GetPrefix() ).ShowBaseNames() );
+			}
+			catch ( const std::exception& e ) {
+				GSE_ERROR( gse::EC.GAME_ERROR, e.what() );
+			}
+			} )
+			}
+			,
+				{ "set_base_names", NATIVE_CALL( this ){ N_EXPECT_ARGS( 1 );
+			N_GETVALUE( show, 0, Bool );
 			if ( !m_is_game_running || !m_game || !m_game->HasBaseManager() ) { GSE_ERROR( gse::EC.INVALID_CALL, "Map preferences require an active map" ); }
-			try { game::backend::persistence::MapPreferences( g_engine->GetConfig()->GetPrefix() ).SetShowBaseNames( show ); }
-			catch ( const std::exception& e ) { GSE_ERROR( gse::EC.GAME_ERROR, e.what() ); }
-			m_game->SetBaseNames( show ); return VALUE( gse::value::Undefined );
-		} ) },
-		{ "load_game", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS_MIN_MAX( 1, 3 ); N_GETVALUE( filename, 0, String );
+			try {
+				game::backend::persistence::MapPreferences( g_engine->GetConfig()->GetPrefix() ).SetShowBaseNames( show );
+			}
+			catch ( const std::exception& e ) {
+				GSE_ERROR( gse::EC.GAME_ERROR, e.what() );
+			}
+			m_game->SetBaseNames( show );
+			return VALUE( gse::value::Undefined );
+			} )
+			}
+			,
+				{ "load_game", NATIVE_CALL( this ){ N_EXPECT_ARGS_MIN_MAX( 1, 3 );
+			N_GETVALUE( filename, 0, String );
 			bool automatic = false;
-			if ( arguments.size() >= 2 ) { N_GETVALUE( auto_slot, 1, Bool ); automatic = auto_slot; }
+			if ( arguments.size() >= 2 ) {
+				N_GETVALUE( auto_slot, 1, Bool );
+				automatic = auto_slot;
+			}
 			std::string edition = "candidate";
-			if ( arguments.size() == 3 ) { N_GETVALUE( target, 2, String ); edition = target; }
+			if ( arguments.size() == 3 ) {
+				N_GETVALUE( target, 2, String );
+				edition = target;
+			}
 			RequestSavedGame( GSE_CALL, filename, automatic, false, edition );
 			return VALUE( gse::value::Undefined );
-		} ) },
-		{ "load_editor_map", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 1 ); N_GETVALUE( filename, 0, String );
+			} )
+			}
+			,
+				{ "load_editor_map", NATIVE_CALL( this ){ N_EXPECT_ARGS( 1 );
+			N_GETVALUE( filename, 0, String );
 			RequestSavedGame( GSE_CALL, filename, false, false, "candidate", true );
 			return VALUE( gse::value::Undefined );
-		} ) },
-		{ "load_scenario", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 1 ); N_GETVALUE( filename, 0, String );
+			} )
+			}
+			,
+				{ "load_scenario", NATIVE_CALL( this ){ N_EXPECT_ARGS( 1 );
+			N_GETVALUE( filename, 0, String );
 			RequestSavedGame( GSE_CALL, filename, false, true );
 			return VALUE( gse::value::Undefined );
-		} ) },
-		{
-			"start_game",
-			NATIVE_CALL( this ) {
-				N_EXPECT_ARGS_MAX( 3 );
-				if ( !m_state ) {
-					GSE_ERROR( gse::EC.GAME_ERROR, "Game not initialized" );
-				}
+			} )
+			}
+			,
+				{ "start_game",
+				  NATIVE_CALL( this ){
+					  N_EXPECT_ARGS_MAX( 3 );
+			if ( !m_state ) {
+				GSE_ERROR( gse::EC.GAME_ERROR, "Game not initialized" );
+			}
 				if ( m_is_game_running ) {
 					GSE_ERROR( gse::EC.GAME_ERROR, "Game is already running" );
 				}
@@ -992,11 +1050,13 @@ void GLSMAC::Reset( GSE_CALLABLE ) {
 	}
 
 	if ( m_requested_save ) {
-		try { StartSavedGame( GSE_CALL ); }
+		try {
+			StartSavedGame( GSE_CALL );
+		}
 		catch ( const std::exception& e ) {
 			m_requested_save.reset();
 			S_MainMenu( GSE_CALL );
-			ShowError( e.what(), [](){} );
+			ShowError( e.what(), []() {} );
 		}
 	}
 	else if ( c->HasLaunchFlag( config::Config::LF_QUICKSTART ) ) {
@@ -1023,12 +1083,12 @@ void GLSMAC::Reset( GSE_CALLABLE ) {
 	else {
 		auto* resources = g_engine->GetResourceManager();
 		if ( game::frontend::media::RequestOpeningMovie(
-			c->HasLaunchFlag( config::Config::LF_SKIPINTRO ),
-			resources->GetDetectedSMACType() == config::ST_LEGACY,
-			[ resources ]( const auto& path ) { return !resources->TryGetCustomPath( path ).empty(); }
-		) ) {
+				 c->HasLaunchFlag( config::Config::LF_SKIPINTRO ),
+				 resources->GetDetectedSMACType() == config::ST_LEGACY,
+				 [ resources ]( const auto& path ) { return !resources->TryGetCustomPath( path ).empty(); } ) ) {
 			S_Intro( GSE_CALL );
-		} else {
+		}
+		else {
 			S_MainMenu( GSE_CALL );
 		}
 	}
@@ -1082,8 +1142,8 @@ void GLSMAC::RequestSavedGame( GSE_CALLABLE, const std::string& filename, bool a
 	if ( !m_state || m_is_loading || m_requested_save || m_state->m_connection ) {
 		GSE_ERROR( gse::EC.GAME_ERROR, "Load requires an available local session" );
 	}
-	if ( m_is_game_running && g_engine->GetGame()->GetState()->m_settings.global.rules.Enabled(game::backend::rules::CustomRule::IronMan) ) {
-		GSE_ERROR(gse::EC.GAME_ERROR, "Return to the title before loading an Iron Man campaign");
+	if ( m_is_game_running && g_engine->GetGame()->GetState()->m_settings.global.rules.Enabled( game::backend::rules::CustomRule::IronMan ) ) {
+		GSE_ERROR( gse::EC.GAME_ERROR, "Return to the title before loading an Iron Man campaign" );
 	}
 	const auto kind = scenario ? Archive::Kind::Scenario : ( automatic ? Archive::Kind::Automatic : Archive::Kind::Manual );
 	try {
@@ -1091,16 +1151,18 @@ void GLSMAC::RequestSavedGame( GSE_CALLABLE, const std::string& filename, bool a
 			const auto available = game::backend::editor::MapFiles();
 			const auto found = available.find( filename );
 			if ( !m_is_game_running || found == available.end() ) { throw std::runtime_error( "Select a map from the editor" ); }
-			m_requested_save = std::make_shared<Archive>( Archive::WithMap( *g_engine->GetGame(), found->second.string() ) );
-		} else {
-			m_requested_save = std::make_shared<Archive>( Archive::Read( Archive::Directory( kind ), filename, kind ) );
+			m_requested_save = std::make_shared< Archive >( Archive::WithMap( *g_engine->GetGame(), found->second.string() ) );
+		}
+		else {
+			m_requested_save = std::make_shared< Archive >( Archive::Read( Archive::Directory( kind ), filename, kind ) );
 		}
 		if ( hotseat_only && !m_requested_save->IsHotseat() ) { throw std::runtime_error( "Choose a Hotseat game" ); }
 		m_requested_save->RequireCompatible( edition );
 		m_requested_save->ValidateForLoad( GSE_CALL, *g_engine->GetGame() );
 		if ( m_is_game_running ) { S_Reset( GSE_CALL ); }
 		else { StartSavedGame( GSE_CALL ); }
-	} catch ( const std::exception& e ) {
+	}
+	catch ( const std::exception& e ) {
 		m_requested_save.reset();
 		GSE_ERROR( gse::EC.GAME_ERROR, e.what() );
 	}
@@ -1125,7 +1187,7 @@ void GLSMAC::StartGame( GSE_CALLABLE ) {
 	ASSERT( game, "game not set" );
 
 	const bool show_names = game::backend::persistence::MapPreferences( g_engine->GetConfig()->GetPrefix() )
-		.ShowBaseNamesForWorld( game->IsRestoringWorld() );
+								.ShowBaseNamesForWorld( game->IsRestoringWorld() );
 	m_is_game_running = true;
 
 	if ( m_game ) {

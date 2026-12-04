@@ -55,7 +55,7 @@ void AnimationSequence::GetReachableObjects( std::unordered_set< gc::Object* >& 
 
 	GC_DEBUG_BEGIN( "AnimationSequence" );
 
-	if (m_after_unlock) { GC_REACHABLE(m_after_unlock); }
+	if ( m_after_unlock ) { GC_REACHABLE( m_after_unlock ); }
 	GC_DEBUG_BEGIN( "animations" );
 	{
 		std::lock_guard guard( m_animations_mutex );
@@ -94,8 +94,8 @@ void AnimationSequence::RunNextMaybe( GSE_CALLABLE ) {
 			Finish();
 		}
 	}
-	if (m_current_animation_idx == m_expected_size && m_after_unlock) {
-		m_after_unlock->Run(GSE_CALL, {});
+	if ( m_current_animation_idx == m_expected_size && m_after_unlock ) {
+		m_after_unlock->Run( GSE_CALL, {} );
 	}
 }
 

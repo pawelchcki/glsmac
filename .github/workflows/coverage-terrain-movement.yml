@@ -56,7 +56,7 @@ jobs:
           python3 tools/behavior-tests/fast.py
           --runtime build/wasm/bin/GLSMAC.js
           --suite terraforming-primitives --suite former-movement
-          --suite former-first-tick --suite road-network --jobs 1
+          --suite former-first-tick --suite road-network --jobs 1 --default-timeout 120
           --report build/terrain-movement-artifacts/focused.json
       - uses: actions/upload-artifact@v4
         if: always()

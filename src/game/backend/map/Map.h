@@ -18,7 +18,9 @@
 #include "types/Buffer.h"
 
 namespace gse::tests::mocks { struct ProductionFixture; }
-namespace game::backend::persistence { struct SavedWorld; }
+namespace game::backend::persistence {
+struct SavedWorld;
+}
 
 namespace types {
 namespace texture {

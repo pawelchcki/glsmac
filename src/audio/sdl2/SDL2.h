@@ -22,7 +22,9 @@
 #define AUDIO_VOLUME 0.75 // TODO: put to config/settings
 #define AUDIO_VOLUME_LOWERING_FROM_ACTORS 0.92 // helps with clicks a bit. it's used as pow( x, number_of_active_channels )
 
-namespace gse::tests::mocks { struct OfflineMixer; }
+namespace gse::tests::mocks {
+struct OfflineMixer;
+}
 
 namespace audio {
 namespace sdl2 {

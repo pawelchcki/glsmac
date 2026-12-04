@@ -106,7 +106,7 @@ private:
 
 	size_t m_id = 0;
 	std::string m_name = "";
-	std::unique_ptr<text::InstancedText> m_production_sprite;
+	std::unique_ptr< text::InstancedText > m_production_sprite;
 
 	faction::Faction* m_faction = nullptr;
 

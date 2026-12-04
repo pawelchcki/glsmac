@@ -8,9 +8,7 @@ namespace game::backend::base {
 
 void Base::SetGovernor( GSE_CALLABLE, const int64_t caller, const int64_t turn, const Governor& next ) {
 	m_game->CheckRW( GSE_CALL );
-	if ( !next.IsValid() || !m_game->IsRunning() || turn <= 0 || uint64_t( turn ) != m_game->GetTurnId() ||
-		caller < 0 || uint64_t( caller ) != m_owner->GetIndex() || m_owner->GetPlayer()->IsTurnCompleted() ||
-		m_game->GetBM()->GetBase( m_id ) != this ) {
+	if ( !next.IsValid() || !m_game->IsRunning() || turn <= 0 || uint64_t( turn ) != m_game->GetTurnId() || caller < 0 || uint64_t( caller ) != m_owner->GetIndex() || m_owner->GetPlayer()->IsTurnCompleted() || m_game->GetBM()->GetBase( m_id ) != this ) {
 		GSE_ERROR( gse::EC.GAME_ERROR, "Invalid governor settings, owner or turn" );
 	}
 	m_governor = next;
@@ -19,8 +17,7 @@ void Base::SetGovernor( GSE_CALLABLE, const int64_t caller, const int64_t turn, 
 
 std::string Base::NextGovernorProduction() const {
 	if ( m_owner->GetPlayer()->GetRole() == Player::PR_COMPUTER ) { return {}; }
-	if ( m_production.choice_id == "COLONY_POD" && ( m_governor.flags & 143 ) == 129 &&
-		( m_governor.options & ( 1 << 15 ) ) ) { return "COLONY_POD"; }
+	if ( m_production.choice_id == "COLONY_POD" && ( m_governor.flags & 143 ) == 129 && ( m_governor.options & ( 1 << 15 ) ) ) { return "COLONY_POD"; }
 	if (
 		m_production.choice_id != "SCOUT_PATROL" || ( m_governor.flags & 15 ) != 8 ) { return {}; }
 	// Turning off the Conquer governor leaves its current Scout on repeat.
@@ -29,4 +26,4 @@ std::string Base::NextGovernorProduction() const {
 	return "SCOUT_PATROL";
 }
 
-}
+}// namespace game::backend::base

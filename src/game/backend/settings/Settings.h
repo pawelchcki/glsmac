@@ -118,8 +118,8 @@ private:
 // settings that aren't synced between players
 CLASS2( LocalSettings, types::Serializable, gse::Wrappable )
 public:
-
-	LocalSettings( bool use_profile = true ) : account( use_profile ) {}
+	LocalSettings( bool use_profile = true )
+		: account( use_profile ) {}
 	Account account;
 
 	enum game_mode_t {
@@ -156,14 +156,15 @@ public:
 
 CLASS2( Settings, types::Serializable, gse::Wrappable )
 
-	Settings( bool use_profile = true ) : local( use_profile ) {}
-	GlobalSettings global;
-	LocalSettings local;
+Settings( bool use_profile = true )
+	: local( use_profile ) {}
+GlobalSettings global;
+LocalSettings local;
 
-	WRAPDEFS_PTR( Settings );
+WRAPDEFS_PTR( Settings );
 
-	const types::Buffer Serialize() const override;
-	void Deserialize( types::Buffer buf ) override;
+const types::Buffer Serialize() const override;
+void Deserialize( types::Buffer buf ) override;
 };
 
 }

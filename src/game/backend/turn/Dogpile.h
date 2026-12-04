@@ -15,4 +15,4 @@ inline void StartDogpile( GSE_CALLABLE, State& state ) {
 	state.m_stock_scenario = "dogpile";
 }
 
-}
+}// namespace game::backend::turn

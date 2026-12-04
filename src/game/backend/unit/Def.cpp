@@ -1,5 +1,5 @@
-#include "game/backend/workshop/Catalog.h"
 #include "Def.h"
+#include "game/backend/workshop/Catalog.h"
 
 #include "StaticDef.h"
 
@@ -54,9 +54,7 @@ Def::combat_t Def::ParseCombat( GSE_CALLABLE, const gse::value::object_propertie
 }
 
 bool Def::CanProduce() const {
-	return m_type == DT_STATIC && ( GetMovementType() == MT_LAND ||
-		( GetMovementType() == MT_WATER && ( CanTerraform() || abilities.weapon == 19 ) ) ||
-		workshop::Catalog::Slot( m_id ) >= 64 );
+	return m_type == DT_STATIC && ( GetMovementType() == MT_LAND || ( GetMovementType() == MT_WATER && ( CanTerraform() || abilities.weapon == 19 ) ) || workshop::Catalog::Slot( m_id ) >= 64 );
 }
 
 void Def::SetCombat( const combat_t& combat ) {
@@ -67,7 +65,7 @@ void Def::SetCombat( const combat_t& combat ) {
 void Def::SetAbilityFlags( const int64_t flags ) {
 	if ( flags < 0 || flags > MAX_ABILITY_FLAGS ) { THROW( "Invalid unit ability flags" ); }
 	m_ability_flags = flags;
-	abilities.mask = Abilities::FromDefinition( m_id ).mask | static_cast<uint32_t>( flags );
+	abilities.mask = Abilities::FromDefinition( m_id ).mask | static_cast< uint32_t >( flags );
 }
 
 void Def::SetCanTerraform( const bool enabled ) {
@@ -97,7 +95,11 @@ const types::Buffer Def::Serialize( const Def* def ) {
 		buf.WriteString( "unit-abilities-v2" );
 		buf.WriteBool( def->m_can_terraform );
 		buf.WriteInt( def->m_ability_flags );
-	} else if ( def->m_can_terraform ) { buf.WriteString( "unit-abilities-v1" ); buf.WriteBool( true ); }
+	}
+	else if ( def->m_can_terraform ) {
+		buf.WriteString( "unit-abilities-v1" );
+		buf.WriteBool( true );
+	}
 	return buf;
 }
 
@@ -135,31 +137,27 @@ Def* Def::Deserialize( types::Buffer& buf, const UnitManager* manager ) {
 }
 
 WRAPIMPL_BEGIN( Def )
-	WRAPIMPL_PROPS
-			{
-				"id",
-				VALUE( gse::value::String, , m_id )
-			},
-			{
-				"name",
-				VALUE( gse::value::String, , m_name )
-			},
-			{
-				"type",
-				VALUE( gse::value::String, , "static" ) // TODO
-			},
-			{ "morale", VALUE( gse::value::String,, m_moraleset->m_id ) },
-			{ "abilities", VALUE( gse::value::Int,, abilities.mask ) },
-			{ "chassis", VALUE( gse::value::Int,, abilities.chassis ) },
-			{ "weapon", VALUE( gse::value::Int,, abilities.weapon ) },
-			{ "ability_flags", VALUE( gse::value::Int,, GetAbilityFlags() ) },
-			{ "can_terraform", VALUE( gse::value::Bool,, m_can_terraform ) },
-			{ "combat", VALUEEXT( gse::value::Object, GSE_CALL, {
-				{ "kind", VALUE( gse::value::String,, m_combat.kind ) },
-				{ "offense", VALUE( gse::value::Int,, m_combat.offense ) },
-				{ "defense", VALUE( gse::value::Int,, m_combat.defense ) },
-				{ "reactor", VALUE( gse::value::Int,, m_combat.reactor ) },
-			} ) },
+WRAPIMPL_PROPS{
+	"id",
+	VALUE( gse::value::String, , m_id ) },
+	{ "name",
+	  VALUE( gse::value::String, , m_name ) },
+	{
+		"type",
+		VALUE( gse::value::String, , "static" )// TODO
+	},
+	{ "morale", VALUE( gse::value::String, , m_moraleset->m_id ) },
+	{ "abilities", VALUE( gse::value::Int, , abilities.mask ) },
+	{ "chassis", VALUE( gse::value::Int, , abilities.chassis ) },
+	{ "weapon", VALUE( gse::value::Int, , abilities.weapon ) },
+	{ "ability_flags", VALUE( gse::value::Int, , GetAbilityFlags() ) },
+	{ "can_terraform", VALUE( gse::value::Bool, , m_can_terraform ) },
+	{ "combat", VALUEEXT( gse::value::Object, GSE_CALL, {
+															{ "kind", VALUE( gse::value::String, , m_combat.kind ) },
+															{ "offense", VALUE( gse::value::Int, , m_combat.offense ) },
+															{ "defense", VALUE( gse::value::Int, , m_combat.defense ) },
+															{ "reactor", VALUE( gse::value::Int, , m_combat.reactor ) },
+														} ) },
 		};
 WRAPIMPL_END_PTR()
 

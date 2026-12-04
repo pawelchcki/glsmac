@@ -113,23 +113,23 @@ X_BONUSES
 
 // bitflags
 typedef uint16_t terraforming_t;
-#define X_FEATURES \
-    X_FEATURE( RIVER, 0 ) \
-    X_FEATURE( MONOLITH, 1 ) \
-    X_FEATURE( XENOFUNGUS, 2 ) \
-    X_FEATURE( JUNGLE, 3 ) \
-    X_FEATURE( URANIUM, 4 ) \
-    X_FEATURE( GEOTHERMAL, 5 ) \
-    X_FEATURE( UNITY_POD, 6 ) \
-    X_FEATURE( VOLCANO, 7 ) \
-    X_FEATURE( SUNNY_MESA, 8 ) \
-    X_FEATURE( GARLAND_CRATER, 9 ) \
-    X_FEATURE( FOSSIL_FIELD_RIDGE, 10 ) \
-    X_FEATURE( UNITY_ENERGY, 11 ) \
-    X_FEATURE( UNITY_CHOPPER, 12 ) \
-    X_FEATURE( UNITY_RADAR, 13 ) \
-    X_FEATURE( DUNES, 14 ) \
-    X_FEATURE( NEW_SARGASSO, 15 )
+#define X_FEATURES                      \
+	X_FEATURE( RIVER, 0 )               \
+	X_FEATURE( MONOLITH, 1 )            \
+	X_FEATURE( XENOFUNGUS, 2 )          \
+	X_FEATURE( JUNGLE, 3 )              \
+	X_FEATURE( URANIUM, 4 )             \
+	X_FEATURE( GEOTHERMAL, 5 )          \
+	X_FEATURE( UNITY_POD, 6 )           \
+	X_FEATURE( VOLCANO, 7 )             \
+	X_FEATURE( SUNNY_MESA, 8 )          \
+	X_FEATURE( GARLAND_CRATER, 9 )      \
+	X_FEATURE( FOSSIL_FIELD_RIDGE, 10 ) \
+	X_FEATURE( UNITY_ENERGY, 11 )       \
+	X_FEATURE( UNITY_CHOPPER, 12 )      \
+	X_FEATURE( UNITY_RADAR, 13 )        \
+	X_FEATURE( DUNES, 14 )              \
+	X_FEATURE( NEW_SARGASSO, 15 )
 
 typedef uint16_t feature_t;
 static constexpr feature_t FEATURE_NONE = 0;

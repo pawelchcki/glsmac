@@ -622,7 +622,10 @@ return {
 			if (e.code == 'B' && e.modifiers == {} && !this.p.modules.popup.is_shown()) {
 				return this.start_colony_action();
 			}
-			if (e.code == 'H' && e.modifiers == {ctrl:true} && this.is_turn_active) { return p.modules.menu.unit_logistics('set_unit_home'); }
+			if (e.code == 'H' && e.modifiers == {ctrl:true} && !this.p.modules.popup.is_shown() && this.is_turn_active &&
+				#is_defined(p.modules) && #is_defined(p.modules.menu) && #is_defined(p.modules.menu.unit_logistics)) {
+				return p.modules.menu.unit_logistics('set_unit_home');
+			}
 			if (e.code == 'D' && e.modifiers == {shift: true}) { return this.disband.open(); }
 			return false;
 		});

@@ -16,16 +16,16 @@
 #include "engine/Engine.h"
 #include "Game.h"
 
-#include "game/backend/base/BaseManager.h"
 #include "game/backend/base/Base.h"
+#include "game/backend/base/BaseManager.h"
 #include "game/backend/base/FacilityDef.h"
-#include "game/backend/base/SecretProjects.h"
 #include "game/backend/base/ProductionCost.h"
-#include "game/backend/base/production/Facility.h"
+#include "game/backend/base/SecretProjects.h"
 #include "game/backend/base/production/Custom.h"
+#include "game/backend/base/production/Facility.h"
 #include "game/backend/base/production/Unit.h"
-#include "game/backend/unit/UnitManager.h"
 #include "game/backend/unit/StaticDef.h"
+#include "game/backend/unit/UnitManager.h"
 
 namespace game {
 namespace backend {
@@ -239,7 +239,7 @@ bool Player::HasStockpileProject() const {
 	if ( m_workshop.faction || ( state && ( state->HasOfflineSinglePlayerRoster() || state->HasOfflineHotseatRoster() ) ) ) { return true; }
 	const auto* bm = GetGame()->GetBM();
 	if ( !bm ) { return false; }
-	for ( const auto& [id, base] : bm->GetBases() ) {
+	for ( const auto& [ id, base ] : bm->GetBases() ) {
 		if ( base->m_owner == m_slot && base->GetProductionState().choice_id == "STOCKPILE_ENERGY" ) { return true; }
 	}
 	return false;
@@ -250,7 +250,7 @@ gse::value::Array* Player::GetProductionChoices( GSE_CALLABLE, const base::Base*
 	std::vector< std::string > ids;
 	for ( const auto& choice : m_production_choices ) { ids.push_back( choice.first ); }
 	// The city picker groups faction designs ahead of basic units and facilities.
-	const auto rank = [&]( const std::string& id ) -> int64_t {
+	const auto rank = [ & ]( const std::string& id ) -> int64_t {
 		if ( !city || !m_workshop.faction ) { return 0; }
 		const auto slot = workshop::Catalog::Slot( id );
 		if ( slot >= 64 ) { return slot; }
@@ -259,7 +259,7 @@ gse::value::Array* Player::GetProductionChoices( GSE_CALLABLE, const base::Base*
 		if ( id == "FORMERS" ) { return 514; }
 		return id == "STOCKPILE_ENERGY" ? 516 : 515;
 	};
-	std::sort( ids.begin(), ids.end(), [&]( const auto& a, const auto& b ) { return std::pair{rank(a), a} < std::pair{rank(b), b}; } );
+	std::sort( ids.begin(), ids.end(), [ & ]( const auto& a, const auto& b ) { return std::pair{ rank( a ), a } < std::pair{ rank( b ), b }; } );
 	const auto* bm = GetGame()->GetBM();
 	for ( const auto& id : ids ) {
 		const auto* choice = m_production_choices.at( id );
@@ -274,37 +274,41 @@ gse::value::Array* Player::GetProductionChoices( GSE_CALLABLE, const base::Base*
 			const bool authored = workshop::Catalog::Slot( def->m_id ) >= 64;
 			if ( city && !current && ( authored || def->abilities.weapon == 19 ) && !city->GetUnitProductionTile( def ) ) { continue; }
 			choices.push_back( VALUEEXT( gse::value::Object, GSE_CALL, {
-				{ "id", VALUE( gse::value::String,, id ) }, { "type", VALUE( gse::value::String,, "unit" ) },
-				{ "unit_id", VALUE( gse::value::String,, recipe->unit_id ) }, { "name", VALUE( gse::value::String,, row && row->slot >= 64 ? row->name : def->m_name ) },
-				{ "description", VALUE( gse::value::String,, "" ) }, { "cost", VALUE( gse::value::Int,, recipe->GetMineralCost( GetGame(), this, city && city->m_facilities.contains( "SKUNKWORKS" ) ) ) },
-				{ "population_cost", VALUE( gse::value::Int,, recipe->population_cost ) },
-			} ) );
+																		   { "id", VALUE( gse::value::String, , id ) },
+																		   { "type", VALUE( gse::value::String, , "unit" ) },
+																		   { "unit_id", VALUE( gse::value::String, , recipe->unit_id ) },
+																		   { "name", VALUE( gse::value::String, , row && row->slot >= 64 ? row->name : def->m_name ) },
+																		   { "description", VALUE( gse::value::String, , "" ) },
+																		   { "cost", VALUE( gse::value::Int, , recipe->GetMineralCost( GetGame(), this, city && city->m_facilities.contains( "SKUNKWORKS" ) ) ) },
+																		   { "population_cost", VALUE( gse::value::Int, , recipe->population_cost ) },
+																	   } ) );
 			continue;
 		}
 		if ( id == "STOCKPILE_ENERGY" && choice->GetType() == base::production::Production::PT_CUSTOM && HasStockpileProject() ) {
 			choices.push_back( VALUEEXT( gse::value::Object, GSE_CALL, {
-				{ "id", VALUE( gse::value::String,, id ) }, { "type", VALUE( gse::value::String,, "stockpile" ) },
-				{ "name", VALUE( gse::value::String,, "Stockpile Energy" ) }, { "description", VALUE( gse::value::String,, "Minerals to Energy" ) },
-				{ "cost", VALUE( gse::value::Int,, 0 ) },
-			} ) );
+																		   { "id", VALUE( gse::value::String, , id ) },
+																		   { "type", VALUE( gse::value::String, , "stockpile" ) },
+																		   { "name", VALUE( gse::value::String, , "Stockpile Energy" ) },
+																		   { "description", VALUE( gse::value::String, , "Minerals to Energy" ) },
+																		   { "cost", VALUE( gse::value::Int, , 0 ) },
+																	   } ) );
 		}
 		if ( choice->GetType() != base::production::Production::PT_FACILITY || !bm ) { continue; }
 		const auto& facility_id = static_cast< const base::production::Facility* >( choice )->GetFacilityId();
 		const auto* def = bm->GetFacilityDef( facility_id );
 		if ( !def ) { continue; }
-		if ( city && !( include_current && city->GetProductionState().choice_id == id ) &&
-			( !def->IsAvailable( GetGame(), this ) || !base::CanBuildProject( GetGame(), facility_id ) ) ) { continue; }
+		if ( city && !( include_current && city->GetProductionState().choice_id == id ) && ( !def->IsAvailable( GetGame(), this ) || !base::CanBuildProject( GetGame(), facility_id ) ) ) { continue; }
 		const auto cost = def->GetMineralCost( GetGame(), this );
 		if ( cost <= 0 && !base::HasDeclaredMineralCost( GetGame(), this, def->m_cost_rows ) ) { continue; }
 		choices.push_back( VALUEEXT( gse::value::Object, GSE_CALL, {
-			{ "id", VALUE( gse::value::String,, id ) },
-			{ "type", VALUE( gse::value::String,, "facility" ) },
-			{ "facility_id", VALUE( gse::value::String,, facility_id ) },
-			{ "project", VALUE( gse::value::Bool,, base::IsSecretProject( facility_id ) ) },
-			{ "name", VALUE( gse::value::String,, def->m_name ) },
-			{ "description", VALUE( gse::value::String,, def->m_description ) },
-			{ "cost", VALUE( gse::value::Int,, cost ) },
-		} ) );
+																	   { "id", VALUE( gse::value::String, , id ) },
+																	   { "type", VALUE( gse::value::String, , "facility" ) },
+																	   { "facility_id", VALUE( gse::value::String, , facility_id ) },
+																	   { "project", VALUE( gse::value::Bool, , base::IsSecretProject( facility_id ) ) },
+																	   { "name", VALUE( gse::value::String, , def->m_name ) },
+																	   { "description", VALUE( gse::value::String, , def->m_description ) },
+																	   { "cost", VALUE( gse::value::Int, , cost ) },
+																   } ) );
 	}
 	return VALUE( gse::value::Array,, choices );
 }
@@ -362,7 +366,7 @@ int64_t Player::ChangeEnergy( GSE_CALLABLE, const int64_t delta, const int64_t e
 
 void Player::FinalizeAcceptedEnergy( const std::string& event_id ) {
 	if ( event_id.empty() ) { return; }
-	std::erase_if(m_social_receipts, [&](const auto& entry) { return entry.second.acceptance_context == event_id; });
+	std::erase_if( m_social_receipts, [ & ]( const auto& entry ) { return entry.second.acceptance_context == event_id; } );
 	for ( auto it = m_energy_receipts.begin(); it != m_energy_receipts.end(); ) {
 		if ( it->second.acceptance_context == event_id ) { it = m_energy_receipts.erase( it ); }
 		else { ++it; }
@@ -426,95 +430,135 @@ WRAPIMPL_BEGIN( Player )
 		}
 		return VALUE( gse::value::Undefined );
 	};
-	WRAPIMPL_PROPS
-			{ "get_workshop", NATIVE_CALL( this ) {
-				N_EXPECT_ARGS( 0 ); return m_workshop.Wrap( GSE_CALL );
-			} ) },
-			{ "set_workshop", NATIVE_CALL( this, game ) {
-				N_EXPECT_ARGS( 1 ); game->CheckRW( GSE_CALL ); CheckCustomMutation( GSE_CALL );
-				try { m_workshop = workshop::Catalog::Read( GSE_CALL, arguments[0]->Deref(), m_slotnum + 1 ); }
-				catch ( const std::invalid_argument& error ) { GSE_ERROR( gse::EC.INVALID_CALL, error.what() ); }
-				return VALUE( gse::value::Undefined );
-			} ) },
-			{ "has_project", NATIVE_CALL( this, game ) {
-				N_EXPECT_ARGS( 1 ); N_GETVALUE( id, 0, String );
-				return VALUE( gse::value::Bool,, base::IsSecretProject( id ) && base::HasFactionProject( game, m_slot, id ) );
-			} ) },
-			{ "is_alive", NATIVE_CALL( this ) {
-				N_EXPECT_ARGS( 0 ); return VALUE( gse::value::Bool,, m_slot && !m_slot->HasPlayerFlag( slot::PF_ELIMINATED ) );
-			} ) },
-			{ "get_mineral_row_cost", NATIVE_CALL( this, game ) {
-				N_EXPECT_ARGS( 0 ); return VALUE( gse::value::Int,, base::DeclaredMineralCost( game, this, 10, 1 ) );
-			} ) },
-			{ "get_energy_revision", NATIVE_CALL( handle = m_energy_handle ) {
-				N_EXPECT_ARGS( 0 ); auto* player = *handle;
-				if ( !player ) { GSE_ERROR( gse::EC.INVALID_CALL, "Player no longer exists" ); }
-				return VALUE( gse::value::Int,, player->GetEnergyRevision() );
-			} ) },
-			{ "validate_energy_rollback_sequence", NATIVE_CALL( energy_sequence ) {
-				N_EXPECT_ARGS( 1 ); N_GETVALUE( tokens, 0, Array ); return energy_sequence( GSE_CALL, tokens, false );
-			} ) },
-			{ "rollback_energy_sequence", NATIVE_CALL( energy_sequence ) {
-				N_EXPECT_ARGS( 1 ); N_GETVALUE( tokens, 0, Array ); return energy_sequence( GSE_CALL, tokens, true );
-			} ) },
-			{ "validate_initial_energy", NATIVE_CALL( handle = m_energy_handle ) {
-				N_EXPECT_ARGS( 1 ); N_GETVALUE( credits, 0, Int ); auto* player = *handle;
-				if ( !player ) { GSE_ERROR( gse::EC.INVALID_CALL, "Player no longer exists" ); }
-				const auto error = player->ValidateInitialEnergy( credits );
-				return error.empty() ? static_cast< gse::Value* >( VALUE( gse::value::Undefined ) ) : VALUE( gse::value::String,, error );
-			} ) },
-			{ "initialize_energy", NATIVE_CALL( handle = m_energy_handle ) {
-				N_EXPECT_ARGS( 1 ); N_GETVALUE( credits, 0, Int ); auto* player = *handle;
-				if ( !player ) { GSE_ERROR( gse::EC.INVALID_CALL, "Player no longer exists" ); }
-				return VALUE( gse::value::Int,, player->InitializeEnergy( GSE_CALL, credits ) );
-			} ) },
-			{ "get_energy_state", NATIVE_CALL( handle = m_energy_handle ) {
-				N_EXPECT_ARGS( 0 ); auto* player = *handle;
-				if ( !player ) { GSE_ERROR( gse::EC.INVALID_CALL, "Player no longer exists" ); }
-				return VALUEEXT( gse::value::Object, GSE_CALL, {
-					{ "credits", VALUE( gse::value::Int,, player->GetEnergyCredits() ) },
-					{ "initialized", VALUE( gse::value::Bool,, player->IsEnergyInitialized() ) },
-					{ "last_income_turn", VALUE( gse::value::Int,, player->GetEnergyIncomeTurn() ) },
-				} );
-			} ) },
-			{ "change_energy", NATIVE_CALL( handle = m_energy_handle ) {
-				N_EXPECT_ARGS( 3 ); N_GETVALUE( delta, 0, Int ); N_GETVALUE( expected, 1, Int ); N_GETVALUE( turn, 2, Int ); auto* player = *handle;
-				if ( !player ) { GSE_ERROR( gse::EC.INVALID_CALL, "Player no longer exists" ); }
-				return VALUE( gse::value::Int,, player->ChangeEnergy( GSE_CALL, delta, expected, turn ) );
-			} ) },
-			{ "credit_energy_income", NATIVE_CALL( handle = m_energy_handle ) {
-				N_EXPECT_ARGS( 2 ); N_GETVALUE( amount, 0, Int ); N_GETVALUE( turn, 1, Int ); auto* player = *handle;
-				if ( !player ) { GSE_ERROR( gse::EC.INVALID_CALL, "Player no longer exists" ); }
-				return VALUE( gse::value::Int,, player->ChangeEnergy( GSE_CALL, amount, player->GetEnergyCredits(), turn, true ) );
-			} ) },
-			{ "validate_energy_rollback", NATIVE_CALL( handle = m_energy_handle ) {
-				N_EXPECT_ARGS( 1 ); N_GETVALUE( receipt, 0, Int ); auto* player = *handle;
-				if ( !player ) { GSE_ERROR( gse::EC.INVALID_CALL, "Player no longer exists" ); }
-				player->ValidateEnergyRollback( GSE_CALL, receipt ); return VALUE( gse::value::Undefined );
-			} ) },
-			{ "rollback_energy", NATIVE_CALL( handle = m_energy_handle ) {
-				N_EXPECT_ARGS( 1 ); N_GETVALUE( receipt, 0, Int ); auto* player = *handle;
-				if ( !player ) { GSE_ERROR( gse::EC.INVALID_CALL, "Player no longer exists" ); }
-				player->RollbackEnergy( GSE_CALL, receipt ); return VALUE( gse::value::Undefined );
-			} ) },
-			{
-				"id",
-				VALUE( gse::value::Int, , m_slotnum )
-			},
-			{
-				"type",
-				VALUE( gse::value::String, , m_role == PR_COMPUTER ? "computer" : "human" )
-			},
-			{
-				"name",
-				VALUE( gse::value::String, , m_name )
-			},
-			{
-				"is_ready",
-				NATIVE_CALL( this ) {
-					N_EXPECT_ARGS( 0 );
-					return VALUE( gse::value::Bool, , m_slot->HasPlayerFlag( ::game::backend::slot::PF_READY ) );
-				} )
+	WRAPIMPL_PROPS{ "get_workshop", NATIVE_CALL( this ){ N_EXPECT_ARGS( 0 );
+	return m_workshop.Wrap( GSE_CALL );
+	} )
+	}
+	,
+		{ "set_workshop", NATIVE_CALL( this, game ){ N_EXPECT_ARGS( 1 );
+	game->CheckRW( GSE_CALL );
+	CheckCustomMutation( GSE_CALL );
+	try {
+		m_workshop = workshop::Catalog::Read( GSE_CALL, arguments[ 0 ]->Deref(), m_slotnum + 1 );
+	}
+	catch ( const std::invalid_argument& error ) {
+		GSE_ERROR( gse::EC.INVALID_CALL, error.what() );
+	}
+	return VALUE( gse::value::Undefined );
+	} )
+	}
+	,
+		{ "has_project", NATIVE_CALL( this, game ){ N_EXPECT_ARGS( 1 );
+	N_GETVALUE( id, 0, String );
+	return VALUE( gse::value::Bool, , base::IsSecretProject( id ) && base::HasFactionProject( game, m_slot, id ) );
+	} )
+	}
+	,
+		{ "is_alive", NATIVE_CALL( this ){ N_EXPECT_ARGS( 0 );
+	return VALUE( gse::value::Bool, , m_slot && !m_slot->HasPlayerFlag( slot::PF_ELIMINATED ) );
+	} )
+	}
+	,
+		{ "get_mineral_row_cost", NATIVE_CALL( this, game ){ N_EXPECT_ARGS( 0 );
+	return VALUE( gse::value::Int, , base::DeclaredMineralCost( game, this, 10, 1 ) );
+	} )
+	}
+	,
+		{ "get_energy_revision", NATIVE_CALL( handle = m_energy_handle ){ N_EXPECT_ARGS( 0 );
+	auto* player = *handle;
+	if ( !player ) { GSE_ERROR( gse::EC.INVALID_CALL, "Player no longer exists" ); }
+	return VALUE( gse::value::Int, , player->GetEnergyRevision() );
+	} )
+	}
+	,
+		{ "validate_energy_rollback_sequence", NATIVE_CALL( energy_sequence ){ N_EXPECT_ARGS( 1 );
+	N_GETVALUE( tokens, 0, Array );
+	return energy_sequence( GSE_CALL, tokens, false );
+	} )
+	}
+	,
+		{ "rollback_energy_sequence", NATIVE_CALL( energy_sequence ){ N_EXPECT_ARGS( 1 );
+	N_GETVALUE( tokens, 0, Array );
+	return energy_sequence( GSE_CALL, tokens, true );
+	} )
+	}
+	,
+		{ "validate_initial_energy", NATIVE_CALL( handle = m_energy_handle ){ N_EXPECT_ARGS( 1 );
+	N_GETVALUE( credits, 0, Int );
+	auto* player = *handle;
+	if ( !player ) { GSE_ERROR( gse::EC.INVALID_CALL, "Player no longer exists" ); }
+	const auto error = player->ValidateInitialEnergy( credits );
+	return error.empty() ? static_cast< gse::Value* >( VALUE( gse::value::Undefined ) ) : VALUE( gse::value::String, , error );
+	} )
+	}
+	,
+		{ "initialize_energy", NATIVE_CALL( handle = m_energy_handle ){ N_EXPECT_ARGS( 1 );
+	N_GETVALUE( credits, 0, Int );
+	auto* player = *handle;
+	if ( !player ) { GSE_ERROR( gse::EC.INVALID_CALL, "Player no longer exists" ); }
+	return VALUE( gse::value::Int, , player->InitializeEnergy( GSE_CALL, credits ) );
+	} )
+	}
+	,
+		{ "get_energy_state", NATIVE_CALL( handle = m_energy_handle ){ N_EXPECT_ARGS( 0 );
+	auto* player = *handle;
+	if ( !player ) { GSE_ERROR( gse::EC.INVALID_CALL, "Player no longer exists" ); }
+	return VALUEEXT( gse::value::Object, GSE_CALL, {
+													   { "credits", VALUE( gse::value::Int, , player->GetEnergyCredits() ) },
+													   { "initialized", VALUE( gse::value::Bool, , player->IsEnergyInitialized() ) },
+													   { "last_income_turn", VALUE( gse::value::Int, , player->GetEnergyIncomeTurn() ) },
+												   } );
+	} )
+	}
+	,
+		{ "change_energy", NATIVE_CALL( handle = m_energy_handle ){ N_EXPECT_ARGS( 3 );
+	N_GETVALUE( delta, 0, Int );
+	N_GETVALUE( expected, 1, Int );
+	N_GETVALUE( turn, 2, Int );
+	auto* player = *handle;
+	if ( !player ) { GSE_ERROR( gse::EC.INVALID_CALL, "Player no longer exists" ); }
+	return VALUE( gse::value::Int, , player->ChangeEnergy( GSE_CALL, delta, expected, turn ) );
+	} )
+	}
+	,
+		{ "credit_energy_income", NATIVE_CALL( handle = m_energy_handle ){ N_EXPECT_ARGS( 2 );
+	N_GETVALUE( amount, 0, Int );
+	N_GETVALUE( turn, 1, Int );
+	auto* player = *handle;
+	if ( !player ) { GSE_ERROR( gse::EC.INVALID_CALL, "Player no longer exists" ); }
+	return VALUE( gse::value::Int, , player->ChangeEnergy( GSE_CALL, amount, player->GetEnergyCredits(), turn, true ) );
+	} )
+	}
+	,
+		{ "validate_energy_rollback", NATIVE_CALL( handle = m_energy_handle ){ N_EXPECT_ARGS( 1 );
+	N_GETVALUE( receipt, 0, Int );
+	auto* player = *handle;
+	if ( !player ) { GSE_ERROR( gse::EC.INVALID_CALL, "Player no longer exists" ); }
+	player->ValidateEnergyRollback( GSE_CALL, receipt );
+	return VALUE( gse::value::Undefined );
+	} )
+	}
+	,
+		{ "rollback_energy", NATIVE_CALL( handle = m_energy_handle ){ N_EXPECT_ARGS( 1 );
+	N_GETVALUE( receipt, 0, Int );
+	auto* player = *handle;
+	if ( !player ) { GSE_ERROR( gse::EC.INVALID_CALL, "Player no longer exists" ); }
+	player->RollbackEnergy( GSE_CALL, receipt );
+	return VALUE( gse::value::Undefined );
+	} )
+	}
+	,
+		{ "id",
+		  VALUE( gse::value::Int, , m_slotnum ) },
+		{ "type",
+		  VALUE( gse::value::String, , m_role == PR_COMPUTER ? "computer" : "human" ) },
+		{ "name",
+		  VALUE( gse::value::String, , m_name ) },
+		{ "is_ready",
+		  NATIVE_CALL( this ){
+			  N_EXPECT_ARGS( 0 );
+	return VALUE( gse::value::Bool, , m_slot->HasPlayerFlag( ::game::backend::slot::PF_READY ) );
+	} )
 			},
 			{
 				"set_ready",
@@ -623,41 +667,48 @@ WRAPIMPL_BEGIN( Player )
 				} )
 			},
 		};
-	BindSocial( GSE_CALL, properties );
-	BindQueueTemplates( GSE_CALL, properties );
-WRAPIMPL_END_PTR()
+		BindSocial( GSE_CALL, properties );
+		BindQueueTemplates( GSE_CALL, properties );
+		WRAPIMPL_END_PTR()
 
-UNWRAPIMPL_PTR( Player )
+		UNWRAPIMPL_PTR( Player )
 
-const types::Buffer Player::Serialize() const {
-	types::Buffer buf;
+		const types::Buffer Player::Serialize() const {
+			types::Buffer buf;
 
-	buf.WriteString( m_name );
-	buf.WriteInt( m_role );
-	buf.WriteBool( m_faction != nullptr );
-	if ( m_faction ) {
-		buf.WriteString( m_faction->Serialize().ToString() );
-	}
-	buf.WriteString( m_difficulty_level );
+			buf.WriteString( m_name );
+			buf.WriteInt( m_role );
+			buf.WriteBool( m_faction != nullptr );
+			if ( m_faction ) {
+				buf.WriteString( m_faction->Serialize().ToString() );
+			}
+			buf.WriteString( m_difficulty_level );
 
-	buf.WriteInt( m_production_choices.size() );
-	std::vector< std::string > ids;
-	for ( const auto& choice : m_production_choices ) { ids.push_back( choice.first ); }
-	std::sort( ids.begin(), ids.end() );
-	for ( const auto& id : ids ) {
-		buf.WriteString( id );
-		m_production_choices.at( id )->Serialize( buf );
-	}
+			buf.WriteInt( m_production_choices.size() );
+			std::vector< std::string > ids;
+			for ( const auto& choice : m_production_choices ) { ids.push_back( choice.first ); }
+			std::sort( ids.begin(), ids.end() );
+			for ( const auto& id : ids ) {
+				buf.WriteString( id );
+				m_production_choices.at( id )->Serialize( buf );
+			}
 
-	const bool templates = m_queue_templates != base::QueueTemplates{};
-	if ( templates || m_workshop.faction || m_social != social::State{} || m_energy_initialized || m_energy_initialization_allowed || m_energy_credits != 0 || m_energy_income_turn != 0 ) {
-		buf.WriteString( "energy-ledger-v2" ); buf.WriteBool( m_energy_initialized ); buf.WriteBool( m_energy_initialization_allowed ); buf.WriteInt( m_energy_credits ); buf.WriteInt( m_energy_income_turn );
-	}
-	if ( m_workshop.faction ) { buf.WriteString( "workshop-v1" ); m_workshop.Serialize( buf ); }
-	if ( m_social != social::State{} ) { WriteSocialState(buf); }
-	if ( templates ) { base::WriteQueueTemplates( buf, m_queue_templates ); }
-	return buf;
-}
+			const bool templates = m_queue_templates != base::QueueTemplates{};
+			if ( templates || m_workshop.faction || m_social != social::State{} || m_energy_initialized || m_energy_initialization_allowed || m_energy_credits != 0 || m_energy_income_turn != 0 ) {
+				buf.WriteString( "energy-ledger-v2" );
+				buf.WriteBool( m_energy_initialized );
+				buf.WriteBool( m_energy_initialization_allowed );
+				buf.WriteInt( m_energy_credits );
+				buf.WriteInt( m_energy_income_turn );
+			}
+			if ( m_workshop.faction ) {
+				buf.WriteString( "workshop-v1" );
+				m_workshop.Serialize( buf );
+			}
+			if ( m_social != social::State{} ) { WriteSocialState( buf ); }
+			if ( templates ) { base::WriteQueueTemplates( buf, m_queue_templates ); }
+			return buf;
+		}
 
 void Player::Deserialize( types::Buffer buf ) {
 
@@ -706,7 +757,9 @@ void Player::Deserialize( types::Buffer buf ) {
 	if ( buf.lenr != buf.lenw ) { THROW( "trailing player snapshot data" ); }
 	m_queue_templates = std::move( templates );
 	m_workshop = std::move( catalog );
-	m_social = social; m_social_receipts.clear(); m_social_revision = 0;
+	m_social = social;
+	m_social_receipts.clear();
+	m_social_revision = 0;
 	m_energy_credits = energy; m_energy_income_turn = income_turn; m_energy_initialized = initialized; m_energy_initialization_allowed = allowed; m_energy_receipts.clear(); m_energy_revision = 0;
 	for ( auto& choice : choices ) { m_production_choices.emplace( choice.first, choice.second.release() ); }
 

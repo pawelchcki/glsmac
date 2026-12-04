@@ -1,23 +1,23 @@
-#include "MapAnchorFixture.h"
-#include "game/frontend/viewport/MapZoom.h"
 #include "Test.h"
-#include "ProductionFixture.h"
 #include "AsyncFixture.h"
 #include "InputFixture.h"
+#include "MapAnchorFixture.h"
 #include "MediaFixture.h"
+#include "ProductionFixture.h"
 #include "UnitBodyCensusFixture.h"
 #include "game/frontend/media/OpeningMovie.h"
+#include "game/frontend/viewport/MapZoom.h"
 #include "gse/value/Array.h"
 
-#include <unordered_map>
-#include <chrono>
-#include <array>
-#include <algorithm>
 #include "loader/sound/SDL2.h"
 #include "scene/actor/Sound.h"
 #include "types/Sound.h"
-#include <memory>
+#include <algorithm>
+#include <array>
+#include <chrono>
 #include <limits>
+#include <memory>
+#include <unordered_map>
 
 #include "gse/context/GlobalContext.h"
 #include "gse/callable/Native.h"
@@ -103,173 +103,222 @@ static Value* MakeRulesFixture( GSE_CALLABLE, const std::shared_ptr< RulesFixtur
 }
 
 static Value* MakeMapZoomControl( GSE_CALLABLE, int x, int y ) {
-	const auto zoom = std::make_shared<game::frontend::viewport::MapZoom>();
-	zoom->Focus(x, y);
+	const auto zoom = std::make_shared< game::frontend::viewport::MapZoom >();
+	zoom->Focus( x, y );
 	value::object_properties_t properties;
-	properties["apply"] = NATIVE_CALL(zoom) {
-		N_EXPECT_ARGS(1); N_GETVALUE(command,0,String);
-		return VALUE(value::Bool,,zoom->Apply(command));
+	properties[ "apply" ] = NATIVE_CALL( zoom ) {
+		N_EXPECT_ARGS( 1 );
+		N_GETVALUE( command, 0, String );
+		return VALUE( value::Bool, , zoom->Apply( command ) );
 	});
-	properties["state"] = NATIVE_CALL(zoom) {
-		N_EXPECT_ARGS(4); N_GETVALUE(width,0,Int); N_GETVALUE(height,1,Int);
-		N_GETVALUE(world_width,2,Int); N_GETVALUE(world_height,3,Int);
-		if (width <= 0 || width > 65535 || height <= 0 || height > 65535 ||
-			world_width <= 0 || world_width > 65535 || world_height <= 0 || world_height > 65535 ||
-			!zoom->Target() || zoom->Target()->x >= world_width || zoom->Target()->y >= world_height) {
-			GSE_ERROR(EC.INVALID_CALL,"Invalid viewport dimensions");
+	properties[ "state" ] = NATIVE_CALL( zoom ) {
+		N_EXPECT_ARGS( 4 );
+		N_GETVALUE( width, 0, Int );
+		N_GETVALUE( height, 1, Int );
+		N_GETVALUE( world_width, 2, Int );
+		N_GETVALUE( world_height, 3, Int );
+		if ( width <= 0 || width > 65535 || height <= 0 || height > 65535 || world_width <= 0 || world_width > 65535 || world_height <= 0 || world_height > 65535 || !zoom->Target() || zoom->Target()->x >= world_width || zoom->Target()->y >= world_height ) {
+			GSE_ERROR( EC.INVALID_CALL, "Invalid viewport dimensions" );
 		}
-		const auto layout = zoom->Layout(width,height,world_width,world_height);
-		return VALUEEXT(value::Object, GSE_CALL, (value::object_properties_t{
-			{ "level", VALUE(value::Int,,zoom->Level()) }, { "pitch", VALUE(value::Int,,zoom->Pitch()) },
-			{ "center_x", VALUE(value::Int,,static_cast<int>(layout.anchor_x)) },
-			{ "center_y", VALUE(value::Int,,static_cast<int>(layout.anchor_y)) },
-			{ "target_x", VALUE(value::Int,,zoom->Target()->x) }, { "target_y", VALUE(value::Int,,zoom->Target()->y) },
-			{ "left_tile", VALUE(value::Int,,layout.left_tile) }, { "top_tile", VALUE(value::Int,,layout.top_tile) },
-			{ "origin_x", VALUE(value::Int,,layout.origin_x) }, { "origin_y", VALUE(value::Int,,layout.origin_y) }
-		}));
+		const auto layout = zoom->Layout( width, height, world_width, world_height );
+		return VALUEEXT( value::Object, GSE_CALL, ( value::object_properties_t{ { "level", VALUE( value::Int, , zoom->Level() ) }, { "pitch", VALUE( value::Int, , zoom->Pitch() ) }, { "center_x", VALUE( value::Int, , static_cast< int >( layout.anchor_x ) ) }, { "center_y", VALUE( value::Int, , static_cast< int >( layout.anchor_y ) ) }, { "target_x", VALUE( value::Int, , zoom->Target()->x ) }, { "target_y", VALUE( value::Int, , zoom->Target()->y ) }, { "left_tile", VALUE( value::Int, , layout.left_tile ) }, { "top_tile", VALUE( value::Int, , layout.top_tile ) }, { "origin_x", VALUE( value::Int, , layout.origin_x ) }, { "origin_y", VALUE( value::Int, , layout.origin_y ) } } ) );
 	});
-	return VALUEEXT(value::Object, GSE_CALL, properties);
+	return VALUEEXT( value::Object, GSE_CALL, properties );
 }
 
 void Test::AddMocks( gc::Space* const gc_space, context::GlobalContext* ctx, const test_info_t& test_info ) {
 	const auto rules_fixtures = std::make_shared< std::vector< std::shared_ptr< RulesFixture > > >();
 	auto* production_roots = VALUE( value::Array,, value::array_elements_t{} );
-	const auto anchors = std::make_shared<MapAnchorFixture>();
+	const auto anchors = std::make_shared< MapAnchorFixture >();
 	const auto legacy_players = std::make_shared< std::vector< std::shared_ptr< game::backend::Player > > >();
 	value::object_properties_t mocks = {
-		{ "map_audio_window", NATIVE_CALL() {
-			N_EXPECT_ARGS(6); N_GETVALUE(bed,0,String); N_GETVALUE(cue,1,String);
-			N_GETVALUE(main,2,Bool); N_GETVALUE(music,3,Bool); N_GETVALUE(sfx,4,Bool); N_GETVALUE(step,5,Bool);
-			const auto result = SampleMapAudio( bed, cue, main, music, sfx, step );
-			return VALUEEXT(value::Object, GSE_CALL, (value::object_properties_t{
-				{ "samples", VALUE(value::Int,,result.samples) }, { "above_floor", VALUE(value::Int,,result.above_floor) },
-				{ "peak", VALUE(value::Int,,result.peak) }
-			}));
-		}) },
-		{ "voice_window_peak", NATIVE_CALL() {
-			N_EXPECT_ARGS(2); N_GETVALUE(path,0,String); N_GETVALUE(window,1,Int);
-			return VALUE(value::Int,,SampleVoiceWindow(path,window).peak);
-		}) },
+		{ "map_audio_window", NATIVE_CALL(){ N_EXPECT_ARGS( 6 );
+	N_GETVALUE( bed, 0, String );
+	N_GETVALUE( cue, 1, String );
+	N_GETVALUE( main, 2, Bool );
+	N_GETVALUE( music, 3, Bool );
+	N_GETVALUE( sfx, 4, Bool );
+	N_GETVALUE( step, 5, Bool );
+	const auto result = SampleMapAudio( bed, cue, main, music, sfx, step );
+	return VALUEEXT( value::Object, GSE_CALL, ( value::object_properties_t{ { "samples", VALUE( value::Int, , result.samples ) }, { "above_floor", VALUE( value::Int, , result.above_floor ) }, { "peak", VALUE( value::Int, , result.peak ) } } ) );
+})
+}
+,
+	{ "voice_window_peak", NATIVE_CALL(){ N_EXPECT_ARGS( 2 );
+N_GETVALUE( path, 0, String );
+N_GETVALUE( window, 1, Int );
+return VALUE( value::Int, , SampleVoiceWindow( path, window ).peak );
+})
+}
+,
 #if defined( DEBUG ) || defined( FASTDEBUG )
-		{ "unit_blink_frames", NATIVE_CALL() {
-			N_EXPECT_ARGS(1); N_GETVALUE(whole,0,Bool);
-			return VALUE(value::String,,ObserveUnitBlink(whole));
-		}) },
+	{ "unit_blink_frames", NATIVE_CALL(){ N_EXPECT_ARGS( 1 );
+N_GETVALUE( whole, 0, Bool );
+return VALUE( value::String, , ObserveUnitBlink( whole ) );
+})
+}
+,
 #endif
-		{ "opening_movie_events", NATIVE_CALL() {
-			N_EXPECT_ARGS(2); N_GETVALUE(skip,0,Bool); N_GETVALUE(present,1,Bool);
-			auto& observer = ::ui::presentation::Get();
-			observer.Start();
-			game::frontend::media::RequestOpeningMovie(skip, false, [present](const auto&) { return present; });
-			return VALUE(value::String,,observer.Drain(true));
-		}) },
-		{ "combat_effect_signal", NATIVE_CALL() {
-			N_EXPECT_ARGS(3);
-			N_GETVALUE(cue,0,String); N_GETVALUE(enabled,1,Bool); N_GETVALUE(playing,2,Bool);
-			if (cue != "amphibious" && cue != "conventional" && cue != "artillery") {
-				GSE_ERROR(EC.INVALID_CALL,"Unknown candidate combat cue");
-			}
-			struct CueLoader : loader::sound::SDL2 { using SDL2::LoadSoundImpl; };
-			CueLoader loader;
+	{ "opening_movie_events", NATIVE_CALL(){ N_EXPECT_ARGS( 2 );
+N_GETVALUE( skip, 0, Bool );
+N_GETVALUE( present, 1, Bool );
+auto& observer = ::ui::presentation::Get();
+observer.Start();
+game::frontend::media::RequestOpeningMovie( skip, false, [ present ]( const auto& ) { return present; } );
+return VALUE( value::String, , observer.Drain( true ) );
+})
+}
+,
+	{ "combat_effect_signal", NATIVE_CALL(){ N_EXPECT_ARGS( 3 );
+N_GETVALUE( cue, 0, String );
+N_GETVALUE( enabled, 1, Bool );
+N_GETVALUE( playing, 2, Bool );
+if ( cue != "amphibious" && cue != "conventional" && cue != "artillery" ) {
+	GSE_ERROR( EC.INVALID_CALL, "Unknown candidate combat cue" );
+}
+struct CueLoader : loader::sound::SDL2 {
+	using SDL2::LoadSoundImpl;
+};
+CueLoader loader;
 #ifdef __EMSCRIPTEN__
-			const std::string root = "/GLSMAC_data/default/sounds/";
+const std::string root = "/GLSMAC_data/default/sounds/";
 #else
-			const std::string root = "GLSMAC_data/default/sounds/";
+const std::string root = "GLSMAC_data/default/sounds/";
 #endif
-			const auto* sample = loader.LoadSoundImpl(root + cue + ".wav");
-			std::array<uint8_t,4096> output{};
-			if (!sample || sample->m_buffer_size <= output.size()) { GSE_ERROR(EC.INVALID_CALL,"Missing combat cue"); }
-			scene::actor::Sound actor("Effect test",sample,true);
-			if (playing) { actor.Play(); }
-			const auto before = actor.EffectsEnabled();
-			actor.SetEffectsEnabled(enabled);
-			actor.GetNextBuffer(output.data(),output.size());
-			actor.SetEffectsEnabled(before);
-			const bool signal = std::any_of(output.begin(),output.end(),[](auto byte) { return byte != 0; });
-			return VALUE(value::Bool,,signal);
-		}) },
-		{ "map_zoom_control", NATIVE_CALL() { N_EXPECT_ARGS(2); N_GETVALUE(x,0,Int); N_GETVALUE(y,1,Int);
-			if (x < 0 || x > 65535 || y < 0 || y > 65535) { GSE_ERROR(EC.INVALID_CALL,"Invalid camera target"); }
-			return MakeMapZoomControl(GSE_CALL, x, y); }) },
-		{ "map_pitches", NATIVE_CALL() {
-			N_EXPECT_ARGS( 1 ); N_GETVALUE( commands, 0, Array );
-			game::frontend::viewport::MapZoom zoom;
-			value::array_elements_t pitches{ VALUE( value::Int,, zoom.Pitch() ) };
-			for ( const auto* command : commands ) {
-				if ( command->type != VT_STRING || !zoom.Apply( ((const value::String*)command)->value ) ) {
-					GSE_ERROR( EC.INVALID_CALL, "Unknown map zoom command" );
-				}
-				pitches.push_back( VALUE( value::Int,, zoom.Pitch() ) );
-			}
-			return VALUE( value::Array,, pitches );
-		} ) },
-		{ "map_anchor_bounds", NATIVE_CALL(anchors) {
-			N_EXPECT_ARGS(5); N_GETVALUE(pitch,0,Int); N_GETVALUE(x,1,Int); N_GETVALUE(y,2,Int);
-			N_GETVALUE(name,3,String); N_GETVALUE(project,4,String);
-			if (pitch < 8 || pitch > 200) { GSE_ERROR(EC.INVALID_CALL,"Invalid tile pitch"); }
-			value::array_elements_t result;
-			for (const auto& box : anchors->Sample(pitch, name, project)) {
-				value::array_elements_t edges;
-				if (box[0] < box[2] && box[1] < box[3]) {
-					for (size_t i = 0; i < box.size(); ++i) { edges.push_back(VALUE(value::Int,,box[i] + (i % 2 ? y : x))); }
-				}
-				result.push_back(VALUE(value::Array,,edges));
-			}
-			return VALUE(value::Array,,result);
-		}) },
-		{ "map_edge_target", NATIVE_CALL() {
-			N_EXPECT_ARGS(4); N_GETVALUE(tx,0,Int); N_GETVALUE(ty,1,Int); N_GETVALUE(dx,2,Int); N_GETVALUE(dy,3,Int);
-			const auto [x,y] = game::frontend::viewport::EdgeTarget(tx,ty,dx,dy,40,80);
-			return VALUE( value::Array,, value::array_elements_t{ VALUE(value::Int,,x), VALUE(value::Int,,y) } );
-		}) },
-		{ "map_view_steps", NATIVE_CALL() {
-			N_EXPECT_ARGS(3); N_GETVALUE(w,0,Int); N_GETVALUE(h,1,Int); N_GETVALUE(p,2,Int);
-			if ( p <= 0 ) { GSE_ERROR(EC.INVALID_CALL,"Invalid tile pitch"); }
-			const auto [x,y] = game::frontend::viewport::ViewSteps(w,h,p);
-			return VALUE( value::Array,, value::array_elements_t{ VALUE(value::Int,,x), VALUE(value::Int,,y) } );
-		}) },
-		{ "map_frame_bounds", NATIVE_CALL() {
-			N_EXPECT_ARGS(5); N_GETVALUE(w,0,Int); N_GETVALUE(h,1,Int); N_GETVALUE(p,2,Int);
-			N_GETVALUE(x,3,Int); N_GETVALUE(y,4,Int);
-			if ( p <= 0 ) { GSE_ERROR(EC.INVALID_CALL,"Invalid tile pitch"); }
-			const auto frame = game::frontend::viewport::OverviewFrame(w,h,p,40,80,x / 40.0f,y / 80.0f);
-			const auto bounds = game::frontend::viewport::FramePixels(239,119,frame[0],frame[1],frame[2],frame[3]);
-			value::array_elements_t result;
-			for ( const auto edge : bounds ) { result.push_back(VALUE(value::Int,,edge)); }
-			return VALUE(value::Array,,result);
-		}) },
-		{ "map_sfx_level", NATIVE_CALL() {
-			N_EXPECT_ARGS(1); N_GETVALUE(level,0,Int);
-			if ( level < 0 || level > 127 ) { GSE_ERROR(EC.INVALID_CALL,"Invalid slider position"); }
-			types::Sound sample;
-			scene::actor::Sound actor("SFX level test",&sample,true);
-			actor.SetChannelVolumes(true,127,level,63,85);
-			const float gain = actor.GetVolume();
-			actor.SetChannelVolumes(true,127,95,63,85);
-			return VALUE(value::Float,,gain);
-		}) },
-		{ "world_map_tile", NATIVE_CALL() {
-			N_EXPECT_ARGS( 4 ); N_GETVALUE( u, 0, Float ); N_GETVALUE( v, 1, Float );
-			N_GETVALUE( width, 2, Int ); N_GETVALUE( height, 3, Int );
-			if ( width < 2 || height < 2 ) { GSE_ERROR( EC.INVALID_CALL, "World map requires two rows and columns" ); }
-			const auto [x,y] = game::frontend::viewport::WorldMapTile( u, v, width, height );
-			return VALUE( value::Array,, value::array_elements_t{ VALUE( value::Int,, x ), VALUE( value::Int,, y ) } );
-		} ) },
-		{ "legacy_energy_player", NATIVE_CALL( legacy_players ) {
-			N_EXPECT_ARGS( 0 ); types::Buffer wire;
-			wire.WriteString( "Legacy viewer" ); wire.WriteInt( game::backend::Player::PR_SINGLE );
-			wire.WriteBool( false ); wire.WriteString( "Citizen" ); wire.WriteInt( 0 );
-			auto player = std::make_shared< game::backend::Player >( wire ); legacy_players->push_back( player );
-			return player->Wrap( GSE_CALL );
-		} ) },
-		{ "json_codec_inputs", NATIVE_CALL() {
-			N_EXPECT_ARGS( 0 );
-			std::string controls; for ( int index = 0; index < 32; ++index ) { controls.push_back( char( index ) ); }
-			value::array_elements_t invalid_utf8;
-			for ( const std::string& text : { std::string( "\xc0\x80" ), std::string( "\xed\xa0\x80" ), std::string( "\xf4\x90\x80\x80" ),
-				std::string( "\xe2\x82" ), std::string( "\x80" ), std::string( "\xc2\x20" ) } ) {
-				invalid_utf8.push_back( VALUE( value::String,, text ) );
-			}
+const auto* sample = loader.LoadSoundImpl( root + cue + ".wav" );
+std::array< uint8_t, 4096 > output{};
+if ( !sample || sample->m_buffer_size <= output.size() ) { GSE_ERROR( EC.INVALID_CALL, "Missing combat cue" ); }
+scene::actor::Sound actor( "Effect test", sample, true );
+if ( playing ) { actor.Play(); }
+const auto before = actor.EffectsEnabled();
+actor.SetEffectsEnabled( enabled );
+actor.GetNextBuffer( output.data(), output.size() );
+actor.SetEffectsEnabled( before );
+const bool signal = std::any_of( output.begin(), output.end(), []( auto byte ) { return byte != 0; } );
+return VALUE( value::Bool, , signal );
+})
+}
+,
+	{ "map_zoom_control", NATIVE_CALL(){ N_EXPECT_ARGS( 2 );
+N_GETVALUE( x, 0, Int );
+N_GETVALUE( y, 1, Int );
+if ( x < 0 || x > 65535 || y < 0 || y > 65535 ) { GSE_ERROR( EC.INVALID_CALL, "Invalid camera target" ); }
+return MakeMapZoomControl( GSE_CALL, x, y );
+})
+}
+,
+	{ "map_pitches", NATIVE_CALL(){ N_EXPECT_ARGS( 1 );
+N_GETVALUE( commands, 0, Array );
+game::frontend::viewport::MapZoom zoom;
+value::array_elements_t pitches{ VALUE( value::Int, , zoom.Pitch() ) };
+for ( const auto* command : commands ) {
+	if ( command->type != VT_STRING || !zoom.Apply( ( (const value::String*)command )->value ) ) {
+		GSE_ERROR( EC.INVALID_CALL, "Unknown map zoom command" );
+	}
+	pitches.push_back( VALUE( value::Int, , zoom.Pitch() ) );
+}
+return VALUE( value::Array, , pitches );
+} )
+}
+,
+	{ "map_anchor_bounds", NATIVE_CALL( anchors ){ N_EXPECT_ARGS( 5 );
+N_GETVALUE( pitch, 0, Int );
+N_GETVALUE( x, 1, Int );
+N_GETVALUE( y, 2, Int );
+N_GETVALUE( name, 3, String );
+N_GETVALUE( project, 4, String );
+if ( pitch < 8 || pitch > 200 ) { GSE_ERROR( EC.INVALID_CALL, "Invalid tile pitch" ); }
+value::array_elements_t result;
+for ( const auto& box : anchors->Sample( pitch, name, project ) ) {
+	value::array_elements_t edges;
+	if ( box[ 0 ] < box[ 2 ] && box[ 1 ] < box[ 3 ] ) {
+		for ( size_t i = 0; i < box.size(); ++i ) { edges.push_back( VALUE( value::Int, , box[ i ] + ( i % 2 ? y : x ) ) ); }
+	}
+	result.push_back( VALUE( value::Array, , edges ) );
+}
+return VALUE( value::Array, , result );
+})
+}
+,
+	{ "map_edge_target", NATIVE_CALL(){ N_EXPECT_ARGS( 4 );
+N_GETVALUE( tx, 0, Int );
+N_GETVALUE( ty, 1, Int );
+N_GETVALUE( dx, 2, Int );
+N_GETVALUE( dy, 3, Int );
+const auto [ x, y ] = game::frontend::viewport::EdgeTarget( tx, ty, dx, dy, 40, 80 );
+return VALUE( value::Array, , value::array_elements_t{ VALUE( value::Int, , x ), VALUE( value::Int, , y ) } );
+})
+}
+,
+	{ "map_view_steps", NATIVE_CALL(){ N_EXPECT_ARGS( 3 );
+N_GETVALUE( w, 0, Int );
+N_GETVALUE( h, 1, Int );
+N_GETVALUE( p, 2, Int );
+if ( p <= 0 ) { GSE_ERROR( EC.INVALID_CALL, "Invalid tile pitch" ); }
+const auto [ x, y ] = game::frontend::viewport::ViewSteps( w, h, p );
+return VALUE( value::Array, , value::array_elements_t{ VALUE( value::Int, , x ), VALUE( value::Int, , y ) } );
+})
+}
+,
+	{ "map_frame_bounds", NATIVE_CALL(){ N_EXPECT_ARGS( 5 );
+N_GETVALUE( w, 0, Int );
+N_GETVALUE( h, 1, Int );
+N_GETVALUE( p, 2, Int );
+N_GETVALUE( x, 3, Int );
+N_GETVALUE( y, 4, Int );
+if ( p <= 0 ) { GSE_ERROR( EC.INVALID_CALL, "Invalid tile pitch" ); }
+const auto frame = game::frontend::viewport::OverviewFrame( w, h, p, 40, 80, x / 40.0f, y / 80.0f );
+const auto bounds = game::frontend::viewport::FramePixels( 239, 119, frame[ 0 ], frame[ 1 ], frame[ 2 ], frame[ 3 ] );
+value::array_elements_t result;
+for ( const auto edge : bounds ) { result.push_back( VALUE( value::Int, , edge ) ); }
+return VALUE( value::Array, , result );
+})
+}
+,
+	{ "map_sfx_level", NATIVE_CALL(){ N_EXPECT_ARGS( 1 );
+N_GETVALUE( level, 0, Int );
+if ( level < 0 || level > 127 ) { GSE_ERROR( EC.INVALID_CALL, "Invalid slider position" ); }
+types::Sound sample;
+scene::actor::Sound actor( "SFX level test", &sample, true );
+actor.SetChannelVolumes( true, 127, level, 63, 85 );
+const float gain = actor.GetVolume();
+actor.SetChannelVolumes( true, 127, 95, 63, 85 );
+return VALUE( value::Float, , gain );
+})
+}
+,
+	{ "world_map_tile", NATIVE_CALL(){ N_EXPECT_ARGS( 4 );
+N_GETVALUE( u, 0, Float );
+N_GETVALUE( v, 1, Float );
+N_GETVALUE( width, 2, Int );
+N_GETVALUE( height, 3, Int );
+if ( width < 2 || height < 2 ) { GSE_ERROR( EC.INVALID_CALL, "World map requires two rows and columns" ); }
+const auto [ x, y ] = game::frontend::viewport::WorldMapTile( u, v, width, height );
+return VALUE( value::Array, , value::array_elements_t{ VALUE( value::Int, , x ), VALUE( value::Int, , y ) } );
+} )
+}
+,
+	{ "legacy_energy_player", NATIVE_CALL( legacy_players ){ N_EXPECT_ARGS( 0 );
+types::Buffer wire;
+wire.WriteString( "Legacy viewer" );
+wire.WriteInt( game::backend::Player::PR_SINGLE );
+wire.WriteBool( false );
+wire.WriteString( "Citizen" );
+wire.WriteInt( 0 );
+auto player = std::make_shared< game::backend::Player >( wire );
+legacy_players->push_back( player );
+return player->Wrap( GSE_CALL );
+} )
+}
+,
+	{ "json_codec_inputs", NATIVE_CALL(){ N_EXPECT_ARGS( 0 );
+std::string controls;
+for ( int index = 0; index < 32; ++index ) { controls.push_back( char( index ) ); }
+value::array_elements_t invalid_utf8;
+for ( const std::string& text : { std::string( "\xc0\x80" ), std::string( "\xed\xa0\x80" ), std::string( "\xf4\x90\x80\x80" ),
+								  std::string( "\xe2\x82" ), std::string( "\x80" ), std::string( "\xc2\x20" ) } ) {
+	invalid_utf8.push_back( VALUE( value::String, , text ) );
+}
 			auto* cyclic = VALUEEXT( value::Object, GSE_CALL, value::object_properties_t{} ); cyclic->Assign( "self", cyclic );
 			return VALUEEXT( value::Object, GSE_CALL, {
 				{ "controls", VALUE( value::String,, controls ) },

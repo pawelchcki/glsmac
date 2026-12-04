@@ -11,9 +11,8 @@ struct Governor {
 	int64_t options = initial_options;
 
 	bool IsValid() const {
-		return flags >= 0 && ( flags & ~207LL ) == 0 && options >= 0 && options < ( 1 << 19 ) &&
-			bool( flags & 128 ) == bool( options & 1 );
+		return flags >= 0 && ( flags & ~207LL ) == 0 && options >= 0 && options < ( 1 << 19 ) && bool( flags & 128 ) == bool( options & 1 );
 	}
 };
 
-}
+}// namespace game::backend::base

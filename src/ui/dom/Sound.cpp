@@ -69,8 +69,7 @@ Sound::Sound( DOM_ARGS )
 	Property(
 		GSE_CALL, "voice", gse::VT_BOOL, nullptr, PF_NONE,
 		[ this ]( GSE_CALLABLE, gse::Value* const v ) { m_voice = ( (gse::value::Bool*)v )->value; },
-		[ this ]( GSE_CALLABLE ) { m_voice = false; }
-	);
+		[ this ]( GSE_CALLABLE ) { m_voice = false; } );
 
 	Property(
 		GSE_CALL, "volume", gse::VT_FLOAT, nullptr, PF_NONE,

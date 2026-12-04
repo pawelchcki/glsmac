@@ -39,7 +39,9 @@ namespace faction {
 class Faction;
 }
 class State;
-namespace persistence { struct SavedWorld; }
+namespace persistence {
+struct SavedWorld;
+}
 }
 
 namespace console {
@@ -107,7 +109,7 @@ private:
 
 	game::backend::State* m_state = nullptr;
 	bool m_is_game_running = false;
-	std::shared_ptr<const game::backend::persistence::SavedWorld> m_requested_save;
+	std::shared_ptr< const game::backend::persistence::SavedWorld > m_requested_save;
 	void RequestSavedGame( GSE_CALLABLE, const std::string& filename, bool automatic, bool scenario, const std::string& edition = "candidate", bool editor_map = false, bool hotseat_only = false );
 	void StartSavedGame( GSE_CALLABLE );
 

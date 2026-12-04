@@ -5,9 +5,9 @@
 #include "types/Serializable.h"
 
 #include "Tile.h"
+#include "common/MTTypes.h"
 #include "game/backend/ecology/Climate.h"
 #include "game/backend/ecology/Landmarks.h"
-#include "common/MTTypes.h"
 
 namespace util::random {
 class Random;
@@ -53,7 +53,9 @@ CLASS( Tiles, types::Serializable )
 
 	ecology::Climate climate;
 	ecology::Landmarks landmarks;
-	struct EcologyHistory { int64_t clean = 0, accumulator = 0; };
+	struct EcologyHistory {
+		int64_t clean = 0, accumulator = 0;
+	};
 	std::array< EcologyHistory, 7 > ecology_history{};
 
 	const types::Buffer Serialize() const override;

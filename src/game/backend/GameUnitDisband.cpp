@@ -124,11 +124,11 @@ void Game::FinalizeUnitDisbandEvent( const event::Event* event, gse::Value* appl
 	// Internal acceptance only: explicit native calls retain their guarded undo
 	// receipts, while pending optimistic commands remain rollback-capable.
 	const bool probe_loss = event->GetEventName() == "probe_operations";
-	if ((!probe_loss && event->GetEventName() != "unit_disband") || !applied || applied->type != gse::VT_OBJECT) { return; }
-	if (probe_loss) {
-		const auto& result = static_cast<gse::value::Object*>(applied)->value;
-		const auto child = result.find("disband");
-		if (child == result.end() || child->second->type != gse::VT_OBJECT) { return; }
+	if ( ( !probe_loss && event->GetEventName() != "unit_disband" ) || !applied || applied->type != gse::VT_OBJECT ) { return; }
+	if ( probe_loss ) {
+		const auto& result = static_cast< gse::value::Object* >( applied )->value;
+		const auto child = result.find( "disband" );
+		if ( child == result.end() || child->second->type != gse::VT_OBJECT ) { return; }
 		applied = child->second;
 	}
 	const auto& receipt = static_cast< gse::value::Object* >( applied )->value;
@@ -140,10 +140,7 @@ void Game::FinalizeUnitDisbandEvent( const event::Event* event, gse::Value* appl
 	const auto token = integer( receipt, "transaction_id" ); if ( !token ) { return; }
 	const auto found = m_disbanding_records.find( *token ); if ( found == m_disbanding_records.end() ) { return; }
 	const auto& record = found->second;
-	if ( integer( receipt, "unit_id" ) != record.unit_id || integer( receipt, "owner" ) != record.owner ||
-		integer( receipt, "turn_id" ) != record.turn || integer( receipt, "base_id" ) != record.base_id ||
-		event->GetCaller() != record.owner || integer( event->GetScalarData(), "unit_id" ) != record.unit_id ||
-		integer( event->GetScalarData(), probe_loss ? "turn" : "turn_id" ) != record.turn ) { return; }
+	if ( integer( receipt, "unit_id" ) != record.unit_id || integer( receipt, "owner" ) != record.owner || integer( receipt, "turn_id" ) != record.turn || integer( receipt, "base_id" ) != record.base_id || event->GetCaller() != record.owner || integer( event->GetScalarData(), "unit_id" ) != record.unit_id || integer( event->GetScalarData(), probe_loss ? "turn" : "turn_id" ) != record.turn ) { return; }
 	m_disbanding_records.erase( found );
 }
 

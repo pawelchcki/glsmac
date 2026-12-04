@@ -52,7 +52,6 @@ base::Base* BaseManager::GetBaseById( const size_t id ) const {
 		: nullptr;
 }
 
-
 void BaseManager::DefinePop( const backend::base::PopDef* def ) {
 	ASSERT( m_popdefs.find( def->m_id ) == m_popdefs.end(), "popdef already defined: " + def->m_id );
 	m_popdefs_order.push_back( def->m_id );
@@ -155,7 +154,7 @@ void BaseManager::DespawnBase( const size_t base_id ) {
 }
 
 void BaseManager::RefreshMapAppearance() {
-	for ( auto& [id, base] : m_bases ) { base->RefreshMapAppearance(); }
+	for ( auto& [ id, base ] : m_bases ) { base->RefreshMapAppearance(); }
 }
 
 void BaseManager::RefreshBase( Base* base ) {

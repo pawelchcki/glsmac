@@ -249,43 +249,42 @@ const std::vector< types::Vec2< float > > InstancedFont::GetSymbolOffsets( const
 static size_t s_text_texture_id = 1;
 // Keep the typeface's vertical bearings, including descenders. Its map
 // advances and line spacing are screen pixels even at maximum magnification.
-void InstancedFont::LayoutMapCaption(const std::string& text, int pitch, bool production,
-	const types::Color& color, const types::Color& shadow,
-	std::vector<sprite::InstancedSprite*>& sprites, std::vector<types::Vec2<float>>& offsets) {
+void InstancedFont::LayoutMapCaption( const std::string& text, int pitch, bool production,
+									  const types::Color& color, const types::Color& shadow,
+									  std::vector< sprite::InstancedSprite* >& sprites, std::vector< types::Vec2< float > >& offsets ) {
 	sprites.clear();
 	offsets.clear();
-	const auto box = viewport::CaptionBox(pitch, text, production);
-	if (box[1] == box[3]) { return; }
+	const auto box = viewport::CaptionBox( pitch, text, production );
+	if ( box[ 1 ] == box[ 3 ] ) { return; }
 	int ascent = 0, descent = 0;
-	for (unsigned char c : text) {
-		const auto& glyph = m_font->m_symbols[c];
-		ascent = std::max(ascent, glyph.top);
-		descent = std::max(descent, int(glyph.height) - glyph.top);
+	for ( unsigned char c : text ) {
+		const auto& glyph = m_font->m_symbols[ c ];
+		ascent = std::max( ascent, glyph.top );
+		descent = std::max( descent, int( glyph.height ) - glyph.top );
 	}
-	const float scale_y = float(box[3] - box[1]) / std::max(1, ascent + descent);
-	const auto key = "MapCaption_" + m_name + "_" + std::to_string(color.GetRGBA()) + "_" +
-		std::to_string(shadow.GetRGBA()) + "_" + std::to_string(pitch) + "_";
-	auto* texture = GetColorizedTexture(color, shadow);
-	int cursor = box[0];
-	for (unsigned char c : text) {
-		const auto& glyph = m_font->m_symbols[c];
-		const int advance = viewport::MapLetterAdvance(c, pitch <= 64);
+	const float scale_y = float( box[ 3 ] - box[ 1 ] ) / std::max( 1, ascent + descent );
+	const auto key = "MapCaption_" + m_name + "_" + std::to_string( color.GetRGBA() ) + "_" + std::to_string( shadow.GetRGBA() ) + "_" + std::to_string( pitch ) + "_";
+	auto* texture = GetColorizedTexture( color, shadow );
+	int cursor = box[ 0 ];
+	for ( unsigned char c : text ) {
+		const auto& glyph = m_font->m_symbols[ c ];
+		const int advance = viewport::MapLetterAdvance( c, pitch <= 64 );
 		const int width = advance - 1;
-		const int top = box[1] + std::lround((ascent - glyph.top) * scale_y);
-		const int bottom = box[1] + std::lround((ascent - glyph.top + glyph.height) * scale_y);
-		const int height = std::max(1, bottom - top);
-		const auto src = m_symbol_positions.at(c).src.top_left;
+		const int top = box[ 1 ] + std::lround( ( ascent - glyph.top ) * scale_y );
+		const int bottom = box[ 1 ] + std::lround( ( ascent - glyph.top + glyph.height ) * scale_y );
+		const int height = std::max( 1, bottom - top );
+		const auto src = m_symbol_positions.at( c ).src.top_left;
 		// The atlas pads each side with the font shadow. Spaces retain a
 		// transparent instance so the map label observer counts all glyphs.
-		const auto pad = glyph.width ? uint32_t(s_shadow_alpha_levels.size()) : 0u;
-		const backend::map::pcx_texture_coordinates_t xy{src.x + pad, src.y + pad};
-		auto* sprite = m_ism->GetInstancedSprite(key + std::to_string(c) + "_" + std::to_string(height),
-			texture, xy, {std::max(1u, glyph.width), std::max(1u, glyph.height)}, xy,
-			{float(width) / pitch, 2.0f * height / pitch}, ZL_TERRAIN_TEXT);
+		const auto pad = glyph.width ? uint32_t( s_shadow_alpha_levels.size() ) : 0u;
+		const backend::map::pcx_texture_coordinates_t xy{ src.x + pad, src.y + pad };
+		auto* sprite = m_ism->GetInstancedSprite( key + std::to_string( c ) + "_" + std::to_string( height ),
+												  texture, xy, { std::max( 1u, glyph.width ), std::max( 1u, glyph.height ) }, xy,
+												  { float( width ) / pitch, 2.0f * height / pitch }, ZL_TERRAIN_TEXT );
 		const auto pivot = sprite->actor->GetSpriteActor()->GetDstOffsets();
-		sprites.push_back(sprite);
-		const auto center = viewport::MapSpriteCenter({}, {cursor, top, cursor + width, top + height}, pitch, pivot);
-		offsets.push_back({center.x, center.y});
+		sprites.push_back( sprite );
+		const auto center = viewport::MapSpriteCenter( {}, { cursor, top, cursor + width, top + height }, pitch, pivot );
+		offsets.push_back( { center.x, center.y } );
 		cursor += advance;
 	}
 }

@@ -11,7 +11,11 @@ namespace game::backend::technology {
 class Research {
 public:
 	static constexpr size_t PLAYERS = 7;
-	enum ReportStage { NONE, BREAKTHROUGH, CHOICE, MONUMENT, GALLERY };
+	enum ReportStage { NONE,
+					   BREAKTHROUGH,
+					   CHOICE,
+					   MONUMENT,
+					   GALLERY };
 	struct State {
 		int64_t target = -1;
 		uint8_t priorities = 1; // Explore, Discover, Build, Conquer.
@@ -22,8 +26,7 @@ public:
 		int64_t report_technology = -1;
 		int64_t report_stage = NONE;
 		bool operator==( const State& other ) const {
-			return target == other.target && priorities == other.priorities && science == other.science && income_turn == other.income_turn &&
-				discoveries == other.discoveries && ranking == other.ranking && report_technology == other.report_technology && report_stage == other.report_stage;
+			return target == other.target && priorities == other.priorities && science == other.science && income_turn == other.income_turn && discoveries == other.discoveries && ranking == other.ranking && report_technology == other.report_technology && report_stage == other.report_stage;
 		}
 	};
 	const State& Get( size_t player ) const;

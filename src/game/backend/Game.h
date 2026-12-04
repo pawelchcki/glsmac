@@ -16,19 +16,19 @@
 #include "game/backend/map/Types.h"
 #include "game/backend/map/RenderResources.h"
 
-#include "types/Exception.h"
-#include "gse/Exception.h"
-#include "game/FrontendRequest.h"
 #include "game/BackendRequest.h"
-#include "game/backend/turn/Turn.h"
-#include "game/backend/technology/Table.h"
-#include "game/backend/technology/Research.h"
-#include "game/backend/diplomacy/World.h"
-#include "game/backend/council/Council.h"
-#include "game/backend/victory/Victory.h"
-#include "game/backend/social/Relationships.h"
+#include "game/FrontendRequest.h"
 #include "game/backend/base/ProductionState.h"
+#include "game/backend/council/Council.h"
+#include "game/backend/diplomacy/World.h"
+#include "game/backend/social/Relationships.h"
+#include "game/backend/technology/Research.h"
+#include "game/backend/technology/Table.h"
+#include "game/backend/turn/Turn.h"
+#include "game/backend/victory/Victory.h"
 #include "game/backend/workshop/Operation.h"
+#include "gse/Exception.h"
+#include "types/Exception.h"
 
 // TODO: remove those
 #include "game/backend/map/tile/Tile.h"
@@ -52,7 +52,9 @@ class Data;
 
 namespace game {
 namespace backend {
-namespace persistence { struct SavedWorld; }
+namespace persistence {
+struct SavedWorld;
+}
 
 class Random;
 
@@ -312,7 +314,7 @@ CLASS2( Game, MTModule, gse::GCWrappable )
 	Random* GetRandom() const;
 	map::Map* GetMap() const;
 	State* GetState() const;
-	void StageSavedWorld( std::shared_ptr<const persistence::SavedWorld> archive );
+	void StageSavedWorld( std::shared_ptr< const persistence::SavedWorld > archive );
 	bool IsRestoringWorld() const { return bool( m_saved_world ); }
 	const Player* GetPlayer() const;
 	const size_t GetSlotNum() const;
@@ -421,7 +423,6 @@ public:
 	void SetSlotNum( const size_t slotnum ); // not thread-safe, make sure to call from game thread only
 
 private:
-
 	bool AdvanceFactionObjects( GSE_CALLABLE );
 	void QueueSeatUpkeep( GSE_CALLABLE );
 	bool m_city_upkeep = false;
@@ -568,9 +569,9 @@ private:
 	void SetTurnStatus( const backend::turn::turn_status_t status );
 
 	void ProcessEvents();
-	void ProcessEventBatch( std::vector<event::Event*> events );
+	void ProcessEventBatch( std::vector< event::Event* > events );
 	// Only the GSE owner thread produces or consumes these synchronous events.
-	std::vector<event::Event*> m_faction_events;
+	std::vector< event::Event* > m_faction_events;
 	int m_active_faction_slot = -1;
 	void DrainFactionEvents();
 	void ProcessEventResponses();
@@ -619,7 +620,7 @@ private:
 	friend struct gse::tests::mocks::ProductionFixture;
 	friend struct persistence::SavedWorld;
 	friend class victory::State;
-	std::shared_ptr<const persistence::SavedWorld> m_saved_world;
+	std::shared_ptr< const persistence::SavedWorld > m_saved_world;
 	bool m_autosave = true;
 	size_t m_autosave_pending = 0;
 	void TryAutosave();

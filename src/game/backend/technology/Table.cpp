@@ -71,9 +71,12 @@ int Table::ChooseTarget( int faction_id, uint8_t priorities ) const {
 		if ( !IsAvailable( id, faction_id, true ) ) { continue; }
 		int score = 0;
 		for ( size_t category = 0; category < 4; ++category ) {
-			if ( priorities & ( 1u << category ) ) { score += Get( id ).weights[category]; }
+			if ( priorities & ( 1u << category ) ) { score += Get( id ).weights[ category ]; }
 		}
-		if ( best == NONE || score > best_score ) { best = id; best_score = score; }
+		if ( best == NONE || score > best_score ) {
+			best = id;
+			best_score = score;
+		}
 	}
 	return best;
 }

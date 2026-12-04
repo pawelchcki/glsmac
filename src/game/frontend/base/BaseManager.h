@@ -57,7 +57,6 @@ CLASS( BaseManager, common::Class )
 
 	base::Base* GetBaseById( const size_t id ) const;
 
-
 	void DefinePop( const backend::base::PopDef* def );
 	void UndefinePop( const std::string& id );
 

@@ -2,9 +2,9 @@
 
 #include "common/Common.h"
 
-#include <unordered_map>
 #include <cstddef>
 #include <memory>
+#include <unordered_map>
 
 #include "Tile.h"
 #include "types/Vec2.h"
@@ -14,7 +14,9 @@ namespace game {
 namespace frontend {
 
 class Game;
-namespace text { class InstancedText; }
+namespace text {
+class InstancedText;
+}
 
 namespace tile {
 

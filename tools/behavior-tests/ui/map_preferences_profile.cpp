@@ -8,12 +8,12 @@
 
 namespace game::backend::persistence {
 void SyncStorage() {}
-}
+}// namespace game::backend::persistence
 
 int main( int argc, char** argv ) {
 	if ( argc != 3 ) { return 2; }
-	const game::backend::persistence::MapPreferences preferences( argv[1] );
-	const std::string_view action( argv[2] );
+	const game::backend::persistence::MapPreferences preferences( argv[ 1 ] );
+	const std::string_view action( argv[ 2 ] );
 	if ( action == "hide" ) { preferences.SetShowBaseNames( false ); }
 	else if ( action == "title" ) { std::cout << preferences.ShowBaseNames(); }
 	else if ( action == "load" || action == "new" ) { std::cout << preferences.ShowBaseNamesForWorld( action == "load" ); }

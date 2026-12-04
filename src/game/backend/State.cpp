@@ -311,7 +311,7 @@ void State::FinalizeSinglePlayerRoster() {
 			const bool local = IsHotseat() && index == 1;
 			if ( local ) {
 				auto identity = selected->GetIdentity();
-				identity[0] = m_hotseat_second_name;
+				identity[ 0 ] = m_hotseat_second_name;
 				selected->SetIdentity( identity );
 			}
 			NEWV( opponent, Player, local ? m_hotseat_second_name : selected->m_name, local ? Player::PR_SINGLE : ( index == 1 && m_settings.local.network_type == settings::LocalSettings::NT_HOTSEAT ? Player::PR_PLAYER : Player::PR_COMPUTER ), selected, difficulty );

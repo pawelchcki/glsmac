@@ -12,7 +12,8 @@ namespace game::backend::persistence {
 // captions enabled. Older profiles have no marker and use that same default.
 class MapPreferences {
 public:
-	explicit MapPreferences( const std::filesystem::path& prefix ) : m_hidden( prefix / "hide-base-names" ) {}
+	explicit MapPreferences( const std::filesystem::path& prefix )
+		: m_hidden( prefix / "hide-base-names" ) {}
 	bool ShowBaseNames() const { return !std::filesystem::exists( m_hidden ); }
 	bool ShowBaseNamesForWorld( bool restoring ) const { return !restoring || ShowBaseNames(); }
 	void SetShowBaseNames( bool show ) const {
@@ -23,8 +24,9 @@ public:
 		}
 		SyncStorage();
 	}
+
 private:
 	std::filesystem::path m_hidden;
 };
 
-}
+}// namespace game::backend::persistence

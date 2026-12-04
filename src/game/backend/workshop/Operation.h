@@ -7,14 +7,16 @@
 #include "game/backend/base/ProductionState.h"
 
 namespace game::backend {
-namespace unit { class Unit; }
+namespace unit {
+class Unit;
+}
 
 namespace workshop {
 
 struct Request {
 	int64_t owner, turn;
 	std::string source, target;
-	int64_t unit_id; // Zero requests the whole design.
+	int64_t unit_id;// Zero requests the whole design.
 };
 
 struct Quote {
@@ -22,7 +24,9 @@ struct Quote {
 	int64_t active = 0, in_production = 0, cost = 0, credits = 0;
 };
 
-struct RetiredUnitDeleter { void operator()( unit::Unit* unit ) const; };
+struct RetiredUnitDeleter {
+	void operator()( unit::Unit* unit ) const;
+};
 
 struct Operation {
 	struct ChangedBase {
@@ -40,9 +44,9 @@ struct Operation {
 	Request request;
 	std::string event_id;
 	int64_t debit = 0;
-	std::vector<ChangedBase> bases;
-	std::vector<ChangedUnit> units;
+	std::vector< ChangedBase > bases;
+	std::vector< ChangedUnit > units;
 };
 
-}
-}
+}// namespace workshop
+}// namespace game::backend

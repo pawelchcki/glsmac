@@ -4,8 +4,8 @@
 namespace gse::tests::mocks { struct UnitBodyCensusFixture; }
 #endif
 
-#include <unordered_map>
 #include <memory>
+#include <unordered_map>
 #include <vector>
 
 #include "types/Vec3.h"
@@ -113,11 +113,10 @@ private:
 	std::unordered_map< uint8_t, sprite::Sprite > m_healthbar_sprites = {};
 
 	struct scout_highlight_t {
-		std::unique_ptr<types::texture::Texture> texture;
+		std::unique_ptr< types::texture::Texture > texture;
 		sprite::InstancedSprite* sprite = nullptr;
 	};
-	std::unordered_map<std::string,scout_highlight_t> m_scout_highlights;
-
+	std::unordered_map< std::string, scout_highlight_t > m_scout_highlights;
 };
 
 }

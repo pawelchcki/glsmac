@@ -102,8 +102,7 @@ Config::Config( const std::string& path )
 			if ( value != "classic" && value != "crossfire" ) {
 				Error( "UI edition must be classic or crossfire" );
 			}
-		}
-	);
+		} );
 	m_manager->AddRule(
 		"smactype", "SMAC_TYPE", "Specify type of SMAC installation: gog, loki, steam, legacy (default: autodetect)", AH( this ) {
 			const std::unordered_map< std::string, smac_type_t > values = {

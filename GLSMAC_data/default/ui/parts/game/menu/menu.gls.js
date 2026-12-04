@@ -135,7 +135,7 @@ return {
 					});
 					let hint = null;
 					if (child && #typeof(entry.shortcut) == 'String' && entry.shortcut != '') {
-						hint = menu.text({text:entry.shortcut,align:'top right',right:8,top:top,font:compact ? 'arialnb.ttf:12' : 'arialnb.ttf:16',color:'rgb(176,212,235)'});
+						hint = menu.text({class:'game-menu-shortcut',text:entry.shortcut,align:'top right',right:8,top:top,font:compact ? 'arialnb.ttf:12' : 'arialnb.ttf:16',color:'rgb(176,212,235)'});
 					}
 					if (#is_defined(entry.dark) && entry.dark) { item.color = 'black'; }
 					const control = {}; control.entry = entry; control.el = item; control.hint = hint; items :+ control;

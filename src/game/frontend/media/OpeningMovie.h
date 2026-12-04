@@ -1,7 +1,7 @@
 #pragma once
 
-#include <string>
 #include "ui/PresentationTrace.h"
+#include <string>
 
 namespace game::frontend::media {
 
@@ -16,4 +16,4 @@ bool RequestOpeningMovie( bool skip_intro, bool legacy, Lookup&& lookup ) {
 	return true;
 }
 
-}
+}// namespace game::frontend::media

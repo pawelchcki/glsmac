@@ -5,22 +5,22 @@ namespace gse::tests::mocks { struct UnitBodyCensusFixture; }
 #endif
 
 #include <deque>
-#include <unordered_set>
 #include <unordered_map>
+#include <unordered_set>
 
 #include "common/Module.h"
 
 #include "Types.h"
-#include "viewport/MapZoom.h"
 #include "common/MTTypes.h"
-#include "game/backend/turn/Types.h"
-#include "game/backend/map/Types.h"
-#include "game/backend/map/RenderResources.h"
-#include <memory>
-#include "game/backend/unit/Types.h"
 #include "game/backend/Types.h"
-#include "rr/Types.h"
+#include "game/backend/map/RenderResources.h"
+#include "game/backend/map/Types.h"
+#include "game/backend/turn/Types.h"
+#include "game/backend/unit/Types.h"
 #include "resource/Types.h"
+#include "rr/Types.h"
+#include "viewport/MapZoom.h"
+#include <memory>
 
 #include "types/Vec2.h"
 #include "types/Vec3.h"
@@ -147,34 +147,34 @@ class Actor;
 
 CLASS( Game, common::Module )
 
-	const size_t GetMySlotIndex() const;
+const size_t GetMySlotIndex() const;
 
-	static constexpr size_t SCROLL_DURATION_MS = 100;
+static constexpr size_t SCROLL_DURATION_MS = 100;
 
-	Game( GLSMAC* glsmac, backend::State* state, ui::UI* const ui, const std::function< void() > on_start = 0, const std::function< void() > on_cancel = 0 );
-	~Game();
+Game( GLSMAC* glsmac, backend::State* state, ui::UI* const ui, const std::function< void() > on_start = 0, const std::function< void() > on_cancel = 0 );
+~Game();
 
-	void Start() override;
-	void Stop() override;
-	void Iterate() override;
+void Start() override;
+void Stop() override;
+void Iterate() override;
 
-	struct consts_t {
+struct consts_t {
+	const struct {
 		const struct {
-			const struct {
-				const float zoom_speed = 0.3f;
-			} smooth_scrolling;
+			const float zoom_speed = 0.3f;
+		} smooth_scrolling;
+		struct {
 			struct {
-				struct {
-					const size_t fullscreen = 1;
-					const size_t windowed = 10; // harder to place cursor at edge of window
-				} edge_distance_px;
-				const uint16_t scroll_step_ms = 140;
-			} static_scrolling;
-			struct {
-				const float scroll_if_selected_tile_farther_from_center_than = 0.4f;
-			} key_scrolling;
-		} map_scroll;
-	};
+				const size_t fullscreen = 1;
+				const size_t windowed = 10;// harder to place cursor at edge of window
+			} edge_distance_px;
+			const uint16_t scroll_step_ms = 140;
+		} static_scrolling;
+		struct {
+			const float scroll_if_selected_tile_farther_from_center_than = 0.4f;
+		} key_scrolling;
+	} map_scroll;
+};
 	static const consts_t s_consts;
 
 	::game::backend::Game* const GetBackend() const;
@@ -194,7 +194,7 @@ CLASS( Game, common::Module )
 	// Center the actual world camera without selecting/opening a base screen.
 	// Returns the owned base tile's pixel projection in the current viewport.
 	bool ZoomMap( std::string_view command );
-	void SetMapGrid( std::vector<size_t> known, bool regular, bool ocean, bool bases );
+	void SetMapGrid( std::vector< size_t > known, bool regular, bool ocean, bool bases );
 	bool Overview() const { return m_zoom.Overview(); }
 	bool BaseNamesEnabled() const { return m_show_base_names; }
 	int GetMapTilePitch() const { return m_zoom.Pitch(); }
@@ -309,7 +309,7 @@ private:
 	util::random::Random* m_random = nullptr;
 
 	// map rendering stuff
-	::types::Vec2<int> m_context_pointer = {};
+	::types::Vec2< int > m_context_pointer = {};
 	viewport::MapZoom m_zoom;
 	bool m_minimap_frame_visible = false;
 	actor::Actor* m_grid_actor = nullptr;
@@ -335,8 +335,7 @@ private:
 			util::Timer timer;
 			types::Vec2< int > direction = {
 				0,
-				0
-			};
+				0 };
 		} edge_scrolling;
 		types::Vec2< float > last_mouse_position;
 		unsigned char mouse_buttons_pressed;
@@ -426,11 +425,14 @@ private:
 	rr::id_t m_tile_at_request_id = 0;
 	backend::tile_query_purpose_t m_tile_at_query_purpose = backend::TQP_NONE;
 
-	struct OrderPointer { backend::tile_query_purpose_t phase; int x, y; };
-	std::deque<OrderPointer> m_order_pointer_queue;
-	OrderPointer m_order_pointer = {backend::TQP_NONE,0,0};
+	struct OrderPointer {
+		backend::tile_query_purpose_t phase;
+		int x, y;
+	};
+	std::deque< OrderPointer > m_order_pointer_queue;
+	OrderPointer m_order_pointer = { backend::TQP_NONE, 0, 0 };
 	bool m_order_dragging = false;
-	void QueueOrderPointer(backend::tile_query_purpose_t phase, int x, int y);
+	void QueueOrderPointer( backend::tile_query_purpose_t phase, int x, int y );
 	void CancelTileAtRequest();
 	void GetTileAtScreenCoords( const backend::tile_query_purpose_t tile_query_purpose, const size_t screen_x, const size_t screen_inverse_y ); // async, y needs to be upside down
 	const bool IsTileAtRequestPending() const;

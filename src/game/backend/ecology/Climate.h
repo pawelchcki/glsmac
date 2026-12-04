@@ -19,11 +19,7 @@ struct Climate {
 	bool operator==( const Climate& ) const = default;
 
 	void Validate() const {
-		if ( sea_level < INT32_MIN || sea_level > INT32_MAX ||
-			pending < -1 || pending > 1 || threshold < 1 || threshold > INT32_MAX ||
-			progress < 0 || progress >= threshold || increment < 1 || increment > INT32_MAX ||
-			sunspots < 0 || sunspots > INT32_MAX || last_turn < -1 ||
-			( pending < 0 && sea_level == INT32_MIN ) || ( pending > 0 && sea_level == INT32_MAX ) ) {
+		if ( sea_level < INT32_MIN || sea_level > INT32_MAX || pending < -1 || pending > 1 || threshold < 1 || threshold > INT32_MAX || progress < 0 || progress >= threshold || increment < 1 || increment > INT32_MAX || sunspots < 0 || sunspots > INT32_MAX || last_turn < -1 || ( pending < 0 && sea_level == INT32_MIN ) || ( pending > 0 && sea_level == INT32_MAX ) ) {
 			throw std::runtime_error( "Invalid planetary climate schedule" );
 		}
 	}
@@ -52,8 +48,7 @@ constexpr int64_t RelativeContour( int64_t elevation ) {
 
 // Both the map importer and climate updates use the same sub-contour offset.
 constexpr int64_t DisplayElevation( int64_t contour, int64_t band, int64_t sea_level, int64_t x, int64_t y ) {
-	return 50 * ( contour - 60 - sea_level ) +
-		( contour - sea_level <= band * 20 ? 10 : ( ( x * 113 + y * 217 + sea_level * 301 ) % 50 + 50 ) % 50 );
+	return 50 * ( contour - 60 - sea_level ) + ( contour - sea_level <= band * 20 ? 10 : ( ( x * 113 + y * 217 + sea_level * 301 ) % 50 + 50 ) % 50 );
 }
 
-}
+}// namespace game::backend::ecology

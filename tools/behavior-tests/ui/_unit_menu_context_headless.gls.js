@@ -236,7 +236,7 @@ const run = (input) => {
 						if (node.is_removed() || !node.is_visible()) { continue; }
 						if (node.kind == 'button') { mounted(node); #print('IMENU_ROW|' + f.color(node) + '|' + node.text); }
 						else if (#is_defined(node.class) && node.class == 'game-menu-separator') { #print('IMENU_SEPARATOR'); }
-						else if (!#is_defined(node.class) || (node.class != 'game-menu-top-border' && node.class != 'game-menu-bottom-border')) { throw Error('Unknown actual child menu control'); }
+						else if (!#is_defined(node.class) || (node.class != 'game-menu-top-border' && node.class != 'game-menu-bottom-border' && node.class != 'game-menu-shortcut')) { throw Error('Unknown actual child menu control'); }
 					}
 				}
 			}
@@ -310,4 +310,4 @@ const run = (input) => {
 		#print('IMENU_ERROR|' + #to_string(error));
 	} }
 };
-for (input of unit_menu_context_inputs) { run(input); }
+for (input of unit_menu_context_inputs) { const item = input; test.stage(item.id, () => { run(item); }); }

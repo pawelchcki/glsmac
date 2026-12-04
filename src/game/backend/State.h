@@ -21,14 +21,15 @@ namespace gse::tests::mocks { struct ProductionFixture; }
 namespace game {
 namespace backend {
 
-
 namespace faction {
 class Faction;
 class FactionManager;
 }
 
 class Bindings;
-namespace persistence { struct SavedWorld; }
+namespace persistence {
+struct SavedWorld;
+}
 
 class Game;
 

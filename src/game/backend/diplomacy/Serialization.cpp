@@ -1,15 +1,15 @@
 #include "State.h"
 
+#include "game/backend/technology/Table.h"
 #include <algorithm>
 #include <limits>
 #include <stdexcept>
 #include <utility>
-#include "game/backend/technology/Table.h"
 
 namespace game::backend::diplomacy {
 namespace {
 // IDs form part of version 1. Append new stages to preserve saved sessions.
-const std::vector<std::string> stages = {
+const std::vector< std::string > stages = {
 	"closed", "incoming", "greeting", "frequency", "barter", "acquisition", "appeal", "demand",
 	"expenses", "reciprocal", "maps", "blood_truce", "truce_ack", "treaty", "treaty_ack", "commerce",
 	"business", "proposal", "gift", "some_research", "gift_unit", "gift_base", "energy_amount",
@@ -18,23 +18,22 @@ const std::vector<std::string> stages = {
 	"withdrawal", "joint_attack", "joint_terms", "joint_price", "joint_accepted", "battle_maps",
 	"battle_deferred", "call_off_vendetta", "call_off_pledge", "call_off_refused",
 	"confirm_treaty_cancel", "confirm_vendetta", "confirm_surrender", "surrendered", "vendetta_declared", "treaty_cancelled",
-	"territory_withdraw", "territory_refused"
-};
+	"territory_withdraw", "territory_refused" };
 
 int64_t Read( types::Buffer& buffer, int64_t minimum, int64_t maximum ) {
 	const int64_t value = buffer.ReadInt();
 	if ( value < minimum || value > maximum ) { throw std::invalid_argument( "Invalid diplomacy snapshot field" ); }
 	return value;
 }
-}
+}// namespace
 types::Buffer State::Serialize() const {
 	types::Buffer buffer;
 	buffer.WriteInt( 2 );
 	buffer.WriteInt( m_sunspot_until );
 	for ( int i = 0; i < 7; ++i ) {
-		buffer.WriteInt( m_personality[i] );
-		buffer.WriteInt( m_strategy[i] );
-		for ( const auto& r : m_relationships[i] ) {
+		buffer.WriteInt( m_personality[ i ] );
+		buffer.WriteInt( m_strategy[ i ] );
+		for ( const auto& r : m_relationships[ i ] ) {
 			buffer.WriteInt( r.status );
 			buffer.WriteInt( r.agenda );
 			buffer.WriteInt( r.native_counter );
@@ -57,8 +56,10 @@ types::Buffer State::Serialize() const {
 	buffer.WriteInt( m_session.incoming );
 	buffer.WriteInt( loans.size() );
 	for ( const auto& loan : loans ) {
-		buffer.WriteInt( loan.borrower ); buffer.WriteInt( loan.lender );
-		buffer.WriteInt( loan.installment ); buffer.WriteInt( loan.payments_left );
+		buffer.WriteInt( loan.borrower );
+		buffer.WriteInt( loan.lender );
+		buffer.WriteInt( loan.installment );
+		buffer.WriteInt( loan.payments_left );
 	}
 	return buffer;
 }
@@ -69,7 +70,7 @@ void State::Deserialize( types::Buffer buffer ) {
 	for ( int i = 0; i < 7; ++i ) {
 		next.SetPersonality( i, Read( buffer, 0, 2047 ) );
 		next.SetStrategy( i, Read( buffer, 0, 8191 ) );
-		for ( auto& r : next.m_relationships[i] ) {
+		for ( auto& r : next.m_relationships[ i ] ) {
 			r.status = Read( buffer, 0, UINT32_MAX );
 			r.agenda = Read( buffer, 0, UINT32_MAX );
 			r.native_counter = Read( buffer, INT32_MIN, INT32_MAX );
@@ -81,7 +82,7 @@ void State::Deserialize( types::Buffer buffer ) {
 		}
 	}
 	auto& s = next.m_session;
-	s.stage = stages[Read( buffer, 0, stages.size() - 1 )];
+	s.stage = stages[ Read( buffer, 0, stages.size() - 1 ) ];
 	s.actor = Read( buffer, -1, 6 );
 	s.peer = Read( buffer, -1, 6 );
 	s.target = Read( buffer, -1, 6 );
@@ -91,26 +92,20 @@ void State::Deserialize( types::Buffer buffer ) {
 	s.incoming = Read( buffer, 0, 1 );
 	if ( version >= 2 ) {
 		const auto count = Read( buffer, 0, 42 );
-		bool seen[7][7] = {};
+		bool seen[ 7 ][ 7 ] = {};
 		for ( int i = 0; i < count; ++i ) {
 			const int borrower = Read( buffer, 0, 6 ), lender = Read( buffer, 0, 6 );
-			if ( borrower == lender || seen[borrower][lender] ) { throw std::invalid_argument( "Invalid diplomacy loan" ); }
-			seen[borrower][lender] = true;
+			if ( borrower == lender || seen[ borrower ][ lender ] ) { throw std::invalid_argument( "Invalid diplomacy loan" ); }
+			seen[ borrower ][ lender ] = true;
 			const auto installment = Read( buffer, 1, Installment( INT64_MAX / 3 ) );
 			next.loans.push_back( { borrower, lender, installment, int( Read( buffer, 1, LOAN_TERM ) ) } );
 		}
 	}
 	const bool closed = s.stage == "closed";
-	const bool targeted = s.stage == "frequency" || s.stage == "joint_terms" || s.stage == "joint_price" ||
-		s.stage == "joint_accepted" || s.stage == "call_off_pledge" || s.stage == "call_off_refused";
-	if ( buffer.lenw != buffer.lenr ||
-		( closed && ( s.actor != -1 || s.peer != -1 || s.target != -1 || s.incoming || s.loan ||
-			s.requested_tech != -1 || s.offered_tech != -1 ) ) ||
-		( !closed && ( s.actor < 0 || s.peer < 0 || s.actor == s.peer ) ) ||
-		( targeted && s.target < 0 ) ||
-		( s.target >= 0 && ( s.target == s.actor || s.target == s.peer ) ) ) {
+	const bool targeted = s.stage == "frequency" || s.stage == "joint_terms" || s.stage == "joint_price" || s.stage == "joint_accepted" || s.stage == "call_off_pledge" || s.stage == "call_off_refused";
+	if ( buffer.lenw != buffer.lenr || ( closed && ( s.actor != -1 || s.peer != -1 || s.target != -1 || s.incoming || s.loan || s.requested_tech != -1 || s.offered_tech != -1 ) ) || ( !closed && ( s.actor < 0 || s.peer < 0 || s.actor == s.peer ) ) || ( targeted && s.target < 0 ) || ( s.target >= 0 && ( s.target == s.actor || s.target == s.peer ) ) ) {
 		throw std::invalid_argument( "Invalid diplomacy conversation in snapshot" );
 	}
 	*this = std::move( next );
 }
-}
+}// namespace game::backend::diplomacy

@@ -3,13 +3,13 @@
 #include "gse/value/Undefined.h"
 #include "ui/PresentationTrace.h"
 
-#include "Text.h"
 #include "Surface.h"
-#include "ui/geometry/Geometry.h"
+#include "Text.h"
 #include "engine/Engine.h"
-#include "input/Input.h"
 #include "input/Event.h"
+#include "input/Input.h"
 #include "ui/UI.h"
+#include "ui/geometry/Geometry.h"
 
 namespace ui {
 namespace dom {
@@ -19,7 +19,7 @@ Input::Input( DOM_ARGS )
 	, Focusable() {
 
 	TraceConstructorRole( "text-editor" );
-	m_selection = new Surface( GSE_CALL, ui, this, { { "background", VALUE( gse::value::String,, "rgb(46,72,131)" ) } } );
+	m_selection = new Surface( GSE_CALL, ui, this, { { "background", VALUE( gse::value::String, , "rgb(46,72,131)" ) } } );
 	m_selection->GetGeometry()->SetAlign( geometry::Geometry::ALIGN_LEFT_CENTER );
 	m_selection->GetGeometry()->SetLeft( 4 );
 	m_selection->GetGeometry()->SetHeight( 17 );
@@ -48,24 +48,25 @@ Input::Input( DOM_ARGS )
 		}
 	);
 
-	Property( GSE_CALL, "password", gse::VT_BOOL, VALUE( gse::value::Bool,, false ), PF_NONE,
-		[ this ]( GSE_CALLABLE, gse::Value* const value ) {
-			m_password = static_cast< gse::value::Bool* >( value )->value;
-			UpdateText(); TraceNativeState(); return nullptr;
-		}
-	);
+	Property( GSE_CALL, "password", gse::VT_BOOL, VALUE( gse::value::Bool, , false ), PF_NONE,
+			  [ this ]( GSE_CALLABLE, gse::Value* const value ) {
+				  m_password = static_cast< gse::value::Bool* >( value )->value;
+				  UpdateText();
+				  TraceNativeState();
+				  return nullptr;
+			  } );
 
 	Property(
-		GSE_CALL, "masked", gse::VT_BOOL, VALUE( gse::value::Bool,, false ), PF_NONE,
+		GSE_CALL, "masked", gse::VT_BOOL, VALUE( gse::value::Bool, , false ), PF_NONE,
 		[ this ]( GSE_CALLABLE, gse::Value* const value ) {
-			m_masked = static_cast<gse::value::Bool*>( value )->value;
-			UpdateText(); return nullptr;
-		}
-	);
+			m_masked = static_cast< gse::value::Bool* >( value )->value;
+			UpdateText();
+			return nullptr;
+		} );
 	Method( GSE_CALL, "read_secret", NATIVE_CALL( this ) {
 		N_EXPECT_ARGS( 0 );
 		if ( !m_masked && !m_password ) { GSE_ERROR( gse::EC.INVALID_CALL, "Expected a masked entry" ); }
-		return VALUE( gse::value::String,, m_state.GetValue() );
+		return VALUE( gse::value::String, , m_state.GetValue() );
 	} ) );
 	Property(
 		GSE_CALL, "value", gse::VT_STRING, VALUE( gse::value::String, , "" ), PF_NONE,
@@ -78,7 +79,9 @@ Input::Input( DOM_ARGS )
 	Method( GSE_CALL, "select_all", NATIVE_CALL( this ) {
 		N_EXPECT_ARGS( 0 );
 		m_ui->Focus( this );
-		m_state.SelectAll(); UpdateText(); TraceNativeState();
+		m_state.SelectAll();
+		UpdateText();
+		TraceNativeState();
 		return VALUE( gse::value::Undefined );
 	} ) );
 	ForwardProperty( GSE_CALL, "color", m_text );
@@ -127,7 +130,8 @@ void Input::OnFocus() {
 void Input::OnDefocus() {
 	if ( m_is_focused ) {
 		m_is_focused = false;
-		m_state.ClearSelection(); m_selection->Hide();
+		m_state.ClearSelection();
+		m_selection->Hide();
 		m_blinker.Stop();
 		if ( m_is_blink_cursor_visible ) {
 			m_is_blink_cursor_visible = false;
@@ -161,7 +165,10 @@ const bool Input::ProcessEventImpl( GSE_CALLABLE, const input::Event& event ) {
 				const auto was_selected = m_state.IsSelected();
 				const auto result = m_state.KeyDown( event.data.key.code, event.data.key.is_printable, event.data.key.key, event.data.key.modifiers, clipboard );
 				if ( result.changed ) { ValueChanged( GSE_CALL ); }
-				else if ( was_selected != m_state.IsSelected() ) { UpdateText(); TraceNativeState(); }
+				else if ( was_selected != m_state.IsSelected() ) {
+					UpdateText();
+					TraceNativeState();
+				}
 				if ( result.submitted ) {
 					input::Event e;
 					e.SetType( input::EV_INPUT );
@@ -245,7 +252,6 @@ void Input::FixAlign() {
 	}
 }
 
-
 void Input::UpdateText() {
 	if ( m_state.IsSelected() ) {
 		m_text->SetText( DisplayValue() );
@@ -255,11 +261,7 @@ void Input::UpdateText() {
 	}
 	m_selection->Hide();
 	m_text->SetText(
-		DisplayValue() + ( m_is_blink_cursor_visible
-			? "_"
-			: " "
-		)
-	);
+		DisplayValue() + ( m_is_blink_cursor_visible ? "_" : " " ) );
 }
 
 }

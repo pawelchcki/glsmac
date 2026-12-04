@@ -239,19 +239,19 @@ WRAPIMPL_BEGIN( AnimationManager )
 
 				return VALUE( gse::value::Undefined );
 			} )
-		},
-		{
-			"show_animations",
-			NATIVE_CALL( this ) {
-				N_EXPECT_ARGS_MIN_MAX(1,2);
-				N_GETVALUE( animations, 0, Array );
+			}
+			,
+				{ "show_animations",
+				  NATIVE_CALL( this ){
+					  N_EXPECT_ARGS_MIN_MAX( 1, 2 );
+			N_GETVALUE( animations, 0, Array );
 
-				m_game->CheckRW( GSE_CALL );
+			m_game->CheckRW( GSE_CALL );
 
-				if ( animations.empty() ) {
-					// nothing to do
-					return VALUE( gse::value::Undefined );
-				}
+			if ( animations.empty() ) {
+				// nothing to do
+				return VALUE( gse::value::Undefined );
+			}
 
 				std::unordered_set< map::tile::Tile* > unique_tiles = {};
 
@@ -260,7 +260,10 @@ WRAPIMPL_BEGIN( AnimationManager )
 				}
 
 				gse::value::Callable* after_unlock = nullptr;
-				if (arguments.size() == 2) { N_GET(callback,1,Callable); after_unlock = callback; }
+				if ( arguments.size() == 2 ) {
+					N_GET( callback, 1, Callable );
+					after_unlock = callback;
+				}
 				auto* sequence = new AnimationSequence( gc_space, this, m_next_animation_sequence_id, animations.size() );
 				sequence->m_after_unlock = after_unlock;
 

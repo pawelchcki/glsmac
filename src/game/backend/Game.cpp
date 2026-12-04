@@ -1,56 +1,56 @@
 #include "Game.h"
-#include "victory/HallOfFame.h"
 #include "persistence/SavedWorld.h"
+#include "victory/HallOfFame.h"
 #include <memory>
 
-#include "engine/Engine.h"
-#include "types/Exception.h"
-#include "types/texture/Texture.h"
-#include "types/mesh/Render.h"
-#include "types/mesh/Data.h"
-#include "util/FS.h"
-#include "types/Buffer.h"
-#include "State.h"
-#include "game/backend/faction/Faction.h"
-#include "game/backend/faction/FactionManager.h"
-#include "Random.h"
-#include "config/Config.h"
-#include "slot/Slots.h"
-#include "Player.h"
-#include "connection/Connection.h"
-#include "connection/Server.h"
-#include "connection/Client.h"
-#include "map/Map.h"
-#include "map/Consts.h"
-#include "gse/value/String.h"
-#include "gse/value/Int.h"
-#include "gse/value/Undefined.h"
-#include "gse/value/Array.h"
-#include "map/tile/TileManager.h"
-#include "map/tile/Tiles.h"
-#include "map/MapState.h"
-#include "game/backend/resource/ResourceManager.h"
-#include <resource/ResourceManager.h>
 #include "Bindings.h"
-#include "graphics/Graphics.h"
-#include "animation/Def.h"
-#include "unit/Def.h"
-#include "unit/UnitManager.h"
-#include "unit/Unit.h"
-#include "unit/MoraleSet.h"
-#include "base/BaseManager.h"
-#include "base/PopDef.h"
-#include "base/Base.h"
-#include "base/ProductionCost.h"
+#include "Player.h"
+#include "Random.h"
+#include "State.h"
 #include "ai/Production.h"
 #include "animation/AnimationManager.h"
-#include "gc/Space.h"
+#include "animation/Def.h"
+#include "base/Base.h"
+#include "base/BaseManager.h"
+#include "base/PopDef.h"
+#include "base/ProductionCost.h"
+#include "config/Config.h"
+#include "connection/Client.h"
+#include "connection/Connection.h"
+#include "connection/Server.h"
+#include "engine/Engine.h"
 #include "game/backend/event/Event.h"
 #include "game/backend/event/EventHandler.h"
+#include "game/backend/faction/Faction.h"
+#include "game/backend/faction/FactionManager.h"
+#include "game/backend/resource/ResourceManager.h"
+#include "gc/Space.h"
+#include "graphics/Graphics.h"
+#include "gse/value/Array.h"
 #include "gse/value/Bool.h"
+#include "gse/value/Int.h"
+#include "gse/value/String.h"
+#include "gse/value/Undefined.h"
+#include "map/Consts.h"
+#include "map/Map.h"
+#include "map/MapState.h"
+#include "map/tile/GeometryBindings.h"
+#include "map/tile/TileManager.h"
+#include "map/tile/Tiles.h"
+#include "slot/Slots.h"
 #include "technology/Bindings.h"
 #include "technology/Serialization.h"
-#include "map/tile/GeometryBindings.h"
+#include "types/Buffer.h"
+#include "types/Exception.h"
+#include "types/mesh/Data.h"
+#include "types/mesh/Render.h"
+#include "types/texture/Texture.h"
+#include "unit/Def.h"
+#include "unit/MoraleSet.h"
+#include "unit/Unit.h"
+#include "unit/UnitManager.h"
+#include "util/FS.h"
+#include <resource/ResourceManager.h>
 
 namespace game {
 namespace backend {
@@ -309,7 +309,11 @@ void Game::Iterate() {
 						AddFrontendRequest( fr );
 						SetTurnStatus( m_player->IsTurnCompleted() ? turn::TS_WAITING_FOR_PLAYERS : turn::TS_TURN_ACTIVE );
 						RestoreSavedSelection();
-					} catch ( const std::exception& error ) { InitFailed( error.what() ); return; }
+					}
+					catch ( const std::exception& error ) {
+						InitFailed( error.what() );
+						return;
+					}
 				}
 				else if ( m_state->IsMaster() ) {
 					try {
@@ -322,7 +326,7 @@ void Game::Iterate() {
 							}; }
 						);
 						InitComplete( GSE_CALL );
-					}
+				}
 					catch ( const gse::Exception& e ) {
 						MTModule::Log( (std::string)"Initialization failed: " + e.ToString() );
 						InitFailed( e.what() );
@@ -478,192 +482,364 @@ void Game::Event( GSE_CALLABLE, const std::string& name, const gse::value::objec
 WRAPIMPL_BEGIN( Game )
 	WRAPIMPL_PROPS
 	WRAPIMPL_TRIGGERS
-	WRAPIMPL_CUSTOM_SETTERS
-		{ "hotseat_saves", NATIVE_CALL() {
-			N_EXPECT_ARGS( 0 );
-			gse::value::array_elements_t files;
-			for ( const auto& name : persistence::SavedWorld::HotseatFiles() ) { files.push_back( VALUE( gse::value::String,, name ) ); }
-			return VALUE( gse::value::Array,, files );
-		} ) },
+	WRAPIMPL_CUSTOM_SETTERS{ "hotseat_saves", NATIVE_CALL(){ N_EXPECT_ARGS( 0 );
+	gse::value::array_elements_t files;
+	for ( const auto& name : persistence::SavedWorld::HotseatFiles() ) { files.push_back( VALUE( gse::value::String, , name ) ); }
+	return VALUE( gse::value::Array, , files );
+	} )
+	}
+	,
 		{ "hall_of_fame", victory::WrapHallOfFame( GSE_CALL ) },
-		{ "workshop_quote", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 5 ); N_GETVALUE( owner, 0, Int ); N_GETVALUE( turn, 1, Int ); N_GETVALUE( source, 2, String ); N_GETVALUE( target, 3, String ); N_GETVALUE( unit_id, 4, Int );
-			const auto quote = WorkshopQuote( { owner, turn, source, target, unit_id } );
-			return VALUEEXT( gse::value::Object, GSE_CALL, {
-				{ "error", VALUE( gse::value::String,, quote.error ) }, { "active", VALUE( gse::value::Int,, quote.active ) },
-				{ "in_production", VALUE( gse::value::Int,, quote.in_production ) }, { "cost", VALUE( gse::value::Int,, quote.cost ) },
-				{ "credits", VALUE( gse::value::Int,, quote.credits ) },
-			} );
-		} ) },
-		{ "workshop_apply", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 7 ); N_GETVALUE( owner, 0, Int ); N_GETVALUE( turn, 1, Int ); N_GETVALUE( source, 2, String ); N_GETVALUE( target, 3, String ); N_GETVALUE( unit_id, 4, Int ); N_GETVALUE( cost, 5, Int ); N_GETVALUE( credits, 6, Int );
-			return VALUE( gse::value::Int,, ApplyWorkshopOperation( GSE_CALL, { owner, turn, source, target, unit_id }, cost, credits ) );
-		} ) },
-		{ "workshop_undo", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 1 ); N_GETVALUE( token, 0, Int );
-			UndoWorkshopOperation( GSE_CALL, token ); return VALUE( gse::value::Undefined );
-		} ) },
-		{ "validate_unit_disband", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 3 ); N_GETVALUE( id, 0, Int ); N_GETVALUE( caller, 1, Int ); N_GETVALUE( turn, 2, Int );
-			const auto error = ValidateUnitDisband( id, caller, turn );
-			return error.empty() ? (gse::Value*)VALUE( gse::value::Undefined ) : VALUE( gse::value::String,, error );
-		} ) },
-		{ "retire_probe_team", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS(3); N_GETVALUE(id, 0, Int); N_GETVALUE(owner, 1, Int); N_GETVALUE(turn, 2, Int);
-			const auto* unit = m_um ? m_um->GetUnit(id) : nullptr;
-			if (!unit || unit->m_def->m_id != "ProbeTeam") { GSE_ERROR(gse::EC.INVALID_CALL, "Expected a live Probe Team"); }
-			return DisbandUnit(GSE_CALL, id, owner, turn, false);
-		} ) },
-		{ "disband_unit", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 3 ); N_GETVALUE( id, 0, Int ); N_GETVALUE( caller, 1, Int ); N_GETVALUE( turn, 2, Int );
-			return DisbandUnit( GSE_CALL, id, caller, turn );
-		} ) },
-		{ "get_unit_disband_base", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 3 ); N_GETVALUE( id, 0, Int ); N_GETVALUE( caller, 1, Int ); N_GETVALUE( turn, 2, Int );
-			const auto error = ValidateUnitDisband( id, caller, turn ); if ( !error.empty() ) { GSE_ERROR( gse::EC.GAME_ERROR, error ); }
-			return VALUE( gse::value::Int,, GetUnitDisbandBase( id ) );
-		} ) },
-		{ "rollback_unit_disband", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 1 ); N_GETVALUE( receipt, 0, Object );
-			N_GETPROP( token, receipt, "transaction_id", Int ); N_GETPROP( id, receipt, "unit_id", Int );
-			N_GETPROP( caller, receipt, "owner", Int ); N_GETPROP( turn, receipt, "turn_id", Int );
-			N_GETPROP( base, receipt, "base_id", Int );
-			RollbackUnitDisband( GSE_CALL, token, id, caller, turn, base ); return VALUE( gse::value::Undefined );
-		} ) },
-		{ "validate_found_base_unit", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 2 ); N_GETVALUE( id, 0, Int ); N_GETVALUE( caller, 1, Int );
-			const auto error = ValidateFoundBaseUnit( id, caller );
-			return error.empty() ? (gse::Value*)VALUE( gse::value::Undefined ) : VALUE( gse::value::String,, error );
-		} ) },
-		{ "is_found_base_adjacent", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 2 ); N_GETVALUE( id, 0, Int ); N_GETVALUE( caller, 1, Int );
-			const auto error = ValidateFoundBaseUnit( id, caller ); if ( !error.empty() ) { GSE_ERROR( gse::EC.GAME_ERROR, error ); }
-			return VALUE( gse::value::Bool,, IsFoundBaseAdjacent( id ) );
-		} ) },
-		{ "validate_found_base", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 2 ); N_GETVALUE( id, 0, Int ); N_GETVALUE( caller, 1, Int );
-			const auto error = ValidateFoundBase( id, caller );
-			return error.empty() ? (gse::Value*)VALUE( gse::value::Undefined ) : VALUE( gse::value::String,, error );
-		} ) },
-		{ "found_base", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 3 ); N_GETVALUE( id, 0, Int ); N_GETVALUE( caller, 1, Int ); N_GET_CALLABLE( chooser, 2 );
-			return FoundBase( GSE_CALL, id, caller, chooser );
-		} ) },
-		{ "preview_found_base", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 2 ); N_GETVALUE( id, 0, Int ); N_GETVALUE( caller, 1, Int );
-			const auto error = ValidateFoundBase( id, caller ); if ( !error.empty() ) { GSE_ERROR( gse::EC.GAME_ERROR, error ); }
-			const auto* unit = m_um->GetUnit( id );
-			return VALUE( gse::value::String,, m_bm->ResolveName( unit->m_owner->GetPlayer()->GetFaction(), unit->GetTile()->is_water_tile ) );
-		} ) },
-		{ "validate_named_found_base", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 4 ); N_GETVALUE( id, 0, Int ); N_GETVALUE( caller, 1, Int ); N_GETVALUE( turn, 2, Int ); N_GETVALUE( name, 3, String );
-			const auto error = ValidateNamedFoundBase( id, caller, turn, name );
-			return error.empty() ? (gse::Value*)VALUE( gse::value::Undefined ) : VALUE( gse::value::String,, error );
-		} ) },
-		{ "found_named_base", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 5 ); N_GETVALUE( id, 0, Int ); N_GETVALUE( caller, 1, Int ); N_GETVALUE( turn, 2, Int ); N_GETVALUE( name, 3, String ); N_GET_CALLABLE( chooser, 4 );
-			return FoundBase( GSE_CALL, id, caller, chooser, &name, turn );
-		} ) },
-		{ "rollback_found_base", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 1 ); N_GETVALUE( receipt, 0, Object );
-			N_GETPROP( token, receipt, "transaction_id", Int ); N_GETPROP( id, receipt, "base_id", Int );
-			RollbackFoundBase( GSE_CALL, token, id );
-			return VALUE( gse::value::Undefined );
-		} ) },
-		{ "validate_join_base", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 3 ); N_GETVALUE( id, 0, Int ); N_GETVALUE( base, 1, Int ); N_GETVALUE( caller, 2, Int );
-			const auto error = ValidateJoinBase( id, base, caller );
-			return error.empty() ? (gse::Value*)VALUE( gse::value::Undefined ) : VALUE( gse::value::String,, error );
-		} ) },
-		{ "join_base", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 3 ); N_GETVALUE( id, 0, Int ); N_GETVALUE( base, 1, Int ); N_GETVALUE( caller, 2, Int );
-			return JoinBase( GSE_CALL, id, base, caller );
-		} ) },
-		{ "rollback_join_base", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 1 ); N_GETVALUE( receipt, 0, Object );
-			N_GETPROP( token, receipt, "transaction_id", Int ); N_GETPROP( id, receipt, "base_id", Int );
-			RollbackJoinBase( GSE_CALL, token, id );
-			return VALUE( gse::value::Undefined );
-		} ) },
+		{ "workshop_quote", NATIVE_CALL( this ){ N_EXPECT_ARGS( 5 );
+	N_GETVALUE( owner, 0, Int );
+	N_GETVALUE( turn, 1, Int );
+	N_GETVALUE( source, 2, String );
+	N_GETVALUE( target, 3, String );
+	N_GETVALUE( unit_id, 4, Int );
+	const auto quote = WorkshopQuote( { owner, turn, source, target, unit_id } );
+	return VALUEEXT( gse::value::Object, GSE_CALL, {
+													   { "error", VALUE( gse::value::String, , quote.error ) },
+													   { "active", VALUE( gse::value::Int, , quote.active ) },
+													   { "in_production", VALUE( gse::value::Int, , quote.in_production ) },
+													   { "cost", VALUE( gse::value::Int, , quote.cost ) },
+													   { "credits", VALUE( gse::value::Int, , quote.credits ) },
+												   } );
+	} )
+	}
+	,
+		{ "workshop_apply", NATIVE_CALL( this ){ N_EXPECT_ARGS( 7 );
+	N_GETVALUE( owner, 0, Int );
+	N_GETVALUE( turn, 1, Int );
+	N_GETVALUE( source, 2, String );
+	N_GETVALUE( target, 3, String );
+	N_GETVALUE( unit_id, 4, Int );
+	N_GETVALUE( cost, 5, Int );
+	N_GETVALUE( credits, 6, Int );
+	return VALUE( gse::value::Int, , ApplyWorkshopOperation( GSE_CALL, { owner, turn, source, target, unit_id }, cost, credits ) );
+	} )
+	}
+	,
+		{ "workshop_undo", NATIVE_CALL( this ){ N_EXPECT_ARGS( 1 );
+	N_GETVALUE( token, 0, Int );
+	UndoWorkshopOperation( GSE_CALL, token );
+	return VALUE( gse::value::Undefined );
+	} )
+	}
+	,
+		{ "validate_unit_disband", NATIVE_CALL( this ){ N_EXPECT_ARGS( 3 );
+	N_GETVALUE( id, 0, Int );
+	N_GETVALUE( caller, 1, Int );
+	N_GETVALUE( turn, 2, Int );
+	const auto error = ValidateUnitDisband( id, caller, turn );
+	return error.empty() ? (gse::Value*)VALUE( gse::value::Undefined ) : VALUE( gse::value::String, , error );
+	} )
+	}
+	,
+		{ "retire_probe_team", NATIVE_CALL( this ){ N_EXPECT_ARGS( 3 );
+	N_GETVALUE( id, 0, Int );
+	N_GETVALUE( owner, 1, Int );
+	N_GETVALUE( turn, 2, Int );
+	const auto* unit = m_um ? m_um->GetUnit( id ) : nullptr;
+	if ( !unit || unit->m_def->m_id != "ProbeTeam" ) { GSE_ERROR( gse::EC.INVALID_CALL, "Expected a live Probe Team" ); }
+	return DisbandUnit( GSE_CALL, id, owner, turn, false );
+	} )
+	}
+	,
+		{ "disband_unit", NATIVE_CALL( this ){ N_EXPECT_ARGS( 3 );
+	N_GETVALUE( id, 0, Int );
+	N_GETVALUE( caller, 1, Int );
+	N_GETVALUE( turn, 2, Int );
+	return DisbandUnit( GSE_CALL, id, caller, turn );
+	} )
+	}
+	,
+		{ "get_unit_disband_base", NATIVE_CALL( this ){ N_EXPECT_ARGS( 3 );
+	N_GETVALUE( id, 0, Int );
+	N_GETVALUE( caller, 1, Int );
+	N_GETVALUE( turn, 2, Int );
+	const auto error = ValidateUnitDisband( id, caller, turn );
+	if ( !error.empty() ) { GSE_ERROR( gse::EC.GAME_ERROR, error ); }
+	return VALUE( gse::value::Int, , GetUnitDisbandBase( id ) );
+	} )
+	}
+	,
+		{ "rollback_unit_disband", NATIVE_CALL( this ){ N_EXPECT_ARGS( 1 );
+	N_GETVALUE( receipt, 0, Object );
+	N_GETPROP( token, receipt, "transaction_id", Int );
+	N_GETPROP( id, receipt, "unit_id", Int );
+	N_GETPROP( caller, receipt, "owner", Int );
+	N_GETPROP( turn, receipt, "turn_id", Int );
+	N_GETPROP( base, receipt, "base_id", Int );
+	RollbackUnitDisband( GSE_CALL, token, id, caller, turn, base );
+	return VALUE( gse::value::Undefined );
+	} )
+	}
+	,
+		{ "validate_found_base_unit", NATIVE_CALL( this ){ N_EXPECT_ARGS( 2 );
+	N_GETVALUE( id, 0, Int );
+	N_GETVALUE( caller, 1, Int );
+	const auto error = ValidateFoundBaseUnit( id, caller );
+	return error.empty() ? (gse::Value*)VALUE( gse::value::Undefined ) : VALUE( gse::value::String, , error );
+	} )
+	}
+	,
+		{ "is_found_base_adjacent", NATIVE_CALL( this ){ N_EXPECT_ARGS( 2 );
+	N_GETVALUE( id, 0, Int );
+	N_GETVALUE( caller, 1, Int );
+	const auto error = ValidateFoundBaseUnit( id, caller );
+	if ( !error.empty() ) { GSE_ERROR( gse::EC.GAME_ERROR, error ); }
+	return VALUE( gse::value::Bool, , IsFoundBaseAdjacent( id ) );
+	} )
+	}
+	,
+		{ "validate_found_base", NATIVE_CALL( this ){ N_EXPECT_ARGS( 2 );
+	N_GETVALUE( id, 0, Int );
+	N_GETVALUE( caller, 1, Int );
+	const auto error = ValidateFoundBase( id, caller );
+	return error.empty() ? (gse::Value*)VALUE( gse::value::Undefined ) : VALUE( gse::value::String, , error );
+	} )
+	}
+	,
+		{ "found_base", NATIVE_CALL( this ){ N_EXPECT_ARGS( 3 );
+	N_GETVALUE( id, 0, Int );
+	N_GETVALUE( caller, 1, Int );
+	N_GET_CALLABLE( chooser, 2 );
+	return FoundBase( GSE_CALL, id, caller, chooser );
+	} )
+	}
+	,
+		{ "preview_found_base", NATIVE_CALL( this ){ N_EXPECT_ARGS( 2 );
+	N_GETVALUE( id, 0, Int );
+	N_GETVALUE( caller, 1, Int );
+	const auto error = ValidateFoundBase( id, caller );
+	if ( !error.empty() ) { GSE_ERROR( gse::EC.GAME_ERROR, error ); }
+	const auto* unit = m_um->GetUnit( id );
+	return VALUE( gse::value::String, , m_bm->ResolveName( unit->m_owner->GetPlayer()->GetFaction(), unit->GetTile()->is_water_tile ) );
+	} )
+	}
+	,
+		{ "validate_named_found_base", NATIVE_CALL( this ){ N_EXPECT_ARGS( 4 );
+	N_GETVALUE( id, 0, Int );
+	N_GETVALUE( caller, 1, Int );
+	N_GETVALUE( turn, 2, Int );
+	N_GETVALUE( name, 3, String );
+	const auto error = ValidateNamedFoundBase( id, caller, turn, name );
+	return error.empty() ? (gse::Value*)VALUE( gse::value::Undefined ) : VALUE( gse::value::String, , error );
+	} )
+	}
+	,
+		{ "found_named_base", NATIVE_CALL( this ){ N_EXPECT_ARGS( 5 );
+	N_GETVALUE( id, 0, Int );
+	N_GETVALUE( caller, 1, Int );
+	N_GETVALUE( turn, 2, Int );
+	N_GETVALUE( name, 3, String );
+	N_GET_CALLABLE( chooser, 4 );
+	return FoundBase( GSE_CALL, id, caller, chooser, &name, turn );
+	} )
+	}
+	,
+		{ "rollback_found_base", NATIVE_CALL( this ){ N_EXPECT_ARGS( 1 );
+	N_GETVALUE( receipt, 0, Object );
+	N_GETPROP( token, receipt, "transaction_id", Int );
+	N_GETPROP( id, receipt, "base_id", Int );
+	RollbackFoundBase( GSE_CALL, token, id );
+	return VALUE( gse::value::Undefined );
+	} )
+	}
+	,
+		{ "validate_join_base", NATIVE_CALL( this ){ N_EXPECT_ARGS( 3 );
+	N_GETVALUE( id, 0, Int );
+	N_GETVALUE( base, 1, Int );
+	N_GETVALUE( caller, 2, Int );
+	const auto error = ValidateJoinBase( id, base, caller );
+	return error.empty() ? (gse::Value*)VALUE( gse::value::Undefined ) : VALUE( gse::value::String, , error );
+	} )
+	}
+	,
+		{ "join_base", NATIVE_CALL( this ){ N_EXPECT_ARGS( 3 );
+	N_GETVALUE( id, 0, Int );
+	N_GETVALUE( base, 1, Int );
+	N_GETVALUE( caller, 2, Int );
+	return JoinBase( GSE_CALL, id, base, caller );
+	} )
+	}
+	,
+		{ "rollback_join_base", NATIVE_CALL( this ){ N_EXPECT_ARGS( 1 );
+	N_GETVALUE( receipt, 0, Object );
+	N_GETPROP( token, receipt, "transaction_id", Int );
+	N_GETPROP( id, receipt, "base_id", Int );
+	RollbackJoinBase( GSE_CALL, token, id );
+	return VALUE( gse::value::Undefined );
+	} )
+	}
+	,
 		{ "diplomacy", m_diplomacy.Wrap( GSE_CALL, *this ) },
 		{ "victory", m_victory.Wrap( GSE_CALL, *this ) },
 		{ "council", council::Wrap( GSE_CALL, m_council, *this ) },
 		{ "technologies", technology::WrapTable( GSE_CALL, m_technologies, this ) },
-		{ "get_research_state", NATIVE_CALL( this ) { N_EXPECT_ARGS( 1 ); N_GETVALUE( player, 0, Int ); return GetResearchState( GSE_CALL, player ); } ) },
-		{ "get_research_science", NATIVE_CALL( this ) { N_EXPECT_ARGS( 1 ); N_GETVALUE( player, 0, Int ); return GetResearchScience( GSE_CALL, player ); } ) },
-		{ "validate_research_advance", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 5 ); N_GETVALUE( player, 0, Int ); N_GETVALUE( turn, 1, Int ); N_GETVALUE( target, 2, Int ); N_GETVALUE( income, 3, Int ); N_GETVALUE( requirement, 4, Int );
-			const auto error = ValidateResearchAdvance( player, turn, target, income, requirement ); return error.empty() ? (gse::Value*)VALUE( gse::value::Undefined ) : VALUE( gse::value::String,, error );
-		} ) },
-		{ "advance_research", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 5 ); N_GETVALUE( player, 0, Int ); N_GETVALUE( turn, 1, Int ); N_GETVALUE( target, 2, Int ); N_GETVALUE( income, 3, Int ); N_GETVALUE( requirement, 4, Int );
-			return AdvanceResearch( GSE_CALL, player, turn, target, income, requirement );
-		} ) },
-		{ "get_research_report", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 1 ); N_GETVALUE( player, 0, Int );
-			if ( player < 0 || player >= technology::Research::PLAYERS ) { GSE_ERROR( gse::EC.INVALID_CALL, "Invalid research player" ); }
-			const auto& state = m_research.Get( player );
-			return VALUEEXT( gse::value::Object, GSE_CALL, {
-				{ "technology_id", VALUE( gse::value::Int,, state.report_technology ) }, { "stage", VALUE( gse::value::Int,, state.report_stage ) },
-			} );
-		} ) },
-		{ "validate_research_report", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 4 ); N_GETVALUE( player, 0, Int ); N_GETVALUE( tech, 1, Int ); N_GETVALUE( stage, 2, Int ); N_GETVALUE( destination, 3, Int );
-			const auto error = ValidateResearchReport( player, tech, stage, destination );
-			return error.empty() ? (gse::Value*)VALUE( gse::value::Undefined ) : VALUE( gse::value::String,, error );
-		} ) },
-		{ "advance_research_report", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 4 ); N_GETVALUE( player, 0, Int ); N_GETVALUE( tech, 1, Int ); N_GETVALUE( stage, 2, Int ); N_GETVALUE( destination, 3, Int );
-			return AdvanceResearchReport( GSE_CALL, player, tech, stage, destination );
-		} ) },
-		{ "get_research_counters", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 1 ); N_GETVALUE( player, 0, Int );
-			if ( player < 0 || player >= technology::Research::PLAYERS ) { GSE_ERROR( gse::EC.INVALID_CALL, "Invalid research player" ); }
-			const auto& state = m_research.Get( player );
-			return VALUEEXT( gse::value::Object, GSE_CALL, {
-				{ "discoveries", VALUE( gse::value::Int,, state.discoveries ) }, { "ranking", VALUE( gse::value::Int,, state.ranking ) },
-			} );
-		} ) },
-		{ "validate_technology_grant", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 3 ); N_GETVALUE( player, 0, Int ); N_GETVALUE( target, 1, Int ); N_GETVALUE( ranking, 2, Int );
-			const auto error = ValidateTechnologyGrant( player, target, ranking ); return error.empty() ? (gse::Value*)VALUE( gse::value::Undefined ) : VALUE( gse::value::String,, error );
-		} ) },
-		{ "grant_technology", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 3 ); N_GETVALUE( player, 0, Int ); N_GETVALUE( target, 1, Int ); N_GETVALUE( ranking, 2, Int );
-			return GrantTechnology( GSE_CALL, player, target, ranking );
-		} ) },
-		{ "validate_research_credit", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 3 ); N_GETVALUE( player, 0, Int ); N_GETVALUE( turn, 1, Int ); N_GETVALUE( income, 2, Int );
-			const auto error = ValidateResearchCredit( player, turn, income ); return error.empty() ? (gse::Value*)VALUE( gse::value::Undefined ) : VALUE( gse::value::String,, error );
-		} ) },
-		{ "credit_research", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 3 ); N_GETVALUE( player, 0, Int ); N_GETVALUE( turn, 1, Int ); N_GETVALUE( income, 2, Int );
-			return CreditResearch( GSE_CALL, player, turn, income );
-		} ) },
-		{ "validate_research_target", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 2 ); N_GETVALUE( player, 0, Int ); N_GETVALUE( target, 1, Int );
-			const auto error = ValidateResearchTarget( player, target ); return error.empty() ? (gse::Value*)VALUE( gse::value::Undefined ) : VALUE( gse::value::String,, error );
-		} ) },
-		{ "validate_research_priority", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 2 ); N_GETVALUE( player, 0, Int ); N_GETVALUE( priority, 1, Int );
-			const auto error = ValidateResearchPriority( player, priority ); return error.empty() ? (gse::Value*)VALUE( gse::value::Undefined ) : VALUE( gse::value::String,, error );
-		} ) },
-		{ "select_research_target", NATIVE_CALL( this ) { N_EXPECT_ARGS( 2 ); N_GETVALUE( player, 0, Int ); N_GETVALUE( target, 1, Int ); return SelectResearchTarget( GSE_CALL, player, target ); } ) },
-		{ "set_research_priority", NATIVE_CALL( this ) { N_EXPECT_ARGS( 3 ); N_GETVALUE( player, 0, Int ); N_GETVALUE( priority, 1, Int ); N_GETVALUE( enabled, 2, Bool ); return SetResearchPriority( GSE_CALL, player, priority, enabled ); } ) },
-		{ "is_research_receipt_current", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 1 ); N_GETVALUE( receipt, 0, Object ); N_GETPROP( player, receipt, "player_id", Int ); N_GETPROP( token, receipt, "token", Int ); N_GETPROP( turn, receipt, "turn_id", Int );
-			return VALUE( gse::value::Bool,, IsResearchReceiptCurrent( player, token, turn ) );
-		} ) },
-		{ "rollback_research", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 1 ); N_GETVALUE( receipt, 0, Object ); N_GETPROP( player, receipt, "player_id", Int ); N_GETPROP( token, receipt, "token", Int ); N_GETPROP( turn, receipt, "turn_id", Int );
-			RollbackResearch( GSE_CALL, player, token, turn ); return VALUE( gse::value::Undefined );
-		} ) },
+		{ "get_research_state", NATIVE_CALL( this ){ N_EXPECT_ARGS( 1 );
+	N_GETVALUE( player, 0, Int );
+	return GetResearchState( GSE_CALL, player );
+	} )
+	}
+	,
+		{ "get_research_science", NATIVE_CALL( this ){ N_EXPECT_ARGS( 1 );
+	N_GETVALUE( player, 0, Int );
+	return GetResearchScience( GSE_CALL, player );
+	} )
+	}
+	,
+		{ "validate_research_advance", NATIVE_CALL( this ){ N_EXPECT_ARGS( 5 );
+	N_GETVALUE( player, 0, Int );
+	N_GETVALUE( turn, 1, Int );
+	N_GETVALUE( target, 2, Int );
+	N_GETVALUE( income, 3, Int );
+	N_GETVALUE( requirement, 4, Int );
+	const auto error = ValidateResearchAdvance( player, turn, target, income, requirement );
+	return error.empty() ? (gse::Value*)VALUE( gse::value::Undefined ) : VALUE( gse::value::String, , error );
+	} )
+	}
+	,
+		{ "advance_research", NATIVE_CALL( this ){ N_EXPECT_ARGS( 5 );
+	N_GETVALUE( player, 0, Int );
+	N_GETVALUE( turn, 1, Int );
+	N_GETVALUE( target, 2, Int );
+	N_GETVALUE( income, 3, Int );
+	N_GETVALUE( requirement, 4, Int );
+	return AdvanceResearch( GSE_CALL, player, turn, target, income, requirement );
+	} )
+	}
+	,
+		{ "get_research_report", NATIVE_CALL( this ){ N_EXPECT_ARGS( 1 );
+	N_GETVALUE( player, 0, Int );
+	if ( player < 0 || player >= technology::Research::PLAYERS ) { GSE_ERROR( gse::EC.INVALID_CALL, "Invalid research player" ); }
+	const auto& state = m_research.Get( player );
+	return VALUEEXT( gse::value::Object, GSE_CALL, {
+													   { "technology_id", VALUE( gse::value::Int, , state.report_technology ) },
+													   { "stage", VALUE( gse::value::Int, , state.report_stage ) },
+												   } );
+	} )
+	}
+	,
+		{ "validate_research_report", NATIVE_CALL( this ){ N_EXPECT_ARGS( 4 );
+	N_GETVALUE( player, 0, Int );
+	N_GETVALUE( tech, 1, Int );
+	N_GETVALUE( stage, 2, Int );
+	N_GETVALUE( destination, 3, Int );
+	const auto error = ValidateResearchReport( player, tech, stage, destination );
+	return error.empty() ? (gse::Value*)VALUE( gse::value::Undefined ) : VALUE( gse::value::String, , error );
+	} )
+	}
+	,
+		{ "advance_research_report", NATIVE_CALL( this ){ N_EXPECT_ARGS( 4 );
+	N_GETVALUE( player, 0, Int );
+	N_GETVALUE( tech, 1, Int );
+	N_GETVALUE( stage, 2, Int );
+	N_GETVALUE( destination, 3, Int );
+	return AdvanceResearchReport( GSE_CALL, player, tech, stage, destination );
+	} )
+	}
+	,
+		{ "get_research_counters", NATIVE_CALL( this ){ N_EXPECT_ARGS( 1 );
+	N_GETVALUE( player, 0, Int );
+	if ( player < 0 || player >= technology::Research::PLAYERS ) { GSE_ERROR( gse::EC.INVALID_CALL, "Invalid research player" ); }
+	const auto& state = m_research.Get( player );
+	return VALUEEXT( gse::value::Object, GSE_CALL, {
+													   { "discoveries", VALUE( gse::value::Int, , state.discoveries ) },
+													   { "ranking", VALUE( gse::value::Int, , state.ranking ) },
+												   } );
+	} )
+	}
+	,
+		{ "validate_technology_grant", NATIVE_CALL( this ){ N_EXPECT_ARGS( 3 );
+	N_GETVALUE( player, 0, Int );
+	N_GETVALUE( target, 1, Int );
+	N_GETVALUE( ranking, 2, Int );
+	const auto error = ValidateTechnologyGrant( player, target, ranking );
+	return error.empty() ? (gse::Value*)VALUE( gse::value::Undefined ) : VALUE( gse::value::String, , error );
+	} )
+	}
+	,
+		{ "grant_technology", NATIVE_CALL( this ){ N_EXPECT_ARGS( 3 );
+	N_GETVALUE( player, 0, Int );
+	N_GETVALUE( target, 1, Int );
+	N_GETVALUE( ranking, 2, Int );
+	return GrantTechnology( GSE_CALL, player, target, ranking );
+	} )
+	}
+	,
+		{ "validate_research_credit", NATIVE_CALL( this ){ N_EXPECT_ARGS( 3 );
+	N_GETVALUE( player, 0, Int );
+	N_GETVALUE( turn, 1, Int );
+	N_GETVALUE( income, 2, Int );
+	const auto error = ValidateResearchCredit( player, turn, income );
+	return error.empty() ? (gse::Value*)VALUE( gse::value::Undefined ) : VALUE( gse::value::String, , error );
+	} )
+	}
+	,
+		{ "credit_research", NATIVE_CALL( this ){ N_EXPECT_ARGS( 3 );
+	N_GETVALUE( player, 0, Int );
+	N_GETVALUE( turn, 1, Int );
+	N_GETVALUE( income, 2, Int );
+	return CreditResearch( GSE_CALL, player, turn, income );
+	} )
+	}
+	,
+		{ "validate_research_target", NATIVE_CALL( this ){ N_EXPECT_ARGS( 2 );
+	N_GETVALUE( player, 0, Int );
+	N_GETVALUE( target, 1, Int );
+	const auto error = ValidateResearchTarget( player, target );
+	return error.empty() ? (gse::Value*)VALUE( gse::value::Undefined ) : VALUE( gse::value::String, , error );
+	} )
+	}
+	,
+		{ "validate_research_priority", NATIVE_CALL( this ){ N_EXPECT_ARGS( 2 );
+	N_GETVALUE( player, 0, Int );
+	N_GETVALUE( priority, 1, Int );
+	const auto error = ValidateResearchPriority( player, priority );
+	return error.empty() ? (gse::Value*)VALUE( gse::value::Undefined ) : VALUE( gse::value::String, , error );
+	} )
+	}
+	,
+		{ "select_research_target", NATIVE_CALL( this ){ N_EXPECT_ARGS( 2 );
+	N_GETVALUE( player, 0, Int );
+	N_GETVALUE( target, 1, Int );
+	return SelectResearchTarget( GSE_CALL, player, target );
+	} )
+	}
+	,
+		{ "set_research_priority", NATIVE_CALL( this ){ N_EXPECT_ARGS( 3 );
+	N_GETVALUE( player, 0, Int );
+	N_GETVALUE( priority, 1, Int );
+	N_GETVALUE( enabled, 2, Bool );
+	return SetResearchPriority( GSE_CALL, player, priority, enabled );
+	} )
+	}
+	,
+		{ "is_research_receipt_current", NATIVE_CALL( this ){ N_EXPECT_ARGS( 1 );
+	N_GETVALUE( receipt, 0, Object );
+	N_GETPROP( player, receipt, "player_id", Int );
+	N_GETPROP( token, receipt, "token", Int );
+	N_GETPROP( turn, receipt, "turn_id", Int );
+	return VALUE( gse::value::Bool, , IsResearchReceiptCurrent( player, token, turn ) );
+	} )
+	}
+	,
+		{ "rollback_research", NATIVE_CALL( this ){ N_EXPECT_ARGS( 1 );
+	N_GETVALUE( receipt, 0, Object );
+	N_GETPROP( player, receipt, "player_id", Int );
+	N_GETPROP( token, receipt, "token", Int );
+	N_GETPROP( turn, receipt, "turn_id", Int );
+	RollbackResearch( GSE_CALL, player, token, turn );
+	return VALUE( gse::value::Undefined );
+	} )
+	}
+	,
 		{ "geometry", map::tile::WrapGeometry( GSE_CALL ) },
-		{
-			"is_master",
-			NATIVE_CALL( this ) {
-				return VALUE( gse::value::Bool, , m_state->IsMaster() );
-			} ),
+		{ "is_master",
+		  NATIVE_CALL( this ){
+			  return VALUE( gse::value::Bool, , m_state->IsMaster() );
+	} ),
 		},
 		{
 			"is_slave",
@@ -716,34 +892,74 @@ WRAPIMPL_BEGIN( Game )
 				}
 				return VALUE( gse::value::Array,, elements );
 			} )
-		},
-		{ "get_hotseat_handoff", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 0 ); return GetHotseatHandoff( GSE_CALL );
-		} ) },
-		{ "reveal_hotseat", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 3 ); N_GETVALUE( slot, 0, Int ); N_GETVALUE( turn, 1, Int ); N_GETVALUE( password, 2, String );
-			return VALUE( gse::value::Bool,, RevealHotseat( GSE_CALL, slot, turn, password ) );
-		} ) },
-		{ "get_opening_state", NATIVE_CALL( this ) { N_EXPECT_ARGS( 0 ); return GetOpeningState( GSE_CALL ); } ) },
-		{ "set_auto_end_turn", NATIVE_CALL( this ) { N_EXPECT_ARGS( 1 ); N_GETVALUE( enabled, 0, Bool ); if ( !m_state || m_state->m_connection || m_state->m_settings.local.game_mode != settings::LocalSettings::GM_SINGLEPLAYER ) { GSE_ERROR( gse::EC.GAME_ERROR, "Automatic end turn requires offline single-player" ); } m_auto_end_turn = enabled; return VALUE( gse::value::Undefined ); } ) },
-		{ "validate_opening", NATIVE_CALL( this ) { N_EXPECT_ARGS( 6 ); N_GETVALUE( caller, 0, Int ); N_GETVALUE( session, 1, Int ); N_GETVALUE( action, 2, String ); N_GETVALUE( id, 3, Int ); N_GETVALUE( previous, 4, String ); N_GETVALUE( name, 5, String ); const auto error = ValidateOpening( GSE_CALL, caller, session, action, id, previous, name ); return error.empty() ? (gse::Value*)VALUE( gse::value::Undefined ) : VALUE( gse::value::String,, error ); } ) },
-		{ "apply_opening", NATIVE_CALL( this ) { N_EXPECT_ARGS( 6 ); N_GETVALUE( caller, 0, Int ); N_GETVALUE( session, 1, Int ); N_GETVALUE( action, 2, String ); N_GETVALUE( id, 3, Int ); N_GETVALUE( previous, 4, String ); N_GETVALUE( name, 5, String ); ApplyOpening( GSE_CALL, caller, session, action, id, previous, name ); return VALUE( gse::value::Undefined ); } ) },
-		{
-			"get_turn",
-			NATIVE_CALL( this ) {
-				N_EXPECT_ARGS( 0 );
-				return VALUE( gse::value::Int,, m_current_turn.GetId() );
+			}
+			,
+				{ "get_hotseat_handoff", NATIVE_CALL( this ){ N_EXPECT_ARGS( 0 );
+			return GetHotseatHandoff( GSE_CALL );
 			} )
-		},
-		{ "get_stock_scenario", NATIVE_CALL( this ) {
-				N_EXPECT_ARGS( 0 );
-				return VALUE( gse::value::String,, m_state ? m_state->m_stock_scenario : "" );
-			} ) },
-		{
-			"get_year",
-			NATIVE_CALL( this ) {
-				N_EXPECT_ARGS( 0 );
-				return VALUE( gse::value::Int,, GetMissionYear() );
+			}
+			,
+				{ "reveal_hotseat", NATIVE_CALL( this ){ N_EXPECT_ARGS( 3 );
+			N_GETVALUE( slot, 0, Int );
+			N_GETVALUE( turn, 1, Int );
+			N_GETVALUE( password, 2, String );
+			return VALUE( gse::value::Bool, , RevealHotseat( GSE_CALL, slot, turn, password ) );
+			} )
+			}
+			,
+				{ "get_opening_state", NATIVE_CALL( this ){ N_EXPECT_ARGS( 0 );
+			return GetOpeningState( GSE_CALL );
+			} )
+			}
+			,
+				{ "set_auto_end_turn", NATIVE_CALL( this ){ N_EXPECT_ARGS( 1 );
+			N_GETVALUE( enabled, 0, Bool );
+			if ( !m_state || m_state->m_connection || m_state->m_settings.local.game_mode != settings::LocalSettings::GM_SINGLEPLAYER ) { GSE_ERROR( gse::EC.GAME_ERROR, "Automatic end turn requires offline single-player" ); }
+			m_auto_end_turn = enabled;
+			return VALUE( gse::value::Undefined );
+			} )
+			}
+			,
+				{ "validate_opening", NATIVE_CALL( this ){ N_EXPECT_ARGS( 6 );
+			N_GETVALUE( caller, 0, Int );
+			N_GETVALUE( session, 1, Int );
+			N_GETVALUE( action, 2, String );
+			N_GETVALUE( id, 3, Int );
+			N_GETVALUE( previous, 4, String );
+			N_GETVALUE( name, 5, String );
+			const auto error = ValidateOpening( GSE_CALL, caller, session, action, id, previous, name );
+			return error.empty() ? (gse::Value*)VALUE( gse::value::Undefined ) : VALUE( gse::value::String, , error );
+			} )
+			}
+			,
+				{ "apply_opening", NATIVE_CALL( this ){ N_EXPECT_ARGS( 6 );
+			N_GETVALUE( caller, 0, Int );
+			N_GETVALUE( session, 1, Int );
+			N_GETVALUE( action, 2, String );
+			N_GETVALUE( id, 3, Int );
+			N_GETVALUE( previous, 4, String );
+			N_GETVALUE( name, 5, String );
+			ApplyOpening( GSE_CALL, caller, session, action, id, previous, name );
+			return VALUE( gse::value::Undefined );
+			} )
+			}
+			,
+				{ "get_turn",
+				  NATIVE_CALL( this ){
+					  N_EXPECT_ARGS( 0 );
+			return VALUE( gse::value::Int, , m_current_turn.GetId() );
+			} )
+			}
+			,
+				{ "get_stock_scenario", NATIVE_CALL( this ){ N_EXPECT_ARGS( 0 );
+			return VALUE( gse::value::String, , m_state ? m_state->m_stock_scenario : "" );
+			} )
+			}
+			,
+				{ "get_year",
+				  NATIVE_CALL( this ){
+					  N_EXPECT_ARGS( 0 );
+			return VALUE( gse::value::Int, , GetMissionYear() );
 			} )
 		},
 		{
@@ -851,24 +1067,29 @@ WRAPIMPL_BEGIN( Game )
 				}
 				return m_state->m_settings.Wrap( GSE_CALL );
 			} )
-		},
-		{ "get_active_faction_slot", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 0 ); return VALUE( gse::value::Int,, m_active_faction_slot );
-		} ) },
-		{ "get_opening_scout_minerals", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 0 );
+			}
+			,
+				{ "get_active_faction_slot", NATIVE_CALL( this ){ N_EXPECT_ARGS( 0 );
+			return VALUE( gse::value::Int, , m_active_faction_slot );
+			} )
+			}
+			,
+				{ "get_opening_scout_minerals", NATIVE_CALL( this ){ N_EXPECT_ARGS( 0 );
 			const auto& settings = m_state->m_settings.global;
 			const auto& difficulty = settings.rules.m_difficulty_levels.GetString( settings.difficulty_level );
-			return VALUE( gse::value::Int,, ai::DifficultyFactor( difficulty, settings.rules.GetMineralCostFactor() ) / 2 );
-		} ) },
-		{
-			"get_initial_production_bonus", NATIVE_CALL( this ) {
-				N_EXPECT_ARGS( 1 ); N_GETVALUE( rows, 0, Int );
-				if ( !m_state || rows <= 0 ) { GSE_ERROR( gse::EC.INVALID_CALL, "Initial production requires rules and positive rows" ); }
-				if ( !m_state->IsHotseat() && ( !m_state->HasOfflineSinglePlayerRoster() || m_state->m_settings.global.map.type != settings::MapSettings::MT_MAPFILE ) ) { return VALUE( gse::value::Undefined ); }
-				const auto kind = m_state->m_settings.global.map.GetRuleSizeKind();
-				if ( !settings::MapSettings::IsKnownSizeKind( kind ) ) { return VALUE( gse::value::Undefined ); }
-				try { return VALUE( gse::value::Int,, base::InitialProductionBonus( int( kind ), int( m_state->m_settings.global.rules.GetMineralCostFactor() ), rows ) ); }
+			return VALUE( gse::value::Int, , ai::DifficultyFactor( difficulty, settings.rules.GetMineralCostFactor() ) / 2 );
+			} )
+			}
+			,
+				{ "get_initial_production_bonus", NATIVE_CALL( this ){ N_EXPECT_ARGS( 1 );
+			N_GETVALUE( rows, 0, Int );
+			if ( !m_state || rows <= 0 ) { GSE_ERROR( gse::EC.INVALID_CALL, "Initial production requires rules and positive rows" ); }
+			if ( !m_state->IsHotseat() && ( !m_state->HasOfflineSinglePlayerRoster() || m_state->m_settings.global.map.type != settings::MapSettings::MT_MAPFILE ) ) { return VALUE( gse::value::Undefined ); }
+			const auto kind = m_state->m_settings.global.map.GetRuleSizeKind();
+			if ( !settings::MapSettings::IsKnownSizeKind( kind ) ) { return VALUE( gse::value::Undefined ); }
+			try {
+				return VALUE( gse::value::Int, , base::InitialProductionBonus( int( kind ), int( m_state->m_settings.global.rules.GetMineralCostFactor() ), rows ) );
+			}
 				catch ( const std::exception& error ) { GSE_ERROR( gse::EC.INVALID_CALL, error.what() ); }
 			} )
 		},
@@ -989,30 +1210,31 @@ WRAPIMPL_BEGIN( Game )
 				N_EXPECT_ARGS( 0 );
 				return VALUE( gse::value::Bool,, m_game_state != GS_NONE );
 			} )
-		},
-		{
-			"center_tile",
-			NATIVE_CALL( this ) {
-				N_EXPECT_ARGS( 1 ); N_GETVALUE_UNWRAP( tile, 0, map::tile::Tile );
-				if ( !m_map || tile->tiles != m_map->GetTilesPtr() ) { GSE_ERROR( gse::EC.INVALID_CALL, "Cannot center on a tile from another map" ); }
-				auto fr = FrontendRequest( FrontendRequest::FR_TILE_CENTER );
-				fr.data.tile_select.x = tile->coord.x;
-				fr.data.tile_select.y = tile->coord.y;
-				AddFrontendRequest( fr );
-				return VALUE( gse::value::Undefined );
+			}
+			,
+				{ "center_tile",
+				  NATIVE_CALL( this ){
+					  N_EXPECT_ARGS( 1 );
+			N_GETVALUE_UNWRAP( tile, 0, map::tile::Tile );
+			if ( !m_map || tile->tiles != m_map->GetTilesPtr() ) { GSE_ERROR( gse::EC.INVALID_CALL, "Cannot center on a tile from another map" ); }
+			auto fr = FrontendRequest( FrontendRequest::FR_TILE_CENTER );
+			fr.data.tile_select.x = tile->coord.x;
+			fr.data.tile_select.y = tile->coord.y;
+			AddFrontendRequest( fr );
+			return VALUE( gse::value::Undefined );
 			} )
-		},
-		{
-			"select_tile",
-			NATIVE_CALL( this ) {
-				N_EXPECT_ARGS_MIN_MAX( 1, 2 );
-				N_GETVALUE_UNWRAP( tile, 0, map::tile::Tile );
-				auto fr = FrontendRequest( FrontendRequest::FR_TILE_SELECT );
-				fr.data.tile_select.center = false;
-				if ( arguments.size() == 2 ) {
-					N_GETVALUE( center, 1, Bool );
-					fr.data.tile_select.center = center;
-				}
+			}
+			,
+				{ "select_tile",
+				  NATIVE_CALL( this ){
+					  N_EXPECT_ARGS_MIN_MAX( 1, 2 );
+			N_GETVALUE_UNWRAP( tile, 0, map::tile::Tile );
+			auto fr = FrontendRequest( FrontendRequest::FR_TILE_SELECT );
+			fr.data.tile_select.center = false;
+			if ( arguments.size() == 2 ) {
+				N_GETVALUE( center, 1, Bool );
+				fr.data.tile_select.center = center;
+			}
 				fr.data.tile_select.x = tile->coord.x;
 				fr.data.tile_select.y = tile->coord.y;
 				AddFrontendRequest( fr );
@@ -1043,12 +1265,12 @@ WRAPIMPL_BEGIN( Game )
 			} )
 		},
 	};
-	BindRelationships(GSE_CALL, properties);
-	BindEspionage(GSE_CALL, properties);
-	BindPersistence(GSE_CALL, properties);
+	BindRelationships( GSE_CALL, properties );
+	BindEspionage( GSE_CALL, properties );
+	BindPersistence( GSE_CALL, properties );
 	BindEditorMaps( GSE_CALL, properties );
 	BindHotseat( GSE_CALL, properties );
-	BindCombat(GSE_CALL, properties);
+	BindCombat( GSE_CALL, properties );
 	if ( m_tm ) {
 		properties.insert(
 			{
@@ -1121,7 +1343,9 @@ void Game::GetReachableObjects( std::unordered_set< Object* >& reachable_objects
 
 	for ( const auto& entry : m_joining_records ) { GC_REACHABLE( entry.second.base_identity ); }
 	for ( const auto& entry : m_workshop_operations ) {
-		for ( const auto& changed : entry.second.units ) { if ( changed.retired ) { changed.retired->GetReachableObjects( reachable_objects ); } }
+		for ( const auto& changed : entry.second.units ) {
+			if ( changed.retired ) { changed.retired->GetReachableObjects( reachable_objects ); }
+		}
 	}
 	for ( const auto& entry : m_disbanding_records ) { if ( entry.second.base_identity ) { GC_REACHABLE( entry.second.base_identity ); } }
 
@@ -1412,7 +1636,7 @@ void Game::OnGSEError( const gse::Exception& err ) {
 
 int64_t Game::GetMissionYear() {
 	const auto* offset = CustomGet( "scenario_year_offset" );
-	return 2100 + int64_t( GetTurnId() ) + ( offset && offset->type == gse::VT_INT ? static_cast<const gse::value::Int*>( offset )->value : 0 );
+	return 2100 + int64_t( GetTurnId() ) + ( offset && offset->type == gse::VT_INT ? static_cast< const gse::value::Int* >( offset )->value : 0 );
 }
 
 const size_t Game::GetTurnId() const {
@@ -1432,13 +1656,12 @@ const bool Game::IsTurnChecksumValid( const util::crc32::crc_t checksum ) const 
 }
 
 bool Game::CommunicationsDisrupted() const {
-	return (m_tm && m_tm->CommunicationsDisrupted()) ||
-		(m_diplomacy.state.SunspotUntil() > 0 && m_diplomacy.state.SunspotUntil() >= int64_t(GetTurnId()));
+	return ( m_tm && m_tm->CommunicationsDisrupted() ) || ( m_diplomacy.state.SunspotUntil() > 0 && m_diplomacy.state.SunspotUntil() >= int64_t( GetTurnId() ) );
 }
 
 bool Game::HasPendingActions( const size_t owner_id ) {
 	const auto& channel = m_diplomacy.state.Current();
-	if ( channel.actor == int64_t(owner_id) && channel.stage != "closed" ) { return true; }
+	if ( channel.actor == int64_t( owner_id ) && channel.stage != "closed" ) { return true; }
 	if ( ( m_council.state.winner >= 0 && !m_victory.continued ) || m_council.state.phase != "idle" ) { return true; }
 	if ( owner_id < technology::Research::PLAYERS && m_research.Get( owner_id ).report_stage != technology::Research::NONE ) { return true; }
 	if ( !m_um ) { return false; }
@@ -1492,7 +1715,11 @@ void Game::CompleteTurn( GSE_CALLABLE, const size_t slot_num ) {
 	SetTurnStatus( turn::TS_WAITING_FOR_PLAYERS );
 	if ( m_state->HasOfflineHotseatRoster() && slot_num == m_slot_num ) {
 		PassHotseat();
-		if ( !m_player->IsTurnCompleted() ) { m_is_turn_complete = false; SetTurnStatus( turn::TS_TURN_ACTIVE ); CheckTurnComplete(); }
+		if ( !m_player->IsTurnCompleted() ) {
+			m_is_turn_complete = false;
+			SetTurnStatus( turn::TS_TURN_ACTIVE );
+			CheckTurnComplete();
+		}
 	}
 }
 
@@ -1520,15 +1747,15 @@ void Game::AdvanceTurn( const size_t turn_id ) {
 		if ( HasPendingActions( owner ) ) { THROW( "Wait for pending unit actions before advancing the turn" ); }
 	}
 	if ( m_current_turn.GetId() > 0 && turn_id > m_current_turn.GetId() ) {
-		m_state->WithGSE( this, [this]( GSE_CALLABLE ) { m_diplomacy.Advance( GSE_CALL, *this ); } );
-		if ( m_autosave && !m_state->m_settings.global.rules.Enabled(rules::CustomRule::IronMan) && m_state->HasOfflineSinglePlayerRoster() ) { m_autosave_pending = turn_id; }
+		m_state->WithGSE( this, [ this ]( GSE_CALLABLE ) { m_diplomacy.Advance( GSE_CALL, *this ); } );
+		if ( m_autosave && !m_state->m_settings.global.rules.Enabled( rules::CustomRule::IronMan ) && m_state->HasOfflineSinglePlayerRoster() ) { m_autosave_pending = turn_id; }
 	}
 	if ( turn_id == 1 && !m_has_started_turn && !m_state->m_connection ) { ApplyOpeningRules(); }
 	if ( m_state->IsHotseat() ) { SetHotseatRecipient( 0 ); }
 	m_has_started_turn = true;
 	m_current_turn.AdvanceTurn( turn_id );
-	for (const auto& slot : m_state->m_slots->GetSlots()) {
-		if (slot.GetState() == slot::Slot::SS_PLAYER && !slot.HasPlayerFlag( slot::PF_ELIMINATED )) { slot.GetPlayer()->AdvanceSocialPolicy(turn_id); }
+	for ( const auto& slot : m_state->m_slots->GetSlots() ) {
+		if ( slot.GetState() == slot::Slot::SS_PLAYER && !slot.HasPlayerFlag( slot::PF_ELIMINATED ) ) { slot.GetPlayer()->AdvanceSocialPolicy( turn_id ); }
 	}
 	m_is_turn_complete = false;
 	MTModule::Log( "Turn started: " + std::to_string( turn_id ) );
@@ -1551,14 +1778,18 @@ void Game::AdvanceTurn( const size_t turn_id ) {
 					"year",
 					VALUE( gse::value::Int,, GetMissionYear() ),
 				},
-			}; } );
+			};
+		} );
 		}
 	});
 
 	for ( const auto& slot : m_state->m_slots->GetSlots() ) {
 		if ( slot.GetState() == slot::Slot::SS_PLAYER ) {
 			auto* player = slot.GetPlayer();
-			if ( slot.HasPlayerFlag( slot::PF_ELIMINATED ) ) { player->CompleteTurn(); continue; }
+			if ( slot.HasPlayerFlag( slot::PF_ELIMINATED ) ) {
+				player->CompleteTurn();
+				continue;
+			}
 			player->UncompleteTurn();
 			// Offline computer participants have no socket from which to receive
 			// completion. Their orders run during the local round. Never complete a
@@ -1783,15 +2014,17 @@ gse::Value* Game::ApplyEventWithContext( const event::Event* event, const std::f
 	} restore { m_applying_event_id, previous };
 	const bool previous_upkeep = m_city_upkeep;
 	const auto& name = event->GetEventName();
-	m_city_upkeep |= m_state && m_state->IsHotseat() && event->GetCaller() == 0 &&
-		( name == "process_base_growth" || name == "process_base_production" );
-	struct RestoreUpkeep { bool& flag; bool previous; ~RestoreUpkeep() { flag = previous; } } upkeep{m_city_upkeep,previous_upkeep};
+	m_city_upkeep |= m_state && m_state->IsHotseat() && event->GetCaller() == 0 && ( name == "process_base_growth" || name == "process_base_production" );
+	struct RestoreUpkeep {
+		bool& flag;
+		bool previous;
+		~RestoreUpkeep() { flag = previous; }
+	} upkeep{ m_city_upkeep, previous_upkeep };
 	return apply();
 }
 
 void Game::FinalizeAcceptedEvent( const event::Event* event, gse::Value* applied ) {
-	if ( m_um && event->GetEventName() == "move_unit" && !m_state->m_connection &&
-		m_state->m_settings.local.game_mode == settings::LocalSettings::GM_SINGLEPLAYER ) {
+	if ( m_um && event->GetEventName() == "move_unit" && !m_state->m_connection && m_state->m_settings.local.game_mode == settings::LocalSettings::GM_SINGLEPLAYER ) {
 		for ( auto& [ id, move ] : m_um->m_pending_movements ) {
 			if ( move.event_id == event->GetId() ) { move.accepted = true; }
 		}
@@ -1799,8 +2032,7 @@ void Game::FinalizeAcceptedEvent( const event::Event* event, gse::Value* applied
 	std::erase_if( m_workshop_operations, [ & ]( const auto& entry ) { return entry.second.event_id == event->GetId(); } );
 	FinalizeUnitDisbandEvent( event, applied );
 	m_diplomacy.Accept( event->GetId() );
-	if ( ( event->GetEventName() == "council_action" || event->GetEventName() == "complete_turn" ) && applied && applied->type == gse::VT_INT &&
-		m_council.receipt.token == static_cast<gse::value::Int*>(applied)->value ) { m_council.receipt = {}; }
+	if ( ( event->GetEventName() == "council_action" || event->GetEventName() == "complete_turn" ) && applied && applied->type == gse::VT_INT && m_council.receipt.token == static_cast< gse::value::Int* >( applied )->value ) { m_council.receipt = {}; }
 	NotifyResearchBreakthrough( event, applied );
 	// The whole parent Apply has succeeded, including inline turn-ready work.
 	// Pending optimistic events do not reach this boundary before acceptance.
@@ -1870,10 +2102,11 @@ void Game::ProcessEvents() {
 	ProcessEventBatch( std::move( events ) );
 }
 
-void Game::ProcessEventBatch( std::vector<event::Event*> events ) {
+void Game::ProcessEventBatch( std::vector< event::Event* > events ) {
 	if ( events.empty() ) { return; }
 	m_state->WithGSE( this, [ this, events = std::move( events ) ]( GSE_CALLABLE ) {
-		auto batch = std::make_shared< processing_event_batch_t >(); batch->events = events;
+		auto batch = std::make_shared< processing_event_batch_t >();
+		batch->events = events;
 		m_processing_event_batches.push_back( batch );
 		struct BatchGuard {
 			std::vector< std::shared_ptr< processing_event_batch_t > >& batches;
@@ -1884,15 +2117,19 @@ void Game::ProcessEventBatch( std::vector<event::Event*> events ) {
 			auto* obj = VALUEEXT( gse::value::Object, GSE_CALL, event->GetData() );
 			const gse::value::function_arguments_t args { obj };
 			event::EventHandler* handler = nullptr;
-			{ std::lock_guard guard( m_event_handlers_mutex ); const auto it = m_event_handlers.find( event->GetEventName() ); if ( it != m_event_handlers.end() ) { handler = it->second; } }
+			{
+				std::lock_guard guard( m_event_handlers_mutex );
+				const auto it = m_event_handlers.find( event->GetEventName() );
+				if ( it != m_event_handlers.end() ) { handler = it->second; }
+			}
 			bool success = false;
 			std::string error;
 			const auto prior_faction_events = m_faction_events.size();
 			try {
-				if ( event->local_input_turn && ( event->submitted_while_covered || m_hotseat_covered ||
-					event->GetCaller() != m_slot_num || event->local_input_turn != GetTurnId() ) ) {
+				if ( event->local_input_turn && ( event->submitted_while_covered || m_hotseat_covered || event->GetCaller() != m_slot_num || event->local_input_turn != GetTurnId() ) ) {
 					error = "Open the current local turn before issuing orders";
-				} else if ( !IsOpeningEventAllowed( event->GetEventName() ) ) { error = "Confirm the opening before issuing gameplay commands"; }
+				}
+				else if ( !IsOpeningEventAllowed( event->GetEventName() ) ) { error = "Confirm the opening before issuing gameplay commands"; }
 				else if ( !handler ) { error = "Unknown event: " + event->GetEventName(); }
 				else {
 					std::unique_ptr< const std::string > rejected( handler->Validate( GSE_CALL, args ) );
@@ -1909,7 +2146,10 @@ void Game::ProcessEventBatch( std::vector<event::Event*> events ) {
 						gse::Value* resolved = nullptr;
 						if ( handler->HasResolve() ) {
 							resolved = handler->Resolve( GSE_CALL, args );
-							if ( resolved ) { event->SetResolved( resolved ); obj->Set( "resolved", resolved, GSE_CALL ); }
+							if ( resolved ) {
+								event->SetResolved( resolved );
+								obj->Set( "resolved", resolved, GSE_CALL );
+							}
 						}
 						const auto wire = m_state->m_connection ? event->Serialize().ToString() : std::string{};
 						gse::Value* applied = nullptr;
@@ -1929,21 +2169,30 @@ void Game::ProcessEventBatch( std::vector<event::Event*> events ) {
 						const bool process_now = !handler->HasResolve() || event->GetSource() != event::Event::ES_LOCAL;
 						if ( handler->HasResolve() && process_now ) {
 							auto* resolved = event->GetResolved();
-							ASSERT( resolved, "server sent unresolved event" ); obj->Set( "resolved", resolved, GSE_CALL );
+							ASSERT( resolved, "server sent unresolved event" );
+							obj->Set( "resolved", resolved, GSE_CALL );
 						}
 						const auto wire = event->GetSource() == event::Event::ES_LOCAL ? event->Serialize().ToString() : std::string{};
 						gse::Value* rollback = nullptr;
-						if ( process_now ) { WithRW( [ & ]() { rollback = apply(); } ); }
+						if ( process_now ) {
+							WithRW( [ & ]() { rollback = apply(); } );
+						}
 						if ( event->GetSource() == event::Event::ES_LOCAL ) {
 							std::lock_guard guard( m_events_waiting_for_responses_mutex );
 							ASSERT( !m_events_waiting_for_responses.count( event->GetId() ), "event already waiting for response" );
 							m_events_waiting_for_responses.emplace( event->GetId(), event_waiting_for_response_t { event, rollback, process_now } );
 							m_state->m_connection->SendSerializedGameEvent( event->GetCaller(), event->GetEventName(), wire );
 						}
-						else { FinalizeAcceptedEvent( event, rollback ); PresentWorkshopNotice( GSE_CALL, event, rollback ); }
+						else {
+							FinalizeAcceptedEvent( event, rollback );
+							PresentWorkshopNotice( GSE_CALL, event, rollback );
+						}
 					}
 				}
-			} catch ( const std::exception& failure ) { error = failure.what(); }
+			}
+			catch ( const std::exception& failure ) {
+				error = failure.what();
+			}
 			if ( !error.empty() ) {
 				MTModule::Log( "Event rejected: " + error );
 				if ( !success && m_state->IsMaster() && m_state->m_connection && event->GetCaller() != 0 ) { m_state->m_connection->AsServer()->SendGameEventResponse( event->GetCaller(), event->GetId(), false, nullptr ); }
@@ -2026,7 +2275,7 @@ void Game::InitGame( MT_Response& response, const bool interactive_opening, MT_C
 	ASSERT( !m_state || !m_state->m_connection || m_game_state == GS_NONE, "multiplayer game already initializing or running" );
 	ASSERT( m_game_state == GS_NONE, "game still initializing" );
 
-	m_opening_phase = interactive_opening && !m_state->m_settings.global.rules.Enabled(rules::CustomRule::LookFirst) ? OPENING_PREPARING : OPENING_NONE;
+	m_opening_phase = interactive_opening && !m_state->m_settings.global.rules.Enabled( rules::CustomRule::LookFirst ) ? OPENING_PREPARING : OPENING_NONE;
 	m_auto_end_turn = interactive_opening;
 	m_opening_first_turn_dispatched = m_opening_first_turn_applied = false;
 	m_opening_base = nullptr; m_opening_base_id = 0; ++m_opening_session;
@@ -2160,8 +2409,9 @@ void Game::InitGame( MT_Response& response, const bool interactive_opening, MT_C
 					buf.WriteString( m_research.Serialize().ToString() );
 					buf.WriteString( m_diplomacy.Serialize().ToString() );
 					buf.WriteString( m_council.Serialize().ToString() );
-					m_relationships.Write(buf);
-					buf.WriteString( "victory-v1" ); buf.WriteString( m_victory.Serialize().ToString() );
+					m_relationships.Write( buf );
+					buf.WriteString( "victory-v1" );
+					buf.WriteString( m_victory.Serialize().ToString() );
 
 					return buf.ToString();
 				};
@@ -2416,7 +2666,8 @@ void Game::InitGame( MT_Response& response, const bool interactive_opening, MT_C
 									const auto extension = buf.ReadString();
 									if ( extension == "relationships-v1" || extension == "relationships-v2" ) {
 										relationships = social::Relationships::Read( buf, extension, tile_count, diplomacy.state );
-									} else {
+									}
+									else {
 										diplomacy.Deserialize( extension, m_map->GetWidth(), m_map->GetHeight() );
 										if ( buf.lenr != buf.lenw ) { council.Deserialize( buf.ReadString() ); }
 										if ( buf.lenr != buf.lenw ) {
@@ -2567,7 +2818,8 @@ void Game::ResetGame() {
 
 	m_current_turn.Reset();
 	m_has_started_turn = false;
-	m_hotseat_covered = false; m_hotseat_passwords = {};
+	m_hotseat_covered = false;
+	m_hotseat_passwords = {};
 	m_opening_phase = OPENING_NONE; m_opening_base = nullptr; m_opening_base_id = 0; m_auto_end_turn = false; m_opening_first_turn_dispatched = m_opening_first_turn_applied = false; ++m_opening_session;
 	m_is_turn_complete = false;
 
@@ -2617,7 +2869,7 @@ const std::string Game::GenerateEventId() {
 	return std::to_string( m_slot_num ) + "_" + std::to_string( ++m_next_event_id );
 }
 
-void Game::StageSavedWorld( std::shared_ptr<const persistence::SavedWorld> archive ) {
+void Game::StageSavedWorld( std::shared_ptr< const persistence::SavedWorld > archive ) {
 	std::lock_guard guard( m_startup_mutex );
 	if ( !archive || !m_state || m_game_state != GS_NONE ) { THROW( "Load needs a fresh game session" ); }
 	archive->RestoreRoster( *m_state );
@@ -2638,7 +2890,10 @@ void Game::TryAutosave() {
 	try {
 		auto save = persistence::SavedWorld::Capture( *this );
 		save.RotateAutosaves( persistence::SavedWorld::Directory( persistence::SavedWorld::Kind::Automatic ) );
-	} catch ( const std::exception& error ) { Message( "Autosave failed: " + std::string( error.what() ) ); }
+	}
+	catch ( const std::exception& error ) {
+		Message( "Autosave failed: " + std::string( error.what() ) );
+	}
 }
 
 void Game::SetState( State* const state ) {

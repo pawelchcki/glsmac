@@ -1,8 +1,8 @@
 #pragma once
 
+#include "game/backend/map/tile/Tile.h"
 #include <array>
 #include <string_view>
-#include "game/backend/map/tile/Tile.h"
 
 namespace game::backend::editor {
 
@@ -11,37 +11,40 @@ namespace game::backend::editor {
 // GLSMAC representations are included. Altitudes are absent from this trace.
 inline void PrepareDogpileTile( map::tile::Tile& square ) {
 	using namespace map::tile;
-	struct Cell { feature_t features; terraforming_t improvements; };
+	struct Cell {
+		feature_t features;
+		terraforming_t improvements;
+	};
 	static constexpr Cell palette[] = {
-		{ FEATURE_NONE, TERRAFORMING_NONE }, // A
-		{ FEATURE_RIVER, TERRAFORMING_NONE }, // B
-		{ FEATURE_XENOFUNGUS, TERRAFORMING_NONE }, // C
-		{ FEATURE_XENOFUNGUS | FEATURE_MONOLITH, TERRAFORMING_NONE }, // D
-		{ FEATURE_UNITY_POD, TERRAFORMING_NONE }, // E
-		{ FEATURE_XENOFUNGUS | FEATURE_UNITY_POD, TERRAFORMING_NONE }, // F
-		{ FEATURE_NONE, TERRAFORMING_FARM | TERRAFORMING_SOLAR }, // G
-		{ FEATURE_NONE, TERRAFORMING_FARM }, // H
-		{ FEATURE_NONE, TERRAFORMING_FOREST }, // I
-		{ FEATURE_NONE, TERRAFORMING_SENSOR }, // J
-		{ FEATURE_XENOFUNGUS, TERRAFORMING_ROAD }, // K
-		{ FEATURE_NONE, TERRAFORMING_ROAD | TERRAFORMING_MINE }, // L
-		{ FEATURE_NONE, TERRAFORMING_ROAD }, // M
-		{ FEATURE_NONE, TERRAFORMING_ROAD | TERRAFORMING_SENSOR }, // N
-		{ FEATURE_RIVER, TERRAFORMING_ROAD }, // O
-		{ FEATURE_NONE, TERRAFORMING_ROAD | TERRAFORMING_FARM | TERRAFORMING_SOLAR }, // P
-		{ FEATURE_MONOLITH, TERRAFORMING_ROAD }, // Q
-		{ FEATURE_RIVER, TERRAFORMING_FARM | TERRAFORMING_SOLAR }, // R
-		{ FEATURE_RIVER, TERRAFORMING_ROAD | TERRAFORMING_FARM }, // S
-		{ FEATURE_MONOLITH, TERRAFORMING_NONE }, // T
-		{ FEATURE_XENOFUNGUS | FEATURE_RIVER, TERRAFORMING_NONE }, // U
-		{ FEATURE_NONE, TERRAFORMING_ROAD | TERRAFORMING_FARM }, // V
-		{ FEATURE_NONE, TERRAFORMING_ROAD | TERRAFORMING_FOREST }, // W
-		{ FEATURE_RIVER, TERRAFORMING_FOREST }, // X
-		{ FEATURE_GARLAND_CRATER, TERRAFORMING_NONE }, // Y
-		{ FEATURE_RIVER, TERRAFORMING_SENSOR }, // Z
-		{ FEATURE_NONE, TERRAFORMING_SOLAR }, // a
-		{ FEATURE_RIVER | FEATURE_UNITY_POD, TERRAFORMING_NONE }, // b
-		{ FEATURE_XENOFUNGUS | FEATURE_GARLAND_CRATER, TERRAFORMING_NONE }, // c
+		{ FEATURE_NONE, TERRAFORMING_NONE },                                         // A
+		{ FEATURE_RIVER, TERRAFORMING_NONE },                                        // B
+		{ FEATURE_XENOFUNGUS, TERRAFORMING_NONE },                                   // C
+		{ FEATURE_XENOFUNGUS | FEATURE_MONOLITH, TERRAFORMING_NONE },                // D
+		{ FEATURE_UNITY_POD, TERRAFORMING_NONE },                                    // E
+		{ FEATURE_XENOFUNGUS | FEATURE_UNITY_POD, TERRAFORMING_NONE },               // F
+		{ FEATURE_NONE, TERRAFORMING_FARM | TERRAFORMING_SOLAR },                    // G
+		{ FEATURE_NONE, TERRAFORMING_FARM },                                         // H
+		{ FEATURE_NONE, TERRAFORMING_FOREST },                                       // I
+		{ FEATURE_NONE, TERRAFORMING_SENSOR },                                       // J
+		{ FEATURE_XENOFUNGUS, TERRAFORMING_ROAD },                                   // K
+		{ FEATURE_NONE, TERRAFORMING_ROAD | TERRAFORMING_MINE },                     // L
+		{ FEATURE_NONE, TERRAFORMING_ROAD },                                         // M
+		{ FEATURE_NONE, TERRAFORMING_ROAD | TERRAFORMING_SENSOR },                   // N
+		{ FEATURE_RIVER, TERRAFORMING_ROAD },                                        // O
+		{ FEATURE_NONE, TERRAFORMING_ROAD | TERRAFORMING_FARM | TERRAFORMING_SOLAR },// P
+		{ FEATURE_MONOLITH, TERRAFORMING_ROAD },                                     // Q
+		{ FEATURE_RIVER, TERRAFORMING_FARM | TERRAFORMING_SOLAR },                   // R
+		{ FEATURE_RIVER, TERRAFORMING_ROAD | TERRAFORMING_FARM },                    // S
+		{ FEATURE_MONOLITH, TERRAFORMING_NONE },                                     // T
+		{ FEATURE_XENOFUNGUS | FEATURE_RIVER, TERRAFORMING_NONE },                   // U
+		{ FEATURE_NONE, TERRAFORMING_ROAD | TERRAFORMING_FARM },                     // V
+		{ FEATURE_NONE, TERRAFORMING_ROAD | TERRAFORMING_FOREST },                   // W
+		{ FEATURE_RIVER, TERRAFORMING_FOREST },                                      // X
+		{ FEATURE_GARLAND_CRATER, TERRAFORMING_NONE },                               // Y
+		{ FEATURE_RIVER, TERRAFORMING_SENSOR },                                      // Z
+		{ FEATURE_NONE, TERRAFORMING_SOLAR },                                        // a
+		{ FEATURE_RIVER | FEATURE_UNITY_POD, TERRAFORMING_NONE },                    // b
+		{ FEATURE_XENOFUNGUS | FEATURE_GARLAND_CRATER, TERRAFORMING_NONE },          // c
 	};
 	static constexpr std::array< std::string_view, 64 > rows = {
 		"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
@@ -110,11 +113,11 @@ inline void PrepareDogpileTile( map::tile::Tile& square ) {
 		"AAAAAAAAAAAAAAAAAAAABAAAAAAAAAAA",
 	};
 	static constexpr std::string_view codes = "ABCDEFGHIJKLMNOPQRSTUVWXYZabc";
-	const auto [x,y] = square.coord;
-	const auto& cell = palette[codes.find( rows.at( y )[x / 2] )];
+	const auto [ x, y ] = square.coord;
+	const auto& cell = palette[ codes.find( rows.at( y )[ x / 2 ] ) ];
 	square.features = cell.features;
 	square.terraforming = cell.improvements;
 	square.Update();
 }
 
-}
+}// namespace game::backend::editor

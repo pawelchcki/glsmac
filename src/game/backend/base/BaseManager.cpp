@@ -1,23 +1,23 @@
 #include "BaseManager.h"
 
-#include "game/backend/Game.h"
-#include "game/backend/map/Map.h"
-#include "game/backend/State.h"
 #include "game/backend/Bindings.h"
-#include "game/backend/slot/Slots.h"
+#include "game/backend/Game.h"
 #include "game/backend/Player.h"
+#include "game/backend/State.h"
 #include "game/backend/faction/Faction.h"
+#include "game/backend/map/Map.h"
+#include "game/backend/slot/Slots.h"
 
 #include "Base.h"
-#include "PopDef.h"
 #include "FacilityDef.h"
+#include "PopDef.h"
 #include "SecretProjects.h"
-#include <algorithm>
 #include "game/backend/technology/Table.h"
+#include "game/backend/unit/Def.h"
+#include "game/backend/unit/UnitManager.h"
 #include "production/Facility.h"
 #include "production/Unit.h"
-#include "game/backend/unit/UnitManager.h"
-#include "game/backend/unit/Def.h"
+#include <algorithm>
 
 #include "gse/context/Context.h"
 #include "gse/callable/Native.h"
@@ -298,7 +298,7 @@ void BaseManager::ProcessUnprocessed( GSE_CALLABLE ) {
 void BaseManager::RecreateView( const Base* object ) {
 	// Update owner badges, selection membership and position as one replacement.
 	const auto pending = m_base_updates.find( object->m_id );
-	if ( pending == m_base_updates.end() || !(pending->second.ops & BUO_SPAWN) ) {
+	if ( pending == m_base_updates.end() || !( pending->second.ops & BUO_SPAWN ) ) {
 		FrontendRequest remove( FrontendRequest::FR_BASE_DESPAWN );
 		remove.data.base_despawn.base_id = object->m_id;
 		m_game->AddFrontendRequest( remove );
@@ -361,59 +361,56 @@ void BaseManager::PushUpdates() {
 
 WRAPIMPL_BEGIN( BaseManager )
 	WRAPIMPL_PROPS
-	WRAPIMPL_TRIGGERS
-		{ "get_editable_facilities", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 0 );
-			std::vector<const FacilityDef*> definitions;
-			for ( const auto& [id, def] : m_base_facilitydefs ) {
-				if ( !IsSecretProject( id ) ) { definitions.push_back( def ); }
+	WRAPIMPL_TRIGGERS{ "get_editable_facilities", NATIVE_CALL( this ){ N_EXPECT_ARGS( 0 );
+	std::vector< const FacilityDef* > definitions;
+	for ( const auto& [ id, def ] : m_base_facilitydefs ) {
+		if ( !IsSecretProject( id ) ) { definitions.push_back( def ); }
+	}
+	std::ranges::sort( definitions, []( const auto* a, const auto* b ) {
+		return std::tie( a->m_render_info.file, a->m_id ) < std::tie( b->m_render_info.file, b->m_id );
+	} );
+	gse::value::array_elements_t rows;
+	for ( const auto* def : definitions ) {
+		rows.push_back( VALUEEXT( gse::value::Object, GSE_CALL, { { "id", VALUE( gse::value::String, , def->m_id ) }, { "name", VALUE( gse::value::String, , def->m_name ) } } ) );
+	}
+	return VALUE( gse::value::Array, , rows );
+	} )
+	}
+	,
+		{ "define_pop",
+		  NATIVE_CALL( this ){
+
+			  m_game->CheckRW( GSE_CALL );
+
+	N_EXPECT_ARGS( 2 );
+	N_GETVALUE( id, 0, String );
+	N_GETVALUE( def, 1, Object );
+
+	N_GETPROP( name, def, "name", String );
+
+	render_infos_t rh = {};
+	render_infos_t rp = {};
+	const auto& f_read_renders = [ &def, &arg, &gc_space, &ctx, &si, &ep, &getprop_val, &obj_it ]( const std::string& key, render_infos_t& out ) {
+		N_GETPROP( renders, def, key, Array );
+		out.reserve( renders.size() );
+		for ( const auto& v : renders ) {
+			if ( v->type != gse::VT_OBJECT ) {
+				GSE_ERROR( gse::EC.INVALID_CALL, "Pop render elements must be objects" );
 			}
-			std::ranges::sort( definitions, []( const auto* a, const auto* b ) {
-				return std::tie( a->m_render_info.file, a->m_id ) < std::tie( b->m_render_info.file, b->m_id );
-			} );
-			gse::value::array_elements_t rows;
-			for ( const auto* def : definitions ) {
-				rows.push_back( VALUEEXT( gse::value::Object, GSE_CALL, {
-					{ "id", VALUE( gse::value::String,, def->m_id ) }, { "name", VALUE( gse::value::String,, def->m_name ) }
-				} ) );
-			}
-			return VALUE( gse::value::Array,, rows );
-		} ) },
-		{
-			"define_pop",
-			NATIVE_CALL( this ) {
+			const auto* obj = (gse::value::Object*)v;
+			const auto& ov = obj->value;
+			const auto r = RenderInfo::FromValue( GSE_CALL, ov );
+			out.push_back( r );
+		}
+	};
+	f_read_renders( "renders_human", rh );
+	f_read_renders( "renders_progenitor", rp );
 
-				m_game->CheckRW( GSE_CALL );
-
-				N_EXPECT_ARGS( 2 );
-				N_GETVALUE( id, 0, String );
-				N_GETVALUE( def, 1, Object );
-
-				N_GETPROP( name, def, "name", String );
-
-				render_infos_t rh = {};
-				render_infos_t rp = {};
-				const auto& f_read_renders = [ &def, &arg, &gc_space, &ctx, &si, &ep, &getprop_val, &obj_it ]( const std::string& key, render_infos_t& out ) {
-					N_GETPROP( renders, def, key, Array );
-					out.reserve( renders.size() );
-					for ( const auto& v : renders ) {
-						if ( v->type != gse::VT_OBJECT ) {
-							GSE_ERROR( gse::EC.INVALID_CALL, "Pop render elements must be objects" );
-						}
-						const auto* obj = (gse::value::Object*)v;
-						const auto& ov = obj->value;
-						const auto r = RenderInfo::FromValue( GSE_CALL, ov );
-						out.push_back( r );
-					}
-				};
-				f_read_renders( "renders_human", rh );
-				f_read_renders( "renders_progenitor", rp );
-
-				PopDef::pop_flags_t flags = PopDef::PF_NONE;
-				N_GETPROP_OPT( bool, can_work_tiles, def, "tile_worker", Bool, false );
-				if ( can_work_tiles ) {
-					flags |= PopDef::PF_TILE_WORKER;
-				}
+	PopDef::pop_flags_t flags = PopDef::PF_NONE;
+	N_GETPROP_OPT( bool, can_work_tiles, def, "tile_worker", Bool, false );
+	if ( can_work_tiles ) {
+		flags |= PopDef::PF_TILE_WORKER;
+	}
 
 				DefinePop( new PopDef( id, name, rh, rp, flags ) );
 
@@ -562,8 +559,7 @@ WRAPIMPL_BEGIN( BaseManager )
 					tile,
 					name,
 					facilities,
-					{}
-				);
+					{} );
 
 				base->m_production = initial_production;
 				SpawnBase( GSE_CALL, base );
@@ -638,9 +634,10 @@ void BaseManager::Serialize( types::Buffer& buf, bool include_actors ) const {
 
 	Log( "Serializing " + std::to_string( m_bases.size() ) + " bases" );
 	buf.WriteInt( include_actors ? m_bases.size() : 0 );
-	if ( include_actors ) for ( const auto& it : m_bases ) {
-		buf.WriteString( Base::Serialize( it.second ).ToString() );
-	}
+	if ( include_actors )
+		for ( const auto& it : m_bases ) {
+			buf.WriteString( Base::Serialize( it.second ).ToString() );
+		}
 	buf.WriteInt( Base::GetNextId() );
 
 	Log( "Saved next base id: " + std::to_string( Base::GetNextId() ) );

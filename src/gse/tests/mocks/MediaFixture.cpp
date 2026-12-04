@@ -15,20 +15,20 @@ namespace gse::tests::mocks {
 // Supply callback storage without opening a device. AddActor and Mix are
 // the same implementations the SDL audio callback calls in the game.
 struct OfflineMixer {
-	std::array<AUDIO_SAMPLE_TYPE, AUDIO_SAMPLES * AUDIO_CHANNELS> scratch{};
-	std::array<AUDIO_MIX_TYPE, AUDIO_SAMPLES * AUDIO_CHANNELS> sum{};
+	std::array< AUDIO_SAMPLE_TYPE, AUDIO_SAMPLES * AUDIO_CHANNELS > scratch{};
+	std::array< AUDIO_MIX_TYPE, AUDIO_SAMPLES * AUDIO_CHANNELS > sum{};
 	audio::sdl2::SDL2 device;
 	OfflineMixer() {
 		device.m_buffer_length = scratch.size();
-		device.m_buffer_size = sizeof(scratch);
-		device.m_mix_buffer_size = sizeof(sum);
+		device.m_buffer_size = sizeof( scratch );
+		device.m_mix_buffer_size = sizeof( sum );
 		device.m_buffer = scratch.data();
 		device.m_mix_buffer = sum.data();
 		device.m_is_sound_enabled = true;
 	}
 	void RenderBlock() {
-		std::array<AUDIO_SAMPLE_TYPE, AUDIO_SAMPLES * AUDIO_CHANNELS> output{};
-		device.Mix( reinterpret_cast<uint8_t*>( output.data() ), sizeof(output) );
+		std::array< AUDIO_SAMPLE_TYPE, AUDIO_SAMPLES * AUDIO_CHANNELS > output{};
+		device.Mix( reinterpret_cast< uint8_t* >( output.data() ), sizeof( output ) );
 	}
 	audio::PcmMonitor::Window Capture() {
 		if ( !device.StartMonitor() ) { throw std::runtime_error( "PCM monitor failed to arm" ); }
@@ -59,13 +59,16 @@ audio::PcmMonitor::Window SampleVoiceWindow( const std::string& path, int window
 	CueLoader loader;
 	scene::actor::Sound voice( "research.voice", loader.Load( path ) );
 	OfflineMixer mixer;
-	if ( window >= 0 ) { voice.Play(); mixer.device.AddActor( &voice ); }
+	if ( window >= 0 ) {
+		voice.Play();
+		mixer.device.AddActor( &voice );
+	}
 	if ( window == 1 ) { mixer.Capture(); }
 	return mixer.Capture();
 }
 
 audio::PcmMonitor::Window SampleMapAudio( const std::string& music, const std::string& effect, bool main_on,
-	bool music_on, bool sfx_on, bool moved ) {
+										  bool music_on, bool sfx_on, bool moved ) {
 	// Render one second from the actual candidate cues and scene actors.
 	// The output tap is before the OS device. It uses the engine's mono rate.
 	CueLoader loader;
@@ -77,7 +80,7 @@ audio::PcmMonitor::Window SampleMapAudio( const std::string& music, const std::s
 	using Sound = scene::actor::Sound;
 	const auto saved_music = Sound::MusicEnabled();
 	const auto saved_sfx = Sound::EffectsEnabled();
-	util::FinallyGuard restore( [=]() {
+	util::FinallyGuard restore( [ = ]() {
 		Sound::SetMusicEnabled( saved_music );
 		Sound::SetEffectsEnabled( saved_sfx );
 		Sound::SetChannelVolumes( true, 127, 95, 63, 85 );
@@ -97,4 +100,4 @@ audio::PcmMonitor::Window SampleMapAudio( const std::string& music, const std::s
 	return mixer.Capture();
 }
 
-}
+}// namespace gse::tests::mocks

@@ -35,4 +35,4 @@ struct Catalog {
 	static int64_t Slot( const std::string& choice );
 };
 
-}
+}// namespace game::backend::workshop

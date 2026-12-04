@@ -6,17 +6,17 @@
 #include "Unit.h"
 #include "PrototypeCost.h"
 
+#include "game/backend/Bindings.h"
 #include "game/backend/Game.h"
+#include "game/backend/Player.h"
+#include "game/backend/State.h"
+#include "game/backend/animation/AnimationManager.h"
 #include "game/backend/base/Base.h"
 #include "game/backend/base/BaseManager.h"
 #include "game/backend/base/UnitSupport.h"
 #include "game/backend/map/Map.h"
-#include "game/backend/animation/AnimationManager.h"
-#include "game/backend/State.h"
-#include "game/backend/Bindings.h"
 #include "game/backend/slot/Slots.h"
 #include "game/backend/unit/SpriteRender.h"
-#include "game/backend/Player.h"
 
 #include "gse/context/Context.h"
 #include "gse/callable/Native.h"
@@ -240,7 +240,7 @@ bool UnitManager::HasReadyUnit( const size_t owner_id ) const {
 void UnitManager::RecreateView( const Unit* object ) {
 	// Update owner badges, selection membership and position as one replacement.
 	const auto pending = m_unit_updates.find( object->m_id );
-	if ( pending == m_unit_updates.end() || !(pending->second.ops & UUO_SPAWN) ) {
+	if ( pending == m_unit_updates.end() || !( pending->second.ops & UUO_SPAWN ) ) {
 		FrontendRequest remove( FrontendRequest::FR_UNIT_DESPAWN );
 		remove.data.unit_despawn.unit_id = object->m_id;
 		m_game->AddFrontendRequest( remove );
@@ -335,55 +335,59 @@ WRAPIMPL_BEGIN( UnitManager )
 				if ( owner_id < 0 || static_cast< uint64_t >( owner_id ) >= manager->m_game->GetState()->m_slots->GetSlots().size() ) { GSE_ERROR( gse::EC.INVALID_CALL, "Unknown unit owner" ); }
 				return VALUE( gse::value::Bool,, manager->HasReadyUnit( static_cast< size_t >( owner_id ) ) );
 			} )
-		},
-		{ "supported_units", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 1 ); N_GETVALUE( home, 0, Int );
-			const auto* city = home > 0 && m_game->GetBM() ? m_game->GetBM()->GetBase(home) : nullptr;
+			}
+			,
+				{ "supported_units", NATIVE_CALL( this ){ N_EXPECT_ARGS( 1 );
+			N_GETVALUE( home, 0, Int );
+			const auto* city = home > 0 && m_game->GetBM() ? m_game->GetBM() -> GetBase( home ) : nullptr;
 			gse::value::array_elements_t result;
-			for ( const auto& [id, unit] : m_units ) {
+			for ( const auto& [ id, unit ] : m_units ) {
 				if ( city && city->m_owner == unit->m_owner && unit->GetTerraformHome() == home ) { result.push_back( unit->Wrap( GSE_CALL ) ); }
 			}
-			return VALUE( gse::value::Array,, result );
-		} ) },
-		{ "ordinary_support", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS( 1 ); N_GETVALUE( home, 0, Int );
-			const auto* city = home > 0 && m_game->GetBM() ? m_game->GetBM()->GetBase(home) : nullptr;
+			return VALUE( gse::value::Array, , result );
+			} )
+			}
+			,
+				{ "ordinary_support", NATIVE_CALL( this ){ N_EXPECT_ARGS( 1 );
+			N_GETVALUE( home, 0, Int );
+			const auto* city = home > 0 && m_game->GetBM() ? m_game->GetBM() -> GetBase( home ) : nullptr;
 			int64_t count = 0;
-			for ( const auto& [id, unit] : m_units ) {
-				if ( city && city->m_owner == unit->m_owner && unit->GetTerraformHome() == home && base::RequiresMineralSupport(*unit) ) { ++count; }
+			for ( const auto& [ id, unit ] : m_units ) {
+				if ( city && city->m_owner == unit->m_owner && unit->GetTerraformHome() == home && base::RequiresMineralSupport( *unit ) ) { ++count; }
 			}
-			return VALUE( gse::value::Int,, count );
-		} ) },
-		{ "get_units", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS(0); gse::value::array_elements_t result;
-			for (const auto& entry : m_units) { result.push_back(entry.second->Wrap(GSE_CALL)); }
-			return VALUE(gse::value::Array,, result);
-		} ) },
-		{ "get_units_of_type", NATIVE_CALL( this ) {
-			N_EXPECT_ARGS(1); N_GETVALUE(id, 0, String);
+			return VALUE( gse::value::Int, , count );
+			} )
+			}
+			,
+				{ "get_units", NATIVE_CALL( this ){ N_EXPECT_ARGS( 0 );
 			gse::value::array_elements_t result;
-			for (const auto& [number, unit] : m_units) {
-				if (unit->m_def->m_id == id) { result.push_back(unit->Wrap(GSE_CALL)); }
+			for ( const auto& entry : m_units ) { result.push_back( entry.second->Wrap( GSE_CALL ) ); }
+			return VALUE( gse::value::Array, , result );
+			} )
 			}
-			return VALUE(gse::value::Array,, result);
-		} ) },
-		{
-			"get_prototype_base_cost", NATIVE_CALL( this ) {
-				N_EXPECT_ARGS( 8 );
-				N_GETVALUE( chassis_cost, 0, Int );
-				N_GETVALUE( triad, 1, Int );
-				N_GETVALUE( missile, 2, Bool );
-				N_GETVALUE( offense, 3, Int );
-				N_GETVALUE( weapon_mode, 4, Int );
-				N_GETVALUE( weapon_cost, 5, Int );
-				N_GETVALUE( armor_cost, 6, Int );
-				N_GETVALUE( reactor, 7, Int );
-				if ( chassis_cost < 1 || chassis_cost > 32 || triad < 0 || triad > 2 ||
-					offense < -1 || offense > 127 || weapon_mode < 0 || weapon_mode > 14 ||
-					weapon_cost < 1 || weapon_cost > 32 || armor_cost < 1 || armor_cost > 32 ||
-					reactor < 1 || reactor > 4 ) {
-					GSE_ERROR( gse::EC.INVALID_CALL, "Prototype component query is outside supported bounds" );
-				}
+			,
+				{ "get_units_of_type", NATIVE_CALL( this ){ N_EXPECT_ARGS( 1 );
+			N_GETVALUE( id, 0, String );
+			gse::value::array_elements_t result;
+			for ( const auto& [ number, unit ] : m_units ) {
+				if ( unit->m_def->m_id == id ) { result.push_back( unit->Wrap( GSE_CALL ) ); }
+			}
+			return VALUE( gse::value::Array, , result );
+			} )
+			}
+			,
+				{ "get_prototype_base_cost", NATIVE_CALL( this ){ N_EXPECT_ARGS( 8 );
+			N_GETVALUE( chassis_cost, 0, Int );
+			N_GETVALUE( triad, 1, Int );
+			N_GETVALUE( missile, 2, Bool );
+			N_GETVALUE( offense, 3, Int );
+			N_GETVALUE( weapon_mode, 4, Int );
+			N_GETVALUE( weapon_cost, 5, Int );
+			N_GETVALUE( armor_cost, 6, Int );
+			N_GETVALUE( reactor, 7, Int );
+			if ( chassis_cost < 1 || chassis_cost > 32 || triad < 0 || triad > 2 || offense < -1 || offense > 127 || weapon_mode < 0 || weapon_mode > 14 || weapon_cost < 1 || weapon_cost > 32 || armor_cost < 1 || armor_cost > 32 || reactor < 1 || reactor > 4 ) {
+				GSE_ERROR( gse::EC.INVALID_CALL, "Prototype component query is outside supported bounds" );
+			}
 				return VALUE( gse::value::Int,, PrototypeBaseCost( chassis_cost, triad, missile, offense, weapon_mode, weapon_cost, armor_cost, reactor ) );
 			} )
 		},
@@ -458,34 +462,34 @@ WRAPIMPL_BEGIN( UnitManager )
 
 				return VALUE( gse::value::Array,, result );
 			} )
-		},
-		{
-			"has_unit_definition", NATIVE_CALL( this ) {
-				N_EXPECT_ARGS( 1 ); N_GETVALUE( id, 0, String );
-				return VALUE( gse::value::Bool,, GetUnitDef( id ) != nullptr );
+			}
+			,
+				{ "has_unit_definition", NATIVE_CALL( this ){ N_EXPECT_ARGS( 1 );
+			N_GETVALUE( id, 0, String );
+			return VALUE( gse::value::Bool, , GetUnitDef( id ) != nullptr );
 			} )
-		},
-		{
-			"define_unit",
-			NATIVE_CALL( this ) {
+			}
+			,
+				{ "define_unit",
+				  NATIVE_CALL( this ){
 
-				m_game->CheckRW( GSE_CALL );
+					  m_game->CheckRW( GSE_CALL );
 
-				N_EXPECT_ARGS( 2 );
-				N_GETVALUE( id, 0, String );
-				N_GETVALUE( unit_def, 1, Object );
-				N_GETPROP( name, unit_def, "name", String );
-				N_GETPROP( morale, unit_def, "morale", String );
-				N_GETPROP( unit_type, unit_def, "type", String );
-				N_GETPROP_OPT_BOOL( can_terraform, unit_def, "can_terraform" );
-				N_GETPROP_OPT( int64_t, flags, unit_def, "ability_flags", Int, 0 );
-				if ( flags < 0 || flags > Def::MAX_ABILITY_FLAGS ) { GSE_ERROR( gse::EC.INVALID_CALL, "Invalid unit ability flags" ); }
-				Def::combat_t combat;
-				const auto combat_it = unit_def.find( "combat" );
-				if ( combat_it != unit_def.end() ) {
-					if ( combat_it->second->type != gse::VT_OBJECT ) { GSE_ERROR( gse::EC.INVALID_CALL, "Unit combat attributes must be an object" ); }
-					combat = Def::ParseCombat( GSE_CALL, static_cast< const gse::value::Object* >( combat_it->second )->value );
-				}
+			N_EXPECT_ARGS( 2 );
+			N_GETVALUE( id, 0, String );
+			N_GETVALUE( unit_def, 1, Object );
+			N_GETPROP( name, unit_def, "name", String );
+			N_GETPROP( morale, unit_def, "morale", String );
+			N_GETPROP( unit_type, unit_def, "type", String );
+			N_GETPROP_OPT_BOOL( can_terraform, unit_def, "can_terraform" );
+			N_GETPROP_OPT( int64_t, flags, unit_def, "ability_flags", Int, 0 );
+			if ( flags < 0 || flags > Def::MAX_ABILITY_FLAGS ) { GSE_ERROR( gse::EC.INVALID_CALL, "Invalid unit ability flags" ); }
+			Def::combat_t combat;
+			const auto combat_it = unit_def.find( "combat" );
+			if ( combat_it != unit_def.end() ) {
+				if ( combat_it->second->type != gse::VT_OBJECT ) { GSE_ERROR( gse::EC.INVALID_CALL, "Unit combat attributes must be an object" ); }
+				combat = Def::ParseCombat( GSE_CALL, static_cast< const gse::value::Object* >( combat_it->second )->value );
+			}
 				if ( can_terraform && combat.kind != "civilian" ) { GSE_ERROR( gse::EC.INVALID_CALL, "Terraforming capability requires a civilian module" ); }
 
 				if ( m_unit_defs.find( id ) != m_unit_defs.end() ) {
@@ -618,8 +622,10 @@ WRAPIMPL_BEGIN( UnitManager )
 						GSE_ERROR( gse::EC.INVALID_CALL, "Unaligned owner requires a native life design" );
 					}
 					slot = m_planet_slot.get();
-				} else {
-					N_GETPROP_UNWRAP( owner, obj, "owner", Player ); slot = owner->GetSlot();
+				}
+				else {
+					N_GETPROP_UNWRAP( owner, obj, "owner", Player );
+					slot = owner->GetSlot();
 				}
 				N_GETPROP_UNWRAP( tile, obj, "tile", map::tile::Tile );
 				N_GETPROP( morale, obj, "morale", Int );
@@ -641,8 +647,7 @@ WRAPIMPL_BEGIN( UnitManager )
 					staticdef->m_movement_per_turn,
 					morale,
 					health,
-					false
-				);
+					false );
 				SpawnUnit( GSE_CALL, unit );
 				return unit->Wrap( GSE_CALL );
 			})
@@ -688,9 +693,10 @@ void UnitManager::Serialize( types::Buffer& buf, bool include_actors ) const {
 
 	Log( "Serializing " + std::to_string( m_units.size() ) + " units" );
 	buf.WriteInt( include_actors ? m_units.size() : 0 );
-	if ( include_actors ) for ( const auto& it : m_units ) {
-		buf.WriteString( Unit::Serialize( it.second ).ToString() );
-	}
+	if ( include_actors )
+		for ( const auto& it : m_units ) {
+			buf.WriteString( Unit::Serialize( it.second ).ToString() );
+		}
 	buf.WriteInt( Unit::GetNextId() );
 
 	Log( "Saved next unit id: " + std::to_string( Unit::GetNextId() ) );
@@ -702,7 +708,7 @@ void UnitManager::Deserialize( GSE_CALLABLE, types::Buffer& buf ) {
 	ASSERT( m_units.empty(), "units not empty" );
 	ASSERT( m_unprocessed_units.empty(), "unprocessed units not empty" );
 
-	const auto read_count = [&buf]() -> size_t {
+	const auto read_count = [ &buf ]() -> size_t {
 		const auto size = buf.ReadInt();
 		if ( size < 0 || uint64_t( size ) > ( buf.lenw - buf.lenr ) / 6 ) { THROW( "Invalid unit snapshot count" ); }
 		return size;
@@ -736,7 +742,7 @@ void UnitManager::Deserialize( GSE_CALLABLE, types::Buffer& buf ) {
 	}
 
 	const auto next = buf.ReadInt();
-	if ( next <= 0 || uint64_t( next ) > std::numeric_limits<size_t>::max() || buf.lenr != buf.lenw ) { THROW( "Invalid next unit id or trailing data" ); }
+	if ( next <= 0 || uint64_t( next ) > std::numeric_limits< size_t >::max() || buf.lenr != buf.lenw ) { THROW( "Invalid next unit id or trailing data" ); }
 	Unit::SetNextId( next );
 	Log( "Restored next unit id: " + std::to_string( Unit::GetNextId() ) );
 }
@@ -833,7 +839,7 @@ const std::string* UnitManager::MoveUnitToTile( GSE_CALLABLE, Unit* unit, map::t
 	};
 	const auto unit_id = unit->m_id;
 	const auto token = ++m_next_movement_token;
-	m_pending_movements.insert_or_assign( unit_id, pending_movement_t { unit, token, m_game->m_applying_event_id } );
+	m_pending_movements.insert_or_assign( unit_id, pending_movement_t{ unit, token, m_game->m_applying_event_id } );
 	fr.data.unit_move.running_animation_id = unit->m_animation_id = am->AddAnimationCallback(
 		[ this, handle = m_ready_handle, unit_id, token, tm, tiles_to_lock, on_complete, unit, dst_tile, ctx, gc_space, ep, si ]( const size_t animation_id ) {
 			if ( *handle != this ) { return; }

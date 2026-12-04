@@ -1,10 +1,10 @@
 #pragma once
 
 #include "CustomRules.h"
+#include <cstdint>
+#include <memory>
 #include <unordered_map>
 #include <vector>
-#include <memory>
-#include <cstdint>
 
 #include "types/Serializable.h"
 #include "gse/Wrappable.h"
@@ -38,10 +38,9 @@ CLASS2( Rules, types::Serializable, gse::Wrappable )
 	int64_t GetMineralCostFactor() const;
 	void SetMineralCostFactor( int64_t factor );
 	int64_t CustomMask() const {
-		return (m_custom_rules & ~(RuleBit(CustomRule::BlindResearch) | RuleBit(CustomRule::DoOrDie))) |
-			(m_blind_research ? RuleBit(CustomRule::BlindResearch) : 0) | (m_do_or_die ? RuleBit(CustomRule::DoOrDie) : 0);
+		return ( m_custom_rules & ~( RuleBit( CustomRule::BlindResearch ) | RuleBit( CustomRule::DoOrDie ) ) ) | ( m_blind_research ? RuleBit( CustomRule::BlindResearch ) : 0 ) | ( m_do_or_die ? RuleBit( CustomRule::DoOrDie ) : 0 );
 	}
-	bool Enabled( CustomRule rule ) const { return (CustomMask() & RuleBit(rule)) != 0; }
+	bool Enabled( CustomRule rule ) const { return ( CustomMask() & RuleBit( rule ) ) != 0; }
 	bool DoOrDie() const { return m_do_or_die; }
 	bool IsBlindResearch() const { return m_blind_research; }
 	void SetBlindResearch( bool enabled ) { m_blind_research = enabled; }

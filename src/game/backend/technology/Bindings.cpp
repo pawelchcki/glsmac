@@ -145,22 +145,22 @@ gse::Value* WrapTable( GSE_CALLABLE, Table& table, Game* const write_guard ) {
 				const auto faction = GetInteger( GSE_CALL, arguments, 1, 0, 7 );
 				return VALUE( gse::value::Bool,, table.HasTech( id, faction ) );
 			} )
-		},
-		{
-			"choose_target",
-			NATIVE_CALL( &table, write_guard ) {
-				N_EXPECT_ARGS( 2 );
-				const int faction = GetInteger( GSE_CALL, arguments, 0, 1, 7 );
-				const int priorities = GetInteger( GSE_CALL, arguments, 1, 0, 15 );
-				return VALUE( gse::value::Int,, write_guard ? write_guard->ChooseCampaignResearch( table, faction, priorities ) : table.ChooseTarget( faction, priorities ) );
+			}
+			,
+				{ "choose_target",
+				  NATIVE_CALL( &table, write_guard ){
+					  N_EXPECT_ARGS( 2 );
+			const int faction = GetInteger( GSE_CALL, arguments, 0, 1, 7 );
+			const int priorities = GetInteger( GSE_CALL, arguments, 1, 0, 15 );
+			return VALUE( gse::value::Int, , write_guard ? write_guard->ChooseCampaignResearch( table, faction, priorities ) : table.ChooseTarget( faction, priorities ) );
 			} )
-		},
-		{
-			"category",
-			NATIVE_CALL( &table ) {
-				N_EXPECT_ARGS( 1 );
-				const auto id = GetInteger( GSE_CALL, arguments, 0, 0, 88 );
-				return VALUE( gse::value::Int,, table.GetCategory( id ) );
+			}
+			,
+				{ "category",
+				  NATIVE_CALL( &table ){
+					  N_EXPECT_ARGS( 1 );
+			const auto id = GetInteger( GSE_CALL, arguments, 0, 0, 88 );
+			return VALUE( gse::value::Int, , table.GetCategory( id ) );
 			} )
 		},
 		{

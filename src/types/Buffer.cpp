@@ -101,10 +101,13 @@ char* Buffer::ReadImpl( type_t need_type, char* s, uint32_t* sz, const uint32_t 
 
 	const auto* payload = dr + sizeof( type ) + sizeof( *sz );
 	checksum_t checksum = 0;
-	for ( uint32_t i = 0; i < *sz; ++i ) { checksum ^= payload[i]; }
-	if ( checksum != payload[*sz] ) { THROW( "buffer read checksum mismatch" ); }
+	for ( uint32_t i = 0; i < *sz; ++i ) { checksum ^= payload[ i ]; }
+	if ( checksum != payload[ *sz ] ) { THROW( "buffer read checksum mismatch" ); }
 	if ( *sz ) {
-		if ( !s ) { s = static_cast<char*>( malloc( *sz ) ); if ( !s ) { throw std::bad_alloc(); } }
+		if ( !s ) {
+			s = static_cast< char* >( malloc( *sz ) );
+			if ( !s ) { throw std::bad_alloc(); }
+		}
 		memcpy( s, payload, *sz );
 	}
 	lenr += overhead + *sz;
@@ -222,7 +225,10 @@ void Buffer::WriteData( const void* data, const uint32_t len ) {
 const void* Buffer::ReadData( const uint32_t len ) {
 	uint32_t sz = 0;
 	const void* val = ReadImpl( T_DATA, nullptr, &sz, len );
-	if ( sz != len ) { free( const_cast<void*>( val ) ); THROW( "buffer data read size mismatch" ); }
+	if ( sz != len ) {
+		free( const_cast< void* >( val ) );
+		THROW( "buffer data read size mismatch" );
+	}
 	return val;
 }
 

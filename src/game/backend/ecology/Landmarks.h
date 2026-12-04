@@ -32,7 +32,8 @@ public:
 		buffer.WriteString( "landmarks-v1" );
 		buffer.WriteInt( names.size() );
 		for ( const auto& [ index, name ] : names ) {
-			buffer.WriteInt( index ); buffer.WriteString( name );
+			buffer.WriteInt( index );
+			buffer.WriteString( name );
 		}
 	}
 
@@ -54,4 +55,4 @@ private:
 	std::map< int64_t, std::string > names;
 };
 
-}
+}// namespace game::backend::ecology

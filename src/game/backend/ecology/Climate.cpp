@@ -20,37 +20,36 @@ gse::Value* TileManager::EcologyState( GSE_CALLABLE, const int64_t player ) cons
 	const auto& history = GetMap( GSE_CALL )->GetTilesPtr()->ecology_history;
 	if ( player < 0 || static_cast< size_t >( player ) >= history.size() ) { GSE_ERROR( gse::EC.INVALID_CALL, "Invalid ecology player" ); }
 	return VALUEEXT( gse::value::Object, GSE_CALL, {
-		{ "clean", VALUE( gse::value::Int,, history[player].clean ) },
-		{ "accumulator", VALUE( gse::value::Int,, history[player].accumulator ) },
-	} );
+													   { "clean", VALUE( gse::value::Int, , history[ player ].clean ) },
+													   { "accumulator", VALUE( gse::value::Int, , history[ player ].accumulator ) },
+												   } );
 }
 
 void TileManager::SetEcologyHistory( GSE_CALLABLE, const int64_t player, const int64_t clean, const int64_t accumulator ) {
 	m_game->CheckRW( GSE_CALL );
 	CheckCustomMutation( GSE_CALL );
 	auto& history = GetMap( GSE_CALL )->GetTilesPtr()->ecology_history;
-	if ( player < 0 || static_cast< size_t >( player ) >= history.size() ||
-		clean < 0 || clean > INT32_MAX || accumulator < 0 || accumulator > INT32_MAX ) {
+	if ( player < 0 || static_cast< size_t >( player ) >= history.size() || clean < 0 || clean > INT32_MAX || accumulator < 0 || accumulator > INT32_MAX ) {
 		GSE_ERROR( gse::EC.INVALID_CALL, "Invalid ecology history" );
 	}
-	history[player] = { clean, accumulator };
+	history[ player ] = { clean, accumulator };
 	if ( accumulator ) { GetMap( GSE_CALL )->GetTilesPtr()->climate.last_turn = m_game->GetTurnId(); }
 }
 
 gse::Value* TileManager::ClimateState( GSE_CALLABLE ) const {
 	const auto& state = GetMap( GSE_CALL )->GetTilesPtr()->climate;
 	return VALUEEXT( gse::value::Object, GSE_CALL, {
-		{ "sea_level", VALUE( gse::value::Int,, state.sea_level ) },
-		{ "pending", VALUE( gse::value::Int,, state.pending ) },
-		{ "progress", VALUE( gse::value::Int,, state.progress ) },
-		{ "increment", VALUE( gse::value::Int,, state.increment ) },
-		{ "threshold", VALUE( gse::value::Int,, state.threshold ) },
-		{ "sunspots", VALUE( gse::value::Int,, state.sunspots ) },
-	} );
+													   { "sea_level", VALUE( gse::value::Int, , state.sea_level ) },
+													   { "pending", VALUE( gse::value::Int, , state.pending ) },
+													   { "progress", VALUE( gse::value::Int, , state.progress ) },
+													   { "increment", VALUE( gse::value::Int, , state.increment ) },
+													   { "threshold", VALUE( gse::value::Int, , state.threshold ) },
+													   { "sunspots", VALUE( gse::value::Int, , state.sunspots ) },
+												   } );
 }
 
 void TileManager::ScheduleClimate( GSE_CALLABLE, const int64_t pending, const int64_t progress,
-	const int64_t increment, const int64_t threshold, const int64_t sunspots ) {
+								   const int64_t increment, const int64_t threshold, const int64_t sunspots ) {
 	m_game->CheckRW( GSE_CALL );
 	CheckCustomMutation( GSE_CALL );
 	auto& state = GetMap( GSE_CALL )->GetTilesPtr()->climate;
@@ -60,8 +59,12 @@ void TileManager::ScheduleClimate( GSE_CALLABLE, const int64_t pending, const in
 	next.increment = increment;
 	next.threshold = threshold;
 	next.sunspots = sunspots;
-	try { next.Validate(); }
-	catch ( const std::runtime_error& error ) { GSE_ERROR( gse::EC.INVALID_CALL, error.what() ); }
+	try {
+		next.Validate();
+	}
+	catch ( const std::runtime_error& error ) {
+		GSE_ERROR( gse::EC.INVALID_CALL, error.what() );
+	}
 	state = next;
 }
 
@@ -83,8 +86,9 @@ void TileManager::AdvanceClimate( GSE_CALLABLE, const size_t turn ) {
 	if ( direction ) {
 		m_game->GetState()->TriggerObject( m_game, "sea_level_changed", ARGS_F( direction ) {
 			{ "direction", VALUE( gse::value::Int,, direction ) },
-		}; } );
-	}
+		};
+	} );
+}
 }
 
 void TileManager::AdvanceWildlife( GSE_CALLABLE, unit::Unit* unit ) {
@@ -143,21 +147,19 @@ void TileManager::ChangeSeaLevel( GSE_CALLABLE, const int64_t old_level, const i
 				if ( !bm->GetPopDef( "DOCTOR" ) ) { GSE_ERROR( gse::EC.GAME_ERROR, "Missing flooded city specialist definition" ); }
 				flooded_cities.push_back( tile->base );
 			}
-			const bool city_survives = tile->base &&
-				( tile->base->m_facilities.contains( "PRESSURE_DOME" ) || tile->base->m_pops.size() >= 2 );
+			const bool city_survives = tile->base && ( tile->base->m_facilities.contains( "PRESSURE_DOME" ) || tile->base->m_pops.size() >= 2 );
 			if ( flooded && !city_survives ) {
 				for ( const auto& [ id, occupant ] : tile->units ) {
 					if ( occupant->m_def->GetMovementType() == unit::MT_LAND ) { drowned.push_back( id ); }
 				}
 			}
 			if ( tile->is_water_tile && !water && !tile->base ) {
-				for ( const auto& [id, occupant] : tile->units ) {
+				for ( const auto& [ id, occupant ] : tile->units ) {
 					if ( occupant->m_def->GetMovementType() == unit::MT_WATER ) { drowned.push_back( id ); }
 				}
 			}
 			changes.push_back( { tile, static_cast< elevation_t >( center ), water, improvements } );
-			auto update = tile->PrepareWrappedTerrain( GSE_CALL, { static_cast< elevation_t >( center ), water,
-				tile->moisture, tile->rockiness, tile->features, tile->bonus, improvements } );
+			auto update = tile->PrepareWrappedTerrain( GSE_CALL, { static_cast< elevation_t >( center ), water, tile->moisture, tile->rockiness, tile->features, tile->bonus, improvements } );
 			wrappers.insert( wrappers.end(), std::make_move_iterator( update.begin() ), std::make_move_iterator( update.end() ) );
 			vertices.insert( tile->elevation.corners.begin(), tile->elevation.corners.end() );
 			if ( map->m_map_state ) { dirty.emplace( y, x ); }
@@ -179,7 +181,10 @@ void TileManager::ChangeSeaLevel( GSE_CALLABLE, const int64_t old_level, const i
 		city->ClearWorkedTiles();
 		if ( !city->m_facilities.contains( "PRESSURE_DOME" ) ) {
 			const auto survivors = city->m_pops.size() / 2;
-			if ( survivors == 0 ) { bm->DespawnBase( GSE_CALL, city->m_id ); continue; }
+			if ( survivors == 0 ) {
+				bm->DespawnBase( GSE_CALL, city->m_id );
+				continue;
+			}
 			city->m_facilities.emplace( "PRESSURE_DOME", dome );
 			while ( city->m_pops.size() > survivors ) { city->RemovePop( city->m_pops.rbegin()->first ); }
 		}
@@ -188,5 +193,4 @@ void TileManager::ChangeSeaLevel( GSE_CALLABLE, const int64_t old_level, const i
 	}
 	for ( const auto id : drowned ) { m_game->GetUM()->DespawnUnit( GSE_CALL, id ); }
 }
-
 }

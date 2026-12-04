@@ -42,9 +42,8 @@ sprite::Sprite* Faction::GetOverviewMarker() {
 		// Half a tile at the eight-pixel pitch. The single-color texture is
 		// constant across the centered quad, including its outer texels.
 		m_overview_marker.instanced_sprite = m_ism->GetInstancedSprite(
-			"Overview marker " + m_id, color, {0, 0}, {2, 2}, {1, 1},
-			{0.5f, 0.5f}, ZL_TERRAIN_TEXT
-		);
+			"Overview marker " + m_id, color, { 0, 0 }, { 2, 2 }, { 1, 1 },
+			{ 0.5f, 0.5f }, ZL_TERRAIN_TEXT );
 	}
 	return &m_overview_marker;
 }

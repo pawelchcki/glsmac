@@ -28,4 +28,4 @@ void Base::RestoreHeadquarters( GSE_CALLABLE ) {
 	m_previous_headquarters = 0;
 }
 
-}
+}// namespace game::backend::base

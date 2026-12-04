@@ -9,7 +9,9 @@
 #include "Types.h"
 
 namespace gse::tests::mocks { struct ProductionFixture; }
-namespace game::backend::persistence { struct SavedWorld; }
+namespace game::backend::persistence {
+struct SavedWorld;
+}
 
 namespace game {
 namespace backend {
@@ -92,7 +94,12 @@ private:
 	std::map< size_t, Unit* > m_units = {};
 	std::vector< Unit* > m_unprocessed_units = {};
 	// Transient move lifetime extends through ACK debit/continuation, after unlock.
-	struct pending_movement_t { const Unit* unit; uint64_t token; std::string event_id; bool accepted = false; };
+	struct pending_movement_t {
+		const Unit* unit;
+		uint64_t token;
+		std::string event_id;
+		bool accepted = false;
+	};
 	std::unordered_map< size_t, pending_movement_t > m_pending_movements;
 	uint64_t m_next_movement_token = 0;
 	const std::shared_ptr< UnitManager* > m_ready_handle = std::make_shared< UnitManager* >( this );

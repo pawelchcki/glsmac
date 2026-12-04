@@ -1,10 +1,20 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import test from "node:test";
-import {
-  formerWork,
-  patrolHeading,
-} from "../../scripts/game/ai-land-orders.ts";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { after, before, test } from "node:test";
+import { pathToFileURL } from "node:url";
+import { build } from "./build.mjs";
+
+let directory, formerWork, patrolHeading;
+before(async () => {
+  directory = mkdtempSync(join(tmpdir(), "glsmac-ai-land-orders-"));
+  const { manifest } = await build({ output: directory });
+  ({ formerWork, patrolHeading } = await import(
+    pathToFileURL(join(directory, manifest.root, "game/ai-land-orders.js"))
+  ));
+});
+after(() => rmSync(directory, { recursive: true, force: true }));
 
 function checkpoints(name) {
   const path = new URL(

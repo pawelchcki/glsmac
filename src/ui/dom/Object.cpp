@@ -481,10 +481,10 @@ void Object::TraceStoredProperty( const std::string& key, const gse::Value* valu
 	if ( !presentation::Get().Enabled() ) { return; }
 	if ( key == "value" && m_tag == "$Input" ) {
 		const auto masked = []( const properties_t& properties ) {
-			const auto it = properties.find("password");
-			return it != properties.end() && it->second && it->second->type == gse::VT_BOOL && static_cast<const gse::value::Bool*>(it->second)->value;
+			const auto it = properties.find( "password" );
+			return it != properties.end() && it->second && it->second->type == gse::VT_BOOL && static_cast< const gse::value::Bool* >( it->second )->value;
 		};
-		if ( masked(m_initial_properties) || masked(m_properties) ) { return; }
+		if ( masked( m_initial_properties ) || masked( m_properties ) ) { return; }
 	}
 	TraceProperty( m_dom_id, key, value );
 }

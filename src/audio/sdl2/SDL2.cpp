@@ -209,7 +209,7 @@ void SDL2::Mix( Uint8* stream, int len ) {
 		}
 	}
 	for ( size_t i = 0 ; i < m_buffer_length ; i++ ) {
-		m_buffer[ i ] = std::clamp<double>(floor(m_mix_buffer[i]), std::numeric_limits<AUDIO_SAMPLE_TYPE>::min(), std::numeric_limits<AUDIO_SAMPLE_TYPE>::max());
+		m_buffer[ i ] = std::clamp< double >( floor( m_mix_buffer[ i ] ), std::numeric_limits< AUDIO_SAMPLE_TYPE >::min(), std::numeric_limits< AUDIO_SAMPLE_TYPE >::max() );
 	}
 
 	m_monitor.Observe( m_buffer, m_buffer_length );

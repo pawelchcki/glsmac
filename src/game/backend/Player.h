@@ -6,11 +6,11 @@
 #include <memory>
 #include <map>
 
-#include "types/Serializable.h"
-#include "workshop/Catalog.h"
-#include "social/Policy.h"
 #include "base/Queue.h"
 #include "gse/Wrappable.h"
+#include "social/Policy.h"
+#include "types/Serializable.h"
+#include "workshop/Catalog.h"
 
 namespace gse::value { class Array; }
 namespace gse::tests::mocks { struct ProductionFixture; }
@@ -28,7 +28,9 @@ namespace slot {
 class Slot;
 }
 
-namespace base { class Base; }
+namespace base {
+class Base;
+}
 namespace base::production {
 class Production;
 }
@@ -118,8 +120,12 @@ private:
 	void BindQueueTemplates( GSE_CALLABLE, gse::value::object_properties_t& properties );
 	workshop::Catalog m_workshop;
 	social::State m_social;
-	struct SocialReceipt { social::State previous; int64_t energy_token, turn, previous_revision; std::string acceptance_context; };
-	std::map<int64_t, SocialReceipt> m_social_receipts;
+	struct SocialReceipt {
+		social::State previous;
+		int64_t energy_token, turn, previous_revision;
+		std::string acceptance_context;
+	};
+	std::map< int64_t, SocialReceipt > m_social_receipts;
 	int64_t m_social_sequence = 0, m_social_revision = 0;
 	void BindSocial( GSE_CALLABLE, gse::value::object_properties_t& properties );
 	social::Choices SocialChoices() const;

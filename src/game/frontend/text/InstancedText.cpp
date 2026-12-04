@@ -9,7 +9,10 @@ namespace frontend {
 namespace text {
 
 InstancedText::InstancedText( const std::string& text, InstancedFont* font, const types::Color& color, const types::Color& shadow_color )
-	: m_font(font), m_color(color), m_shadow(shadow_color), m_text( text ) {
+	: m_font( font )
+	, m_color( color )
+	, m_shadow( shadow_color )
+	, m_text( text ) {
 	m_text_sprites = font->GetSymbolSprites( m_text, color, shadow_color );
 	m_offsets = font->GetSymbolOffsets( m_text );
 	m_instance_ids.reserve( m_text_sprites.size() );
@@ -35,13 +38,13 @@ void InstancedText::ShowAt( const types::Vec3& coords ) {
 	}
 }
 
-void InstancedText::ShowCaption(const types::Vec3& tile, int pitch, bool production) {
-	if (pitch != m_caption_pitch) {
+void InstancedText::ShowCaption( const types::Vec3& tile, int pitch, bool production ) {
+	if ( pitch != m_caption_pitch ) {
 		Hide();
-		m_font->LayoutMapCaption(m_text, pitch, production, m_color, m_shadow, m_text_sprites, m_offsets);
+		m_font->LayoutMapCaption( m_text, pitch, production, m_color, m_shadow, m_text_sprites, m_offsets );
 		m_caption_pitch = pitch;
 	}
-	ShowAt(tile);
+	ShowAt( tile );
 }
 
 void InstancedText::Hide() {

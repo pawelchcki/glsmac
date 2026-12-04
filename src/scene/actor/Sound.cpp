@@ -43,8 +43,7 @@ void Sound::GetNextBuffer( uint8_t* buffer, int len ) {
 	std::memset( buffer, 0, len );
 	if ( !m_is_active || m_is_finished || !m_sound->m_buffer_size ) { return; }
 
-	const bool muted = m_is_muted || ( m_effect && !EffectsEnabled() ) ||
-		( !m_effect && m_is_repeatable && !MusicEnabled() );
+	const bool muted = m_is_muted || ( m_effect && !EffectsEnabled() ) || ( !m_effect && m_is_repeatable && !MusicEnabled() );
 	// SDL requests complete blocks even when a short cue ends in mid-block.
 	size_t left = static_cast< size_t >( len );
 	while ( left ) {
@@ -54,7 +53,10 @@ void Sound::GetNextBuffer( uint8_t* buffer, int len ) {
 		left -= count;
 		m_pos += count;
 		if ( m_pos == m_sound->m_buffer_size ) {
-			if ( !m_is_repeatable ) { Stop(); break; }
+			if ( !m_is_repeatable ) {
+				Stop();
+				break;
+			}
 			m_pos = 0;
 		}
 	}

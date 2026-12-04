@@ -37,7 +37,11 @@ CLASS2( Faction, types::Serializable, gse::Wrappable )
 	void SetStartingTechnologies( const std::vector< std::string >& technologies );
 	const std::vector< std::string >& GetStartingTechnologies() const { return m_starting_technologies; }
 
-	struct economy_bonuses_t { int64_t starting_energy = 0; bool terraform_cost_halved = false; int64_t research_per_base = 0; };
+	struct economy_bonuses_t {
+		int64_t starting_energy = 0;
+		bool terraform_cost_halved = false;
+		int64_t research_per_base = 0;
+	};
 	static economy_bonuses_t ParseEconomyBonuses( GSE_CALLABLE, const gse::value::object_properties_t& values );
 	void SetEconomyBonuses( const economy_bonuses_t& bonuses );
 	const economy_bonuses_t& GetEconomyBonuses() const { return m_economy_bonuses; }

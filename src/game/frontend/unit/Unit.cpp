@@ -1,21 +1,21 @@
-#include "ui/PresentationTrace.h"
 #include "Unit.h"
+#include "ui/PresentationTrace.h"
 
-#include "game/frontend/Game.h"
-#include "game/frontend/tile/Tile.h"
-#include "util/String.h"
-#include "game/backend/unit/Unit.h"
-#include "game/frontend/Slot.h"
-#include "UnitDef.h"
 #include "BadgeDefs.h"
 #include "SlotBadges.h"
+#include "UnitDef.h"
 #include "UnitManager.h"
+#include "game/backend/unit/Unit.h"
+#include "game/frontend/Game.h"
+#include "game/frontend/Slot.h"
 #include "game/frontend/sprite/InstancedSprite.h"
+#include "game/frontend/tile/Tile.h"
 #include "game/frontend/viewport/MapSprite.h"
 #include "scene/actor/Instanced.h"
-#include "types/mesh/Rectangle.h"
 #include "scene/actor/Sprite.h"
+#include "types/mesh/Rectangle.h"
 #include "types/texture/Texture.h"
+#include "util/String.h"
 
 namespace game {
 namespace frontend {
@@ -34,8 +34,7 @@ Unit::Unit(
 	const backend::unit::morale_t morale,
 	const std::string& morale_string,
 	const backend::unit::health_t health,
-	const backend::unit::order_t order
-)
+	const backend::unit::order_t order )
 	: TileObject( TOT_UNIT, tile )
 	, m_um( um )
 	, m_badge_defs( badge_defs )
@@ -43,14 +42,11 @@ Unit::Unit(
 	, m_def( def )
 	, m_slot_badges( m_um->GetSlotBadges( slot->GetIndex() ) )
 	, m_render(
-		{
-			render_coords,
+		  { render_coords,
 			false,
 			0,
 			{},
-			{}
-		}
-	)
+			{} } )
 	, m_owner_slot( slot->GetIndex() )
 	, m_is_owned( is_owned )
 	, m_planet_owned( slot->GetIndex() == backend::unit::PLANET_OWNER )
@@ -89,7 +85,6 @@ const size_t Unit::GetId() const {
 bool Unit::IsConcealed() const { return !m_is_owned && m_def->HasPressureHull() && m_tile && m_tile->IsWater(); }
 
 bool Unit::IsProbeTeam() const { return m_def->GetIdForObservation() == "ProbeTeam"; }
-
 
 const bool Unit::IsOwned() const {
 	return m_is_owned;
@@ -215,13 +210,14 @@ const bool Unit::IsBadgeVisible() const {
 void Unit::RefreshZoomBadge() {
 	if ( !m_render.is_rendered ) { return; }
 	if ( m_render.badge.blink.timer.IsRunning() ) {
-		SetBlinkPhase(m_render.badge.blink.lit);
+		SetBlinkPhase( m_render.badge.blink.lit );
 		return;
 	}
 	if ( m_um->Overview() ) {
-		GetSprite()->instanced_sprite->actor->SetInstance(m_render.instance_id, m_render.coords);
+		GetSprite()->instanced_sprite->actor->SetInstance( m_render.instance_id, m_render.coords );
 		HideBadge();
-	} else { ShowBadge(); }
+	}
+	else { ShowBadge(); }
 }
 
 void Unit::ShowBadge() {
@@ -231,29 +227,30 @@ void Unit::ShowBadge() {
 }
 
 void Unit::HideBadge() {
-	SetScoutHighlight(false);
+	SetScoutHighlight( false );
 	m_render.badge.def->instanced_sprite->actor->RemoveInstance( m_render.badge.instance_id );
 	m_render.badge.healthbar.def->instanced_sprite->actor->RemoveInstance( m_render.badge.healthbar.instance_id );
 }
 
 void Unit::SetScoutHighlight( bool lit ) {
-	if (!lit && !m_render.highlight) { return; }
+	if ( !lit && !m_render.highlight ) { return; }
 	sprite::InstancedSprite* next = nullptr;
 	const int pitch = m_um->GetMapTilePitch();
-	if (lit && m_um->GetSelectedUnit() == this && m_def->GetIdForObservation() == "ScoutPatrol") {
-		next = m_badge_defs->GetScoutHighlight(*GetSprite()->instanced_sprite, pitch);
+	if ( lit && m_um->GetSelectedUnit() == this && m_def->GetIdForObservation() == "ScoutPatrol" ) {
+		next = m_badge_defs->GetScoutHighlight( *GetSprite()->instanced_sprite, pitch );
 	}
-	if (m_render.highlight && m_render.highlight != next) {
-		m_render.highlight->actor->RemoveInstance(m_render.highlight_instance);
+	if ( m_render.highlight && m_render.highlight != next ) {
+		m_render.highlight->actor->RemoveInstance( m_render.highlight_instance );
 		m_render.highlight = nullptr;
 	}
-	if (next) {
+	if ( next ) {
 		const auto& pivot = next->actor->GetSpriteActor()->GetDstOffsets();
-		const auto at = viewport::MapSpriteCenter(m_render.coords, viewport::ScoutHighlightBox(pitch), pitch, pivot);
-		if (!m_render.highlight) {
-			m_render.highlight_instance = next->actor->AddInstance(at);
+		const auto at = viewport::MapSpriteCenter( m_render.coords, viewport::ScoutHighlightBox( pitch ), pitch, pivot );
+		if ( !m_render.highlight ) {
+			m_render.highlight_instance = next->actor->AddInstance( at );
 			m_render.highlight = next;
-		} else { next->actor->UpdateInstance(m_render.highlight_instance, at); }
+		}
+		else { next->actor->UpdateInstance( m_render.highlight_instance, at ); }
 	}
 }
 
@@ -281,13 +278,17 @@ void Unit::SetBlinkPhase( const bool badge_on ) {
 	auto* body = GetSprite()->instanced_sprite->actor;
 	if ( badge_on || !m_um->WholeUnitBlinks() || m_um->Overview() ) {
 		body->SetInstance( m_render.instance_id, m_render.coords );
-	} else {
+	}
+	else {
 		body->RemoveInstance( m_render.instance_id );
 	}
-	if ( badge_on ) { ShowBadge(); SetScoutHighlight(true); } else { HideBadge(); }
+	if ( badge_on ) {
+		ShowBadge();
+		SetScoutHighlight( true );
+	}
+	else { HideBadge(); }
 	PRESENTATION_EVENT( "unit.blink", std::to_string( m_id ),
-		std::string( "{\"body\":" ) + ( body->HasInstance( m_render.instance_id ) ? "true" : "false" ) +
-		",\"badge\":" + ( IsBadgeVisible() ? "true}" : "false}" ) );
+						std::string( "{\"body\":" ) + ( body->HasInstance( m_render.instance_id ) ? "true" : "false" ) + ",\"badge\":" + ( IsBadgeVisible() ? "true}" : "false}" ) );
 }
 
 void Unit::StartBadgeBlink() {
@@ -297,7 +298,7 @@ void Unit::StartBadgeBlink() {
 
 void Unit::StopBadgeBlink( const bool is_badge_shown ) {
 	m_render.badge.blink.timer.Stop();
-	SetScoutHighlight(false);
+	SetScoutHighlight( false );
 	if ( m_render.is_rendered ) { GetSprite()->instanced_sprite->actor->SetInstance( m_render.instance_id, m_render.coords ); }
 	if ( is_badge_shown ) {
 		ShowBadge();
@@ -381,7 +382,8 @@ void Unit::SetMorale( const backend::unit::morale_t morale, const std::string& n
 			previous->instanced_sprite->actor->RemoveInstance( m_render.instance_id );
 			m_render.instance_id = next->next_instance_id++;
 			next->instanced_sprite->actor->SetInstance( m_render.instance_id, m_render.coords );
-		} else { m_render.instance_id = 0; }
+		}
+		else { m_render.instance_id = 0; }
 	}
 	m_need_refresh = true;
 }
@@ -507,7 +509,7 @@ void Unit::UpdateMeshTex( meshtex_t& meshtex, const sprite::InstancedSprite* spr
 
 void Unit::SetRenderCoords( const types::Vec3& coords ) {
 	m_render.coords = coords;
-	if (m_render.highlight) { SetScoutHighlight(true); }
+	if ( m_render.highlight ) { SetScoutHighlight( true ); }
 	m_def->GetSprite( m_morale )->instanced_sprite->actor->UpdateInstance(
 		m_render.instance_id, {
 			coords.x,

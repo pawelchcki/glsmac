@@ -1,17 +1,12 @@
 #include "Game.h"
-#include "State.h"
 #include "Player.h"
 #include "Random.h"
-#include "slot/Slots.h"
+#include "State.h"
 #include "base/Base.h"
 #include "base/BaseManager.h"
 #include "base/PopDef.h"
 #include "base/SecretProjects.h"
 #include "faction/Faction.h"
-#include "unit/Unit.h"
-#include "unit/UnitManager.h"
-#include "unit/Def.h"
-#include "map/Map.h"
 #include "gse/callable/Native.h"
 #include "gse/value/Array.h"
 #include "gse/value/Bool.h"
@@ -19,9 +14,14 @@
 #include "gse/value/Int.h"
 #include "gse/value/String.h"
 #include "gse/value/Undefined.h"
+#include "map/Map.h"
+#include "slot/Slots.h"
+#include "unit/Def.h"
+#include "unit/Unit.h"
+#include "unit/UnitManager.h"
 #include <cmath>
-#include <memory>
 #include <limits>
+#include <memory>
 
 namespace game::backend {
 
@@ -35,8 +35,7 @@ std::string Game::ValidateFoundBaseUnit( const int64_t unit_id, const int64_t ca
 	if ( unit->m_def->m_id != "ColonyPod" && unit->m_def->m_id != "SeaEscapePod" && !unit->m_def->m_id.ends_with( "/colony" ) ) { return "Unit cannot found a land base"; }
 	const auto* player = unit->m_owner->GetPlayer();
 	// Offline rivals act during host upkeep after their automatic turn-complete marker.
-	const bool computer_upkeep = player->GetRole() == Player::PR_COMPUTER && m_state->IsMaster() &&
-		!m_state->m_connection && m_state->m_settings.local.game_mode == settings::LocalSettings::GM_SINGLEPLAYER;
+	const bool computer_upkeep = player->GetRole() == Player::PR_COMPUTER && m_state->IsMaster() && !m_state->m_connection && m_state->m_settings.local.game_mode == settings::LocalSettings::GM_SINGLEPLAYER;
 	if ( player->IsTurnCompleted() && !computer_upkeep ) { return "Player has completed the turn"; }
 	if ( !std::isfinite( unit->m_movement ) || unit->m_movement <= 0 || !std::isfinite( unit->m_health ) || unit->m_health <= 0 || unit->m_animation_id ) { return "Colony unit is not ready"; }
 	const auto* tile = unit->GetTile();
@@ -101,8 +100,13 @@ gse::Value* Game::FoundBase( GSE_CALLABLE, const int64_t unit_id, const int64_t 
 			gse::Value* plan_value = nullptr;
 			// A chooser describes a citizen; game mutation remains native-owned.
 			const auto write_depth = m_rw_counter.exchange( 0 );
-			try { plan_value = chooser->Run( GSE_CALL, { created->Wrap( GSE_CALL ) } ); }
-			catch ( ... ) { m_rw_counter = write_depth; throw; }
+			try {
+				plan_value = chooser->Run( GSE_CALL, { created->Wrap( GSE_CALL ) } );
+			}
+			catch ( ... ) {
+				m_rw_counter = write_depth;
+				throw;
+			}
 			m_rw_counter = write_depth;
 			if ( !plan_value || plan_value->type != gse::VT_OBJECT ) { GSE_ERROR( gse::EC.GAME_ERROR, "Citizen plan must be an object" ); }
 			const auto& plan = static_cast< gse::value::Object* >( plan_value )->value;
@@ -118,23 +122,30 @@ gse::Value* Game::FoundBase( GSE_CALLABLE, const int64_t unit_id, const int64_t 
 				if ( worked_it == plan.end() || worked_it->second->type != gse::VT_OBJECT || static_cast< gse::value::Object* >( worked_it->second )->object_class != "Tile" ) { GSE_ERROR( gse::EC.GAME_ERROR, "Worker plan needs a tile" ); }
 				worked = map::tile::Tile::Unwrap( worked_it->second );
 				bool eligible = false;
-				for ( auto* candidate : created->GetWorkableTiles( GSE_CALL )->value ) { if ( map::tile::Tile::Unwrap( candidate ) == worked ) { eligible = true; break; } }
+				for ( auto* candidate : created->GetWorkableTiles( GSE_CALL )->value ) {
+					if ( map::tile::Tile::Unwrap( candidate ) == worked ) {
+						eligible = true;
+						break;
+					}
+				}
 				if ( !eligible || worked->tiles != m_map->GetTilesPtr() || worked == tile || worked->base || worked->CustomHas( "working_pop" ) || worked->IsLocked() ) { GSE_ERROR( gse::EC.GAME_ERROR, "Worker tile is not available to this base" ); }
 			}
 			const auto& renders = created->m_faction->m_flags & faction::Faction::FF_PROGENITOR ? def->m_renders_progenitor : def->m_renders_human;
 			if ( renders.empty() || renders.size() > 256 ) { GSE_ERROR( gse::EC.GAME_ERROR, "Founding citizen has no valid render variants" ); }
 			auto* pop = created->AddPop( base::Pop( created.get(), created->m_next_pop_id++, def, m_random->GetUInt( 0, renders.size() - 1 ) ) );
-			created->CustomSet( "accumulated_nutrients", VALUE( gse::value::Int,, 0 ) );
+			created->CustomSet( "accumulated_nutrients", VALUE( gse::value::Int, , 0 ) );
 			if ( worked ) {
 				pop->CustomSet( "worked_tile", worked->Wrap( GSE_CALL ) );
 				worked->CustomSet( "working_pop", pop->Wrap( GSE_CALL ) );
 				created->m_worked_tiles.insert( worked );
-				if ( citizen == 0 ) { record.worked_x = worked->coord.x; record.worked_y = worked->coord.y; }
+				if ( citizen == 0 ) {
+					record.worked_x = worked->coord.x;
+					record.worked_y = worked->coord.y;
+				}
 			}
 		}
-		if ( unit->m_owner->GetPlayer()->GetRole() == Player::PR_COMPUTER &&
-			unit->m_owner->GetPlayer()->GetProductionChoice( "SCOUT_PATROL" ) ) {
-			created->m_production = { "SCOUT_PATROL", 10, static_cast<int64_t>(GetTurnId()) };
+		if ( unit->m_owner->GetPlayer()->GetRole() == Player::PR_COMPUTER && unit->m_owner->GetPlayer()->GetProductionChoice( "SCOUT_PATROL" ) ) {
+			created->m_production = { "SCOUT_PATROL", 10, static_cast< int64_t >( GetTurnId() ) };
 		}
 		m_bm->SpawnBase( GSE_CALL, created.get() );
 		if ( created->m_pops.size() != founding_size || created->m_facilities != starting_facilities ) { GSE_ERROR( gse::EC.GAME_ERROR, "Founding initialization changed the initial citizen or facilities" ); }
@@ -197,7 +208,7 @@ void Game::RollbackFoundBase( GSE_CALLABLE, const int64_t token, const int64_t b
 	auto* def = m_um->GetUnitDef( record.def );
 	if ( !def ) { GSE_ERROR( gse::EC.GAME_ERROR, "Colony prototype no longer exists" ); }
 	types::Buffer snapshot( record.unit_snapshot );
-	auto restored = std::unique_ptr<unit::Unit>( unit::Unit::Deserialize( GSE_CALL, snapshot, m_um ) );
+	auto restored = std::unique_ptr< unit::Unit >( unit::Unit::Deserialize( GSE_CALL, snapshot, m_um ) );
 
 	// Undo emits frontend changes, but does not invoke extensible callbacks on
 	// a half-removed object. The journal has already validated the whole undo.

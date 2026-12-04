@@ -323,12 +323,15 @@ const types::Buffer Tiles::Serialize() const {
 	if ( climate != ecology::Climate{} || history ) {
 		buf.WriteString( "climate-v1" );
 		for ( const auto value : { climate.sea_level, climate.pending, climate.progress, climate.increment,
-			climate.threshold, climate.sunspots, climate.last_turn } ) { buf.WriteInt( value ); }
+								   climate.threshold, climate.sunspots, climate.last_turn } ) { buf.WriteInt( value ); }
 	}
 
 	if ( history ) {
 		buf.WriteString( "ecology-v1" );
-		for ( const auto& item : ecology_history ) { buf.WriteInt( item.clean ); buf.WriteInt( item.accumulator ); }
+		for ( const auto& item : ecology_history ) {
+			buf.WriteInt( item.clean );
+			buf.WriteInt( item.accumulator );
+		}
 	}
 	landmarks.Write( buf );
 	return buf;
@@ -361,7 +364,7 @@ void Tiles::Deserialize( types::Buffer buf ) {
 	climate = {};
 	ecology_history = {};
 	landmarks = {};
-	if ( buf.lenr < buf.lenw ) { buf.ReadBool(); } // historical validation marker
+	if ( buf.lenr < buf.lenw ) { buf.ReadBool(); }// historical validation marker
 	bool has_climate = false, has_history = false, has_landmarks = false;
 	while ( buf.lenr < buf.lenw ) {
 		const auto section = buf.ReadString();
@@ -369,18 +372,20 @@ void Tiles::Deserialize( types::Buffer buf ) {
 			has_climate = true;
 			climate = { buf.ReadInt(), buf.ReadInt(), buf.ReadInt(), buf.ReadInt(), buf.ReadInt(), buf.ReadInt(), buf.ReadInt() };
 			climate.Validate();
-		} else if ( section == "ecology-v1" && !has_history ) {
+		}
+		else if ( section == "ecology-v1" && !has_history ) {
 			has_history = true;
 			for ( auto& item : ecology_history ) {
 				item = { buf.ReadInt(), buf.ReadInt() };
 				if ( item.clean < 0 || item.clean > INT32_MAX || item.accumulator < 0 || item.accumulator > INT32_MAX ) { THROW( "Invalid ecology history" ); }
 			}
-		} else if ( section == "landmarks-v1" && !has_landmarks ) {
+		}
+		else if ( section == "landmarks-v1" && !has_landmarks ) {
 			has_landmarks = true;
 			landmarks.Read( buf, int64_t( width ) * height / 2 );
-		} else { THROW( "Unknown or repeated planetary map record" ); }
+		}
+		else { THROW( "Unknown or repeated planetary map record" ); }
 	}
-
 }
 
 }

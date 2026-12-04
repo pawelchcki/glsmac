@@ -1,19 +1,19 @@
 #include "Game.h"
 
-#include <limits>
 #include <cmath>
+#include <limits>
 
-#include "technology/ResearchCost.h"
 #include "map/Map.h"
+#include "technology/ResearchCost.h"
 
-#include "event/Event.h"
 #include "Player.h"
 #include "State.h"
-#include "slot/Slots.h"
+#include "event/Event.h"
 #include "gse/value/Array.h"
 #include "gse/value/Bool.h"
 #include "gse/value/Int.h"
 #include "gse/value/Object.h"
+#include "slot/Slots.h"
 
 namespace game::backend {
 
@@ -78,11 +78,12 @@ std::string Game::ValidateResearchCredit( int64_t player, int64_t turn, int64_t 
 
 gse::Value* Game::ApplyResearch( GSE_CALLABLE, int64_t player, const technology::Research::State& state, int acquired ) {
 	auto record = std::make_unique< research_receipt_t >( research_receipt_t{ m_next_research_receipt + 1, GetTurnId(), m_research.Get( player ), state, acquired } );
-	gse::value::object_properties_t data {
-		{ "player_id", VALUE( gse::value::Int,, player ) }, { "token", VALUE( gse::value::Int,, record->token ) },
-		{ "turn_id", VALUE( gse::value::Int,, record->turn ) },
+	gse::value::object_properties_t data{
+		{ "player_id", VALUE( gse::value::Int, , player ) },
+		{ "token", VALUE( gse::value::Int, , record->token ) },
+		{ "turn_id", VALUE( gse::value::Int, , record->turn ) },
 	};
-	if ( state.discoveries != record->previous.discoveries ) { data["discovered"] = VALUE( gse::value::Int,, acquired ); }
+	if ( state.discoveries != record->previous.discoveries ) { data[ "discovered" ] = VALUE( gse::value::Int, , acquired ); }
 	auto* receipt = VALUEEXT( gse::value::Object, GSE_CALL, data );
 	if ( acquired != technology::Table::NONE && acquired != technology::Table::REPEATABLE ) {
 		auto row = m_technologies.Get( acquired );
@@ -119,14 +120,13 @@ gse::Value* Game::CreditResearch( GSE_CALLABLE, int64_t player, int64_t turn, in
 	auto* owner = m_state->m_slots->GetSlot( player ).GetPlayer();
 	// The human helper has bounded evidence for these inputs. Worlds without
 	// installed discovery rules (including old ledger-only callers) still accrue science.
-	if ( rate && rate->type == gse::VT_INT && m_map && owner->GetRole() != Player::PR_COMPUTER &&
-		next.discoveries <= 8 && turn <= 100 && next.target < technology::Table::REPEATABLE ) {
+	if ( rate && rate->type == gse::VT_INT && m_map && owner->GetRole() != Player::PR_COMPUTER && next.discoveries <= 8 && turn <= 100 && next.target < technology::Table::REPEATABLE ) {
 		const auto area = int64_t( std::sqrt( double( m_map->GetWidth() ) * m_map->GetHeight() / 2.0 ) );
-		const std::array< std::string, 6 > difficulties { "Citizen", "Specialist", "Talent", "Librarian", "Thinker", "Transcend" };
+		const std::array< std::string, 6 > difficulties{ "Citizen", "Specialist", "Talent", "Librarian", "Thinker", "Transcend" };
 		const auto difficulty = std::find( difficulties.begin(), difficulties.end(), owner->GetDifficultyLevel() );
 		if ( difficulty != difficulties.end() && area >= 10 && area <= 100 ) {
 			const auto required = technology::HumanResearchCost( next.discoveries, 0, 0, difficulty - difficulties.begin(), turn, area,
-				static_cast< gse::value::Int* >( rate )->value, 100, false );
+																 static_cast< gse::value::Int* >( rate )->value, 100, false );
 			if ( next.science >= required ) {
 				const auto discovered = next.target;
 				next.target = technology::Table::NONE;
@@ -156,7 +156,8 @@ std::string Game::ValidateResearchAdvance( int64_t player, int64_t turn, int64_t
 }
 
 gse::Value* Game::AdvanceResearch( GSE_CALLABLE, int64_t player, int64_t turn, int64_t target, int64_t income, int64_t requirement ) {
-	CheckRW( GSE_CALL ); gse::Wrappable::CheckCustomMutation( GSE_CALL );
+	CheckRW( GSE_CALL );
+	gse::Wrappable::CheckCustomMutation( GSE_CALL );
 	const auto error = ValidateResearchAdvance( player, turn, target, income, requirement );
 	if ( !error.empty() ) { GSE_ERROR( gse::EC.GAME_ERROR, error ); }
 	auto next = m_research.Get( player );
@@ -174,7 +175,8 @@ gse::Value* Game::AdvanceResearch( GSE_CALLABLE, int64_t player, int64_t turn, i
 			row.owners |= uint8_t( 1u << ( player + 1 ) );
 			awarded.Set( target, row );
 			next.target = ChooseCampaignResearch( awarded, player + 1, next.priorities );
-		} else {
+		}
+		else {
 			next.report_technology = target;
 			next.report_stage = Report::BREAKTHROUGH;
 		}
@@ -189,13 +191,14 @@ std::string Game::ValidateTechnologyGrant( int64_t player, int64_t tech_id, int6
 	if ( ranking < -1 ) { return "Invalid research ranking"; }
 	if ( tech_id < 0 || tech_id >= technology::Table::REPEATABLE ) { return "Invalid technology grant"; }
 	const auto& row = m_technologies.Get( tech_id );
-	if ( row.prerequisites[0] == technology::Table::DISABLED || ( row.prerequisites[0] >= 0 && row.prerequisites[1] == technology::Table::DISABLED ) ) { return "Cannot grant a disabled technology"; }
+	if ( row.prerequisites[ 0 ] == technology::Table::DISABLED || ( row.prerequisites[ 0 ] >= 0 && row.prerequisites[ 1 ] == technology::Table::DISABLED ) ) { return "Cannot grant a disabled technology"; }
 	if ( row.owners & ( 1u << ( player + 1 ) ) ) { return "Technology already granted"; }
 	return "";
 }
 
 gse::Value* Game::GrantTechnology( GSE_CALLABLE, int64_t player, int64_t tech_id, int64_t ranking ) {
-	CheckRW( GSE_CALL ); gse::Wrappable::CheckCustomMutation( GSE_CALL );
+	CheckRW( GSE_CALL );
+	gse::Wrappable::CheckCustomMutation( GSE_CALL );
 	const auto error = ValidateTechnologyGrant( player, tech_id, ranking );
 	if ( !error.empty() ) { GSE_ERROR( gse::EC.GAME_ERROR, error ); }
 	auto next = m_research.Get( player );
@@ -205,13 +208,13 @@ gse::Value* Game::GrantTechnology( GSE_CALLABLE, int64_t player, int64_t tech_id
 }
 
 std::string Game::ValidateResearchReport( int64_t player, int64_t technology_id, int64_t stage, int64_t destination ) const {
-	const auto error = ValidateResearchPlayer( player ); if ( !error.empty() ) { return error; }
+	const auto error = ValidateResearchPlayer( player );
+	if ( !error.empty() ) { return error; }
 	const auto& state = m_research.Get( player );
 	if ( state.report_stage != stage || state.report_technology != technology_id ) { return "Research report has changed"; }
 	if ( stage == Report::BREAKTHROUGH && destination == Report::CHOICE ) { return ""; }
 	if ( stage == Report::CHOICE && destination == Report::MONUMENT ) {
-		if ( !m_state->m_settings.global.rules.IsBlindResearch() && state.target == technology::Table::NONE &&
-			m_technologies.ChooseTarget( player + 1, state.priorities ) != technology::Table::NONE ) { return "Choose the next research target"; }
+		if ( !m_state->m_settings.global.rules.IsBlindResearch() && state.target == technology::Table::NONE && m_technologies.ChooseTarget( player + 1, state.priorities ) != technology::Table::NONE ) { return "Choose the next research target"; }
 		return "";
 	}
 	if ( stage == Report::MONUMENT && ( destination == Report::GALLERY || destination == Report::NONE ) ) { return ""; }
@@ -220,7 +223,8 @@ std::string Game::ValidateResearchReport( int64_t player, int64_t technology_id,
 }
 
 gse::Value* Game::AdvanceResearchReport( GSE_CALLABLE, int64_t player, int64_t technology_id, int64_t stage, int64_t destination ) {
-	CheckRW( GSE_CALL ); gse::Wrappable::CheckCustomMutation( GSE_CALL );
+	CheckRW( GSE_CALL );
+	gse::Wrappable::CheckCustomMutation( GSE_CALL );
 	const auto error = ValidateResearchReport( player, technology_id, stage, destination );
 	if ( !error.empty() ) { GSE_ERROR( gse::EC.GAME_ERROR, error ); }
 	auto next = m_research.Get( player );
@@ -228,40 +232,42 @@ gse::Value* Game::AdvanceResearchReport( GSE_CALLABLE, int64_t player, int64_t t
 	if ( destination == Report::MONUMENT && m_state->m_settings.global.rules.IsBlindResearch() ) {
 		next.target = ChooseCampaignResearch( m_technologies, player + 1, next.priorities );
 	}
-	if ( destination == Report::NONE ) { next.report_technology = technology::Table::NONE; next.science = 0; }
+	if ( destination == Report::NONE ) {
+		next.report_technology = technology::Table::NONE;
+		next.science = 0;
+	}
 	return ApplyResearch( GSE_CALL, player, next );
 }
 
 void Game::NotifyResearchBreakthrough( const event::Event* event, gse::Value* applied ) {
-	if ( event->GetEventName() != "advance_research" || !applied || applied->type != gse::VT_OBJECT ||
-		m_slot_num >= m_research_receipts.size() || !HasNamedHandlers( "research_breakthrough" ) ) { return; }
+	if ( event->GetEventName() != "advance_research" || !applied || applied->type != gse::VT_OBJECT || m_slot_num >= m_research_receipts.size() || !HasNamedHandlers( "research_breakthrough" ) ) { return; }
 	const auto& receipt = static_cast< gse::value::Object* >( applied )->value;
 	const auto token = receipt.find( "token" );
-	const auto& record = m_research_receipts[m_slot_num];
-	if ( !record || record->acquired == technology::Table::NONE || token == receipt.end() ||
-		token->second->type != gse::VT_INT || static_cast< gse::value::Int* >( token->second )->value != record->token ) { return; }
+	const auto& record = m_research_receipts[ m_slot_num ];
+	if ( !record || record->acquired == technology::Table::NONE || token == receipt.end() || token->second->type != gse::VT_INT || static_cast< gse::value::Int* >( token->second )->value != record->token ) { return; }
 	const auto acquired = record->acquired;
 	try {
 		m_state->TriggerObject( this, "research_breakthrough", ARGS_F( acquired ) {
 			{ "technology_id", VALUE( gse::value::Int,, acquired ) },
-		}; } );
-	} catch ( const std::exception& error ) {
-		MTModule::Log( "Research breakthrough notification failed: " + std::string( error.what() ) );
-	}
+		};
+	} );
+}
+catch ( const std::exception& error ) {
+	MTModule::Log( "Research breakthrough notification failed: " + std::string( error.what() ) );
+}
 }
 
 bool Game::IsResearchReceiptCurrent( int64_t player, int64_t token, int64_t turn ) const {
 	if ( player < 0 || player >= technology::Research::PLAYERS ) { return false; }
-	const auto& record = m_research_receipts[player];
+	const auto& record = m_research_receipts[ player ];
 	if ( !record || token != record->token || turn != record->turn || GetTurnId() != record->turn || !( m_research.Get( player ) == record->expected ) ) { return false; }
-	return record->acquired == technology::Table::NONE || record->acquired == technology::Table::REPEATABLE ||
-		( m_technologies.Get( record->acquired ).owners & ( 1u << ( player + 1 ) ) );
+	return record->acquired == technology::Table::NONE || record->acquired == technology::Table::REPEATABLE || ( m_technologies.Get( record->acquired ).owners & ( 1u << ( player + 1 ) ) );
 }
 
 void Game::RollbackResearch( GSE_CALLABLE, int64_t player, int64_t token, int64_t turn ) {
 	CheckRW( GSE_CALL ); gse::Wrappable::CheckCustomMutation( GSE_CALL );
 	if ( !IsResearchReceiptCurrent( player, token, turn ) ) { GSE_ERROR( gse::EC.GAME_ERROR, "Research receipt is stale" ); }
-	const auto& record = m_research_receipts[player];
+	const auto& record = m_research_receipts[ player ];
 	if ( record->acquired != technology::Table::NONE && record->acquired != technology::Table::REPEATABLE ) {
 		auto row = m_technologies.Get( record->acquired );
 		const auto owner = uint8_t( 1u << ( player + 1 ) );

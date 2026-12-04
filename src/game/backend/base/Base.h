@@ -10,9 +10,9 @@
 
 #include "types/Buffer.h"
 
+#include "Governor.h"
 #include "Pop.h"
 #include "ProductionState.h"
-#include "Governor.h"
 #include "game/backend/workshop/Catalog.h"
 #include <optional>
 
@@ -34,7 +34,10 @@ class Slot;
 namespace faction {
 class Faction;
 }
-namespace unit { class Def; class Unit; }
+namespace unit {
+class Def;
+class Unit;
+}// namespace unit
 namespace map::tile {
 class Tile;
 }
@@ -74,7 +77,13 @@ public:
 	static void ValidateInitialProduction( GSE_CALLABLE, Game* game, Player* player, const ProductionState& state );
 	int64_t GetProductionSwitchLoss( GSE_CALLABLE, const std::string& choice_id );
 	ProductionState SelectProduction( GSE_CALLABLE, const std::string& choice_id, bool governor = false );
-	struct ProductionResult { ProductionState previous; std::string added_facility; int64_t unit_receipt = 0; bool first_prototype = false; size_t unit_id = 0; };
+	struct ProductionResult {
+		ProductionState previous;
+		std::string added_facility;
+		int64_t unit_receipt = 0;
+		bool first_prototype = false;
+		size_t unit_id = 0;
+	};
 	ProductionResult ProcessProduction( GSE_CALLABLE, const int64_t turn, const int64_t minerals );
 	void RestoreProduction( GSE_CALLABLE, const ProductionState& previous, const std::string& added_facility );
 	void RollbackUnitProduction( GSE_CALLABLE, int64_t receipt );
@@ -160,7 +169,10 @@ private:
 	void RelocateHeadquarters();
 	void RestoreHeadquarters( GSE_CALLABLE );
 	size_t m_previous_headquarters = 0;
-	struct RedirectedProject { size_t owner; ProductionState previous, expected; };
+	struct RedirectedProject {
+		size_t owner;
+		ProductionState previous, expected;
+	};
 	std::map< std::string, std::map< size_t, RedirectedProject > > m_project_redirects;
 	void RedirectProject( const std::string& id );
 	void RestoreRedirectedProjects( GSE_CALLABLE, const std::string& id );

@@ -8,7 +8,9 @@
 #include <unordered_map>
 #include "common/Mutex.h"
 
-namespace gse::value { class Callable; }
+namespace gse::value {
+class Callable;
+}
 
 namespace game {
 namespace backend {
@@ -53,7 +55,6 @@ private:
 	std::vector< Animation* > m_animations = {};
 	size_t m_current_animation_idx = 0;
 	gse::value::Callable* m_after_unlock = nullptr;
-
 };
 
 }
