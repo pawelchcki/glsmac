@@ -1,46 +1,26 @@
 #include "Hotseat.h"
+#include "game/backend/turn/SeatPassword.h"
 #include "types/Buffer.h"
-#include "util/UUID.h"
 
-#include <algorithm>
-#include <mutex>
 #include <stdexcept>
-#if defined( __linux__ ) || defined( __EMSCRIPTEN__ )
-#include <crypt.h>
-#endif
 
 namespace game::backend::persistence {
 namespace {
-constexpr std::string_view scheme = "$6$rounds=10000$";
-std::string Verifier( const std::string& password, const std::string& salt ) {
-#if defined( __linux__ ) || defined( __EMSCRIPTEN__ )
-	static std::mutex guard;
-	std::lock_guard lock( guard );
-	const auto* digest = crypt( password.c_str(), salt.c_str() );
-	if ( digest && std::string_view( digest ).starts_with( scheme ) ) { return digest; }
-#endif
-	throw std::runtime_error( "This platform does not provide SHA-512 crypt for protected Hotseat" );
-}
 bool ValidVerifier( std::string_view value ) {
-	constexpr std::string_view alphabet = "./0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
-	return value.size() == scheme.size() + 16 + 1 + 86 && value.starts_with( scheme ) && value[ scheme.size() + 16 ] == '$' && value.substr( scheme.size(), 16 ).find_first_not_of( alphabet ) == value.npos && value.substr( scheme.size() + 17 ).find_first_not_of( alphabet ) == value.npos;
+	return value.size() == 48;
 }
 }// namespace
 
 bool Hotseat::Unlock( const std::string& password, const std::string& confirmation ) {
-	if ( !covered || password.size() > 128 || password.find( '\0' ) != std::string::npos ) { return false; }
+	if ( !covered || password.size() > 64 || password.find( '\0' ) != std::string::npos ) { return false; }
 	if ( IsNew() ) {
 		if ( password != confirmation ) { return false; }
-		if ( !password.empty() ) {
-			auto salt = util::UUID::Generate();
-			std::erase( salt, '-' );
-			m_verifiers.at( seat ) = Verifier( password, std::string( scheme ) + salt.substr( 0, 16 ) + "$" );
-		}
+		if ( !password.empty() ) { m_verifiers.at( seat ) = turn::SetSeatPassword( password ); }
 		m_enrolled.at( seat ) = true;
 	}
 	else {
 		const auto& expected = m_verifiers.at( seat );
-		if ( expected.empty() ? !password.empty() : Verifier( password, expected ) != expected ) { return false; }
+		if ( expected.empty() ? !password.empty() : !turn::CheckSeatPassword( password, expected ) ) { return false; }
 	}
 	covered = false;
 	return true;

@@ -50,6 +50,9 @@ GLSMAC_ADD_ANALYSIS_TOOL( research-state
 	"${PROJECT_SOURCE_DIR}/src/types/Buffer.cpp"
 	"${PROJECT_SOURCE_DIR}/src/common/Common.cpp"
 )
+GLSMAC_ADD_ANALYSIS_TOOL( map-preferences-profile
+	"${PROJECT_SOURCE_DIR}/tools/behavior-tests/ui/map_preferences_profile.cpp"
+)
 GLSMAC_ADD_ANALYSIS_TOOL( smac-text-check "${PROJECT_SOURCE_DIR}/tools/smac-data/test_smac_text.cpp" )
 GLSMAC_ADD_ANALYSIS_TOOL( smac-text-inspect "${PROJECT_SOURCE_DIR}/tools/smac-data/inspect.cpp" )
 GLSMAC_ADD_ANALYSIS_TOOL( flic-check "${PROJECT_SOURCE_DIR}/tools/texture-tests/flic.cpp" "${PROJECT_SOURCE_DIR}/src/loader/texture/Flic.cpp" )
