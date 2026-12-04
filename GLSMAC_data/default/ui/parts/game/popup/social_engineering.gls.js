@@ -5,7 +5,7 @@ const signed = (value) => { return (value > 0 ? '+' : '') + #to_string(value); }
 return {
 	init: (p) => {
 		this.p = p; this.active = false; this.waiting = null; this.generation = 0; this.request_token = 0;
-		this.sessions = {}; this.notice = '';
+		if (!#is_defined(this.sessions)) { this.sessions = {}; } this.notice = '';
 		const window = p.ui.root.window({id: 'social-engineering', align: 'top left', left: 0, top: 0,
 			header_height: 0, blocker: 'rgba(0, 0, 0, 120)'});
 		window.hide();
@@ -45,6 +45,8 @@ return {
 		return data;
 	},
 	attach: (p, manager) => {
+		if (!#is_defined(this.waiting)) { this.waiting = null; }
+		if (!#is_defined(this.sessions)) { this.sessions = {}; }
 		this.open = () => {
 			if (#include('../../../../game/scenario').restricted(p.game,16384)) { return false; }
 			if (this.waiting != null || manager.is_shown() || !p.game.is_started() || p.game.get_turn() < 1) { return false; }
@@ -54,6 +56,7 @@ return {
 				const phase = p.game.get_opening_state().phase;
 				if (phase != 'none' && phase != 'map') { return false; }
 			}
+			if (#typeof(manager.mount) == 'Callable') { manager.mount('social_engineering'); }
 			this.player = player; this.caller = player.id + 0; this.turn = p.game.get_turn() + 0;
 			const id = #to_string(player.id);
 			if (!#is_defined(this.sessions[id])) { this.sessions[id] = {seen: false, locks: [false, false, false]}; }
@@ -63,7 +66,8 @@ return {
 			manager.show('social_engineering'); return true;
 		};
 		p.modules.social_engineering = this;
-		#include('../shortcuts')(p, this.window, (e) => {
+		const owner = #is_defined(manager.owner) ? manager.owner : this.window;
+		#include('../shortcuts')(p, owner, (e) => {
 			if (e.code == 'E' && e.modifiers == {}) { return this.open(); }
 			return false;
 		});

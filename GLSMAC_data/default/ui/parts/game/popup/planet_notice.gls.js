@@ -11,7 +11,9 @@ return {
 		return data;
 	},
 	attach: (p,manager) => {
-		this.window.listen(p.game,'faction_eradicated',(e) => {
+		const owner = #is_defined(manager.owner) ? manager.owner : this.window;
+		owner.listen(p.game,'faction_eradicated',(e) => {
+			if (#typeof(manager.mount) == 'Callable') { manager.mount('planet_notice'); }
 			const victor = p.game.get_player(e.victor).get_faction(); const loser = p.game.get_player(e.defeated).get_faction();
 			const active = victor.identity; const prior = loser.identity;
 			const victor_name = active[2] == '' ? victor.name : active[2];
@@ -26,20 +28,23 @@ return {
 			this.detail.text = e.restart ? 'staff have escaped in a Colony Pod.' : 'been captured and interrogated.';
 			manager.show('planet_notice');
 		});
-		this.window.listen(p.game,'sea_level_changed',(e) => {
+		owner.listen(p.game,'sea_level_changed',(e) => {
+			if (#typeof(manager.mount) == 'Callable') { manager.mount('planet_notice'); }
 			this.detail.text = '';
 			this.header.text = 'Chief Planetologist';
 			this.message.text = e.direction > 0 ? 'Global sea levels are rising dramatically!' : 'Global sea levels are falling dramatically!';
 			manager.show('planet_notice');
 		});
-		this.window.listen(p.game,'solar_flare',(e) => {
+		owner.listen(p.game,'solar_flare',(e) => {
+			if (#typeof(manager.mount) == 'Callable') { manager.mount('planet_notice'); }
 			this.detail.text = '';
 			this.header.text = 'Solar Flare';
 			this.message.text = 'Sunspots disrupt communications for ' + #to_string(e.duration) + ' turns.';
 			manager.show('planet_notice');
 		});
-		this.window.listen(p.game,'fungal_bloom',(e) => {
+		owner.listen(p.game,'fungal_bloom',(e) => {
 			if (e.owner == p.game.get_player().id) {
+				if (#typeof(manager.mount) == 'Callable') { manager.mount('planet_notice'); }
 				this.detail.text = '';
 				this.header.text = 'Operations Director';
 				this.message.text = 'Fungus grows near ' + e.base_name + '.';

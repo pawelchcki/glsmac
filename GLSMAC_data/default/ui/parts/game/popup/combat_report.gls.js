@@ -15,15 +15,20 @@ return {
 		for (row of this.rows) { row.border=i==index ? 'rgb(120,164,212),2' : 'transparent,2'; i++; }
 	},
 	attach:(p,manager) => {
-		const panel=p.ui.root.panel({class:'default-panel',align:'bottom center',bottom:23,width:501,height:168,zindex:0.75});
-		const card=(left) => {
-			const frame=panel.panel({class:'default-panel-inner',left:left,top:4,width:245,height:160});
-			const text=(left,top) => { return frame.text({class:'game-popup-text',left:left,top:top,font:'arialnb.ttf:14'}); };
-			const c={}; c.image=frame.panel({left:6,top:5,width:110,height:66});
-			c.title=text(4,76); c.faction=text(4,99); c.stats=text(122,7); c.psi=text(122,21);
-			c.morale=text(122,35); c.strength=text(122,49); c.power=text(122,64); c.casualty=text(5,20); return c;
+		let panel = null; let left = null; let right = null;
+		const ensure_panel = () => {
+			if (panel != null) { return; }
+			panel=p.ui.root.panel({class:'default-panel',align:'bottom center',bottom:23,width:501,height:168,zindex:0.75});
+			const card=(x) => {
+				const frame=panel.panel({class:'default-panel-inner',left:x,top:4,width:245,height:160});
+				const text=(tx,ty) => { return frame.text({class:'game-popup-text',left:tx,top:ty,font:'arialnb.ttf:14'}); };
+				const c={}; c.image=frame.panel({left:6,top:5,width:110,height:66});
+				c.title=text(4,76); c.faction=text(4,99); c.stats=text(122,7); c.psi=text(122,21);
+				c.morale=text(122,35); c.strength=text(122,49); c.power=text(122,64); c.casualty=text(5,20); return c;
+			};
+			left=card(4); right=card(252);
+			panel.hide();
 		};
-		const left=card(4); const right=card(252);
 		const update=(c,id,name,psi,power,strength,stage) => {
 			if (stage=='battle') {
 				c.image.clear(); c.stats.text=''; c.morale.text=''; c.faction.text='';
@@ -39,9 +44,8 @@ return {
 			c.title.text=name; c.psi.text=psi>0 ? 'Psi: ' + #to_string(psi) : '';
 			c.power.text='Power: ' + #to_string(power); c.casualty.text=stage=='destroyed' && power==0 ? 'DESTROYED' : '';
 		};
-		panel.hide();
-		const w=manager.popups.combat_report.el; let volley=null;
-		w.listen(p.game,'turn',() => { panel.hide(); });
+		const w=#is_defined(manager.owner) ? manager.owner : manager.popups.combat_report.el; let volley=null;
+		w.listen(p.game,'turn',() => { if (panel != null) { panel.hide(); } });
 		w.listen(p.game,'combat_presentation',(s) => {
 			if (s.stage == 'battle' || s.stage == 'destroyed' || s.stage == 'promotion' || s.stage == 'call' || s.kind == 'bombard') {
 				const cue = #is_defined(s.sound) ? s.sound : s.stage;
@@ -51,6 +55,7 @@ return {
 			if (s.stage == 'refused') { p.process_message(s.reason); return; }
 			if (s.stage == 'spotted') { p.process_message(s.defender + ' spotted!'); return; }
 			if (s.stage == 'battle' || s.stage == 'destroyed') {
+				ensure_panel();
 				update(left,s.actor,s.attacker,s.attacker_psi,s.attacker_power,s.attacker_strength,s.stage);
 				update(right,s.target,s.defender,s.defender_psi,s.defender_power,s.defender_strength,s.stage);
 				panel.show(); if (s.stage == 'battle' && s.attacker_owner != p.game.get_player().id) { p.game.select_tile(p.game.tm.get_tile(s.x,s.y),true); } return;
@@ -58,7 +63,7 @@ return {
 			if (s.kind == 'bombard') {
 				if (volley==null) { volley=p.ui.root.sound({sound:'sounds/artillery.wav',volume:0.7}); }
 				volley.play(); p.process_message(s.attacker + ' bombards (' + #to_string(s.x) + ', ' + #to_string(s.y) + ')'); return; }
-			panel.hide(); manager.set('combat_report',s);
+			if (panel != null) { panel.hide(); } manager.set('combat_report',s);
 			manager.show('combat_report',(choice) => {
 				if (choice == 'viewscreen' || choice == 'profile') {
 					const done=() => { p.game.event('combat_response',{action:'close',stage:s.stage,actor:s.actor,target:s.target}); };

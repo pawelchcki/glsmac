@@ -28,7 +28,7 @@ return {
 			if (base.get_owner().id == player.id) {
 				const production = base.get_production();
 				for (choice of base.get_production_choices(true)) {
-					if (choice.id == production.choice_id && choice.project == true) {
+					if (choice.id == production.choice_id && #is_defined(choice.project) && choice.project == true) {
 						rows :+ {base_id:base.id + 0, city: base.name + '', name: choice.name + '', status: 'Under Construction', description: choice.description + '', id: choice.id + ''};
 					}
 				}

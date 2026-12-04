@@ -45,7 +45,7 @@
     {"id":"terraform-automation","script":"GLSMAC_data/tests/terraform_automation.gls.js","domains":["gameplay","decision-logic"],"evidence":"glsmac-regression"},
     {"id":"terraforming-height","script":"GLSMAC_data/tests/terraforming_height.gls.js","domains":["gameplay","decision-logic"],"evidence":"glsmac-regression"},
     {"id":"terraforming-support","script":"GLSMAC_data/tests/terraforming_support.gls.js","domains":["gameplay","decision-logic"],"evidence":"glsmac-regression"},
-    {"id":"terraforming-controls-all","script":"GLSMAC_data/tests/terraforming_controls_all.gls.js","domains":["gameplay","ui","ux"],"evidence":"glsmac-regression","execution_timeout":{"seconds":180,"reason":"The 22 mounted land and sea cases completed all 154 assertions but the four-worker run exceeded 120 seconds during teardown."}},
+    {"id":"terraforming-controls-all","script":"GLSMAC_data/tests/terraforming_controls_all.gls.js","domains":["gameplay","ui","ux"],"evidence":"glsmac-regression","execution_timeout":{"seconds":240,"reason":"The 22 mounted land and sea cases with full production HUD startup exceed 180 seconds under two-worker CI load."}},
     {"id":"aquifer-capacity","script":"GLSMAC_data/tests/aquifer_capacity.gls.js","domains":["gameplay","decision-logic"],"evidence":"glsmac-regression"},
     {"id":"aquifer-routing","script":"GLSMAC_data/tests/aquifer_routing.gls.js","domains":["gameplay","decision-logic"],"evidence":"glsmac-regression"},
     {"id":"terrain-geometry","script":"GLSMAC_data/tests/terrain_geometry.gls.js","domains":["gameplay","decision-logic"],"evidence":"glsmac-regression"},
@@ -82,7 +82,7 @@
     {"id":"opening-dialog","script":"GLSMAC_data/tests/opening_dialog.gls.js","domains":["ui","ux"],"evidence":"glsmac-regression"},
     {"id":"unit-disband-shortcut-controls","script":"GLSMAC_data/tests/unit_disband_shortcut_controls.gls.js","domains":["gameplay","ui","ux"],"evidence":"glsmac-regression"},
     {"id":"unit-recycling-native","script":"GLSMAC_data/tests/unit_recycling_native.gls.js","domains":["gameplay","ui","ux"],"evidence":"glsmac-regression"},
-    {"id":"unit-recycling-controls","script":"GLSMAC_data/tests/unit_recycling_controls.gls.js","domains":["gameplay","ui","ux"],"evidence":"glsmac-regression"},
+    {"id":"unit-recycling-controls","script":"GLSMAC_data/tests/unit_recycling_controls.gls.js","domains":["gameplay","ui","ux"],"evidence":"glsmac-regression","execution_timeout":{"seconds":180,"reason":"Mounted recycling controls across full production HUD startups exceed 120 seconds under two-worker CI load."}},
     {"id":"unit-disband-native","script":"GLSMAC_data/tests/unit_disband_native.gls.js","domains":["gameplay","ui","ux"],"evidence":"glsmac-regression"},
     {"id":"unit-disband-authority","script":"GLSMAC_data/tests/unit_disband_authority.gls.js","domains":["gameplay","ui","ux"],"evidence":"glsmac-regression","execution_timeout":{"seconds":180,"reason":"Six mounted disband scenarios retain the 2 GiB heap by collecting between fixture groups. The combined engine completed all 39 assertions but exceeded 120 seconds during native teardown."}},
     {

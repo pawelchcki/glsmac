@@ -4,7 +4,7 @@ const categories = ['EXPLORE', 'DISCOVER', 'BUILD', 'CONQUER'];
 return {
 	init: (p) => {
 		const state = {alive: true, active: true, definition: null, laboratory: {}};
-		const owner = p.modules.popup.popups.research.el;
+		const owner = #is_defined(p.modules.popup.owner) ? p.modules.popup.owner : p.modules.popup.popups.research.el;
 		owner.on('remove', () => { state.alive = false; });
 		owner.listen(p.game, 'turn_status', (e) => { state.active = e.status == 'active' || e.status == 'turn_complete'; });
 		const can_open = () => {

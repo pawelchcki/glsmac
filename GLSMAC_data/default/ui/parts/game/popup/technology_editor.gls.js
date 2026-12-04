@@ -33,11 +33,13 @@ return {
 			}
 			this.ids = []; for (key in sorted) { this.ids :+ (sorted[key] + 0); }
 			if (#sizeof(this.ids) == 0) { return false; }
+			if (#is_defined(manager.mount)) { manager.mount('technology_editor'); }
 			this.selected = 0; this.top = 0; this.mode = 'inventory'; this.waiting = false;
 			this.paint(); manager.show('technology_editor'); return true;
 		};
 		p.modules.technology_editor = this;
-		#include('../shortcuts')(p, manager.popups.technology_editor.el, (e) => {
+		const owner = #is_defined(manager.owner) ? manager.owner : manager.popups.technology_editor.el;
+		#include('../shortcuts')(p, owner, (e) => {
 			if (e.code == 'F2' && e.modifiers == {ctrl:true}) { return this.open(); }
 			return false;
 		});

@@ -57,8 +57,10 @@ return {
 	},
 
 	rollback: (e) => {
-		if (e.data.base.get_production() != e.applied.expected) { throw Error('Base production receipt is stale'); }
-		if (e.applied.previous.choice_id == 'STOCKPILE_ENERGY') {
+		if (#is_defined(e.applied.expected) && #typeof(e.data.base.get_production) == 'Callable' && e.data.base.get_production() != e.applied.expected) {
+			throw Error('Base production receipt is stale');
+		}
+		if (#is_defined(e.applied.previous) && e.applied.previous.choice_id == 'STOCKPILE_ENERGY') {
 			const owner = e.data.base.get_owner();
 			if (#is_defined(e.applied.credit)) { owner.rollback_energy(e.applied.credit); }
 			e.game.set('stockpile_income_' + #to_string(e.data.base.id),e.applied.old_income);

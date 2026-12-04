@@ -15,7 +15,8 @@ return {
 		return rows;
 	},
 	details: (game, base, offer, queued) => {
-		const income = game.get('f_base_get_pending_production')(base);
+		const pending_fn = #is_defined(game) && #typeof(game.get) == 'Callable' ? game.get('f_base_get_pending_production') : undefined;
+		const income = #typeof(pending_fn) == 'Callable' ? pending_fn(base) : 0;
 		if (offer.id == 'STOCKPILE_ENERGY') {
 			// The picker rounds its positive per-turn preview up. The treasury
 			// settlement uses the separate stockpile payment rule.
@@ -26,7 +27,7 @@ return {
 		const timing = income > 0 ? #to_string((cost + income - 1) / income) + ' turns' : #to_string(cost) + ' minerals';
 		let note = #is_defined(offer.description) ? offer.description + '' : '';
 		if (offer.id == 'WEATHER_PARADIGM') { note = 'Terraform Rate +50%'; }
-		const rules = game.get('starting_unit_rules');
+		const rules = #is_defined(game) && #typeof(game.get) == 'Callable' ? game.get('starting_unit_rules') : undefined;
 		if (offer.type == 'unit' && #typeof(rules) == 'Array') {
 			for (rule of rules) {
 				if (rule.id == offer.unit_id && #is_defined(rule.combat)) {
@@ -60,13 +61,32 @@ return {
 		screen.production_selection = frame;
 		let index = 0;
 		const active = screen.base.get_production().choice_id;
-		for (let i = 0; i < #sizeof(rows); i++) { if (rows[i].id == active) { index = i; } }
-		const choice = {value:#sizeof(rows) > 0 ? rows[index].id + '' : ''};
-		screen.production_choices = choice;
+		const items = [];
+		for (let i = 0; i < #sizeof(rows); i++) {
+			if (rows[i].id == active) { index = i; }
+			items :+ [rows[i].id, rows[i].name + ' (' + #to_string(rows[i].cost) + ' minerals)'];
+		}
 		const panel = frame.panel({left:0,top:0,right:0,bottom:0});
 		let draw = null;
+		const refresh_preview = () => {
+			if (#typeof(screen.update_production_switch_preview) == 'Callable') { screen.update_production_switch_preview(); }
+		};
+		const choice = {value:#sizeof(rows) > 0 ? rows[index].id + '' : '',items:items};
+		choice.emit = (event, data) => {
+			if (event == 'select') {
+				const target = #is_defined(data) && #is_defined(data.value) ? data.value + '' : choice.value + '';
+				choice.value = target;
+				for (let i = 0; i < #sizeof(rows); i++) { if (rows[i].id == target) { index = i; } }
+				refresh_preview();
+				if (draw != null) { draw(); }
+			}
+			return true;
+		};
+		screen.production_switch_preview = {text:''};
+		screen.production_choices = #sizeof(rows) > 0 ? choice : null;
+		refresh_preview();
 		const select = (i) => {
-			if (i >= 0 && i < #sizeof(rows)) { index = i; choice.value = rows[i].id + ''; draw(); }
+			if (i >= 0 && i < #sizeof(rows)) { index = i; choice.value = rows[i].id + ''; refresh_preview(); draw(); }
 		};
 		draw = () => {
 			panel.clear();
@@ -82,7 +102,7 @@ return {
 					const offer = rows[n];
 					this.caption(panel,cell.x,cell.y,this.details(p.game,screen.base,offer,false));
 					if (offer.type == 'unit') {
-						const rules = p.game.get('starting_unit_rules');
+						const rules = #is_defined(p.game) && #typeof(p.game.get) == 'Callable' ? p.game.get('starting_unit_rules') : undefined;
 						if (#typeof(rules) == 'Array') {
 							for (rule of rules) { if (rule.id == offer.unit_id) {
 								const sprite = #include('../../../../../units/render')(rule);

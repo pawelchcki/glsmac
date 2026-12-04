@@ -68,6 +68,7 @@ return {
 						other_identity[4] + ' ' + other_identity[0] + ' of the ' + other_identity[2]);
 				}
 			}
+			if (#typeof(manager.mount) == 'Callable') { manager.mount('intelligence'); }
 			this.selected = [0,0]; this.offset = [0,0]; this.paint();
 			manager.show('intelligence',done);
 		};

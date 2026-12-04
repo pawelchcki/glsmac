@@ -18,7 +18,7 @@ return {
 				if (#typeof(choice) == 'String') { request.choice = choice; p.game.event('explore_site', request); }
 			});
 		};
-		const el = manager.popups.explore_site.el;
+		const el = #is_defined(manager.owner) ? manager.owner : manager.popups.explore_site.el;
 		el.listen(p.game, 'unit_select', (e) => { show(e.unit); });
 		el.listen(p.game, 'site_arrival', (e) => { show(e.unit); });
 	},

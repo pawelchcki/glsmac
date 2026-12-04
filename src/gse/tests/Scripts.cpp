@@ -1,6 +1,8 @@
 #include "GSE.h"
 #include "ScriptStages.h"
 
+#include <filesystem>
+
 #include "mocks/Mocks.h"
 
 #include "gse/GSE.h"
@@ -54,6 +56,13 @@ void AddScriptsTests( task::gsetests::GSETests* task ) {
 		task->AddTest(
 			"testing " + script,
 			GT( script ) {
+				if ( const auto* cfg = g_engine->GetConfig();
+					 !cfg->HasDebugFlag( config::Config::DF_GSE_TESTS_SCRIPT ) && !cfg->GetPrefix().empty() ) {
+					const std::filesystem::path prefix( cfg->GetPrefix() );
+					std::error_code ec;
+					std::filesystem::remove_all( prefix / "saves", ec );
+					std::filesystem::remove_all( prefix / "scenarios", ec );
+				}
 				auto* gc_space = gse->GetGCSpace();
 
 				parser::Parser* parser = nullptr;
@@ -105,8 +114,7 @@ void AddScriptsTests( task::gsetests::GSETests* task ) {
 				}
 
 				return last_error;
-			}
-		);
+			} );
 	}
 }
 

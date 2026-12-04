@@ -109,9 +109,10 @@ const result = {
 
 	define: (game, catalog) => {
 		const loaded = {};
-		if (#typeof(catalog) == 'Array') { for (entry of catalog) { loaded[entry.id] = true; } }
+		const has_catalog = #typeof(catalog) == 'Array';
+		if (has_catalog) { for (entry of catalog) { loaded[entry.id] = true; } }
 		if (!#is_defined(loaded.HEADQUARTERS)) {
-			def(game,'HEADQUARTERS','Headquarters','Administrative center. +1 ENERGY.','Efficiency',50,5,'fac001.pcx');
+			def(game,'HEADQUARTERS','Headquarters','Administrative center. +1 ENERGY.','Efficiency',has_catalog ? 50 : 40,has_catalog ? 5 : 0,'fac001.pcx');
 		}
 		if (!#is_defined(loaded.PRESSURE_DOME)) {
 			def(game,'PRESSURE_DOME','Pressure Dome','Protects a base from rising seas.','Flood protection',80,8,'fac026.pcx');

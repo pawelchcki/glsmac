@@ -254,24 +254,42 @@ return {
 		// their widget trees on first use. Register every requested popup so
 		// restricted sets keep their normal lookup and lifetime semantics.
 		const deferred = {
+			terraforming_replacement: true, terraforming_height: true, unit_activation: true,
+			research: true, commlink: true, social_engineering: true, score: true, technology_editor: true,
+			research_voice: true, intelligence: true, research_channel: true, combat_report: true,
+			probe_operations: true, explore_site: true, planet_notice: true, base_operations: true, starvation: true,
 			preferences: true, first_turn_warning: true, headquarters: true, base_locator: true, advanced_preferences: true, map_preferences: true, research_breakthrough: true, research_monument: true, laboratories: true,
 			endgame: true, datalinks: true, planet_editor: true, map_landmark: true, unit_logistics: true, scenario_form: true,
 		};
+		const lazy_def = {
+			first_turn_warning: true, headquarters: true, base_locator: true,
+			advanced_preferences: true, map_preferences: true, preferences: true, terraforming_replacement: true,
+			terraforming_height: true, unit_activation: true, unit_logistics: true, scenario_form: true,
+			research: true, research_breakthrough: true, research_monument: true, laboratories: true,
+			endgame: true, datalinks: true, commlink: true, planet_editor: true, map_landmark: true,
+		};
+		this.registered = {};
 		this.mount = (popup) => {
 			if (#is_defined(this.popups[popup])) { return; }
-			if (!#is_defined(this.popup_defs[popup])) { throw Error('Unknown popup: ' + popup); }
+			if (!#is_defined(this.registered[popup])) { throw Error('Unknown popup: ' + popup); }
+			if (!#is_defined(this.popup_defs[popup])) { this.popup_defs[popup] = #include(popup); }
 			this.popups[popup] = this.popup_defs[popup].init(pp);
 			this.popups[popup].id = popup;
 			const actual_popup = this.popups[popup].el;
 			if (#is_defined(actual_popup.presentation_role)) { actual_popup.presentation_role('dialog', 'game.popup.' + popup); }
 		};
 		this.reports = null;
+		const full_set = #sizeof(this.available_popups) > 8;
 		const first_popup = this.available_popups[0];
 		for (popup of this.available_popups) {
-			this.popup_defs[popup] = #include(popup);
+			this.registered[popup] = true;
+			if (!full_set || popup == first_popup || !#is_defined(lazy_def[popup])) {
+				this.popup_defs[popup] = #include(popup);
+			}
 			if (popup == first_popup || !#is_defined(deferred[popup])) { this.mount(popup); }
 		}
-		if (#is_defined(this.popup_defs.preferences)) {
+		this.owner = this.popups[first_popup].el;
+		if (#is_defined(this.registered.preferences)) {
 			const manager = this; const defaults = #js_call('ui/preferences','defaults',null);
 			p.modules.preferences = {
 				open: (tab) => {
@@ -283,8 +301,9 @@ return {
 					manager.popup_defs.preferences.committed['DETAILED MAIN MENUS.'] = enabled;
 				},
 				enabled: (option) => {
-					const settings = manager.popup_defs.preferences.committed;
-					if (#is_defined(settings)) { return settings[option]; }
+					if (#is_defined(manager.popup_defs.preferences) && #is_defined(manager.popup_defs.preferences.committed)) {
+						return manager.popup_defs.preferences.committed[option];
+					}
 					return defaults[option];
 				},
 			};
@@ -301,7 +320,7 @@ return {
 		if (#is_defined(this.popup_defs.planet_notice)) { this.popup_defs.planet_notice.attach(p, this); }
 		if (#is_defined(this.popup_defs.starvation)) { this.popup_defs.starvation.attach(p, this); }
 
-		if (#is_defined(this.popup_defs.headquarters)) {
+		if (#is_defined(this.registered.headquarters)) {
 			this.reports = #include('../headquarters')(p, this); p.modules.headquarters = this.reports;
 		}
 		const resize_owner = this.popups[first_popup];
@@ -332,7 +351,7 @@ return {
 	},
 
 	hide: (popup) => {
-		if (!#is_defined(this.popup_defs[popup])) {
+		if (!#is_defined(this.registered[popup])) {
 			throw Error('Unknown popup: ' + popup);
 		}
 		if (this.popup == null || this.popup.id != popup || this.popup_hiding) {

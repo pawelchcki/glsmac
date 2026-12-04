@@ -156,17 +156,36 @@ return {
 				},
 			};
 
+			const defer = #sizeof(this.available_sections) == 10;
+			this.section_pp = pp;
+			this.sections_ready = !defer;
 			for (s of this.available_sections) {
-				this.sections[s] = #include('base_screen/' + s);
-				this.sections[s].body = this.sections[s].init(pp);
+				if (!defer || s == 'bottom_bar') {
+					this.sections[s] = #include('base_screen/' + s);
+					this.sections[s].body = this.sections[s].init(pp);
+				}
 			}
 
 		});
+		this.dialog = dialog;
 		#include('base_screen/viewport')(this,dialog,p);
 		return dialog;
 	},
 
+	ensure_sections: () => {
+		if (!#is_defined(this.sections_ready) || this.sections_ready) { return; }
+		this.sections_ready = true;
+		for (s of this.available_sections) {
+			if (!#is_defined(this.sections[s])) {
+				this.sections[s] = #include('base_screen/' + s);
+				this.sections[s].body = this.sections[s].init(this.section_pp);
+			}
+		}
+		if (#is_defined(this.dialog) && #typeof(this.dialog.resize) == 'Callable') { this.dialog.resize(); }
+	},
+
 	set: (data) => {
+		this.ensure_sections();
 
 		const game = this.p.game;
 		const base = data.base;
@@ -265,6 +284,7 @@ return {
 	},
 
 	on_show: () => {
+		this.ensure_sections();
 		this.is_open = true;
 		this.sections.bottom_bar.frame.show();
 		if (this.first_visit && #is_defined(this.p.modules.preferences) && this.p.modules.preferences.enabled('TUTORIAL MESSAGES.')) {
@@ -406,6 +426,7 @@ return {
 				}
 			}
 			if (#typeof(this.base.get_governor) == 'Callable') {
+				if (#is_defined(this.sections.buttons)) { this.sections.buttons.hide_buttons(); }
 				#include('base_screen/production_grid').choose(this,this.get_production_choices());
 				return;
 			}

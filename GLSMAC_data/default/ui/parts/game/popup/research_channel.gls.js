@@ -27,9 +27,10 @@ return {
 		return data;
 	},
 	attach: (p, manager) => {
-		const el = manager.popups.research_channel.el;
+		const el = #is_defined(manager.owner) ? manager.owner : manager.popups.research_channel.el;
 		this.open = (peer, id, first) => {
 			if (manager.is_shown() || p.game.get_tm().get_climate().sunspots > 0) { return; }
+			if (#typeof(manager.mount) == 'Callable') { manager.mount('research_channel'); }
 			this.caller = p.game.get_player().id + 0; this.peer = peer + 0; this.unit_id = id;
 			this.turn = p.game.get_turn(); this.waiting = null; this.target = null; this.negotiated = false;
 			const rival = p.game.get_player(peer);

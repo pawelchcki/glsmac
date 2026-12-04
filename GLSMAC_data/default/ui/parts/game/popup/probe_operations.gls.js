@@ -30,7 +30,7 @@ return {
 		for (row of this.rows) { row.border = i == choice ? 'rgb(120,164,212),2' : 'transparent,2'; i++; }
 	},
 	attach: (p, manager) => {
-		const window = manager.popups.probe_operations.el;
+		const window = #is_defined(manager.owner) ? manager.owner : manager.popups.probe_operations.el;
 		window.listen(p.game, 'event_result', (e) => {
 			if (e.name != 'probe_operations' && e.name != 'complete_turn') { return; }
 			const state = operations.pending(p.game);

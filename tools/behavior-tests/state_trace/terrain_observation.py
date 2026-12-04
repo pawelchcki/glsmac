@@ -18,7 +18,7 @@ COOPERATIVE_POLICY = 'application.cooperative-work.v1'
 DIRECTIONS = ('W', 'NW', 'N', 'NE', 'E', 'SE', 'S', 'SW')
 FEATURES = ('river', 'monolith', 'xenofungus', 'jungle', 'uranium', 'geothermal',
             'unity_pod', 'volcano', 'sunny_mesa', 'garland_crater', 'fossil_field_ridge',
-            'unity_energy', 'unity_chopper', 'unity_radar', 'dunes')
+            'unity_energy', 'unity_chopper', 'unity_radar', 'dunes', 'new_sargasso')
 IMPROVEMENTS = ('road', 'mag_tube', 'forest', 'farm', 'soil_enricher', 'solar', 'mine',
                 'condenser', 'mirror', 'borehole', 'sensor', 'bunker', 'airbase')
 LEGACY_COVERAGE = ('all_players', 'terrain_height', 'terrain_type', 'terrain_resources',

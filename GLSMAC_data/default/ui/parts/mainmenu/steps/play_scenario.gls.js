@@ -1,5 +1,6 @@
 const roster = ['GAIANS','HIVE','UNIVERSITY','MORGANITES','SPARTANS','BELIEVERS','PEACEKEEPERS'];
 return (i,editing) => {
+	if (!#is_defined(i.glsmac.game) || #typeof(i.glsmac.game.list_scenarios) != 'Callable') { i.steps.notimpl(i); return; }
 	i.glsmac.init(); i.settings.local.game_mode = 'single'; i.settings.local.network_type = 'none';
 	const stock = [{folder:'1Explore',file:'Explore.SC',id:'explore',title:'Explore & Expand',brief:'Explore the local Mind Worms and found a base with a Colony Pod.'},
 		{folder:'3Conquer',file:'Conquer.SC',id:'conquer',title:'Conquer',brief:'Capture both Gaian bases before the scenario deadline.'}];

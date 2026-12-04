@@ -132,7 +132,7 @@ const choose_growth_assignment = (game, base) => {
 	// The observed rival worker mask starts NE, then E. Keep these
 	// priorities for tied rival vacancies without changing yield scores.
 	let ordered = eligible;
-	if (base.get_owner().type == 'computer') {
+	if (#typeof(base.get_owner) == 'Callable' && base.get_owner().type == 'computer') {
 		const center = base.get_tile();
 		const ne = center.get_NE(); const east = center.get_E(); ordered = [];
 		for (tile of eligible) { if (tile == ne) { ordered :+ tile; } }
@@ -155,8 +155,8 @@ const process_growth = (game, base) => {
 		accumulated = 0;
 	}
 	const entering_stock = accumulated;
-	const owner = base.get_owner();
-	const rival_growth = owner.type == 'computer' && base.get_size() > 0;
+	const owner = #typeof(base.get_owner) == 'Callable' ? base.get_owner() : null;
+	const rival_growth = owner != null && owner.type == 'computer' && base.get_size() > 0;
 	accumulated += get_pending_growth(base);
 	if (accumulated < 0) {
 		// The stage is replicated; only the actual host emits population events.
@@ -209,7 +209,7 @@ const process_growth = (game, base) => {
 		const assignment = choose_growth_assignment(game, base);
 		const request = {base: base, type: assignment.type, automatic_growth: true};
 		if (rival_growth) { request.recalculate_growth = true; }
-		if (base.get_size() == 0 && game.get_turn() == 1 && base.get_owner().id == 0) { request.landing = true; }
+		if (base.get_size() == 0 && game.get_turn() == 1 && owner != null && owner.id == 0) { request.landing = true; }
 		if (#is_defined(assignment.worked_tile)) { request.worked_tile = assignment.worked_tile; }
 		game.event('add_base_pop', request);
 	}
@@ -338,7 +338,7 @@ return (game, has_facility_catalog) => {
 			game.event('process_base_growth', {base:base,turn_id:game.get_turn()});
 		};
 		const round_city = (base) => {
-			if (#typeof(game.get_hotseat_handoff) == 'Callable' && game.get_hotseat_handoff() != null && base.get_owner().type == 'human') {
+			if (#typeof(game.get_hotseat_handoff) == 'Callable' && game.get_hotseat_handoff() != null && #typeof(base.get_owner) == 'Callable' && base.get_owner().type == 'human') {
 				// Populate the landing site before its first covered handoff.
 				// The recipient's annual production starts upon revealing the map.
 				if (game.get_turn() == 1 && base.get_size() == 0) {

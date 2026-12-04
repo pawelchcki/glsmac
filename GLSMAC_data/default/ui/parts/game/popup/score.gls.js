@@ -11,8 +11,22 @@ return {
 	},
 	attach: (p, manager) => {
 		p.modules.score = this;
+		let links_bound = false;
+		const bind_links = () => {
+			if (links_bound || !#is_defined(this.links)) { return; }
+			links_bound = true;
+			this.links.on('click',() => {
+				if (this.active) {
+					const input = {initial:10004}; input.library = datalinks.load(p.glsmac,p.game);
+					manager.set('datalinks',input); manager.show_score_help();
+				}
+				return true;
+			});
+		};
+		bind_links();
 		this.open = (adjustments) => {
 			if (manager.is_shown()) { return false; }
+			if (#typeof(manager.mount) == 'Callable') { manager.mount('score'); } bind_links();
 			const game = p.game; const player = game.get_player();
 			let population = 0; let technology = 0;
 			for (base of game.get_bm().get_bases()) { if (base.get_owner().id == player.id) { population += base.get_size(); } }
@@ -22,13 +36,6 @@ return {
 			const faction = player.get_faction().identity[3];
 			this.display(faction,game.get_year(),rows); manager.show('score'); return true;
 		};
-		this.links.on('click',() => {
-			if (this.active) {
-				const input = {initial:10004}; input.library = datalinks.load(p.glsmac,p.game);
-				manager.set('datalinks',input); manager.show_score_help();
-			}
-			return true;
-		});
 	},
 	display: (faction,year,rows) => {
 		if (#is_defined(this.breakdown)) { this.breakdown.remove(); }

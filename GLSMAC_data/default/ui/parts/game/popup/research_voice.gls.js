@@ -1,6 +1,6 @@
 return {
 	init: (p) => {
-		this.enabled = true;
+		if (!#is_defined(this.enabled)) { this.enabled = true; }
 		const data = p.create('Audio/Visual Preferences',400,166,(body,finish) => {
 			this.button = body.button({class:'game-popup-button',top:14,left:20,right:20,text:'Voice On'});
 			this.button.on('click',() => { this.draft = !this.draft; this.paint(); return true; });
@@ -15,6 +15,7 @@ return {
 		return data;
 	},
 	attach: (p,manager) => {
+		if (!#is_defined(this.enabled)) { this.enabled = true; }
 		let fallback = null;
 		this.announce = (tech,successors) => {
 			if (!this.enabled || !#is_defined(p.glsmac) || #typeof(p.glsmac.research_voice) != 'Callable') { return; }
@@ -39,6 +40,7 @@ return {
 			if (manager.is_shown()) { return; }
 			this.music_on = !#is_defined(p.glsmac) || #typeof(p.glsmac.music_enabled) != 'Callable' || p.glsmac.music_enabled();
 			this.effects = !#is_defined(p.glsmac) || #typeof(p.glsmac.sfx_enabled) != 'Callable' || p.glsmac.sfx_enabled();
+			if (#typeof(manager.mount) == 'Callable') { manager.mount('research_voice'); }
 			this.draft = this.enabled; this.paint(); manager.show('research_voice',(applied) => {
 				if (applied) {
 					if (#is_defined(p.glsmac) && #typeof(p.glsmac.music_enabled) == 'Callable') { p.glsmac.music_enabled(this.music_on); }
@@ -46,7 +48,8 @@ return {
 					this.enabled = this.draft; if (!this.enabled) { this.stop(); } }
 			});
 		};
-		manager.popups.research_voice.el.on('remove',() => { this.stop(); });
+		const owner = #is_defined(manager.owner) ? manager.owner : manager.popups.research_voice.el;
+		owner.on('remove',() => { this.stop(); });
 		p.modules.research_voice = this;
 	},
 	paint: () => { this.music.text=this.music_on ? 'Music On' : 'Music Off'; this.sfx.text = this.effects ? 'Sound Effects On' : 'Sound Effects Off'; this.button.text = this.draft ? 'Voice On' : 'Voice Off'; },

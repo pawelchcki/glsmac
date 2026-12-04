@@ -3,7 +3,7 @@ const load_definition = #include('../../../game/base_operations_dialog');
 return {
  init: (p) => {
   this.p = p; this.alive = true; this.epoch = 0; this.session = null;
-  const frame = p.modules.popup.popups.base_operations.el;
+  const frame = #is_defined(p.modules.popup.owner) ? p.modules.popup.owner : p.modules.popup.popups.base_operations.el;
   frame.on('remove', () => { this.alive = false; this.epoch = this.epoch + 1; this.session = null; });
   frame.listen(p.game, 'update_base', (e) => { this.refresh(); });
   frame.listen(p.game, 'turn', (e) => {

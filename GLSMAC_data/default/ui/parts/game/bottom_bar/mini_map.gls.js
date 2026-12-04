@@ -81,9 +81,8 @@ return {
 		});
 
 		const detail = this.frame.panel({align:'top left',left: -1,top:minimap.top,width:239,height:119,background:'black'});
-		for (let x = 0; x < 239; x += 16) { detail.surface({left:x,top:0,width:1,height:119,background:'rgb(49,78,44)'}); }
-		for (let y = 0; y < 119; y += 12) { detail.surface({left:0,top:y,width:239,height:1,background:'rgb(49,78,44)'}); }
-		detail.on('mousedown',() => { return true; }); detail.hide();
+		detail.hide(); detail.on('mousedown',() => { return true; });
+		let detail_ready = false;
 
 		// TODO: make _hover and _active work without class
 		p.ui.class('bottombar-minimap-button-left').extend('bottombar-minimap-button').set({
@@ -128,6 +127,11 @@ return {
 		#include('../tooltip')(detail_button,p.ui,'DETAIL MAP',65,() => { return p.ui.get_width() - 70; },() => { return 42; });
 		detail_button.on('click', (e) => {
 			if (#is_defined(p.modules) && #is_defined(p.modules.widget_registry)) { p.modules.widget_registry.update({action:'surface',target:'detail-map'}); }
+			if (!detail_ready) {
+				detail_ready = true;
+				for (let x = 0; x < 239; x += 16) { detail.surface({left:x,top:0,width:1,height:119,background:'rgb(49,78,44)'}); }
+				for (let y = 0; y < 119; y += 12) { detail.surface({left:0,top:y,width:239,height:1,background:'rgb(49,78,44)'}); }
+			}
 			detail.show();
 			minimap.hide();
 			return true;

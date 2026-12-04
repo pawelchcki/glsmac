@@ -32,8 +32,9 @@ class TimeoutContractTests(unittest.TestCase):
                           'classic-city-reports': 240, 'compact-report-replay': 120,
                           'compact-restart-replay': 120, 'editor-compact-replay': 120,
                           'map-presentation': 120, 'scenario-editor': 120, 'screen-layout': 180,
-                          'stockpile-save': 90, 'terraforming-controls-all': 180,
+                          'stockpile-save': 90, 'terraforming-controls-all': 240,
                           'terraforming-cooperation-capacity': 240, 'unit-disband-authority': 180,
+                          'unit-recycling-controls': 180,
                           'victory-conditions': 90, 'w12-world-locations': 150,
                           'wave10-dogpile': 150, 'wave7-hotseat': 150, 'world-archive': 120})
         capacity = declared['terraforming-cooperation-capacity']
