@@ -5,7 +5,7 @@ const has = (word, bit) => { return (word / bit) % 2 == 1; };
 const flag = (word, bit, on) => { return has(word, bit) == on ? word : (on ? word + bit : word - bit); };
 const adjacent = (unit, peer) => {
 	for (tile of unit.get_tile().get_surrounding_tiles()) {
-		for (other of tile.get_units()) { if (other.owner == peer) { return true; } }
+		for (other of tile.get_units()) { if (other.owner == peer && !(tile.is_water == true && #include('../unit_abilities').has(other, 64))) { return true; } }
 		const city = tile.get_base(); if (city != null && city.get_owner().id == peer) { return true; }
 	}
 	return false;

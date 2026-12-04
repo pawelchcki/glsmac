@@ -1,3 +1,4 @@
+#include "game/backend/workshop/Catalog.h"
 #include "Def.h"
 
 #include "StaticDef.h"
@@ -18,7 +19,8 @@ Def::Def( const std::string& id, const MoraleSet* moraleset, const def_type_t ty
 	: m_id( id )
 	, m_moraleset( moraleset )
 	, m_type( type )
-	, m_name( name ) {
+	, m_name( name )
+	, abilities( Abilities::FromDefinition( id ) ) {
 	//
 }
 
@@ -49,6 +51,12 @@ Def::combat_t Def::ParseCombat( GSE_CALLABLE, const gse::value::object_propertie
 	combat.offense = integer( "offense" ); combat.defense = integer( "defense" ); combat.reactor = integer( "reactor" );
 	if ( !ValidCombat( combat ) ) { GSE_ERROR( gse::EC.INVALID_CALL, "Invalid unit combat attributes" ); }
 	return combat;
+}
+
+bool Def::CanProduce() const {
+	return m_type == DT_STATIC && ( GetMovementType() == MT_LAND ||
+		( GetMovementType() == MT_WATER && ( CanTerraform() || abilities.weapon == 19 ) ) ||
+		workshop::Catalog::Slot( m_id ) >= 64 );
 }
 
 void Def::SetCombat( const combat_t& combat ) {
@@ -129,6 +137,9 @@ WRAPIMPL_BEGIN( Def )
 				VALUE( gse::value::String, , "static" ) // TODO
 			},
 			{ "morale", VALUE( gse::value::String,, m_moraleset->m_id ) },
+			{ "abilities", VALUE( gse::value::Int,, abilities.mask ) },
+			{ "chassis", VALUE( gse::value::Int,, abilities.chassis ) },
+			{ "weapon", VALUE( gse::value::Int,, abilities.weapon ) },
 			{ "can_terraform", VALUE( gse::value::Bool,, m_can_terraform ) },
 			{ "combat", VALUEEXT( gse::value::Object, GSE_CALL, {
 				{ "kind", VALUE( gse::value::String,, m_combat.kind ) },

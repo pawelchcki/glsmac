@@ -22,14 +22,14 @@ void Knowledge::SeeTile( int owner, int x, int y, int width, int height ) {
 	masks.at( size_t(y) * (width / 2) + x / 2 ) |= 2u << owner;
 }
 
-void Knowledge::Reveal( int owner, int x, int y, int width, int height, bool city ) {
+void Knowledge::Reveal( int owner, int x, int y, int width, int height, bool city, bool radar ) {
 	if ( owner < 0 || owner >= 7 || width < 2 || width % 2 || height < 1 ) { return; }
-	const int radius = city ? 3 : 2;
+	const int radius = radar ? 4 : ( city ? 3 : 2 );
 	for ( int dy = -radius; dy <= radius; ++dy ) {
 		const int row = y + dy;
 		if ( row < 0 || row >= height ) { continue; }
 		for ( int dx = -radius; dx <= radius; ++dx ) {
-			if ( (dx + dy) % 2 || std::abs(dx) + std::abs(dy) > (city ? 4 : 2) ) { continue; }
+			if ( (dx + dy) % 2 || std::abs(dx) + std::abs(dy) > (city || radar ? 4 : 2) ) { continue; }
 			const auto col = ((x + dx) % width + width) % width;
 			SeeTile( owner, col, row, width, height );
 		}

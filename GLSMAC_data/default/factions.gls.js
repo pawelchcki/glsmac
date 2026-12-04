@@ -30,7 +30,7 @@ return {
 		let starting = null;
 		let identities = null;
 		let economy = null;
-		const units = {pods:{},probes:{}};
+		const units = {pods:{},probes:{},domains:{}};
 		if (#is_defined(glsmac)) {
 			const catalog = [];
 			for (faction of factions) { catalog :+ {id: #uppercase(faction[0]), file: faction[1] + '', block: #uppercase(faction[1])}; }
@@ -40,14 +40,17 @@ return {
 				const document = glsmac.load_smac_text(entry.file + '.txt','dialogs');
 				ratings[entry.id] = reader.profile(document,entry.block);
 				const rows = document.rows(entry.block); const bonuses = rows[1];
-				let pods = 0; let probes = 0;
+				let pods = 0; let probes = 0; const domains = [];
 				for (let i = 0; i + 1 < #sizeof(bonuses); i = i + 2) {
 					if (#uppercase(#trim(bonuses[i])) == 'UNIT') {
 						if (#trim(bonuses[i+1]) == '0') { pods++; }
+						if (#trim(bonuses[i+1]) == '4') { domains :+ 'SeaFormers'; }
+						if (#trim(bonuses[i+1]) == '12') { domains :+ 'UnityScoutChopper'; }
+						if (#trim(bonuses[i+1]) == '2') { domains :+ 'ScoutPatrol'; }
 						if (#trim(bonuses[i+1]) == '6') { probes++; }
 					}
 				}
-				units.pods[entry.id] = pods; units.probes[entry.id] = probes;
+				units.domains[entry.id] = domains; units.pods[entry.id] = pods; units.probes[entry.id] = probes;
 			}
 			starting = #include('game/faction_starting_technologies').load(glsmac, catalog);
 			identities = #include('game/faction_identity').load(glsmac, catalog);

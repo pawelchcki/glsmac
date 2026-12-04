@@ -244,13 +244,14 @@ return {
 	refresh_action: () => {
 		let former = false;
 		let colony = false;
-		let colony_base = false;
+		let colony_base = false; let loaded = false;
 		if (this.game != null && this.selected_unit_id != null) {
 			const units = this.game.get_um();
 			if (units.has_unit(this.selected_unit_id)) {
 				const unit = units.get_unit(this.selected_unit_id);
+				loaded = #typeof(unit.cargo_count) == 'Int' && unit.cargo_count > 0;
 				former = unit.get_def().can_terraform;
-				colony = unit.def == 'ColonyPod' && unit.is_land;
+				colony = unit.def == 'ColonyPod' || unit.def == 'SeaEscapePod' || unit.get_def().weapon == 17;
 				colony_base = colony && unit.get_tile().get_base() != null;
 			}
 		}
@@ -262,7 +263,7 @@ return {
 			row.visible = false;
 			if (#is_defined(row.entry.separator)) { separator = row; }
 			else {
-				const omit = (former && row.entry.omit_for_former) || (colony && row.entry.omit_for_colony) || (!colony && row.entry.only_for_colony) ||
+				const omit = (!loaded && row.entry.only_for_transport == true) || (former && row.entry.omit_for_former) || (colony && row.entry.omit_for_colony) || (!colony && row.entry.only_for_colony) ||
 					(colony_base && row.entry.only_for_free_colony) || (!colony_base && row.entry.only_for_base_colony);
 				if (!omit) {
 					row.visible = true;
@@ -289,7 +290,15 @@ return {
 		const water = unit.is_water; let top = 0;
 		for (row of child.rows) {
 			const entry = row.entry;
-			if (#is_defined(entry.terrain_index)) { row.el.text = water ? entry.water_label : entry.land_label; }
+			if (#is_defined(entry.terrain_index)) {
+				let label = water ? entry.water_label : entry.land_label;
+				if (#is_defined(entry.terraform_action) && entry.nominal_turns != null && entry.nominal_turns > 0) {
+					const rate = #include('../../../../game/unit_abilities').work_rate(unit,entry.terraform_action);
+					const turns = (2 * entry.nominal_turns + rate - 1) / rate;
+					label += ' (' + #to_string(turns) + (turns == 1 ? ' turn)' : ' turns)');
+				}
+				row.el.text = label;
+			}
 			if (!#is_defined(entry.separator)) {
 				const enabled = #is_defined(entry.terraform_action) && this.work_unit(entry.terraform_action) != null;
 				row.el.color = enabled ? 'rgb(176, 212, 235)' : 'black';

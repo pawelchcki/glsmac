@@ -51,6 +51,7 @@ const get_movement_aftercost = (unit, src_tile, dst_tile) => {
 // Actual debit/result must still be sampled after the authoritative command;
 // this quote is not an observed outcome or proof of original movement parity.
 const evaluate_at = (game, unit, source, destination) => {
+ if (unit.is_air == true) { return {road_rate:0,base_cost:1.0,after_cost:0.0,total_cost:1.0}; }
  // Installed manual p48: connected mag tubes cost no movement while the
  // actual command still requires positive remaining MP. No implicit city
  // connection, original terrain exception or pixel/timing parity is inferred.
@@ -60,8 +61,9 @@ const evaluate_at = (game, unit, source, destination) => {
   if (from.mag_tube && to.mag_tube) { return {road_rate:0,base_cost:0.0,after_cost:0.0,total_cost:0.0}; }
  }
  const event = {}; event.game = game; event.data = {}; event.data.unit = unit;
- const base_cost = get_movement_cost(unit, source, destination);
- const after_cost = get_movement_aftercost(unit, source, destination);
+ const grav = unit.is_land && #include('./unit_abilities').has(unit, 1024);
+ const base_cost = grav ? #min(1.0, get_movement_cost(unit, source, destination)) : get_movement_cost(unit, source, destination);
+ const after_cost = grav ? 0.0 : get_movement_aftercost(unit, source, destination);
  return {road_rate:get_road_rate(event,source,destination),base_cost:base_cost,after_cost:after_cost,total_cost:base_cost + after_cost};
 };
 return {

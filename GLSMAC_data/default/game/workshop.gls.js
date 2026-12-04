@@ -55,7 +55,7 @@ const install = (game, player, catalog, row) => {
 	try {
 		player.add_production_choice(choice(row.slot), {type: 'unit', id: id, cost: row.rows * 10,
 			cost_rows: row.rows + 0, population_cost: stats.weaponMode == 8 ? 1 : 0});
-	} catch { : (err) => { if (created) { um.undefine_unit(id); } throw Error(err.reason); } }
+	} catch { : (err) => { if (created) { um.undefine_unit(id); } throw Error(#to_string(err)); } }
 	return {slot: row.slot + 0, id: id, created: created};
 };
 // Install recipes before publishing the new catalog, and unwind partial
@@ -65,14 +65,14 @@ const sync = (game, player, before, after) => {
 	try {
 		if (after != null) {
 			for (row of after.designs) {
-				if (row.slot >= 64 && find(before, row.slot) == null) {
+				if ((row.slot >= 64 || row.slot == 3) && find(before, row.slot) == null) {
 					added :+ install(game, player, after, row);
 				}
 			}
 		}
 		if (before != null) {
 			for (row of before.designs) {
-				if (row.slot >= 64 && find(after, row.slot) == null) {
+				if ((row.slot >= 64 || row.slot == 3) && find(after, row.slot) == null) {
 					player.remove_production_choice(choice(row.slot)); removed :+ #clone(row);
 				}
 			}
@@ -84,7 +84,7 @@ const sync = (game, player, before, after) => {
 			player.remove_production_choice(choice(entry.slot));
 			if (entry.created) { game.get_um().undefine_unit(entry.id); }
 		}
-		throw Error(err.reason);
+		throw Error(#to_string(err));
 	} }
 	return {previous: before, expected: after, added: added};
 };
@@ -118,7 +118,7 @@ const publish = (game, player, saved, next, owned) => {
 	const receipt = sync(game, player, saved, next);
 	receipt.facilities = [];
 	try { grant_facilities(game, player, owned, receipt); }
-	catch { : (err) => { undo(game, player, receipt); throw Error(err.reason); } }
+	catch { : (err) => { undo(game, player, receipt); throw Error(#to_string(err)); } }
 	return receipt;
 };
 const discovery = (game, player, token) => {

@@ -1,3 +1,4 @@
+import { airSpeed, cargoCapacity } from "./cargo-domains.js";
 import {
   abilities,
   abilityFor,
@@ -298,12 +299,26 @@ export function statistics(draft: Recipe, rules?: Rules | null) {
   for (const id of mounted) {
     // Deep Radar's displayed cost applies to land units only.
     if (id !== 1n || c.kind === 0n) modifier += abilityFor(id).cost;
-    if (id === 10n) movement += c.kind === 2n ? power * 2n : 1n;
+    if (id === 10n && c.kind !== 2n) movement += 1n;
   }
+  if (c.kind === 2n)
+    movement = airSpeed({
+      speed: movement,
+      reactor: power,
+      abilities: abilityMask(draft),
+    });
   rows += (rows * modifier + 2n) / 4n;
   return {
     rows: c.id === 8n && w.stat >= 99n ? w.cost : rows,
     movement,
+    cargo:
+      w.kind === 11n
+        ? cargoCapacity({
+            chassis: c.id,
+            reactor: power,
+            abilities: abilityMask(draft),
+          })
+        : 0n,
     triad: c.kind,
     weaponMode: w.kind,
     defense: a.stat,

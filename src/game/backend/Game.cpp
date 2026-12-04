@@ -1460,8 +1460,14 @@ void Game::AdvanceTurn( const size_t turn_id ) {
 
 	m_state->WithGSE( this, [ this ]( GSE_CALLABLE ) {
 		if ( m_tm ) { m_tm->AdvanceClimate( GSE_CALL, GetTurnId() ); }
-		for ( auto& it : m_um->GetUnits() ) {
-			auto* unit = it.second;
+		std::vector<size_t> domain_orders;
+		const auto& units = m_um->GetUnits();
+		for ( auto it = units.begin(); it != units.end(); ) {
+			auto* unit = (it++)->second;
+			if ( GetTurnId() > 1 && !unit->AdvanceFlight( *this ) ) {
+				m_um->DespawnUnit( GSE_CALL, unit->m_id );
+				continue;
+			}
 			m_state->TriggerObject(
 				m_um, "unit_turn", ARGS_F( &unit ) {
 					{
@@ -1476,9 +1482,17 @@ void Game::AdvanceTurn( const size_t turn_id ) {
 			m_state->TriggerObject( m_um, "unit_turn_ready", ARGS_F( &unit ) {
 				{ "unit", unit->Wrap( GSE_CALL ) },
 			}; } );
-			if ( GetTurnId() > 1 ) { m_diplomacy.ActAtCapital( GSE_CALL, *this, *unit ); }
+			if ( GetTurnId() > 1 ) {
+				domain_orders.push_back( unit->m_id );
+				m_diplomacy.ActAtCapital( GSE_CALL, *this, *unit );
+			}
 			if ( unit->m_owner->GetIndex() == unit::PLANET_OWNER ) { m_tm->AdvanceWildlife( GSE_CALL, unit ); }
 			m_um->RefreshUnit( GSE_CALL, unit );
+		}
+		// Every passenger receives refreshed movement before its transport acts.
+		// Founding can consume the acting Pod during dispatch.
+		for ( const auto id : domain_orders ) {
+			if ( auto* actor = m_um->GetUnit( id ) ) { actor->AdvanceDomainOrders( GSE_CALL, *this, m_diplomacy.knowledge ); }
 		}
 
 		for ( auto& it : m_bm->GetBases() ) {

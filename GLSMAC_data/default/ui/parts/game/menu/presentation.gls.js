@@ -21,7 +21,7 @@ const append_groups = (result, items, ranges, exclusions) => {
 			if (index >= #sizeof(items)) { throw Error('Missing installed in-game source slot'); }
 			let include = true;
 			for (excluded of exclusions) { if (excluded == index) { include = false; } }
-			if (include) { result :+ items[index]; }
+			if (include || items[index].only_for_transport == true) { result :+ items[index]; }
 		}
 	}
 };
@@ -37,6 +37,7 @@ return (id, source, terrain) => {
 		// the same additional slots without changing any command bindings.
 		entry.omit_for_former = id == 'ACTION' && (entry.source_index == 2 || entry.source_index == 8 || entry.source_index == 25);
 		entry.omit_for_colony = entry.omit_for_former;
+		entry.only_for_transport = id == 'ACTION' && #uppercase(entry.label) == 'UNLOAD TRANSPORT';
 		entry.only_for_colony = id == 'ACTION' && (entry.source_index == 0 || entry.source_index == 1);
 		entry.only_for_free_colony = id == 'ACTION' && entry.source_index == 0;
 		entry.only_for_base_colony = id == 'ACTION' && entry.source_index == 1;

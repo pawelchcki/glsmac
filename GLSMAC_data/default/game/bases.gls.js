@@ -264,7 +264,11 @@ return (game) => {
 			ENERGY: 0,
 		};
 
-		// TODO: supported units
+		const ordinary = game.get_um().ordinary_support(e.base.id);
+		if (ordinary > 0) {
+			result.MINERALS = #js_call('game/unit-abilities','supportCost',{ordinary:ordinary,
+				rating:e.base.get_owner().get_social_state().ratings[2], population:e.base.get_size()});
+		}
 
 		return result;
 	});

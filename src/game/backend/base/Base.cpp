@@ -101,7 +101,7 @@ static const production::Unit* ResolveUnitProduction( Game* game, slot::Slot* ow
 	const auto* def = game->GetUM() ? game->GetUM()->GetUnitDef( recipe->unit_id ) : nullptr;
 	// Resolve the live price even for a same-project preview, so overflow is
 	// rejected consistently before selection or production state can change.
-	return def && def->m_type == unit::DT_STATIC && ( def->GetMovementType() == unit::MT_LAND || ( def->GetMovementType() == unit::MT_WATER && def->CanTerraform() ) || workshop::Catalog::Slot( recipe->unit_id ) >= 64 ) && recipe->GetMineralCost( game, owner->GetPlayer() ) >= 0 ? recipe : nullptr;
+	return def && def->CanProduce() && recipe->GetMineralCost( game, owner->GetPlayer() ) >= 0 ? recipe : nullptr;
 }
 
 void Base::ValidateInitialProduction( GSE_CALLABLE, Game* game, Player* player, const ProductionState& state ) {
@@ -183,7 +183,7 @@ int64_t Base::GetProductionSwitchLoss( GSE_CALLABLE, const std::string& choice_i
 	if ( SameProduction( previous_def, previous_recipe, def, recipe ) ) { return 0; }
 	const auto role = m_owner->GetPlayer()->GetRole();
 	const auto supported_item = []( const FacilityDef* facility, const production::Unit* unit ) {
-		return ( facility && ( facility->m_id == "RECYCLING_TANKS" || facility->m_id == "COMMAND_CENTER" || facility->m_id == "SKUNKWORKS" ) ) || unit;
+		return ( facility && ( facility->m_id == "RECYCLING_TANKS" || facility->m_id == "COMMAND_CENTER" || facility->m_id == "SKUNKWORKS" || facility->m_id == "PERIMETER_DEFENSE" || facility->m_id == "NEURAL_AMPLIFIER" ) ) || unit;
 	};
 	// This application models declared basic land units, Tanks and human rules.
 	// Installed Headquarters is ordinary application state, not new original

@@ -3,6 +3,7 @@
 #include <string>
 
 #include "Types.h"
+#include "Abilities.h"
 #include "types/Buffer.h"
 
 #include "game/backend/map/tile/Types.h"
@@ -33,6 +34,7 @@ public:
 	const MoraleSet* m_moraleset;
 	const def_type_t m_type;
 	const std::string m_name;
+	const Abilities abilities;
 	struct combat_t {
 		std::string kind = "psi";
 		// Installed psi weapons and shields use -1 on the corresponding side.
@@ -46,6 +48,7 @@ public:
 	static combat_t ParseCombat( GSE_CALLABLE, const gse::value::object_properties_t& values );
 	void SetCombat( const combat_t& combat );
 	const combat_t& GetCombat() const { return m_combat; }
+	bool CanProduce() const;
 	bool CanTerraform() const { return m_can_terraform; }
 	void SetCanTerraform( bool enabled );
 

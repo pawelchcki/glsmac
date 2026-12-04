@@ -176,6 +176,7 @@ export function roster({ state, technologies, rules }: Context): Design[] {
       d.slot >= 64n ||
       d.slot === 0n ||
       d.slot === 2n ||
+      d.slot === 3n ||
       (d.slot === 1n &&
         options({ draft: d, technologies, field: "weapon", rules }).some(
           (c) => c.id === d.weapon,
@@ -469,6 +470,25 @@ export function research({
       state = replace(state, { ...at(state, 20n), obsolete: true });
   }
   if (discovery === "DocFlex") {
+    const transport = rules
+      ? rules.weapon.findIndex((w) => w[3]?.trim() === "11")
+      : 19;
+    if (
+      transport >= 0 &&
+      !state.designs.some((d) => d.slot === 3n) &&
+      (!rules || rules.chassis[3])
+    ) {
+      state = insert(
+        state,
+        row(
+          3n,
+          "Transport Foil",
+          { ...infantry, chassis: 3n, weapon: BigInt(transport) },
+          true,
+          rules,
+        ),
+      );
+    }
     if (has(technologies, "Physic"))
       generate("Laser Skimship", { chassis: 3n, weapon: 1n });
     else

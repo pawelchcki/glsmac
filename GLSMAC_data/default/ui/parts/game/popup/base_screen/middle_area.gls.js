@@ -68,9 +68,7 @@ return {
 	},
 
 	set: (data) => {
-		this.pages.resource.set({
-			base: data.base,
-		});
+		for (page of this.available_pages) { this.pages[page].set(data); }
 	},
 
 };

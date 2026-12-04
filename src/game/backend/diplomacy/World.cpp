@@ -121,7 +121,7 @@ void World::ApplyEffects( GSE_CALLABLE, Game& game, Change& undo, const std::vec
 			}
 			case EffectKind::UNIT: {
 				auto* unit = game.GetUM()->GetUnit( effect.value );
-				undo.actors.push_back( {false, unit->m_id, unit->m_owner->GetIndex(), unit->GetTile()} );
+				undo.actors.push_back( {false, unit->m_id, unit->m_owner->GetIndex(), unit->GetTile(), {}, unit->GetTerraformHome()} );
 				unit->Transfer( GSE_CALL, to->GetSlot() );
 				game.GetUM()->RecreateView( unit );
 				break;
@@ -150,7 +150,7 @@ void World::ApplyEffects( GSE_CALLABLE, Game& game, Change& undo, const std::vec
 							( !home || distance(base) < distance(home) ) ) { home = base; }
 					}
 					if ( !nearest || nearest->m_owner != to->GetSlot() || distance(nearest) > 2 || !home ) { continue; }
-					undo.actors.push_back( {false, id, unit->m_owner->GetIndex(), unit->GetTile()} );
+					undo.actors.push_back( {false, id, unit->m_owner->GetIndex(), unit->GetTile(), {}, unit->GetTerraformHome()} );
 					unit->SetTile( GSE_CALL, home->GetTile() );
 					game.GetUM()->RecreateView( unit );
 				}
@@ -201,7 +201,7 @@ void World::Restore( GSE_CALLABLE, Game& game, const Change& undo ) {
 			game.GetBM()->RecreateView( base );
 		} else {
 			auto* unit = game.GetUM()->GetUnit( it->id );
-			unit->Transfer( GSE_CALL, owner->GetSlot() );
+			unit->Transfer( GSE_CALL, owner->GetSlot(), it->home );
 			if ( unit->GetTile() != it->tile ) { unit->SetTile( GSE_CALL, it->tile ); }
 			game.GetUM()->RecreateView( unit );
 		}
@@ -216,7 +216,7 @@ void World::Discover( GSE_CALLABLE, Game& game, unit::Unit& unit ) {
 	const int actor = unit.m_owner->GetIndex();
 	const auto* tile = unit.GetTile();
 	const int width = game.GetMap()->GetWidth(), height = game.GetMap()->GetHeight();
-	knowledge.Reveal( actor, tile->coord.x, tile->coord.y, width, height, false );
+	knowledge.Reveal( actor, tile->coord.x, tile->coord.y, width, height, false, unit.m_def->abilities.Has( 1 ) );
 	const auto* player = Participant( game, actor );
 	if ( !player || player->GetRole() == Player::PR_COMPUTER || !game.CanUseCouncil() ||
 		state.Current().stage != "closed" || game.m_council.state.phase != "idle" ||
@@ -228,7 +228,9 @@ void World::Discover( GSE_CALLABLE, Game& game, unit::Unit& unit ) {
 		auto mark = [&]( size_t id ) { if ( id < seen.size() && id != size_t(actor) ) { seen[id] = true; } };
 		// A newly allocated, empty base has no inhabitants to contact.
 		if ( t->base && !t->base->m_pops.empty() ) { mark( t->base->m_owner->GetIndex() ); }
-		for ( const auto& [id, other] : t->units ) { mark( other->m_owner->GetIndex() ); }
+		for ( const auto& [id, other] : t->units ) {
+			if ( !other->m_def->abilities.Has( 6 ) || !t->is_water_tile ) { mark( other->m_owner->GetIndex() ); }
+		}
 	};
 	inspect( tile );
 	for ( auto* neighbor : tile->neighbours ) { inspect( neighbor ); }

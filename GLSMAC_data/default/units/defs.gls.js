@@ -72,6 +72,7 @@ const result = {
 		}
 		if (#is_defined(rules)) {
 			const declared = #clone(rules.definitions);
+			if (#is_defined(rules.domain_units)) { for (entry of rules.domain_units) { declared :+ #clone(entry); } }
 			if (#is_defined(rules.probe_team) && rules.probe_team != null) { declared :+ #clone(rules.probe_team); }
 			if (#is_defined(rules.sea_former) && rules.sea_former != null) { declared :+ #clone(rules.sea_former); }
 			for (entry of declared) {

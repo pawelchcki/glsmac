@@ -68,6 +68,7 @@ public:
 	const size_t GetId() const;
 	const bool IsOwned() const;
 	bool IsProbeTeam() const;
+	bool IsConcealed() const;
 	bool IsPlanetOwned() const { return m_planet_owned; }
 	const bool IsActive() const;
 	tile::Tile* GetTile() const;

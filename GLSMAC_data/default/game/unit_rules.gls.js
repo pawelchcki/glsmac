@@ -80,7 +80,7 @@ return {
 			if (normal_name == '' || native_name == '') { throw Error('Missing SMAC morale name'); }
 			standard :+ {name: normal_name}; native :+ {name: native_name};
 		}
-		return {definitions: definitions, probe_team: #include('./probe_rules').parse(document), sea_former: sea_former, standard_morale: standard, native_morale: native};
+		return {domain_units: #include('./domain_units').parse(document), definitions: definitions, probe_team: #include('./probe_rules').parse(document), sea_former: sea_former, standard_morale: standard, native_morale: native};
 	},
 	materialize_sea_former: (um, rules) => {
 		if (!#is_defined(rules.sea_former) || rules.sea_former == null) { return null; }

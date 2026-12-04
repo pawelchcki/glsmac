@@ -83,6 +83,8 @@ const size_t Unit::GetId() const {
 	return m_id;
 }
 
+bool Unit::IsConcealed() const { return !m_is_owned && m_def->HasPressureHull() && m_tile && m_tile->IsWater(); }
+
 bool Unit::IsProbeTeam() const { return m_def->GetIdForObservation() == "ProbeTeam"; }
 
 const bool Unit::IsOwned() const {

@@ -1643,7 +1643,7 @@ void Game::Initialize(
 									std::unordered_map< size_t, unit::Unit* > foreign_units = {};
 									for ( const auto& it : dst_tile->GetUnits() ) {
 										const auto& unit = it.second;
-										if ( !unit->IsOwned() ) { // TODO: pacts
+										if ( !unit->IsOwned() && !unit->IsConcealed() ) { // TODO: pacts
 											// TODO: skip units of treaty/truce faction?
 											foreign_units.insert( it );
 										}
@@ -1676,6 +1676,13 @@ void Game::Initialize(
 											else {
 												auto* defender = um->GetUnit( defender_id );
 												if ( !defender || defender->GetTile() != dst_tile ) { return; }
+												const bool conventional = unit->m_def->GetCombat().offense > 0 && defender->m_def->GetCombat().defense > 0;
+												if ( (unit->m_def->m_id == "ProbeTeam" || conventional) && game->HasNamedHandlers("field_encounter") ) {
+													game->Trigger( GSE_CALL, "field_encounter", ARGS_F( unit_id, defender_id ) {
+														{ "unit_id", VALUE( gse::value::Int,, unit_id ) }, { "target", VALUE( gse::value::Int,, defender_id ) },
+													}; } );
+													return;
+												}
 												game->Event(
 													GSE_CALL, "attack_unit", {
 														{ "attacker", unit->Wrap( GSE_CALL ) },
@@ -1704,6 +1711,10 @@ void Game::Initialize(
 								c.x,
 								c.y
 							); // async
+							break;
+						}
+						case input::MB_RIGHT: {
+							if ( m_is_turn_active && m_um->GetSelectedUnit() ) { SelectTileAtPoint( backend::TQP_UNIT_CONTEXT, c.x, c.y ); }
 							break;
 						}
 						case input::MB_MIDDLE: {
@@ -1893,6 +1904,18 @@ void Game::SelectTileAtPoint( const backend::tile_query_purpose_t tile_query_pur
 void Game::SelectTileOrUnit( tile::Tile* tile, const size_t selected_unit_id ) {
 
 	ASSERT( m_tile_at_query_purpose != backend::TQP_NONE, "tile query purpose not set" );
+	if ( m_tile_at_query_purpose == backend::TQP_UNIT_CONTEXT ) {
+		m_tile_at_query_purpose = backend::TQP_NONE;
+		if ( auto* selected = m_um->GetSelectedUnit() ) {
+			const auto id = selected->GetId();
+			const auto coords = tile->GetCoords();
+			Trigger( m_game, "unit_context", ARGS_F( id, coords ) {
+				{ "unit_id", VALUE( gse::value::Int,, id ) },
+				{ "x", VALUE( gse::value::Int,, coords.x ) }, { "y", VALUE( gse::value::Int,, coords.y ) },
+			}; } );
+		}
+		return;
+	}
 	if ( m_tile_at_query_purpose == backend::TQP_OBJECT_SELECT ) {
 		const auto& coordinates = tile->GetCoords();
 		auto* native_tile = m_game->GetMap()->GetTile( coordinates.x, coordinates.y );

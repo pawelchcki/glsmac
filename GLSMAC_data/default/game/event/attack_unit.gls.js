@@ -95,7 +95,18 @@ return {
 		if (!attacker_tile.is_adjactent_to(defender_tile)) {
 			return 'Defender tile is not adjactent to attacker tile';
 		}
-		if (e.data.attacker.is_land && defender_tile.is_water) {
+		const has = #include('../unit_abilities').has;
+		if (e.data.attacker.owner == e.data.defender.owner) { return 'Units have the same owner'; }
+		if (defender_tile.is_water == true && has(e.data.defender,64) && e.data.attacker.owner < 7 && e.data.defender.get_spotting_mask() == 0) {
+			return 'Submerged unit is undetected';
+		}
+		if (e.data.defender.is_air == true && defender_tile.get_base() == null && !has(e.data.attacker,32)) {
+			return 'Air Superiority required to attack aircraft in flight';
+		}
+		if (e.data.attacker.is_land && attacker_tile.is_water && defender_tile.is_land && !has(e.data.attacker,8)) {
+			return 'Amphibious Pods required to attack from sea';
+		}
+		if (e.data.attacker.is_land && defender_tile.is_water && e.data.defender.is_air != true) {
 			// TODO: marine
 			return 'Land units can\'t attack water tiles';
 		}
@@ -125,6 +136,13 @@ return {
 		const psi = is_psi(attacker, 'offense') || is_psi(defender, 'defense');
 		let attack_power = get_unit_attack_power(attacker, psi);
 		let defence_power = get_unit_defence_power(defender, psi);
+		const bonuses = #include('../unit_combat_abilities')(e, psi);
+		if (psi) {
+			attack_power *= #to_float(bonuses.offense); defence_power *= #to_float(bonuses.defense);
+		} else {
+			// The roll API uses an Elite unit as its unit-strength scale.
+			attack_power = #to_float(bonuses.attack) / 1.5; defence_power = #to_float(bonuses.defense) / 1.5;
+		}
 		// Declared application stacking multiplies the two documented bonuses.
 		// Exact original terrain/psi/stacking odds require independent probes.
 		const support = #include('../terraforming_support').defense(e.game,defender);
@@ -152,6 +170,9 @@ return {
 			}
 		}
 		return {
+			capture: defender_health <= 0.0 && attacker_health > 0.0 && defender.is_water == true && defender.owner >= 0 && defender.owner < 7 &&
+				#include('../unit_abilities').has(attacker,67108864) && defender.can_be_boarded_by_marines == true &&
+				defender.get_order() != 'AUTOMATE' && defender.get_order() != 'TERRAFORM' && e.game.random.get_int(0,1) == 1,
 			sequence: damage_sequence,
 			attacker_dead: attacker_health <= 0.0,
 			defender_dead: defender_health <= 0.0,
@@ -176,7 +197,7 @@ return {
 			defender.owner >= 0 && defender.owner < 7 && attacker.owner != defender.owner) {
 			applied.diplomacy = e.game.diplomacy.engage(attacker.owner, defender.owner);
 		}
-		attacker.movement = 0.0; // TODO: rovers etc
+		attacker.movement = attacker.get_def().chassis == 6 ? #max(0.0, attacker.movement - 1.0) : 0.0;
 
 		let animations = [];
 		// Capture living units before animation damage and despawning invalidate
@@ -190,6 +211,22 @@ return {
 		if (e.resolved.defender_dead) {
 			defender_spawn = get_spawn_descriptor(defender);
 		}
+		// A captured hull changes owner in the authoritative event transaction.
+		// Its animation callbacks run after the transaction releases write access.
+		const captured = e.resolved.capture == true;
+		if (captured) {
+			for (step of e.resolved.sequence) {
+				if (step[0]) { defender.health = #max(0.1,defender.health - step[1]); }
+				else { attacker.health = attacker.health - step[1]; }
+			}
+			applied.capture = attacker.capture_target(defender.id,true);
+		}
+		if (!e.resolved.attacker_dead && attacker.is_land == true && attacker_tile.is_water == true && defender_tile.is_land == true &&
+			#include('../unit_abilities').has(attacker,8) && attacker.boarded != true && attacker.carrier >= 0) {
+			applied.backup.order = attacker.get_order(); applied.backup.carrier = attacker.carrier + 0;
+			attacker.set_order('SENTRY'); attacker.board_transport();
+			if (!e.game.um.get_unit(attacker.id).boarded) { attacker.set_order(applied.backup.order); }
+		}
 		for (step of e.resolved.sequence) {
 			const s = step;
 			if (step[0]) {
@@ -197,7 +234,7 @@ return {
 					id: 'ATTACK_PSI',
 					tile: defender_tile,
 					oncomplete: () => {
-						defender.health = defender.health - s[1];
+						if (!captured) { defender.health = defender.health - s[1]; }
 					}
 				};
 			}
@@ -207,7 +244,7 @@ return {
 					id: 'ATTACK_PSI',
 					tile: attacker_tile,
 					oncomplete: () => {
-						attacker.health = attacker.health - s[1];
+						if (!captured) { attacker.health = attacker.health - s[1]; }
 					}
 				};
 			}
@@ -222,7 +259,7 @@ return {
 				}
 			};
 		}
-		if (e.resolved.defender_dead) {
+		if (!captured && e.resolved.defender_dead) {
 			animations :+{
 				id: 'DEATH_PSI',
 				tile: defender_tile,
@@ -241,6 +278,10 @@ return {
 	rollback: (e) => {
 		// TODO: test in multiplayer
 		const a = e.applied;
+		if (#is_defined(a.backup.order)) {
+			e.data.attacker.set_order(a.backup.order); e.data.attacker.restore_cargo(a.backup.carrier,false);
+		}
+		if (#is_defined(a.capture)) { e.data.attacker.undo_capture(a.capture); }
 		if (#is_defined(a.diplomacy) && a.diplomacy > 0) { e.game.diplomacy.rollback(a.diplomacy); }
 		e.game.am.stop_animations(a.animations_id);
 		if (#is_defined(a.backup.attacker)) {
