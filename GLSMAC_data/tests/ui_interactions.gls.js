@@ -168,9 +168,9 @@ scenario('mission year reflects native turn event', () => {
 });
 scenario('minimap mode controls show and hide the same widget', () => {
 	const f = create_minimap();
-	expect(f.view.find('button', 'text', 'button2').emit('click', {}), 'hide consumed');
+	expect(f.view.find('button', 'text', 'Detail Map').emit('click', {}), 'hide consumed');
 	expect(!f.minimap.is_visible(), 'minimap hidden');
-	expect(f.view.find('button', 'text', 'button1').emit('click', {}), 'show consumed');
+	expect(f.view.find('button', 'text', 'World Map').emit('click', {}), 'show consumed');
 	expect(f.minimap.is_visible(), 'minimap visible');
 });
 scenario('energy text follows the declared ledger read boundary on command receipt and turn', () => {

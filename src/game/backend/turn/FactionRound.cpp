@@ -65,6 +65,11 @@ bool Game::AdvanceFactionObjects( GSE_CALLABLE ) {
 	const auto process = [&]( size_t owner, size_t slot, size_t year, bool computer ) {
 		// Network and first-turn initialization retain the ordinary event queue.
 		// Local rival upkeep must settle before its units and the following slot.
+		// Human upkeep and automated orders validate against the newly opened
+		// turn while the faction's production is still being dispatched.
+		if ( ordered && !computer ) {
+			m_state->m_slots->GetSlot( owner ).GetPlayer()->UncompleteTurn();
+		}
 		m_active_faction_slot = ordered ? static_cast<int>(slot) : -1;
 		struct EndPhase {
 			int& active;

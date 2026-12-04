@@ -24,7 +24,7 @@ for (entry of [[2, 1], [1, 0]]) {
 		formers = 0;
 		for (unit of f.city.get_tile().get_units()) { if (unit.owner == f.human.id && unit.get_def().id == 'Formers') { formers++; } }
 		test.assert(formers == 1, 'A real populated city completes the native Former on turn two');
-		test.assert(f.city.get_production() == {choice_id: '', minerals: first_income + next_income - price, last_processed_turn: 2});
+		test.assert(f.city.get_production() == {choice_id: 'COLONY_POD', minerals: first_income + next_income - price, last_processed_turn: 2});
 		f.retire();
 	});
 }

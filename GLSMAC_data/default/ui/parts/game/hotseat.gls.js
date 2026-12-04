@@ -1,6 +1,6 @@
 return (p) => {
 	const game = p.game;
-	if (!game.hotseat_status().enabled) { return; }
+	if (#typeof(game.hotseat_status) != 'Callable' || !game.hotseat_status().enabled) { return; }
 	let cover = null; let field = null; let pending = null; let saving = false;
 	const handoff = () => {
 		const status = game.hotseat_status();

@@ -28,11 +28,19 @@ behavior.scenario('Stale page callbacks and duplicate End Tour cannot redirect o
 });
 behavior.scenario('Tour modal keys preserve units and owner removal invalidates saved controls without acknowledging', () => {
 	const f = fixture(); const before = f.snapshot(); f.start(); const controls = f.guided.controls; const handlers = controls[1].node.get_handlers(); const end = handlers[0].callback;
-	for (code of ['SPACE', 'LEFT', 'M', 'I', 'ESCAPE']) { test.assert(f.guided.frame.emit('keydown', {code: code, modifiers: {}})); }
+	for (code of ['SPACE', 'LEFT', 'M', 'I', 'RIGHT']) { test.assert(f.guided.frame.emit('keydown', {code: code, modifiers: {}})); }
 	test.assert(f.snapshot() == before && f.game.get_opening_state().phase == 'tour');
 	f.view.root.remove(); end({}); f.f.process_events();
 	test.assert(!f.guided.active && f.game.get_opening_state().phase == 'tour' && f.view.running_timers() == 0);
 	f.f.retire(); end({}); test.assert(f.game.get_turn() == 0);
+});
+behavior.scenario('Escape dismisses the live Tour and preserves the current turn and units', () => {
+	const f = fixture(); const before = f.snapshot(); f.start();
+	test.assert(f.guided.frame.emit('keydown', {code: 'ESCAPE', modifiers: {}}));
+	f.f.process_events(); f.tick();
+	test.assert(!f.guided.active && f.game.get_opening_state().phase == 'map' && f.game.get_turn() == 1);
+	test.assert(f.snapshot() == before);
+	f.view.root.remove();
 });
 behavior.scenario('Commlink reads established contacts independently of participant membership', () => {
 	const f = fixture(); f.menu.open('left_menu');
