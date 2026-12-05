@@ -26,10 +26,12 @@ map::tile::Tile* Base::GetUnitProductionTile( const unit::Def* def ) const {
 	if ( !m_tile || !def ) { return nullptr; }
 	const auto allowed = [ & ]( map::tile::Tile* tile ) {
 		if ( !tile || tile->IsLocked() || ( tile->base && tile->base->m_owner != m_owner ) ) { return false; }
-		for ( const auto& entry : tile->units ) { if ( entry.second->m_owner != m_owner ) { return false; } }
+		for ( const auto& entry : tile->units ) {
+			if ( entry.second->m_owner != m_owner ) { return false; }
+		}
 		return true;
 	};
-	if ( def->GetMovementType() == unit::MT_LAND ) { return ( !m_tile->is_water_tile || def->m_id == "ScoutPatrol" ) && !m_tile->IsLocked() ? m_tile : nullptr; }
+	if ( def->GetMovementType() == unit::MT_LAND ) { return !m_tile->IsLocked() ? m_tile : nullptr; }
 	if ( def->GetMovementType() == unit::MT_AIR && workshop::Catalog::Slot( def->m_id ) >= 64 ) { return allowed( m_tile ) ? m_tile : nullptr; }
 	if ( def->GetMovementType() != unit::MT_WATER || ( !def->CanTerraform() && def->abilities.weapon != 19 && workshop::Catalog::Slot( def->m_id ) < 64 ) ) { return nullptr; }
 	if ( m_tile->is_water_tile ) { return allowed( m_tile ) ? m_tile : nullptr; }

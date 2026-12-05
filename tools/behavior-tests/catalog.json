@@ -42,10 +42,10 @@
     {"id":"terraform-automation-lifecycle","script":"GLSMAC_data/tests/terraform_automation_lifecycle.gls.js","domains":["gameplay","decision-logic"],"evidence":"glsmac-regression"},
     {"id":"mag-tube-movement","script":"GLSMAC_data/tests/mag_tube_movement.gls.js","domains":["gameplay"],"evidence":"glsmac-regression"},
     {"id":"worker-routes","script":"GLSMAC_data/tests/worker_routes.gls.js","domains":["gameplay","decision-logic"],"evidence":"glsmac-regression"},
-    {"id":"terraform-automation","script":"GLSMAC_data/tests/terraform_automation.gls.js","domains":["gameplay","decision-logic"],"evidence":"glsmac-regression"},
+    {"id":"terraform-automation","script":"GLSMAC_data/tests/terraform_automation.gls.js","domains":["gameplay","decision-logic"],"evidence":"glsmac-regression","execution_timeout":{"seconds":180,"reason":"Thirteen native terraforming automation scenarios reach 110-125 seconds under two-worker CI load."}},
     {"id":"terraforming-height","script":"GLSMAC_data/tests/terraforming_height.gls.js","domains":["gameplay","decision-logic"],"evidence":"glsmac-regression"},
     {"id":"terraforming-support","script":"GLSMAC_data/tests/terraforming_support.gls.js","domains":["gameplay","decision-logic"],"evidence":"glsmac-regression"},
-    {"id":"terraforming-controls-all","script":"GLSMAC_data/tests/terraforming_controls_all.gls.js","domains":["gameplay","ui","ux"],"evidence":"glsmac-regression","execution_timeout":{"seconds":240,"reason":"The 22 mounted land and sea cases with full production HUD startup exceed 180 seconds under two-worker CI load."}},
+    {"id":"terraforming-controls-all","script":"GLSMAC_data/tests/terraforming_controls_all.gls.js","domains":["gameplay","ui","ux"],"evidence":"glsmac-regression","execution_timeout":{"seconds":300,"reason":"The 22 mounted land and sea cases with full production HUD startup reach 193-245 seconds under two-worker CI load."}},
     {"id":"aquifer-capacity","script":"GLSMAC_data/tests/aquifer_capacity.gls.js","domains":["gameplay","decision-logic"],"evidence":"glsmac-regression"},
     {"id":"aquifer-routing","script":"GLSMAC_data/tests/aquifer_routing.gls.js","domains":["gameplay","decision-logic"],"evidence":"glsmac-regression"},
     {"id":"terrain-geometry","script":"GLSMAC_data/tests/terrain_geometry.gls.js","domains":["gameplay","decision-logic"],"evidence":"glsmac-regression"},
@@ -94,6 +94,10 @@
         "ux"
       ],
       "evidence": "glsmac-regression",
+      "execution_timeout": {
+        "seconds": 180,
+        "reason": "Mounted disband packet scenarios reach 113 seconds under two-worker CI load."
+      },
       "packets": {
         "parts": [
           {

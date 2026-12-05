@@ -196,8 +196,8 @@ int64_t Base::GetProductionSwitchLoss( GSE_CALLABLE, const std::string& choice_i
 		const auto* design = m_owner->GetPlayer()->GetWorkshop().FindChoice( choice_id );
 		if ( design && design->obsolete && choice_id != m_production.choice_id ) { GSE_ERROR( gse::EC.GAME_ERROR, "Design is obsolete" ); }
 		const auto* unit_def = m_game->GetUM()->GetUnitDef( recipe->unit_id );
-		if ( unit_def->GetMovementType() == unit::MT_WATER && !GetUnitProductionTile( unit_def ) ) {
-			GSE_ERROR( gse::EC.GAME_ERROR, "Sea worker requires an unlocked friendly launch tile" );
+		if ( !GetUnitProductionTile( unit_def ) ) {
+			GSE_ERROR( gse::EC.GAME_ERROR, unit_def->GetMovementType() == unit::MT_WATER ? "Sea worker requires an unlocked friendly launch tile" : "Unit requires an unlocked friendly launch tile" );
 		}
 	}
 	if ( def && ( !def->IsAvailable( m_game, m_owner->GetPlayer() ) || !CanBuildProject( m_game, def->m_id ) ) ) {

@@ -312,8 +312,15 @@ function resolve(state: CouncilState) {
     passed = yes > 0n && yes >= (3n * total) / 4n;
     if (passed) state.winner = state.convener;
   } else {
+    const others = state.seated
+      .map((seated, i) => (seated && BigInt(i) !== state.governor ? i : -1))
+      .filter((i) => i >= 0);
+    const overridden =
+      others.length > 0 && others.every((i) => state.votes[i] === yea);
     const vetoed =
-      state.governor >= 0n && state.votes[Number(state.governor)] === nay;
+      state.governor >= 0n &&
+      state.votes[Number(state.governor)] === nay &&
+      !overridden;
     passed = yes > no && !vetoed;
   }
   state.outcome = passed ? 1n : -1n;

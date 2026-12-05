@@ -144,5 +144,22 @@ export function run() {
     validate(command("open", 8n)) === undefined,
     "Another convener has a separate general cooldown",
   );
+  // Governor veto blocks non-unanimous support, but unanimous remaining Yea overrides it.
+  other.human = false;
+  input.caller = 0n;
+  input.state = { ...initialState(), governor: 0n };
+  for (const p of players) p.ally = true;
+  act("open", 2n);
+  act("vote", -2n);
+  if (input.state.phase !== "result" || input.state.outcome !== 1n) {
+    throw new Error("Unanimous remaining Yea must override Governor veto");
+  }
+  input.state = { ...initialState(), governor: 0n };
+  for (const p of players) p.ally = p.id !== 3n;
+  act("open", 2n);
+  act("vote", -2n);
+  if (input.state.phase !== "result" || input.state.outcome !== -1n) {
+    throw new Error("Governor veto must block non-unanimous measures");
+  }
   return assertions;
 }

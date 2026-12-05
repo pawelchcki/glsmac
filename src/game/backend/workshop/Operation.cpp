@@ -95,6 +95,22 @@ workshop::Quote Game::WorkshopQuote( const workshop::Request& r ) const {
 			q.error = "A Workshop unit is busy";
 			return q;
 		}
+		if ( !unit->CarriedUnits().empty() ) {
+			if ( !to ) {
+				q.error = "Cannot retire a transport carrying units";
+				return q;
+			}
+			const auto passengers = unit->Passengers().size();
+			const int base_capacity = ( to->GetMovementType() == unit::MT_WATER && ( to->abilities.weapon == 19 || to->m_id == "TransportFoil" ) )
+				? ( to->abilities.chassis == 4 ? 4 : 2 ) * to->GetCombat().reactor
+				: 0;
+			const int next_capacity = to->abilities.Has( 19 ) ? base_capacity * 3 / 2 : base_capacity;
+			const bool carries_air = unit->CarriedUnits().size() > passengers;
+			if ( int( passengers ) > next_capacity || ( carries_air && !to->abilities.Has( 7 ) ) ) {
+				q.error = "Cannot upgrade a loaded transport to an incompatible design";
+				return q;
+			}
+		}
 		if ( r.unit_id && ( !unit->NeedsOrders() || !tile->base || tile->base->m_owner != &slot ) ) {
 			q.error = "Individual upgrade requires a ready unit at a friendly base";
 			return q;
