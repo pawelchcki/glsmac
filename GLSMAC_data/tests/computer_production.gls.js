@@ -42,7 +42,8 @@ behavior.scenario('Source token ownership unlocks edited Formers recipe without 
 	f.set_declared_research(1, [1], (0 - 1), 0); f.advance();
 	test.assert(f.failures == [] && f.base.get_production().choice_id == 'EDITED_SUPPORT');
 	let cost = 0; for (choice of f.computer.get_production_choices()) { if (choice.id == 'EDITED_SUPPORT') { cost = choice.cost; } }
-	test.assert(cost == 70 && f.game.technologies.has_tech(1, 2) && !f.game.technologies.has_tech(0, 2));
+	// Seven declared rows at nine minerals per row for Hive's +1 INDUSTRY.
+	test.assert(cost == 63 && f.game.technologies.has_tech(1, 2) && !f.game.technologies.has_tech(0, 2), 'Adjusted Hive price: ' + #to_string(cost));
 	test.assert(f.base.get_production().minerals == 4 && f.base.get_size() == 1);
 });
 

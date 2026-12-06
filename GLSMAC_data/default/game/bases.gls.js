@@ -40,7 +40,7 @@ const process_production = (game, base) => {
 		// transfer covers projects that stay incomplete. Preserve the existing
 		// native completion path, which can change population or resource intake
 		// before queued growth decides whether the base is actually starving.
-		let minerals = get_pending_production(base);
+		let minerals = game.get_turn() == 1 && base.get('opening_scout') == true ? 0 : get_pending_production(base);
 		let nutrients = base.get('accumulated_nutrients');
 		if (!#is_defined(nutrients)) { nutrients = 0; }
 		if (nutrients + get_pending_growth(base) < 0) {
@@ -74,7 +74,18 @@ const reset_nutrients = (game, base) => {
 
 const get_tile_score = (base, tile) => {
 	const resources = tile.get_resources(base.get_owner());
-	return resources.NUTRIENTS * 3 + resources.MINERALS * 2 + resources.ENERGY; // simple logic for now, TODO: improve based on what base needs
+	// Keep the default assignment weights for open games and ungoverned cities.
+	let food = 3; let minerals = 2; let energy = 1;
+	if (#typeof(base.get_governor) == 'Callable') {
+		const state = base.get_governor();
+		const enabled = #include('base_governor').enabled;
+		if (state.flags >= 128 && enabled(state.options, 3)) {
+			if (enabled(state.flags, 0)) { food += 2; }
+			if (enabled(state.flags, 1)) { energy += 3; }
+			if (enabled(state.flags, 2) || enabled(state.flags, 3)) { minerals += 2; }
+		}
+	}
+	return resources.NUTRIENTS * food + resources.MINERALS * minerals + resources.ENERGY * energy;
 };
 
 const find_best_or_worst_tiles = (base, tiles, count, modifier) => { // modifier 1 to find best tiles, -1 to find worst tiles
@@ -118,8 +129,20 @@ const choose_growth_assignment = (game, base) => {
 	for (tile of base.get_unworked_tiles()) {
 		if (base_work.workable_tile(game, base, tile) && !tile.has('working_pop') && !base.is_tile_worked(tile)) { eligible :+ tile; }
 	}
-	const best_tile = (find_best_or_worst_tiles(base, eligible, 1, 1))[0];
-	if (#is_defined(best_tile) && get_tile_score(base, best_tile) > 0) { return {type: 'WORKER', worked_tile: best_tile}; }
+	// The observed rival worker mask starts NE, then E. Keep these
+	// priorities for tied rival vacancies without changing yield scores.
+	let ordered = eligible;
+	if (#typeof(base.get_owner) == 'Callable' && base.get_owner().type == 'computer') {
+		const center = base.get_tile();
+		const ne = center.get_NE(); const east = center.get_E(); ordered = [];
+		for (tile of eligible) { if (tile == ne) { ordered :+ tile; } }
+		for (tile of eligible) { if (tile == east && east != ne) { ordered :+ tile; } }
+		for (tile of eligible) { if (tile != ne && tile != east) { ordered :+ tile; } }
+	}
+	const best_tile = (find_best_or_worst_tiles(base, ordered, 1, 1))[0];
+	if (#is_defined(best_tile) && (get_tile_score(base, best_tile) > 0 || #include('computer_workforce').tile_energy_bonus(base))) {
+		return {type: 'WORKER', worked_tile: best_tile};
+	}
 	return {type: 'DOCTOR'};
 };
 
@@ -131,6 +154,9 @@ const process_growth = (game, base) => {
 	if (!#is_defined(accumulated)) {
 		accumulated = 0;
 	}
+	const entering_stock = accumulated;
+	const owner = #typeof(base.get_owner) == 'Callable' ? base.get_owner() : null;
+	const rival_growth = owner != null && owner.type == 'computer' && base.get_size() > 0;
 	accumulated += get_pending_growth(base);
 	if (accumulated < 0) {
 		// The stage is replicated; only the actual host emits population events.
@@ -169,14 +195,21 @@ const process_growth = (game, base) => {
 	}
 
 	if (!grow) {
-		if (accumulated >= get_nutrients_for_growth(game, base)) {
+		const threshold = get_nutrients_for_growth(game, base);
+		if ((rival_growth ? entering_stock : accumulated) >= threshold) {
 			grow = true; // growth from nutrients
 		}
 	}
 
+	if (grow && #typeof(base.has_facility) == 'Callable') {
+		const size = base.get_size();
+		if ((size >= 7 && !base.has_facility('HAB_COMPLEX')) || (size >= 14 && !base.has_facility('HABITATION_DOME'))) { grow = false; }
+	}
 	if (grow && game.is_master()) {
 		const assignment = choose_growth_assignment(game, base);
 		const request = {base: base, type: assignment.type, automatic_growth: true};
+		if (rival_growth) { request.recalculate_growth = true; }
+		if (base.get_size() == 0 && game.get_turn() == 1 && owner != null && owner.id == 0) { request.landing = true; }
 		if (#is_defined(assignment.worked_tile)) { request.worked_tile = assignment.worked_tile; }
 		game.event('add_base_pop', request);
 	}
@@ -229,7 +262,7 @@ const pop_unwork = (base, pop, new_type) => {
 	}
 };
 
-return (game) => {
+return (game, has_facility_catalog) => {
 
 	const bm = game.get_bm();
 
@@ -248,11 +281,19 @@ return (game) => {
 			result.ENERGY = result.ENERGY + r.ENERGY;
 		};
 
+		if (#is_defined(game.diplomacy)) { result.ENERGY = game.diplomacy.commerce(e.base.id); }
 		f_add_tile(e.base.get_tile());
 		for (tile of e.base.get_worked_tiles()) {
 			f_add_tile(tile);
+			if (#is_defined(tile.terraforming) && tile.terraforming.forest == true && #typeof(e.base.has_facility) == 'Callable') {
+				if (e.base.has_facility('TREE_FARM')) { result.NUTRIENTS = result.NUTRIENTS + 1; }
+				if (e.base.has_facility('HYBRID_FOREST')) {
+					result.NUTRIENTS = result.NUTRIENTS + 1; result.ENERGY = result.ENERGY + 1;
+				}
+			}
 		}
 
+		if (#typeof(e.base.get_unit_support) == 'Callable') { #include('./crawler').intake(e.base, result); }
 		return result;
 	});
 
@@ -263,7 +304,7 @@ return (game) => {
 			ENERGY: 0,
 		};
 
-		// TODO: supported units
+		if (#typeof(e.base.get_unit_support) == 'Callable') { result.MINERALS = e.base.get_unit_support().minerals; }
 
 		return result;
 	});
@@ -271,7 +312,7 @@ return (game) => {
 	bm.on('get_base_workable_tiles', (e) => { return #include('./base_workable_tiles')(e.base); });
 
 	pops.define(game);
-	facilities.define(game);
+	facilities.define(game, has_facility_catalog == true ? game.get('facility_catalog') : undefined);
 
 	game.on('start', (e) => {
 
@@ -291,14 +332,26 @@ return (game) => {
 		game.set('f_base_pop_unwork_tile', pop_unwork);
 		game.set('f_base_find_best_or_worst_tiles', find_best_or_worst_tiles);
 
-		// new turn, process all bases
+		const process_city = (base) => {
+			process_production(game, base);
+			// Growth must see the results of a completed production order.
+			game.event('process_base_growth', {base:base,turn_id:game.get_turn()});
+		};
+		const round_city = (base) => {
+			if (#typeof(game.get_hotseat_handoff) == 'Callable' && game.get_hotseat_handoff() != null && #typeof(base.get_owner) == 'Callable' && base.get_owner().type == 'human') {
+				// Populate the landing site before its first covered handoff.
+				// The recipient's annual production starts upon revealing the map.
+				if (game.get_turn() == 1 && base.get_size() == 0) {
+					game.event('add_base_pop',{base:base,type:'DOCTOR',automatic_growth:true});
+				}
+			} else { process_city(base); }
+		};
+		let faction_processed_turn = 0;
+		game.on('local_city_turn', (e) => { process_city(e.base); });
+		game.on('faction_base_turn', (e) => { faction_processed_turn = game.get_turn(); round_city(e.base); });
 		game.on('turn', (e) => {
-			for (base of bm.get_bases()) {
-				process_production(game, base);
-				// Production is queued, so population decisions must be queued
-				// after it and inspect the state after its native completion.
-				game.event('process_base_growth', { base: base, turn_id: game.get_turn() });
-
+			if (e.factions_processed != true || faction_processed_turn != game.get_turn()) {
+				for (base of bm.get_bases()) { round_city(base); }
 			}
 		});
 

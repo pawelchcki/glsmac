@@ -21,7 +21,7 @@ return {
 			class: 'base-screen-body',
 		});
 
-		body.text({
+		this.value = body.text({
 			class: 'base-screen-frame-title',
 			text: 'NONE',
 		});
@@ -31,10 +31,12 @@ return {
 
 	set_commerce: (data) => {
 		this.header.text = 'COMMERCE';
+		this.value.text = data > 0 ? '+' + #to_string(data) + ' Energy' : 'NONE';
 	},
 
 	set_energy_grid: (data) => {
 		this.header.text = 'ENERGY GRID';
+		this.value.text = 'NONE';
 	},
 
 };

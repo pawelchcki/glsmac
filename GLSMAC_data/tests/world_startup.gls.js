@@ -10,22 +10,22 @@ const starting_units = [
 ];
 
 const make_fixture = (width, height, naval_players, tiles, draws, fallback) => {
-	const f = { game: {}, state: { draws: 0, ranges_valid: true, lookups: [], distances: [], events: [] } };
+	const f = { game: {}, naval_units:{}, state: { draws: 0, ranges_valid: true, lookups: [], distances: [], events: [] } };
 	const state = f.state;
 	const players = [];
 	let id = 0;
 	for (is_naval of naval_players) {
-		const faction = { is_naval: is_naval, starting_technologies: [], economy_bonuses:{starting_energy:0,terraform_cost_halved:false} };
+		const faction = { id:'TEST' + #to_string(id), is_naval: is_naval, starting_technologies: [], economy_bonuses:{starting_energy:0,terraform_cost_halved:false} };
 		const player = { id: id, is_master: false, validate_initial_energy:(amount) => { test.assert(amount == 0); } };
 		player.get_faction = () => { return faction; };
 		players :+ player;
 		id++;
 	}
 	f.game.get_players = () => { return players; };
-	f.game.get = (key) => {
-		if (key == 'energy_rules') { return {starting_credits:0}; }
-		test.assert(key == 'starting_unit_rules'); return starting_units;
-	};
+	const rules = {energy_rules:{starting_credits:0},starting_unit_rules:starting_units,domain_starting_units:{}};
+	f.game.get = (key) => { return rules[key]; };
+	f.game.get_um = () => { return {has_unit_definition:(id) => { return #is_defined(f.naval_units[id]); }}; };
+	for (tile of tiles) { tile.is_land = !tile.is_water; }
 	// This placement-only boundary declares respect-tech mode, not a native
 	// policy proof. Actual native default/transfer checks live in terrain tests.
 	f.game.get_settings = () => { return {global:{rules:{get_terraforming_policy:() => { return {version:1,ignore_technologies:false}; }}}}; };
@@ -92,19 +92,23 @@ const assert_player_events = (events, offset, owner, x, y, type) => {
 		test.assert(recipe.name == 'add_production_choice' && recipe.data.player.id == owner);
 		test.assert(recipe.data.id == 'COLONY_POD');
 		test.assert(recipe.data.data == { type: 'unit', id: 'ColonyPod', cost: 30, cost_rows: 3, population_cost: 1 });
-		const scout = events[next + 1];
-		test.assert(scout.name == 'add_production_choice' && scout.data.id == 'SCOUT_PATROL');
-		test.assert(scout.data.data == {type: 'unit', id: 'ScoutPatrol', cost: 10, cost_rows: 1, population_cost: 0});
-		next = next + 2;
+		next++;
 	}
+	const scout = events[next];
+	test.assert(scout.name == 'add_production_choice' && scout.data.player.id == owner && scout.data.id == 'SCOUT_PATROL');
+	test.assert(scout.data.data == {type: 'unit', id: 'ScoutPatrol', cost: 10, cost_rows: 1, population_cost: 0});
+	next++;
 	const base = events[next];
 	test.assert(base.name == 'spawn_base' && base.data.owner.id == owner);
 	test.assert(base.data.tile.x == x && base.data.tile.y == y && base.data.facilities == ['HEADQUARTERS']);
-	const unit = events[next + 1];
-	test.assert(unit.name == 'spawn_unit' && unit.data.owner.id == owner && unit.data.type == type);
-	test.assert(unit.data.tile.x == x && unit.data.tile.y == y);
-	test.assert(unit.data.health == 1.0 && unit.data.morale == 1);
-	if (type == 'ScoutPatrol') { test.assert(base.data.production_choice == 'COLONY_POD'); }
+	test.assert(base.data.production_choice == (type == 'ScoutPatrol' ? 'COLONY_POD' : 'SCOUT_PATROL'));
+	for (design of (type == 'UnityGunship' ? ['SeaEscapePod','UnityGunship'] : [type])) {
+		next++;
+		const unit = events[next];
+		test.assert(unit.name == 'spawn_unit' && unit.data.owner.id == owner && unit.data.type == design);
+		test.assert(unit.data.tile.x == x && unit.data.tile.y == y);
+		test.assert(unit.data.health == 1.0 && unit.data.morale == 1);
+	}
 };
 
 behavior.scenario('invalid coordinate parity exhausts the bounded attempt budget', () => {
@@ -129,11 +133,12 @@ behavior.scenario('naval startup skips land and accepts an odd coordinate water 
 	const f = make_fixture(4, 4, [true], [
 		{ x: 0, y: 0, is_water: false }, { x: 3, y: 3, is_water: true },
 	], [0, 0, 3, 3], [0, 1]);
+	f.naval_units = {SeaEscapePod:true,UnityGunship:true};
 	start_world(f.game);
 	test.assert(f.state.draws == 4 && f.state.ranges_valid);
 	test.assert(f.state.lookups == [[0, 0], [3, 3]]);
-	test.assert(#sizeof(f.state.events) == 5);
-	assert_player_events(f.state.events, 0, 0, 3, 3, 'SeaLurk');
+	test.assert(#sizeof(f.state.events) == 7);
+	assert_player_events(f.state.events, 0, 0, 3, 3, 'UnityGunship');
 });
 
 behavior.scenario('mixed land and naval players receive ordered loadouts on their selected terrain', () => {
@@ -142,7 +147,7 @@ behavior.scenario('mixed land and naval players receive ordered loadouts on thei
 	], [0, 0, 4, 0], [0, 1]);
 	start_world(f.game);
 	test.assert(f.state.draws == 4 && f.state.ranges_valid);
-	test.assert(#sizeof(f.state.events) == 12 && f.state.distances == [[4, 0, 0, 0]]);
+	test.assert(#sizeof(f.state.events) == 13 && f.state.distances == [[4, 0, 0, 0]]);
 	assert_player_events(f.state.events, 0, 0, 0, 0, 'ScoutPatrol');
 	assert_player_events(f.state.events, 7, 1, 4, 0, 'SeaLurk');
 });

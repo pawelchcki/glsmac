@@ -1,5 +1,9 @@
 return {
 
+	design_editor: null,
+	queue_editor: null,
+	workshop: null,
+
 	available_sections: [
 		'top_buttons',
 		'nutrients',
@@ -22,8 +26,8 @@ return {
 
 		this.sections = {};
 		this.p = p;
-		this.is_open = false;
-		this.base_id = null;
+		this.is_open = false; this.guide = null; this.first_visit = true;
+		this.base_id = null; this.editor_resource_view = null;
 		this.base = null;
 
 		this.production_selection = null;
@@ -32,7 +36,7 @@ return {
 		this.production_selection_base_id = null;
 		this.citizen_job = null;
 		this.rename_dialog = null; this.rename_controller = null;
-		this.workshop = null;
+		this.workshop = null; this.design_editor = null; this.queue_editor = null;
 
 		p.ui.class('base-screen-frame').set({
 			border: 'rgb(35,59,34),2',
@@ -90,7 +94,7 @@ return {
 			align: 'center',
 		});
 
-		return p.create('', 680, 442, (body, cb) => {
+		const dialog = p.create('', 680, 442, (body, cb) => {
 
 			this.body = body;
 			const screen = this;
@@ -104,7 +108,7 @@ return {
 				get_choices: () => { return screen.get_production_choices(); },
 				select: (id) => { screen.production_choices.value = id; screen.update_production_switch_preview(); },
 			});
-			body.on('remove', (e) => { this.workshop.cancel(); });
+			body.on('remove', (e) => { this.hide_production_selection(); });
 			this.rename_controller = #include('base_screen/rename');
 			this.rename_controller.init({owner: body, ui: p.ui, game: p.game, glsmac: p.glsmac,
 				is_open: () => { return screen.is_open; }, get_base: () => { return screen.base; },
@@ -139,35 +143,66 @@ return {
 					hide_production_selection: parent.parent.hide_production_selection,
 					update_production_selection: parent.parent.update_production_selection,
 					show_workshop: parent.parent.show_workshop,
+					show_queue: parent.parent.show_queue,
+					show_hurry: parent.parent.show_hurry,
 					show_citizen_selection: parent.parent.show_citizen_selection,
 					show_rename: parent.parent.show_rename,
+					hold_editor_resource_view: (base,id) => {
+						if ((id == 'RECYCLING_TANKS' || id == 'PRESSURE_DOME') && screen.editor_resource_view == null && screen.base == base && screen.is_open) {
+							screen.editor_resource_view = {id:base.id + 0,turn:p.game.get_turn(),bonus:screen.recycling_bonus(base)};
+						}
+					},
+					edit_base: () => { if (screen.base != null) { #include('base_screen/edit_base')(screen); } },
 				},
 			};
 
+			const defer = #sizeof(this.available_sections) == 10;
+			this.section_pp = pp;
+			this.sections_ready = !defer;
 			for (s of this.available_sections) {
-				this.sections[s] = #include('base_screen/' + s);
-				this.sections[s].body = this.sections[s].init(pp);
+				if (!defer || s == 'bottom_bar') {
+					this.sections[s] = #include('base_screen/' + s);
+					this.sections[s].body = this.sections[s].init(pp);
+				}
 			}
 
 		});
+		this.dialog = dialog;
+		#include('base_screen/viewport')(this,dialog,p);
+		return dialog;
+	},
 
+	ensure_sections: () => {
+		if (!#is_defined(this.sections_ready) || this.sections_ready) { return; }
+		this.sections_ready = true;
+		for (s of this.available_sections) {
+			if (!#is_defined(this.sections[s])) {
+				this.sections[s] = #include('base_screen/' + s);
+				this.sections[s].body = this.sections[s].init(this.section_pp);
+			}
+		}
+		if (#is_defined(this.dialog) && #typeof(this.dialog.resize) == 'Callable') { this.dialog.resize(); }
 	},
 
 	set: (data) => {
+		this.ensure_sections();
 
 		const game = this.p.game;
 		const base = data.base;
 		const owner = base.get_owner();
 		const faction = owner.get_faction();
 
+		const editing_queue = this.queue_live == true && this.base_id == base.id && this.queue_editor != null;
 		this.base_id = base.id;
 		this.base = base;
+		if (#is_defined(this.sections.top_buttons) && #typeof(base.get_governor) == 'Callable') { this.sections.top_buttons.set(base); }
+		if (#is_defined(this.sections.buttons) && #typeof(this.sections.buttons.set_editor) == 'Callable') { this.sections.buttons.set_editor(); }
 		if (#is_defined(this.rename_controller) && this.rename_controller != null) { this.rename_controller.refresh(); }
 
 		const intake = base.get_intake();
 		const consumption = base.get_consumption();
 
-		this.hide_production_selection();
+		if (!editing_queue) { this.hide_production_selection(); }
 		this.hide_citizen_selection();
 
 		this.sections.nutrients.set({
@@ -182,24 +217,17 @@ return {
 				// TODO
 			});
 		} else {
-			this.sections.economy.set_commerce({
-				// TODO
-			});
+			this.sections.economy.set_commerce(#is_defined(game.diplomacy) ? game.diplomacy.commerce(base.id) : 0);
 		}
 
+		const ecology = game.get('city_eco_damage');
 		this.sections.game_state.set({
 			year: game.get_year(),
-			energy: 0, // TODO
-			ecodamage: 0, // TODO
+			energy: #typeof(owner.get_energy_state) == 'Callable' ? owner.get_energy_state().credits : 0,
+			ecodamage: #is_defined(ecology) ? ecology(game,base,intake.MINERALS) : 0,
 		});
 
-		let facilities = [];
-		const ff = base.get_facilities();
-		for (f in ff) {
-			facilities :+ff[f].name;
-		}
-
-		this.sections.facilities.set(facilities);
+		this.sections.facilities.set(base.get_facilities(), base);
 
 		const resource_data = {
 			nutrients: {
@@ -215,10 +243,20 @@ return {
 				loss: consumption.ENERGY,
 			},
 		};
-		this.sections.resources.set(resource_data);
+		// The open Resource tab keeps its pre-edit intake until the city reopens.
+		if (#typeof(this.editor_resource_view) == 'Object' && (base.id != this.editor_resource_view.id || game.get_turn() != this.editor_resource_view.turn)) {
+			this.editor_resource_view = null;
+		}
+		if (#typeof(this.editor_resource_view) != 'Object') { this.sections.resources.set(resource_data); }
+		else {
+			const shown = #clone(resource_data); const delta = this.editor_resource_view.bonus - this.recycling_bonus(base);
+			for (resource of ['nutrients','minerals','energy']) { shown[resource].profit = shown[resource].profit + delta; }
+			this.sections.resources.set(shown);
+		}
 
 		const total_energy = resource_data.energy.profit - resource_data.energy.loss;
 		const energy_data = #include('../../../../game/base_energy_allocation').get(base, total_energy);
+		energy_data.economy.bonus = energy_data.economy.bonus + #include('../../../../game/stockpile').last(this.p.game,base);
 		this.sections.energy.set(energy_data);
 
 		this.sections.middle_area.set({
@@ -230,7 +268,14 @@ return {
 		});
 	},
 
+	recycling_bonus: (base) => { return base.has_facility('RECYCLING_TANKS') || base.has_facility('PRESSURE_DOME') ? 1 : 0; },
+
 	on_hide: () => {
+		this.editor_resource_view = null;
+		if (this.guide != null) { this.guide.remove(); this.guide = null; }
+		const bottom = this.sections.bottom_bar;
+		if (#is_defined(bottom.parts) && #is_defined(bottom.parts.support) && #typeof(bottom.parts.support.close) == 'Callable') { bottom.parts.support.close(); }
+		if (#is_defined(this.sections.facilities) && #is_defined(this.sections.facilities.actions)) { this.sections.facilities.actions.close(); }
 		if (#is_defined(this.rename_controller) && this.rename_controller != null) { this.rename_controller.cancel(); }
 		this.hide_citizen_selection();
 		this.sections.bottom_bar.frame.hide();
@@ -239,8 +284,23 @@ return {
 	},
 
 	on_show: () => {
+		this.ensure_sections();
 		this.is_open = true;
 		this.sections.bottom_bar.frame.show();
+		if (this.first_visit && #is_defined(this.p.modules.preferences) && this.p.modules.preferences.enabled('TUTORIAL MESSAGES.')) {
+			this.first_visit = false;
+			const compact = this.p.ui.get_height() <= 600;
+			const w = this.p.ui.root.window({class:'default-panel',align:'bottom left',left:compact ? 10 : 7,bottom:9,width:compact ? 434 : 634,height:compact ? 117 : 107,
+				header_height:0,zindex:0.98,blocker:'transparent'});
+			this.guide = w;
+			const message = w.text({class:'base-screen-frame-text-important',left:17,top:16,text:'Manage the citizens, resources and production of this base.'});
+			const close = () => { if (this.guide == w) { this.guide = null; w.remove(); } return true; };
+			w.button({class:'game-popup-button',text:'TOUR',left:compact ? 14 : 17,bottom:14,width:compact ? 198 : 297,height:20}).on('click',() => {
+				message.text = 'Choose a project with Change. Use the Resource, Support and Psych tabs to inspect your base.'; return true;
+			});
+			w.button({class:'game-popup-button',text:'CLOSE',left:compact ? 216 : 320,bottom:14,width:compact ? 198 : 297,height:20}).on('click',close);
+			w.on('keydown',(e) => { if (e.code == 'ENTER' || e.code == 'ESCAPE') { close(); } return true; });
+		}
 	},
 
 	set_cells: (total_width, total_height, columns, rows, filled, pending, cells_el, cell_baseclass, label_el, f_label) => {
@@ -300,8 +360,11 @@ return {
 	},
 
 	hide_production_selection: () => {
+		if (this.design_editor != null) { const editor = this.design_editor; this.design_editor = null; editor.close(); }
+		if (this.queue_editor != null) { this.queue_editor(); this.queue_editor = null; }
 		if (#is_defined(this.workshop) && this.workshop != null) { this.workshop.cancel(); }
 		if (this.production_selection != null) {
+			if (#is_defined(this.p.modules) && #is_defined(this.p.modules.widget_registry)) { this.p.modules.widget_registry.update({action:'picker',target:'close'}); }
 			this.production_selection.remove();
 			this.production_selection = null;
 			this.production_choices = null;
@@ -309,7 +372,7 @@ return {
 			this.production_selection_base_id = null;
 			this.sections.buttons.show_default();
 			for (s in this.sections) {
-				if (!#is_defined(this.production_selection_no_hiding[s])) {
+				if (!#is_defined(this.production_selection_no_hiding[s]) && !(s == 'energy' && this.compact)) {
 					this.sections[s].body.show();
 				}
 			}
@@ -321,8 +384,8 @@ return {
 		if (this.base == null || this.base.get_owner().id != this.p.game.get_player().id) {
 			return choices;
 		}
-		for (choice of this.base.get_owner().get_production_choices()) {
-			if (choice.cost >= 0 && (choice.type == 'unit' || (choice.type == 'facility' && !this.base.has_facility(choice.facility_id)))) {
+		for (choice of (#typeof(this.base.get_production_choices) == 'Callable' ? this.base.get_production_choices(false) : this.base.get_owner().get_production_choices())) {
+			if (#include('../../../../game/scenario').allowed(this.p.game,choice.id) && choice.cost >= 0 && (choice.type == 'unit' || choice.type == 'stockpile' || (choice.type == 'facility' && !this.base.has_facility(choice.facility_id)))) {
 				choices :+choice;
 			}
 		}
@@ -355,11 +418,17 @@ return {
 		if (#is_defined(this.rename_controller) && this.rename_controller != null) { this.rename_controller.cancel(); }
 		this.hide_citizen_selection();
 		if (this.production_selection == null && this.is_open && this.base != null && this.base.get_owner().id == this.p.game.get_player().id) {
+			if (#is_defined(this.p.modules) && #is_defined(this.p.modules.widget_registry)) { this.p.modules.widget_registry.update({action:'picker',target:'open'}); }
 			this.production_selection_base_id = this.base_id;
 			for (s in this.sections) {
 				if (!#is_defined(this.production_selection_no_hiding[s])) {
 					this.sections[s].body.hide();
 				}
+			}
+			if (#typeof(this.base.get_governor) == 'Callable') {
+				if (#is_defined(this.sections.buttons)) { this.sections.buttons.hide_buttons(); }
+				#include('base_screen/production_grid').choose(this,this.get_production_choices());
+				return;
 			}
 			this.production_selection = this.body.panel({
 				class: 'default-panel',
@@ -434,7 +503,7 @@ return {
 	},
 
 	update_production_selection: () => {
-		if (this.workshop != null && this.workshop.session != null) { return; }
+		if ((this.workshop != null && this.workshop.session != null) || this.design_editor != null) { return; }
 		if (this.production_selection != null) {
 			const base = this.base;
 			const same_base = base != null && base.id == this.production_selection_base_id;
@@ -463,8 +532,60 @@ return {
 		this.hide_citizen_selection(); this.rename_controller.open();
 	},
 
+	show_hurry: () => {
+		const base = this.base; const screen = this;
+		if (!this.is_open || this.production_selection != null || this.queue_editor != null || base == null ||
+			base.get_owner().id != this.p.game.get_player().id || #typeof(base.workshop_hurry_quote) != 'Callable') { return; }
+		const quote = base.workshop_hurry_quote(); if (quote == null) { return; }
+		const turn = this.p.game.get_turn(); const owner = base.get_owner().id;
+		let project = quote.project;
+		for (row of this.get_production_choices()) { if (row.id == quote.project) { project = row.name; } }
+		this.queue_editor = #include('base_screen/hurry')(this.p.ui, base, quote, project,
+			() => { return screen.is_open && screen.base == base && screen.p.game.get_turn() == turn && screen.p.game.get_player().id == owner; },
+			() => { screen.queue_editor = null; }, (payment) => {
+				const request = {turn_id: turn, expected: quote}; request.base = base;
+				if (#is_defined(payment)) { request.payment = payment; }
+				screen.p.game.event('workshop_hurry', request);
+			});
+	},
+
+	show_queue: (index, context) => {
+		if (!this.is_open || this.production_selection != null || this.queue_editor != null) { return; }
+		const base = this.base; const screen = this;
+		if (base == null || base.get_owner().id != this.p.game.get_player().id || #typeof(base.get_production_queue) != 'Callable') { return; }
+		this.queue_live = true;
+		this.queue_editor = #include('base_screen/queue')(this.p, base, this.get_production_choices(),
+			() => { return screen.is_open && screen.base == base; }, () => { screen.queue_live = false; screen.queue_editor = null; }, index, (row) => { const pane = screen.sections.bottom_bar.parts.queue; if (#typeof(pane.highlight) == 'Callable') { pane.highlight(row); } },context);
+	},
+
 	show_workshop: () => {
-		if (this.production_choices != null) { this.workshop.open(); }
+		if (this.production_choices == null || this.design_editor != null) { return; }
+		const player = this.p.game.get_player();
+		if (#typeof(player.get_workshop) != 'Callable') { this.workshop.open(); return; }
+		const screen = this; const base = this.base; const pane = this.production_selection;
+		const choice = this.production_choices.value + '';
+		const service = #include('../../../../game/workshop');
+		const game = this.p.game;
+		const rows = service.policy(game, 'roster', {state: service.state(game, player), technologies: service.technologies(game, player)});
+		let represented = false;
+		for (row of rows) { if (service.choice(row.slot) == choice) { represented = true; } }
+		if (!represented) {
+			for (offer of this.get_production_choices()) {
+				if (offer.id == choice && offer.type == 'unit') { this.workshop.open(); return; }
+			}
+		}
+		const current = () => { return screen.is_open && screen.base == base && screen.production_selection == pane && base.get_owner().id == player.id; };
+		const close = () => {
+			if (screen.design_editor == null) { return; }
+			screen.design_editor = null;
+			if (current()) {
+				screen.hide_production_selection(); screen.show_production_selection();
+				for (offer of screen.get_production_choices()) {
+					if (offer.id == choice) { screen.production_choices.value = choice; screen.update_production_switch_preview(); }
+				}
+			}
+		};
+		this.design_editor = #include('../workshop/editor')(this.p, current, close, choice, false, base.has_facility('SKUNKWORKS'));
 	},
 
 };

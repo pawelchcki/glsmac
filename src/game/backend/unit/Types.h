@@ -7,6 +7,9 @@ namespace game {
 namespace backend {
 namespace unit {
 
+// Separate actor owner for unaligned Planet life. Never an index into player slots.
+inline constexpr uint32_t PLANET_OWNER = 0x7fffffffu;
+
 enum def_type_t {
 	DT_STATIC,
 };
@@ -25,7 +28,14 @@ enum class order_t : uint8_t {
 	// Append new orders: prior candidate snapshots retain their numeric values.
 	SENTRY = 3,
 	AUTOMATE = 4,
+	CONVOY_NUTRIENTS = 5,
+	CONVOY_MINERALS = 6,
+	CONVOY_ENERGY = 7,
 };
+
+inline bool IsConvoy( const order_t order ) {
+	return order >= order_t::CONVOY_NUTRIENTS && order <= order_t::CONVOY_ENERGY;
+}
 
 typedef float movement_t;
 

@@ -35,6 +35,10 @@ public:
 	const std::vector< sprite::InstancedSprite* > GetSymbolSprites( const std::string& text, const types::Color& color, const types::Color& shadow_color );
 	const std::vector< types::Vec2< float > > GetSymbolOffsets( const std::string& text ) const;
 
+	void LayoutMapCaption( const std::string& text, int pitch, bool production,
+						   const types::Color& color, const types::Color& shadow,
+						   std::vector< sprite::InstancedSprite* >& sprites, std::vector< types::Vec2< float > >& offsets );
+
 	types::texture::Texture* GetTextTexture(
 		const std::string& text,
 		const types::Color& background,

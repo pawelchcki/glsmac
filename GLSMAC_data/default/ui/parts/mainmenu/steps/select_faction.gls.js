@@ -1,8 +1,13 @@
 return (i) => {
+	if (i.settings.local.game_mode == 'multi' && i.settings.local.network_type == 'hotseat') {
+		return #include('hotseat_roster')(i);
+	}
 	const setup = i.smac_data.faction_setup();
+	const classic = #is_defined(i.glsmac.config) && i.glsmac.config['ui-edition'] == 'classic';
+	const layout = classic ? #js_call('ui/world-layout','identityLayout',{width:i.ui.get_width(),height:i.ui.get_height()}) : null;
 	const definitions = {}; const defaults = {};
 	for (faction of setup.factions) { definitions[faction.id] = faction; defaults[faction.id] = #clone(faction.values); }
-	let roster = #is_defined(i.faction_roster) ? #clone(i.faction_roster) : #clone(setup.expansion);
+	let roster = #is_defined(i.faction_roster) ? #clone(i.faction_roster) : #clone(classic ? setup.base : setup.expansion);
 	const remember_roster = () => { i.faction_roster = #clone(roster); }; let selected_slot = 0; let preview = 0; let random = false; let starting = false;
 	let refresh = () => {};
 	const available = (id) => {
@@ -16,11 +21,21 @@ return (i) => {
 		// Keep the displayed roster and the human-selection mode distinct.
 		// Native initialization moves the eventual human to local slot zero.
 		const participants = {factions: #clone(roster), human_slot: selected_slot, random_human: random};
-		let previous_research_mode = null;
+		let previous_mask = null; let previous_research_mode = null; let previous_do_or_die = null; let previous_classic = null;
 		try {
+			if (#is_defined(i.pending_custom_mask) && #typeof(i.settings.global.rules.set_custom_mask) == 'Callable') {
+				previous_mask = i.settings.global.rules.get_custom_mask(); i.settings.global.rules.set_custom_mask(i.pending_custom_mask);
+			}
 			if (#is_defined(i.pending_research_blind)) {
 				previous_research_mode = i.settings.global.rules.get_blind_research();
 				i.settings.global.rules.set_blind_research(i.pending_research_blind);
+			}
+			if (#is_defined(i.pending_do_or_die) && #typeof(i.settings.global.rules.set_do_or_die) == 'Callable') {
+				previous_do_or_die = i.settings.global.rules.get_do_or_die();
+				i.settings.global.rules.set_do_or_die(i.pending_do_or_die);
+			}
+			if (#is_defined(i.pending_classic_governors) && #typeof(i.settings.global.rules.set_classic_governors) == 'Callable') {
+				previous_classic = i.settings.global.rules.get_classic_governors(); i.settings.global.rules.set_classic_governors(i.pending_classic_governors);
 			}
 			i.settings.local.player_name = name;
 			if (id == 'RANDOM') { i.glsmac.start_game(id + '', null, participants); }
@@ -32,7 +47,10 @@ return (i) => {
 			}
 			starting = true;
 		} catch { GSEGameError: (error) => {
+			if (previous_classic != null) { i.settings.global.rules.set_classic_governors(previous_classic); }
+			if (previous_do_or_die != null) { i.settings.global.rules.set_do_or_die(previous_do_or_die); }
 			if (previous_research_mode != null) { i.settings.global.rules.set_blind_research(previous_research_mode); }
+			if (previous_mask != null) { i.settings.global.rules.set_custom_mask(previous_mask); }
 			i.popup.error(error.reason);
 		} }
 		return true;
@@ -60,7 +78,8 @@ return (i) => {
 		buttons :+ {style: {text: setup.buttons[2] + '', align: random_name ? 'left' : 'center', width: 210, is_ok: true}, onclick: submit};
 		buttons :+ {style: {text: setup.buttons[3] + '', align: 'right', width: 210, is_cancel: true}, onclick: (e) => { i.popup.back(); return true; }};
 		i.popup.show({
-			title: dialog.caption, width: 660, height: 130,
+			title: dialog.caption, width: classic ? layout.identity.width : 660, height: classic ? layout.identity.height : 130,
+			position: classic ? {align:'bottom right',right:5,bottom:5} : undefined,
 			generator: (body) => {
 				body.text({class: 'popup-text faction-editor-label', text: dialog.label, align: 'left top', left: 10, top: 12});
 				field = body.input({class: 'popup-input', left: 150, right: 10, top: 8, height: 26, value: name});
@@ -116,8 +135,8 @@ return (i) => {
 			},
 		}); return true;
 	};
-	i.popup.show({
-		title: setup.caption, width: 800, height: 340, cancel_through: 'rules',
+	const selection = {
+		title: setup.caption, position:classic ? {align:'bottom right',right:5,bottom:5} : {align:'top left',left:0,top:8}, width: classic ? layout.faction.width : 800, height: classic ? layout.faction.height : 292, cancel_through: 'rules',
 		on_keydown: (e) => {
 			if (e.code == 'UP' || e.code == 'DOWN') {
 				let next = preview;
@@ -129,6 +148,7 @@ return (i) => {
 		},
 		generator: (body) => {
 			const row_buttons = []; const roles = []; const mode_buttons = [];
+			if (!classic) {
 			for (definition of [['base', setup.presets[0]], ['expansion', setup.presets[1]]]) {
 				const preset = definition[0]; const button = body.button({class: 'popup-list-button faction-preset-' + preset,
 					text: definition[1] + '', left: preset == 'base' ? 10 : 400, width: 380, top: 8, height: 28});
@@ -140,13 +160,16 @@ return (i) => {
 				button.on('click', (e) => { random = mode == 'random'; preview = random ? -1 : selected_slot; refresh(); return true; });
 				mode_buttons :+ button;
 			}
+			}
 			for (let index = 0; index < 7; index++) {
 				const slot = index;
-				const row = body.button({class: 'popup-list-button faction-row', text: '', left: 260, right: 40, top: 50 + index * 27, height: 26, textalign: 'left center', textleft: 8});
+				const row = body.button({class: 'popup-list-button faction-row', text: '', left: classic ? 6 : 328, right: classic ? 8 : 40, top: (classic ? 11 : 99) + index * 19, height: classic ? layout.row.height : 19, font:'arialnb.ttf:14', textalign: 'left center', textleft: 8});
 				row.on('click', (e) => { return select_slot(slot); }); row_buttons :+ row;
-				const role = body.text({class: 'popup-text faction-role', text: '', color: 'rgb(13,23,36)', font: 'arialnb.ttf:17', left: 540, top: 54 + index * 27}); roles :+ role;
-				const arrow = body.button({class: 'popup-list-button faction-dropdown', text: 'v', align: 'right top', right: 10, width: 26, top: 50 + index * 27, height: 26});
+				const role = body.text({class: 'popup-text faction-role', text: '', color: 'rgb(13,23,36)', font: 'arialnb.ttf:17', left: classic ? 376 : 573, top: (classic ? 12 : 100) + index * 19}); roles :+ role;
+				if (!classic) {
+				const arrow = body.button({class: 'popup-list-button faction-dropdown', text: 'v', align: 'right top', right: 10, width: 26, top: 99 + index * 19, height: 19});
 				arrow.on('click', (e) => { return edit_roster(slot); });
+				}
 			}
 			refresh = () => {
 				for (let index = 0; index < 7; index++) {
@@ -155,8 +178,10 @@ return (i) => {
 					row_buttons[index].class = 'popup-list-button faction-row' + (preview == index ? ' faction-row-active popup-choice-active' : '');
 					roles[index].text = is_random ? '' : definitions[id].role;
 				}
+				if (!classic) {
 				mode_buttons[0].class = 'popup-list-button faction-mode-selected' + (!random ? ' faction-mode-active popup-choice-active' : '');
 				mode_buttons[1].class = 'popup-list-button faction-mode-random' + (random ? ' faction-mode-active popup-choice-active' : '');
+				}
 			}; refresh();
 		},
 		buttons: [
@@ -172,5 +197,14 @@ return (i) => {
 			{style: {text: setup.buttons[2] + '', align: 'right', right: 195, width: 185, is_ok: true}, onclick: (e) => { return choose_name(); }},
 			{style: {text: setup.buttons[3] + '', align: 'right', right: 0, width: 185, is_cancel: true}, onclick: (e) => { i.popup.back(); return true; }},
 		],
-	});
+	};
+	if (classic) {
+		// Classic has three footer controls. Other opens the installed faction
+		// list for the highlighted slot. Enter still accepts the current name.
+		const other = {style:{text:'Other',align:'left',left:5,width:171,height:20},onclick:(e) => { return edit_roster(preview); }};
+		const ok = selection.buttons[2]; ok.style = {text:setup.buttons[2] + '',align:'center',width:171,height:20,is_ok:true};
+		const cancel = selection.buttons[3]; cancel.style = {text:setup.buttons[3] + '',align:'right',right:7,width:171,height:20,is_cancel:true};
+		selection.buttons = [other,ok,cancel];
+	}
+	i.popup.show(selection);
 };

@@ -1,4 +1,5 @@
 #include "Minimap.h"
+#include "game/frontend/viewport/MapZoom.h"
 
 #include "ui/dom/Widget.h"
 #include "types/mesh/Rectangle.h"
@@ -43,24 +44,9 @@ void Minimap::Register( ui::dom::Widget* const widget ) {
 	const auto* a = &widget->GetGeometry()->m_area;
 
 	const auto f_scrollto = [ this, a ]( const types::Vec2< ui::coord_t > coords ) -> void {
-		//Log( "Minimap select at " + coords.ToString() );
-		auto x = coords.x;
-		if ( x < 0 ) {
-			x = 0;
+		if ( a->width > 0 && a->height > 0 ) {
+			m_game->CenterAtCoordinatePercents( { coords.x / a->width, coords.y / a->height } );
 		}
-		if ( x >= a->width ) {
-			x = a->width - 1;
-		}
-		x -= a->width / 2;
-		if ( x < 0 ) {
-			x += a->width - 4; // TODO: where does this 4 come from?
-		}
-		m_game->CenterAtCoordinatePercents(
-			{
-				x / a->width,
-				coords.y / a->height
-			}
-		);
 	};
 
 	widget->SetEventHandler(
@@ -168,23 +154,8 @@ void Minimap::SetMinimapSelectionImpl( ui::dom::Widget* const widget, const type
 	const size_t w = widget->GetGeometry()->m_area.width;
 	const size_t h = widget->GetGeometry()->m_area.height;
 
-	const types::Vec2< ssize_t > ss = { // selection size
-		(ssize_t)( w * zoom.x ),
-		(ssize_t)( h * zoom.y ),
-	};
-	if ( ss.x <= 0 || ss.y <= 0 ) {
-		return;
-	}
-
-	// final rectangle coords
-	const types::Vec2< ssize_t > top_left = {
-		(ssize_t)( w * position_percents.x - ss.x / 2 ),
-		(ssize_t)( h * position_percents.y - ss.y / 2 ),
-	};
-	const types::Vec2< ssize_t > bottom_right = {
-		top_left.x + ss.x,
-		top_left.y + ss.y,
-	};
+	if ( !w || !h ) { return; }
+	const auto bounds = viewport::FramePixels( w, h, position_percents.x, position_percents.y, zoom.x, zoom.y );
 
 	const auto& texture = widget->GetTexture( LI_SELECTION );
 
@@ -192,19 +163,23 @@ void Minimap::SetMinimapSelectionImpl( ui::dom::Widget* const widget, const type
 	// TODO: add 'lines' shader program and do it without texture
 	// TODO: optimize?
 
-	const types::Color c( 1.0f, 1.0f, 1.0f, 0.6f );
+	const types::Color c( 1.0f, 1.0f, 1.0f, 1.0f );
 
 	texture->Resize( w, h );
 	texture->Clear();
-	for ( char instance = -1 ; instance <= 1 ; instance += 2 ) {
-		const auto shift = w / 2 * instance;
-		for ( auto y = top_left.y ; y < bottom_right.y ; y++ ) {
-			texture->SetPixelMaybe( shift + top_left.x, y, c );
-			texture->SetPixelMaybe( shift + bottom_right.x, y, c );
+	if ( zoom.x <= 0 || zoom.y <= 0 || bounds[ 2 ] <= bounds[ 0 ] || bounds[ 3 ] <= bounds[ 1 ] ) {
+		texture->FullUpdate();
+		return;
+	}
+	for ( int instance = -1; instance <= 1; ++instance ) {
+		const auto shift = static_cast< ssize_t >( w ) * instance;
+		for ( auto y = bounds[ 1 ]; y < bounds[ 3 ]; y++ ) {
+			texture->SetPixelMaybe( shift + bounds[ 0 ], y, c );
+			texture->SetPixelMaybe( shift + bounds[ 2 ] - 1, y, c );
 		}
-		for ( auto x = top_left.x ; x < bottom_right.x ; x++ ) {
-			texture->SetPixelMaybe( shift + x, top_left.y, c );
-			texture->SetPixelMaybe( shift + x, bottom_right.y, c );
+		for ( auto x = bounds[ 0 ]; x < bounds[ 2 ]; x++ ) {
+			texture->SetPixelMaybe( shift + x, bounds[ 1 ], c );
+			texture->SetPixelMaybe( shift + x, bounds[ 3 ] - 1, c );
 		}
 	}
 	texture->FullUpdate();

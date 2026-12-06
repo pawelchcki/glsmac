@@ -91,9 +91,9 @@ class TerrainSchemaTests(unittest.TestCase):
 
     def test_unknown_raw_bits_are_retained_and_complete_changed_tile_list_reports_them(self):
         before = packet(); after = deepcopy(before)
-        after['terrain_trace']['tiles']['1,1']['features_raw'] = 0x8000
+        after['terrain_trace']['tiles']['1,1']['terraforming_raw'] = 0x8000
         self.assertEqual(t.observed_deltas(before, after)['tiles'], ['1,1'])
-        self.assertEqual(after['terrain_trace']['tiles']['1,1']['features_raw'], 0x8000)
+        self.assertEqual(after['terrain_trace']['tiles']['1,1']['terraforming_raw'], 0x8000)
 
     def test_engine_rockiness_is_not_original_raw_rockiness(self):
         value = packet(); tile = value['terrain_trace']['tiles']['0,0']

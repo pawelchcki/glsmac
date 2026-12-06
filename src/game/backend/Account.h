@@ -10,19 +10,19 @@ namespace backend {
 
 CLASS2( Account, common::Class, gse::Wrappable )
 
-	Account();
+Account( bool use_profile = true );
 
-	// getter-setter model because we want every update to be saved to file
+// getter-setter model because we want every update to be saved to file
 
-	const std::string& GetGSID() const;
-	const std::string& GetLastPlayerName() const;
-	void SetLastPlayerName( const std::string& value );
-	const std::string& GetLastGameName() const;
-	void SetLastGameName( const std::string& value );
-	const std::string& GetLastRemoteAddress() const;
-	void SetLastRemoteAddress( const std::string& value );
+const std::string& GetGSID() const;
+const std::string& GetLastPlayerName() const;
+void SetLastPlayerName( const std::string& value );
+const std::string& GetLastGameName() const;
+void SetLastGameName( const std::string& value );
+const std::string& GetLastRemoteAddress() const;
+void SetLastRemoteAddress( const std::string& value );
 
-	WRAPDEFS_DYNAMIC( Account );
+WRAPDEFS_DYNAMIC( Account );
 
 private:
 

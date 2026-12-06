@@ -24,13 +24,13 @@ class Faction;
 
 class FrontendRequest {
 public:
-
 	enum request_type_t {
 		FR_NONE,
 		FR_QUIT,
 		FR_ERROR,
 		FR_UPDATE_TILES,
 		FR_TURN_STATUS,
+		FR_HOTSEAT_HANDOFF,
 		FR_TURN_ADVANCE,
 		FR_FACTION_DEFINE,
 		FR_SLOT_DEFINE,
@@ -39,6 +39,7 @@ public:
 		FR_ANIMATION_SHOW,
 		FR_ANIMATION_ABORT,
 		FR_TILE_SELECT,
+		FR_TILE_CENTER,
 		FR_UNIT_SELECT,
 		FR_BASE_SELECT,
 		FR_UNIT_DEFINE,
@@ -92,6 +93,9 @@ public:
 
 	union {
 		struct {
+			size_t slot;
+		} hotseat;
+		struct {
 			const std::string* reason;
 		} quit;
 		struct {
@@ -108,6 +112,7 @@ public:
 		} tile_data;
 		struct {
 			backend::turn::turn_status_t status;
+			size_t slot;
 		} turn_status;
 		struct {
 			size_t turn_id;
@@ -139,6 +144,7 @@ public:
 		struct {
 			size_t x;
 			size_t y;
+			bool center;
 		} tile_select;
 		struct {
 			size_t unit_id;
@@ -177,6 +183,8 @@ public:
 		struct {
 			size_t unit_id;
 			backend::unit::movement_t movement;
+			backend::unit::morale_t morale;
+			const std::string* morale_string;
 			backend::unit::health_t health;
 			backend::unit::order_t order;
 			struct {
@@ -225,6 +233,7 @@ public:
 			size_t slot_index;
 			const std::string* faction_id;
 			const std::string* name;
+			const std::string* production_caption;
 			base_pops_t* pops;
 		} base_update;
 		struct {

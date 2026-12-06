@@ -1,0 +1,25 @@
+{
+  "version": "1",
+  "mutable": [],
+  "types": {
+    "GovernorCommand": {
+      "schema": "version",
+      "flags": "int64",
+      "options": "int64",
+      "action": "string",
+      "value": "int64",
+      "classic": "bool"
+    },
+    "GovernorDecision": {
+      "flags": "int64",
+      "options": "int64",
+      "choice": "string"
+    }
+  },
+  "entrypoints": {
+    "game/base-management:govern": {
+      "input": "GovernorCommand",
+      "output": "GovernorDecision"
+    }
+  }
+}

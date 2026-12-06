@@ -3,15 +3,7 @@
 const behavior = #include('./_behavior');
 const make = #include('./_base_rename_fixture');
 const handler = #include('../default/game/event/rename_base');
-const inputs = () => {
- let labels = '#LABELS\n1131\n';
- for (let i = 0; i < 1131; i++) { labels += (i == 101 ? 'OK' : (i == 102 ? 'Cancel' : 'Fixture label ' + #to_string(i))) + '\n'; }
- return {profile: 'stacked', initial_base: {name: 'Gaia\'s Landing', workers: 0, doctors: 1, worked_tiles: 0, nutrients: 0, minerals: 9}, sources: [
-  {name: 'script.txt', source: '#RENAME\n#xs 440\n#caption Fixture Archivist\nChoose title for $BASENAME0?\n\nTag:\n\n'},
-  {name: 'xscript.txt', source: '#RENAME\n#caption Other Archivist\nOther title for $BASENAME0?\n\nOther:\n'},
-  {name: 'labels.txt', source: labels},
- ]};
-};
+const inputs = #include('./_base_rename_inputs');
 const fixture = () => { return make(inputs()); };
 const reject = (callback) => { let caught = false; try { callback(); } catch { : (error) => { caught = true; } } test.assert(caught, 'Expected native Rename rejection'); };
 const open = (f) => {
@@ -138,4 +130,18 @@ behavior.scenario('invalid installed Rename source fails before mounting control
  const f = make(data); f.action('open');
  reject(() => { f.management.sections.buttons.buttons[0].emit('click', {button: 'left'}); });
  test.assert(f.management.rename_dialog == null && f.rename_requests == [] && f.base.name == 'Gaia\'s Landing'); f.view.root.remove();
+});
+behavior.scenario('Compact Rename selects the entire initial value and replaces it on the first printable key', () => {
+ const f = fixture(); f.view.ui.get_height = () => { return 600; }; f.view.ui.get_width = () => { return 800; };
+ const initial = f.base.name; const stock = f.base.get_production();
+ for (accept of [false,true]) {
+  const dialog = open(f);
+  test.assert(dialog.frame.width == 466 && dialog.frame.height == 121 && dialog.ok.width == 218 && dialog.cancel.left == 234);
+  test.assert(dialog.input.value == initial);
+  for (c of ['T','r','a','c','e',' ','P','o','r','t']) { dialog.input.raw_key('NONE',c,0,''); }
+  test.assert(dialog.input.value == 'Trace Port');
+  if (accept) { dialog.ok.emit('click',{}); } else { dialog.cancel.emit('click',{}); }
+  f.flush(); test.assert(f.base.name == (accept ? 'Trace Port' : initial) && f.base.get_production() == stock);
+ }
+ f.action('close'); f.require_map_label(); f.view.root.remove();
 });

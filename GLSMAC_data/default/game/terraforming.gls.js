@@ -134,7 +134,8 @@ const tick_apply = (game, unit, action, receipt, prepared_job) => {
 		prepared_height = height.plan(game,unit,action);
 		if (!prepared_height.supported || !#is_defined(previous.height) || previous.height.terrain_identity != prepared_height.identity) { throw Error('Paid elevation work no longer matches its sealed terrain'); }
 	}
-	if (completed + 2 >= required) {
+	const rate = #include('./unit_abilities').work_rate(unit, action);
+	if (completed + rate >= required) {
 		const worker_ids = [];
 		if (height.known(action)) { for (member of receipt.group) { worker_ids :+ (member.unit.id + 0); } } else if (cooperative_plan != null) { for (member of receipt.cohort) { worker_ids :+ (member.unit.id + 0); } } else { worker_ids :+ unit.id + 0; }
 		terrain_receipt = game.get_tm().apply_terrain(height.known(action) ? prepared_height.patches : (cooperative_plan != null ? cooperative_plan.patches : effects.plan(game,unit,action)),worker_ids);
@@ -153,13 +154,13 @@ const tick_apply = (game, unit, action, receipt, prepared_job) => {
 		unit.set_terraforming(empty());
 	} else {
 		const own_next = cooperative_plan != null ? own_completed : completed;
-		const next = {action: action, work_units: own_next + 2, required_work: required, last_turn: game.get_turn(),
+		const next = {action: action, work_units: own_next + rate, required_work: required, last_turn: game.get_turn(),
 			previous_work_units: own_next, previous_movement: movement, previous_moved: moved, tile_x: tile.x, tile_y: tile.y, active: true};
 		if (cooperative_plan != null) { next.job = cooperative_plan.job; }
 		if (height.known(action)) { next.height = previous.height; }
 		unit.set_terraforming(next);
 		if (height.known(action)) {
-			for (member of receipt.group) { if (member.unit.id != unit.id) { const shared = member.unit.get_terraforming(); shared.work_units = completed + 2; member.unit.set_terraforming(shared); } }
+			for (member of receipt.group) { if (member.unit.id != unit.id) { const shared = member.unit.get_terraforming(); shared.work_units = completed + rate; member.unit.set_terraforming(shared); } }
 		}
 	}
 	unit.movement = 0.0; unit.moved_this_turn = true;
@@ -194,7 +195,7 @@ return {
 		const error = validate_selection(e); if (#is_defined(error)) { return height.failure(error); }
 		return height.quote(e.game,#include('./unit_orders').resolve(e.game,e.data),e.data.action);
 	},
-	describe: describe,
+	describe: describe, eligible: eligible,
 	cohort_state:cooperation.state,
 	prerequisite_error: prerequisite_error,
 	needs_confirmation: needs_confirmation,
@@ -238,29 +239,48 @@ return {
 			const request = {caller:e.caller}; request.game = game; request.data = e.data;
 			return #include('./terraforming_automation').pending_step(request);
 		});
-		game.get_um().on('unit_turn_ready', (e) => {
-			if (e.unit.get_automation().command != '') { #include('./terraforming_automation').enqueue(game,e.unit); return; }
-			const state = e.unit.get_terraforming();
+		let pending_rival_work = [];
+		const continue_work = (unit) => {
+			const state = unit.get_terraforming();
 			if (!state.active || state.last_turn >= game.get_turn()) { return; }
-			const tile = e.unit.get_tile();
+			const tile = unit.get_tile();
 			if (height.known(state.action)) {
-				const prepared = height.plan(game,e.unit,state.action);
+				const prepared = height.plan(game,unit,state.action);
 				if (!prepared.supported || !#is_defined(state.height) || state.height.terrain_identity != prepared.identity) {
 					const reason = prepared.supported ? 'Terrain changed during paid elevation work; issue a new confirmed order' : prepared.reason;
-					e.unit.set('terraforming_failure',{policy:height.policy,action:state.action,turn:game.get_turn() + 0,reason:reason,paid_fee:#is_defined(state.height) ? state.height.fee : 0});
-					e.unit.set_terraforming(empty()); view_revision.changed(game); game.message('Elevation work stopped: ' + reason); return;
+					unit.set('terraforming_failure',{policy:height.policy,action:state.action,turn:game.get_turn() + 0,reason:reason,paid_fee:#is_defined(state.height) ? state.height.fee : 0});
+					unit.set_terraforming(empty()); view_revision.changed(game); game.message('Elevation work stopped: ' + reason); return;
 				}
 			}
 			if (#is_defined(state.job)) {
 				let reason = '';
-				try { if (cooperation.prepare(game,e.unit,state.action,state.required_work).job != state.job) { reason = 'Terrain changed during cooperative work; issue a new order'; } }
+				try { if (cooperation.prepare(game,unit,state.action,state.required_work).job != state.job) { reason = 'Terrain changed during cooperative work; issue a new order'; } }
 				catch { : (error) => { reason = error.reason + ''; } }
-				if (reason != '') { e.unit.set('terraforming_failure',{policy:cooperation.policy,action:state.action,turn:game.get_turn() + 0,reason:reason}); e.unit.set_terraforming(empty()); view_revision.changed(game); game.message('Terraforming work stopped: ' + reason); return; }
+				if (reason != '') { unit.set('terraforming_failure',{policy:cooperation.policy,action:state.action,turn:game.get_turn() + 0,reason:reason}); unit.set_terraforming(empty()); view_revision.changed(game); game.message('Terraforming work stopped: ' + reason); return; }
 			}
-			if (tile.x != state.tile_x || tile.y != state.tile_y || e.unit.movement != e.unit.get_def().movement_per_turn || #is_defined(eligible(game, e.unit, state.action))) {
-				e.unit.set_terraforming(empty()); view_revision.changed(game); return;
+			if (tile.x != state.tile_x || tile.y != state.tile_y || unit.movement != unit.get_def().movement_per_turn || #is_defined(eligible(game, unit, state.action))) {
+				unit.set_terraforming(empty()); view_revision.changed(game); return;
 			}
-			tick(game, e.unit, state.action);
+			tick(game, unit, state.action);
+		};
+		game.get_um().on('unit_turn_ready', (e) => {
+			if (e.unit.get_automation().command != '') { #include('./terraforming_automation').enqueue(game,e.unit); return; }
+			if (!e.unit.get_terraforming().active) { return; }
+			if (#typeof(game.get_active_faction_slot) == 'Callable' && game.get_active_faction_slot() > 0 && game.get_player(e.unit.owner).type == 'computer') {
+				pending_rival_work :+ (e.unit.id + 0); return;
+			}
+			continue_work(e.unit);
+		});
+		// Rival terrain work occurs during unit orders, after this owner's city upkeep.
+		game.on('enemy_turn',(e) => {
+			const pending = pending_rival_work;
+			pending_rival_work = [];
+			for (id of pending) {
+				if (game.get_um().has_unit(id)) {
+					const unit = game.get_um().get_unit(id);
+					if (unit.owner == e.slot - 1) { continue_work(unit); }
+				}
+			}
 		});
 	},
 };

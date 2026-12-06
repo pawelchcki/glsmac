@@ -88,16 +88,23 @@ CLASS( UnitManager, common::Class )
 	Unit* GetSelectedUnit() const;
 	void SelectUnit( Unit* unit, const bool actually_select_unit );
 	void DeselectUnit();
+	void ChangeLocalSeat( size_t slot );
 	Unit* GetPreviouslyDeselectedUnit() const;
 	const bool SelectNextUnitMaybe( bool wait = false );
 	void WaitForNextUnit();
 	void ResetSelectionCycle();
+	void ChangeLocalSeat();
 	void SelectNextUnitOrSwitchToTileSelection();
 
 	SlotBadges* GetSlotBadges( const size_t slot_index ) const;
 	void DefineSlotBadges( const size_t slot_index, const faction::Faction* faction );
 
 	const types::Vec3 GetCloserCoords( const types::Vec3& coords, const types::Vec3& ref_coords ) const;
+
+	bool WholeUnitBlinks() const;
+	bool Overview() const;
+	int GetMapTilePitch() const;
+	void RefreshZoomBadges();
 
 private:
 #if defined( DEBUG ) || defined( FASTDEBUG )

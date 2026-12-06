@@ -10,8 +10,11 @@
 
 #include "types/Buffer.h"
 
+#include "Governor.h"
 #include "Pop.h"
 #include "ProductionState.h"
+#include "game/backend/workshop/Catalog.h"
+#include <optional>
 
 namespace gse::tests::mocks { struct ProductionFixture; }
 
@@ -31,7 +34,10 @@ class Slot;
 namespace faction {
 class Faction;
 }
-namespace unit { class Def; }
+namespace unit {
+class Def;
+class Unit;
+}// namespace unit
 namespace map::tile {
 class Tile;
 }
@@ -65,10 +71,19 @@ public:
 
 	const Game* const GetGame() const;
 	const ProductionState& GetProductionState() const { return m_production; }
+	void ChangeFacility( GSE_CALLABLE, int64_t caller, int64_t turn, const std::string& id, bool install, bool editor, int64_t sale_turn );
+	std::string NextGovernorProduction() const;
+	void SetGovernor( GSE_CALLABLE, int64_t caller, int64_t turn, const Governor& next );
 	static void ValidateInitialProduction( GSE_CALLABLE, Game* game, Player* player, const ProductionState& state );
-	int64_t GetProductionSwitchLoss( GSE_CALLABLE, const std::string& choice_id ) const;
-	ProductionState SelectProduction( GSE_CALLABLE, const std::string& choice_id );
-	struct ProductionResult { ProductionState previous; std::string added_facility; int64_t unit_receipt = 0; };
+	int64_t GetProductionSwitchLoss( GSE_CALLABLE, const std::string& choice_id );
+	ProductionState SelectProduction( GSE_CALLABLE, const std::string& choice_id, bool governor = false );
+	struct ProductionResult {
+		ProductionState previous;
+		std::string added_facility;
+		int64_t unit_receipt = 0;
+		bool first_prototype = false;
+		size_t unit_id = 0;
+	};
 	ProductionResult ProcessProduction( GSE_CALLABLE, const int64_t turn, const int64_t minerals );
 	void RestoreProduction( GSE_CALLABLE, const ProductionState& previous, const std::string& added_facility );
 	void RollbackUnitProduction( GSE_CALLABLE, int64_t receipt );
@@ -84,6 +99,9 @@ public:
 	int64_t Rename( GSE_CALLABLE, int64_t caller, int64_t turn, const std::string& previous_name, const std::string& name );
 	void RollbackRename( GSE_CALLABLE, int64_t receipt );
 
+	// End-of-turn conquest resolves before any unit or city collects income.
+	static bool TryRivalConquest( GSE_CALLABLE, Game& game, unit::Unit& actor );
+	bool TryConquest( GSE_CALLABLE, unit::Unit& invader, bool allow_approach = false );
 	const size_t m_id;
 	slot::Slot* m_owner;
 	faction::Faction* m_faction;
@@ -94,6 +112,8 @@ public:
 	static const types::Buffer Serialize( const Base* base );
 	static Base* Deserialize( GSE_CALLABLE, types::Buffer& buf, Game* game, const bool attach = true );
 
+	std::string GetProductionCaption() const;
+
 	WRAPDEFS_DYNAMIC( Base );
 
 	WRAPDEF_SERIALIZABLE;
@@ -103,6 +123,7 @@ public:
 private:
 	friend struct gse::tests::mocks::ProductionFixture;
 	friend class BaseManager;
+	friend class game::backend::Player;
 	friend class game::backend::Game;
 	std::string ValidateName( GSE_CALLABLE, int64_t caller, const std::string& previous_name, const std::string& name );
 	int64_t RenameValidated( GSE_CALLABLE, const std::string& name );
@@ -111,9 +132,12 @@ private:
 	std::vector< std::pair< size_t, map::tile::Tile* > > m_snapshot_work;
 	Game* const m_game;
 	ProductionState m_production;
+	Governor m_governor;
+	int64_t m_last_facility_sale = 0;
 	struct UnitProductionRecord {
 		int64_t token = 0;
 		ProductionState previous;
+		std::optional< workshop::Catalog > previous_catalog, expected_catalog;
 		pops_t::node_type citizen;
 		map::tile::Tile* worked = nullptr;
 		std::unordered_set< map::tile::Tile* >::node_type worked_node;
@@ -137,6 +161,22 @@ private:
 	int64_t m_next_rename = 0;
 	// Saved native methods retain an invalidatable identity, like Rules handles.
 	std::shared_ptr< Base* > m_rename_handle = std::make_shared< Base* >( this );
+	void Capture( GSE_CALLABLE, unit::Unit& invader );
+	int64_t m_former_owner = -1;
+	size_t m_delivery_base = 0;
+	int64_t m_riot_until = 0;
+	int64_t m_assimilation_until = 0;
+	void RelocateHeadquarters();
+	void RestoreHeadquarters( GSE_CALLABLE );
+	size_t m_previous_headquarters = 0;
+	struct RedirectedProject {
+		size_t owner;
+		ProductionState previous, expected;
+	};
+	std::map< std::string, std::map< size_t, RedirectedProject > > m_project_redirects;
+	void RedirectProject( const std::string& id );
+	void RestoreRedirectedProjects( GSE_CALLABLE, const std::string& id );
+	std::string PromoteWaiting( ProductionState& state, const std::string& installing = {} ) const;
 	void ProductionChanged();
 	map::tile::Tile* GetUnitProductionTile( const unit::Def* def ) const;
 	ProductionResult CompleteUnitProduction( GSE_CALLABLE, const ProductionState& next );
@@ -151,6 +191,7 @@ private:
 	gse::value::Array* const GetWorkedTiles( GSE_CALLABLE );
 	gse::value::Array* const GetUnworkedTiles( GSE_CALLABLE );
 	gse::value::Object* const GetIntake( GSE_CALLABLE );
+	gse::value::Object* GetUnitSupport( GSE_CALLABLE ) const;
 	gse::value::Object* const GetConsumption( GSE_CALLABLE );
 
 	void TriggerUpdate();

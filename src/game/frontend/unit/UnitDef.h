@@ -38,6 +38,7 @@ public:
 	~UnitDef();
 
 	const bool IsArtillery() const;
+	bool HasPressureHull() const { return m_pressure_hull; }
 
 	sprite::Sprite* GetSprite( const backend::unit::morale_t morale );
 	const std::string& GetIdForObservation() const { return m_id; }
@@ -72,6 +73,7 @@ private:
 
 	std::string m_id;
 	std::string m_name;
+	bool m_pressure_hull = false;
 	backend::unit::def_type_t m_type;
 
 	typedef std::unordered_map< backend::unit::morale_t, sprite::Sprite > morale_based_sprites_t;

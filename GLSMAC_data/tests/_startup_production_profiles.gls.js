@@ -15,7 +15,11 @@ return (behavior, profiles) => {
 		test.assert(f.game.get_settings().global.map.preset_level == (0 - 1) && f.game.get_settings().global.map.get_rule_size_kind() == 0);
 		test.assert(f.game.tm.get_map_width() == 32 && f.game.tm.get_map_height() == 16);
 		for (city of f.game.bm.get_bases()) {
-			if (city.get_owner().id != f.human.id) { test.assert(city.get_production().minerals == 0, 'Computer startup remains outside the human credit'); }
+			if (city.get_owner().id != f.human.id) {
+				const stock = city.get_production();
+				test.assert(stock.choice_id == 'SCOUT_PATROL' && stock.minerals == f.game.get_opening_scout_minerals(),
+					'Computer capitals receive their own opening Scout stock across human project and cost profiles');
+			}
 		}
 		const before = f.city.get_production(); f.process_events();
 		test.assert(f.city.get_production() == before, 'Draining the settled queue cannot apply opening income twice');

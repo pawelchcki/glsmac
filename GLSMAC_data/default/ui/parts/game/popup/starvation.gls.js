@@ -19,6 +19,7 @@ return {
   return data;
  },
  attach: (p, manager) => {
+  this.active = false; this.generation = 0; this.selected = 0; this.waiting = null; this.request = null;
   const show = (request, selected) => {
    const base = starvation.resolve(p.game, request.base_id);
    if (base == null || base.get_owner().id != p.game.get_player().id || this.waiting != null || manager.is_shown()) { return false; }
@@ -27,6 +28,7 @@ return {
    const definition = dialog.load(p.glsmac, base.name);
    const pending = {base_id: request.base_id, turn_id: request.turn_id, request_token: request.request_token, owner: p.game.get_player().id}; pending.base = base;
    this.request = pending;
+   if (#typeof(manager.mount) == 'Callable') { manager.mount('starvation'); }
    this.set({definition: definition}); this.select(selected);
    manager.show('starvation', (choice) => {
     if (#typeof(choice) != 'Int' || choice < 0 || choice > 1 || this.waiting != null) { return; }
@@ -35,19 +37,20 @@ return {
    });
    return true;
   };
-  this.window.listen(p.game, 'base_starvation', (request) => {
+  const owner = #is_defined(manager.owner) ? manager.owner : this.window;
+  owner.listen(p.game, 'base_starvation', (request) => {
    if (#typeof(request.acknowledgement) != 'Object') { return false; }
    const accepted = show(request, 0);
    if (accepted) { request.acknowledgement.accepted = true; }
    return accepted;
   });
-  this.window.listen(p.game, 'base_starvation_cancelled', (e) => {
+  owner.listen(p.game, 'base_starvation_cancelled', (e) => {
    const request = this.request;
    if (request == null || request.base_id != e.base_id || request.request_token != e.request_token) { return; }
    this.waiting = null; this.request = null;
    if (manager.is_shown() && manager.popup.id == 'starvation') { manager.clear(); }
   });
-  this.window.listen(p.game, 'event_result', (e) => {
+  owner.listen(p.game, 'event_result', (e) => {
    const pending = this.waiting;
    if (pending == null || e.name != 'confirm_base_starvation' || e.caller != pending.owner || e.data.base_id != pending.base_id || e.data.turn_id != pending.turn_id || e.data.request_token != pending.request_token || e.data.choice != pending.choice) { return; }
    this.waiting = null;
@@ -60,7 +63,7 @@ return {
    if (!e.success || pending.choice != 0 || pending.turn_id != p.game.get_turn() || pending.owner != p.game.get_player().id || base == null || base != pending.base || base.get_owner().id != pending.owner || manager.is_shown()) { return; }
    p.game.select_base(base);
   });
-  this.window.on('remove', () => { this.waiting = null; this.request = null; this.active = false; this.generation = this.generation + 1; });
+  owner.on('remove', () => { this.waiting = null; this.request = null; this.active = false; this.generation = this.generation + 1; });
  },
  select: (index) => {
   this.selected = index; let i = 0;

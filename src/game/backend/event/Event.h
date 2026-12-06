@@ -31,6 +31,11 @@ public:
 	void GetReachableObjects( std::unordered_set< Object* >& reachable_objects ) override;
 
 	const source_t GetSource() const;
+	// Only locally submitted hotseat input stamps a recipient/round.
+	// Internal upkeep and network events use the existing authority path.
+	size_t local_input_turn = 0;
+	bool submitted_while_covered = false;
+	bool local_upkeep = false;
 	const size_t GetCaller() const;
 	const std::string& GetId() const;
 	const std::string& GetEventName() const;

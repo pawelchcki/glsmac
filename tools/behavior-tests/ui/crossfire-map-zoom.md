@@ -66,10 +66,10 @@ and bottom edges.
 
 The case records activation of the relative Zoom In and Out
 commands, one empty tile pick, and sampled lit cursor states.
-Standard and Full Zoom controls are measured in the menu.
-Their effects, occupied or edge-pixel picks, and blink timing
-remain separate coverage. Raw screenshots and installed
-original assets stay private.
+The [zoom preset trace](crossfire-map-zoom-presets.md) covers the
+Standard and Full Zoom commands. Occupied or edge-pixel picks and
+blink timing remain open. Raw screenshots and installed original
+assets stay private.
 
 ## Re-record
 

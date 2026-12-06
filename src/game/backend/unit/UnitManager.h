@@ -9,6 +9,9 @@
 #include "Types.h"
 
 namespace gse::tests::mocks { struct ProductionFixture; }
+namespace game::backend::persistence {
+struct SavedWorld;
+}
 
 namespace game {
 namespace backend {
@@ -39,6 +42,7 @@ public:
 	~UnitManager();
 
 	void Clear();
+	void RecreateView( const Unit* object );
 	void DefineMoraleSet( MoraleSet* moraleset );
 	void UndefineMoraleSet( const std::string& id );
 	void DefineUnit( Def* def );
@@ -53,12 +57,13 @@ public:
 	bool HasReadyUnit( size_t owner_id ) const;
 	bool HasPendingMovement( size_t owner_id ) const;
 
+	int64_t NextVehicleSlot() const;
 	void ProcessUnprocessed( GSE_CALLABLE );
 	void PushUpdates();
 
 	WRAPDEFS_PTR( UnitManager )
 
-	void Serialize( types::Buffer& buf ) const;
+	void Serialize( types::Buffer& buf, bool include_actors = true ) const;
 	void Deserialize( GSE_CALLABLE, types::Buffer& buf );
 
 public:
@@ -72,11 +77,13 @@ public:
 
 private:
 	friend struct gse::tests::mocks::ProductionFixture;
+	friend struct game::backend::persistence::SavedWorld;
 	friend class game::backend::Game;
 	friend class game::backend::base::Base;
 	UnitManager( Game* game, const bool register_with_gc );
 	Unit* DetachUnit( GSE_CALLABLE, size_t unit_id );
 	Game* m_game = nullptr;
+	std::unique_ptr< slot::Slot > m_planet_slot;
 
 	std::unordered_map< std::string, MoraleSet* > m_unit_moralesets = {};
 	std::unordered_map< std::string, Def* > m_unit_defs = {};
@@ -87,7 +94,12 @@ private:
 	std::map< size_t, Unit* > m_units = {};
 	std::vector< Unit* > m_unprocessed_units = {};
 	// Transient move lifetime extends through ACK debit/continuation, after unlock.
-	struct pending_movement_t { const Unit* unit; uint64_t token; };
+	struct pending_movement_t {
+		const Unit* unit;
+		uint64_t token;
+		std::string event_id;
+		bool accepted = false;
+	};
 	std::unordered_map< size_t, pending_movement_t > m_pending_movements;
 	uint64_t m_next_movement_token = 0;
 	const std::shared_ptr< UnitManager* > m_ready_handle = std::make_shared< UnitManager* >( this );
@@ -97,6 +109,7 @@ private:
 		UUO_SPAWN = 1 << 0,
 		UUO_REFRESH = 1 << 1,
 		UUO_DESPAWN = 1 << 2,
+		UUO_REDESIGN = 1 << 3,
 	};
 	struct unit_update_t {
 		unit_update_op_t ops = UUO_NONE;

@@ -49,11 +49,11 @@ std::string Game::ValidateUnitDisband( const int64_t unit_id, const int64_t call
 	return "";
 }
 
-gse::Value* Game::DisbandUnit( GSE_CALLABLE, const int64_t unit_id, const int64_t caller, const int64_t turn ) {
+gse::Value* Game::DisbandUnit( GSE_CALLABLE, const int64_t unit_id, const int64_t caller, const int64_t turn, const bool recycle ) {
 	CheckRW( GSE_CALL );
 	const auto error = ValidateUnitDisband( unit_id, caller, turn ); if ( !error.empty() ) { GSE_ERROR( gse::EC.GAME_ERROR, error ); }
 	auto* unit = m_um->GetUnit( unit_id ); auto* tile = unit->GetTile();
-	auto* base = GetUnitDisbandBase( unit_id ) ? tile->base : nullptr;
+	auto* base = recycle && GetUnitDisbandBase( unit_id ) ? tile->base : nullptr;
 	// Missing recipes must not disable ordinary retirement. No credit is
 	// inferred for such units; malformed/conflicting prices still reject.
 	const auto credit = base ? unit->m_owner->GetPlayer()->GetUnitMineralCost( unit->m_def->m_id ).value_or( 0 ) / 2 : 0;
@@ -113,7 +113,7 @@ void Game::RollbackUnitDisband( GSE_CALLABLE, const int64_t token, const int64_t
 		base->m_owner->GetIndex() != record.owner || base::Base::Serialize( base ).ToString() != record.expected_base ) ) { GSE_ERROR( gse::EC.GAME_ERROR, "Recycling receipt base is stale" ); }
 	types::Buffer bytes( record.unit_snapshot );
 	auto restored = std::unique_ptr< unit::Unit >( unit::Unit::Deserialize( GSE_CALL, bytes, m_um ) );
-	std::unique_ptr< unit::Def > decoded( restored->m_def ); restored->m_def = def;
+
 	m_um->m_units.emplace( restored->m_id, restored.get() ); m_um->QueueUnitUpdate( restored.get(), unit::UnitManager::UUO_SPAWN ); restored.release();
 	if ( base ) { base->m_production = record.previous_production; m_bm->RefreshBase( base ); base->TriggerUpdate(); }
 	m_random->SetState( util::random::Random::GetStateFromString( record.previous_rng ) );
@@ -123,7 +123,14 @@ void Game::RollbackUnitDisband( GSE_CALLABLE, const int64_t token, const int64_t
 void Game::FinalizeUnitDisbandEvent( const event::Event* event, gse::Value* applied ) {
 	// Internal acceptance only: explicit native calls retain their guarded undo
 	// receipts, while pending optimistic commands remain rollback-capable.
-	if ( event->GetEventName() != "unit_disband" || !applied || applied->type != gse::VT_OBJECT ) { return; }
+	const bool probe_loss = event->GetEventName() == "probe_operations";
+	if ( ( !probe_loss && event->GetEventName() != "unit_disband" ) || !applied || applied->type != gse::VT_OBJECT ) { return; }
+	if ( probe_loss ) {
+		const auto& result = static_cast< gse::value::Object* >( applied )->value;
+		const auto child = result.find( "disband" );
+		if ( child == result.end() || child->second->type != gse::VT_OBJECT ) { return; }
+		applied = child->second;
+	}
 	const auto& receipt = static_cast< gse::value::Object* >( applied )->value;
 	const auto integer = []( const auto& values, const char* name ) -> std::optional< int64_t > {
 		const auto it = values.find( name );
@@ -133,10 +140,7 @@ void Game::FinalizeUnitDisbandEvent( const event::Event* event, gse::Value* appl
 	const auto token = integer( receipt, "transaction_id" ); if ( !token ) { return; }
 	const auto found = m_disbanding_records.find( *token ); if ( found == m_disbanding_records.end() ) { return; }
 	const auto& record = found->second;
-	if ( integer( receipt, "unit_id" ) != record.unit_id || integer( receipt, "owner" ) != record.owner ||
-		integer( receipt, "turn_id" ) != record.turn || integer( receipt, "base_id" ) != record.base_id ||
-		event->GetCaller() != record.owner || integer( event->GetScalarData(), "unit_id" ) != record.unit_id ||
-		integer( event->GetScalarData(), "turn_id" ) != record.turn ) { return; }
+	if ( integer( receipt, "unit_id" ) != record.unit_id || integer( receipt, "owner" ) != record.owner || integer( receipt, "turn_id" ) != record.turn || integer( receipt, "base_id" ) != record.base_id || event->GetCaller() != record.owner || integer( event->GetScalarData(), "unit_id" ) != record.unit_id || integer( event->GetScalarData(), probe_loss ? "turn" : "turn_id" ) != record.turn ) { return; }
 	m_disbanding_records.erase( found );
 }
 

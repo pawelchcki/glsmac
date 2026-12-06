@@ -25,6 +25,15 @@ UnitManager::UnitManager( Game* game )
 	NEW( m_badge_defs, BadgeDefs, m_ism );
 }
 
+bool UnitManager::Overview() const { return m_game->Overview(); }
+int UnitManager::GetMapTilePitch() const { return m_game->GetMapTilePitch(); }
+
+void UnitManager::RefreshZoomBadges() {
+	for ( const auto& [ id, unit ] : m_units ) { unit->RefreshZoomBadge(); }
+}
+
+bool UnitManager::WholeUnitBlinks() const { return m_game->whole_unit_blinks; }
+
 UnitManager::~UnitManager() {
 	for ( const auto& it : m_units ) {
 		delete it.second;
@@ -261,6 +270,7 @@ void UnitManager::SelectUnit( Unit* unit, const bool actually_select_unit ) {
 	// Explicit owned-unit focus is independent of the automatic readiness
 	// list. Activate can focus a held/exhausted unit without giving it moves.
 	if ( actually_select_unit && m_selected_unit->IsOwned() && m_game->IsTurnActive() ) {
+		m_fresh_turn_selection = false;
 		auto* most_important_unit = m_game->GetSelectedTileMostImportantUnit();
 		if ( most_important_unit && m_selected_unit != most_important_unit ) {
 			most_important_unit->Hide();
@@ -287,6 +297,19 @@ void UnitManager::SelectUnit( Unit* unit, const bool actually_select_unit ) {
 			}; }
 		);
 	}
+}
+
+void UnitManager::ChangeLocalSeat( size_t slot ) {
+	DeselectUnit();
+	m_previously_deselected_unit = nullptr;
+	m_selectable_units.clear();
+	m_selection.Reset();
+	for ( const auto& [ id, unit ] : m_units ) {
+		unit->RefreshOwnership( slot );
+		if ( unit->IsActive() ) { m_selectable_units.push_back( unit ); }
+	}
+	m_fresh_turn_selection = false;
+	SelectNextUnitMaybe();
 }
 
 void UnitManager::DeselectUnit() {
@@ -390,6 +413,16 @@ void UnitManager::WaitForNextUnit() {
 		},
 		[ this ]() { m_game->SelectSelectedTile(); }
 	);
+}
+
+void UnitManager::ChangeLocalSeat() {
+	ResetSelectionCycle();
+	DeselectUnit();
+	m_previously_deselected_unit = nullptr;
+	m_selectable_units.clear();
+	for ( auto& [ id, unit ] : m_units ) {
+		unit->RefreshOwnership( m_game->GetMySlotIndex() );
+	}
 }
 
 void UnitManager::ResetSelectionCycle() { m_selection.Reset(); m_fresh_turn_selection = true; }

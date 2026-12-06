@@ -72,6 +72,14 @@ const result = {
 		}
 		if (#is_defined(rules)) {
 			const declared = #clone(rules.definitions);
+			if (#is_defined(rules.opening_rover) && rules.opening_rover != null) {
+				declared :+ #clone(rules.opening_rover);
+				game.set('opening_rover_tech',rules.opening_rover.prerequisite);
+			}
+			if (#is_defined(rules.crawler) && rules.crawler != null) { declared :+ #clone(rules.crawler); }
+			if (#is_defined(rules.domain_units)) { for (entry of rules.domain_units) { declared :+ #clone(entry); } }
+			if (#is_defined(rules.artillery)) { for (gun of rules.artillery) { declared :+ #clone(gun); } }
+			if (#is_defined(rules.probe_team) && rules.probe_team != null) { declared :+ #clone(rules.probe_team); }
 			if (#is_defined(rules.sea_former) && rules.sea_former != null) { declared :+ #clone(rules.sea_former); }
 			for (entry of declared) {
 				// Static portrait until the game's conventional vehicle renderer
@@ -80,6 +88,7 @@ const result = {
 					movement_type: #is_defined(entry.movement_type) ? entry.movement_type : 'land', movement_per_turn: entry.movement,
 					render: unit_render(entry)};
 				data.combat = entry.combat;
+				if (#is_defined(entry.ability_flags)) { data.ability_flags = entry.ability_flags + 0; }
 				// The installed Terraforming weapon role, not a translated name or
 				// the broad civilian combat category, grants worker capability.
 				data.can_terraform = entry.weapon_mode == 9;

@@ -6,6 +6,8 @@
 
 #include "Tile.h"
 #include "common/MTTypes.h"
+#include "game/backend/ecology/Climate.h"
+#include "game/backend/ecology/Landmarks.h"
 
 namespace util::random {
 class Random;
@@ -48,6 +50,13 @@ CLASS( Tiles, types::Serializable )
 	const std::vector< Tile* > GetVector( MT_CANCELABLE );
 
 	Map* const GetMap() const;
+
+	ecology::Climate climate;
+	ecology::Landmarks landmarks;
+	struct EcologyHistory {
+		int64_t clean = 0, accumulator = 0;
+	};
+	std::array< EcologyHistory, 7 > ecology_history{};
 
 	const types::Buffer Serialize() const override;
 	void Deserialize( types::Buffer buf ) override;

@@ -64,6 +64,7 @@ return {
 		const pp = {
 			ui: p.ui,
 			game: p.game,
+			modules: p.modules,
 			body: parent.frame,
 			utils: p.utils,
 		};
@@ -80,6 +81,7 @@ return {
 
 		this.parts.production.set(data);
 		this.parts.queue.set(data);
+		if (#is_defined(this.parts.support) && #typeof(this.parts.support.set) == 'Callable') { this.parts.support.set(data); }
 
 		this.parts.middle_area.set({
 			base: data.base,

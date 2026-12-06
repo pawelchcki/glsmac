@@ -98,7 +98,7 @@ const replacements = (data,action) => {
 		for (name of infrastructure) { if (data.terraforming[name]) { result :+ name; } }
 	}
 	if (contains(infrastructure,action)) {
-		for (name of ['forest','borehole']) { if (data.terraforming[name]) { result :+ name; } }
+		for (name of ['forest','borehole']) { if (data.terraforming[name] && (name != 'forest' || action != 'sensor')) { result :+ name; } }
 	}
 	if (action == 'farm' || action == 'soil_enricher') {
 		for (name of ['forest','condenser','borehole']) { if (data.terraforming[name]) { result :+ name; } }

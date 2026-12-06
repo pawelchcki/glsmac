@@ -108,7 +108,7 @@ const result = {
 				if (base.has_facility('HEADQUARTERS')) {
 					result.ENERGY = result.ENERGY + 1;
 				}
-				if (base.has_facility('RECYCLING_TANKS')) {
+				if (base.has_facility('RECYCLING_TANKS') || base.has_facility('PRESSURE_DOME')) {
 					result.NUTRIENTS = result.NUTRIENTS + 1;
 					result.MINERALS = result.MINERALS + 1;
 					result.ENERGY = result.ENERGY + 1;

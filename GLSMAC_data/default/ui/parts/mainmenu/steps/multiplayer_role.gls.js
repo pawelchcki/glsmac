@@ -1,14 +1,17 @@
 return (i) => {
 	let choices = null;
+	const layout = #js_call('ui/world-layout','multiplayer',{width:i.ui.get_width(),role:true});
 	i.popup.show({
-		title: 'Host or Join Session',
-		width: 480,
-		height: 126,
+		title: 'Host or Join Session', cancel_through: 'multiplayer',
+		width: layout.width,
+		height: layout.height,
 		generator: (body) => {
+			body.text({class:'popup-text', text:'Would you like to host a new game or join an existing one?',
+				left:8,right:8,top:2,font:'arialnb.ttf:14'});
 			choices = body.choicelist({
 				left: 10,
 				right: 10,
-				top: 16,
+				top: 39,
 				keyboard: true,
 				itemclass: 'popup-list-button',
 				itemheight: 19,
@@ -18,9 +21,7 @@ return (i) => {
 					['client', 'Join'],
 				],
 			});
-			if (i.settings.local.network_role != 'none') {
-				choices.value = i.settings.local.network_role;
-			}
+			choices.value = 'server';
 		},
 		buttons: [
 			{

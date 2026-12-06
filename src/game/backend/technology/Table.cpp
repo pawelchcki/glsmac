@@ -62,6 +62,25 @@ bool Table::IsAvailable( const int id, const int faction_id, const bool expansio
 	return HasTech( prerequisites[ 0 ], faction_id ) && HasTech( prerequisites[ 1 ], faction_id );
 }
 
+// The paired University traces admit several choices. Prefer eligible
+// technologies with the highest combined weight in enabled priority fields.
+int Table::ChooseTarget( int faction_id, uint8_t priorities ) const {
+	int best = NONE;
+	int best_score = 0;
+	for ( int id = 0; id < COUNT; ++id ) {
+		if ( !IsAvailable( id, faction_id, true ) ) { continue; }
+		int score = 0;
+		for ( size_t category = 0; category < 4; ++category ) {
+			if ( priorities & ( 1u << category ) ) { score += Get( id ).weights[ category ]; }
+		}
+		if ( best == NONE || score > best_score ) {
+			best = id;
+			best_score = score;
+		}
+	}
+	return best;
+}
+
 bool Table::IsPrerequisite( const int ancestor_id, const int id, const unsigned int max_depth ) const {
 	if ( ancestor_id < 0 || ancestor_id >= COUNT || id < 0 || id >= COUNT ) {
 		return false;

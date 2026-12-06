@@ -132,8 +132,8 @@ rotation and 122.70 seconds after (46.2% less). These are native replay timings;
 CI and UI replay latency require separate measurements.
 
 The lane dispatcher runs groups sequentially, defaults to one worker, and accepts
-only `--jobs 1` or `--jobs 2`. Individual runners accept `--lane hot|stable|all` and
-`--list`; hot/stable execution also caps each runner at two workers. Use
+up to four workers with `--kind regression` and up to two for other selections.
+Individual runners accept `--lane hot|stable|all` and `--list`. Use
 `lanes.py --runtime /path/to/GLSMAC.js` to select one cached WASM runtime for the
 regression/economy/UI groups. Reports label the selected lane and distinguish
 integrity validation (`candidate_executed: false`) from actual candidate replay.

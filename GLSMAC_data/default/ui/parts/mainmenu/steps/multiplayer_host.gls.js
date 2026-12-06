@@ -5,8 +5,8 @@ return (i) => {
 	let account = settings.local.account;
 	i.popup.show({
 		title: 'Host Multiplayer Game',
-		width: 480,
-		height: 130,
+		width: 502,
+		height: 137,
 		generator: (body) => {
 			body.text({
 				class: 'popup-text',
@@ -20,7 +20,7 @@ return (i) => {
 				top: 12,
 				left: 150,
 				width: 310,
-				value: account.game_name,
+				value: i.glsmac.tcp_address_entry == false ? '' : account.game_name,
 			});
 			body.text({
 				class: 'popup-text',
@@ -34,7 +34,7 @@ return (i) => {
 				top: 39,
 				left: 150,
 				width: 310,
-				value: account.player_name,
+				value: i.glsmac.tcp_address_entry == false ? '' : account.player_name,
 			});
 		},
 		buttons: [

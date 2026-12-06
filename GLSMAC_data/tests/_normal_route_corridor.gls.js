@@ -7,12 +7,19 @@ return (tube) => {
   let clear = true;
   for (point of [[8,y],[6,y],[5,y-1],[3,y-1],[2,y],[0,y],[38,y],[4,y]]) {
    const tile = tm.get_tile(point[0],point[1]); if (tile.get_base() != null || #sizeof(tile.get_units()) != 0) { clear = false; }
+   // An adjacent opponent triggers a real first-contact call. Keep this
+   // movement-only route clear of that encounter on every randomized map.
+   if (clear) {
+    for (neighbor of tile.get_surrounding_tiles()) {
+     if (neighbor.get_base() != null || #sizeof(neighbor.get_units()) > 0) { clear = false; }
+    }
+   }
   }
   for (base of game.get_bm().get_bases()) {
    const tile = base.get_tile(); let dx = 38 - tile.x; if (dx < 0) { dx = 0 - dx; } if (dx > 20) { dx = 40 - dx; }
    let dy = y - tile.y; if (dy < 0) { dy = 0 - dy; } if (dx < 6 && dy < 4) { clear = false; }
   }
-  if (clear && selected_y == 0) { selected_y = y; }
+  if (clear) { selected_y = y; break; }
  }
  test.assert(selected_y > 0,'Declared setup finds a clear corridor without moving any original participant');
  const target = tm.get_tile(38,selected_y); let actor_id = 0;

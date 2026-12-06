@@ -1,7 +1,9 @@
+const governor = #include('../../../../../game/base_governor');
 return {
 
 	init: (p) => {
 
+		this.p = p; this.base = null; this.controls = [];
 		this.buttons = p.body.panel({
 			align: 'top',
 			top: 3,
@@ -62,50 +64,67 @@ return {
 			},
 		});
 
-		this.buttons.button({
+		this.controls :+ this.buttons.button({
 			class: 'base-screen-top-button-1',
 			align: 'left',
 			left: 3,
 			text: 'EXPLORE',
 		});
-		this.buttons.button({
+		this.controls :+ this.buttons.button({
 			class: 'base-screen-top-button-1',
 			align: 'left',
 			left: 116,
 			text: 'DISCOVER',
 		});
 
-		this.buttons.button({
+		const previous = this.buttons.button({
 			class: 'base-screen-top-button-dropdown',
 			align: 'left',
 			left: 230,
 		});
-		this.buttons.button({
+		this.controls :+ this.buttons.button({
 			class: 'base-screen-top-button-2',
 			align: 'center',
 			width: 170,
 			text: 'GOVERNOR',
 		});
-		this.buttons.button({
+		const next = this.buttons.button({
 			class: 'base-screen-top-button-dropdown',
 			align: 'right',
 			right: 230,
 		});
 
-		this.buttons.button({
+		this.controls :+ this.buttons.button({
 			class: 'base-screen-top-button-1',
 			align: 'right',
 			right: 116,
 			text: 'BUILD',
 		});
-		this.buttons.button({
+		this.controls :+ this.buttons.button({
 			class: 'base-screen-top-button-1',
 			align: 'right',
 			right: 3,
 			text: 'CONQUER',
 		});
 
+		this.all_buttons = [this.controls[0], this.controls[1], previous, this.controls[2], next, this.controls[3], this.controls[4]];
+		const actions = [1, 2, 0, 4, 8];
+		for (let i = 0; i < 5; i++) {
+			const action = actions[i];
+			this.controls[i].on('click', () => {
+				if (this.base != null && this.base.get_owner().id == p.game.get_player().id) {
+					governor.submit(p.game, [governor.snapshot(this.base)], action == 0 ? 'toggle' : 'objective', action);
+				}
+				return true;
+			});
+		}
 		return this.buttons;
 	},
 
+	set: (base) => {
+		this.base = base;
+		const flags = base.get_governor().flags;
+		const bits = [0, 1, 7, 2, 3];
+		for (let i = 0; i < 5; i++) { this.controls[i].active = flags >= 128 && governor.enabled(flags, bits[i]); }
+	},
 };

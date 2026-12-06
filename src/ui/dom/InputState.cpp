@@ -25,9 +25,15 @@ bool InputState::SetMaxLength( const size_t max_length ) {
 }
 
 InputState::KeyResult InputState::KeyDown( const input::key_code_t code, const bool is_printable, const char key, const input::key_modifier_t modifiers, const std::string& clipboard ) {
+	const auto replace = [ this ]( const std::string& text ) {
+		const auto next = m_selected ? text : m_value + text;
+		m_selected = false;
+		return SetValue( next );
+	};
 	switch ( code ) {
 		case input::K_BACKSPACE: {
-			const auto changed = !m_value.empty() && SetValue( m_value.substr( 0, m_value.size() - 1 ) );
+			const auto changed = !m_value.empty() && SetValue( m_selected ? std::string{} : m_value.substr( 0, m_value.size() - 1 ) );
+			m_selected = false;
 			return { true, changed, false };
 		}
 		case input::K_ENTER: {
@@ -35,12 +41,12 @@ InputState::KeyResult InputState::KeyDown( const input::key_code_t code, const b
 		}
 		case input::K_INSERT: {
 			if ( modifiers & input::KM_SHIFT ) {
-				return { true, SetValue( m_value + util::String::FilterPrintable( clipboard ) ), false };
+				return { true, replace( util::String::FilterPrintable( clipboard ) ), false };
 			}
 			[[fallthrough]];
 		}
 		default: {
-			if ( is_printable ) { return { true, SetValue( m_value + std::string( 1, key ) ), false }; }
+			if ( is_printable ) { return { true, replace( std::string( 1, key ) ), false }; }
 		}
 	}
 	return {};

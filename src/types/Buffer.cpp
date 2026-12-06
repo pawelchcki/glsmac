@@ -90,44 +90,28 @@ void Buffer::WriteImpl( type_t type, const char* s, const uint32_t sz ) {
 
 char* Buffer::ReadImpl( type_t need_type, char* s, uint32_t* sz, const uint32_t need_sz ) {
 	ASSERT( need_type > T_NONE && need_type < T_MAX, "invalid buffer read type " + std::to_string( need_type ) );
+	constexpr uint32_t overhead = sizeof( type_t ) + sizeof( *sz ) + sizeof( checksum_t );
+	if ( lenr > lenw || lenw - lenr < overhead ) { THROW( "buffer ends prematurely (while reading header)" ); }
 	type_t type = T_NONE;
-	if ( lenw < lenr + sizeof( type ) + sizeof( *sz ) ) {
-		THROW( "buffer ends prematurely (while reading header)" );
-	}
 	memcpy( &type, dr, sizeof( type ) );
-	dr += sizeof( type );
-	if ( type != need_type ) {
-		THROW( "unexpected type on buffer read ( " + std::to_string( need_type ) + " != " + std::to_string( type ) + " )" );
-	}
-	memcpy( sz, dr, sizeof( *sz ) );
-	dr += sizeof( *sz );
-	if ( need_sz && ( need_sz != *sz ) ) {
-		THROW( "buffer read size mismatch ( " + std::to_string( need_sz ) + " != " + std::to_string( *sz ) + " )" );
-	}
-	checksum_t need_c = 0;
-	lenr += sizeof( type ) + sizeof( *sz ) + *sz + sizeof( need_c );
-	if ( lenw < lenr ) {
-		THROW( "buffer ends prematurely (while reading data)" );
-	}
-	//Log( "Reading " + std::to_string( *sz ) + " bytes (type=" + std::to_string( type ) + ")" );
+	if ( type != need_type ) { THROW( "unexpected type on buffer read" ); }
+	memcpy( sz, dr + sizeof( type ), sizeof( *sz ) );
+	if ( need_sz && need_sz != *sz ) { THROW( "buffer read size mismatch" ); }
+	if ( *sz > lenw - lenr - overhead ) { THROW( "buffer ends prematurely (while reading data)" ); }
 
-	if ( s == nullptr && *sz > 0 ) {
-		s = (char*)malloc( *sz );
+	const auto* payload = dr + sizeof( type ) + sizeof( *sz );
+	checksum_t checksum = 0;
+	for ( uint32_t i = 0; i < *sz; ++i ) { checksum ^= payload[ i ]; }
+	if ( checksum != payload[ *sz ] ) { THROW( "buffer read checksum mismatch" ); }
+	if ( *sz ) {
+		if ( !s ) {
+			s = static_cast< char* >( malloc( *sz ) );
+			if ( !s ) { throw std::bad_alloc(); }
+		}
+		memcpy( s, payload, *sz );
 	}
-
-	char* s_ptr = s;
-
-	for ( uint32_t i = 0 ; i < *sz ; i++ ) {
-		need_c ^= ( *( s_ptr++ ) = *( dr++ ) );
-	}
-
-	//Log( "Checking checksum (" + to_string( need_c ) + ")" );
-	checksum_t c = *( dr++ );
-	if ( need_c != c ) {
-		THROW( "buffer read checksum mismatch ( " + std::to_string( need_c ) + " != " + std::to_string( c ) + " )" );
-	}
-	ASSERT( dr - data == lenr, "buffer read bytes count mismatch ( " + std::to_string( dr - data ) + " != " + std::to_string( lenr ) + " )" );
-	//Log( "Read successfully" );
+	lenr += overhead + *sz;
+	dr = data + lenr;
 
 	return s;
 }
@@ -140,10 +124,11 @@ void Buffer::WriteBool( const bool val ) {
 }
 
 const bool Buffer::ReadBool() {
-	bool boolval = false;
+	uint8_t boolval = 0;
 	uint32_t sz = 0;
 	ReadImpl( T_BOOL, (char*)&boolval, &sz, sizeof( boolval ) );
-	return boolval;
+	if ( boolval > 1 ) { THROW( "Invalid boolean in buffer" ); }
+	return boolval != 0;
 }
 
 void Buffer::WriteInt( const long long int val ) {
@@ -239,8 +224,11 @@ void Buffer::WriteData( const void* data, const uint32_t len ) {
 
 const void* Buffer::ReadData( const uint32_t len ) {
 	uint32_t sz = 0;
-	const void* val = ReadImpl( T_DATA, nullptr, &sz );
-	ASSERT( sz == len, "buffer data read size mismatch" );
+	const void* val = ReadImpl( T_DATA, nullptr, &sz, len );
+	if ( sz != len ) {
+		free( const_cast< void* >( val ) );
+		THROW( "buffer data read size mismatch" );
+	}
 	return val;
 }
 

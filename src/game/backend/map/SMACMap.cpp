@@ -132,6 +132,7 @@ Data Parse( const std::vector< unsigned char >& bytes ) {
 			if ( ( items & 0x20 ) && altitude >= 2 ) tile.features |= 1 << 2; // fungus
 			if ( Pod( items, altitude, x, y, result.seed ) ) tile.features |= 1 << 6;
 			if ( !( landmarks & 0x80000000 ) ) {
+				if ( landmarks & 0x10 ) tile.features |= 1 << 15;// New Sargasso
 				if ( landmarks & 0x4 ) tile.features |= 1 << 3; // jungle
 				if ( landmarks & 0x8 ) tile.features |= 1 << 4; // uranium
 				if ( landmarks & 0x400 ) tile.features |= 1 << 5; // geothermal

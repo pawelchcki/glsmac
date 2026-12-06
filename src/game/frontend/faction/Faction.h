@@ -33,6 +33,7 @@ class Faction {
 public:
 	Faction( const backend::faction::Faction* def, sprite::InstancedSpriteManager* ism );
 
+	sprite::Sprite* GetOverviewMarker();
 	sprite::Sprite* GetBaseSprite( const bool is_water, const uint8_t size, const uint8_t perimeter_level );
 
 	const std::string m_id;
@@ -62,6 +63,7 @@ private:
 	types::texture::Texture* GetBaseGridTexture();
 
 	std::unordered_map< uint8_t, sprite::Sprite > m_base_grid_sprites = {};
+	sprite::Sprite m_overview_marker;
 	sprite::Sprite m_base_sprites[6][4] = {};
 
 };

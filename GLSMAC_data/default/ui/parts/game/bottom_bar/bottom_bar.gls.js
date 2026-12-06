@@ -96,11 +96,13 @@ return {
 			color: 'rgb(232,212,140)',
 		});
 
+		const bar_height = this.height; const classic = #is_defined(p.glsmac) && #is_defined(p.glsmac.config) && p.glsmac.config['ui-edition'] == 'classic';
+		const faces = #js_call('ui/world-layout','hudButtons',{width:p.ui.get_width(),height:bar_height,classic:classic});
 		const btn_left_menu = this.el.button({
 			class: 'bottombar-menu-button',
 			align: 'top left',
-			left: 11,
-			top: 20,
+			left: faces.menu.left,
+			top: faces.menu.top,
 			sound: 'amenu2.wav',
 			volume: 0.4,
 			text: 'MENU',
@@ -124,14 +126,14 @@ return {
 		const btn_right_menu = this.el.button({
 			class: 'bottombar-menu-button',
 			align: 'top right',
-			right: 11,
-			top: 22,
+			right: p.ui.get_width() - faces.commlink.left - faces.commlink.width,
+			top: faces.commlink.top,
 			sound: 'mmenu.wav',
 			volume: 0.2,
 			text: 'COMMLINK',
 		});
 		btn_right_menu.on('click', (e) => {
-			if (!btn_right_menu.active) {
+			if (!p.modules.menu.menus.right_menu.is_open) {
 				btn_right_menu.active = true;
 				p.modules.menu.show_commlink();
 			} else {
@@ -160,26 +162,7 @@ return {
 			el: parent.el,
 			sections: {},
 			modules: p.modules,
-			get_stats_str: (object) => {
-				switch (#classof(object)) {
-					case 'Unit': {
-						let stats_str = '';
-						// tmp
-						const def = object.get_def();
-						if (#is_defined(def.combat) && def.combat.kind != 'psi') {
-							return #to_string(def.combat.offense) + ' - ' + #to_string(def.combat.defense) + ' - ' + #to_string(#round(def.movement_per_turn));
-						}
-						if (def.id == 'SporeLauncher') {
-							stats_str += '(?)';
-						} else {
-							stats_str += '?';
-						}
-						stats_str += ' - ? - ' + #to_string(#round(def.movement_per_turn));
-						return stats_str;
-					}
-				}
-				return '';
-			},
+			get_stats_str: #include('./unit_stats'),
 		};
 		this.pp.glsmac = p.glsmac;
 		for (s of ['object_preview', 'tile_preview', 'middle_area', 'objects_list', 'mini_map']) {

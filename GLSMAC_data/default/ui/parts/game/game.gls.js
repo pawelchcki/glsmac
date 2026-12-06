@@ -72,33 +72,30 @@ return (m) => {
 			for (m of modules) {
 				p.modules[m].init(p);
 			}
+			p.set_editor_on_start = (enabled) => { m.open_scenario_editor = enabled; };
+			p.modules.endgame = #include('endgame')(p);
 			p.modules.opening = #include('opening');
 			p.modules.opening.init(p);
 			p.modules.research = #include('research');
 			p.modules.research.init(p);
 			p.modules.base_operations = #include('base_operations');
 			p.modules.base_operations.init(p);
+			if (#is_defined(p.game.diplomacy) && #is_defined(p.game.council)) { #include('commlink')(p); }
+			if (m.open_scenario_editor == true) {
+				if (p.modules.menu.faction_editor != null) { p.modules.menu.faction_editor.enable(true); }
+				else { p.modules.menu.set_scenario_editor_enabled(true); }
+				m.open_scenario_editor = false;
+			}
+			p.modules.workshop = #include('workshop/workshop');
+			p.modules.workshop.init(p);
+			#include('city_production_report')(p);
 
-			m.root.on('keydown', (e) => {
-				if (e.code == 'TAB' && (e.modifiers == {} || e.modifiers == {shift: true}) &&
-					#is_defined(p.modules.terraforming_target) && p.modules.terraforming_target.is_active()) {
-					p.modules.terraforming_target.cancel();
-					// Preserve ordinary native next/previous-unit navigation.
-					return false;
-				}
-				if (e.modifiers == {} && e.code == 'ESCAPE') {
-					if (#is_defined(p.modules.terraforming_target) && p.modules.terraforming_target.is_active()) {
-						p.modules.terraforming_target.cancel(); return true;
-					}
-					p.maybe_quit(true);
-					return true;
-				}
-				if (e.modifiers == {ctrl: true, shift: true} && e.code == 'Q') {
-					p.maybe_quit(false);
-					return true;
-				}
-				return false;
-			});
+			if (#is_defined(game.victory)) { #include('victory')(p); }
+			#include('map_audio')(p);
+			#include('map_shortcuts')(p);
+			#include('hotseat')(p);
+			#include('menu/base_context')(p);
+			p.modules.map_grid = #include('menu/map_grid')(p);
 
 			for (m of messages_buffer) {
 				p.process_message(m);

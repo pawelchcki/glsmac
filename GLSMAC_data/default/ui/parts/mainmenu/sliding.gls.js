@@ -1,9 +1,10 @@
 return (m) => {
 
+	const layout = #js_call('ui/world-layout','slidingMenu',null);
 	m.glsmac.ui.class('menublock-items').set({
 		align: 'bottom right',
 		width: 354,
-		bottom: 16,
+		bottom: layout.bottom,
 	});
 	m.glsmac.ui.class('menublock-item').set({
 		align: 'bottom left',
@@ -29,10 +30,10 @@ return (m) => {
 		transform: 'uppercase',
 		color: 'rgb(94, 162, 137)',
 		background: 'rgba(26, 47, 27, 210)',
-		width: 284,
-		height: 36,
+		width: layout.faceWidth,
+		height: layout.faceHeight,
 		top: 6,
-		left: 11,
+		left: layout.faceLeft,
 	});
 	m.glsmac.ui.class('menublock-item-active').set({
 		color: 'rgb(193, 240, 204)',
@@ -196,9 +197,9 @@ return (m) => {
 				}
 				return false;
 			});
-			let bottom = (#sizeof(data.entries) - 1) * 70;
+			let bottom = (#sizeof(data.entries) - 1) * layout.pitch;
 			if (#is_defined(data.title)) {
-				create_item(data.title, bottom + 140).addclass('menublock-item-active');
+				create_item(data.title, bottom + layout.captionGap).addclass('menublock-item-active');
 			}
 			current_entries = [];
 			let index = 0;
@@ -230,7 +231,7 @@ return (m) => {
 					}
 					return false;
 				});
-				bottom -= 70;
+				bottom -= layout.pitch;
 				current_entries:+current_entry;
 				index++;
 			}

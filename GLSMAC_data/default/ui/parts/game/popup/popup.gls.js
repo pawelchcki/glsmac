@@ -2,15 +2,40 @@ return {
 
 	available_popups: [
 		'turn_confirmation',
+		'first_turn_warning',
 		'please_dont_go',
 		'base_screen',
 		'base_operations',
+		'base_locator',
+		'advanced_preferences',
+		'map_preferences',
+		'preferences',
+		'headquarters',
 		'terraforming_replacement',
 		'terraforming_height',
 		'unit_activation',
+		'unit_logistics',
+		'scenario_form',
+		'explore_site',
+		'research_channel',
+		'intelligence',
+		'research_voice',
 		'research',
+		'research_breakthrough',
+		'research_monument',
+		'technology_editor',
+		'social_engineering',
 		'laboratories',
+		'score',
+		'endgame',
+		'datalinks',
+		'probe_operations',
+		'combat_report',
 		'starvation',
+		'commlink',
+		'planet_notice',
+		'planet_editor',
+		'map_landmark',
 	],
 
 	no_sliding: false, // disable sliding until more optimizations
@@ -25,7 +50,16 @@ return {
 	init: (p) => {
 
 		this.p = p;
+		p.modules.widget_registry = #include('../widget_registry')(p.ui);
+		const roots = {base_screen:'city',base_operations:'base-operations',social_engineering:'social-engineering',
+			preferences:'preferences',datalinks:'datalinks'};
+		this.register_popup = (id, opening) => {
+			if (#is_defined(roots[id])) {
+				p.modules.widget_registry.update({action:opening ? 'open' : 'close',target:roots[id]});
+			}
+		};
 
+		this.suspended = null;
 		this.popup_defs = {};
 		this.popups = {};
 
@@ -184,7 +218,7 @@ return {
 				});
 
 				const f_result = (result) => {
-					if (parent.popup != data || parent.popup_hiding) {
+					if (parent.popup == null || parent.popup.id != data.id || parent.popup_hiding) {
 						return;
 					}
 					parent.popup_result = result;
@@ -214,16 +248,81 @@ return {
 			},
 		};
 
-		for (popup of this.available_popups) {
-			this.popup_defs[popup] = #include(popup);
+		pp.modules = p.modules;
+
+		// Reports and editor dialogs with no startup subscriptions can create
+		// their widget trees on first use. Register every requested popup so
+		// restricted sets keep their normal lookup and lifetime semantics.
+		const deferred = {
+			terraforming_replacement: true, terraforming_height: true, unit_activation: true,
+			research: true, commlink: true, social_engineering: true, score: true, technology_editor: true,
+			research_voice: true, intelligence: true, research_channel: true, combat_report: true,
+			probe_operations: true, explore_site: true, planet_notice: true, base_operations: true, starvation: true,
+			preferences: true, first_turn_warning: true, headquarters: true, base_locator: true, advanced_preferences: true, map_preferences: true, research_breakthrough: true, research_monument: true, laboratories: true,
+			endgame: true, datalinks: true, planet_editor: true, map_landmark: true, unit_logistics: true, scenario_form: true,
+		};
+		const lazy_def = {
+			first_turn_warning: true, headquarters: true, base_locator: true,
+			advanced_preferences: true, map_preferences: true, preferences: true, terraforming_replacement: true,
+			terraforming_height: true, unit_activation: true, unit_logistics: true, scenario_form: true,
+			research: true, research_breakthrough: true, research_monument: true, laboratories: true,
+			endgame: true, datalinks: true, commlink: true, planet_editor: true, map_landmark: true,
+		};
+		this.registered = {};
+		this.mount = (popup) => {
+			if (#is_defined(this.popups[popup])) { return; }
+			if (!#is_defined(this.registered[popup])) { throw Error('Unknown popup: ' + popup); }
+			if (!#is_defined(this.popup_defs[popup])) { this.popup_defs[popup] = #include(popup); }
 			this.popups[popup] = this.popup_defs[popup].init(pp);
 			this.popups[popup].id = popup;
 			const actual_popup = this.popups[popup].el;
 			if (#is_defined(actual_popup.presentation_role)) { actual_popup.presentation_role('dialog', 'game.popup.' + popup); }
+		};
+		this.reports = null;
+		const full_set = #sizeof(this.available_popups) > 8;
+		const first_popup = this.available_popups[0];
+		for (popup of this.available_popups) {
+			this.registered[popup] = true;
+			if (!full_set || popup == first_popup || !#is_defined(lazy_def[popup])) {
+				this.popup_defs[popup] = #include(popup);
+			}
+			if (popup == first_popup || !#is_defined(deferred[popup])) { this.mount(popup); }
 		}
+		this.owner = this.popups[first_popup].el;
+		if (#is_defined(this.registered.preferences)) {
+			const manager = this; const defaults = #js_call('ui/preferences','defaults',null);
+			p.modules.preferences = {
+				open: (tab) => {
+					if (manager.is_shown()) { return false; }
+					manager.set('preferences',tab); manager.show('preferences'); return true;
+				},
+				set_menu_detail: (enabled) => {
+					manager.mount('preferences');
+					manager.popup_defs.preferences.committed['DETAILED MAIN MENUS.'] = enabled;
+				},
+				enabled: (option) => {
+					if (#is_defined(manager.popup_defs.preferences) && #is_defined(manager.popup_defs.preferences.committed)) {
+						return manager.popup_defs.preferences.committed[option];
+					}
+					return defaults[option];
+				},
+			};
+		}
+		if (#is_defined(this.popup_defs.social_engineering)) { this.popup_defs.social_engineering.attach(p, this); }
+		if (#is_defined(this.popup_defs.score)) { this.popup_defs.score.attach(p, this); }
+		if (#is_defined(this.popup_defs.technology_editor)) { this.popup_defs.technology_editor.attach(p, this); }
+		if (#is_defined(this.popup_defs.research_voice)) { this.popup_defs.research_voice.attach(p, this); }
+		if (#is_defined(this.popup_defs.intelligence)) { this.popup_defs.intelligence.attach(p, this); }
+		if (#is_defined(this.popup_defs.research_channel)) { this.popup_defs.research_channel.attach(p, this); }
+		if (#is_defined(this.popup_defs.combat_report)) { this.popup_defs.combat_report.attach(p,this); }
+		if (#is_defined(this.popup_defs.probe_operations)) { this.popup_defs.probe_operations.attach(p, this); }
+		if (#is_defined(this.popup_defs.explore_site)) { this.popup_defs.explore_site.attach(p, this); }
+		if (#is_defined(this.popup_defs.planet_notice)) { this.popup_defs.planet_notice.attach(p, this); }
 		if (#is_defined(this.popup_defs.starvation)) { this.popup_defs.starvation.attach(p, this); }
 
-		const first_popup = this.available_popups[0];
+		if (#is_defined(this.registered.headquarters)) {
+			this.reports = #include('../headquarters')(p, this); p.modules.headquarters = this.reports;
+		}
 		const resize_owner = this.popups[first_popup];
 		resize_owner.el.listen(p.ui, 'resize', (e) => {
 			this.viewport_size = {
@@ -252,13 +351,13 @@ return {
 	},
 
 	hide: (popup) => {
-		const data = this.popups[popup];
-		if (!#is_defined(data)) {
+		if (!#is_defined(this.registered[popup])) {
 			throw Error('Unknown popup: ' + popup);
 		}
-		if (data != this.popup || this.popup_hiding) {
+		if (this.popup == null || this.popup.id != popup || this.popup_hiding) {
 			return;
 		}
+		const data = this.popups[popup];
 		this.popup_hiding = true;
 
 		const was_sliding = this.sliding_timer != null;
@@ -274,7 +373,7 @@ return {
 		}
 
 		this.target_top = this.viewport_size.height;
-		if (!was_sliding_down) {
+		if (!was_sliding_down && this.popup_def.quiet_close != true) {
 			this.sound_down.play();
 		}
 
@@ -303,20 +402,30 @@ return {
 		const data = this.popup;
 		const callback = this.popup_cb;
 		const result = this.popup_result;
+		const suspended = this.suspended; this.suspended = null;
 		// Release the old popup before its callback can open another one.
 		this.clear();
 		this.resize(data);
+		if (suspended != null) {
+			this.popup = suspended.data; this.popup_def = suspended.definition; this.popup_cb = suspended.callback;
+			this.popup_result = null; this.popup_hiding = false; this.popup_def.on_show();
+			if (this.reports != null) { this.reports.show(this.popup.id); }
+			return;
+		}
 		if (callback != null && result != null) {
 			callback(result);
 		}
 	},
 
 	clear: () => {
+		if (this.reports != null) { this.reports.close(); }
+		if (this.suspended != null) { this.suspended.data.el.hide(); this.suspended = null; }
 		if (this.popup != null) {
 			this.sliding_stop();
 			if (!this.popup_hiding && #is_defined(this.popup_def.on_hide)) {
 				this.popup_def.on_hide();
 			}
+			this.register_popup(this.popup.id,false);
 			this.popup.el.hide();
 			this.popup = null;
 			this.popup_def = null;
@@ -327,24 +436,34 @@ return {
 	},
 
 	resize: (data) => {
+		if (#typeof(data.resize) == 'Callable') { data.resize(); return; }
 		data.el.top = (this.viewport_size.height - data.height) / 2;
 		data.el.bottom = 0;
 	},
 
 	set: (popup, data) => {
+		this.mount(popup);
 		const def = this.popup_defs[popup];
-		if (!#is_defined(def)) {
-			throw Error('Unknown popup: ' + popup);
-		}
 		if (#is_defined(def.set)) {
 			def.set(data);
 		}
 	},
 
+	// The Scoring article is a child window over the same read-only report.
+	show_score_help: () => {
+		if (this.popup == null || this.popup.id != 'score' || this.popup_hiding || this.suspended != null) { return; }
+		this.sliding_stop();
+		const report = {}; report.data = this.popup; report.definition = this.popup_def; report.callback = this.popup_cb;
+		this.popup_def.on_hide(); this.suspended = report; this.popup = null;
+		this.show('datalinks');
+	},
+
 	show: (popup, cb, keep_menu) => {
+		this.mount(popup);
 		if (this.popup != null && this.popup.id == popup) {
 			return; // already opened
 		}
+		if (#is_defined(this.p.modules.combat_target)) { this.p.modules.combat_target.cancel(); }
 		if (#is_defined(this.p.modules.terraforming_target)) { this.p.modules.terraforming_target.cancel(); }
 		// Accepted height-menu frames retain the inactive root behind the
 		// modal. The height controller closes its child before this call.
@@ -356,15 +475,13 @@ return {
 		}
 		this.popup = this.popups[popup];
 		this.popup_def = this.popup_defs[popup];
-		if (!#is_defined(this.popup) || !#is_defined(this.popup_def)) {
-			throw Error('Unknown popup: ' + popup);
-		}
 		if (#is_defined(cb)) {
 			this.popup_cb = cb;
 		} else {
 			this.popup_cb = null;
 		}
 
+		this.register_popup(popup,true);
 		if (#is_defined(this.popup_def.on_show)) {
 			this.popup_def.on_show();
 		}
@@ -394,6 +511,7 @@ return {
 		}
 
 		this.popup.el.show();
+		if (this.reports != null) { this.reports.show(popup); }
 	},
 
 	is_shown: () => {

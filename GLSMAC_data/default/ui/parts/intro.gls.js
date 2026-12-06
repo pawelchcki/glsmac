@@ -9,10 +9,13 @@ return (m) => {
 			background: 'logo.pcx',
 		});
 
+		let finished = false;
 		const next = () => {
+			if (finished) { return; } finished = true;
 			logo.remove();
 			m.glsmac.mainmenu();
 		};
+		logo.on('mousedown',() => { next(); return true; });
 		logo.listen(m.root, 'keydown', (e) => {
 			if (e.code == 'ESCAPE') {
 				next();
