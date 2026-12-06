@@ -7,6 +7,40 @@ contracts below.
 It is separate from the native/WASM C++ helper lane; it does not claim a native
 application run or complete economy parity.
 
+## Original-only economy traces
+
+The [original-only catalog](../economy-original-catalog.json) contains 7,896
+repeat-2 cases for GOG Alien Crossfire 2.0. GLSMAC candidate support is pending
+for these five contracts.
+
+| Contract | Cases | Observations |
+| --- | ---: | --- |
+| [Base hurry](economy-hurry-contract.md) | 1,091 | Human quotes, treasury debits and mineral stock after confirmed payments |
+| [Social engineering](economy-social-contract.md) | 3,704 | Innate and proposed ratings for 14 stock factions, plus switching quotes |
+| [Base energy](economy-energy-contract.md) | 1,625 | HQ losses, raw allocations, facility effects and final slider adjustments |
+| [Ecology](economy-ecology-contract.md) | 428 | Radius terraforming weights, mineral ledger and final eco-damage |
+| [Garrison](economy-garrison-contract.md) | 1,048 | Unit charges and flags, five psych rows and final citizen counts |
+
+Validate the recorded evidence with system Python from the repository root.
+
+```sh
+python3 tools/behavior-tests/audit.py --validate-only --catalog tools/behavior-tests/economy-original-catalog.json
+PYTHONPATH=tools/behavior-tests python3 -m unittest discover -s tools/behavior-tests -p 'test_economy_*_original.py' -v
+```
+
+To reproduce a recording, choose a topic and a fresh output path. The social
+adapter also checks the neighboring stock rules and faction files listed in its
+contract.
+
+```sh
+topic=ecology
+harness=tools/behavior-tests
+python3 "$harness/compare.py" record --repeat 2 --timeout 600 \
+  --cases "$harness/cases/economy-$topic.json" \
+  --command "$harness/.venv/bin/python $harness/economy/economy_${topic}_original.py --exe ../smac-assets/terranx.exe" \
+  --output "/tmp/smacx-gog-2.0-economy-$topic.json"
+```
+
 ## `economy.base_square_resources.v1`
 
 All eight input fields are required: `faction_id`, `base_id`, `x`, `y`, `land`,

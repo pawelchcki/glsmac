@@ -33,8 +33,48 @@ const citizen_attack = (e) => {
 	return #typeof(owner.get_difficulty_level) == 'Callable' && owner.type != 'computer' &&
 		owner.get_difficulty_level() == 'Citizen' && e.game.get_player(d.owner).type == 'computer';
 };
+const ability_flags = {
+	EMPATH: 1,
+	TRANCE: 2,
+	JAMMER: 4,
+	AAA: 8,
+	SAM: 16,
+	BLINK: 32,
+	AMPHIBIOUS: 64,
+	NERVE_GAS: 128,
+	SOPORIFIC_GAS: 256,
+	DISSOCIATIVE_WAVE: 512,
+	HEAVY_ARTILLERY: 1024,
+	CARRIER_DECK: 2048,
+};
 return {
 	has:has, citizen_attack:citizen_attack,
+	ability_flags:ability_flags,
+	tactical_strength:(opts) => { return TracedRules.combat.tactical_strength(opts); },
+	terrain_defense:(opts) => { return TracedRules.combat.terrain_defense(opts); },
+	strategic_psi:(opts) => { return TracedRules.combat.strategic_psi(opts); },
+	base_morale:(opts) => { return TracedRules.combat.base_morale(opts); },
+	artillery_strengths:(opts) => { return TracedRules.combat.artillery_strengths(opts); },
+	best_defender:(opts) => { return TracedRules.combat.best_defender(opts); },
+	interceptor_dispatch:(opts) => { return TracedRules.combat.interceptor_dispatch(opts); },
+	promote:(opts) => { return TracedRules.combat.promote(opts); },
+	monolith:(opts) => { return TracedRules.combat.monolith(opts); },
+	retreat:(opts) => { return TracedRules.combat.retreat(opts); },
+	withdrawal:(opts) => { return TracedRules.combat.withdrawal(opts); },
+	stack_order:(opts) => { return TracedRules.combat.stack_order(opts); },
+	round:(opts) => { return TracedRules.combat.round(opts); },
+	bombard:(opts) => { return TracedRules.combat.bombard(opts); },
+	collateral:(opts) => { return TracedRules.combat.collateral(opts); },
+	base_assault:(opts) => { return TracedRules.combat.base_assault(opts); },
+	adjust:(opts) => { return TracedRules.combat.adjust(opts); },
+	gas_decision:(opts) => { return TracedRules.combat.gas_decision(opts); },
+	air_battle:(opts) => { return TracedRules.combat.air_battle(opts); },
+	elimination:(opts) => { return TracedRules.combat.elimination(opts); },
+	amphibious:(opts) => { return TracedRules.combat.amphibious(opts); },
+	planetary_interception:(opts) => { return TracedRules.combat.planetary_interception(opts); },
+	planetary_blast:(opts) => { return TracedRules.combat.planetary_blast(opts); },
+	planetary_atrocity:(opts) => { return TracedRules.combat.planetary_atrocity(opts); },
+	planetary_crater:(opts) => { return TracedRules.combat.planetary_crater(opts); },
 	strength:(e, psi, duel, present) => {
 		const a = e.data.attacker; const d = e.data.defender;
 		const tile = #typeof(d.get_tile) == 'Callable' ? d.get_tile() : null;

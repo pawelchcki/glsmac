@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "references": [
+    {
+      "id": "chained-scenarios-base-lifecycle",
+      "cases": "cases/chained-scenarios-base-lifecycle.json",
+      "observations": "observations/smacx-gog-2.0-chained-scenarios-base-lifecycle.json"
+    },
+    {
+      "id": "chained-scenarios-combat",
+      "cases": "cases/chained-scenarios-combat.json",
+      "observations": "observations/smacx-gog-2.0-chained-scenarios-combat.json"
+    },
+    {
+      "id": "chained-scenarios-diplomacy-council",
+      "cases": "cases/chained-scenarios-diplomacy-council.json",
+      "observations": "observations/smacx-gog-2.0-chained-scenarios-diplomacy-council.json"
+    },
+    {
+      "id": "chained-scenarios-economy",
+      "cases": "cases/chained-scenarios-economy.json",
+      "observations": "observations/smacx-gog-2.0-chained-scenarios-economy.json"
+    }
+  ]
+}

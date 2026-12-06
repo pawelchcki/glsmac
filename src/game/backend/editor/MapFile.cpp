@@ -126,7 +126,9 @@ std::string Save( const map::tile::Tiles& tiles, const std::string& input, bool 
 }// namespace
 std::map< std::string, fs::path > MapFiles() {
 	std::map< std::string, fs::path > paths;
-	for ( const auto& [ name, path ] : g_engine->GetResourceManager()->GetMapFiles() ) { paths[ Lower( name ) ] = path; }
+	if ( auto* rm = g_engine->GetResourceManager() ) {
+		for ( const auto& [ name, path ] : rm->GetMapFiles() ) { paths[ Lower( name ) ] = path; }
+	}
 	const auto dir = Directory();
 	if ( fs::is_directory( dir ) ) {
 		for ( const auto& file : fs::directory_iterator( dir ) ) {

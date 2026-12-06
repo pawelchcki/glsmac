@@ -46,6 +46,7 @@ GSE::~GSE() {
 		m_async = nullptr;
 		m_modules.clear();
 		m_root_objects.clear();
+		m_lazy_global_values.clear();
 	}, nullptr, true );
 	delete m_gc_space;
 }
@@ -252,6 +253,29 @@ Value* const GSE::GetGlobal( const std::string& identifier ) {
 	}
 }
 
+void GSE::RegisterLazyGlobal( const std::string& name, lazy_global_t factory ) {
+	m_lazy_globals.insert_or_assign( name, std::move( factory ) );
+}
+
+bool GSE::HasLazyGlobal( const std::string& name ) const {
+	return m_lazy_globals.find( name ) != m_lazy_globals.end();
+}
+
+Value* GSE::ResolveLazyGlobal( const std::string& name, context::Context* ctx, const si_t& si, ExecutionPointer& ep ) {
+	CHECKACCUM( m_gc_space );
+	const auto cached = m_lazy_global_values.find( name );
+	if ( cached != m_lazy_global_values.end() ) {
+		return cached->second;
+	}
+	const auto factory = m_lazy_globals.find( name );
+	if ( factory == m_lazy_globals.end() ) {
+		return nullptr;
+	}
+	auto* val = factory->second( m_gc_space, ctx, si, ep );
+	m_lazy_global_values.insert_or_assign( name, val );
+	return val;
+}
+
 void GSE::AddRootObject( gc::Object* const object ) {
 	ASSERT( m_root_objects.find( object ) == m_root_objects.end(), "root object already exists" );
 	m_root_objects.insert( object );
@@ -325,6 +349,13 @@ void GSE::GetReachableObjects( std::unordered_set< Object* >& reachable_objects 
 	}
 	GC_DEBUG_END();
 
+	GC_DEBUG_BEGIN( "lazy_global_values" );
+	for ( const auto& it : m_lazy_global_values ) {
+		if ( it.second ) {
+			GC_REACHABLE( it.second );
+		}
+	}
+	GC_DEBUG_END();
 }
 
 void GSE::include_cache_t::Cleanup( GSE* const gse ) {

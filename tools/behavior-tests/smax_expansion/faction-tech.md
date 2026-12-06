@@ -1,0 +1,19 @@
+# Data Angels technology sharing and Cybernetic conquest rewards
+
+Two checkpoint families in `smax.faction_rule_effects.v1` observe 866 cases. Both begin inside the named original routine, with the live registers and stack locals at that point supplied as fixture inputs. The routine executes original instructions continuously up to the selected checkpoint. The adapter stops before a nested technology award and reads its actual pending arguments from the stack.
+
+## Technology sharing
+
+The 370 `tech_share` cases start in the faction-sharing portion of `tech_achieved` at 0x005BC253, immediately after the separate Planetary Datalinks check. Input `source` is the faction that has just acquired technology `tech` (0–87). The source owns the tech on entry. The fixture supplies the technology index in EBX and the game's own frame values for the source ID, source bit and 44-byte technology-row offset. The selected row has two −1 prerequisites. One of the seven playable slots is the designated recipient. Its sharing threshold ranges from 0 to 7, and all other slots have threshold zero. Three is the Data Angels' installed threshold.
+
+Each of `owners`, `pacts`, `infiltrated` and `aliens` is a bit mask over playable slots 1–7. Pact and infiltration rows are directed from the recipient toward the owner. The rule switches are the recipient's `techshare` bit and the global `expansion` switch. `governor` and `guild_owner` identify a playable slot or −1 for absence. A present Empath Guild is hosted at fixture base 0.
+
+The output `counted_owners` comes from the original frame slot at the recipient's threshold comparison. It is null if the comparison was skipped. When the original reaches its recursive acquisition call, `share_call` records the recipient, tech ID, signed source code and sharing flag. Reaching the section exit at 0x005BC42F instead yields a null call. The acquisition itself, its UI, subsequent sharing and Planetary Datalinks propagation remain outside scope.
+
+In the slot-6 fixtures for technology 80, slots 1–4 own the tech. Pacts with slots 1 and 2 plus infiltration of slot 3 yield a counted total of 3 and a pending call with source −2 and sharing flag 1. Moving the infiltration to slot 1 yields 2 and no call. A recipient who already owns the technology skips the count. The office matrix also exercises governors facing alien owners, a recipient-owned Guild and a rival-owned Guild.
+
+## Conquest rewards
+
+The 496 `tech_conquest` cases enter the technology reward block of `capture_base` at 0x0050D9CA after the base-ownership and population work. The supplied frame contains base slot 0, the actual captor and former owner slots, and the captor's faction-table offset. EBX holds that captor's faction-rule offset. The original code reads the `techsteal` rule and the global Spoils of War switch. Eligible cases stop at the first `steal_tech` call. Remaining cases execute the original scan, including `has_tech`, through the research update at the block exit. The returned `steal_call` contains the three pending arguments, or null. `research` is the captor's accumulated research at the checkpoint in integer research points.
+
+The 4-bit `victim_techs` and `captor_techs` masks index technologies 0, 1, 80 and 87 in that order. Their prerequisites are −1, −1. All other techs are disabled and unowned. The fixtures vary post-capture population (1–64), technology ranking (0–180), owner slots, starting research and all 256 inventory pairs. For population 3, ranking 4, four victim-only technologies and a starting balance of 17, the unflagged case reports 31 research. Turning on TECHSTEAL reaches the theft call with mode 1 and a balance of 17. These records cover the decision and the credit branch. The transfer of the base, technology selection, actual theft, a possible second call for the Universal Translator and subsequent side effects remain outside scope.

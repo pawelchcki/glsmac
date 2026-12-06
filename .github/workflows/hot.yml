@@ -33,9 +33,43 @@ jobs:
           TEST_ENGINE_RESULT: ${{ needs.engine.result }}
           TEST_ENGINE_ARTIFACT: ${{ inputs.engine-artifact }}
         run: python3 tools/behavior-tests/engine_gate.py
+      - name: Verify the tracing framework and recorded evidence
+        if: matrix.kind == 'regression'
+        working-directory: tools/behavior-tests
+        run: |
+          python3 trace_cli.py doctor
+          python3 -m unittest test_trace_audit test_trace_invariants test_replay_diff \
+            test_trace_coverage_report test_contract_registry test_trace_cli test_domain_schemas \
+            test_state_trace_profiles_*.py test_unicorn_runtime -v
       - uses: actions/setup-node@v4
         with:
           node-version: '22.16'
+      - name: Restore Emscripten 4.0.22 for domain candidate WASM parity
+        if: matrix.kind == 'regression'
+        id: emsdk
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/emsdk
+          key: emsdk-4.0.22-${{ runner.os }}-v1
+      - name: Install Emscripten 4.0.22 on cache miss
+        if: matrix.kind == 'regression' && steps.emsdk.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 --branch 4.0.22 https://github.com/emscripten-core/emsdk.git "$RUNNER_TEMP/emsdk"
+          "$RUNNER_TEMP/emsdk/emsdk" install 4.0.22
+          "$RUNNER_TEMP/emsdk/emsdk" activate 4.0.22
+      - name: Verify clean-room C++23 domain candidate rules (native + WASM)
+        if: matrix.kind == 'regression'
+        working-directory: tools/behavior-tests
+        env:
+          REQUIRE_WASM_CANDIDATE_TESTS: '1'
+        run: |
+          source "$RUNNER_TEMP/emsdk/emsdk_env.sh"
+          python3 -m unittest test_candidate_combat test_candidate_economy \
+            test_candidate_world_unit test_candidate_diplomacy_ai \
+            test_candidate_tactical_combat test_candidate_base_lifecycle \
+            test_candidate_planet_diplomacy test_candidate_map_tech_score \
+            test_candidate_chained_scenarios test_candidate_smax_ai \
+            test_domain_candidates_wasm -v
       - uses: actions/download-artifact@v4
         with:
           name: ${{ inputs.engine-artifact || 'behavior-engine' }}

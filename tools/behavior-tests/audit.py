@@ -17,6 +17,7 @@ from protocol import ProtocolError, probe_request
 
 
 DIRECTORY = Path(__file__).resolve().parent
+ECONOMY_ORIGINAL_CATALOG = DIRECTORY / "economy-original-catalog.json"
 
 
 def load_references(catalog, *, allow_empty=False):
@@ -90,7 +91,35 @@ def main(argv=None):
             if unknown:
                 raise ProtocolError(f"unknown reference suites: {sorted(unknown)}")
             references = [reference for reference in references if reference["id"] in args.suite]
-        references = lanes.select("helper", references, args.lane)
+        # An explicit catalog can also hold original-only research. Release lane
+        # membership applies to the release catalog or an explicit lane filter.
+        if args.catalog.resolve() in (
+            ECONOMY_ORIGINAL_CATALOG,
+            DIRECTORY / "world-rules-reference-catalog.json",
+            DIRECTORY / "diplomacy_probe/reference-catalog.json",
+            DIRECTORY / "classic_smac/reference-catalog.json",
+            DIRECTORY / "ai_mapgen/reference-catalog.json",
+            DIRECTORY / "smax_expansion/reference-catalog.json",
+            DIRECTORY / "units_facilities/reference-catalog.json",
+            DIRECTORY / "base_lifecycle/reference-catalog.json",
+            DIRECTORY / "classic_smac_deep/reference-catalog.json",
+            DIRECTORY / "combat_tactical/reference-catalog.json",
+            DIRECTORY / "heldout_stress/reference-catalog.json",
+            DIRECTORY / "ai_strategy/reference-catalog.json",
+            DIRECTORY / "classic_smac_combat/reference-catalog.json",
+            DIRECTORY / "planet_events/reference-catalog.json",
+            DIRECTORY / "diplomacy_deep/reference-catalog.json",
+            DIRECTORY / "classic_smac_units_base/reference-catalog.json",
+            DIRECTORY / "heldout_stress_v2/reference-catalog.json",
+            DIRECTORY / "classic_smac_ai/reference-catalog.json",
+            DIRECTORY / "chained_scenarios/reference-catalog.json",
+            DIRECTORY / "classic_smac_events/reference-catalog.json",
+            DIRECTORY / "classic_smac_chained/reference-catalog.json",
+        ):
+            if args.lane != "all":
+                raise ProtocolError("original-only reference catalogs are outside the candidate lanes")
+        elif args.catalog.resolve() == DIRECTORY / "catalog.json" or args.lane != "all":
+            references = lanes.select("helper", references, args.lane)
         if args.list:
             for reference in references:
                 print(reference["id"])

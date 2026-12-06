@@ -1,0 +1,25 @@
+# Classic diplomacy, probe teams and the Planetary Council
+
+The Classic recording contains 5,025 synthetic cases. The adapter validates the public inputs and the Classic executable fingerprint before executing the original helpers with Unicorn. Each case begins with fresh state. The recorder requires complete output and metadata agreement across two independent runs. [Inputs](../cases/classic-smac-deep-diplomacy.json) · [Observations](../observations/smac-gog-classic-deep-diplomacy.json) · [Adapter](diplomacy.py)
+
+| Contract | Cases | Inputs and observations |
+| --- | ---: | --- |
+| Base mind-control pricing | 1,245 | The buyer is faction 1. Faction 2 owns the target at (0, 0) on a 64 by 32 doubled-coordinate map. Fixtures vary HQ position and wrap, population, history, facilities, former ownership, stapling, base state, directed relations, commerce, treasury, human masks, difficulty and up to four linked defenders with independently assigned plans and encryption. Two calls return the direct quote and the base’s corner-market contribution in energy credits. |
+| Directed friction, mood and patience | 1,081 | Apply one to four signed changes to the owner’s friction toward its partner, carrying stored and cached points between calls. After each change, read both point balances, the mood of the cached balance and patience for each direction. The fixture varies both status words and cache identities across all seven factions. |
+| Council votes and eligibility | 874 | Query the votes and direct eligibility predicate for each of the seven terrestrial factions. Inputs include 0–16 bases with integer populations, project sites, living masks and ordered VOTES rule multipliers. The shared input’s expansion switch describes the SMAX runner. In these paired worlds every faction has zero alien flags. |
+| Probe morale and mission rates | 1,047 | Feed the actual return of probe-plan vehicle morale into the Classic mission-rate formatter. Vary stored morale, actor/target PROBE, matrix ownership, technologies and ownership masks, signed risk from −1 to 2, and ordinary or absent target bases. Record effective morale, the formatter’s signed return, published text and its gender/plurality fields. The Classic formatter takes three arguments and has no target-base argument. |
+| Atrocities and reputation | 778 | Civilizations, bases, contacts and sanctions use Classic state. Two named terrestrial factions are alive. The victim is the current human player, other factions have zero status toward the actor, and the actor’s human flag varies. Read the resulting counters, directed status/agenda words, victim player flags, notice turns, sanction balance and the separate reputation query on observed blemishes and declared gifts. |
+
+Each shared contract retains the public input units and IDs from the corresponding SMAX fixtures. Classic excludes Covert Ops Centers, Algorithmic Enhancement and alien council rosters. Scope ends at the helper or named checkpoint. Mission outcomes, purchases, election proceedings and displayed notice windows remain open. [Pricing controls](../diplomacy_probe/pricing.md) · [Friction controls](../diplomacy_probe/friction.md) · [Council controls](../diplomacy_probe/council-contract.md) · [Morale controls](../diplomacy_probe/morale.md)
+
+## Atrocity checkpoints
+
+The Classic ordinary event accepts the actor, victim and force flag. The direct major event accepts the two faction slots. The case family fixes the inherited input field `skip_species_check` to true. The Classic helper has no species argument. The SMAX archive fixes an alien actor and enables the expansion. A distinct Classic algorithm ID preserves this world-state difference for comparisons. [SMAX atrocity contract](../diplomacy_probe/atrocity.md)
+
+In 472 cases the event returns to the caller. In 306 ordinary cases the adapter observes all named fields immediately before the original sanction-notice window call. The `sanctions` field at this checkpoint contains the balance before dismissal. The independent `sanctions_after_notice` observation executes the original post-dismissal balance update using the observed actor, balance and pending duration. That conditional checkpoint supplies the register and stack inputs for the update directly. Opening and dismissing the window are outside its scope.
+
+With difficulty 3, 19 prior atrocities, a forced ordinary event and 31 existing sanction turns, the notice parameter is 200. The conditional post-dismissal balance is 231. With 20 prior atrocities the original returns after escalating to a major event, leaves sanctions at 31 and changes the actor’s reputation to 6.
+
+## Shared probe-rate difference
+
+Across all 70 shared standard-mode risk −1 cases, both editions publish `100%`. Classic returns the effective morale level, from 2 to 6 in these cases. SMAX returns −1. The other 977 shared morale cases agree on every published field. All 1,245 prices, 1,081 friction sequences and 874 seven-faction vote/eligibility outputs match. [Cross-edition comparison](edition-diff-deep.md)

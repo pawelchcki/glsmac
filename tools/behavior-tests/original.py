@@ -472,7 +472,8 @@ class OriginalOracle:
         return {key: bool(result)}
 
     def execute(self, algorithm, arguments, fixture=(), *, function=None,
-                dependencies=(), mutable=(), allow_argument_writes=False, readback=()):
+                dependencies=(), mutable=(), allow_argument_writes=False, readback=(),
+                instruction_limit=None, timeout_microseconds=TIMEOUT_MICROSECONDS):
         """Execute original instructions and optionally return declared fixture bytes.
 
         With readback ranges, return (result, bytes for each range in order).
@@ -492,7 +493,12 @@ class OriginalOracle:
             raise ProbeError("readback range must be fully initialized by its fixture")
         if algorithm in (ALGORITHM, VECTOR_DISTANCE, RAW_VECTOR_DISTANCE):
             allowed_code += ((ABS, 0x00644F45),)
-        instruction_limit = MAX_INSTRUCTIONS * (10 if algorithm == TECH_PREREQUISITE else 1)
+        if instruction_limit is None:
+            instruction_limit = MAX_INSTRUCTIONS * (10 if algorithm == TECH_PREREQUISITE else 1)
+        if type(instruction_limit) is not int or not 1 <= instruction_limit <= 100_000:
+            raise ProbeError("invalid original execution instruction limit")
+        if type(timeout_microseconds) is not int or not 1 <= timeout_microseconds <= 2_000_000:
+            raise ProbeError("invalid original execution timeout")
         emulator = uc.Uc(uc.UC_ARCH_X86, uc.UC_MODE_32)
         # Copy only verified function/fixture pages, always into a new emulator.
         # This preserves fresh state while avoiding a full PE mapping per case.
@@ -571,7 +577,7 @@ class OriginalOracle:
         emulator.hook_add(uc.UC_HOOK_MEM_INVALID, invalid_memory)
         emulator.hook_add(uc.UC_HOOK_INTR, interrupt)
         try:
-            emulator.emu_start(entry, RETURN_ADDRESS, timeout=TIMEOUT_MICROSECONDS,
+            emulator.emu_start(entry, RETURN_ADDRESS, timeout=timeout_microseconds,
                                count=instruction_limit)
         except uc.UcError as error:
             raise ProbeError(failure[0] if failure else f"original execution failed: {error}") from error

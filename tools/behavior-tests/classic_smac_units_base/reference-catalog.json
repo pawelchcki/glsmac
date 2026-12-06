@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "references": [
+    {
+      "id": "classic-smac-ub-units",
+      "cases": "cases/classic-smac-ub-units.json",
+      "observations": "observations/smac-gog-classic-ub-units.json"
+    },
+    {
+      "id": "classic-smac-ub-facilities",
+      "cases": "cases/classic-smac-ub-facilities.json",
+      "observations": "observations/smac-gog-classic-ub-facilities.json"
+    },
+    {
+      "id": "classic-smac-ub-orbital",
+      "cases": "cases/classic-smac-ub-orbital.json",
+      "observations": "observations/smac-gog-classic-ub-orbital.json"
+    },
+    {
+      "id": "classic-smac-ub-lifecycle",
+      "cases": "cases/classic-smac-ub-lifecycle.json",
+      "observations": "observations/smac-gog-classic-ub-lifecycle.json"
+    }
+  ]
+}

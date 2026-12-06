@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "references": [
+    {
+      "id": "classic-smac-deep-diplomacy",
+      "cases": "cases/classic-smac-deep-diplomacy.json",
+      "observations": "observations/smac-gog-classic-deep-diplomacy.json"
+    },
+    {
+      "id": "classic-smac-deep-combat-world",
+      "cases": "cases/classic-smac-deep-combat-world.json",
+      "observations": "observations/smac-gog-classic-deep-combat-world.json"
+    },
+    {
+      "id": "classic-smac-deep-ecology-garrison",
+      "cases": "cases/classic-smac-deep-ecology-garrison.json",
+      "observations": "observations/smac-gog-classic-deep-ecology-garrison.json"
+    },
+    {
+      "id": "classic-smac-deep-ai-mapgen",
+      "cases": "cases/classic-smac-deep-ai-mapgen.json",
+      "observations": "observations/smac-gog-classic-deep-ai-mapgen.json"
+    },
+    {
+      "id": "classic-smac-deep-ai-map",
+      "cases": "cases/classic-smac-deep-ai-map.json",
+      "observations": "observations/smac-gog-classic-deep-ai-map.json"
+    }
+  ]
+}

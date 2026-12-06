@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "references": [
+    {
+      "id": "planet-events-native",
+      "cases": "cases/planet-events-native.json",
+      "observations": "observations/smacx-gog-2.0-planet-events-native.json"
+    },
+    {
+      "id": "planet-events-climate",
+      "cases": "cases/planet-events-climate.json",
+      "observations": "observations/smacx-gog-2.0-planet-events-climate.json"
+    },
+    {
+      "id": "planet-events-pods",
+      "cases": "cases/planet-events-pods.json",
+      "observations": "observations/smacx-gog-2.0-planet-events-pods.json"
+    },
+    {
+      "id": "planet-events-rules",
+      "cases": "cases/planet-events-rules.json",
+      "observations": "observations/smacx-gog-2.0-planet-events-rules.json"
+    },
+    {
+      "id": "planet-events-stacks",
+      "cases": "cases/planet-events-stacks.json",
+      "observations": "observations/smacx-gog-2.0-planet-events-stacks.json"
+    }
+  ]
+}

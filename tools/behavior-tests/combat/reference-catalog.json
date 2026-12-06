@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "references": [
+    {
+      "id": "combat-artillery",
+      "cases": "cases/combat-artillery.json",
+      "observations": "observations/smacx-gog-2.0-combat-artillery.json"
+    },
+    {
+      "id": "combat-interception",
+      "cases": "cases/combat-interception.json",
+      "observations": "observations/smacx-gog-2.0-combat-interception.json"
+    },
+    {
+      "id": "combat-morale",
+      "cases": "cases/combat-morale.json",
+      "observations": "observations/smacx-gog-2.0-combat-morale.json"
+    },
+    {
+      "id": "combat-psi",
+      "cases": "cases/combat-psi.json",
+      "observations": "observations/smacx-gog-2.0-combat-psi.json"
+    },
+    {
+      "id": "combat-terrain",
+      "cases": "cases/combat-terrain.json",
+      "observations": "observations/smacx-gog-2.0-combat-terrain.json"
+    }
+  ]
+}

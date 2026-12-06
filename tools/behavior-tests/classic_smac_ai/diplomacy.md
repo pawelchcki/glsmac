@@ -1,0 +1,7 @@
+# Classic diplomatic attack preference
+
+The 1,376 fixtures call Classic `wants_to_attack` at `0x005728A0` with the actor, target and optional supporting faction slot. All playable slots 1–7 occur as both actor and target. The output is the boolean return. Every case starts with a fresh zero-filled stack, read-only faction records and regional caches. The original routines inspect directed relationships, empire strength and any supplied Headquarters on the two-tile map. Their input fields, defaults, units and bounds are shared with the [SMAX contract](../ai_strategy/diplomacy.md).
+
+The grid includes 0–3 regional cache rows per fixture. Each row specifies combat-unit counts and base counts for the actor and target, and cached military force for each of the three slots. The optional supporter is passed as zero when absent. In both sets of fixtures, its relationships still exist. The supplied human and top-ranked slots, turn, intense rivalry, directed treaties, morale, aggression, technology bonuses and recorded offenses can vary independently.
+
+All 1,376 paired decisions agree, including 978 positive decisions and 398 negative ones. At actor force 8 versus target force 12, `force-a8-t12-s0-f4` returns false. Adding the supporting faction at force 16 in `force-a8-t12-s1-f16` yields true. Twelve expansion cases explicitly require an alien actor or target. The Classic generator excludes them and the Classic adapter rejects alien profiles. War declarations, negotiations and combat orders remain outside this predicate.

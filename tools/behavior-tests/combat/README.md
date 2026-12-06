@@ -1,4 +1,40 @@
-# Original basic conventional combat strength
+# Original combat traces
+
+These contracts run on GOG Alien Crossfire 2.0 `terranx.exe`, SHA-256
+`01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf`.
+Each recording used two independent runs with Unicorn 2.1.4 and pefile 2024.8.26.
+
+| Contract | Cases | What the original reports |
+| --- | ---: | --- |
+| [Artillery](combat-artillery-contract.md) | 654 | Strength on both sides, morale slots and ordered modifiers for conventional duels and bombardment |
+| [Interception](combat-interception-contract.md) | 1,215 | Dispatch result, vehicle movement and stack links, tile occupancy and lift state |
+| [Base morale and lifecycle](combat-morale-contract.md) | 1,493 | Land, sea and air training, native breeding and native lifecycle modifiers |
+| [Strategic psi](combat-psi-contract.md) | 676 | Psi weapon and armor valuations under independently controlled faction and project modifiers |
+| [Terrain defense](combat-terrain-contract.md) | 480 | Tile defense factor and selected terrain label |
+
+The [combat reference catalog](reference-catalog.json) contains these 4,518
+original observations. The native and WASM candidate adapters report the five
+contracts as unsupported. To validate the recordings without installed assets,
+run the following from the repository root.
+
+```sh
+python3 tools/behavior-tests/audit.py --catalog tools/behavior-tests/combat/reference-catalog.json --validate-only
+PYTHONPATH=tools/behavior-tests python3 -m unittest discover -s tools/behavior-tests -p 'test_combat_*.py' -v
+```
+
+For a fresh capture, set `topic` to a contract filename suffix and replace
+`/path/to/terranx.exe` with the local original. The recorder requires a new
+output path.
+
+```sh
+topic=terrain
+PYTHONPATH=tools/behavior-tests python3 tools/behavior-tests/compare.py record \
+  --cases "tools/behavior-tests/cases/combat-${topic}.json" --repeat 2 --timeout 240 \
+  --command "tools/behavior-tests/.venv/bin/python -m combat.combat_${topic}_original --exe /path/to/terranx.exe" \
+  --output "/tmp/smacx-combat-${topic}-repeat2.json"
+```
+
+## Basic conventional combat strength
 
 The six cases execute `get_basic_offense` and `get_basic_defense` from the
 fingerprint-matched GOG Alien Crossfire 2.0 original. The reference recorder

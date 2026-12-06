@@ -1,0 +1,15 @@
+# Classic base ecology, support and citizen mood
+
+The 1,334 cases exercise two contracts on the pinned Classic executable. Each case has a new guarded Unicorn instance. All base fields, globals and stack ranges read by the executed path have explicit initial contents. The adapter observes updates to one base in human faction slot 1. [Adapter](ecology_garrison.py) · [Generator](../generate_classic_smac_deep_ecology_garrison.py) · [Repeat-2 observations](../observations/smac-gog-classic-deep-ecology-garrison.json)
+
+## Ecology and clean minerals
+
+The 428 `economy.base_eco_damage.v1` cases start with a population-eight base at (8, 8) on a flat 16×16 staggered map. Each of the 21 radius slots can have a worked flag and a set of improvements. The original radius ordering places each tile. The first checkpoint reads the signed terraforming weight after the final radius scan. The second runs the complete mineral calculation on that base with independently supplied mineral intake. It records mineral intake, consumption, inefficiency, surplus, final surplus and the raw eco-damage score.
+
+The grid crosses improvement type, worked status and Tree Farm/Hybrid Forest presence. It includes all radius slots, clean-mineral adjustments of 0–64, boundaries on either side of the adjusted allowance, all six difficulties, three native-life settings, PLANET, facilities, research counts, convoy flows and unit upkeep. For a clean-mineral modifier of 8 and PLANET 0, the cases at 24 and 25 minerals yielded eco-damage 0 and 2. Outbreak RNG, blooms and interturn processing are outside the contract. The input field names, units and bounds are shared with the expansion. [Ecology input contract](../economy/economy-ecology-contract.md)
+
+## Garrison support and psych
+
+The 906 `economy.garrison_support_psych.v1` cases use home base 0 at (0, 0) on a 4×4 synthetic map. Each base contains an ordered stack of 0–16 infantry, police infantry, clean infantry or aircraft. The support calculation returns into the adapter, then the mood calculation runs on the resulting vehicle and base state. The observations retain the eligible and charged unit counts, upkeep in minerals per turn, pacifism count, every vehicle's state flags, five talent/drone/superdrone rows and the three final citizen counters. Superdrones are included in the drone total.
+
+The grid crosses stack order with free-support thresholds, SUPPORT and POLICE from −6 to +6, TALENT from −4 to +4, all six difficulties, population, psych spending, empire base counts and facilities. The base-count statistic varies independently of the single constructed base. A mixed garrison in `facility.16.0` shows twelve drones in each of the first four rows and zero after Punishment Sphere. All 142 expansion fixtures containing Brood Pit are excluded because Classic lacks the facility. The validator rejects that input. Riot transitions, specialist assignment and deployed units remain outside the contract. [Garrison input contract](../economy/economy-garrison-contract.md)

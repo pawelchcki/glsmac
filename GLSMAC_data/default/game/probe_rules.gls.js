@@ -27,4 +27,7 @@ const configure = (game, grants, definition) => {
 		}
 	});
 };
-return {parse:parse, configure:configure};
+const morale_rates = (opts) => { return TracedRules.diplomacy.probe_morale_rates(opts); };
+const mission_odds = (opts) => { return TracedRules.diplomacy.probe_success(opts); };
+const effective_morale = (opts) => { return TracedRules.diplomacy.probe_morale_rates(opts).effective_morale; };
+return {parse:parse, configure:configure, morale_rates:morale_rates, mission_odds:mission_odds, effective_morale:effective_morale};

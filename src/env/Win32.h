@@ -28,6 +28,7 @@ typedef long long ptr_int_t;
 #undef ERROR
 #undef CALLBACK
 #undef MB_RIGHT
+#undef TECHNOLOGY
 
 #define strdup _strdup
 

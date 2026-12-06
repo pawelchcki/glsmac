@@ -396,11 +396,7 @@ gse::Value* const Interpreter::EvaluateExpression( context::Context* ctx, Execut
 			ASSERT( !expression->a, "unexpected left operand before throw" );
 			const auto& invalid_error_definition = [ expression, &ctx, &ep ]() -> gse::Exception {
 				return gse::Exception(
-					EC.INVALID_CALL, "Invalid error definition. Expected: ErrorType(reason), found: " + ( expression->b
-						? expression->b->ToString()
-						: "Nothing"
-					), ctx, expression->a->m_si, ep
-				);
+					EC.INVALID_CALL, "Invalid error definition. Expected: ErrorType(reason), found: " + ( expression->b ? expression->b->ToString() : "Nothing" ), ctx, expression->op->m_si, ep );
 			};
 			if ( !expression->b || expression->b->type != Operand::OT_CALL ) {
 				throw invalid_error_definition();
@@ -414,7 +410,7 @@ gse::Value* const Interpreter::EvaluateExpression( context::Context* ctx, Execut
 					e->arguments.size() != 1 ) {
 				throw invalid_error_definition();
 			}
-			const auto reason = EvaluateExpression( ctx, ep, e->arguments[ 0 ] );
+			const auto reason = Deref( ctx, e->arguments[ 0 ]->m_si, ep, EvaluateExpression( ctx, ep, e->arguments[ 0 ] ) );
 			if ( reason->type != gse::VT_STRING ) {
 				throw invalid_error_definition();
 			}

@@ -30,4 +30,10 @@ return {
 		const updated = [next.economy, next.psych, next.labs];
 		if (rates != updated) { draft.arrow_rates = updated; draft.allocation = copy_rates(updated); }
 	},
+	evaluate_stock: (opts) => { return TracedRules.economy.social_engineering(opts); },
+	hurry_quote: (opts) => { return TracedRules.economy.hurry_quote(opts); },
+	energy_allocation: (opts) => { return TracedRules.economy.energy_allocation(opts); },
+	eco_damage: (opts) => { return TracedRules.economy.eco_damage(opts); },
+	garrison_psych: (opts) => { return TracedRules.economy.garrison_psych(opts); },
+	ranked_commerce: (opts) => { return TracedRules.economy.ranked_commerce(opts); },
 };

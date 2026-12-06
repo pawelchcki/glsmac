@@ -28,7 +28,7 @@ inline int PrototypeBaseCost(
 
 	const int reactor_divisor = 1 << ( reactor - 1 );
 	const bool armed_and_armored = weapon_cost > 1 && armor_cost > 1;
-	int rows;
+	int rows = 0;
 
 	if ( triad == 0 ) {
 		const int weapon_weight = std::max( weapon_cost, armor_cost / 2 + 1 );

@@ -32,10 +32,52 @@ const home = (game, owner) => {
 	}
 	return id;
 };
+const mind_control_quote = (opts) => { return TracedRules.diplomacy.mind_control_quote(opts); };
+const world_mind_control_cost = (opts) => { return TracedRules.diplomacy.world_mind_control_cost(opts); };
+const traced_base_price = (game, base, extra) => {
+	const tile = base.get_tile();
+	const owner = base.get_owner();
+	const garrison = [];
+	for (u of tile.get_units()) {
+		const def = u.get_def();
+		const flags = #is_defined(def.ability_flags) ? def.ability_flags + 0 : 0;
+		const encrypted = (flags / 4096) % 2 == 1;
+		garrison :+ { plan: 1, encrypted: encrypted };
+	}
+	let hq_x = null;
+	let hq_y = null;
+	for (city of game.bm.get_bases()) {
+		if (city.get_owner().id == owner.id && city.has_facility('HEADQUARTERS')) {
+			const hq_tile = city.get_tile();
+			hq_x = hq_tile.x + 0;
+			hq_y = hq_tile.y + 0;
+			break;
+		}
+	}
+	const opts = {
+		hq_x: hq_x,
+		hq_y: hq_y,
+		base_x: tile.x + 0,
+		base_y: tile.y + 0,
+		population: base.get_size() + 0,
+		has_genejack: base.has_facility('GENEJACK_FACTORY'),
+		has_creche: base.has_facility('CHILDRENS_CRECHE'),
+		has_punishment: base.has_facility('PUNISHMENT_SPHERE'),
+		target_credits: owner.get_energy_state().credits + 0,
+		garrison: garrison,
+	};
+	if (#is_defined(extra) && #typeof(extra) == 'Object') {
+		for (k in extra) {
+			opts[k] = extra[k];
+		}
+	}
+	return TracedRules.diplomacy.mind_control_quote(opts);
+};
 return {home:home, headquarters:(game,owner) => {
 	for (city of game.bm.get_bases()) { if (city.get_owner().id==owner && city.has_facility('HEADQUARTERS')) { return city.id + 0; } }
 	return 0;
-}, field:field, base_price:base_price, protected_owner:protected_owner,
+}, field:field, base_price:base_price, mind_control_quote:mind_control_quote,
+	world_mind_control_cost:world_mind_control_cost, traced_base_price:traced_base_price, protected_owner:protected_owner,
 	validate:(game, state) => {
 		const actor = game.get_player(state.owner);
 		if (home(game,state.owner) == 0) { return 'Probe Team has no return base'; }

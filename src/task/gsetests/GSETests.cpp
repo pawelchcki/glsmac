@@ -1,13 +1,14 @@
 #include "GSETests.h"
 
-#include "gse/GSE.h"
-#include "gse/Async.h"
-#include "gse/tests/Tests.h"
 #include "engine/Engine.h"
-#include "gse/program/Program.h"
-#include "util/LogHelper.h"
-#include "gse/context/GlobalContext.h"
+#include "game/backend/rules/TracedRulesBindings.h"
 #include "gc/Space.h"
+#include "gse/Async.h"
+#include "gse/GSE.h"
+#include "gse/context/GlobalContext.h"
+#include "gse/program/Program.h"
+#include "gse/tests/Tests.h"
+#include "util/LogHelper.h"
 
 namespace gse::tests {
 const gse::program::Program* GetTestProgram( gc::Space* const gc_space );
@@ -37,6 +38,8 @@ void GSETests::Iterate() {
 		const auto& it = m_tests[ current_test_index++ ];
 		LogTest( "  " + it.first + "..." );
 		gse::GSE gse;
+		game::backend::rules::TracedRulesBindings traced_rules_bindings;
+		gse.AddBindings( &traced_rules_bindings );
 		gse::context::GlobalContext* ctx;
 		gse.GetGCSpace()->Accumulate(
 			nullptr,

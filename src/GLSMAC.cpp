@@ -3,6 +3,7 @@
 #include "game/backend/editor/MapFile.h"
 #include "game/backend/persistence/MapPreferences.h"
 #include "game/backend/persistence/SavedWorld.h"
+#include "game/backend/rules/TracedRulesBindings.h"
 #include "game/frontend/media/OpeningMovie.h"
 #include "gse/Value.h"
 #include "gse/value/Null.h"
@@ -1240,6 +1241,7 @@ void GLSMAC::RunMain() {
 }
 
 void GLSMAC::AddToContext( gc::Space* const gc_space, gse::context::Context* ctx, gse::ExecutionPointer& ep ) {
+	game::backend::rules::AddTracedRulesToContext( gc_space, ctx, ep );
 	ctx->CreateBuiltin( "main", NATIVE_CALL( this ) {
 		N_EXPECT_ARGS( 1 );
 		const auto& main = arguments.at(0);

@@ -217,7 +217,7 @@ def write_json(path, value, overwrite=False):
     path.parent.mkdir(parents=True, exist_ok=True)
     # Exclusive creation protects existing reference evidence unless --force is explicit.
     with path.open("w" if overwrite else "x", encoding="utf-8") as stream:
-        stream.write(json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + "\n")
+        stream.write(json.dumps(value, separators=(",", ":"), sort_keys=True, allow_nan=False) + "\n")
 
 
 def main(argv=None):

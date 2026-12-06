@@ -1,12 +1,12 @@
 """Candidate contract validation and fixture isolation; no reference algorithms."""
 
 from copy import deepcopy
-import json
 from pathlib import Path
 import shlex
 import sys
 import unittest
 
+import audit
 import compare
 import glsmac
 from protocol import ProtocolError
@@ -19,11 +19,41 @@ class CandidateInputTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.examples = {}
-        for path in (DIRECTORY / "cases").glob("*.json"):
-            for case in json.loads(path.read_text())["cases"]:
-                cls.examples.setdefault(case["algorithm"], case["input"])
+        cls.reference_only = {}
+        for catalog in ("catalog.json", "factor-v1-historical-catalog.json"):
+            for entry in audit.load_references(DIRECTORY / catalog):
+                for case in compare.read_json(DIRECTORY / entry["cases"])["cases"]:
+                    cls.examples.setdefault(case["algorithm"], case["input"])
+        for catalog in (
+            "combat/reference-catalog.json",
+            "economy-original-catalog.json",
+            "world-rules-reference-catalog.json",
+            "diplomacy_probe/reference-catalog.json",
+            "classic_smac/reference-catalog.json",
+            "ai_mapgen/reference-catalog.json",
+            "smax_expansion/reference-catalog.json",
+            "units_facilities/reference-catalog.json",
+            "base_lifecycle/reference-catalog.json",
+            "classic_smac_deep/reference-catalog.json",
+            "combat_tactical/reference-catalog.json",
+            "heldout_stress/reference-catalog.json",
+            "ai_strategy/reference-catalog.json",
+            "classic_smac_combat/reference-catalog.json",
+            "planet_events/reference-catalog.json",
+            "diplomacy_deep/reference-catalog.json",
+            "classic_smac_units_base/reference-catalog.json",
+            "heldout_stress_v2/reference-catalog.json",
+            "classic_smac_ai/reference-catalog.json",
+            "chained_scenarios/reference-catalog.json",
+            "classic_smac_events/reference-catalog.json",
+            "classic_smac_chained/reference-catalog.json",
+        ):
+            for entry in audit.load_references(DIRECTORY / catalog):
+                for case in compare.read_json(DIRECTORY / entry["cases"])["cases"]:
+                    if case["algorithm"] not in cls.examples:
+                        cls.reference_only.setdefault(case["algorithm"], case)
 
-    def test_all_recorded_contracts_have_strict_candidate_support(self):
+    def test_all_candidate_contracts_have_strict_input_support(self):
         self.assertEqual(set(self.examples), set(glsmac.ALGORITHMS))
         for algorithm, data in self.examples.items():
             with self.subTest(algorithm=algorithm):
@@ -36,6 +66,14 @@ class CandidateInputTests(unittest.TestCase):
                 del missing[next(iter(missing))]
                 with self.assertRaises(ProtocolError):
                     glsmac.encode_input(algorithm, missing)
+
+    def test_original_only_economy_contracts_report_unsupported(self):
+        self.assertTrue(self.reference_only)
+        cases = [dict(case, id=f"ref-only-{idx}") for idx, case in enumerate(self.reference_only.values())]
+        request = {"version": 1, "cases": cases}
+        command = shlex.join([sys.executable, str(DIRECTORY / "glsmac.py")])
+        response = compare.run_probe(command, request)
+        self.assertEqual({row["status"] for row in response["results"]}, {"unsupported"})
 
     def test_integer_fields_reject_booleans_and_floats(self):
         for algorithm, data in self.examples.items():

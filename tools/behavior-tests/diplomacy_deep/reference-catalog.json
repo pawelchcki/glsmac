@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "references": [
+    {
+      "id": "diplomacy-deep-acquisition",
+      "cases": "cases/diplomacy-deep-acquisition.json",
+      "observations": "observations/smacx-gog-2.0-diplomacy-deep-acquisition.json"
+    },
+    {
+      "id": "diplomacy-deep-council",
+      "cases": "cases/diplomacy-deep-council.json",
+      "observations": "observations/smacx-gog-2.0-diplomacy-deep-council.json"
+    },
+    {
+      "id": "diplomacy-deep-probe",
+      "cases": "cases/diplomacy-deep-probe.json",
+      "observations": "observations/smacx-gog-2.0-diplomacy-deep-probe.json"
+    },
+    {
+      "id": "diplomacy-deep-trade",
+      "cases": "cases/diplomacy-deep-trade.json",
+      "observations": "observations/smacx-gog-2.0-diplomacy-deep-trade.json"
+    },
+    {
+      "id": "diplomacy-deep-treaty",
+      "cases": "cases/diplomacy-deep-treaty.json",
+      "observations": "observations/smacx-gog-2.0-diplomacy-deep-treaty.json"
+    }
+  ]
+}

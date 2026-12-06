@@ -1,0 +1,31 @@
+# Classic Unity pods, artifacts, scoring, events and victory
+
+The Classic recorder ran 7,747 paired inputs and one Classic Ascent-production witness twice on the pinned GOG `terran.exe`. The two independent adapter processes agreed on every output and on executable metadata. Each case starts with synthetic records in fresh emulators. The generator combines the two existing deterministic SMAX fixture generators, preserving their case IDs, algorithms and input values. The Classic-only witness changes the production slot to the Classic Ascent ID. [Paired cases](../cases/classic-smac-pe-pods-rules.json) · [Classic recording](../observations/smac-gog-classic-pe-pods-rules.json)
+
+| Operation | Cases | Classic execution and observation |
+| --- | ---: | --- |
+| Monolith | 894 | Separate complete calls return the effective morale grade and whether vehicle 0 wants an upgrade. The fixture varies stored grade, social and faction morale, immunity, home base, riots, Crèche and prior upgrade. |
+| Pod artifact fallback | 336 | At the land/sea production fallback, the game scans linked bases and the faction's inventory. The first retry or pending vehicle initialization gives the route, four spawn arguments and updated award counter. |
+| Artifact at base | 372 | The Network Node and Universal Translator checks run at the owner's base. The study call, consumption call or continued movement boundary supplies the route and vehicle argument. Readback includes mineral stock, the previous signed queue item and the secondary mineral snapshot. |
+| Artifact study | 320 | From the post-removal faction and base updates through the original technology selection, the recorder reads linkage flags, the pending four acquisition arguments or null, and the final unsigned CRT seed. The CRT runs with synthetic thread-local storage. |
+| Valid technology leap | 1,032 | A complete predicate call on raw technology 12 reads a synthetic prerequisite graph, faction rank, reactor unlocks and the available Classic weapon rows. |
+| Calendar | 240 | Scenario reset writes six fields. A separate call measures mission year for the supplied turn and observed start year. |
+| Rating and score | 1,488 | The rating helper converts supplied points. The separate scoring checkpoint starts from nine components, applies the native-life and rule adjustments, writes a faction score and passes it to the rating helper. |
+| Whole-market quote | 1,133 | Complete `corner_market` calls traverse zero to 24 bases on a 64 by 8 doubled-coordinate map and invoke the game's own base pricing. Credits, population, headquarters and directed treaties come from the case. Output is an integer price in energy credits. |
+| Supreme Leader ballots | 622 | Seven supplied weights and votes enter the Council resolution. Readback captures supporting, opposing and total weights and the signed resolution before notification. |
+| Victory scan | 428 | From entry through the first end-of-game faction scan, the game evaluates the current year, market deadlines, investments, pacts and cooperative victory. Readback preserves victory type, global flags and seven faction flags in slot order. |
+| Transcendence | 442 | Calls measure Voice of Planet presence and each faction's predicate on raw signed production slots. |
+| Event upkeep and eligibility | 441 | With no human slots, the game updates clocks and base events, or consumes the seeded base and event draws. Stops occur before notifications, event dispatch or the normal exit. |
+
+The counterpart contracts specify the exact synthetic technology graph, map layout, numeric units, fixture bounds and exclusions. These observations end before pod vehicle creation, technology acquisition, user notifications, election consequences, market purchases and event effects. [Pods and artifacts](../planet_events/pods.md) · [Game rules](../planet_events/rules.md) · [Random events](../planet_events/random-events.md)
+
+## Reading edition differences
+
+Of 7,747 identical input records, 6,048 describe comparable configurations and every output matched. Another 1,699 request an edition-specific field or raw item numbering. Within that group, 1,164 output objects matched and 535 differed. The classification reads only the inputs. [Projection criteria](pods_scope.py)
+
+* Classic has no Brood Pit, expansion-mode switch or Progenitor faction. A requested Brood Pit is absent from the Classic fixture, and every Classic voter is terrestrial. For `ballot-aliens-2` Classic counted total weight 177 and SMAX counted 176.
+* Classic has 21 weapon rows. Slots 12 through 20 correspond to different stock components in the two editions. The synthetic available weapon and next candidate occupy only the rows available in each edition. No fixture extends the Classic table into neighboring data. Technology 80 occupies a user slot in Classic. In `artifact_study-0288`, Classic selected that row and advanced its CRT state to 29,710,662. SMAX in expansion-off mode returned no pending award and retained seed 127.
+* For project decisions the inputs retain raw queue IDs. At 100 minerals on item −69, `artifact_base-0007` reaches consumption and writes 150 minerals in Classic. SMAX continues with 100. Classic's Ascent predicate checks a different raw item ID. With production +102 in `transcending-mask2-voice0`, Classic returns zero for every faction while SMAX reports slot 1. In a separate positive control, the two-base roster from SMAX case `transcending-active-7-item102` has the Voice at base 1 and faction 7 producing the Ascent at base 0. Classic case `classic-transcending-active-7-item71` changes the raw production ID from +102 to +71. Both editions return 1 for ascending and only slot 7 for transcending. The raw +102 fixture in Classic returns zero for every faction. The paired-input totals above exclude the additional control.
+* The event-index cases reach all 22 indices on both editions. The full seeded output for `event-index-seed0` is a base draw of 95, event index 3 and final game RNG state 1,196,435,762.
+
+Use `classic_smac_events.pods_rules_original` as the runner module with the catalog's cases and a local fingerprinted executable. The recorder stores the instruction ranges and SHA-256 digests of the runner and fixture sources. [Asset-free tests](../test_classic_smac_pe_pods_rules_original.py)

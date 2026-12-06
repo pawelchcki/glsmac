@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "references": [
+    {
+      "id": "heldout-stress-combat",
+      "cases": "cases/heldout-stress-combat.json",
+      "observations": "observations/smacx-gog-2.0-heldout-stress-combat.json"
+    },
+    {
+      "id": "heldout-stress-economy",
+      "cases": "cases/heldout-stress-economy.json",
+      "observations": "observations/smacx-gog-2.0-heldout-stress-economy.json"
+    },
+    {
+      "id": "heldout-stress-world",
+      "cases": "cases/heldout-stress-world.json",
+      "observations": "observations/smacx-gog-2.0-heldout-stress-world.json"
+    },
+    {
+      "id": "heldout-stress-diplomacy-units",
+      "cases": "cases/heldout-stress-diplomacy-units.json",
+      "observations": "observations/smacx-gog-2.0-heldout-stress-diplomacy-units.json"
+    },
+    {
+      "id": "heldout-stress-ai-smax",
+      "cases": "cases/heldout-stress-ai-smax.json",
+      "observations": "observations/smacx-gog-2.0-heldout-stress-ai-smax.json"
+    }
+  ]
+}
