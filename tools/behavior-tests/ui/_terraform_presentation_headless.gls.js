@@ -30,7 +30,7 @@ for (input of terraform_presentation_inputs) {
 						if (!node.is_removed() && node.is_visible()) {
 							if (node.kind == 'button') { #print('TPRESENT_ROW|' + f.color(node) + '|' + node.text); }
 							else if (#is_defined(node.class) && node.class == 'game-menu-separator') { #print('TPRESENT_SEPARATOR'); }
-							else if (!#is_defined(node.class) || (node.class != 'game-menu-top-border' && node.class != 'game-menu-bottom-border')) {
+							else if (!#is_defined(node.class) || (node.class != 'game-menu-top-border' && node.class != 'game-menu-bottom-border' && node.class != 'game-menu-shortcut')) {
 								throw Error('Unrecognized actual Terraform child node');
 							}
 						}
