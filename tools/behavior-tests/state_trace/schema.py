@@ -3,6 +3,7 @@
 import re
 
 from protocol import ProtocolError
+from state_trace.domain_schemas import DOMAIN_NAMES, validate_domain
 
 ALGORITHM = "game.state_trace.v1"
 
@@ -131,10 +132,15 @@ def validate_output(output, case_input):
             not isinstance(key, str) or type(value) is not bool for key, value in coverage.items()
         ):
             raise ProtocolError(f"checkpoint coverage must map names to booleans: {checkpoint_id}")
+        state = validate_state(entry["state"], checkpoint_id)
+        for name, observed in coverage.items():
+            domain = name.partition(".")[0]
+            if observed and domain in DOMAIN_NAMES and domain not in state:
+                raise ProtocolError(f"checkpoint {checkpoint_id} declares {name} observed without {domain} state")
         validated.append({
             "id": checkpoint_id,
             "after_action": entry["after_action"],
-            "state": validate_state(entry["state"], checkpoint_id),
+            "state": state,
             "coverage": coverage,
         })
     return validated
@@ -250,6 +256,5 @@ def validate_state(state, checkpoint_id):
             if "order" in entity and not isinstance(entity["order"], str):
                 raise ProtocolError(f"checkpoint {checkpoint_id} unit {entity_id} order must be a string")
     for domain in set(state) - set(REQUIRED_STATE_FIELDS):
-        if not isinstance(state[domain], dict):
-            raise ProtocolError(f"checkpoint {checkpoint_id} {domain} must be an object")
+        validate_domain(domain, state[domain], checkpoint_id, state, roster)
     return state

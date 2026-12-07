@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "references": [
+    {
+      "id": "ai-strategy-social",
+      "cases": "cases/ai-strategy-social.json",
+      "observations": "observations/smacx-gog-2.0-ai-strategy-social.json"
+    },
+    {
+      "id": "ai-strategy-production",
+      "cases": "cases/ai-strategy-production.json",
+      "observations": "observations/smacx-gog-2.0-ai-strategy-production.json"
+    },
+    {
+      "id": "ai-strategy-governor",
+      "cases": "cases/ai-strategy-governor.json",
+      "observations": "observations/smacx-gog-2.0-ai-strategy-governor.json"
+    },
+    {
+      "id": "ai-strategy-diplomacy",
+      "cases": "cases/ai-strategy-diplomacy.json",
+      "observations": "observations/smacx-gog-2.0-ai-strategy-diplomacy.json"
+    },
+    {
+      "id": "ai-strategy-colony",
+      "cases": "cases/ai-strategy-colony.json",
+      "observations": "observations/smacx-gog-2.0-ai-strategy-colony.json"
+    }
+  ]
+}

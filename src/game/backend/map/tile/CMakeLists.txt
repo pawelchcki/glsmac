@@ -3,6 +3,7 @@ SET( SRC ${SRC}
 
 	${PWD}/TileManager.cpp
 	${PWD}/TerrainMutation.cpp
+${PWD}/../../ecology/Climate.cpp
 	${PWD}/Tile.cpp
 	${PWD}/TileState.cpp
 	${PWD}/Tiles.cpp

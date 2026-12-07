@@ -1,12 +1,6 @@
 # Original-game trace coverage
 
-This ledger tracks original-game observations and the scenario families still
-needed to study *Sid Meier’s Alpha Centauri* and *Alien Crossfire*. The baseline
-is repository commit `d1e3eb51`. Its executable-backed records use the supported
-GOG *Alien Crossfire* 2.0 `terranx.exe`, including cases in which that executable
-uses the base-game faction roster. Evidence for the separate `terran.exe`,
-other releases and other localizations requires its own verification. [Original
-executable and capture protocol](README.md#capture-or-compare-with-the-original)
+The reference collection at `7e73d3bb` contains **267,831 active repeat-2 observation rows** across two pinned GOG executables. Alien Crossfire supplied **158,260** and Classic Alpha Centauri supplied **109,571**. Each row is a recorded answer for one case. Agreement with GLSMAC requires a separate candidate replay. [Original capture protocol](README.md#capture-or-compare-with-the-original) · [Coverage report](trace_coverage_report.py)
 
 The locally installed Alpha Centauri manual (`Manual.pdf`, printed pages 6–145
 and 152–207) and Alien Crossfire readme (`readme_ac.txt`) supply the feature
@@ -33,6 +27,165 @@ The [UI](ui/catalog.json), [pending UI](ui/pending-catalog.json),
 [economy](economy/catalog.json), and [helper](catalog.json) catalogs
 track their supported execution sets. This ledger tracks the research boundary.
 
+## Inventory by executable and contract domain
+
+The audit binds 582 repeat-2 recording files to their inputs. Of these, 566 contain active observations. The other 16 hold 6,502 historical, draft or rejected rows, all from Alien Crossfire. The inventory also identifies eight unbound archived runs, two unbound diagnostics, 17 unobserved inputs in three current suites and three inputs in one unbound rejected suite. These receive zero active coverage credit. [Audit and exclusion rules](trace_audit.py)
+
+| Executable | SHA-256 | Repeat-2 files | Active rows | Excluded rows |
+| --- | --- | ---: | ---: | ---: |
+| `terranx.exe` | `01901cbf7196b0c5d0df9540a029520f5df8fd9a6b343deef8b5663872805fcf` | 456 | 158,260 | 6,502 |
+| `terran.exe` | `0a61eb3642df750c0d5e516c3e3efeb4ad5ae7e1ce3163617759449327952a01` | 126 | 109,571 | 0 |
+
+The table groups cases by the namespace of the versioned algorithm. A Classic catalog often uses the same wire contract as SMAX. For example, the deep diplomacy collection contributes to `diplomacy`, `probe` and `technology`. Each executable's *cases* column counts distinct recorded case fingerprints, including the case ID. The *rows* columns count each active recording of a case. The combined column deduplicates fingerprints across both executables. Equivalent gameplay inputs with different case IDs can have different fingerprints. [Case binding](compare.py) · [Domain definitions](trace_coverage_report.py)
+
+| Contract domain | SMAX cases | SMAX rows | Classic cases | Classic rows | Distinct cases across editions |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `ai` | 14,822 | 14,822 | 12,309 | 12,309 | 14,942 |
+| `ai_strategy` | 2,172 | 2,172 | 1,888 | 1,888 | 2,172 |
+| `base` | 3,138 | 3,138 | 2,558 | 2,558 | 3,144 |
+| `base_lifecycle` | 11,376 | 11,376 | 8,566 | 8,566 | 12,384 |
+| `chained_scenarios` | 2,208 | 2,208 | 2,208 | 2,208 | 2,208 |
+| `classic` | 0 | 0 | 863 | 863 | 863 |
+| `combat` | 18,978 | 18,978 | 13,826 | 13,826 | 19,722 |
+| `combat_tactical` | 1,665 | 1,665 | 1,465 | 1,465 | 1,785 |
+| `diplomacy` | 11,240 | 11,240 | 10,435 | 10,435 | 12,018 |
+| `economy` | 19,593 | 19,593 | 12,479 | 12,479 | 19,833 |
+| `faction` | 1,357 | 1,357 | 1,213 | 1,213 | 1,357 |
+| `fixture` | 1 | 1 | 0 | 0 | 1 |
+| `game` | 252 | 253 | 0 | 0 | 252 |
+| `map` | 6,543 | 6,543 | 6,275 | 6,275 | 6,663 |
+| `planet_events` | 18,531 | 18,531 | 16,268 | 16,268 | 18,532 |
+| `presentation` | 0 | 0 | 0 | 0 | 0 |
+| `probe` | 5,043 | 5,043 | 3,821 | 3,821 | 5,163 |
+| `reference` | 53 | 53 | 0 | 0 | 53 |
+| `score` | 912 | 912 | 0 | 0 | 912 |
+| `smax` | 7,118 | 7,118 | 0 | 0 | 7,118 |
+| `smax_expansion` | 2,400 | 2,400 | 0 | 0 | 2,400 |
+| `technology` | 4,798 | 4,798 | 4,267 | 4,267 | 4,918 |
+| `ui` | 840 | 922 | 91 | 91 | 931 |
+| `unit` | 13,780 | 13,780 | 7,973 | 7,973 | 14,416 |
+| `units_facilities` | 1,239 | 1,239 | 887 | 887 | 1,239 |
+| `unqualified` | 0 | 0 | 12 | 12 | 12 |
+| `world` | 10,118 | 10,118 | 2,167 | 2,167 | 10,686 |
+| **Total** | **158,177** | **158,260** | **109,571** | **109,571** | **163,724** |
+
+The 584 input suites use 434 contract IDs. Of these, 357 have active original-only evidence, 67 have active evidence and a candidate adapter for at least one fixture, eight have only excluded evidence, and two have only unobserved inputs. The `unqualified` row contains older Classic scenario IDs. The `presentation` standalone namespace has no active recorded case. Presentation fields in world checkpoints have a separate count below. [Contract registry](contract_registry.py)
+
+## Catalogs and candidate agreement
+
+The 28 catalogs bind 201 registered reference suites. Another 381 recording files bind to their suites by fingerprint outside those catalogs. In the table, *original only* means the coverage registry has no candidate adapter for any active contract in that catalog. Individual suite reports describe registration and replay at capture time. The consolidated inventory and `doctor` report registration for the current checkout. The helper catalog also declares 184 candidate regression scripts, counted separately from original observations. [Catalog inventory](trace_catalog.py) · [Release lanes](lanes.json)
+
+| Catalog | Reference suites | SMAX rows | Classic rows | Excluded rows | Candidate coverage |
+| --- | ---: | ---: | ---: | ---: | --- |
+| [ai_mapgen](ai_mapgen/reference-catalog.json) | 5 | 10,976 | 0 | 0 | Original only |
+| [ai_strategy](ai_strategy/reference-catalog.json) | 5 | 13,366 | 0 | 0 | Original only |
+| [base_lifecycle](base_lifecycle/reference-catalog.json) | 5 | 9,776 | 0 | 0 | Original only |
+| [catalog.json](catalog.json) | 22 | 15,904 | 0 | 0 | Native and WASM matched |
+| [chained_scenarios](chained_scenarios/reference-catalog.json) | 4 | 2,208 | 0 | 0 | Original only |
+| [classic_smac](classic_smac/reference-catalog.json) | 4 | 0 | 16,590 | 0 | Mixed. Core matched on native and WASM |
+| [classic_smac_ai](classic_smac_ai/reference-catalog.json) | 5 | 0 | 12,682 | 0 | Original only |
+| [classic_smac_chained](classic_smac_chained/reference-catalog.json) | 4 | 0 | 2,208 | 0 | Original only |
+| [classic_smac_combat](classic_smac_combat/reference-catalog.json) | 5 | 0 | 10,503 | 0 | Original only |
+| [classic_smac_deep](classic_smac_deep/reference-catalog.json) | 5 | 0 | 21,724 | 0 | Original only |
+| [classic_smac_events](classic_smac_events/reference-catalog.json) | 5 | 0 | 26,792 | 0 | Original only |
+| [classic_smac_units_base](classic_smac_units_base/reference-catalog.json) | 4 | 0 | 17,289 | 0 | Original only |
+| [combat](combat/reference-catalog.json) | 5 | 4,518 | 0 | 0 | Original only |
+| [combat_tactical](combat_tactical/reference-catalog.json) | 5 | 12,919 | 0 | 0 | Original only |
+| [diplomacy_deep](diplomacy_deep/reference-catalog.json) | 5 | 10,524 | 0 | 0 | Original only |
+| [diplomacy_probe](diplomacy_probe/reference-catalog.json) | 5 | 6,368 | 0 | 0 | Original only |
+| [economy-original-catalog.json](economy-original-catalog.json) | 5 | 7,896 | 0 | 0 | Original only |
+| [economy/catalog.json](economy/catalog.json) | 2 | 1,080 | 0 | 0 | Headless WASM matched |
+| [factor-v1-historical-catalog.json](factor-v1-historical-catalog.json) | 4 | 0 | 0 | 6,467 | Archived factors |
+| [heldout_stress](heldout_stress/reference-catalog.json) | 5 | 8,733 | 0 | 0 | Original only |
+| [heldout_stress_v2](heldout_stress_v2/reference-catalog.json) | 5 | 7,096 | 1,680 | 0 | Mixed. 120 matched on each target |
+| [planet_events](planet_events/reference-catalog.json) | 5 | 16,267 | 0 | 0 | Original only |
+| [smax_expansion](smax_expansion/reference-catalog.json) | 5 | 8,726 | 0 | 0 | Original only |
+| [ui/catalog.json](ui/catalog.json) | 60 | 755 | 0 | 0 | Headless UI replay gate |
+| [ui/pending-catalog.json](ui/pending-catalog.json) | 4 | 21 | 0 | 0 | Pending candidate comparisons |
+| [unit-menu-context-pilots-catalog.json](unit-menu-context-pilots-catalog.json) | 3 | 0 | 0 | 3 | Superseded UI pilots |
+| [units_facilities](units_facilities/reference-catalog.json) | 5 | 9,499 | 0 | 0 | Original only |
+| [world-rules-reference-catalog.json](world-rules-reference-catalog.json) | 5 | 11,152 | 0 | 0 | Original only |
+| Outside catalogs | — | 476 | 103 | 32 | Mixed, including world scenarios |
+
+At source revision `30988f05`, `audit.py --lane stable --target native` and `audit.py --lane stable --target wasm` each matched all **15,904** SMAX helper cases with zero mismatches, unsupported results or errors (Python 3.14.3, Emscripten 4.0.22 for WASM). Each fixture counts once per target. [Helper audit](audit.py) · [Bounded helper contracts](contracts.md)
+
+The Classic core replay matched all 7,618 fixtures on native and WASM using helper sources at `07a62075`. A separate headless WASM replay matched all 1,080 SMAX base-square and land-worker fixtures. The 60 active UI suites exercise 755 cases through their own replay lane. Four pending suites contribute 21 repeat-verified original cases and remain outside the passing UI lane. The all-player scenario runner also retains strict candidate mismatches. [Classic replay record](classic_smac/README.md) · [Economy replay](economy/README.md) · [UI lanes](ui/README.md) · [All-player replay](state_trace/README.md)
+
+### Held-out tests and ordered scenarios
+
+The two stress catalogs contain 17,509 held-out fixtures. Their generators exclude previously used algorithm and complete typed-input pairs across editions. A third fresh execution of the pinned original reproduced every published answer in each wave. Blind evaluation sends the candidate the request and keeps the reference answers in the comparator. Earlier helper suites also include separate prototype, mineral-factor, switch-loss and blind research-cost controls. [Wave 1](heldout_stress/README.md) · [Wave 2](heldout_stress_v2/README.md) · [Final blind research-cost validation](research-cost-final-blind-validation-contract.md)
+
+| Held-out wave | SMAX suites and rows | Classic suites and rows | Published candidate result on each of native and WASM |
+| --- | --- | --- | --- |
+| 1 | Combat 1,600, economy 1,600, world rules 2,205, diplomacy and units 1,600, AI and expansion 1,728 | 0 | All 8,733 unsupported |
+| 2 | Tactical combat 1,600, base lifecycle 1,600, strategic AI 1,632, planetary events 2,264 | Classic 1,680 | 120 Classic human research-cost cases matched, 8,656 unsupported |
+
+Both editions run the same four chained suites, keeping one initialized game state across ordered calls within each case. Economy records 432 cases × 12 checkpoints, combat 432 × 9, diplomacy and Council 576 × 32, and base lifecycle 768 × 15. Each edition contributes 2,208 original-only rows and **39,024 ordered checkpoints**. Reverse case order reproduced each edition's outputs. The cross-edition matrix pairs those checkpoints by case and position. [SMAX chained scenarios](chained_scenarios/README.md) · [Classic chained scenarios](classic_smac_chained/README.md)
+
+## Classic and Alien Crossfire comparisons
+
+Across all active recordings, **104,530 distinct versioned contract and typed-input pairs** occur in both editions. Counting one comparison per Classic observation gives **104,552 paired rows**. Complete output trees agree for **99,472** and differ in **5,080** documented cases. The invariant check finds **zero unexpected differences and zero ambiguous pairs**. A further 5,019 Classic and 53,680 SMAX observations have no peer with the same contract and typed input. [Cross-edition invariant check](trace_invariants.py)
+
+| Published matrix | Paired Classic rows | Full outputs equal | Full outputs different | Observed boundary |
+| --- | ---: | ---: | ---: | --- |
+| [Core, combat, economy and tiles](classic_smac/edition-diff.md) | 15,279 | 15,177 | 102 | Hurry quotes for raw production ID −68, a project in Classic and a facility in SMAX. |
+| [Deep helpers](classic_smac_deep/edition-diff-deep.md) | 20,486 | 19,564 | 922 | SMAX records an extra artillery scratch field in 654 cases. Shared values differ in 70 probe returns, 50 fungus movement quotes, 72 faction scores and 76 research selections. |
+| [Units and bases](classic_smac_units_base/edition-diff-ub.md) | 16,219 | 16,188 | 31 | Speed at design slot 19 differs in 12 cases and vehicle capacity at slot 15 in 19. |
+| [Tactical combat](classic_smac_combat/edition-diff-ct.md) | 10,359 | 8,805 | 1,554 | SMAX records the extra strength field in 1,060 cases. The gas atrocity call differs in 480 resolution and 14 AI decision fixtures. The latter also record subsequent diplomacy in different species fixtures. |
+| [Strategic AI](classic_smac_ai/edition-diff-ai.md) | 12,682 | 12,486 | 196 | Differences cover 99 production retool classes, 36 facility maintenance quotes and 61 settlement scores with SMAX water mode requested. |
+| [Planetary events and deep diplomacy](classic_smac_events/edition-diff-pe.md) | 26,791 | 25,092 | 1,699 | Fifteen comparable spawn fixtures differ in RNG use. Another 1,684 differences occur in projections involving edition-specific controls, IDs or observation boundaries. |
+| [Chained scenarios](classic_smac_chained/edition-diff-chained.md#diplomacy) | 2,208 | 1,632 | 576 | Of 39,024 paired checkpoints, 37,224 agree and 1,800 differ. All differences occur at diplomacy positions 4 (sanction notice), 9 (vote weight), and 10, 16 and 19 (election eligibility). |
+
+The seven matrices select named archives totaling 104,024 paired rows. The global scan also pairs 528 Classic `world.former_work_estimate.v1` cases with equal SMAX outputs, accounting for all 104,552 paired rows. The events matrix distinguishes 5,024 same-input projections, of which 3,340 have equal outputs. The deep and tactical matrices also examine analogous atrocity events under different contracts. Those cross-contract comparisons, the 1,256 units/base capture fixtures examined with changed inputs and the extra Classic Ascent control have separate denominators in their source matrices. [Events projections](classic_smac_events/edition-diff-pe.md) · [Deep atrocity projection](classic_smac_deep/edition-diff-deep.md) · [Planetary atrocity projection](classic_smac_combat/edition-diff-ct.md)
+
+## All-player checkpoints and nine optional profiles
+
+There are 118 active `game.state_trace.v1` case rows containing **720 validated world checkpoints**. A checkpoint carries the declared world snapshot, including players, units and bases. The nine optional domains can hold a versioned v1 payload, an older payload or no observation at that checkpoint. The synthetic four-turn fixture exercises all nine typed shapes. All tagged-v1 counts in the original recordings are currently zero. [World contract](state_trace/schema-contract.md) · [Profile fields and synthetic fixture](state_trace/profiles/README.md)
+
+| Domain | Tagged v1 | Legacy payload | Absent |
+| --- | ---: | ---: | ---: |
+| `diplomacy` | 0 | 334 | 386 |
+| `council` | 0 | 0 | 720 |
+| `social_engineering` | 0 | 18 | 702 |
+| `research` | 0 | 708 | 12 |
+| `workshop` | 0 | 0 | 720 |
+| `combat_event` | 0 | 0 | 720 |
+| `probe_event` | 0 | 0 | 720 |
+| `ecology` | 0 | 159 | 561 |
+| `presentation` | 0 | 73 | 647 |
+
+The coverage bridge maps all 433 standalone contract IDs to a related typed domain, core state field or extension. It counts 267,713 active standalone rows, including 262,060 with an active helper-catalog binding. One standalone case can inform several domains. Only an observed world payload adds a checkpoint to the corresponding domain. [Reviewed coverage bridge](state_trace/profiles/coverage_bridge.py)
+
+## Developer workflow
+
+For instructions on recording a suite and wiring candidate parity, see the [tracing framework guide](TRACING_FRAMEWORK.md). Run these commands from the repository root with system Python. `doctor` checks record bindings, catalog registration, reviewed routes and schema shapes. `invariants` additionally checks cross-edition outputs and lists the source for each declared layout variant. Its optional `--strict-uniform` mode reports every literal shape variation, including documented ones. [Trace CLI](trace_cli.py) · [Invariant definitions](trace_invariants.py)
+
+```sh
+b=tools/behavior-tests
+python3 "$b/trace_cli.py" doctor
+python3 "$b/trace_cli.py" audit --format markdown
+python3 "$b/trace_cli.py" invariants --format markdown
+python3 "$b/trace_cli.py" coverage --format markdown
+python3 "$b/trace_cli.py" registry --edition paired --only-with-heldout
+python3 "$b/state_trace/profiles/coverage_bridge.py" --format json
+```
+
+For candidate agreement, select a replay target and suite. Inspect the matched, mismatched, unsupported and error counts. A saved parity report can be rechecked with `--parity-report`. For a world trace, supply the case input and the two checkpoint output objects to `state-diff` for the first divergent checkpoint and field. [Replay modes](replay_diff.py) · [State comparison examples](state_trace/profiles/README.md)
+
+```sh
+python3 "$b/trace_cli.py" replay-diff --suite same-row-distance --target native --format markdown
+python3 "$b/trace_cli.py" replay-diff --suite same-row-distance --target wasm --format markdown
+python3 "$b/trace_cli.py" state-diff --case-input "$case_input" --reference "$original_output" --candidate "$candidate_output"
+```
+
+For full asset-free test discovery on a fresh checkout, build the local script package used by the snapshot tests. The emulator tests use the pinned Python dependencies, and the runtime tests use a FastDebug WASM build when available. The native helper replay requires a C++23 compiler. Its WASM counterpart requires Emscripten and Node. [Build prerequisites](../../README.md) · [Reference test dependencies](requirements-reference.txt)
+
+```sh
+npm ci --ignore-scripts
+npm run scripts:build
+python3 -m unittest discover -s tools/behavior-tests -p 'test_*.py'
+```
+
 ## AI and opponent turns
 
 The two seeded natural-startup profiles freeze the same Gaian/Citizen
@@ -57,8 +210,8 @@ state preserved. [Declared fixture](state_trace/explicit-world-contract-v2.md) �
 · [Repeat manifest](state_trace/explicit-world-reference-manifest.json)
 
 These snapshots establish selected outcomes at turn boundaries. The later
-execution and selection traces add observed calls during one round. AI
-scoring, causal evaluations and random draws remain unobserved. The
+execution and selection traces add observed calls during one round. These
+opening traces leave AI scoring, causal evaluations and random draws unobserved. The
 [candidate opening controller](state_trace/computer-production-contract.md) is
 GLSMAC application coverage. The older [unseeded original
 runs](state_trace/rejected/natural-unseeded-v1/README.md) are rejected because
@@ -105,7 +258,7 @@ proof](ui/unit-workshop-browser-proof-v1.md)
 | Obsolete, upgrade and retire | Exercise manual and technology-driven obsolescence, individual and bulk upgrade, inadequate energy and retirement with live or queued units. Track energy, eligible targets, units and queue changes, and unaffected opponents. |
 | Presentation | Record open/replace/close and nested picker lifecycles, visible text and disabled controls, input focus, and preview asset selection, frames and sound. Use independent observation channels for time-sensitive output. |
 
-## Original captures added since the baseline
+## Original captures added since `d1e3eb51`
 
 The AI opening trace records one repeat-2 original scenario and five
 checkpoints across Mission Years 2101–2103. It retains all seven factions
@@ -3427,12 +3580,33 @@ view-cursor bounds at both positions.
 [Alien Crossfire compact Map zoom and pick](ui/crossfire-map-zoom.md) ·
 [Original observations](ui/observations/smacx-gog-2.0-crossfire-map-zoom.json)
 
+The original compact Map zoom presets add 16 checkpoints and
+536 viewport rectangles. Actual menu clicks and shortcuts reach
+the same Standard In (0), Standard Out (−6), Full In (16) and
+Full Out (−14) native zoom values with the target at (19, 67).
+Full Out measures an 8 × 4 tile pitch and a (320, 113) pixel origin.
+The city and production captions disappear in that view. All seven
+factions, their units, bases and treasuries retain their observed state.
+[Alien Crossfire compact zoom presets](ui/crossfire-map-zoom-presets.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-map-zoom-presets.json)
+
+The original compact Pause at End of Turn trace adds two repeat-2
+cases with eleven checkpoints and 173 viewport rectangles. Both
+check the same draft and issue Hold to the last ready Scout. Cancel
+retains the setting off and the original advances to MY2102.
+OK leaves the game at MY2101 until a click on Turn Complete.
+The six rival units keep their MY2101 positions during the pause
+and move during the round. The two paths agree on the observed
+MY2102 world and all seven treasuries.
+[Alien Crossfire Pause at End](ui/crossfire-pause-at-turn-end.md) ·
+[Original observations](ui/observations/smacx-gog-2.0-crossfire-pause-at-turn-end.json)
+
 ## Other gameplay and presentation domains
 
 | Domain | Existing original observations | Scenario families still needed |
 | --- | --- | --- |
 | Launch, setup and first-city journey | Menu selection/navigation including separate classic Start Game, map size, difficulty, custom rules, faction identity and Planetfall geometry, custom dimensions, roster/faction identity, first base and one turn, opening backdrop samples, sampled pod landing and tutorial paths. [UI inventory](ui/README.md) · [Opening sequence](ui/opening-sequence-contract.md) · [Setup controls](state_trace/setup-controls/contract-v1.md) | Intro playback and skip, complete menu/option branch transitions, map/scenario/save selectors, min/max and rejected inputs, stock expansion and mixed rosters, preference side effects and launch/return paths. |
-| Map and exploration | Bounded distance routines, selected generated-world dimensions, road and full-movement fungus traces, first-city tile census, rendered anchors, three zoom levels, eastward pan, and viewport and minimap picking. [Helper contracts](contracts.md) · [Road network](ui/road-network-contract.md) · [Fungus entry](ui/reference-drafts/fungus-full-entry-contract.md) | Additional generation, topology, picking and scroll contexts, additional fog, reveal and shared visibility, altitude and coastlines, landmarks, pods and artifacts, pathfinding and wrapping, map/scenario editor and file round trips. |
+| Map and exploration | Bounded distance routines, selected generated-world dimensions, road and full-movement fungus traces, first-city tile census, rendered anchors, relative and preset zoom stops, eastward pan, and viewport and minimap picking. [Helper contracts](contracts.md) · [Road network](ui/road-network-contract.md) · [Fungus entry](ui/reference-drafts/fungus-full-entry-contract.md) | Additional generation, topology, picking and scroll contexts, additional fog, reveal and shared visibility, altitude and coastlines, landmarks, pods and artifacts, pathfinding and wrapping, map/scenario editor and file round trips. |
 | Terrain, terraforming and ecology | Declared land yields and a subset of Former execution, AI Forest completion, menus and road interactions. [Economy contracts](economy/README.md) · [Former work](ui/former-work-contract.md) · [Terraform menu](ui/terraform-menu-work-contract.md) | Sea and advanced orders, work cooperation and automation, completion/cancellation, transport and network infrastructure, height and adjacent effects, ecological damage, random phenomena, sea level and native growth/encounters. |
 | Unit orders, travel and support | Selection, Hold/Skip/Wait/Sentry and scoped activation/movement, disbanding and recycling. [UI inventory](ui/README.md) · [Former movement](ui/former-movement-contract.md) · [Unit recycling](ui/unit-recycling-contract.md) | Order/context discovery across unit classes, durable automation, queued routes, stacking and zone restrictions, further naval and air travel, fuel exhaustion, further transport and cargo variants, healing, morale, support/home base, and probe operations. |
 | Combat and conquest | Original helper odds and morale, human and Hive attacks, psi, native life, and an ordinary defeated defender followed by a separate Classic ownership transfer. [Defended base capture](ui/classic-conquer-capture.md) | Further air, naval, artillery and stacked combat, retreat, base defense and capture variants, scenario objective completion and conquest victory. |

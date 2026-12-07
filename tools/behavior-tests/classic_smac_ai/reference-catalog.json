@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "references": [
+    {
+      "id": "classic-smac-ai-social",
+      "cases": "cases/classic-smac-ai-social.json",
+      "observations": "observations/smac-gog-classic-ai-social.json"
+    },
+    {
+      "id": "classic-smac-ai-production",
+      "cases": "cases/classic-smac-ai-production.json",
+      "observations": "observations/smac-gog-classic-ai-production.json"
+    },
+    {
+      "id": "classic-smac-ai-governor",
+      "cases": "cases/classic-smac-ai-governor.json",
+      "observations": "observations/smac-gog-classic-ai-governor.json"
+    },
+    {
+      "id": "classic-smac-ai-diplomacy",
+      "cases": "cases/classic-smac-ai-diplomacy.json",
+      "observations": "observations/smac-gog-classic-ai-diplomacy.json"
+    },
+    {
+      "id": "classic-smac-ai-colony",
+      "cases": "cases/classic-smac-ai-colony.json",
+      "observations": "observations/smac-gog-classic-ai-colony.json"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "version": "1",
+  "mutable": [],
+  "types": {
+    "RivalCapitalInput": {
+      "schema": "version",
+      "faction": "string",
+      "difficulty": "string",
+      "turn": "int64",
+      "project": "string",
+      "guard": "bool",
+      "contact": "bool"
+    },
+    "RivalCapitalDecision": {
+      "choice": "string"
+    }
+  },
+  "entrypoints": {
+    "game/ai-controller:capitalProject": {
+      "input": "RivalCapitalInput",
+      "output": "RivalCapitalDecision"
+    }
+  }
+}

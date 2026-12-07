@@ -11,6 +11,30 @@ from state_trace.schema import validate_output, validate_reference_plan
 
 SCHEMA = 'game.state_trace.comparison_audit.v1'
 ENTITY_DOMAINS = ('units', 'bases', 'players')
+# Inventory keys in the typed checkpoint profiles. Other keys in these
+# profiles (such as sunspots_turns) still describe shared world state.
+PLAYER_MAPS = dict.fromkeys(('diplomacy', 'social_engineering', 'research', 'workshop', 'ecology'), 'players')
+PLAYER_MAPS['council'] = 'seats'
+
+
+def _inventory_key(domain, value):
+    key = PLAYER_MAPS.get(domain)
+    if (key and isinstance(value, dict) and value.get('schema') == domain + '.v1'
+            and isinstance(value.get(key), dict)):
+        return key
+    return None
+
+
+def _player_rows(domain, left, right, location):
+    for identity in sorted(left.keys() | right.keys()):
+        path = location + '[' + json.dumps(identity) + ']'
+        if identity not in left:
+            status, changes = 'extra', [{'path': path, 'expected_missing': True, 'actual': right[identity]}]
+        elif identity not in right:
+            status, changes = 'missing', [{'path': path, 'expected': left[identity], 'actual_missing': True}]
+        else:
+            status, changes = 'shared', iter_differences(left[identity], right[identity], path=path)
+        yield domain, identity, (identity,), status, changes
 
 
 def state_groups(expected, actual):
@@ -37,31 +61,39 @@ def state_groups(expected, actual):
             yield domain, identity, owners, status, changes
     roster = {row['id'] for row in expected['players'] + actual['players']}
 
-    def domain_owners(value):
-        return tuple(sorted(value)) if isinstance(value, dict) and value and set(value) <= roster else ()
+    def domain_owners(domain, value):
+        key = _inventory_key(domain, value)
+        if key:
+            return tuple(sorted(value[key]))
+        if not isinstance(value, dict):
+            return ()
+        return tuple(sorted(value)) if value and set(value) <= roster else ()
 
     for domain in sorted((set(expected) | set(actual)) - {'turn', 'map', *ENTITY_DOMAINS}):
         location = f'$.state.{domain}'
         if domain not in expected:
-            yield domain, None, domain_owners(actual[domain]), 'extra', iter([{
+            yield domain, None, domain_owners(domain, actual[domain]), 'extra', iter([{
                 'path': location, 'expected_missing': True, 'actual': actual[domain]}])
         elif domain not in actual:
-            yield domain, None, domain_owners(expected[domain]), 'missing', iter([{
+            yield domain, None, domain_owners(domain, expected[domain]), 'missing', iter([{
                 'path': location, 'expected': expected[domain], 'actual_missing': True}])
         else:
             # Extensible domains retain their ordinary structural semantics.
             # Only an explicitly player-keyed domain can be attributed to owners.
             left, right = expected[domain], actual[domain]
-            if isinstance(left, dict) and isinstance(right, dict) and set(left) | set(right) and (set(left) | set(right)) <= roster:
-                for identity in sorted(set(left) | set(right)):
-                    path = location + '[' + json.dumps(identity) + ']'
-                    if identity not in left:
-                        status, changes = 'extra', iter([{'path': path, 'expected_missing': True, 'actual': right[identity]}])
-                    elif identity not in right:
-                        status, changes = 'missing', iter([{'path': path, 'expected': left[identity], 'actual_missing': True}])
+            objects = isinstance(left, dict) and isinstance(right, dict)
+            inventory = _inventory_key(domain, left)
+            if inventory and inventory == _inventory_key(domain, right) and left.keys() == right.keys():
+                # Both closed profiles have the same fields. Visit them in
+                # ordinary wire comparison order, retaining the full paths.
+                for key in sorted(left):
+                    path = location + '[' + json.dumps(key) + ']'
+                    if key == inventory:
+                        yield from _player_rows(domain, left[key], right[key], path)
                     else:
-                        status, changes = 'shared', iter_differences(left[identity], right[identity], path=path)
-                    yield domain, identity, (identity,), status, changes
+                        yield domain, None, (), 'shared', iter_differences(left[key], right[key], path=path)
+            elif objects and (left or right) and (left.keys() | right.keys()) <= roster:
+                yield from _player_rows(domain, left, right, location)
             else:
                 yield domain, None, (), 'shared', iter_differences(left, right, path=location)
 

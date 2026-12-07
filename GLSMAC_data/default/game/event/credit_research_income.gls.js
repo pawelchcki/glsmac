@@ -6,6 +6,12 @@ return {
 		}
 		return e.game.validate_research_credit(e.data.player_id, e.data.turn_id, e.data.income);
 	},
-	apply: (e) => { return e.game.credit_research(e.data.player_id, e.data.turn_id, e.data.income); },
-	rollback: (e) => { e.game.rollback_research(e.applied); },
+	apply: (e) => {
+		const id = e.data.player_id;
+		const receipt = e.game.credit_research(id, e.data.turn_id, e.data.income);
+		return #include('../workshop_research').publish(e, receipt);
+	},
+	rollback: (e) => {
+		#include('../workshop_research').rollback(e);
+	},
 };

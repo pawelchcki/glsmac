@@ -33,16 +33,50 @@ jobs:
           TEST_ENGINE_RESULT: ${{ needs.engine.result }}
           TEST_ENGINE_ARTIFACT: ${{ inputs.engine-artifact }}
         run: python3 tools/behavior-tests/engine_gate.py
+      - name: Verify the tracing framework and recorded evidence
+        if: matrix.kind == 'regression'
+        working-directory: tools/behavior-tests
+        run: |
+          python3 trace_cli.py doctor
+          python3 -m unittest test_trace_audit test_trace_invariants test_replay_diff \
+            test_trace_coverage_report test_contract_registry test_trace_cli test_domain_schemas \
+            test_state_trace_profiles_*.py test_unicorn_runtime -v
       - uses: actions/setup-node@v4
         with:
           node-version: '22.16'
+      - name: Restore Emscripten 4.0.22 for domain candidate WASM parity
+        if: matrix.kind == 'regression'
+        id: emsdk
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/emsdk
+          key: emsdk-4.0.22-${{ runner.os }}-v1
+      - name: Install Emscripten 4.0.22 on cache miss
+        if: matrix.kind == 'regression' && steps.emsdk.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 --branch 4.0.22 https://github.com/emscripten-core/emsdk.git "$RUNNER_TEMP/emsdk"
+          "$RUNNER_TEMP/emsdk/emsdk" install 4.0.22
+          "$RUNNER_TEMP/emsdk/emsdk" activate 4.0.22
+      - name: Verify clean-room C++23 domain candidate rules (native + WASM)
+        if: matrix.kind == 'regression'
+        working-directory: tools/behavior-tests
+        env:
+          REQUIRE_WASM_CANDIDATE_TESTS: '1'
+        run: |
+          source "$RUNNER_TEMP/emsdk/emsdk_env.sh"
+          python3 -m unittest test_candidate_combat test_candidate_economy \
+            test_candidate_world_unit test_candidate_diplomacy_ai \
+            test_candidate_tactical_combat test_candidate_base_lifecycle \
+            test_candidate_planet_diplomacy test_candidate_map_tech_score \
+            test_candidate_chained_scenarios test_candidate_smax_ai \
+            test_domain_candidates_wasm -v
       - uses: actions/download-artifact@v4
         with:
           name: ${{ inputs.engine-artifact || 'behavior-engine' }}
           path: build/wasm/bin
       - name: Check lane selection and active comparison infrastructure
         working-directory: tools/behavior-tests
-        run: python3 -m unittest test_lanes test_stable_selection test_unit_menu_orders test_unit_menu_context test_combine_observations test_headless_ui test_world_base_ownership test_natural_first_city test_natural_first_city_profiles test_ui_shards test_engine_gate test_terraform_menu test_terraform_menu_candidate test_colony_menu test_colony_menu_candidate test_unit_disband_contract test_unit_disband_candidate test_unit_recycling_contract test_unit_recycling_candidate test_unit_disband_shortcut_contract test_unit_disband_shortcut_candidate test_opening_art_contract test_opening_sequence_contract test_pod_landing_contract test_interface_tour_contract test_interface_tour_synthetic_contract test_interface_tour_observation test_state_trace test_state_trace_candidate test_state_trace_reference test_state_trace_identity test_world_minimum_generation test_base_operations test_trace_float_transport test_terrain_observation test_terrain_capture test_terraform_actions -v
+        run: python3 -m unittest test_traced_replays test_lanes test_stable_selection test_unit_menu_orders test_unit_menu_context test_combine_observations test_headless_ui test_world_base_ownership test_natural_first_city test_natural_first_city_profiles test_ui_shards test_engine_gate test_terraform_menu test_terraform_menu_candidate test_colony_menu test_colony_menu_candidate test_unit_disband_contract test_unit_disband_candidate test_unit_recycling_contract test_unit_recycling_candidate test_unit_disband_shortcut_contract test_unit_disband_shortcut_candidate test_opening_art_contract test_opening_sequence_contract test_pod_landing_contract test_interface_tour_contract test_interface_tour_synthetic_contract test_interface_tour_observation test_state_trace test_state_trace_candidate test_state_trace_reference test_state_trace_identity test_world_minimum_generation test_base_operations test_trace_float_transport test_terrain_observation test_terrain_capture test_terraform_actions -v
       - name: Validate original research recordings
         if: matrix.kind == 'regression'
         working-directory: tools/behavior-tests
@@ -208,7 +242,8 @@ jobs:
           test_crossfire_minimap_viewport test_crossfire_city_rename
           test_crossfire_workshop_upgrade test_crossfire_social_viewport
           test_crossfire_workshop_upgrade_insufficient test_ai_crawler_minerals_reference
-          test_crossfire_map_zoom -v
+          test_crossfire_map_zoom test_crossfire_map_zoom_presets
+          test_crossfire_pause_at_turn_end -v
       - name: Validate session handoff capture
         if: matrix.kind == 'regression'
         run: python3 -m unittest discover -s tools -p 'test_handoff.py' -v

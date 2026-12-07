@@ -1,4 +1,5 @@
 #pragma once
+#include "persistence/Hotseat.h"
 
 #include <unordered_map>
 #include <unordered_set>
@@ -15,14 +16,19 @@
 #include "game/backend/map/Types.h"
 #include "game/backend/map/RenderResources.h"
 
-#include "types/Exception.h"
-#include "gse/Exception.h"
-#include "game/FrontendRequest.h"
 #include "game/BackendRequest.h"
-#include "game/backend/turn/Turn.h"
-#include "game/backend/technology/Table.h"
-#include "game/backend/technology/Research.h"
+#include "game/FrontendRequest.h"
 #include "game/backend/base/ProductionState.h"
+#include "game/backend/council/Council.h"
+#include "game/backend/diplomacy/World.h"
+#include "game/backend/social/Relationships.h"
+#include "game/backend/technology/Research.h"
+#include "game/backend/technology/Table.h"
+#include "game/backend/turn/Turn.h"
+#include "game/backend/victory/Victory.h"
+#include "game/backend/workshop/Operation.h"
+#include "gse/Exception.h"
+#include "types/Exception.h"
 
 // TODO: remove those
 #include "game/backend/map/tile/Tile.h"
@@ -46,6 +52,9 @@ class Data;
 
 namespace game {
 namespace backend {
+namespace persistence {
+struct SavedWorld;
+}
 
 class Random;
 
@@ -305,6 +314,8 @@ CLASS2( Game, MTModule, gse::GCWrappable )
 	Random* GetRandom() const;
 	map::Map* GetMap() const;
 	State* GetState() const;
+	void StageSavedWorld( std::shared_ptr< const persistence::SavedWorld > archive );
+	bool IsRestoringWorld() const { return bool( m_saved_world ); }
 	const Player* GetPlayer() const;
 	const size_t GetSlotNum() const;
 
@@ -326,9 +337,12 @@ CLASS2( Game, MTModule, gse::GCWrappable )
 	std::string ValidateJoinBase( int64_t unit_id, int64_t base_id, int64_t caller ) const;
 	gse::Value* JoinBase( GSE_CALLABLE, int64_t unit_id, int64_t base_id, int64_t caller );
 	void RollbackJoinBase( GSE_CALLABLE, int64_t token, int64_t base_id );
+	workshop::Quote WorkshopQuote( const workshop::Request& request ) const;
+	int64_t ApplyWorkshopOperation( GSE_CALLABLE, const workshop::Request& request, int64_t expected_cost, int64_t expected_credits );
+	void UndoWorkshopOperation( GSE_CALLABLE, int64_t token );
 	std::string ValidateUnitDisband( int64_t unit_id, int64_t caller, int64_t turn ) const;
 	size_t GetUnitDisbandBase( int64_t unit_id ) const;
-	gse::Value* DisbandUnit( GSE_CALLABLE, int64_t unit_id, int64_t caller, int64_t turn );
+	gse::Value* DisbandUnit( GSE_CALLABLE, int64_t unit_id, int64_t caller, int64_t turn, bool recycle = true );
 	void RollbackUnitDisband( GSE_CALLABLE, int64_t token, int64_t unit_id, int64_t caller, int64_t turn, int64_t base_id );
 
 	WRAPDEFS_PTR( Game )
@@ -350,6 +364,7 @@ public:
 	void OnError( std::runtime_error& err );
 	void OnGSEError( const gse::Exception& e );
 	const size_t GetTurnId() const;
+	int64_t GetMissionYear();
 	// FirstTurn reserves counter one before queued startup spawns are applied.
 	bool CanInitializeProduction() const { return !m_has_started_turn && GetTurnId() <= 1; }
 	const bool IsTurnCompleted( const size_t slot_num ) const;
@@ -374,6 +389,7 @@ public:
 	animation::AnimationManager* GetAM() const;
 	technology::Table& GetTechnologyTable();
 	const technology::Table& GetTechnologyTable() const;
+	int ChooseCampaignResearch( const technology::Table& table, int faction_id, uint8_t priorities );
 	gse::Value* GetResearchState( GSE_CALLABLE, int64_t player ) const;
 	gse::Value* GetResearchScience( GSE_CALLABLE, int64_t player ) const;
 	std::string ValidateResearchTarget( int64_t player, int64_t target ) const;
@@ -383,9 +399,23 @@ public:
 	gse::Value* SetResearchPriority( GSE_CALLABLE, int64_t player, int64_t priority, bool enabled );
 	gse::Value* CreditResearch( GSE_CALLABLE, int64_t player, int64_t turn, int64_t income );
 	void RollbackResearch( GSE_CALLABLE, int64_t player, int64_t token, int64_t turn );
+	std::string ValidateResearchReport( int64_t player, int64_t technology_id, int64_t stage, int64_t destination ) const;
+	gse::Value* AdvanceResearchReport( GSE_CALLABLE, int64_t player, int64_t technology_id, int64_t stage, int64_t destination );
+	void NotifyResearchBreakthrough( const event::Event* event, gse::Value* applied );
+	bool IsResearchReceiptCurrent( int64_t player, int64_t token, int64_t turn ) const;
+	std::string ValidateResearchAdvance( int64_t player, int64_t turn, int64_t target, int64_t income, int64_t requirement ) const;
+	gse::Value* AdvanceResearch( GSE_CALLABLE, int64_t player, int64_t turn, int64_t target, int64_t income, int64_t requirement );
+	std::string ValidateTechnologyGrant( int64_t player, int64_t tech_id, int64_t ranking ) const;
+	gse::Value* GrantTechnology( GSE_CALLABLE, int64_t player, int64_t tech_id, int64_t ranking );
 
 	gc::Space* const GetGCSpace() const;
 
+	diplomacy::State& GetDiplomacy() { return m_diplomacy.state; }
+	int64_t& GetDiplomacyRevision() { return m_diplomacy.revision; }
+	bool CommunicationsDisrupted() const;
+	bool CanUseCouncil() const { return IsRunning() && GetTurnId() > 0 && !IsOpeningPending(); }
+	const victory::Scenario& GetVictoryScenario() const { return m_victory.scenario; }
+	const council::State& GetCouncilState() const { return m_council.state; }
 	void CheckRW( GSE_CALLABLE ) const;
 	void QueueEnergyChanged( const std::shared_ptr< Player* >& player );
 	void FlushEnergyChanges();
@@ -393,6 +423,9 @@ public:
 	void SetSlotNum( const size_t slotnum ); // not thread-safe, make sure to call from game thread only
 
 private:
+	bool AdvanceFactionObjects( GSE_CALLABLE );
+	void QueueSeatUpkeep( GSE_CALLABLE );
+	bool m_city_upkeep = false;
 
 	const types::Vec3 GetTileRenderCoords( const map::tile::Tile* tile );
 
@@ -403,18 +436,33 @@ private:
 	animation::AnimationManager* m_am = nullptr;
 	technology::Table m_technologies;
 	technology::Research m_research;
-	// Established contacts are separate from participant membership. Discovery
-	// and diplomacy are not implemented; new sessions begin with none.
-	std::array< std::unordered_set< size_t >, technology::Research::PLAYERS > m_contacts = {};
+	diplomacy::World m_diplomacy;
+	council::Council m_council;
+	victory::State m_victory;
+	persistence::Hotseat m_hotseat;
+	void PassHotseat();
+	void RestoreHotseatSeat();
+	void BindHotseat( GSE_CALLABLE, gse::value::object_properties_t& properties );
+	std::string SaveCampaignMarkers();
+	void ClearCampaignMarkers();
+	void RestoreSavedSelection();
+	void BindEditorMaps( GSE_CALLABLE, gse::value::object_properties_t& properties );
+	void BindPersistence( GSE_CALLABLE, gse::value::object_properties_t& properties );
+	void BindCombat( GSE_CALLABLE, gse::value::object_properties_t& properties );
+	void ApplyOpeningRules();
+	void BindEspionage( GSE_CALLABLE, gse::value::object_properties_t& properties );
+	void BindRelationships( GSE_CALLABLE, gse::value::object_properties_t& properties );
+	social::Relationships m_relationships;
 	struct research_receipt_t {
 		int64_t token;
 		size_t turn;
 		technology::Research::State previous, expected;
+		int acquired = technology::Table::NONE;
 	};
 	std::array< std::unique_ptr< research_receipt_t >, technology::Research::PLAYERS > m_research_receipts;
 	int64_t m_next_research_receipt = 0;
-	std::string ValidateResearchPlayer( int64_t player ) const;
-	gse::Value* ApplyResearch( GSE_CALLABLE, int64_t player, const technology::Research::State& state );
+	std::string ValidateResearchPlayer( int64_t player, bool host_update = false ) const;
+	gse::Value* ApplyResearch( GSE_CALLABLE, int64_t player, const technology::Research::State& state, int acquired = technology::Table::NONE );
 
 	enum game_state_t {
 		GS_NONE,
@@ -503,6 +551,11 @@ private:
 	size_t m_opening_base_id = 0;
 	base::Base* m_opening_base = nullptr;
 	bool m_auto_end_turn = false;
+	bool m_hotseat_covered = false;
+	std::array< std::string, 2 > m_hotseat_passwords{};
+	void SetHotseatRecipient( size_t slot );
+	gse::Value* GetHotseatHandoff( GSE_CALLABLE ) const;
+	bool RevealHotseat( GSE_CALLABLE, int64_t slot, int64_t turn, const std::string& password );
 	bool m_opening_first_turn_dispatched = false;
 	bool m_opening_first_turn_applied = false;
 	void UpdateOpening( GSE_CALLABLE );
@@ -516,16 +569,22 @@ private:
 	void SetTurnStatus( const backend::turn::turn_status_t status );
 
 	void ProcessEvents();
+	void ProcessEventBatch( std::vector< event::Event* > events );
+	// Only the GSE owner thread produces or consumes these synchronous events.
+	std::vector< event::Event* > m_faction_events;
+	int m_active_faction_slot = -1;
+	void DrainFactionEvents();
 	void ProcessEventResponses();
 	void NotifyEventResult( GSE_CALLABLE, const event::Event* event, bool success );
 	// Transient application ownership; not world state and never serialized.
 	std::string m_applying_event_id;
 	gse::Value* ApplyEventWithContext( const event::Event* event, const std::function< gse::Value*() >& apply );
 	void FinalizeAcceptedEvent( const event::Event* event, gse::Value* applied );
+	void PresentWorkshopNotice( GSE_CALLABLE, const event::Event* event, gse::Value* applied );
 	void FinalizeUnitDisbandEvent( const event::Event* event, gse::Value* applied );
 	struct FoundingRecord {
 		size_t unit_id = 0, base_id = 0, owner = 0, x = 0, y = 0;
-		std::string def, name, previous_rng, expected_rng, base_snapshot;
+		std::string def, name, previous_rng, expected_rng, base_snapshot, unit_snapshot;
 		float movement = 0, health = 0;
 		int64_t morale = 0, worked_x = -1, worked_y = -1;
 		bool moved = false;
@@ -543,6 +602,8 @@ private:
 	};
 	std::map< int64_t, JoiningRecord > m_joining_records;
 	int64_t m_next_joining_id = 0;
+	int64_t m_next_workshop_operation = 0;
+	std::map< int64_t, workshop::Operation > m_workshop_operations;
 	struct DisbandingRecord {
 		size_t unit_id = 0, owner = 0, x = 0, y = 0, next_base_id = 0, next_unit_id = 0;
 		uint64_t turn = 0;
@@ -557,8 +618,15 @@ private:
 
 private:
 	friend struct gse::tests::mocks::ProductionFixture;
+	friend struct persistence::SavedWorld;
+	friend class victory::State;
+	std::shared_ptr< const persistence::SavedWorld > m_saved_world;
+	bool m_autosave = true;
+	size_t m_autosave_pending = 0;
+	void TryAutosave();
 	friend class map::tile::TileManager;
 	friend class Player;
+	friend class diplomacy::World;
 	friend class map::Map;
 	friend class resource::ResourceManager;
 	friend class unit::UnitManager;

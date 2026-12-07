@@ -40,7 +40,7 @@ const bool Context::HasVariable( const std::string& name ) {
 	if ( ref_it != m_ref_contexts.end() ) {
 		return true;
 	}
-	return false;
+	return m_gse && m_gse->HasLazyGlobal( name );
 }
 
 Value* const Context::GetVariable( const std::string& name, const si_t& si, gse::ExecutionPointer& ep ) {
@@ -60,6 +60,11 @@ Value* const Context::GetVariable( const std::string& name, const si_t& si, gse:
 		const auto ref = ref_it->second;
 		ASSERT( ref != this, "unexpected ref context recursion (was this context freed while in use?)" );
 		return ref->GetVariable( name, si, ep );
+	}
+	if ( m_gse ) {
+		if ( auto* val = m_gse->ResolveLazyGlobal( name, this, si, ep ) ) {
+			return val;
+		}
 	}
 	throw Exception( EC.REFERENCE_ERROR, "Variable '" + name + "' is not defined", CONTEXT_GSE_CALL );
 }

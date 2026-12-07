@@ -6,8 +6,11 @@
 #include <memory>
 #include <map>
 
-#include "types/Serializable.h"
+#include "base/Queue.h"
 #include "gse/Wrappable.h"
+#include "social/Policy.h"
+#include "types/Serializable.h"
+#include "workshop/Catalog.h"
 
 namespace gse::value { class Array; }
 namespace gse::tests::mocks { struct ProductionFixture; }
@@ -25,6 +28,9 @@ namespace slot {
 class Slot;
 }
 
+namespace base {
+class Base;
+}
 namespace base::production {
 class Production;
 }
@@ -84,12 +90,19 @@ CLASS2( Player, types::Serializable, gse::Wrappable )
 	// Native acceptance boundary only; no GSE finalization capability.
 	void FinalizeAcceptedEnergy( const std::string& event_id );
 
+	const workshop::Catalog& GetWorkshop() const { return m_workshop; }
+	social::Ratings GetSocialRatings( const social::Models& models ) const;
+	social::Ratings GetCurrentSocialRatings() const { return GetSocialRatings( m_social.current ); }
+	void AdvanceSocialPolicy( int64_t turn );
+	bool SocialTurnValid( int64_t turn ) const { return m_social.submitted_turn <= turn; }
+
 	void AddProductionChoice( GSE_CALLABLE, const std::string& id, const gse::value::object_properties_t& data );
 	Game* GetGame() const;
 	const base::production::Production* GetProductionChoice( const std::string& id ) const;
 	// No recipe is distinct from an invalid or ambiguous live recipe.
 	std::optional< int64_t > GetUnitMineralCost( const std::string& unit_id ) const;
-	gse::value::Array* GetProductionChoices( GSE_CALLABLE ) const;
+	gse::value::Array* GetProductionChoices( GSE_CALLABLE, const base::Base* city = nullptr, bool include_current = false ) const;
+	bool HasStockpileProject() const;
 	void RemoveProductionChoice( GSE_CALLABLE, const std::string& id );
 
 	WRAPDEFS_PTR( Player );
@@ -101,6 +114,27 @@ CLASS2( Player, types::Serializable, gse::Wrappable )
 
 private:
 	friend struct gse::tests::mocks::ProductionFixture;
+	friend class base::Base;
+
+	base::QueueTemplates m_queue_templates;
+	void BindQueueTemplates( GSE_CALLABLE, gse::value::object_properties_t& properties );
+	workshop::Catalog m_workshop;
+	social::State m_social;
+	struct SocialReceipt {
+		social::State previous;
+		int64_t energy_token, turn, previous_revision;
+		std::string acceptance_context;
+	};
+	std::map< int64_t, SocialReceipt > m_social_receipts;
+	int64_t m_social_sequence = 0, m_social_revision = 0;
+	void BindSocial( GSE_CALLABLE, gse::value::object_properties_t& properties );
+	social::Choices SocialChoices() const;
+	int SocialCost( const social::Models& models ) const;
+	std::string ValidateSocialPolicy( const social::Models&, const social::Allocation&, int64_t turn ) const;
+	int64_t ApplySocialPolicy( GSE_CALLABLE, const social::Models&, const social::Allocation&, int64_t turn );
+	void RollbackSocialPolicy( GSE_CALLABLE, int64_t token );
+	void WriteSocialState( types::Buffer& buffer ) const;
+	static social::State ReadSocialState( types::Buffer& buffer );
 
 	bool m_is_connected = false;
 

@@ -71,6 +71,7 @@ CLASS( BaseManager, common::Class )
 		const std::string& name
 	);
 	void DespawnBase( const size_t base_id );
+	void RefreshMapAppearance();
 	void RefreshBase( Base* base );
 
 	SlotBadges* GetSlotBadges( const size_t slot_index ) const;

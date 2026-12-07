@@ -11,7 +11,8 @@
 namespace game {
 namespace backend {
 
-Account::Account() {
+Account::Account( bool use_profile ) {
+	if ( !use_profile ) { return; }
 	if ( util::FS::FileExists( GetPath() ) ) {
 		Load();
 	}

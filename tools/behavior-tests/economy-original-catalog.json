@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "references": [
+    {
+      "id": "economy-ecology",
+      "cases": "cases/economy-ecology.json",
+      "observations": "observations/smacx-gog-2.0-economy-ecology.json"
+    },
+    {
+      "id": "economy-energy",
+      "cases": "cases/economy-energy.json",
+      "observations": "observations/smacx-gog-2.0-economy-energy.json"
+    },
+    {
+      "id": "economy-garrison",
+      "cases": "cases/economy-garrison.json",
+      "observations": "observations/smacx-gog-2.0-economy-garrison.json"
+    },
+    {
+      "id": "economy-hurry",
+      "cases": "cases/economy-hurry.json",
+      "observations": "observations/smacx-gog-2.0-economy-hurry.json"
+    },
+    {
+      "id": "economy-social",
+      "cases": "cases/economy-social.json",
+      "observations": "observations/smacx-gog-2.0-economy-social.json"
+    }
+  ]
+}

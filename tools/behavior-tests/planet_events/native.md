@@ -1,0 +1,22 @@
+# Native capture during a movement order
+
+The 1,720 fixtures in `planet_events.native_capture.v1` enter the capture branch of `order_veh` after an attacker and target stack have been selected. The executable makes the eligibility and random decisions. On success it transfers the stack, computes each unit's lifecycle, assigns its home and spends its movement points. On failure it writes the attempted-capture flag. Each record contains the original exit reached, all raw CRT random returns in order, the final seed, and every target's owner, morale, home base ID, flags and movement points spent. [Cases](../cases/planet-events-native.json) · [Observations](../observations/smacx-gog-2.0-planet-events-native.json)
+
+| Input matrix | Cases | Controls |
+| --- | ---: | --- |
+| Capture rolls and active unit count | 384 | Seeds 0–15 crossed with effective PLANET 1–4 and active counts 0, 1, 5, 10, 11 and 255 |
+| Crowded faction | 128 | Seeds 16–143 at active count 255, including both third-draw outcomes |
+| Turn boundaries | 165 | Five seeds, three counts and eleven turns around early and late five-turn boundaries |
+| Eligibility | 251 | Wild and foreign owners, attack mode, land/sea/air attackers, PLANET, five native types, and artifact and Fungal Tower controls |
+| Movement | 216 | Base PLANET, active count, raw movement points already spent, attacker morale and triad |
+| Agitation | 252 | Every playable faction, target's agitation faction, nearest friendly base eco-damage, and prior-attempt bit |
+| Stack transfer | 228 | One, two, three, five or eight targets, each selected link, nearest-base owner and population 2–4 |
+| Facilities and projects | 96 | All sixteen combinations of Brood Pit, Pholus Mutagen, Neural Amplifier and Dream Twister at home base, across three seeds and two rule masks |
+
+Vehicle 0 is an undamaged synthetic conventional design at (2,4). Slot 1 onward contains a doubly linked stack at (4,4). Prototype slots 8, 9, 10, 14 and 15 supply Mind Worms, Isle of the Deep, Locusts, Sealurk and Spore Launcher. Slots 7 and 19 appear as single-unit eligibility controls. The target unit has initial morale 2, no home and zero movement spent. All prototypes have synthetic component rows, chassis speed 1, reactor 1 and no special abilities. The attacker has home base 0 at (0,0). Base 1 is on the target square. Each base search runs the original code against both rows. Eco-damage is an integer in the nearest friendly base record. PLANET and base PLANET are supplied integer faction ratings. Active count is the attacker's one-byte count for the selected target prototype. One tile of regular movement costs three movement points.
+
+`installations` bits 1, 2, 4 and 8 control the home-base Brood Pit and the home-base project sites of Pholus Mutagen, Neural Amplifier and Dream Twister, respectively. `faction_flags` tests 0 and the 0x8000 morale rule. Their paired outputs agree at fixed effective ratings and random seed, for captures and failures alike. The fixture supplies the results of social engineering calculation at entry. Earlier changes to those ratings from acquiring facilities or projects and from faction setup are outside this interval.
+
+Original CRT arithmetic consumes the supplied unsigned 32-bit seed. The adapter supplies a synthetic thread-local data pointer at the operating environment boundary inside CRT rand. Every random return and seed update comes from the executable. The sample includes zero through three draws. For seed 0, five active units and effective PLANET 3, the two observed returns are 38 and 7719 and the transfer succeeds. With ten active units, a third return of 21238 accompanies a failed capture. Seed 23 at count 255 gives three returns and a successful transfer.
+
+The five stop points are the completed stack traversal (549 cases), the failed capture flag write (613), agitation (196), ordinary combat hand-off (236), and alternate combat hand-off (126). At turn 250 the five-unit stack assigned to a friendly population-three base has morale 4, 4, 5, 4 and 4 in stack order. The same population-two base leaves every transferred unit homeless. The eight-unit bound is the largest fixture, with no inference about the engine's maximum stack size. Terrain movement into the encounter, post-transfer tile changes, notifications, battle resolution, native spawning, and turn-end active-count reconciliation are outside these stop points.

@@ -1,0 +1,18 @@
+# Held-out diplomacy, probes, units and facilities
+
+Each of the ten contracts contributes 160 distinct inputs. The generator uses seed `0xD150B453` to combine fixture fields from existing case **inputs** with new draws across the adapters’ supported integer ranges. It selects the query or action before drawing fields and keeps linked fields together, including project sites and owners. The shared input index rejects existing profiles and duplicates before assigning case IDs.
+
+| Contract | Held-out inputs | Original observations |
+| --- | --- | --- |
+| [Base pricing](../diplomacy_probe/pricing.md) | Populations 1–127, zero to four garrison units, reserve and market fields up to 4,095 credits, wrapped and flat maps | Direct mind-control price and the same base’s corner-market contribution in energy credits |
+| [Council](../diplomacy_probe/council-contract.md) | Zero to sixteen bases, zero to seven living slots, mixed alien rosters, independent project sites and ordered VOTES multipliers | Vote weight and eligibility for each of the seven faction slots |
+| [Friction](../diplomacy_probe/friction.md) | Matching, reversed and missing conversation cache slots, unsigned 32-bit status words, signed changes from −128 to 128 | Stored and cached friction, mood and both directed patience values after each of one to four changes |
+| [Probe missions](../diplomacy_probe/morale.md) | Signed PROBE boundaries, all four risk arguments, independent base/project controls and zero to four synthetic technologies | Effective morale, signed result, published rate text and language fields |
+| [Atrocities](../diplomacy_probe/atrocity.md) | Ordinary and major events, escalation counts, standing near the reputation limit, starting sanctions of 0–1,000 turns | Actor and victim state after the event, sanctions, message parameter and resulting directed reputation |
+| [Repair](../units_facilities/repair-contract.md) | 80 repair phases and 80 monolith encounters, damage from zero to one point below destruction, all four reactors | Active and rival vehicle fields at the repair or encounter checkpoint, including the healthy-unit upgrade path |
+| [Mobility](../units_facilities/mobility-contract.md) | 32 each for speed, transport, cargo, drop range and aircraft fuel. Includes byte boundaries and map widths of 4 and 512 | Speed in road-rate subunits, capacities in units, drop range in map distance, and vehicle state at fuel upkeep and arrival checkpoints |
+| [Growth](../units_facilities/growth-contract.md) | Population 1–127, nutrient stock −32 to 4,096, GROWTH −6 to 8, custom habitation thresholds and project hosts | Population goal, required facility, nutrient ledger and all six growth decision checkpoints |
+| [Upkeep and availability](../units_facilities/upkeep-contract.md) | 80 upkeep fixtures with one to eight installed facilities and 80 availability fixtures with varying queue prefixes | Per-facility quotes, treasury and maintenance in credits, carry bit and first refund or return. Availability records the prerequisite or base-rule return |
+| [Unit production](../units_facilities/production-contract.md) | 80 predefined and 80 faction designs, stored costs of 0–255 rows and synthetic surcharges of 0–200 percent | Production quote in mineral rows and the prototype surcharge flag |
+
+All 1,600 cases were captured with two fresh original runs on the pinned GOG SMAX executable. A third run matched every stored output. The linked contracts specify the exact call entry, fixture, units and stop conditions. The traces stop before Council session resolution, probe mission execution, post-repair UI, subsequent movement orders, later refunds and production completion.

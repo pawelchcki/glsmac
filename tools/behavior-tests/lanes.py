@@ -167,10 +167,12 @@ def main(argv=None):
     mode.add_argument('--validate-only', action='store_true', help='integrity only; no candidate agreement')
     parser.add_argument('--kind', choices=KINDS, action='append')
     parser.add_argument('--pending', action='store_true', help='explicit strict pending-ui replay only')
-    parser.add_argument('--jobs', type=int, choices=(1, 2), default=1)
+    parser.add_argument('--jobs', type=int, choices=range(1, 5), default=1)
     parser.add_argument('--runtime', type=Path)
     parser.add_argument('--report', type=Path)
     args = parser.parse_args(argv)
+    if args.jobs > 2 and args.kind != ['regression']:
+        parser.error('more than two workers requires --kind regression')
     try:
         data = load_manifest()
         known = inventory(data)

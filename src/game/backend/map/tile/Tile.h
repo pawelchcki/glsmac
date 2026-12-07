@@ -100,6 +100,7 @@ public:
 	//   safe to call anytime
 	void Update();
 	static const std::array< std::string, 13 > s_terraforming_names;
+	int GetAirbaseOwner() const { return m_terraforming_owners[ 12 ]; }
 
 	// Original SMAC maps store center heights and a separate land/sea class.
 	// Preserve them until an actual edit changes one of the shared corners.

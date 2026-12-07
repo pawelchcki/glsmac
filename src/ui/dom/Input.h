@@ -10,6 +10,7 @@ namespace ui {
 namespace dom {
 
 class Text;
+class Surface;
 
 class Input : public Panel, public Focusable {
 public:
@@ -30,10 +31,14 @@ protected:
 private:
 
 	bool m_is_focused = false;
+	bool m_password = false;
+	bool m_masked = false;
+	std::string DisplayValue() const;
 
 	InputState m_state;
 
 	Text* m_text;
+	Surface* m_selection;
 
 	bool m_is_blink_cursor_visible = false;
 	util::Timer m_blinker;

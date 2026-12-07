@@ -31,7 +31,8 @@ return {
 
 		// reset nutrients
 		const old_nutrients = base.get('accumulated_nutrients');
-		e.game.get('f_base_reset_nutrients')(e.game, base);
+		if (e.data.recalculate_growth == true) { base.set('accumulated_nutrients', 0); }
+		else { e.game.get('f_base_reset_nutrients')(e.game, base); }
 
 		// spawn population
 		const pop = base.create_pop({
@@ -43,6 +44,9 @@ return {
 			e.game.get('f_base_pop_work_tile')(base, pop, worked_tile);
 		}
 
+		if (e.data.recalculate_growth == true) {
+			base.set('accumulated_nutrients', #max(0, e.game.get('f_base_get_pending_growth')(base)));
+		}
 		return {
 			base: base,
 			pop: pop,

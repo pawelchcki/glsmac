@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "references": [
+    {
+      "id": "classic-smac-pe-ecology",
+      "cases": "cases/classic-smac-pe-ecology.json",
+      "observations": "observations/smac-gog-classic-pe-ecology.json"
+    },
+    {
+      "id": "classic-smac-pe-pods-rules",
+      "cases": "cases/classic-smac-pe-pods-rules.json",
+      "observations": "observations/smac-gog-classic-pe-pods-rules.json"
+    },
+    {
+      "id": "classic-smac-pe-stacks",
+      "cases": "cases/classic-smac-pe-stacks.json",
+      "observations": "observations/smac-gog-classic-pe-stacks.json"
+    },
+    {
+      "id": "classic-smac-pe-diplomacy",
+      "cases": "cases/classic-smac-pe-diplomacy.json",
+      "observations": "observations/smac-gog-classic-pe-diplomacy.json"
+    },
+    {
+      "id": "classic-smac-pe-diplomacy-council",
+      "cases": "cases/classic-smac-pe-diplomacy-council.json",
+      "observations": "observations/smac-gog-classic-pe-diplomacy-council.json"
+    }
+  ]
+}

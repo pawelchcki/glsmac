@@ -1,3 +1,4 @@
+const workshop = #include('../workshop');
 return {
 	validate: (e) => {
 		if (#typeof(e.caller) != 'Int' || e.caller != 0) { return 'Only host can initialize technologies'; }
@@ -12,9 +13,23 @@ return {
 		for (let id = 0; id < 89; id++) { previous :+ e.game.technologies.get(id); }
 		e.game.technologies.replace(e.data.rows);
 		e.game.set('technologies_initialized', true);
-		return {previous: previous};
+		const catalogs = [];
+		if (#is_defined(e.game.get('workshop_rules'))) {
+			try {
+				for (player of e.game.get_players()) {
+					const receipt = workshop.initialize(e.game, player);
+					catalogs :+ {owner: player.id + 0, receipt: receipt};
+				}
+			} catch { : (err) => {
+				for (item of catalogs) { workshop.undo(e.game, e.game.get_player(item.owner), item.receipt); }
+				e.game.technologies.replace(previous); e.game.set('technologies_initialized', false);
+				throw Error(err.reason);
+			} }
+		}
+		return {previous: previous, catalogs: catalogs};
 	},
 	rollback: (e) => {
+		for (item of e.applied.catalogs) { workshop.undo(e.game, e.game.get_player(item.owner), item.receipt); }
 		e.game.technologies.replace(e.applied.previous);
 		e.game.set('technologies_initialized', false);
 	},

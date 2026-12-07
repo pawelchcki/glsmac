@@ -12,12 +12,16 @@ namespace backend {
 namespace rules {
 
 Rules::Rules( const Rules& other )
-	: types::Serializable( other ), gse::Wrappable( other )
+	: types::Serializable( other )
+	, gse::Wrappable( other )
 	, m_difficulty_levels( other.m_difficulty_levels )
 	, m_is_initialized( other.m_is_initialized )
 	, m_nutrient_cost_factor( other.m_nutrient_cost_factor )
 	, m_mineral_cost_factor( other.m_mineral_cost_factor )
 	, m_blind_research( other.m_blind_research )
+	, m_do_or_die( other.m_do_or_die )
+	, m_custom_rules( other.m_custom_rules )
+	, m_classic_governors( other.m_classic_governors )
 	, m_terraforming_ignore_technologies( other.m_terraforming_ignore_technologies )
 	, m_world_sizes( other.m_world_sizes )
 	, m_has_world_sizes( other.m_has_world_sizes ) {}
@@ -35,6 +39,9 @@ Rules& Rules::operator=( const Rules& other ) {
 		m_nutrient_cost_factor = other.m_nutrient_cost_factor;
 		m_mineral_cost_factor = other.m_mineral_cost_factor;
 		m_blind_research = other.m_blind_research;
+		m_do_or_die = other.m_do_or_die;
+		m_custom_rules = other.m_custom_rules;
+		m_classic_governors = other.m_classic_governors;
 		m_terraforming_ignore_technologies = other.m_terraforming_ignore_technologies;
 		m_world_sizes = other.m_world_sizes;
 		m_has_world_sizes = other.m_has_world_sizes;
@@ -157,12 +164,65 @@ WRAPIMPL_DYNAMIC_GETTERS( Rules )
 			CheckCustomMutation( GSE_CALL ); rules->SetTerraformingIgnoreTechnologies( enabled );
 			return VALUE( gse::value::Undefined );
 		} )
-	},
-	{
-		"get_blind_research", NATIVE_CALL( handle = m_nutrient_handle ) {
-			N_EXPECT_ARGS( 0 ); auto* rules = *handle;
-			if ( !rules ) { GSE_ERROR( gse::EC.INVALID_CALL, "Rules no longer exist" ); }
-			return VALUE( gse::value::Bool,, rules->IsBlindResearch() );
+		}
+		,
+			{ "get_classic_governors", NATIVE_CALL( handle = m_nutrient_handle ){ N_EXPECT_ARGS( 0 );
+		auto* rules = *handle;
+		if ( !rules ) { GSE_ERROR( gse::EC.INVALID_CALL, "Rules no longer exist" ); }
+		return VALUE( gse::value::Bool, , rules->m_classic_governors );
+		} )
+		}
+		,
+			{ "set_classic_governors", NATIVE_CALL( handle = m_nutrient_handle ){ N_EXPECT_ARGS( 1 );
+		N_GETVALUE( enabled, 0, Bool );
+		auto* rules = *handle;
+		if ( !rules ) { GSE_ERROR( gse::EC.INVALID_CALL, "Rules no longer exist" ); }
+		CheckCustomMutation( GSE_CALL );
+		rules->m_classic_governors = enabled;
+		return VALUE( gse::value::Undefined );
+		} )
+		}
+		,
+			{ "get_custom_mask", NATIVE_CALL( handle = m_nutrient_handle ){ N_EXPECT_ARGS( 0 );
+		auto* rules = *handle;
+		if ( !rules ) { GSE_ERROR( gse::EC.INVALID_CALL, "Rules no longer exist" ); }
+		return VALUE( gse::value::Int, , rules->CustomMask() );
+		} )
+		}
+		,
+			{ "set_custom_mask", NATIVE_CALL( handle = m_nutrient_handle ){ N_EXPECT_ARGS( 1 );
+		N_GETVALUE( mask, 0, Int );
+		auto* rules = *handle;
+		if ( !rules || mask < 0 || mask > ALL_RULES ) { GSE_ERROR( gse::EC.INVALID_CALL, "Invalid custom rules" ); }
+		CheckCustomMutation( GSE_CALL );
+		rules->m_custom_rules = mask;
+		rules->m_blind_research = ( mask & RuleBit( CustomRule::BlindResearch ) ) != 0;
+		rules->m_do_or_die = ( mask & RuleBit( CustomRule::DoOrDie ) ) != 0;
+		return VALUE( gse::value::Undefined );
+		} )
+		}
+		,
+			{ "get_do_or_die", NATIVE_CALL( handle = m_nutrient_handle ){ N_EXPECT_ARGS( 0 );
+		auto* rules = *handle;
+		if ( !rules ) { GSE_ERROR( gse::EC.INVALID_CALL, "Rules no longer exist" ); }
+		return VALUE( gse::value::Bool, , rules->DoOrDie() );
+		} )
+		}
+		,
+			{ "set_do_or_die", NATIVE_CALL( handle = m_nutrient_handle ){ N_EXPECT_ARGS( 1 );
+		N_GETVALUE( enabled, 0, Bool );
+		auto* rules = *handle;
+		if ( !rules ) { GSE_ERROR( gse::EC.INVALID_CALL, "Rules no longer exist" ); }
+		CheckCustomMutation( GSE_CALL );
+		rules->m_do_or_die = enabled;
+		return VALUE( gse::value::Undefined );
+		} )
+		}
+		,
+			{ "get_blind_research", NATIVE_CALL( handle = m_nutrient_handle ){ N_EXPECT_ARGS( 0 );
+		auto* rules = *handle;
+		if ( !rules ) { GSE_ERROR( gse::EC.INVALID_CALL, "Rules no longer exist" ); }
+		return VALUE( gse::value::Bool, , rules->IsBlindResearch() );
 		} )
 	},
 	{
@@ -268,6 +328,13 @@ const types::Buffer Rules::Serialize() const {
 	// mode needs an extension, including when no world-size table is loaded.
 	if ( !m_blind_research ) { buf.WriteString( "research-mode-v1" ); buf.WriteBool( false ); }
 	if ( !m_terraforming_ignore_technologies ) { buf.WriteString( "terraform-policy-v1" ); buf.WriteBool( false ); }
+	if ( m_classic_governors ) { buf.WriteString( "classic-governors-v1" ); }
+	if ( m_do_or_die ) { buf.WriteString( "do-or-die-v1" ); }
+	const auto additional = ALL_RULES & ~( RuleBit( CustomRule::BlindResearch ) | RuleBit( CustomRule::DoOrDie ) );
+	if ( ( CustomMask() & additional ) != ( STANDARD_RULES & additional ) ) {
+		buf.WriteString( "custom-rules-v1" );
+		buf.WriteInt( CustomMask() & additional );
+	}
 
 	return buf;
 }
@@ -295,13 +362,29 @@ void Rules::Deserialize( types::Buffer buf ) {
 		extension = buf.lenr == buf.lenw ? std::string{} : buf.ReadString();
 	}
 	if ( extension == "research-mode-v1" ) { blind_research = buf.ReadBool(); extension = buf.lenr == buf.lenw ? std::string{} : buf.ReadString(); }
-	if ( extension == "terraform-policy-v1" ) { ignore_technologies = buf.ReadBool(); extension.clear(); }
+	if ( extension == "terraform-policy-v1" ) {
+		ignore_technologies = buf.ReadBool();
+		extension = buf.lenr == buf.lenw ? std::string{} : buf.ReadString();
+	}
+	const bool classic = extension == "classic-governors-v1";
+	if ( classic ) { extension = buf.lenr == buf.lenw ? std::string{} : buf.ReadString(); }
+	const bool do_or_die = extension == "do-or-die-v1";
+	if ( do_or_die ) { extension = buf.lenr == buf.lenw ? std::string{} : buf.ReadString(); }
+	int64_t custom = STANDARD_RULES;
+	if ( extension == "custom-rules-v1" ) {
+		custom = buf.ReadInt();
+		if ( custom < 0 || custom > ALL_RULES || ( custom & ( RuleBit( CustomRule::BlindResearch ) | RuleBit( CustomRule::DoOrDie ) ) ) ) { THROW( "Invalid custom rules" ); }
+		extension.clear();
+	}
 	if ( nutrient < 1 || nutrient > 100 || mineral < 1 || mineral > 100 || !extension.empty() || buf.lenr != buf.lenw ) { THROW( "Invalid serialized rules record" ); }
 	SetNutrientCostFactor( nutrient );
 	SetMineralCostFactor( mineral );
 	m_world_sizes = std::move( sizes );
 	m_has_world_sizes = loaded_sizes;
+	m_custom_rules = custom;
 	m_blind_research = blind_research;
+	m_do_or_die = do_or_die;
+	m_classic_governors = classic;
 	m_terraforming_ignore_technologies = ignore_technologies;
 	m_is_initialized = true;
 

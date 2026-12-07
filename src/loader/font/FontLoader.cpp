@@ -54,7 +54,12 @@ types::Font* FontLoader::GetBuiltinFont( const unsigned char size ) {
 	if ( it == m_builtin_fonts.end() ) {
 		const auto font_key = "<BUILTIN>:" + std::to_string( size );
 		std::vector< unsigned char > buffer = {};
-		util::FS::ReadFile( buffer, "resource/font/terminus/TerminusTTF-4.49.3-minified.ttf" );
+		std::string path = "resource/font/terminus/TerminusTTF-4.49.3-minified.ttf";
+#ifdef __EMSCRIPTEN__
+		// WASM embeds this engine resource at the virtual filesystem root.
+		if ( !util::FS::IsFile( path ) ) { path = "/" + path; }
+#endif
+		util::FS::ReadFile( buffer, path );
 		it = m_builtin_fonts.insert(
 			{
 				size,

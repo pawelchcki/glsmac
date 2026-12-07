@@ -109,7 +109,6 @@ void BaseManager::SpawnBase(
 		name,
 		slot,
 		tile,
-		slot_index == m_game->GetMySlotIndex(),
 		render_coords,
 		m_game->GetITM()->CreateInstancedText(
 			name,
@@ -146,11 +145,16 @@ void BaseManager::DespawnBase( const size_t base_id ) {
 
 	auto* base = it->second;
 
+	m_faction_base_ids.at( base->GetFaction() ).erase( base_id );
 	m_bases.erase( it );
 
 	delete base;
 
 	m_game->RefreshSelectedTile();
+}
+
+void BaseManager::RefreshMapAppearance() {
+	for ( auto& [ id, base ] : m_bases ) { base->RefreshMapAppearance(); }
 }
 
 void BaseManager::RefreshBase( Base* base ) {

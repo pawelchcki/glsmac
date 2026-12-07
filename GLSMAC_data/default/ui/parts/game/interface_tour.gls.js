@@ -43,7 +43,8 @@ return {
 			const control = {x: (p.ui.get_width() - width) / 2 + left + button_width / 2, y: (p.ui.get_height() - height) / 2 + height - 29}; control.node = node;
 			this.controls :+ control; ordinal++;
 		}
-		this.frame.on('keydown', (e) => { if (e.modifiers == {} && e.code == 'ENTER') { next(); } return true; });
+		this.frame.on('keydown', (e) => { if (e.modifiers == {} && e.code == 'ENTER') { next(); }
+			if (e.modifiers == {} && e.code == 'ESCAPE') { this.finish(session,generation); } return true; });
 		return true;
 	},
 	start: (p, opening, session, base) => {

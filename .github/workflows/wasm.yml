@@ -95,6 +95,35 @@ jobs:
           name: headless-behavior-${{ matrix.kind }}
           path: build/behavior-artifacts
 
+  traced_replays:
+    name: Traced replays (${{ matrix.shard }}/4)
+    if: github.repository == 'pawelchcki/wasmsmac' && github.ref == 'refs/heads/main'
+    needs: [engine]
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16'
+      - uses: actions/download-artifact@v4
+        with:
+          name: behavior-engine
+          path: build/wasm/bin
+      - name: Replay this trace shard
+        run: >-
+          python3 tools/behavior-tests/run_traced_replays.py --runtime build/wasm/bin/GLSMAC.js
+          --shard '${{ matrix.shard }}/4' --jobs 2 --report build/traced-replays/shard-${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: traced-replays-${{ matrix.shard }}
+          path: build/traced-replays/shard-${{ matrix.shard }}.json
+          if-no-files-found: error
+
   ui:
     name: Stable UI (${{ matrix.shard }}/4)
     if: github.repository == 'pawelchcki/wasmsmac' && github.ref == 'refs/heads/main'
@@ -271,7 +300,7 @@ jobs:
   result:
     name: Main CI
     if: always() && github.repository == 'pawelchcki/wasmsmac' && github.ref == 'refs/heads/main'
-    needs: [engine, hot, native, behavior, ui-result, gse-result, wasm]
+    needs: [engine, hot, native, behavior, traced_replays, ui-result, gse-result, wasm]
     runs-on: ubuntu-latest
     steps:
       - name: Require every main check

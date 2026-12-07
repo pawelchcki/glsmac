@@ -1,4 +1,6 @@
 #include "ProductionFixture.h"
+#include "game/backend/editor/MapFile.h"
+#include "game/backend/editor/ScenarioTerrain.h"
 #include "game/frontend/unit/SelectionController.h"
 #include "gse/value/Null.h"
 
@@ -18,6 +20,7 @@
 #include "game/backend/base/production/Facility.h"
 #include "game/backend/base/production/Unit.h"
 #include "game/backend/connection/Connection.h"
+#include "game/backend/editor/DogpileTerrain.h"
 #include "game/backend/event/Event.h"
 #include "game/backend/event/EventHandler.h"
 #include "game/backend/faction/Faction.h"
@@ -27,9 +30,12 @@
 #include "game/backend/map/module/Finalize.h"
 #include "game/backend/map/tile/TileManager.h"
 #include "game/backend/map/tile/Tiles.h"
+#include "game/backend/persistence/SavedWorld.h"
 #include "game/backend/resource/Resource.h"
 #include "game/backend/resource/ResourceManager.h"
 #include "game/backend/slot/Slots.h"
+#include "game/backend/technology/Serialization.h"
+#include "game/backend/turn/Dogpile.h"
 #include "game/backend/unit/MoraleSet.h"
 #include "game/backend/unit/SpriteRender.h"
 #include "game/backend/unit/StaticDef.h"
@@ -249,7 +255,7 @@ struct ProductionFixture : gc::Object {
 			auto* player = slot.GetPlayer();
 			backend::Player decoded( player->Serialize() );
 			const auto* decoded_faction = decoded.GetFaction();
-			const bool matches = decoded.GetRole() == player->GetRole() && decoded_faction && decoded_faction->m_id == player->GetFaction()->m_id && decoded.GetPlayerName() == player->GetPlayerName() && decoded.GetDifficultyLevel() == player->GetDifficultyLevel() && !decoded.IsConnected() && !player->IsConnected();
+			const bool matches = decoded.m_social == player->m_social && decoded.GetEnergyCredits() == player->GetEnergyCredits() && decoded_faction && decoded_faction->m_social_profile == player->GetFaction()->m_social_profile && decoded.GetRole() == player->GetRole() && decoded_faction->m_id == player->GetFaction()->m_id && decoded.GetPlayerName() == player->GetPlayerName() && decoded.GetDifficultyLevel() == player->GetDifficultyLevel() && !decoded.IsConnected() && !player->IsConnected();
 			delete decoded_faction;
 			if ( !matches ) { return false; }
 		}
@@ -317,6 +323,84 @@ struct ProductionFixture : gc::Object {
 		auto research = game.m_research.Get( player ); research.target = target; research.science = science; research.income_turn = 1;
 		game.m_research.Set( player, research );
 	}
+	void DeclareRelationship( int64_t from, int64_t to, const std::vector< Value* >& fields ) {
+		if ( !declared_world || from < 0 || from > 6 || to < -1 || to > 6 || fields.size() != 6 ) {
+			THROW( "Invalid declared diplomacy relationship" );
+		}
+		std::array< int64_t, 6 > values;
+		for ( size_t i = 0; i < fields.size(); ++i ) {
+			auto* value = fields[ i ]->Deref();
+			if ( value->type != VT_INT ) { THROW( "Declared relationship requires six integers" ); }
+			values[ i ] = static_cast< value::Int* >( value )->value;
+		}
+		if ( values[ 0 ] < 0 || values[ 0 ] > UINT32_MAX || values[ 1 ] < 0 || values[ 1 ] > UINT32_MAX || values[ 5 ] < -1 ) { THROW( "Invalid declared relationship value" ); }
+		for ( size_t i = 2; i < 5; ++i ) {
+			if ( values[ i ] < INT32_MIN || values[ i ] > INT32_MAX ) { THROW( "Invalid signed relationship field" ); }
+		}
+		game.GetDiplomacy().Set( from, to, { uint32_t( values[ 0 ] ), uint32_t( values[ 1 ] ), int32_t( values[ 2 ] ), int32_t( values[ 3 ] ), int32_t( values[ 4 ] ), values[ 5 ] } );
+	}
+
+	std::string DiplomacyFields( const std::string& kind ) {
+		if ( !declared_world ) { THROW( "Diplomacy projection requires a declared world" ); }
+		std::string result;
+		auto append = [ & ]( int64_t n ) { if ( !result.empty() ) { result += ','; } result += std::to_string(n); };
+		if ( kind == "map" ) {
+			const auto width = game.GetMap()->GetWidth(), height = game.GetMap()->GetHeight();
+			for ( size_t y = 0; y < height; ++y ) {
+				for ( size_t x = y % 2; x < width; x += 2 ) { append( game.m_diplomacy.knowledge.Mask( x, y, width, height ) ); }
+			}
+			for ( const auto mask : game.m_diplomacy.knowledge.traded ) { append( mask ); }
+		}
+		else if ( kind == "relationships" || kind == "counter" ) {
+			for ( int i = 0; i < 7; ++i ) {
+				for ( int j = -1; j < 7; ++j ) {
+					const auto& r = game.GetDiplomacy().Get( i, j );
+					if ( kind == "counter" ) {
+						append( r.native_counter );
+						continue;
+					}
+					append( r.status );
+					append( r.agenda );
+					append( r.native_counter );
+					append( r.friction );
+					append( r.patience );
+					append( r.last_spoke );
+				}
+			}
+		}
+		else if ( kind == "economy" ) {
+			for ( int i = 0; i < 7; ++i ) {
+				append( state->m_slots->GetSlot( i ).GetPlayer()->GetEnergyCredits() );
+				for ( int tech = 0; tech < backend::technology::Table::COUNT; ++tech ) {
+					if ( game.GetTechnologyTable().Get( tech ).owners & ( 2u << i ) ) { append( tech ); }
+				}
+				append( -1 );
+			}
+		}
+		else { THROW( "Unknown diplomacy projection" ); }
+		return result;
+	}
+	void PlaceDiplomaticUnit( GSE_CALLABLE, int64_t id, int64_t x, int64_t y ) {
+		auto* unit = id >= 0 ? game.GetUM()->GetUnit( id ) : nullptr;
+		if ( !game.IsRunning() || !unit || x < 0 || y < 0 || uint64_t( x ) >= game.GetMap()->GetWidth() || uint64_t( y ) >= game.GetMap()->GetHeight() || x % 2 != y % 2 ) { THROW( "Invalid declared unit position" ); }
+		auto* tile = game.GetMap()->GetTile( x, y );
+		if ( !tile->units.empty() ) { THROW( "Declared foreign placement requires an empty tile" ); }
+		WithWrite( [ & ] { unit->SetTile( GSE_CALL, tile ); } );
+	}
+	void RoundtripDiplomacy() {
+		auto& world = game.m_diplomacy;
+		const auto before = world.Serialize().ToString();
+		world.Deserialize( before, game.GetMap()->GetWidth(), game.GetMap()->GetHeight() );
+		if ( world.Serialize().ToString() != before ) { THROW( "Diplomacy snapshot failed to roundtrip" ); }
+	}
+	void DeclareStockScenario( GSE_CALLABLE, const std::string& scenario ) {
+		if ( game.m_game_state != backend::Game::GS_NONE || ( scenario != "explore" && scenario != "conquer" ) ) {
+			GSE_ERROR( EC.INVALID_CALL, "Declare a stock scenario before startup" );
+		}
+		state->m_stock_scenario = scenario;
+		const common::mt_flag_t canceled{ false };
+		backend::editor::PrepareScenarioTerrain( *game.GetMap()->GetTilesPtr(), scenario, canceled );
+	}
 	void PrepareNaturalStartup( const std::string& terrain ) {
 		backend::map::tile::moisture_t moisture;
 		const bool aquifer_corridor = terrain == "aquifer-corridor";
@@ -380,6 +464,33 @@ struct ProductionFixture : gc::Object {
 		game.m_current_turn.AdvanceTurn( 1 );
 		PrepareNaturalStartup( terrain );
 	}
+	void InitializeHotseat( GSE_CALLABLE, const std::string& first, const std::string& second, bool dogpile = false ) {
+		state->m_settings.local.game_mode = backend::settings::LocalSettings::GM_MULTIPLAYER;
+		state->m_settings.local.network_type = backend::settings::LocalSettings::NT_HOTSEAT;
+		state->m_settings.global.difficulty_level = state->m_settings.global.rules.m_difficulty_levels.GetValue( GSE_CALL, "Citizen" );
+		if ( dogpile ) {
+			backend::turn::StartDogpile( GSE_CALL, *state );
+			for ( size_t y = 0; y < game.m_map->GetHeight(); ++y ) {
+				for ( size_t x = y % 2; x < game.m_map->GetWidth(); x += 2 ) {
+					backend::editor::PrepareDogpileTile( *game.m_map->GetTile( x, y ) );
+				}
+			}
+		}
+		else { state->AddHotseatPlayers( GSE_CALL, first, "Deirdre", second, "Yang" ); }
+		game.m_slot_num = 0;
+		game.m_slot = &state->m_slots->GetSlot( 0 );
+		game.m_player = game.m_slot->GetPlayer();
+	}
+	void LoadHotseat( GSE_CALLABLE, const std::string& filename ) {
+		using Archive = backend::persistence::SavedWorld;
+		auto save = std::make_shared< Archive >( Archive::Read( Archive::Directory(), filename ) );
+		if ( !save->IsHotseat() ) { THROW( "Choose a Hotseat game" ); }
+		save->ValidateForLoad( GSE_CALL, game );
+		game.StageSavedWorld( save );
+		types::Buffer terrain( save->terrain );
+		if ( game.m_map->LoadFromBuffer( terrain ) != backend::map::Map::EC_NONE ) { THROW( "Invalid saved terrain" ); }
+		RunNaturalStartup( GSE_CALL );
+	}
 	void RunNaturalStartup( GSE_CALLABLE, const bool interactive_opening = false ) {
 		if ( game.m_game_state != backend::Game::GS_NONE || !game.m_player ||
 			!game.m_bm->GetBases().empty() || !game.m_um->GetUnits().empty() ) {
@@ -395,10 +506,17 @@ struct ProductionFixture : gc::Object {
 		game.m_game_state = backend::Game::GS_STARTING;
 		game.m_opening_phase = interactive_opening ? backend::Game::OPENING_PREPARING : backend::Game::OPENING_NONE;
 		game.m_auto_end_turn = interactive_opening; ++game.m_opening_session;
-		state->TriggerObject( &game, "create_world", ARGS_F( this ) { { "game", game.Wrap( GSE_CALL ) } }; } );
+		if ( game.m_saved_world ) { game.m_saved_world->RestoreActors( GSE_CALL, game ); }
+		else { state->TriggerObject( &game, "create_world", ARGS_F( this ) { { "game", game.Wrap( GSE_CALL ) } };
+		} );
+		}
 		game.InitComplete( GSE_CALL );
 		if ( !game.IsRunning() ) { GSE_ERROR( EC.INVALID_CALL, "Native natural startup did not reach the running state" ); }
-		if ( !interactive_opening ) { game.FirstTurn( GSE_CALL ); }
+		if ( game.m_saved_world ) {
+			game.m_saved_world->RestoreProgress( GSE_CALL, game );
+			game.m_saved_world.reset();
+		}
+		else if ( !interactive_opening ) { game.FirstTurn( GSE_CALL ); }
 		DrainStartupEvents( GSE_CALL );
 		game.UpdateOpening( GSE_CALL );
 		game.CheckTurnComplete();
@@ -820,6 +938,14 @@ struct ProductionFixture : gc::Object {
 			{ "copied", VALUE( value::Bool,, copied ) }, { "aliases", VALUE( value::Bool,, aliases && live ) },
 			{ "independent", VALUE( value::Bool,, independent ) }, { "lifetime", VALUE( value::Bool,, rejected ) },
 		} );
+	}
+	Value* ReadSavedLandmark( GSE_CALLABLE, const std::string& bytes, const int64_t x, const int64_t y ) {
+		auto receiving = std::unique_ptr< backend::map::Map >( new backend::map::Map( &game, false ) );
+		types::Buffer buffer( bytes );
+		if ( receiving->LoadFromBuffer( buffer ) != backend::map::Map::EC_NONE || x < 0 || y < 0 || uint64_t( x ) >= receiving->GetWidth() || uint64_t( y ) >= receiving->GetHeight() || x % 2 != y % 2 ) {
+			GSE_ERROR( EC.INVALID_CALL, "Invalid map checkpoint or landmark coordinate" );
+		}
+		return VALUE( value::String, , receiving->GetTilesPtr()->landmarks.Get( y * ( receiving->GetWidth() / 2 ) + x / 2 ) );
 	}
 	Value* CanonicalTerrainCodecProbe( GSE_CALLABLE ) {
 		auto* original = game.GetMap();
@@ -1501,6 +1627,30 @@ struct ProductionFixture : gc::Object {
 		if ( !game.IsRunning() || !game.m_bm || !game.m_um ) { GSE_ERROR( EC.INVALID_CALL, "Audit requires a running native world" ); }
 		return InspectFounding( GSE_CALL );
 	}
+	// Only the new frontend-free receiving game is supplied by the fixture.
+	// The named archive comes through the same file reader as save inspection.
+	static std::shared_ptr< ProductionFixture > ReceivePlayableWorld( GSE_CALLABLE, const backend::persistence::SavedWorld& archive ) {
+		// Native entity IDs are process-wide. Failed staging must leave them at
+		// their source-world values, including when a later base fails to decode.
+		const auto base_id = backend::base::Base::GetNextId(), unit_id = backend::unit::Unit::GetNextId();
+		try {
+			auto result = std::make_shared< ProductionFixture >( GSE_CALL, false, false, "", 4, 4 );
+			auto& world = result->game;
+			auto* state = result->state;
+			archive.RestoreRoster( *state );
+			archive.RestoreSeat( world );
+			types::Buffer terrain( archive.terrain );
+			if ( world.m_map->LoadFromBuffer( terrain ) != backend::map::Map::EC_NONE ) { THROW( "Invalid saved terrain" ); }
+			archive.RestoreActors( GSE_CALL, world );
+			archive.RestoreProgress( GSE_CALL, world );
+			return result;
+		}
+		catch ( ... ) {
+			backend::base::Base::SetNextId( base_id );
+			backend::unit::Unit::SetNextId( unit_id );
+			throw;
+		}
+	}
 	std::string AuditSnapshot() {
 		if ( !game.IsRunning() || !game.m_bm || !game.m_um ) { THROW( "Audit requires a running native world" ); }
 		types::Buffer bytes;
@@ -1879,6 +2029,36 @@ static void UpdateWrappers( GSE_CALLABLE, FixtureObject* object ) {
 	object->Set( "owner", f->owner->Wrap( GSE_CALL ), GSE_CALL );
 }
 
+static void BindSelectionCycle( GSE_CALLABLE, FixtureObject* object ) {
+	const auto session = object->session;
+	object->Set( "selected_id", NATIVE_CALL( session ) {
+		N_EXPECT_ARGS( 0 );
+		const auto selected = session->current->selection.Selected();
+		return selected ? (Value*)VALUE( value::Int, , *selected ) : VALUE( value::Null );
+	} ), GSE_CALL );
+	object->Set( "selection_next", NATIVE_CALL( session ) {
+		N_EXPECT_ARGS( 1 );
+		N_GETVALUE( wait, 0, Bool );
+		auto& f = *session->current;
+		const auto local_slot = f.owner ? f.owner->GetSlot()->GetIndex() : f.game.GetSlotNum();
+		game::frontend::unit::SelectionController::Candidates candidates;
+		for ( const auto& entry : f.game.GetUM()->GetUnits() ) {
+			auto* unit = entry.second;
+			const auto* tile = unit->GetTile();
+			candidates.push_back( { unit->m_id, unit->m_owner && unit->m_owner->GetIndex() == local_slot && unit->NeedsOrders(), (int)tile->coord.x, (int)tile->coord.y } );
+		}
+		const auto selected = f.selection.Next( candidates, wait );
+		return selected ? (Value*)VALUE( value::Int, , *selected ) : VALUE( value::Null );
+	} ), GSE_CALL );
+	object->Set( "selection_focus", NATIVE_CALL( session ) {
+		N_EXPECT_ARGS( 1 );
+		N_GETVALUE( id, 0, Int );
+		if ( !session->current->game.GetUM()->GetUnit( id ) ) { GSE_ERROR( EC.INVALID_CALL, "Unknown selection unit" ); }
+		session->current->selection.Focus( id );
+		return VALUE( value::Undefined );
+	} ), GSE_CALL );
+}
+
 Value* MakeWorldStartupFixture( GSE_CALLABLE, size_t width, size_t height ) {
 	const auto session = std::make_shared< ProductionSession >();
 	session->current = std::make_shared< ProductionFixture >( GSE_CALL, false, false, "", width, height );
@@ -1940,8 +2120,76 @@ Value* MakeNaturalStartupFixture( GSE_CALLABLE, size_t width, size_t height, con
 	auto* object = static_cast< FixtureObject* >( MakeWorldStartupFixture( GSE_CALL, width, height ) );
 	const auto session = object->session;
 	session->current->PrepareNaturalStartup( terrain );
+	BindSelectionCycle( GSE_CALL, object );
+	object->Set( "declare_stock_scenario", NATIVE_CALL( session ) {
+		N_EXPECT_ARGS( 1 );
+		N_GETVALUE( scenario, 0, String );
+		session->current->DeclareStockScenario( GSE_CALL, scenario );
+		return VALUE( value::Undefined );
+	} ), GSE_CALL );
 	object->Set( "energy_journal_counts", NATIVE_CALL( session ) {
 		N_EXPECT_ARGS( 0 ); return session->current->EnergyJournalCounts( GSE_CALL );
+	} ), GSE_CALL );
+	object->Set( "terrain_flag_census", NATIVE_CALL( session ) {
+		N_EXPECT_ARGS( 0 );
+		auto* map = session->current->game.GetMap();
+		value::array_elements_t cells;
+		for ( size_t y = 0; y < map->GetHeight(); ++y ) {
+			for ( size_t x = y % 2; x < map->GetWidth(); x += 2 ) {
+				const auto* tile = map->GetTile( x, y );
+				cells.push_back( VALUE( value::Int, , tile->features | ( int64_t( tile->terraforming ) << 16 ) ) );
+			}
+		}
+		return VALUE( value::Array, , cells );
+	} ), GSE_CALL );
+	object->Set( "set_round_seed", NATIVE_CALL( session ) {
+		N_EXPECT_ARGS( 1 );
+		N_GETVALUE( seed, 0, Int );
+		if ( seed < 0 || seed > UINT32_MAX ) { GSE_ERROR( EC.INVALID_CALL, "Invalid candidate round seed" ); }
+		session->current->game.GetRandom()->SetSeed( static_cast< uint32_t >( seed ) );
+		return VALUE( value::Undefined );
+	} ), GSE_CALL );
+	object->Set( "initialize_dogpile", NATIVE_CALL( session ) {
+		N_EXPECT_ARGS( 0 );
+		session->current->InitializeHotseat( GSE_CALL, "HIVE", "SPARTANS", true );
+		return VALUE( value::Undefined );
+	} ), GSE_CALL );
+	object->Set( "initialize_hotseat", NATIVE_CALL( session ) {
+		N_EXPECT_ARGS( 2 );
+		N_GETVALUE( first, 0, String );
+		N_GETVALUE( second, 1, String );
+		session->current->InitializeHotseat( GSE_CALL, first, second );
+		return VALUE( value::Undefined );
+	} ), GSE_CALL );
+	object->Set( "load_hotseat", NATIVE_CALL( session ) {
+		N_EXPECT_ARGS( 1 );
+		N_GETVALUE( filename, 0, String );
+		session->current->LoadHotseat( GSE_CALL, filename );
+		return VALUE( value::Undefined );
+	} ), GSE_CALL );
+	object->Set( "load_playable_world", NATIVE_CALL( session, object ) {
+		N_EXPECT_ARGS_MIN_MAX( 1, 2 );
+		N_GETVALUE( filename, 0, String );
+		using Archive = backend::persistence::SavedWorld;
+		auto kind = Archive::Kind::Manual;
+		bool map = false;
+		if ( arguments.size() == 2 ) {
+			N_GETVALUE( collection, 1, String );
+			if ( collection == "auto" ) { kind = Archive::Kind::Automatic; }
+			else if ( collection == "scenario" ) { kind = Archive::Kind::Scenario; }
+			else if ( collection == "map" ) { map = true; }
+			else { GSE_ERROR( EC.INVALID_CALL, "Unknown save collection" ); }
+		}
+		const auto archive = map ? Archive::WithMap( session->current->game, backend::editor::MapFiles().at( filename ).string() )
+								 : Archive::Read( Archive::Directory( kind ), filename, kind );
+		archive.ValidateForLoad( GSE_CALL, session->current->game );
+		auto receiving = ProductionFixture::ReceivePlayableWorld( GSE_CALL, archive );
+		session->current->Retire();
+		session->retired.push_back( session->current );
+		session->current = std::move( receiving );
+		object->Set( "game", session->current->game.Wrap( GSE_CALL ), GSE_CALL );
+		object->Set( "fm", session->current->state->GetFM()->Wrap( GSE_CALL ), GSE_CALL );
+		return VALUE( value::Undefined );
 	} ), GSE_CALL );
 	object->Set( "audit_snapshot", NATIVE_CALL( session ) {
 		N_EXPECT_ARGS( 0 ); return VALUE( value::String,, session->current->AuditSnapshot() );
@@ -1995,8 +2243,68 @@ Value* MakeNaturalStartupFixture( GSE_CALLABLE, size_t width, size_t height, con
 		session->current->InitializeDeclaredPlayers( GSE_CALL, ids, difficulty );
 		return VALUE( value::Undefined );
 	} ), GSE_CALL );
+	object->Set( "set_declared_turn", NATIVE_CALL( session ) {
+		N_EXPECT_ARGS( 1 );
+		N_GETVALUE( turn, 0, Int );
+		auto& f = *session->current;
+		if ( !f.declared_world || turn < 1 || uint64_t( turn ) < f.game.GetTurnId() ) { GSE_ERROR( EC.INVALID_CALL, "Invalid declared Council calendar" ); }
+		f.SetTurn( turn );
+		return VALUE( value::Undefined );
+	} ), GSE_CALL );
+	// Read markers through a new receiving map. The living source is still
+	// available for independent erase and unit/city checks.
+	object->Set( "world_terrain_snapshot", NATIVE_CALL( session ) {
+		N_EXPECT_ARGS( 0 );
+		return VALUE( value::String, , session->current->game.GetMap()->GetTilesPtr()->Serialize().ToString() );
+	} ), GSE_CALL );
+	object->Set( "read_saved_landmark", NATIVE_CALL( session ) {
+		N_EXPECT_ARGS( 3 );
+		N_GETVALUE( bytes, 0, String );
+		N_GETVALUE( x, 1, Int );
+		N_GETVALUE( y, 2, Int );
+		return session->current->ReadSavedLandmark( GSE_CALL, bytes, x, y );
+	} ), GSE_CALL );
 	object->Set( "configure_declared_world", NATIVE_CALL( session ) {
 		N_EXPECT_ARGS( 0 ); session->current->ConfigureDeclaredWorld( GSE_CALL ); return VALUE( value::Undefined );
+	} ), GSE_CALL );
+	object->Set( "declare_relationship", NATIVE_CALL( session ) {
+		N_EXPECT_ARGS( 3 );
+		N_GETVALUE( from, 0, Int );
+		N_GETVALUE( to, 1, Int );
+		N_GETVALUE( fields, 2, Array );
+		session->current->DeclareRelationship( from, to, fields );
+		return VALUE( value::Undefined );
+	} ), GSE_CALL );
+	object->Set( "relationship_flags", NATIVE_CALL( session ) {
+		N_EXPECT_ARGS_MIN_MAX( 3, 4 );
+		N_GETVALUE( from, 0, Int );
+		N_GETVALUE( to, 1, Int );
+		N_GETVALUE( mask, 2, Int );
+		if ( from < 0 || from > 6 || to < -1 || to > 6 || mask < 0 || mask > UINT32_MAX ) { GSE_ERROR( EC.INVALID_CALL, "Invalid relationship mask query" ); }
+		auto& matrix = session->current->game.GetDiplomacy();
+		if ( arguments.size() == 4 ) {
+			N_GETVALUE( enabled, 3, Bool );
+			matrix.SetFlags( from, to, mask, enabled );
+		}
+		return VALUE( value::Int, , matrix.Query( from, to, mask ) );
+	} ), GSE_CALL );
+	object->Set( "diplomacy_projection", NATIVE_CALL( session ) {
+		N_EXPECT_ARGS( 1 );
+		N_GETVALUE( kind, 0, String );
+		return VALUE( value::String, , session->current->DiplomacyFields( kind ) );
+	} ), GSE_CALL );
+	object->Set( "place_diplomatic_unit", NATIVE_CALL( session ) {
+		N_EXPECT_ARGS( 3 );
+		N_GETVALUE( id, 0, Int );
+		N_GETVALUE( x, 1, Int );
+		N_GETVALUE( y, 2, Int );
+		session->current->PlaceDiplomaticUnit( GSE_CALL, id, x, y );
+		return VALUE( value::Undefined );
+	} ), GSE_CALL );
+	object->Set( "roundtrip_diplomacy", NATIVE_CALL( session ) {
+		N_EXPECT_ARGS( 0 );
+		session->current->RoundtripDiplomacy();
+		return VALUE( value::Undefined );
 	} ), GSE_CALL );
 	object->Set( "set_declared_research", NATIVE_CALL( session ) {
 		N_EXPECT_ARGS( 4 ); N_GETVALUE( player, 0, Int ); N_GETVALUE( owned, 1, Array ); N_GETVALUE( target, 2, Int ); N_GETVALUE( science, 3, Int );
@@ -2035,21 +2343,7 @@ Value* MakeProductionFixture( GSE_CALLABLE, bool founding, bool selection, const
 	auto* object = new FixtureObject( GSE_CALL, session );
 	UpdateWrappers( GSE_CALL, object );
 	if ( selection ) {
-		object->Set( "selection_next", NATIVE_CALL( session ) {
-			N_EXPECT_ARGS( 1 ); N_GETVALUE( wait, 0, Bool );
-			auto& f = *session->current;
-			game::frontend::unit::SelectionController::Candidates candidates;
-			for ( const auto& entry : f.game.GetUM()->GetUnits() ) {
-				auto* unit = entry.second; const auto* tile = unit->GetTile();
-				candidates.push_back( { unit->m_id, unit->m_owner == f.owner->GetSlot() && unit->NeedsOrders(), (int)tile->coord.x, (int)tile->coord.y } );
-			}
-			const auto selected = f.selection.Next( candidates, wait );
-			return selected ? (Value*)VALUE( value::Int,, *selected ) : VALUE( value::Null );
-		} ), GSE_CALL );
-		object->Set( "selected_id", NATIVE_CALL( session ) {
-			N_EXPECT_ARGS( 0 ); const auto selected = session->current->selection.Selected();
-			return selected ? (Value*)VALUE( value::Int,, *selected ) : VALUE( value::Null );
-		} ), GSE_CALL );
+		BindSelectionCycle( GSE_CALL, object );
 		object->Set( "selection_navigate", NATIVE_CALL( session ) {
 			N_EXPECT_ARGS( 2 ); N_GET_CALLABLE( select_unit, 0 ); N_GET_CALLABLE( select_tile, 1 );
 			auto& f = *session->current;
@@ -2085,11 +2379,6 @@ Value* MakeProductionFixture( GSE_CALLABLE, bool founding, bool selection, const
 			N_EXPECT_ARGS( 1 ); N_GETVALUE( id, 0, Int );
 			return VALUE( value::Bool,, session->current->selection.IsDeferred( id ) );
 		} ), GSE_CALL );
-		object->Set( "selection_focus", NATIVE_CALL( session ) {
-			N_EXPECT_ARGS( 1 ); N_GETVALUE( id, 0, Int );
-			if ( !session->current->game.GetUM()->GetUnit( id ) ) { GSE_ERROR( EC.INVALID_CALL, "Unknown selection unit" ); }
-			session->current->selection.Focus( id ); return VALUE( value::Undefined );
-		} ), GSE_CALL );
 		object->Set( "selection_reset", NATIVE_CALL( session ) {
 			N_EXPECT_ARGS( 0 ); session->current->selection.Reset(); return VALUE( value::Undefined );
 		} ), GSE_CALL );
@@ -2109,6 +2398,13 @@ Value* MakeProductionFixture( GSE_CALLABLE, bool founding, bool selection, const
 		try { callback->Run( GSE_CALL, {} ); }
 		catch ( const std::exception& ) { return VALUE( value::Bool,, true ); }
 		return VALUE( value::Bool,, false );
+	} ), GSE_CALL );
+	object->Set( "player_roundtrip", NATIVE_CALL( session ) {
+		N_EXPECT_ARGS( 0 );
+		const auto& owner = session->current->owner;
+		backend::Player received( owner->Serialize() );
+		std::unique_ptr< backend::faction::Faction > faction( received.GetFaction() );
+		return received.GetWorkshop().Wrap( GSE_CALL );
 	} ), GSE_CALL );
 	object->Set( "set_turn", NATIVE_CALL( session ) {
 		N_EXPECT_ARGS( 1 ); N_GETVALUE( turn, 0, Int );

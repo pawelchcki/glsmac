@@ -1,6 +1,4 @@
-// Partial source consumer: initial GROWTH and INDUSTRY SOCIAL declarations.
-// Other faction/social bonuses require their own gameplay implementations.
-const parse = (document, block) => {
+const profile = (document, block) => {
 	const rows = document.rows(block);
 	if (#sizeof(rows) < 2) { throw Error('Missing SMAC faction bonus record'); }
 	const fields = rows[1]; let size = #sizeof(fields);
@@ -8,9 +6,13 @@ const parse = (document, block) => {
 	const last = size - 1;
 	if (last >= 0 && fields[last] == '') { size--; }
 	if (size % 2 != 0) { throw Error('SMAC faction bonuses require key/value pairs'); }
-	const result = {growth: 0, industry: 0};
+	const factors = {ECONOMY: 0, EFFIC: 1, SUPPORT: 2, TALENT: 3, MORALE: 4, POLICE: 5, GROWTH: 6, PLANET: 7, PROBE: 8, INDUSTRY: 9, RESEARCH: 10};
+	const flags = [false,false,false,false,false,false,false,false,false,false,false];
+	const result = {base: [0,0,0,0,0,0,0,0,0,0,0], immunity: #clone(flags), robust: #clone(flags),
+		impunity: [], penalty: [], agenda: '', opposition: ''};
 	for (let index = 0; index < size; index = index + 2) {
-		if (#uppercase(#trim(fields[index])) == 'SOCIAL') {
+		const kind = #uppercase(#trim(fields[index]));
+		if (kind == 'SOCIAL') {
 			let descriptor = #uppercase(#trim(fields[index + 1])); let count = 0; let sign = '';
 			let scanning = true;
 			while (scanning) {
@@ -20,19 +22,39 @@ const parse = (document, block) => {
 					sign = first; count++; descriptor = (descriptor + '')[1::];
 				} else { scanning = false; }
 			}
-			if (descriptor == 'GROWTH' || descriptor == 'INDUSTRY') {
+			if (#is_defined(factors[descriptor])) {
 				if (count == 0) { throw Error('SMAC social rating requires a signed magnitude'); }
-				const key = #lowercase(descriptor); const value = sign == '-' ? 0 - count : count;
-				result[key] = result[key] + value;
+				const key = factors[descriptor]; const value = sign == '-' ? 0 - count : count;
+				result.base[key] = result.base[key] + value;
 			}
+		} else if (kind == 'IMMUNITY' || kind == 'ROBUST') {
+			const name = #uppercase(#trim(fields[index + 1]));
+			if (#is_defined(factors[name])) {
+				const key = factors[name];
+				if (kind == 'IMMUNITY') { result.immunity[key] = true; } else { result.robust[key] = true; }
+			}
+		} else if (kind == 'IMPUNITY') {
+			result.impunity :+ #trim(fields[index + 1]);
+		} else if (kind == 'PENALTY') {
+			result.penalty :+ #trim(fields[index + 1]);
 		}
 	}
-	for (key of ['growth', 'industry']) {
-		if (result[key] < -8 || result[key] > 10) { throw Error('SMAC faction rating is outside the verified range'); }
+	for (value of result.base) {
+		if (value < -8 || value > 10) { throw Error('SMAC faction rating is outside the verified range'); }
+	}
+	if (#sizeof(rows) > 3) {
+		const agenda = rows[2]; const opposition = rows[3];
+		if (#sizeof(agenda) >= 2) { result.agenda = #trim(agenda[1]); }
+		if (#sizeof(opposition) >= 2) { result.opposition = #trim(opposition[1]); }
 	}
 	return result;
 };
+const parse = (document, block) => {
+	const values = profile(document, block).base;
+	return {growth: values[6] + 0, industry: values[9] + 0};
+};
 return {
+	profile: profile,
 	parse: parse,
 	load: (glsmac, catalog) => {
 		const result = {};

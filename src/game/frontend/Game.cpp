@@ -1,68 +1,70 @@
 #include "Game.h"
+#include "viewport/MapGrid.h"
 
 #include <algorithm>
 #include <map>
 #include <limits>
 
-#include "engine/Engine.h"
-#include "util/random/Random.h"
-#include "config/Config.h"
-#include "scheduler/Scheduler.h"
-#include "game/backend/Game.h"
-#include "game/backend/TileTarget.h"
-#include "game/backend/unit/Def.h"
-#include "game/backend/base/PopDef.h"
-#include "game/backend/animation/Def.h"
-#include "game/backend/connection/Connection.h"
-#include "graphics/Graphics.h"
-#include "util/FS.h"
-#include "game/backend/State.h"
-#include "Types.h"
-#include "game/frontend/tile/TileManager.h"
-#include "game/frontend/unit/UnitManager.h"
-#include "game/frontend/unit/Unit.h"
-#include "game/frontend/base/BaseManager.h"
-#include "game/frontend/base/Base.h"
-#include "game/frontend/resource/ResourceManager.h"
-#include "game/frontend/faction/FactionManager.h"
-#include "game/frontend/faction/Faction.h"
-#include "game/frontend/sprite/InstancedSpriteManager.h"
-#include "game/frontend/text/InstancedTextManager.h"
 #include "Animation.h"
 #include "AnimationDef.h"
-#include "game/frontend/unit/UnitDef.h"
+#include "GLSMAC.h"
 #include "Slot.h"
-#include "game/frontend/unit/BadgeDefs.h"
-#include "scene/actor/Instanced.h"
-#include "game/frontend/sprite/InstancedSprite.h"
-#include "loader/texture/TextureLoader.h"
+#include "Types.h"
+#include "config/Config.h"
+#include "engine/Engine.h"
+#include "game/backend/Game.h"
+#include "game/backend/State.h"
+#include "game/backend/TileTarget.h"
+#include "game/backend/animation/Def.h"
+#include "game/backend/base/Base.h"
+#include "game/backend/base/BaseManager.h"
+#include "game/backend/base/PopDef.h"
+#include "game/backend/connection/Connection.h"
+#include "game/backend/map/Consts.h"
+#include "game/backend/map/Map.h"
+#include "game/backend/map/tile/Tile.h"
+#include "game/backend/map/tile/Tiles.h"
+#include "game/backend/resource/Resource.h"
+#include "game/backend/unit/Def.h"
+#include "game/backend/unit/Unit.h"
+#include "game/backend/unit/UnitManager.h"
 #include "game/frontend/actor/Actor.h"
 #include "game/frontend/actor/TileSelection.h"
+#include "game/frontend/base/Base.h"
+#include "game/frontend/base/BaseManager.h"
+#include "game/frontend/faction/Faction.h"
+#include "game/frontend/faction/FactionManager.h"
+#include "game/frontend/resource/ResourceManager.h"
+#include "game/frontend/sprite/InstancedSprite.h"
+#include "game/frontend/sprite/InstancedSpriteManager.h"
+#include "game/frontend/text/InstancedTextManager.h"
+#include "game/frontend/tile/TileManager.h"
+#include "game/frontend/unit/BadgeDefs.h"
+#include "game/frontend/unit/Unit.h"
+#include "game/frontend/unit/UnitDef.h"
+#include "game/frontend/unit/UnitManager.h"
+#include "graphics/Graphics.h"
+#include "gse/value/Null.h"
+#include "input/Event.h"
+#include "input/Types.h"
+#include "loader/texture/TextureLoader.h"
 #include "scene/Camera.h"
 #include "scene/Light.h"
 #include "scene/Scene.h"
-#include "types/texture/Texture.h"
-#include "types/mesh/Render.h"
+#include "scene/actor/Instanced.h"
+#include "scheduler/Scheduler.h"
 #include "types/mesh/Data.h"
-#include "game/backend/map/Consts.h"
-#include "input/Types.h"
-#include "GLSMAC.h"
-#include "game/backend/unit/UnitManager.h"
-#include "game/backend/unit/Unit.h"
-#include "game/backend/base/BaseManager.h"
-#include "game/backend/base/Base.h"
-#include "game/backend/map/Map.h"
-#include "game/backend/map/tile/Tile.h"
+#include "types/mesh/Render.h"
+#include "types/texture/Texture.h"
 #include "ui/UI.h"
 #include "ui/dom/Widget.h"
+#include "util/FS.h"
+#include "util/random/Random.h"
+#include "widget/BasePreview.h"
 #include "widget/Minimap.h"
 #include "widget/TilePreview.h"
 #include "widget/TileResources.h"
 #include "widget/UnitPreview.h"
-#include "widget/BasePreview.h"
-#include "gse/value/Null.h"
-#include "input/Event.h"
-#include "game/backend/resource/Resource.h"
 
 #define INITIAL_CAMERA_ANGLE { -M_PI * 0.5, M_PI * 0.75, 0 }
 
@@ -424,11 +426,25 @@ void Game::Iterate() {
 		if ( tile_at.is_set ) {
 			ASSERT( m_tile_at_query_purpose != backend::TQP_NONE, "tile preferred mode not set" );
 			auto* tile = m_tm->GetTile( tile_at.tile_pos );
-			size_t selected_unit_id = 0;
-			bool need_scroll = true;
-			SelectTileOrUnit( tile, selected_unit_id );
-			if ( need_scroll ) {
-				ScrollToTile( tile, true );
+			if ( m_tile_at_query_purpose >= backend::TQP_ORDER_START ) {
+				const auto& coords = tile->GetCoords();
+				backend::ConsumeTileTarget( game, game->GetMap()->GetTile( coords.x, coords.y ), m_tile_at_query_purpose, m_order_pointer.x, m_order_pointer.y );
+				m_tile_at_query_purpose = backend::TQP_NONE;
+			}
+			else {
+				const bool context = m_tile_at_query_purpose == backend::TQP_UNIT_CONTEXT;
+				SelectTileOrUnit( tile, 0 );
+				if ( !context ) { ScrollToTile( tile, true ); }
+			}
+		}
+
+		if ( !m_order_pointer_queue.empty() && !IsTileAtRequestPending() ) {
+			m_order_pointer = m_order_pointer_queue.front();
+			m_order_pointer_queue.pop_front();
+			if ( game->HasNamedHandlers( "combat_map_order" ) ) { SelectTileAtPoint( m_order_pointer.phase, m_order_pointer.x, m_order_pointer.y ); }
+			else {
+				m_order_pointer_queue.clear();
+				m_order_dragging = false;
 			}
 		}
 
@@ -440,9 +456,18 @@ void Game::Iterate() {
 		bool is_camera_position_updated = false;
 		bool is_camera_scale_updated = false;
 		while ( m_map_control.edge_scrolling.timer.HasTicked() ) {
-			m_camera_position.x += m_map_control.edge_scrolling.speed.x;
-			m_camera_position.y += m_map_control.edge_scrolling.speed.y;
-			is_camera_position_updated = true;
+			if ( !edge_scroll_enabled || m_zoom.Overview() ) { continue; }
+			if ( !m_zoom.Target() ) {
+				const float u = 1 - m_map_data.range.percent_to_absolute.x.Unclamp( m_camera_position.x / m_camera_position.z / m_viewport.window_aspect_ratio );
+				const float v = 1 - m_map_data.range.percent_to_absolute.y.Unclamp( m_camera_position.y / m_camera_position.z / m_viewport.ratio.y / 0.5f );
+				const auto [ x, y ] = viewport::WorldMapTile( u, v, m_map_data.width, m_map_data.height );
+				m_zoom.Focus( x, y );
+			}
+			const auto& target = *m_zoom.Target();
+			const auto step = m_map_control.edge_scrolling.direction;
+			const auto [ x, y ] = viewport::EdgeTarget( target.x, target.y, step.x, step.y, m_map_data.width, m_map_data.height );
+			m_minimap_frame_visible = true;
+			ScrollToTile( m_tm->GetTile( x, y ), true );
 		}
 
 		while ( m_scroller.HasTicked() ) {
@@ -453,11 +478,6 @@ void Game::Iterate() {
 			}
 
 			m_camera_position = new_position;
-		}
-		if ( !m_scroller.IsRunning() ) {
-			if ( m_map_control.key_zooming != 0 ) {
-				SmoothScroll( m_map_control.key_zooming );
-			}
 		}
 
 		if ( is_camera_scale_updated ) {
@@ -547,17 +567,13 @@ sprite::InstancedSprite* Game::GetTerrainInstancedSprite( const backend::map::sp
 }
 
 void Game::CenterAtCoordinatePercents( const types::Vec2< float > position_percents ) {
-	const types::Vec2< float > position = {
-		m_map_data.range.percent_to_absolute.x.Clamp( position_percents.x ),
-		m_map_data.range.percent_to_absolute.y.Clamp( position_percents.y )
-	};
-	//Log( "Scrolling to percents " + position_percents.ToString() );
-	m_camera_position = {
-		GetFixedX( -position.x * m_camera_position.z * m_viewport.window_aspect_ratio ),
-		-position.y * m_camera_position.z * m_viewport.ratio.y * 0.707f,
-		m_camera_position.z
-	};
-	UpdateCameraPosition();
+	if ( !m_map_data.width || !m_map_data.height ) { return; }
+	m_minimap_frame_visible = true;
+	const auto [ x, y ] = viewport::WorldMapTile( position_percents.x, position_percents.y, m_map_data.width, m_map_data.height );
+	m_zoom.Focus( x, y );
+	auto tc = GetTileWindowCoordinates( m_tm->GetTile( x, y ) );
+	m_scroller.Stop();
+	SetCameraPosition( { -tc.x, -tc.y, m_camera_position.z } );
 }
 
 void Game::SetCameraPosition( const types::Vec3 camera_position ) {
@@ -576,10 +592,63 @@ void Game::SetCameraPosition( const types::Vec3 camera_position ) {
 	}
 }
 
+bool Game::ZoomMap( std::string_view command ) {
+	if ( command == "center" && m_is_initialized ) {
+		m_minimap_frame_visible = true;
+		auto* selected = m_um->GetSelectedUnit();
+		auto* tile = selected ? selected->GetTile() : m_tm->GetSelectedTile();
+		if ( !tile ) { return false; }
+		ScrollToTile( tile, true );
+		return true;
+	}
+	const bool was_overview = m_zoom.Overview();
+	if ( !m_is_initialized || ( command != "resize" && !m_zoom.Apply( command ) ) ) { return false; }
+	if ( m_scroller.IsRunning() ) {
+		m_camera_position = m_scroller.GetTargetPosition();
+		m_scroller.Stop();
+	}
+	if ( command != "resize" ) { m_minimap_frame_visible = true; }
+	const float scale = static_cast< float >( m_zoom.Pitch() ) / m_viewport.window_height;
+	const float ratio = scale / m_camera_position.z;
+	m_camera_position.x *= ratio;
+	m_camera_position.y *= ratio;
+	m_camera_position.z = scale;
+	UpdateCameraRange();
+	UpdateMapInstances();
+	m_bm->RefreshMapAppearance();
+	if ( was_overview != m_zoom.Overview() ) {
+		m_um->RefreshZoomBadges();
+		if ( m_zoom.Overview() ) { HideTileSelector(); }
+		else if ( m_tm->GetSelectedTile() && !m_um->GetSelectedUnit() ) { ShowTileSelector(); }
+	}
+	else if ( auto* selected = m_um->GetSelectedUnit() ) {
+		selected->RefreshZoomBadge();
+	}
+	return true;
+}
+
+void Game::SetMapGrid( std::vector< size_t > known, bool regular, bool ocean, bool bases ) {
+	if ( !m_is_initialized ) { return; }
+	if ( m_grid_actor ) {
+		RemoveActor( m_grid_actor );
+		m_grid_actor = nullptr;
+	}
+	if ( regular || bases ) {
+		m_grid_actor = viewport::CreateMapGrid( *m_tm, m_map_data.width, m_map_data.height, known, regular, ocean, bases, m_zoom.Pitch() );
+		if ( m_grid_actor ) { AddActor( m_grid_actor ); }
+	}
+}
+
+void Game::SetBaseNames( bool show ) {
+	m_show_base_names = show;
+	if ( m_bm ) { m_bm->RefreshMapAppearance(); }
+}
+
 bool Game::FocusOwnedBase( size_t id, types::Vec2< float >& screen ) {
 	const auto* base = m_bm ? m_bm->GetBaseById( id ) : nullptr;
 	if ( !m_is_initialized || !m_camera || !base || !base->IsOwned() ) { return false; }
 	const auto* tile = base->GetTile();
+	m_zoom.Focus( tile->GetCoords().x, tile->GetCoords().y );
 	const auto target = GetTileWindowCoordinates( tile );
 	m_scroller.Stop();
 	SetCameraPosition( { -target.x, -target.y, m_camera_position.z } );
@@ -635,48 +704,43 @@ void Game::UpdateViewport() {
 
 void Game::UpdateCameraPosition() {
 
-	// prevent vertical scrolling outside viewport
-	if ( m_camera_position.y < m_camera_range.min.y ) {
-		m_camera_position.y = m_camera_range.min.y;
-	}
-	if ( m_camera_position.y > m_camera_range.max.y ) {
-		m_camera_position.y = m_camera_range.max.y;
-		if ( m_camera_position.y < m_camera_range.min.y ) {
-			m_camera_position.y = ( m_camera_range.min.y + m_camera_range.max.y ) / 2;
-		}
-	}
+	// Keep the logical target across zooms, including when the map fits
+	// entirely inside the window. Clamp the painted view independently.
+	const float extent = m_map_data.height * m_camera_position.z * m_viewport.ratio.y / 8;
+	m_camera_position.y = std::clamp( m_camera_position.y, -extent, extent );
+	const float view_y = std::clamp( m_camera_position.y, m_camera_range.min.y, m_camera_range.max.y );
 
 	if ( !m_scroller.IsRunning() ) {
 		FixCameraX();
 	}
 
+	const auto layout = m_zoom.Layout( m_viewport.window_width, m_viewport.window_height,
+									   m_map_data.width, m_map_data.height );
+	const float anchor_x = layout.anchor_x / m_viewport.window_width;
+	const float anchor_y = layout.anchor_y / m_viewport.height;
 	m_camera->SetPosition(
-		{
-			( 0.5f + m_camera_position.x ) / m_viewport.window_aspect_ratio,
-			( 0.5f + m_camera_position.y ) / m_viewport.ratio.y + backend::map::s_consts.tile.scale.z * m_camera_position.z / 1.414f, // TODO: why 1.414?
-			( 0.5f + m_camera_position.y ) / m_viewport.ratio.y + m_camera_position.z
-		}
-	);
+		{ ( anchor_x + ( m_zoom.Overview() ? 0.0f : m_camera_position.x ) ) / m_viewport.window_aspect_ratio,
+		  ( anchor_y + view_y ) / m_viewport.ratio.y + backend::map::s_consts.tile.scale.z * m_camera_position.z * 0.5f,
+		  ( anchor_y + view_y ) / m_viewport.ratio.y + m_camera_position.z } );
 
-	const types::Vec2< float >& percents = {
+	types::Vec2< float > percents = {
 		1.0f - m_map_data.range.percent_to_absolute.x.Unclamp( m_camera_position.x / m_camera_position.z / m_viewport.window_aspect_ratio ),
-		1.0f - m_map_data.range.percent_to_absolute.y.Unclamp( m_camera_position.y / m_camera_position.z / m_viewport.ratio.y / 0.707f )
-	};
-	const types::Vec2< float >& zoom = {
-		2.0f / ( (float)( m_map_data.width ) * m_camera_position.z * m_viewport.window_aspect_ratio ),
-		2.0f / ( (float)( m_map_data.height ) * m_camera_position.z * m_viewport.ratio.y * 0.707f ),
-	};
-	m_widgets.Minimap->SetMinimapSelection( percents, zoom );
+		1.0f - m_map_data.range.percent_to_absolute.y.Unclamp( m_camera_position.y / m_camera_position.z / m_viewport.ratio.y / 0.5f ) };
+	if ( m_zoom.Target() ) {
+		const auto& tile = *m_zoom.Target();
+		percents = { float( tile.x ) / m_map_data.width, float( tile.y ) / m_map_data.height };
+	}
+	const auto frame = viewport::OverviewFrame( m_viewport.window_width, m_viewport.window_height, m_zoom.Pitch(),
+												m_map_data.width, m_map_data.height, percents.x, percents.y );
+	const types::Vec2< float > span = m_minimap_frame_visible && !m_zoom.Overview() ? types::Vec2< float >{ frame[ 2 ], frame[ 3 ] } : types::Vec2< float >{};
+	m_widgets.Minimap->SetMinimapSelection( { frame[ 0 ], frame[ 1 ] }, span );
 }
 
 void Game::UpdateCameraScale() {
 	m_camera->SetScale(
-		{
-			m_camera_position.z,
-			m_camera_position.z,
-			m_camera_position.z
-		}
-	);
+		{ m_camera_position.z,
+		  m_camera_position.z * std::sqrt( 0.5f ),
+		  m_camera_position.z * std::sqrt( 0.5f ) } );
 	//UpdateUICamera();
 }
 
@@ -686,15 +750,9 @@ void Game::UpdateCameraAngle() {
 }
 
 void Game::UpdateCameraRange() {
-	m_camera_range.min.z = 2.82f / ( m_map_data.height + 1 ) / m_viewport.ratio.y; // TODO: why 2.82?
-	m_camera_range.max.z = 0.22f; // TODO: fix camera z and allow to zoom in more
-	if ( m_camera_position.z < m_camera_range.min.z ) {
-		m_camera_position.z = m_camera_range.min.z;
-	}
-	if ( m_camera_position.z > m_camera_range.max.z ) {
-		m_camera_position.z = m_camera_range.max.z;
-	}
-	m_camera_range.max.y = ( m_camera_position.z - m_camera_range.min.z ) * ( m_map_data.height + 1 ) * m_viewport.ratio.y * 0.1768f; // TODO: why 0.1768?
+	m_camera_range.min.z = 8.0f / m_viewport.window_height;
+	m_camera_range.max.z = 200.0f / m_viewport.window_height;
+	m_camera_range.max.y = std::max( 0.0f, ( m_map_data.height + 1 ) * m_camera_position.z * m_viewport.ratio.y / 8 - 0.5f );
 	m_camera_range.min.y = -m_camera_range.max.y;
 
 	//Log( "Camera range change: Z=[" + to_string( m_camera_range.min.z ) + "," + to_string( m_camera_range.max.z ) + "] Y=[" + to_string( m_camera_range.min.y ) + "," + to_string( m_camera_range.max.y ) + "], z=" + to_string( m_camera_position.z ) );
@@ -712,17 +770,7 @@ void Game::UpdateMapInstances() {
 
 	const float mhw = backend::map::s_consts.tile.scale.x * m_map_data.width / 2;
 
-	uint8_t instances_before_after = floor(
-		m_viewport.aspect_ratio
-			/
-				(
-					(float)m_map_data.width
-						/
-							m_map_data.height
-				)
-			/
-				2
-	) + 1;
+	uint8_t instances_before_after = m_zoom.Overview() ? 0 : floor( m_viewport.aspect_ratio / ( (float)m_map_data.width / m_map_data.height ) / 2 ) + 1;
 
 	for ( uint8_t i = instances_before_after ; i > 0 ; i-- ) {
 		instances.push_back(
@@ -999,11 +1047,25 @@ void Game::ProcessRequest( const FrontendRequest* request ) {
 
 				Log( "Updating tile: " + tile->GetCoords().ToString() );
 				tile->Update( tile_data );
+				m_tm->SetLandmark( tile, tile_data.landmark );
 				if ( m_tm->GetSelectedTile() == tile ) { UpdateTilePreview( tile ); }
 			}
 			break;
 		}
+		case FrontendRequest::FR_HOTSEAT_HANDOFF: {
+			DeselectTileOrUnit();
+			m_slot_index = request->data.hotseat.slot;
+			m_um->ChangeLocalSeat( m_slot_index );
+			m_bm->RefreshMapAppearance();
+			Trigger( m_game, "hotseat_handoff", {} );
+			break;
+		}
 		case FrontendRequest::FR_TURN_STATUS: {
+			if ( m_slot_index != request->data.turn_status.slot ) {
+				m_slot_index = request->data.turn_status.slot;
+				m_um->ChangeLocalSeat();
+				m_bm->RefreshMapAppearance();
+			}
 			m_turn_status = request->data.turn_status.status;
 			bool is_turn_active = m_turn_status == backend::turn::TS_TURN_ACTIVE || m_turn_status == backend::turn::TS_TURN_COMPLETE;
 			if ( m_is_turn_active != is_turn_active ) {
@@ -1078,11 +1140,16 @@ void Game::ProcessRequest( const FrontendRequest* request ) {
 			AbortAnimation( request->data.animation_abort.running_animation_id );
 			break;
 		}
+		case FrontendRequest::FR_TILE_CENTER: {
+			ScrollToTile( m_tm->GetTile( request->data.tile_select.x, request->data.tile_select.y ), true );
+			break;
+		}
 		case FrontendRequest::FR_TILE_SELECT: {
 			auto* const tile = m_tm->GetTile( request->data.tile_select.x, request->data.tile_select.y );
 			ASSERT( tile, "tile not found" );
 			m_tile_at_query_purpose = backend::TQP_TILE_SELECT;
 			SelectTileOrUnit( tile, 0 );
+			if ( request->data.tile_select.center ) { ScrollToTile( tile, true ); }
 			break;
 		}
 		case FrontendRequest::FR_UNIT_SELECT: {
@@ -1114,6 +1181,10 @@ void Game::ProcessRequest( const FrontendRequest* request ) {
 		}
 		case FrontendRequest::FR_UNIT_SPAWN: {
 			const auto& d = request->data.unit_spawn;
+			if ( d.slot_index == backend::unit::PLANET_OWNER && !m_slots.contains( d.slot_index ) ) {
+				DefineSlot( d.slot_index, nullptr );
+				m_um->DefineSlotBadges( d.slot_index, nullptr );
+			}
 			const auto& tc = d.tile_coords;
 			const auto& rc = d.render_coords;
 			m_um->SpawnUnit(
@@ -1147,23 +1218,19 @@ void Game::ProcessRequest( const FrontendRequest* request ) {
 			ASSERT( unit, "unit is null" );
 			unit->SetMovement( d.movement );
 			unit->SetHealth( d.health );
+			unit->SetMorale( d.morale, *d.morale_string );
 			unit->SetOrder( d.order );
 			const auto& c = unit->GetTile()->GetCoords();
 			if ( d.tile_coords.x != c.x || d.tile_coords.y != c.y ) {
-				/*MoveUnit(
-					unit,
-					GetTile(
-						{
-							d.tile_coords.x,
-							d.tile_coords.y
-						}
-					), {
-						d.render_coords.x,
-						d.render_coords.y,
-						d.render_coords.z,
-					}
-				);*/
-				THROW( "deprecated, shouldnt be here" );
+				if ( !unit->IsPlanetOwned() && !unit->IsProbeTeam() ) { THROW( "Unexpected unit relocation outside movement transport" ); }
+				auto* previous = unit->GetTile();
+				auto* destination = m_tm->GetTile( { d.tile_coords.x, d.tile_coords.y } );
+				unit->SetTile( destination );
+				unit->Refresh();
+				RenderTile( previous, m_um->GetSelectedUnit() );
+				RenderTile( destination, m_um->GetSelectedUnit() );
+				RefreshSelectedTileIf( previous, m_um->GetSelectedUnit() );
+				RefreshSelectedTileIf( destination, m_um->GetSelectedUnit() );
 			}
 			else {
 				unit->Refresh();
@@ -1223,6 +1290,7 @@ void Game::ProcessRequest( const FrontendRequest* request ) {
 			auto* base = m_bm->GetBaseById( d.base_id );
 			ASSERT( base, "base is null" );
 			base->SetName( *d.name );
+			base->SetProductionCaption( *d.production_caption );
 			// TODO: update slot index
 			if ( base->GetFaction()->m_id != *d.faction_id ) {
 				THROW( "TODO: UPDATE FACTION" );
@@ -1415,6 +1483,8 @@ void Game::Initialize(
 			auto* tile = m_tm->GetTile( x, y );
 			//Log( "Initializing tile: " + tile->GetCoords().ToString() );
 			tile->Update( tiles->at( y * m_map_data.width + x / 2 ), tile_states->at( y * m_map_data.width + x / 2 ) );
+			const auto label = m_game->GetMap()->GetTilesPtr()->landmarks.Get( y * ( m_map_data.width / 2 ) + x / 2 );
+			if ( !label.empty() ) { m_tm->SetLandmark( tile, label ); }
 		}
 	}
 
@@ -1449,24 +1519,16 @@ void Game::Initialize(
 				}
 			}
 
-			// ignore out-of-viewport events
+			// End an edge pan when the pointer leaves the map for the HUD.
 			if ( event.flags & input::EF_MOUSE && (
 				event.data.mouse.x > m_viewport.width ||
 					event.data.mouse.y > m_viewport.height
 			) ) {
+				if ( event.type == input::EV_MOUSE_MOVE ) { m_map_control.edge_scrolling.timer.Stop(); }
 				return false;
 			}
 
 			switch ( event.type ) {
-				case input::EV_KEY_UP: {
-					if ( event.data.key.key == 'z' || event.data.key.key == 'x' ) {
-						if ( m_map_control.key_zooming ) {
-							m_map_control.key_zooming = 0;
-							m_scroller.Stop();
-						}
-					}
-					break;
-				}
 				case input::EV_MOUSE_MOVE: {
 					const auto& c = event.data.mouse;
 
@@ -1482,6 +1544,8 @@ void Game::Initialize(
 						};
 						types::Vec2< float > drag = current_drag_position - m_map_control.last_drag_position;
 
+						m_zoom.ClearTarget();
+						m_minimap_frame_visible = true;
 						m_camera_position.x += (float)drag.x;
 						m_camera_position.y += (float)drag.y;
 						UpdateCameraPosition();
@@ -1489,36 +1553,33 @@ void Game::Initialize(
 						m_map_control.last_drag_position = current_drag_position;
 					}
 					else {
-						if ( !m_map_control.mouse_buttons_pressed && g_engine->GetGraphics()->IsFullscreen() ) { // edge scrolling only usable when not dragging and in fullscreen
+						if ( !m_map_control.mouse_buttons_pressed && edge_scroll_enabled ) {
 							const ssize_t edge_distance = m_viewport.is_fullscreen
 								? Game::s_consts.map_scroll.static_scrolling.edge_distance_px.fullscreen
 								: Game::s_consts.map_scroll.static_scrolling.edge_distance_px.windowed;
 							if ( c.x < edge_distance ) {
-								m_map_control.edge_scrolling.speed.x = Game::s_consts.map_scroll.static_scrolling.speed.x;
+								m_map_control.edge_scrolling.direction.x = -1;
 							}
 							else if ( c.x >= m_viewport.window_width - edge_distance ) {
-								m_map_control.edge_scrolling.speed.x = -Game::s_consts.map_scroll.static_scrolling.speed.x;
+								m_map_control.edge_scrolling.direction.x = 1;
 							}
 							else {
-								m_map_control.edge_scrolling.speed.x = 0;
+								m_map_control.edge_scrolling.direction.x = 0;
 							}
 							if ( c.y <= edge_distance ) {
-								m_map_control.edge_scrolling.speed.y = Game::s_consts.map_scroll.static_scrolling.speed.y;
+								m_map_control.edge_scrolling.direction.y = -1;
 							}
 							else if ( c.y >= m_viewport.window_height - edge_distance ) {
-								m_map_control.edge_scrolling.speed.y = -Game::s_consts.map_scroll.static_scrolling.speed.y;
+								m_map_control.edge_scrolling.direction.y = 1;
 							}
 							else {
-								m_map_control.edge_scrolling.speed.y = 0;
+								m_map_control.edge_scrolling.direction.y = 0;
 							}
 						}
 						else {
-							m_map_control.edge_scrolling.speed = {
-								0.0f,
-								0.0f
-							};
+							m_map_control.edge_scrolling.direction = {};
 						}
-						if ( m_map_control.edge_scrolling.speed ) {
+						if ( m_map_control.edge_scrolling.direction ) {
 							if ( !m_map_control.edge_scrolling.timer.IsRunning() ) {
 								//Log( "Edge scrolling started" );
 								m_map_control.edge_scrolling.timer.SetInterval( Game::s_consts.map_scroll.static_scrolling.scroll_step_ms );
@@ -1546,31 +1607,45 @@ void Game::Initialize(
 
 	m_global_handlers.after = m_ui->AddGlobalHandler(
 		ui::UI::GH_AFTER, EH( this, game ) {
+		// End an edge pan when the pointer leaves the map for the HUD.
+		if ( event.flags & input::EF_MOUSE && ( event.data.mouse.x > m_viewport.width || event.data.mouse.y > m_viewport.height ) ) {
+			if ( event.type == input::EV_MOUSE_MOVE ) { m_map_control.edge_scrolling.timer.Stop(); }
+			return false;
+		}
 
-			// ignore out-of-viewport events
-			if ( event.flags & input::EF_MOUSE && (
-				event.data.mouse.x > m_viewport.width ||
-					event.data.mouse.y > m_viewport.height
-			) ) {
-				return false;
+		if ( game->HasNamedHandlers( "combat_map_order" ) ) {
+			if ( event.type == input::EV_MOUSE_DOWN && event.data.mouse.button == input::MB_LEFT ) {
+				m_order_dragging = true;
+				QueueOrderPointer( backend::TQP_ORDER_START, event.data.mouse.x, event.data.mouse.y );
+				return true;
 			}
+			if ( m_order_dragging && event.type == input::EV_MOUSE_MOVE ) {
+				QueueOrderPointer( backend::TQP_ORDER_PREVIEW, event.data.mouse.x, event.data.mouse.y );
+				return true;
+			}
+			if ( m_order_dragging && event.type == input::EV_KEY_DOWN && event.data.key.code == input::K_SPACE ) {
+				const auto& p = m_order_pointer_queue.empty() ? m_order_pointer : m_order_pointer_queue.back();
+				QueueOrderPointer( backend::TQP_ORDER_WAYPOINT, p.x, p.y );
+				return true;
+			}
+			if ( m_order_dragging && event.type == input::EV_MOUSE_UP && event.data.mouse.button == input::MB_LEFT ) {
+				m_order_dragging = false;
+				QueueOrderPointer( backend::TQP_ORDER_RELEASE, event.data.mouse.x, event.data.mouse.y );
+				return true;
+			}
+		}
+		else { m_order_dragging = false; }
 
-			switch ( event.type ) {
-				case input::EV_KEY_DOWN: {
-					// Text fields and modal controls own their keys first.
-					// Zoom applies only when the DOM leaves a map key unhandled.
-					if ( event.data.key.key == 'z' || event.data.key.key == 'x' ) {
-						m_map_control.key_zooming = event.data.key.key == 'z' ? 1 : -1;
-						return true;
-					}
-					if ( !event.data.key.modifiers ) {
-						auto* selected_tile = m_tm->GetSelectedTile();
-						if ( selected_tile ) {
+		switch ( event.type ) {
+			case input::EV_KEY_DOWN: {
+				if ( !event.data.key.modifiers ) {
+					auto* selected_tile = m_tm->GetSelectedTile();
+					if ( selected_tile ) {
 
-							bool is_tile_selected = false;
-							backend::map::tile::direction_t td = backend::map::tile::D_NONE;
+						bool is_tile_selected = false;
+						backend::map::tile::direction_t td = backend::map::tile::D_NONE;
 
-							switch ( event.data.key.code ) {
+						switch ( event.data.key.code ) {
 #define X( _key, _altkey, _direction ) \
                         case ::input::_key: \
                         case ::input::_altkey: { \
@@ -1579,74 +1654,83 @@ void Game::Initialize(
                             m_tile_at_query_purpose = backend::TQP_TILE_SELECT; \
                             break; \
                         }
-								X( K_LEFT, K_KP_LEFT, D_W )
-								X( K_UP, K_KP_UP, D_N )
-								X( K_RIGHT, K_KP_RIGHT, D_E )
-								X( K_DOWN, K_KP_DOWN, D_S )
-								X( K_HOME, K_KP_LEFT_UP, D_NW )
-								X( K_END, K_KP_LEFT_DOWN, D_SW )
-								X( K_PAGEUP, K_KP_RIGHT_UP, D_NE )
-								X( K_PAGEDOWN, K_KP_RIGHT_DOWN, D_SE )
+							X( K_LEFT, K_KP_LEFT, D_W )
+							X( K_UP, K_KP_UP, D_N )
+							X( K_RIGHT, K_KP_RIGHT, D_E )
+							X( K_DOWN, K_KP_DOWN, D_S )
+							X( K_HOME, K_KP_LEFT_UP, D_NW )
+							X( K_END, K_KP_LEFT_DOWN, D_SW )
+							X( K_PAGEUP, K_KP_RIGHT_UP, D_NE )
+							X( K_PAGEDOWN, K_KP_RIGHT_DOWN, D_SE )
 #undef X
-								case input::K_W:
-								case input::K_TAB: {
-									m_um->WaitForNextUnit();
-									break;
-								}
-								case input::K_SPACE: {
-									auto* unit = m_um->GetSelectedUnit();
-									if ( unit ) {
-										const auto unit_id = unit->GetId();
-										m_glsmac->WithGSE(
-											[ game, unit_id ]( GSE_CALLABLE ) {
-												// A consumed unit can remain selected until its
-												// frontend despawn packet arrives. Ignore stale input.
-												if ( !game->GetUM() || !game->GetUM()->GetUnit( unit_id ) ) { return; }
-												game->Event(
-													GSE_CALL, "unit_skip_turn", {
-														{ "unit_id", VALUE( gse::value::Int,, unit_id ) },
-													}
-												);
-											}
-										);
-									}
-									break;
-								}
-								case input::K_ENTER: {
-									if ( m_turn_status == backend::turn::TS_TURN_COMPLETE ) {
-										CompleteTurn();
-										break;
-									}
-									break;
-								}
-								default: {
-									// nothing
-								}
-							}
-
-							if ( is_tile_selected ) {
-								auto* tile = selected_tile->GetNeighbour( td );
-								auto* selected_unit = m_um->GetSelectedUnit();
-
-								if ( !selected_unit ) {
-									SelectTileOrUnit( tile );
-									ScrollToTile( tile, false );
+							case input::K_BACKSPACE: {
+								auto* previous = m_um->GetPreviouslyDeselectedUnit();
+								auto* current = m_um->GetSelectedUnit();
+								if ( current || previous ) {
+									auto* home = ( current ? current : previous )->GetTile();
+									m_tile_at_query_purpose = backend::TQP_TILE_SELECT;
+									SelectTileOrUnit( home );
 									return true;
 								}
-								else {
-									// try moving unit to tile
-									const auto& dst_tile = selected_unit->GetTile()->GetNeighbour( td );
-									std::unordered_map< size_t, unit::Unit* > foreign_units = {};
-									for ( const auto& it : dst_tile->GetUnits() ) {
-										const auto& unit = it.second;
-										if ( !unit->IsOwned() ) { // TODO: pacts
-											// TODO: skip units of treaty/truce faction?
-											foreign_units.insert( it );
-										}
+								break;
+							}
+							case input::K_W:
+							case input::K_TAB: {
+								m_um->WaitForNextUnit();
+								break;
+							}
+							case input::K_SPACE: {
+								auto* unit = m_um->GetSelectedUnit();
+								if ( unit ) {
+									const auto unit_id = unit->GetId();
+									m_glsmac->WithGSE(
+										[ game, unit_id ]( GSE_CALLABLE ) {
+											// A consumed unit can remain selected until its
+											// frontend despawn packet arrives. Ignore stale input.
+											if ( !game->GetUM() || !game->GetUM()->GetUnit( unit_id ) ) { return; }
+											game->Event(
+												GSE_CALL, "unit_skip_turn", {
+																				{ "unit_id", VALUE( gse::value::Int, , unit_id ) },
+																			} );
+										} );
+								}
+								break;
+							}
+							case input::K_ENTER: {
+								if ( m_turn_status == backend::turn::TS_TURN_COMPLETE ) {
+									CompleteTurn();
+									break;
+								}
+								break;
+							}
+							default: {
+								// nothing
+							}
+						}
+
+						if ( is_tile_selected ) {
+							auto* tile = selected_tile->GetNeighbour( td );
+							auto* selected_unit = m_um->GetSelectedUnit();
+
+							if ( !selected_unit ) {
+								SelectTileOrUnit( tile );
+								ScrollToTile( tile, false );
+								return true;
+							}
+							else {
+								// try moving unit to tile
+								const auto& dst_tile = selected_unit->GetTile()->GetNeighbour( td );
+								std::unordered_map< size_t, unit::Unit* > foreign_units = {};
+								for ( const auto& it : dst_tile->GetUnits() ) {
+									const auto& unit = it.second;
+									if ( !unit->IsOwned() && !unit->IsConcealed() ) {// TODO: pacts
+										// TODO: skip units of treaty/truce faction?
+										foreign_units.insert( it );
 									}
-									const auto unit_id = selected_unit->GetId();
-									const auto target_coords = tile->GetCoords();
-									const auto defender_id = foreign_units.empty() ? size_t( 0 ) : tile::Tile::GetUnitsOrder( foreign_units ).front();
+								}
+								const auto unit_id = selected_unit->GetId();
+								const auto target_coords = dst_tile->GetCoords();
+								const auto defender_id = foreign_units.empty() ? size_t( 0 ) : tile::Tile::GetUnitsOrder( foreign_units ).front();
 									m_glsmac->WithGSE(
 										[ game, unit_id, target_coords, defender_id ]( GSE_CALLABLE ) {
 											const auto* um = game->GetUM();
@@ -1654,6 +1738,25 @@ void Game::Initialize(
 											auto* unit = um->GetUnit( unit_id );
 											if ( !unit ) { return; }
 											auto* dst_tile = game->GetMap()->GetTile( target_coords.x, target_coords.y );
+											if ( unit->m_def->m_id == "ProbeTeam" && dst_tile->base && dst_tile->base->m_owner != unit->m_owner ) {
+												game->Event( GSE_CALL, "probe_operations", {
+																							   { "action", VALUE( gse::value::String, , "begin" ) },
+																							   { "unit_id", VALUE( gse::value::Int, , unit_id ) },
+																							   { "base_id", VALUE( gse::value::Int, , dst_tile->base->m_id ) },
+																							   { "turn", VALUE( gse::value::Int, , game->GetTurnId() ) },
+																						   } );
+												return;
+											}
+											if ( unit->m_def->m_id == "ProbeTeam" && defender_id ) {
+												game->Event( GSE_CALL, "probe_operations", {
+																							   { "action", VALUE( gse::value::String, , "field" ) },
+																							   { "unit_id", VALUE( gse::value::Int, , unit_id ) },
+																							   { "target_id", VALUE( gse::value::Int, , defender_id ) },
+																							   { "base_id", VALUE( gse::value::Int, , 0 ) },
+																							   { "turn", VALUE( gse::value::Int, , game->GetTurnId() ) },
+																						   } );
+												return;
+											}
 											if ( !defender_id ) {
 												game->Event(
 													GSE_CALL, "move_unit", {
@@ -1665,23 +1768,30 @@ void Game::Initialize(
 											else {
 												auto* defender = um->GetUnit( defender_id );
 												if ( !defender || defender->GetTile() != dst_tile ) { return; }
-												game->Event(
-													GSE_CALL, "attack_unit", {
-														{ "attacker", unit->Wrap( GSE_CALL ) },
-														{ "defender", defender->Wrap( GSE_CALL ) },
-													}
-												);
+												const bool interactive = !game->GetState()->m_connection && game->GetState()->m_settings.local.game_mode == backend::settings::LocalSettings::GM_SINGLEPLAYER && game->HasNamedHandlers( "combat_presentation" );
+												const bool conventional = unit->m_def->GetCombat().offense > 0 && defender->m_def->GetCombat().defense > 0;
+												if ( !interactive && conventional && game->HasNamedHandlers( "field_encounter" ) ) {
+													game->Trigger( GSE_CALL, "field_encounter", ARGS_F( unit_id, defender_id ) {
+														{ "unit_id", VALUE( gse::value::Int,, unit_id ) }, { "target", VALUE( gse::value::Int,, defender_id ) },
+													};
+												} );
+												return;
 											}
-										}
+											game->Event(
+												GSE_CALL, interactive ? "combat_approach" : "attack_unit", {
+																											   { "attacker", unit->Wrap( GSE_CALL ) },
+																											   { "defender", defender->Wrap( GSE_CALL ) },
+																										   } );
+											}
+							}
 									);
 
 									return true;
-								}
-							}
 						}
 					}
-					break;
 				}
+			} break;
+		}
 				case input::EV_MOUSE_DOWN: {
 
 					const auto& c = event.data.mouse;
@@ -1693,6 +1803,13 @@ void Game::Initialize(
 								c.x,
 								c.y
 							); // async
+							break;
+						}
+						case input::MB_RIGHT: {
+							if ( m_is_turn_active ) {
+								m_context_pointer = { static_cast< int >( c.x ), static_cast< int >( c.y ) };
+								SelectTileAtPoint( backend::TQP_UNIT_CONTEXT, c.x, c.y );
+							}
 							break;
 						}
 						case input::MB_MIDDLE: {
@@ -1746,24 +1863,24 @@ void Game::Initialize(
 	};
 
 	SetCameraPosition(
-		{
-			0.0f,
-			-0.25f,
-			0.1f
-		}
-	);
+		{ 0.0f,
+		  -0.25f,
+		  static_cast< float >( m_zoom.Pitch() ) / m_viewport.window_height } );
 
 	UpdateCameraRange();
 	UpdateCameraScale();
 
 	g_engine->GetGraphics()->AddOnWindowResizeHandler(
 		this, RH( this ) {
+			const auto old_aspect = m_viewport.window_aspect_ratio;
+			const auto old_ratio = m_viewport.ratio.y;
 			UpdateViewport();
-			UpdateCameraRange();
+			m_camera_position.x *= m_viewport.window_aspect_ratio / old_aspect;
+			m_camera_position.y *= m_viewport.ratio.y / old_ratio;
+			ZoomMap( "resize" );
 			UpdateMapInstances();
 			UpdateMinimap();
-		}
-	);
+		} );
 	m_is_resize_handler_set = true;
 
 	ResetMapState();
@@ -1777,6 +1894,8 @@ void Game::Deinitialize() {
 	ASSERT( m_is_initialized, "not initialized" );
 
 	m_is_initialized = false;
+	m_zoom.ClearTarget();
+	m_minimap_frame_visible = false;
 	if ( m_render_resources ) {
 		g_engine->GetGraphics()->NoRender( [ this ]() { m_render_resources->active.store( false ); } );
 		m_render_resources.reset();
@@ -1840,6 +1959,7 @@ void Game::Deinitialize() {
 		DELETE( it.second );
 	}
 	m_actors_map.clear();
+	m_grid_actor = nullptr;
 
 #define x( _obj ) \
     if ( _obj ) { \
@@ -1882,10 +2002,32 @@ void Game::SelectTileAtPoint( const backend::tile_query_purpose_t tile_query_pur
 void Game::SelectTileOrUnit( tile::Tile* tile, const size_t selected_unit_id ) {
 
 	ASSERT( m_tile_at_query_purpose != backend::TQP_NONE, "tile query purpose not set" );
+	if ( m_tile_at_query_purpose == backend::TQP_UNIT_CONTEXT ) {
+		m_tile_at_query_purpose = backend::TQP_NONE;
+		if ( auto* base = tile->GetBase(); base && base->IsOwned() && m_game->HasNamedHandlers( "base_context" ) ) {
+			const auto id = base->GetId();
+			const auto point = m_context_pointer;
+			Trigger( m_game, "base_context", ARGS_F( id, point ) {
+				{ "base_id", VALUE( gse::value::Int,, id ) },
+				{ "x", VALUE( gse::value::Int,, point.x ) }, { "y", VALUE( gse::value::Int,, point.y ) },
+			};
+		} );
+	}
+	else if ( auto* selected = m_um->GetSelectedUnit() ) {
+		const auto id = selected->GetId();
+		const auto coords = tile->GetCoords();
+			Trigger( m_game, "unit_context", ARGS_F( id, coords ) {
+				{ "unit_id", VALUE( gse::value::Int,, id ) },
+				{ "x", VALUE( gse::value::Int,, coords.x ) }, { "y", VALUE( gse::value::Int,, coords.y ) },
+			};
+	} );
+}
+return;
+}
 	if ( m_tile_at_query_purpose == backend::TQP_OBJECT_SELECT ) {
 		const auto& coordinates = tile->GetCoords();
 		auto* native_tile = m_game->GetMap()->GetTile( coordinates.x, coordinates.y );
-		if ( backend::ConsumeTileTarget( m_game, native_tile, m_tile_at_query_purpose ) ) {
+		if ( backend::ConsumeTileTarget( m_game, native_tile, m_tile_at_query_purpose ) || ( m_um->GetSelectedUnit() && tile->GetUnits().empty() && !tile->GetBase() ) ) {
 			m_tile_at_query_purpose = backend::TQP_NONE;
 			return;
 		}
@@ -2012,8 +2154,7 @@ const types::Vec2< float > Game::GetTileWindowCoordinates( const tile::Tile* til
 	const auto& c = tile->GetRenderData().coords;
 	return {
 		c.x * m_viewport.window_aspect_ratio * m_camera_position.z,
-		( c.y - ( c.z - 2.0f ) ) * m_viewport.ratio.y * m_camera_position.z / 1.414f
-	};
+		( c.y - ( c.z - 2.0f ) ) * m_viewport.ratio.y * m_camera_position.z * 0.5f };
 }
 
 void Game::ScrollTo( const types::Vec3& target ) {
@@ -2028,6 +2169,8 @@ void Game::ScrollTo( const types::Vec3& target ) {
 }
 
 void Game::ScrollToTile( const tile::Tile* tile, bool center_on_tile ) {
+	if ( center_on_tile ) { m_zoom.Focus( tile->GetCoords().x, tile->GetCoords().y ); }
+	else { m_zoom.ClearTarget(); }
 
 	auto tc = GetTileWindowCoordinates( tile );
 
@@ -2101,6 +2244,13 @@ void Game::ScrollToTile( const tile::Tile* tile, bool center_on_tile ) {
 			);
 		}
 	}
+}
+
+void Game::QueueOrderPointer( backend::tile_query_purpose_t phase, int x, int y ) {
+	// Coalesce motion only. A waypoint followed immediately by button-up
+	// still requires two distinct terrain picks, in input order.
+	if ( phase == backend::TQP_ORDER_PREVIEW && !m_order_pointer_queue.empty() && m_order_pointer_queue.back().phase == phase ) { m_order_pointer_queue.pop_back(); }
+	m_order_pointer_queue.push_back( { phase, x, y } );
 }
 
 void Game::CancelTileAtRequest() {
@@ -2233,31 +2383,12 @@ void Game::SmoothScroll( const float scroll_value ) {
 
 void Game::SmoothScroll( const types::Vec2< float > position, const float scroll_value ) {
 
-	float speed = Game::s_consts.map_scroll.smooth_scrolling.zoom_speed * m_camera_position.z;
-
-	float new_z = m_camera_position.z + scroll_value * speed;
-
-	if ( new_z < m_camera_range.min.z ) {
-		new_z = m_camera_range.min.z;
-	}
-	if ( new_z > m_camera_range.max.z ) {
-		new_z = m_camera_range.max.z;
-	}
-
-	float diff = m_camera_position.z / new_z;
-
-	types::Vec2< float > m = {
-		m_clamp.x.Clamp( position.x ),
-		m_clamp.y.Clamp( position.y )
-	};
-
-	ScrollTo(
-		{
-			( m_camera_position.x - m.x ) / diff + m.x,
-			( m_camera_position.y - m.y ) / diff + m.y,
-			new_z
-		}
-	);
+	const float before = m_camera_position.z;
+	if ( scroll_value == 0 || !ZoomMap( scroll_value > 0 ? "in" : "out" ) ) { return; }
+	const float change = 1 - m_camera_position.z / before;
+	if ( change != 0 && ( m_clamp.x.Clamp( position.x ) != 0 || m_clamp.y.Clamp( position.y ) != 0 ) ) { m_zoom.ClearTarget(); }
+	SetCameraPosition( { m_camera_position.x + m_clamp.x.Clamp( position.x ) * change,
+						 m_camera_position.y + m_clamp.y.Clamp( position.y ) * change, m_camera_position.z } );
 }
 
 util::random::Random* Game::GetRandom() const {
@@ -2353,6 +2484,7 @@ const float Game::GetCloserX( const float x, const float ref_x ) const {
 
 void Game::ShowTileSelector() {
 	HideTileSelector();
+	if ( m_zoom.Overview() ) { return; }
 	NEW( m_actors.tile_selection, actor::TileSelection, m_tm->GetSelectedTile()->GetRenderData().selection_coords );
 	AddActor( m_actors.tile_selection );
 }

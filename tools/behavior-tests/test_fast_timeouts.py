@@ -22,12 +22,24 @@ def suite(name, declared=False):
 
 
 class TimeoutContractTests(unittest.TestCase):
-    def test_only_capacity_declares_headroom_and_native_case_bytes_are_unchanged(self):
+    def test_declared_budgets_and_capacity_case_bytes_are_unchanged(self):
         rows = fast.load_catalog(fast.DEFAULT_CATALOG)['suites']
-        declared = [row for row in rows if 'execution_timeout' in row]
-        self.assertEqual([row['id'] for row in declared], ['terraforming-cooperation-capacity'])
-        self.assertEqual(declared[0]['execution_timeout']['seconds'], 240)
-        self.assertEqual(hashlib.sha256((fast.ROOT / declared[0]['script']).read_bytes()).hexdigest(),
+        declared = {row['id']: row for row in rows if 'execution_timeout' in row}
+        self.assertEqual({name: row['execution_timeout']['seconds'] for name, row in declared.items()},
+                         {'ai-expansion-census': 240, 'ai-land-orders': 90, 'ai-opening-economy': 180,
+                          'ai-opening-variants': 150, 'ai-world-round': 120, 'automatic-end-turn': 120,
+                          'base-governor': 180, 'base-production-economy': 90, 'campaign-subactions': 120,
+                          'classic-city-reports': 240, 'compact-report-replay': 120,
+                          'compact-restart-replay': 120, 'editor-compact-replay': 120,
+                          'map-presentation': 120, 'scenario-editor': 120, 'screen-layout': 180,
+                          'stockpile-save': 90, 'terraform-automation': 180,
+                          'terraforming-controls-all': 300,
+                          'terraforming-cooperation-capacity': 240, 'unit-disband-authority': 180,
+                          'unit-disband-controls': 180, 'unit-recycling-controls': 180,
+                          'victory-conditions': 90, 'w12-world-locations': 150,
+                          'wave10-dogpile': 150, 'wave7-hotseat': 150, 'world-archive': 120})
+        capacity = declared['terraforming-cooperation-capacity']
+        self.assertEqual(hashlib.sha256((fast.ROOT / capacity['script']).read_bytes()).hexdigest(),
                          '70056250da9314593e04fa2be65536eea60b76284b28bf1d14a8f59e96732b81')
 
     def test_invalid_or_ambiguous_declared_budgets_are_rejected(self):

@@ -18,6 +18,9 @@
 #include "types/Buffer.h"
 
 namespace gse::tests::mocks { struct ProductionFixture; }
+namespace game::backend::persistence {
+struct SavedWorld;
+}
 
 namespace types {
 namespace texture {
@@ -152,6 +155,7 @@ private:
 	void ResetConstructionOwnersForImport();
 	friend class tile::TileManager;
 	friend struct gse::tests::mocks::ProductionFixture;
+	friend struct game::backend::persistence::SavedWorld;
 	// The native fixture exercises terrain coordinates and snapshot decoding
 	// without constructing texture/generation resources. Ordinary maps always
 	// initialize their rendering resources through the public constructor.

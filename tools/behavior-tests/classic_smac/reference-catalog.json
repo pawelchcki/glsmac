@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "references": [
+    {
+      "id": "classic-smac-core",
+      "cases": "cases/classic-smac-core.json",
+      "observations": "observations/smac-gog-classic-core.json"
+    },
+    {
+      "id": "classic-smac-combat",
+      "cases": "cases/classic-smac-combat.json",
+      "observations": "observations/smac-gog-classic-combat.json"
+    },
+    {
+      "id": "classic-smac-economy",
+      "cases": "cases/classic-smac-economy.json",
+      "observations": "observations/smac-gog-classic-economy.json"
+    },
+    {
+      "id": "classic-smac-tiles",
+      "cases": "cases/classic-smac-tiles.json",
+      "observations": "observations/smac-gog-classic-tiles.json"
+    }
+  ]
+}

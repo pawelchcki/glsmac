@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "references": [
+    {
+      "id": "base-lifecycle-satellites",
+      "cases": "cases/base-lifecycle-satellites.json",
+      "observations": "observations/smacx-gog-2.0-base-lifecycle-satellites.json"
+    },
+    {
+      "id": "base-lifecycle-specialists",
+      "cases": "cases/base-lifecycle-specialists.json",
+      "observations": "observations/smacx-gog-2.0-base-lifecycle-specialists.json"
+    },
+    {
+      "id": "base-lifecycle-commerce",
+      "cases": "cases/base-lifecycle-commerce.json",
+      "observations": "observations/smacx-gog-2.0-base-lifecycle-commerce.json"
+    },
+    {
+      "id": "base-lifecycle-capture",
+      "cases": "cases/base-lifecycle-capture.json",
+      "observations": "observations/smacx-gog-2.0-base-lifecycle-capture.json"
+    },
+    {
+      "id": "base-lifecycle-growth",
+      "cases": "cases/base-lifecycle-growth.json",
+      "observations": "observations/smacx-gog-2.0-base-lifecycle-growth.json"
+    }
+  ]
+}

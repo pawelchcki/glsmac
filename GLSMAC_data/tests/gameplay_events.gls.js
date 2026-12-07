@@ -180,8 +180,8 @@ const combat_cases = [
 	['attacker wins', 0.1, 0.1, 6, 6, true, true, [3.0, 0.0, 0.3], [[true, 0.1]], false, true, 3.0, 2.0],
 	['defender wins', 0.1, 0.1, 6, 6, true, true, [0.0, 2.0, 0.3], [[false, 0.1]], true, false, 3.0, 2.0],
 	['equal rolls harm both', 0.1, 0.1, 6, 6, true, true, [0.0, 0.0, 0.1, 0.1], [[true, 0.1], [false, 0.1]], true, true, 3.0, 2.0],
-	['low morale and sea powers', 0.1, 0.1, 0, 0, false, false, [1.0 / 7.0, 0.0, 0.2], [[true, 0.1]], false, true, 1.0 / 7.0, 1.0 / 7.0],
-	['mixed domain powers', 0.1, 0.1, 6, 6, false, true, [1.0, 2.0, 0.1], [[false, 0.1]], true, false, 1.0, 2.0],
+	['low morale and sea powers', 0.1, 0.1, 0, 0, false, false, [0.5, 0.0, 0.2], [[true, 0.1]], false, true, 0.5, 0.5],
+	['mixed domain powers', 0.1, 0.1, 6, 6, false, true, [0.0, 1.0, 0.1], [[false, 0.1]], true, false, 1.0, 1.0],
 	['alternate exchanges stop at death', 0.2, 0.3, 6, 6, true, true, [3.0, 0.0, 0.1, 0.0, 2.0, 0.3], [[true, 0.1], [false, 0.2]], true, false, 3.0, 2.0],
 	['dead attacker consumes no random', 0.0, 1.0, 6, 6, true, true, [], [], true, false, 3.0, 2.0],
 	['dead defender consumes no random', 1.0, 0.0, 6, 6, true, true, [], [], false, true, 3.0, 2.0],
@@ -280,21 +280,19 @@ behavior.scenario('spawn apply forwards descriptor and rollback despawns created
 	test.assert(state.spawned[0].tile.x == 2 && state.spawned[0].morale == 3 && state.spawned[0].health == 0.7);
 	spawn.rollback(e); test.assert(state.removed == [77]);
 });
-behavior.scenario('despawn rollback reconstructs manager descriptor and resolves owner and tile', () => {
-	const e = mocks.event([]);
-	const state = { spawned: [], removed: [], players: [], tiles: [] };
-	e.data.unit = { id: 88, def: 'LocustsOfChiron', owner: 4, tile: { x: 8, y: 3 }, morale: 2, health: 0.6 };
+behavior.scenario('despawn rollback restores the original unit, tile and orders', () => {
+	const e = mocks.event([]); const u = e.data.attacker;
+	u.id = 88; u.morale = 2; u.health = 0.6; u.order = 'SENTRY';
+	const owner = {id:4}; u.get_owner = () => { return owner; };
+	const state = {removed:0, descriptor:null}; const restored = mocks.unit(u.tile);
 	e.game.um = {
-		spawn_unit: (data) => { state.spawned :+ data; },
-		despawn_unit: (unit) => { state.removed :+ unit.id; },
+		spawn_unit:(data) => { state.descriptor = data; return restored; },
+		despawn_unit:(unit) => { state.removed = unit.id + 0; },
 	};
-	e.game.get_player = (owner) => { state.players :+ owner; return { id: owner }; };
-	e.game.tm = { get_tile: (x, y) => { state.tiles :+ [x, y]; return { x: x, y: y }; } };
 	e.applied = despawn.apply(e);
-	test.assert(state.removed == [88] && e.applied.unit.id == 88 && state.spawned == []);
+	test.assert(state.removed == 88 && e.applied.id == 88);
 	despawn.rollback(e);
-	test.assert(state.players == [4] && state.tiles == [[8, 3]] && #sizeof(state.spawned) == 1);
-	const descriptor = state.spawned[0];
-	test.assert(descriptor.id == 88 && descriptor.def == 'LocustsOfChiron' && descriptor.owner.id == 4);
-	test.assert(descriptor.tile.x == 8 && descriptor.tile.y == 3 && descriptor.morale == 2 && descriptor.health == 0.6);
+	const d = state.descriptor;
+	test.assert(d.id == 88 && d.def == u.get_def().id && d.owner == owner && d.tile == u.tile);
+	test.assert(d.morale == 2 && d.health == 0.6 && restored.get_order() == 'SENTRY');
 });

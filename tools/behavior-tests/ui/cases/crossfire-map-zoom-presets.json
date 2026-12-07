@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "name": "Original Alien Crossfire compact Standard and Full Map zoom controls",
+  "cases": [
+    {
+      "id": "crossfire-map-zoom-presets-800",
+      "algorithm": "ui.crossfire_map_zoom_presets.v1",
+      "input": {
+        "viewport": [800, 600],
+        "video_mode": 800,
+        "seed": 1,
+        "steps": [
+          {"id": "map", "view": "map"},
+          {"id": "key-full-out", "view": "map", "key": "ctrl+x", "expect_change": true},
+          {"id": "menu", "view": "menu", "control": "menu"},
+          {"id": "map-menu-before-standard-in", "view": "map-menu", "control": "map"},
+          {"id": "click-standard-in", "view": "menu", "control": "standard-zoom-in", "expect_change": true},
+          {"id": "map-menu-before-standard-out", "view": "map-menu", "control": "map"},
+          {"id": "click-standard-out", "view": "menu", "control": "standard-zoom-out", "expect_change": true},
+          {"id": "map-menu-before-full-in", "view": "map-menu", "control": "map"},
+          {"id": "click-full-in", "view": "menu", "control": "full-zoom-in", "expect_change": true},
+          {"id": "map-menu-before-full-out", "view": "map-menu", "control": "map"},
+          {"id": "click-full-out", "view": "menu", "control": "full-zoom-out", "expect_change": true},
+          {"id": "menu-closed", "view": "map", "control": "menu"},
+          {"id": "key-standard-in", "view": "map", "key": "shift+z", "expect_change": true},
+          {"id": "key-standard-out", "view": "map", "key": "shift+x", "expect_change": true},
+          {"id": "key-full-in", "view": "map", "key": "ctrl+z", "expect_change": true},
+          {"id": "key-full-out-repeated", "view": "map", "key": "ctrl+x", "expect_change": true}
+        ]
+      }
+    }
+  ]
+}

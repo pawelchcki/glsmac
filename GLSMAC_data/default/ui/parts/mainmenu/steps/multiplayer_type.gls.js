@@ -1,9 +1,10 @@
 return (i) => {
 	let choices = null;
+	const layout = #js_call('ui/world-layout','multiplayer',{width:i.ui.get_width(),role:false});
 	i.popup.show({
-		title: 'Multiplayer Setup',
-		width: 480,
-		height: 140,
+		title: 'Multiplayer Setup', cancel_scope: 'multiplayer',
+		width: layout.width,
+		height: layout.height,
 		generator: (body) => {
 			body.text({
 				class: 'popup-text',
@@ -20,13 +21,14 @@ return (i) => {
 				itemheight: 19,
 				itempadding: 1,
 				items: [
-					['simple_tcpip', 'Simple Internet TCP/IP Connection'],
+					['simple_tcpip', 'Internet TCP/IP Connection for DirectPlay'],
+					['ipx', 'IPX Connection for DirectPlay'],
+					['modem', 'Modem Connection for DirectPlay'],
+					['serial', 'Serial Connection for DirectPlay'],
 					['hotseat', 'Hotseat/Play-by-Email'],
 				],
 			});
-			if (i.settings.local.network_type != 'none') {
-				choices.value = i.settings.local.network_type;
-			}
+			choices.value = 'simple_tcpip';
 		},
 		buttons: [
 			{
@@ -36,12 +38,14 @@ return (i) => {
 					is_ok: true,
 				},
 				onclick: (x) => {
-					i.settings.local.network_type = choices.value;
-					if (i.settings.local.network_type == 'simple_tcpip') {
-						i.steps.multiplayer_role(i);
-					} else {
-						i.steps.notimpl(i);
+					if (choices.value == 'hotseat') {
+						i.settings.local.network_type = 'hotseat';
+						i.popup.complete(); i.sliding.manager.select(4);
+						#include('hotseat')(i); return true;
 					}
+					if (choices.value != 'simple_tcpip') { i.steps.notimpl(i); return true; }
+					i.settings.local.network_type = choices.value;
+					i.steps.multiplayer_role(i);
 					return true;
 				},
 			},

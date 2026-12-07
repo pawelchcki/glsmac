@@ -49,6 +49,7 @@ return {
 			case 'volcano': { return 'Volcano'; }
 			case 'sunny_mesa': { return 'Sunny Mesa'; }
 			case 'garland_crater': { return 'Garland Crater'; }
+			case 'new_sargasso': { return 'New Sargasso'; }
 			case 'fossil_field_ridge': { return 'Fossil Ridge'; }
 			case 'unity_energy': { return 'Unity Reactor'; }
 			case 'unity_chopper': { return 'Unity Chopper'; }
@@ -159,7 +160,7 @@ return {
 				}
 				this.line('Depth: ' + #to_string(this.SEA_LEVEL - tile.elevation));
 			} else {
-				this.line('Elev:' + #to_string(tile.elevation - this.SEA_LEVEL));
+				this.line('Elev: ' + #to_string(tile.elevation - this.SEA_LEVEL) + 'm');
 				let tilestr = '';
 				if (tile.rockiness < #sizeof(this.ROCKINESS_LEVELS)) {
 					tilestr += this.ROCKINESS_LEVELS[tile.rockiness];
@@ -202,7 +203,7 @@ return {
 
 		this.line(''); // tmp workaround for 'cut-off' bottom in listview
 
-		const txt = '(' + #to_string(tile.x) + ' , ' + #to_string(tile.y) + ')';
+		const txt = '(' + #to_string(tile.x) + ', ' + #to_string(tile.y) + ')';
 		if (!#is_defined(this.bottom_line)) {
 			this.bottom_line = this.frame.text({
 				class: 'tile-preview-line',

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "references": [
+    {
+      "id": "diplomacy-probe-atrocity",
+      "cases": "cases/diplomacy-probe-atrocity.json",
+      "observations": "observations/smacx-gog-2.0-diplomacy-probe-atrocity.json"
+    },
+    {
+      "id": "diplomacy-probe-council",
+      "cases": "cases/diplomacy-probe-council.json",
+      "observations": "observations/smacx-gog-2.0-diplomacy-probe-council.json"
+    },
+    {
+      "id": "diplomacy-probe-friction",
+      "cases": "cases/diplomacy-probe-friction.json",
+      "observations": "observations/smacx-gog-2.0-diplomacy-probe-friction.json"
+    },
+    {
+      "id": "diplomacy-probe-morale",
+      "cases": "cases/diplomacy-probe-morale.json",
+      "observations": "observations/smacx-gog-2.0-diplomacy-probe-morale.json"
+    },
+    {
+      "id": "diplomacy-probe-pricing",
+      "cases": "cases/diplomacy-probe-pricing.json",
+      "observations": "observations/smacx-gog-2.0-diplomacy-probe-pricing.json"
+    }
+  ]
+}

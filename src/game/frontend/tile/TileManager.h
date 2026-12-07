@@ -2,8 +2,9 @@
 
 #include "common/Common.h"
 
-#include <unordered_map>
 #include <cstddef>
+#include <memory>
+#include <unordered_map>
 
 #include "Tile.h"
 #include "types/Vec2.h"
@@ -13,12 +14,17 @@ namespace game {
 namespace frontend {
 
 class Game;
+namespace text {
+class InstancedText;
+}
 
 namespace tile {
 
 CLASS( TileManager, ::common::Class )
 
 	TileManager( Game* game );
+	~TileManager();
+	void SetLandmark( Tile* tile, const std::string& label );
 
 	void InitTiles( const types::Vec2< size_t > map_size );
 
@@ -33,6 +39,7 @@ CLASS( TileManager, ::common::Class )
 private:
 
 	Game* m_game;
+	std::unordered_map< Tile*, std::unique_ptr< text::InstancedText > > m_landmarks;
 
 	types::Vec2< size_t > m_map_size = {};
 	std::unordered_map< size_t, Tile > m_tiles = {};

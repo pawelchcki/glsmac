@@ -1,14 +1,19 @@
-// Public citizen-job observations cover the starting Worker/Doctor choices
-// and one Doctor's +2 Psych. Other citizen outputs remain unmodeled here.
+// Live specialist output lookup backed by the traced C++23 SpecialistRules
+// table covering all 7 stock specialist roles (Technician, Doctor, Librarian,
+// Engineer, Empath, Thinker, Transcend) plus orbital satellite output helpers.
 const for_job = (job_id) => {
-	return { economy: 0, labs: 0, psych: job_id == 'DOCTOR' ? 2 : 0 };
+	if (job_id == 'WORKER' || job_id == '') {
+		return { economy: 0, labs: 0, psych: 0 };
+	}
+	const out = TracedRules.economy.specialist_role_output(job_id);
+	return { economy: out.economy + 0, labs: out.labs + 0, psych: out.psych + 0 };
 };
 
 return {
 	for_job: for_job,
+	evaluate: (opts) => { return TracedRules.economy.specialists(opts); },
+	orbital_output: (opts) => { return TracedRules.economy.orbital_output(opts); },
 	get: (base) => {
-		// Adding each current citizen's supported contribution is GLSMAC's
-		// aggregation policy, separate from the size-one original witness.
 		const result = { economy: 0, labs: 0, psych: 0 };
 		for (pop of base.get_pops()) {
 			const output = for_job(pop.get_type());

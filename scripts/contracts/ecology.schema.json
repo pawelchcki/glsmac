@@ -1,0 +1,29 @@
+{
+  "version": "1",
+  "mutable": [],
+  "types": {
+    "EcologyInput": {
+      "schema": "version",
+      "raw_minerals": "int64",
+      "terrain_load": "int64",
+      "clean_minerals_modifier": "int64",
+      "tech_ranking": "int64",
+      "planet": "int64",
+      "genejack": "bool",
+      "tree_farm": "bool",
+      "hybrid_forest": "bool",
+      "preserve": "bool"
+    },
+    "EcologyDamage": {
+      "adjusted_minerals": "int64",
+      "intermediate": "int64",
+      "damage": "int64"
+    }
+  },
+  "entrypoints": {
+    "game/ecology:compute": {
+      "input": "EcologyInput",
+      "output": "EcologyDamage"
+    }
+  }
+}

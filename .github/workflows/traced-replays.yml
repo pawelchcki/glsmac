@@ -1,0 +1,56 @@
+name: Traced replays
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/traced-replays.yml'
+      - '.github/workflows/test-engine.yml'
+      - 'CMakeLists.txt'
+      - 'cmake/**'
+      - 'src/**'
+      - 'scripts/**'
+      - 'tools/scripts/**'
+      - 'GLSMAC_data/**'
+      - 'tools/behavior-tests/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tsconfig.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  engine:
+    if: github.repository == 'pawelchcki/wasmsmac'
+    uses: ./.github/workflows/test-engine.yml
+
+  traced_replays:
+    name: Traced replays (${{ matrix.shard }}/4)
+    if: github.repository == 'pawelchcki/wasmsmac'
+    needs: [engine]
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16'
+      - uses: actions/download-artifact@v4
+        with:
+          name: behavior-engine
+          path: build/wasm/bin
+      - name: Replay this trace shard
+        run: >-
+          python3 tools/behavior-tests/run_traced_replays.py --runtime build/wasm/bin/GLSMAC.js
+          --shard '${{ matrix.shard }}/4' --jobs 2 --report build/traced-replays/shard-${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: traced-replays-${{ matrix.shard }}
+          path: build/traced-replays/shard-${{ matrix.shard }}.json
+          if-no-files-found: error

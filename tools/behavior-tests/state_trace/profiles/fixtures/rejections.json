@@ -1,0 +1,228 @@
+{
+  "mutations": [
+    {
+      "label": "unassigned mask bit",
+      "checkpoint": "opening",
+      "path": ["diplomacy", "players", "amber", "pact"],
+      "value": 8,
+      "error": "mask contains a non-roster bit"
+    },
+    {
+      "label": "repeated mask position",
+      "checkpoint": "opening",
+      "path": ["diplomacy", "player_order", 2],
+      "value": "amber",
+      "error": "duplicate entry"
+    },
+    {
+      "label": "incomplete mask order",
+      "checkpoint": "opening",
+      "path": ["diplomacy", "player_order"],
+      "value": ["indigo", "amber"],
+      "error": "player_order must cover the roster"
+    },
+    {
+      "label": "missing directed trade row",
+      "checkpoint": "accord",
+      "path": ["diplomacy", "players", "amber", "relations"],
+      "value": {"indigo": {"friction": 0, "commerce": 0}},
+      "error": "expected one directed relation per other player"
+    },
+    {
+      "label": "vote for unseated faction",
+      "checkpoint": "ballot",
+      "path": ["council", "seats", "amber", "vote"],
+      "value": "wild",
+      "error": "vote for an unseated player"
+    },
+    {
+      "label": "foreign council seat",
+      "checkpoint": "ballot",
+      "path": ["council", "seats"],
+      "value": {"drift": {"weight": 2, "vote": null}},
+      "error": "seat for a non-roster player"
+    },
+    {
+      "label": "unknown council phase",
+      "checkpoint": "accord",
+      "path": ["council", "phase"],
+      "value": "adjourned",
+      "error": "unknown value"
+    },
+    {
+      "label": "fractional budget",
+      "checkpoint": "works",
+      "path": ["social_engineering", "players", "amber", "allocation", "econ"],
+      "value": 40.1,
+      "error": "expected int"
+    },
+    {
+      "label": "99 percent budget",
+      "checkpoint": "works",
+      "path": ["social_engineering", "players", "amber", "allocation", "econ"],
+      "value": 39,
+      "error": "energy allocation must total 100 percent"
+    },
+    {
+      "label": "short ratings vector",
+      "checkpoint": "works",
+      "path": ["social_engineering", "players", "amber", "ratings"],
+      "value": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "error": "expected 11 entries"
+    },
+    {
+      "label": "unknown technology sentinel",
+      "checkpoint": "opening",
+      "path": ["research", "players", "indigo", "target_id"],
+      "value": -2,
+      "error": "expected a technology ID or -1"
+    },
+    {
+      "label": "repeated technology",
+      "checkpoint": "bloom",
+      "path": ["research", "players", "amber", "owned_tech_ids"],
+      "value": [1, 4, 4],
+      "error": "duplicate entry"
+    },
+    {
+      "label": "unobserved faction catalog",
+      "checkpoint": "opening",
+      "path": ["workshop", "players"],
+      "value": {"amber": [], "indigo": []},
+      "error": "keys differ from the checkpoint inventory"
+    },
+    {
+      "label": "occupied design slot",
+      "checkpoint": "works",
+      "path": ["workshop", "players", "indigo"],
+      "value": [
+        {
+          "slot": 1,
+          "chassis": 0,
+          "weapon": 1,
+          "armor": 1,
+          "reactor": 1,
+          "abilities": [],
+          "prototyped": true,
+          "obsolete": false
+        },
+        {
+          "slot": 1,
+          "chassis": 0,
+          "weapon": 1,
+          "armor": 1,
+          "reactor": 1,
+          "abilities": [],
+          "prototyped": true,
+          "obsolete": false
+        }
+      ],
+      "error": "duplicate design slot"
+    },
+    {
+      "label": "negative component ID",
+      "checkpoint": "opening",
+      "path": ["workshop", "players", "amber", 0, "weapon"],
+      "value": -1,
+      "error": "expected a nonnegative integer"
+    },
+    {
+      "label": "identical combatants",
+      "checkpoint": "combat",
+      "path": ["combat_event", "events", 0, "defender"],
+      "value": "kite",
+      "error": "combatants must differ"
+    },
+    {
+      "label": "zero relative odds",
+      "checkpoint": "combat",
+      "path": ["combat_event", "events", 0, "odds"],
+      "value": {"attacker": 0, "defender": 0},
+      "error": "both odds weights are zero"
+    },
+    {
+      "label": "third party retreat",
+      "checkpoint": "bloom",
+      "path": ["combat_event", "events", 0, "retreat"],
+      "value": "needle",
+      "error": "unknown retreating combatant"
+    },
+    {
+      "label": "retreating casualty",
+      "checkpoint": "combat",
+      "path": ["combat_event", "events", 0, "retreat"],
+      "value": "skiff",
+      "error": "retreating casualty"
+    },
+    {
+      "label": "integer probe flag",
+      "checkpoint": "accord",
+      "path": ["probe_event", "events", 0, "caught"],
+      "value": 0,
+      "error": "expected bool"
+    },
+    {
+      "label": "missing logical target",
+      "checkpoint": "accord",
+      "path": ["probe_event", "events", 0, "target"],
+      "value": "",
+      "error": "expected a nonempty identifier"
+    },
+    {
+      "label": "missing eco-damage reading",
+      "checkpoint": "bloom",
+      "path": ["ecology", "cities"],
+      "value": {"kiln": {"eco_damage": 5}},
+      "error": "keys differ from the checkpoint inventory"
+    },
+    {
+      "label": "boolean tile coordinate",
+      "checkpoint": "bloom",
+      "path": ["ecology", "fungal_blooms", 0, "x"],
+      "value": true,
+      "error": "expected int"
+    },
+    {
+      "label": "truncated widget event",
+      "checkpoint": "ballot",
+      "path": ["presentation", "events", 1],
+      "value": {
+        "id": "aye",
+        "channel": "widget",
+        "kind": "create",
+        "at_ms": 20,
+        "text": "Aye",
+        "focused": true
+      },
+      "error": "expected fields"
+    },
+    {
+      "label": "unknown presentation channel",
+      "checkpoint": "ballot",
+      "path": ["presentation", "events", 1, "channel"],
+      "value": "hud",
+      "error": "unknown presentation channel"
+    },
+    {
+      "label": "decreasing media clock",
+      "checkpoint": "screening",
+      "path": ["presentation", "events", 1, "at_ms"],
+      "value": 99,
+      "error": "presentation events break time order"
+    },
+    {
+      "label": "unexpected field on animation",
+      "checkpoint": "screening",
+      "path": ["presentation", "events", 5, "selected"],
+      "value": false,
+      "error": "expected fields"
+    },
+    {
+      "label": "unversioned probe record",
+      "checkpoint": "accord",
+      "path": ["probe_event"],
+      "value": {"events": []},
+      "error": "missing schema probe_event.v1"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "references": [
+    {
+      "id": "heldout-v2-combat-tactical",
+      "cases": "cases/heldout-v2-combat-tactical.json",
+      "observations": "observations/smacx-gog-2.0-heldout-v2-combat-tactical.json"
+    },
+    {
+      "id": "heldout-v2-base-lifecycle",
+      "cases": "cases/heldout-v2-base-lifecycle.json",
+      "observations": "observations/smacx-gog-2.0-heldout-v2-base-lifecycle.json"
+    },
+    {
+      "id": "heldout-v2-ai-strategy",
+      "cases": "cases/heldout-v2-ai-strategy.json",
+      "observations": "observations/smacx-gog-2.0-heldout-v2-ai-strategy.json"
+    },
+    {
+      "id": "heldout-v2-planet-events",
+      "cases": "cases/heldout-v2-planet-events.json",
+      "observations": "observations/smacx-gog-2.0-heldout-v2-planet-events.json"
+    },
+    {
+      "id": "heldout-v2-classic-smac",
+      "cases": "cases/heldout-v2-classic-smac.json",
+      "observations": "observations/smac-gog-classic-heldout-v2-classic.json"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "references": [
+    {
+      "id": "combat-tactical-strength",
+      "cases": "cases/combat-tactical-strength.json",
+      "observations": "observations/smacx-gog-2.0-combat-tactical-strength.json"
+    },
+    {
+      "id": "combat-tactical-defender",
+      "cases": "cases/combat-tactical-defender.json",
+      "observations": "observations/smacx-gog-2.0-combat-tactical-defender.json"
+    },
+    {
+      "id": "combat-tactical-promotion",
+      "cases": "cases/combat-tactical-promotion.json",
+      "observations": "observations/smacx-gog-2.0-combat-tactical-promotion.json"
+    },
+    {
+      "id": "combat-tactical-resolution",
+      "cases": "cases/combat-tactical-resolution.json",
+      "observations": "observations/smacx-gog-2.0-combat-tactical-resolution.json"
+    },
+    {
+      "id": "combat-tactical-planetary",
+      "cases": "cases/combat-tactical-planetary.json",
+      "observations": "observations/smacx-gog-2.0-combat-tactical-planetary.json"
+    }
+  ]
+}

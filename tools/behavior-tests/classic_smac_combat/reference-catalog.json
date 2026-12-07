@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "references": [
+    {
+      "id": "classic-smac-ct-strength",
+      "cases": "cases/classic-smac-ct-strength.json",
+      "observations": "observations/smac-gog-classic-ct-strength.json"
+    },
+    {
+      "id": "classic-smac-ct-defender",
+      "cases": "cases/classic-smac-ct-defender.json",
+      "observations": "observations/smac-gog-classic-ct-defender.json"
+    },
+    {
+      "id": "classic-smac-ct-promotion",
+      "cases": "cases/classic-smac-ct-promotion.json",
+      "observations": "observations/smac-gog-classic-ct-promotion.json"
+    },
+    {
+      "id": "classic-smac-ct-resolution",
+      "cases": "cases/classic-smac-ct-resolution.json",
+      "observations": "observations/smac-gog-classic-ct-resolution.json"
+    },
+    {
+      "id": "classic-smac-ct-planetary",
+      "cases": "cases/classic-smac-ct-planetary.json",
+      "observations": "observations/smac-gog-classic-ct-planetary.json"
+    }
+  ]
+}

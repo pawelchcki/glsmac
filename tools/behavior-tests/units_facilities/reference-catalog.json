@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "references": [
+    {
+      "id": "units-facilities-repair",
+      "cases": "cases/units-facilities-repair.json",
+      "observations": "observations/smacx-gog-2.0-units-facilities-repair.json"
+    },
+    {
+      "id": "units-facilities-mobility",
+      "cases": "cases/units-facilities-mobility.json",
+      "observations": "observations/smacx-gog-2.0-units-facilities-mobility.json"
+    },
+    {
+      "id": "units-facilities-growth",
+      "cases": "cases/units-facilities-growth.json",
+      "observations": "observations/smacx-gog-2.0-units-facilities-growth.json"
+    },
+    {
+      "id": "units-facilities-upkeep",
+      "cases": "cases/units-facilities-upkeep.json",
+      "observations": "observations/smacx-gog-2.0-units-facilities-upkeep.json"
+    },
+    {
+      "id": "units-facilities-production",
+      "cases": "cases/units-facilities-production.json",
+      "observations": "observations/smacx-gog-2.0-units-facilities-production.json"
+    }
+  ]
+}

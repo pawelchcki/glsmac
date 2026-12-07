@@ -1,0 +1,18 @@
+# Combat through casualty removal and monolith recovery
+
+The 432 cases use the same attacker, two linked defenders, site, traversal order, starting damage, morale and seed as the SMAX combat chain. One fresh Classic Unicorn instance runs each case from selection through both final morale queries. Its bounded code and mutable memory ranges cover the three vehicles, their designs, the map, the CRT seed, the caller frame, faction counters and text buffers. [Paired fixture and scope](../chained_scenarios/combat.md)
+
+| Checkpoint | Classic execution and observed units |
+| --- | --- |
+| `selection` | `best_defender` at 0x5187E0 returns a slot. Read-only hooks record traversal order, candidate strengths, signed comparison scores and the current leader. The checkpoint includes the initial roster and the item masks at the attacker's and defenders' tiles. |
+| `strength` | `battle_compute` at 0x516390 writes offense and defense directly into the battle caller's frame for the selected pair. The report reads the raw strength and effective morale of both units and the ordered modifier labels and signed percentages for each side. |
+| `weights` | The caller segment from 0x51AF40 to the stop at 0x51B0AB sets remaining hit points and round damage weights using the live units. Both pairs are in attacker/defender order. |
+| `rounds` | The headless round loop at 0x51D2BE consumes the frame and the initialized thread's CRT state. The recorder reads both damage bytes after each native damage write and identifies the last damaged slot at the health exit, 0x51D949. The checkpoint includes the unsigned CRT state. |
+| `promotion` | `promote` at 0x51A2F0 acts on the surviving slot. The report reads its index, the three vehicles and the continued CRT state. |
+| `elimination` | `battle_kill` at 0x519DB0 takes the casualty and survivor indices, three counter pointers and the ordinary-combat flag. The report reads the compacted roster, the counters in argument order, both faction combat totals and both tiles' item masks. |
+| `monolith` | `monolith` at 0x58FF20 acts on the winning design's current slot in the compacted roster. This checkpoint includes the slot, both vehicles, the two tile masks and the continued CRT state. |
+| `effective_morale_slot_0`, `effective_morale_slot_1` | The original vehicle morale query runs for each surviving slot with mode arguments (1, 0). Each checkpoint records the slot and the returned level. |
+
+Each roster entry contains a design ID, owner, map coordinates, stored morale, damage and movement-spent bytes, state flags and signed next/previous slot links. The map has a monolith at each combatant location. An uninvolved viewer, zero human mask, inactive multiplayer and synthetic ASCII names keep the scenario headless. Environmental hooks provide the initialized Win32 thread's error and TLS calls and the ASCII case conversion used by the text formatter. The executable performs the CRT draws, roster changes, label selection and recovery. The adapter dispatches the bounded gameplay calls and supplies native frame controls, with retreat and graphical combat disabled.
+
+The repeat-2 Classic recording contains 3,888 checkpoints and 6,640 damage writes. Defender slots 1 and 2 were selected 192 and 240 times respectively. Victory promotion raised stored morale in 254 cases. Compaction changed the winner's slot in 166. The monolith healed damage in 428 and raised stored morale in 376. The two editions match at every recorded checkpoint in this matrix. Interactive battle entry, withdrawal, movement onto the monolith, rendering and audio remain outside the recording. [Classic recording](../observations/smac-gog-classic-chain-combat.json) · [Cross-edition comparison](edition-diff-chained.md)

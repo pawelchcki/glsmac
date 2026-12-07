@@ -68,6 +68,11 @@ CLASS( GSE, gc::Object )
 	void SetGlobal( const std::string& identifier, Value* variable );
 	Value* const GetGlobal( const std::string& identifier );
 
+	using lazy_global_t = std::function< Value*( gc::Space* const, context::Context*, const si_t&, ExecutionPointer& ) >;
+	void RegisterLazyGlobal( const std::string& name, lazy_global_t factory );
+	bool HasLazyGlobal( const std::string& name ) const;
+	Value* ResolveLazyGlobal( const std::string& name, context::Context* ctx, const si_t& si, ExecutionPointer& ep );
+
 	void AddRootObject( gc::Object* const object );
 	void RemoveRootObject( gc::Object* const object );
 
@@ -98,6 +103,8 @@ private:
 	std::unordered_map< std::string, value::Callable* > m_modules = {};
 	std::vector< std::string > m_modules_order = {};
 	std::map< std::string, Value* > m_globals = {};
+	std::unordered_map< std::string, lazy_global_t > m_lazy_globals = {};
+	std::unordered_map< std::string, Value* > m_lazy_global_values = {};
 
 	std::unordered_set< gc::Object* > m_root_objects = {};
 

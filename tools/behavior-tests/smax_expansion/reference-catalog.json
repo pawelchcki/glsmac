@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "references": [
+    {
+      "id": "smax-expansion-alien",
+      "cases": "cases/smax-expansion-alien.json",
+      "observations": "observations/smacx-gog-2.0-smax-expansion-alien.json"
+    },
+    {
+      "id": "smax-expansion-factions",
+      "cases": "cases/smax-expansion-factions.json",
+      "observations": "observations/smacx-gog-2.0-smax-expansion-factions.json"
+    },
+    {
+      "id": "smax-expansion-native",
+      "cases": "cases/smax-expansion-native.json",
+      "observations": "observations/smacx-gog-2.0-smax-expansion-native.json"
+    },
+    {
+      "id": "smax-expansion-nexus",
+      "cases": "cases/smax-expansion-nexus.json",
+      "observations": "observations/smacx-gog-2.0-smax-expansion-nexus.json"
+    },
+    {
+      "id": "smax-expansion-projects",
+      "cases": "cases/smax-expansion-projects.json",
+      "observations": "observations/smacx-gog-2.0-smax-expansion-projects.json"
+    }
+  ]
+}

@@ -27,6 +27,9 @@ class FactionManager;
 }
 
 class Bindings;
+namespace persistence {
+struct SavedWorld;
+}
 
 class Game;
 
@@ -53,6 +56,8 @@ CLASS( State, gse::GCWrappable )
 	void WithGSE( gc::Object* const owner, const gse_func_t& f, const f_cleanup_t& f_cleanup = nullptr, const bool need_now = false );
 
 	settings::Settings m_settings = {};
+	// Set only for a new reconstructed stock scenario, never on a saved-world resume.
+	std::string m_stock_scenario;
 	slot::Slots* m_slots;
 
 	Bindings* m_bindings = nullptr;
@@ -63,7 +68,10 @@ CLASS( State, gse::GCWrappable )
 
 	bool IsMaster();
 	bool IsSlave();
+	bool HasOfflineHotseatRoster() const;
 	bool HasOfflineSinglePlayerRoster() const;
+	bool IsHotseat() const;
+	void AddHotseatPlayers( GSE_CALLABLE, const std::string& first, const std::string& first_name, const std::string& second, const std::string& second_name );
 
 	void AddPlayer( Player* player );
 	std::vector< faction::Faction* > ParseSinglePlayerRoster( GSE_CALLABLE, const gse::value::object_properties_t& setup, faction::Faction* human, bool& random_human );
@@ -103,8 +111,10 @@ CLASS( State, gse::GCWrappable )
 
 private:
 	friend struct gse::tests::mocks::ProductionFixture;
-	State( gc::Space* const gc_space, gse::context::Context* const ctx, GLSMAC* glsmac, const bool register_with_gc );
+	friend struct persistence::SavedWorld;
+	State( gc::Space* const gc_space, gse::context::Context* const ctx, GLSMAC* glsmac, const bool register_with_gc, bool use_profile = true );
 
+	std::string m_hotseat_second_name;
 	GLSMAC* m_glsmac = nullptr;
 
 	faction::FactionManager* m_fm = nullptr;

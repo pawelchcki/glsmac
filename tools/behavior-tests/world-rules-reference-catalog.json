@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "references": [
+    {
+      "id": "world-design-costs",
+      "cases": "cases/world-design-costs.json",
+      "observations": "observations/smacx-gog-2.0-world-design-costs.json"
+    },
+    {
+      "id": "world-faction-actions",
+      "cases": "cases/world-faction-actions.json",
+      "observations": "observations/smacx-gog-2.0-world-faction-actions.json"
+    },
+    {
+      "id": "world-movement",
+      "cases": "cases/world-movement.json",
+      "observations": "observations/smacx-gog-2.0-world-movement.json"
+    },
+    {
+      "id": "world-terraform",
+      "cases": "cases/world-terraform.json",
+      "observations": "observations/smacx-gog-2.0-world-terraform.json"
+    },
+    {
+      "id": "world-yields",
+      "cases": "cases/world-yields.json",
+      "observations": "observations/smacx-gog-2.0-world-yields.json"
+    }
+  ]
+}

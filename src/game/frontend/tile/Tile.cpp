@@ -17,6 +17,7 @@ std::vector< size_t > Tile::GetUnitsOrder( const std::unordered_map< size_t, uni
 	for ( auto& it : units ) {
 		const auto unit_id = it.first;
 		const auto* unit = it.second;
+		if ( unit->IsConcealed() ) { continue; }
 		size_t weight = unit->GetSelectionWeight();
 		weights[ -weight ].push_back( unit_id ); // negative because we need reverse order
 	}
@@ -119,20 +120,19 @@ void Tile::Render( size_t selected_unit_id ) {
 	}
 	m_render.currently_rendered_fake_badges.clear();
 
-	bool should_show_units = !m_units.empty();
+	const auto units_order = GetUnitsOrder( m_units );
+	bool should_show_units = !units_order.empty();
 	if ( m_base ) {
 		m_base->Show();
 		should_show_units = false;
 		for ( const auto& it : m_units ) {
-			if ( it.second->GetId() == selected_unit_id ) {
+			if ( !it.second->IsConcealed() && it.second->GetId() == selected_unit_id ) {
 				should_show_units = true;
 				break;
 			}
 		}
 	}
 	if ( should_show_units ) {
-		const auto units_order = GetUnitsOrder( m_units );
-		ASSERT( !units_order.empty(), "units order is empty" );
 
 		const auto most_important_unit_id = units_order.front();
 
@@ -227,21 +227,13 @@ const std::vector< TileObject* >& Tile::GetOrderedObjects() {
 }
 
 unit::Unit* Tile::GetMostImportantUnit() {
-	if ( m_units.empty() ) {
-		return nullptr;
-	}
-	else {
-		return GetOrderedUnits().front();
-	}
+	const auto& visible = GetOrderedUnits();
+	return visible.empty() ? nullptr : visible.front();
 }
 
 TileObject* Tile::GetMostImportantObject() {
-	if ( !m_base && m_units.empty() ) {
-		return nullptr;
-	}
-	else {
-		return GetOrderedObjects().front();
-	}
+	const auto& visible = GetOrderedObjects();
+	return visible.empty() ? nullptr : visible.front();
 }
 
 base::Base* Tile::GetBase() const {
@@ -499,6 +491,7 @@ void Tile::Update( const backend::map::tile::VisualState& tile ) {
 
 	if ( tile.is_water_tile ) {
 		FEATURE( FEATURE_GEOTHERMAL, "Geothermal" )
+		FEATURE( FEATURE_NEW_SARGASSO, "New Sargasso" )
 	}
 	else {
 		FEATURE( FEATURE_RIVER, "River" )

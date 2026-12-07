@@ -21,7 +21,7 @@ SlotBadges::SlotBadges(
 	, m_badges_key( "UnitBadges_" + std::to_string( slot_index ) )
 	, m_faction( faction ) {
 
-	const auto& c = faction->m_colors.border.value;
+	const auto c = faction ? faction->m_colors.border.value : types::Color( 0.62f, 0.28f, 0.45f ).value;
 	m_repaint_rules = {
 		{ // active
 			types::Color::RGB( 252, 0, 0 ),
@@ -75,25 +75,7 @@ sprite::Sprite* SlotBadges::GetUnitBadgeSprite( const backend::unit::morale_t mo
 		? &it->second.normal
 		: &it->second.greyedout;
 	if ( !*sprite_ptr ) {
-		NEW( *sprite_ptr, sprite::Sprite, {
-			m_ism->GetRepaintedInstancedSprite(
-				m_badges_key + "_" + std::to_string( morale ) + ( is_active
-					? "_NORMAL"
-					: "_GREYEDOUT"
-				),
-				m_badge_defs->GetBadgeSprite(
-					( m_faction->m_is_progenitor
-						? BadgeDefs::BT_PROGENITOR
-						: BadgeDefs::BT_DEFAULT
-					) | ( is_active
-						? BadgeDefs::BT_NORMAL
-						: BadgeDefs::BT_GREYEDOUT
-					), morale
-				),
-				m_repaint_rules
-			),
-			1
-		} );
+		NEW( *sprite_ptr, sprite::Sprite, { m_ism->GetRepaintedInstancedSprite( m_badges_key + "_" + std::to_string( morale ) + ( is_active ? "_NORMAL" : "_GREYEDOUT" ), m_badge_defs->GetBadgeSprite( ( m_faction && m_faction->m_is_progenitor ? BadgeDefs::BT_PROGENITOR : BadgeDefs::BT_DEFAULT ) | ( is_active ? BadgeDefs::BT_NORMAL : BadgeDefs::BT_GREYEDOUT ), morale ), m_repaint_rules ), 1 } );
 	}
 	return *sprite_ptr;
 }

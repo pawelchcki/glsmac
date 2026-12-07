@@ -32,11 +32,16 @@ public:
 	TileManager( Game* game );
 	~TileManager();
 	// Internal event acceptance only; direct raw API receipts retain their undo.
+	int64_t ApplyCouncilClimate( GSE_CALLABLE, bool rising );
+	void RollbackCouncilClimate( GSE_CALLABLE, int64_t receipt );
 	void FinalizeAcceptedTerrain( const std::string& event_id );
 
 	typedef std::function< void() > cb_oncomplete;
 
 	void Clear();
+	void AdvanceWildlife( GSE_CALLABLE, unit::Unit* unit );
+	void AdvanceClimate( GSE_CALLABLE, size_t turn );
+	bool CommunicationsDisrupted() const;
 
 	typedef std::unordered_set< map::tile::Tile* > tiles_t;
 
@@ -58,7 +63,7 @@ private:
 	gse::Value* GetTerrainState( GSE_CALLABLE, int64_t x, int64_t y ) const;
 	gse::Value* GetTerrainGeometry( GSE_CALLABLE, int64_t x, int64_t y ) const;
 	static constexpr size_t MAX_TERRAIN_PATCHES = 4096;
-	int64_t ApplyTerrain( GSE_CALLABLE, const std::vector< gse::Value* >& patches, const std::vector< gse::Value* >& workers, bool apply = true );
+	int64_t ApplyTerrain( GSE_CALLABLE, const std::vector< gse::Value* >& patches, const std::vector< gse::Value* >& workers, bool apply = true, bool whole_planet = false );
 	void RollbackTerrain( GSE_CALLABLE, int64_t receipt );
 	struct TerrainRecord {
 		struct Entry {
@@ -78,6 +83,11 @@ private:
 		std::vector< Entry > entries;
 		std::map< size_t, std::weak_ptr< unit::Unit* > > workers;
 	};
+	gse::Value* EcologyState( GSE_CALLABLE, int64_t player ) const;
+	void SetEcologyHistory( GSE_CALLABLE, int64_t player, int64_t clean, int64_t accumulator );
+	gse::Value* ClimateState( GSE_CALLABLE ) const;
+	void ScheduleClimate( GSE_CALLABLE, int64_t pending, int64_t progress, int64_t increment, int64_t threshold, int64_t sunspots );
+	void ChangeSeaLevel( GSE_CALLABLE, int64_t old_level, int direction );
 	void RestoreTerrain( const TerrainRecord& record );
 	const TerrainRecord& ValidateTerrainRollback( GSE_CALLABLE, int64_t receipt ) const;
 	std::map< int64_t, TerrainRecord > m_terrain_records;

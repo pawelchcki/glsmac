@@ -123,7 +123,7 @@ const display = (defaults) => {
 		// from its body (Window.cpp / Container::ForwardFactories).
 		const factories = kind == 'window'
 			? ['surface', 'group', 'panel', 'window', 'text', 'button', 'input', 'sound']
-			: ['area', 'panel', 'window', 'surface', 'text', 'input', 'button', 'scrollview', 'listview', 'choicelist', 'widget', 'sound'];
+			: ['area', 'panel', 'window', 'surface', 'text', 'input', 'button', 'scrollbar', 'scrollview', 'listview', 'choicelist', 'widget', 'sound'];
 		for (tag of factories) {
 			const child_kind = tag;
 			if (!#is_defined(node[child_kind])) {
@@ -132,6 +132,7 @@ const display = (defaults) => {
 					if (child_kind == 'input' && result.native_input_factory != null) {
 						child.input_state = result.native_input_factory(props);
 						child.value = child.input_state.get_value();
+						child.select_all = child.input_state.select_all;
 						// Platform delivery only: the shared production native buffer
 						// owns all editing, including any field-specific maximum.
 						child.raw_key = (code, printable, modifiers, clipboard) => {
@@ -153,6 +154,7 @@ const display = (defaults) => {
 	result.root = create('root', {});
 	result.ui = events();
 	result.ui.root = result.root;
+	result.ui.get_width = () => { return 1024; };
 	result.ui.get_height = () => { return 768; };
 	result.ui.class = (name) => {
 		if (!#is_defined(result.styles[name])) {

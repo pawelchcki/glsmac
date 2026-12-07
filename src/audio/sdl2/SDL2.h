@@ -22,6 +22,10 @@
 #define AUDIO_VOLUME 0.75 // TODO: put to config/settings
 #define AUDIO_VOLUME_LOWERING_FROM_ACTORS 0.92 // helps with clicks a bit. it's used as pow( x, number_of_active_channels )
 
+namespace gse::tests::mocks {
+struct OfflineMixer;
+}
+
 namespace audio {
 namespace sdl2 {
 
@@ -38,11 +42,15 @@ CLASS( SDL2, Audio )
 	void AddActor( scene::actor::Sound* actor ) override;
 	void RemoveActor( scene::actor::Sound* actor ) override;
 
+	bool StartMonitor() override {
+		return m_is_sound_enabled && m_monitor.Arm( AUDIO_FREQUENCY * AUDIO_CHANNELS );
+	}
 	void Mix( Uint8* stream, int len );
 
 protected:
 
 private:
+	friend struct gse::tests::mocks::OfflineMixer;
 	bool m_is_sound_enabled = false;
 
 #ifdef __EMSCRIPTEN__

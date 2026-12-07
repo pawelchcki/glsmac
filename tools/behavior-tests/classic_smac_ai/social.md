@@ -1,0 +1,9 @@
+# Classic social engineering recommendations
+
+The 1,141 cases ask Classic `social_ai` at `0x005CBEE0` for one computer faction's four recommended policy models. The fixture uses the same fictional policy tables, priorities, current and pending choices, goal and opposition, technology ownership, populations and directed rival relations as the [SMAX contract](../ai_strategy/social.md). It restores the CPU, stack and writable memory between cases. Each model slot is in 0–3 and each social effect uses signed rating units.
+
+One to three actor bases and one rival base occupy region 1 on a 4×4 map, with population caps 7 and 14. The fixture supplies the actor's prior support, efficiency and psych statistics, four regional combat units, and regional base counts for both factions. The original chooser calls its own policy evaluation and technology helpers. The original event pump receives an empty Windows message queue at its three verified `PeekMessageA` call sites. Window inventory and sound-device state are empty.
+
+The adapter reads `recommended` directly from the four-word output buffer. At the final score comparison (`0x005CCD1C`), a read-only hook records each evaluated combination number and its signed score into `scores`. The two low bits of the combination identify Politics. The next three pairs identify Economics, Values and Future Society, respectively. All 39,013 ordered score rows and all 1,141 recommendations agree between editions.
+
+In `gates-0-7-agenda0-current0`, Classic scores both Politics 0 and Politics 1 at −33 and recommends Politics 1. In `rival-4095-vendetta-0-slot1` it recommends [1, 3, 1, 1]. Raising the rival's previous mind-control count to 24 changes the recommendation to [1, 1, 3, 2]. The contract covers recommendations and scores. Policy adoption, spending and complete AI turns remain open.

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "references": [
+    {
+      "id": "classic-smac-chain-economy",
+      "cases": "cases/classic-smac-chain-economy.json",
+      "observations": "observations/smac-gog-classic-chain-economy.json"
+    },
+    {
+      "id": "classic-smac-chain-combat",
+      "cases": "cases/classic-smac-chain-combat.json",
+      "observations": "observations/smac-gog-classic-chain-combat.json"
+    },
+    {
+      "id": "classic-smac-chain-diplomacy",
+      "cases": "cases/classic-smac-chain-diplomacy.json",
+      "observations": "observations/smac-gog-classic-chain-diplomacy.json"
+    },
+    {
+      "id": "classic-smac-chain-lifecycle",
+      "cases": "cases/classic-smac-chain-lifecycle.json",
+      "observations": "observations/smac-gog-classic-chain-lifecycle.json"
+    }
+  ]
+}

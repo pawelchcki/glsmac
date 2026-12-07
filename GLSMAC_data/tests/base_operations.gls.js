@@ -15,7 +15,7 @@ behavior.scenario('mounted source7 opens live report and actual row roundtrip pr
  test.assert(f.report.tabs[1].text == 'CITIZENS' && !f.report.tabs[1].active && f.report.tabs[2].text == 'GARRISON');
  test.assert(f.report.datalinks.text == 'DATALINKS' && f.report.close.text == 'CLOSE');
  test.assert(#sizeof(f.report.rows) == 1 && f.row().name.text == #uppercase(f.base.name));
- test.assert(f.row().project.text == 'Formers' && f.row().el.border == 'transparent,1'); unchanged(f, before);
+ test.assert(f.row().project.text == 'Formers' && f.row().el.border == 'rgb(59,90,51),1'); unchanged(f, before);
  f.row().el.emit('click', {});
  test.assert(f.popup.popup.id == 'base_operations' && f.row().el.border == 'rgb(0,235,0),1'); unchanged(f, before);
  f.row().el.emit('click', {}); f.flush();

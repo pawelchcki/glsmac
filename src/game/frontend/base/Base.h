@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstddef>
+#include <memory>
 
 #include "game/frontend/TileObject.h"
 
@@ -58,7 +59,6 @@ public:
 		const std::string& name,
 		Slot* slot,
 		tile::Tile* tile,
-		const bool is_owned,
 		const types::Vec3& render_coords,
 		text::InstancedText* render_name_sprite
 	);
@@ -76,6 +76,8 @@ public:
 
 	sprite::Sprite* GetSprite() const;
 
+	void RefreshMapAppearance();
+	void SetProductionCaption( const std::string& caption );
 	void Show();
 	void Hide();
 	void Update();
@@ -104,6 +106,7 @@ private:
 
 	size_t m_id = 0;
 	std::string m_name = "";
+	std::unique_ptr< text::InstancedText > m_production_sprite;
 
 	faction::Faction* m_faction = nullptr;
 
@@ -123,7 +126,7 @@ private:
 
 	bool m_is_guarded = false;
 
-	const bool m_is_owned = false;
+	size_t m_owner_slot;
 
 	render_data_t m_render_data = {};
 

@@ -32,6 +32,7 @@ private:
 
 	float m_volume = 1.0;
 	bool m_autoplay = false;
+	bool m_voice = false;
 	bool m_autostop = false;
 	bool m_repeatable = false;
 	size_t m_start_delay = 0;

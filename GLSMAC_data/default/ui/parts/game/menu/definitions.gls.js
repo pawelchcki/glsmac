@@ -60,7 +60,17 @@ return (glsmac) => {
 			}
 		}
 		if (source_index != source[3]) { throw Error('Wrong installed in-game action count: ' + source[0]); }
-		headers :+ {source: source[0], id: source[1], label: #uppercase(title), title: title, entries: project(source[0], entries, terrain)};
+		const projected = project(source[0], entries, terrain);
+		const header = {source: source[0], id: source[1], label: #uppercase(title), title: title, entries: projected};
+		for (entry of entries) {
+			if (#typeof(entry.label) == 'String') {
+				const name = #uppercase(entry.label);
+				const words = #split(name,' ');
+				if (words[0] == 'CORNER') { header.market = entry; }
+				if (name == 'REVIEW SCENARIO OBJECTIVES' || name == 'REVIEW SCENARIO OBJECTIVES...') { header.objectives = entry; }
+			}
+		}
+		headers :+ header;
 	}
 	return headers;
 };

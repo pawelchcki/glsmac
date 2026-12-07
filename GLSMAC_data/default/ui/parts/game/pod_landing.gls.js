@@ -37,11 +37,14 @@ return (p, state, on_complete) => {
 	const present = () => {
 		if (!run.active) { return; }
 		if (!current()) { run.cancel(); return; }
-		// An incoming path toward the actual projected HQ. Exact original world
-		// trajectory/camera geometry is outside the recorded direction contract.
-		const remaining = #to_float(info.frames - 1 - run.index) / #to_float(info.frames);
-		run.sprite.left = target.x - info.width / 2 + #round(#to_float(width) * 0.25 * remaining * remaining);
-		run.sprite.top = target.y - info.height / 2 + #round(#to_float(height) * 0.35 * remaining * remaining);
+		if (info.width == 351 && info.height == 407) {
+			const origin = #js_call('ui/world-layout','podOrigin',{frame:run.index,x:target.x,y:target.y});
+			run.sprite.left = origin.x; run.sprite.top = origin.y;
+		} else {
+			const remaining = #to_float(info.frames - 1 - run.index) / #to_float(info.frames);
+			run.sprite.left = target.x - info.width / 2 + #round(#to_float(width) * 0.25 * remaining * remaining);
+			run.sprite.top = target.y - info.height / 2 + #round(#to_float(height) * 0.35 * remaining * remaining);
+		}
 		run.sprite.background = file + ':frame(' + #to_string(run.index) + ',' + #to_string(transparent) + '):stretch()';
 		run.timer = run.window.timer(info.durations_ms[run.index], () => {
 			if (!run.active) { return false; }

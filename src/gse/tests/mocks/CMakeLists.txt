@@ -6,5 +6,7 @@ SET( SRC ${SRC}
 	${PWD}/UnitBodyCensusFixture.cpp
 	${PWD}/AsyncFixture.cpp
 	${PWD}/InputFixture.cpp
+	${PWD}/MapAnchorFixture.cpp
+	${PWD}/MediaFixture.cpp
 
 	PARENT_SCOPE )

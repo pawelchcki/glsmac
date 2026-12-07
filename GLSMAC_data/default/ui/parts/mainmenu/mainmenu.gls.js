@@ -43,7 +43,8 @@ return (m) => {
 				cloud_cover_type: 2,
 			},
 		};
-		i.smac_data = smac_data;
+		i.smac_data = smac_data; i.ui = m.ui;
+		i.set_editor_on_start = (enabled) => { m.open_scenario_editor = enabled; };
 
 		const resize_customize_preview = (width) => {
 			if (#is_defined(i.customize_preview)) {

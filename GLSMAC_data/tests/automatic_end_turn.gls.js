@@ -99,3 +99,10 @@ behavior.scenario('manual completion before the pending callback cannot automati
 	test.assert(f.game.get_turn() == 3 && counts.complete == 2, 'A fresh accepted order can arm the following turn normally');
 	f.view.root.remove();
 });
+
+for (action of ['cancel','ok']) {
+	const choice = action;
+	behavior.scenario('Last Scout H after Preferences ' + choice + ' on the seven-player opening',() => {
+		#include('./_pause_at_turn_end_replay')(choice);
+	});
+}

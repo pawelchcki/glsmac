@@ -133,6 +133,11 @@ WRAPIMPL_BEGIN( FactionManager )
 					N_GETPROP( ratings, faction_def, "social_ratings", Object );
 					social_ratings = Faction::ParseSocialRatings( GSE_CALL, ratings );
 				}
+				social::Profile profile;
+				if ( faction_def.contains( "social_profile" ) ) {
+					N_GETPROP( fields, faction_def, "social_profile", Object );
+					profile = Faction::ParseSocialProfile( GSE_CALL, fields );
+				}
 				Faction::economy_bonuses_t economy_bonuses;
 				if ( faction_def.find( "economy_bonuses" ) != faction_def.end() ) {
 					N_GETPROP( bonuses, faction_def, "economy_bonuses", Object );
@@ -147,6 +152,7 @@ WRAPIMPL_BEGIN( FactionManager )
 
 				auto* faction = new Faction( id, name );
 				if ( has_identity ) { faction->SetIdentity( identity ); }
+				faction->m_social_profile = profile;
 				faction->SetSocialRatings( social_ratings[ 0 ], social_ratings[ 1 ] );
 				faction->SetStartingTechnologies( starting_technologies );
 				faction->SetEconomyBonuses( economy_bonuses );

@@ -15,7 +15,7 @@ return (i) => {
 	let countdown_timer = null;
 
 	i.popup.show({
-		title: 'Multiplayer Setup',
+		title: 'Multiplayer Setup', cancel_through: 'multiplayer',
 		width: 800,
 		height: 600,
 		generator: (body, lobby) => {
@@ -35,8 +35,22 @@ return (i) => {
 
 			i.connection = i.glsmac.connect();
 
+			let opened = false;
 			const f_error = (e) => {
 				if (#is_defined(i.connection)) {
+					if (!opened && i.glsmac.tcp_address_entry == false && !#is_defined(i.glsmac.config.host) && !#is_defined(i.glsmac.config.join)) {
+						i.connection = #undefined;
+						if (i.settings.local.network_role == 'server') { i.popup.back(); }
+						else {
+							i.popup.show({title:'Game Not Found',width:502,height:102,cancel_through:'multiplayer',
+								generator:(pane) => { pane.text({class:'popup-text',text:'No game was found.',align:'center'}); },
+								buttons:[
+									{style:{text:'Try Again',align:'left'},onclick:() => { i.popup.complete(); return true; }},
+									{style:{text:'OK',align:'right',is_ok:true},onclick:() => { i.popup.back(); return true; }},
+								]});
+						}
+						return;
+					}
 					i.connection.close();
 					i.connection = #undefined;
 					i.popup.error(e.message, () => {
@@ -101,6 +115,7 @@ return (i) => {
 			let countdown_value = 0;
 
 			i.connection.open(() => {
+				opened = true;
 
 				const ii = i + {
 					start_countdown: () => {

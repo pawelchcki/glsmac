@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "references": [
+    {
+      "id": "ai-mapgen-tech",
+      "cases": "cases/ai-mapgen-tech.json",
+      "observations": "observations/smacx-gog-2.0-ai-mapgen-tech.json"
+    },
+    {
+      "id": "ai-mapgen-map",
+      "cases": "cases/ai-mapgen-map.json",
+      "observations": "observations/smacx-gog-2.0-ai-mapgen-map.json"
+    },
+    {
+      "id": "ai-mapgen-score",
+      "cases": "cases/ai-mapgen-score.json",
+      "observations": "observations/smacx-gog-2.0-ai-mapgen-score.json"
+    },
+    {
+      "id": "ai-mapgen-design",
+      "cases": "cases/ai-mapgen-design.json",
+      "observations": "observations/smacx-gog-2.0-ai-mapgen-design.json"
+    },
+    {
+      "id": "ai-mapgen-zoc",
+      "cases": "cases/ai-mapgen-zoc.json",
+      "observations": "observations/smacx-gog-2.0-ai-mapgen-zoc.json"
+    }
+  ]
+}

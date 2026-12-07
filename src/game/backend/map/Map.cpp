@@ -1,4 +1,5 @@
 #include "Map.h"
+#include "game/backend/editor/ScenarioTerrain.h"
 
 #include "game/backend/Game.h"
 #include "game/backend/settings/Settings.h"
@@ -355,7 +356,7 @@ void Map::PushUpdates() {
 			FixNormals( tiles, canceled );
 			for ( const auto* tile : tiles ) {
 				const auto* state = GetTileState( tile );
-				patch->tiles.emplace_back( *tile, *state );
+				patch->tiles.emplace_back( *tile, *state ).landmark = m_tiles->landmarks.Get( tile->coord.y * ( GetWidth() / 2 ) + tile->coord.x / 2 );
 				// Texture writers track updates too; these complete rectangles
 				// include their final pixel and the horizontal wrap column.
 				for ( size_t layer = 0; layer < tile::LAYER_MAX; ++layer ) {
@@ -786,6 +787,7 @@ const Map::error_code_t Map::Generate( settings::MapSettings* map_settings, MT_C
 	ASSERT( !m_tiles, "tiles already set" );
 	NEW( m_tiles, tile::Tiles, this, dimensions.first, dimensions.second );
 	generator.Generate( m_tiles, map_settings, MT_C );
+	if ( !canceled && state && !state->m_stock_scenario.empty() ) { editor::PrepareScenarioTerrain( *m_tiles, state->m_stock_scenario, canceled ); }
 	if ( canceled ) {
 		Log( "Map generation canceled" );
 		DELETE( m_tiles );
@@ -880,6 +882,7 @@ const Map::error_code_t Map::LoadFromFile( const std::string& path ) {
 			THROW( "Flat SMAC maps are not supported by the wrapping terrain renderer" );
 		}
 		NEW( loaded_tiles, tile::Tiles, this, source.width, source.height );
+		loaded_tiles->climate.sea_level = source.sea_level;
 		// A SMAC tile owns one center height. Reconstruct a mesh vertex from the
 		// mean of all incident centers; the linked pointers provide X wrapping
 		// and naturally omit nonexistent tiles beyond the polar edges.

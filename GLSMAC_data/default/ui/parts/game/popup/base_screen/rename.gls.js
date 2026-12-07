@@ -44,14 +44,16 @@ return {
   const token = this.next_token;
   const session = {token: token, owner: base.get_owner().id, base_id: base.id, turn_id: turn, previous_name: base.name}; session.base = base;
   this.session = session;
-  const frame = this.p.ui.root.window({class: 'default-panel', width: 440, height: 160, align: 'center', zindex: 0.95, blocker: 'rgba(0,0,0,120)', header_height: 0});
+  const compact = this.p.ui.get_height() <= 600;
+  const frame = this.p.ui.root.window({class: 'default-panel', width: compact ? 466 : 440, height: compact ? 121 : 160, align: 'center', zindex: 0.95, blocker: 'rgba(0,0,0,120)', header_height: 0});
   const dialog = {}; dialog.frame = frame;
-  dialog.caption = frame.text({class: 'base-screen-frame-title', text: definition.caption, left: 12, top: 10, align: 'top left'});
-  dialog.prompt = frame.text({class: 'base-screen-frame-text', text: definition.prompt, left: 12, top: 40, align: 'top left'});
-  dialog.label = frame.text({class: 'base-screen-frame-text', text: definition.label, left: 12, top: 78, align: 'top left'});
-  dialog.input = frame.input({class: 'popup-input', left: 80, top: 72, width: 348, height: 26, max_length: 24, value: #typeof(draft) == 'String' ? draft : base.name});
-  dialog.ok = frame.button({class: 'game-popup-button', text: definition.buttons[0], left: 12, top: 116, width: 198, height: 24});
-  dialog.cancel = frame.button({class: 'game-popup-button', text: definition.buttons[1], left: 230, top: 116, width: 198, height: 24});
+  dialog.caption = frame.text({class: 'base-screen-frame-title', text: definition.caption, top: 10, align: 'top center'});
+  dialog.prompt = frame.text({class: 'base-screen-frame-text', text: definition.prompt, left: 12, top: compact ? 34 : 40, align: 'top left'});
+  dialog.label = frame.text({class: 'base-screen-frame-text', text: definition.label, left: 12, top: compact ? 58 : 78, align: 'top left'});
+  dialog.input = frame.input({class: 'popup-input', left: compact ? 55 : 80, top: compact ? 58 : 72, width: compact ? 396 : 348, height: 26, max_length: 24, value: #typeof(draft) == 'String' ? draft : base.name});
+  dialog.ok = frame.button({class: 'game-popup-button', text: definition.buttons[0], left: 12, top: compact ? 91 : 116, width: compact ? 218 : 198, height: compact ? 20 : 24});
+  dialog.cancel = frame.button({class: 'game-popup-button', text: definition.buttons[1], left: compact ? 234 : 230, top: compact ? 91 : 116, width: compact ? 218 : 198, height: compact ? 20 : 24});
+  if (#typeof(dialog.input.select_all) == 'Callable') { dialog.input.select_all(); }
   this.dialog = dialog; this.p.set_dialog(dialog);
   dialog.input.on('input', (e) => { this.commit(session); return true; });
   dialog.ok.on('click', (e) => { this.commit(session); return true; });

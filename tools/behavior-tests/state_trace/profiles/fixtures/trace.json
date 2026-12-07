@@ -1,0 +1,1740 @@
+{
+  "checkpoints": [
+    {
+      "id": "opening",
+      "after_action": "initial",
+      "state": {
+        "turn": 1,
+        "map": {"width": 4, "height": 2},
+        "players": [
+          {"id": "indigo", "is_human": false},
+          {"id": "amber", "is_human": true},
+          {"id": "wild", "is_human": false}
+        ],
+        "units": [
+          {
+            "id": "skiff",
+            "owner": "indigo",
+            "x": 2,
+            "y": 0,
+            "prototype": "Patrol",
+            "moves_remaining": 1
+          },
+          {
+            "id": "kite",
+            "owner": "amber",
+            "x": 0,
+            "y": 0,
+            "prototype": "Scout",
+            "moves_remaining": 1
+          },
+          {
+            "id": "needle",
+            "owner": "amber",
+            "x": 1,
+            "y": 1,
+            "prototype": "Probe",
+            "moves_remaining": 1
+          }
+        ],
+        "bases": [
+          {
+            "id": "jetty",
+            "owner": "indigo",
+            "x": 2,
+            "y": 0,
+            "population": 1,
+            "resources": {"minerals": 0},
+            "project": "Skiff"
+          },
+          {
+            "id": "kiln",
+            "owner": "amber",
+            "x": 0,
+            "y": 0,
+            "population": 2,
+            "resources": {"minerals": 3},
+            "project": "Crawler"
+          }
+        ],
+        "tiles": {
+          "0,0": {"fungus": false},
+          "2,0": {"fungus": false},
+          "1,1": {"fungus": false},
+          "3,1": {"fungus": false}
+        },
+        "diplomacy": {
+          "schema": "diplomacy.v1",
+          "player_order": ["indigo", "amber", "wild"],
+          "players": {
+            "indigo": {
+              "pact": 0,
+              "treaty": 0,
+              "vendetta": 0,
+              "truce": 0,
+              "commlink": 2,
+              "infiltrator": 0,
+              "relations": {
+                "amber": {"friction": 0, "commerce": 0},
+                "wild": {"friction": -1, "commerce": 0}
+              }
+            },
+            "amber": {
+              "pact": 0,
+              "treaty": 0,
+              "vendetta": 0,
+              "truce": 0,
+              "commlink": 1,
+              "infiltrator": 0,
+              "relations": {
+                "indigo": {"friction": 0, "commerce": 0},
+                "wild": {"friction": -1, "commerce": 0}
+              }
+            },
+            "wild": {
+              "pact": 0,
+              "treaty": 0,
+              "vendetta": 0,
+              "truce": 0,
+              "commlink": 0,
+              "infiltrator": 0,
+              "relations": {
+                "indigo": {"friction": 0, "commerce": 0},
+                "amber": {"friction": 0, "commerce": 0}
+              }
+            }
+          },
+          "sunspots_turns": 0
+        },
+        "council": {
+          "schema": "council.v1",
+          "phase": "idle",
+          "governor": null,
+          "winner": null,
+          "proposal": null,
+          "seats": {},
+          "cooldowns": {}
+        },
+        "social_engineering": {
+          "schema": "social_engineering.v1",
+          "players": {
+            "indigo": {
+              "models": [0, 0, 0, 0],
+              "ratings": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+              "allocation": {"econ": 50, "psych": 0, "labs": 50},
+              "credits": 20,
+              "upkeep": 0
+            },
+            "amber": {
+              "models": [0, 0, 0, 0],
+              "ratings": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+              "allocation": {"econ": 50, "psych": 0, "labs": 50},
+              "credits": 20,
+              "upkeep": 0
+            },
+            "wild": {
+              "models": [0, 0, 0, 0],
+              "ratings": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+              "allocation": {"econ": 50, "psych": 0, "labs": 50},
+              "credits": 0,
+              "upkeep": 0
+            }
+          }
+        },
+        "research": {
+          "schema": "research.v1",
+          "players": {
+            "indigo": {
+              "target_id": -1,
+              "accumulated": 0,
+              "owned_tech_ids": [],
+              "mode": "blind",
+              "available_tech_ids": []
+            },
+            "amber": {
+              "target_id": 4,
+              "accumulated": 0,
+              "owned_tech_ids": [1],
+              "mode": "directed",
+              "available_tech_ids": [4, 5]
+            },
+            "wild": {
+              "target_id": -1,
+              "accumulated": 0,
+              "owned_tech_ids": [],
+              "mode": "blind",
+              "available_tech_ids": []
+            }
+          }
+        },
+        "workshop": {
+          "schema": "workshop.v1",
+          "players": {
+            "indigo": [
+              {
+                "slot": 0,
+                "chassis": 0,
+                "weapon": 1,
+                "armor": 1,
+                "reactor": 1,
+                "abilities": [],
+                "prototyped": true,
+                "obsolete": false
+              }
+            ],
+            "amber": [
+              {
+                "slot": 3,
+                "chassis": 1,
+                "weapon": 0,
+                "armor": 1,
+                "reactor": 1,
+                "abilities": [1, 4],
+                "prototyped": false,
+                "obsolete": false
+              }
+            ],
+            "wild": []
+          }
+        },
+        "combat_event": {"schema": "combat_event.v1", "events": []},
+        "probe_event": {"schema": "probe_event.v1", "events": []},
+        "ecology": {
+          "schema": "ecology.v1",
+          "cities": {"jetty": {"eco_damage": 0}, "kiln": {"eco_damage": 0}},
+          "players": {
+            "indigo": {"clean_minerals": 8},
+            "amber": {"clean_minerals": 8},
+            "wild": {"clean_minerals": 8}
+          },
+          "global_warming_steps": 0,
+          "sea_level_steps": -1,
+          "fungal_blooms": []
+        },
+        "presentation": {"schema": "presentation.v1", "events": []}
+      }
+    },
+    {
+      "id": "combat",
+      "after_action": "skirmish",
+      "state": {
+        "turn": 1,
+        "map": {"width": 4, "height": 2},
+        "players": [
+          {"id": "indigo", "is_human": false},
+          {"id": "amber", "is_human": true},
+          {"id": "wild", "is_human": false}
+        ],
+        "units": [
+          {
+            "id": "kite",
+            "owner": "amber",
+            "x": 2,
+            "y": 0,
+            "prototype": "Scout",
+            "moves_remaining": 0,
+            "damage": 1
+          },
+          {
+            "id": "needle",
+            "owner": "amber",
+            "x": 1,
+            "y": 1,
+            "prototype": "Probe",
+            "moves_remaining": 1
+          }
+        ],
+        "bases": [
+          {
+            "id": "jetty",
+            "owner": "indigo",
+            "x": 2,
+            "y": 0,
+            "population": 1,
+            "resources": {"minerals": 0},
+            "project": "Skiff"
+          },
+          {
+            "id": "kiln",
+            "owner": "amber",
+            "x": 0,
+            "y": 0,
+            "population": 2,
+            "resources": {"minerals": 3},
+            "project": "Crawler"
+          }
+        ],
+        "tiles": {
+          "0,0": {"fungus": false},
+          "2,0": {"fungus": false},
+          "1,1": {"fungus": false},
+          "3,1": {"fungus": false}
+        },
+        "diplomacy": {
+          "schema": "diplomacy.v1",
+          "player_order": ["indigo", "amber", "wild"],
+          "players": {
+            "indigo": {
+              "pact": 0,
+              "treaty": 0,
+              "vendetta": 0,
+              "truce": 0,
+              "commlink": 2,
+              "infiltrator": 0,
+              "relations": {
+                "amber": {"friction": 0, "commerce": 0},
+                "wild": {"friction": -1, "commerce": 0}
+              }
+            },
+            "amber": {
+              "pact": 0,
+              "treaty": 0,
+              "vendetta": 0,
+              "truce": 0,
+              "commlink": 1,
+              "infiltrator": 0,
+              "relations": {
+                "indigo": {"friction": 0, "commerce": 0},
+                "wild": {"friction": -1, "commerce": 0}
+              }
+            },
+            "wild": {
+              "pact": 0,
+              "treaty": 0,
+              "vendetta": 0,
+              "truce": 0,
+              "commlink": 0,
+              "infiltrator": 0,
+              "relations": {
+                "indigo": {"friction": 0, "commerce": 0},
+                "amber": {"friction": 0, "commerce": 0}
+              }
+            }
+          },
+          "sunspots_turns": 0
+        },
+        "council": {
+          "schema": "council.v1",
+          "phase": "idle",
+          "governor": null,
+          "winner": null,
+          "proposal": null,
+          "seats": {},
+          "cooldowns": {}
+        },
+        "social_engineering": {
+          "schema": "social_engineering.v1",
+          "players": {
+            "indigo": {
+              "models": [0, 0, 0, 0],
+              "ratings": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+              "allocation": {"econ": 50, "psych": 0, "labs": 50},
+              "credits": 20,
+              "upkeep": 0
+            },
+            "amber": {
+              "models": [0, 0, 0, 0],
+              "ratings": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+              "allocation": {"econ": 50, "psych": 0, "labs": 50},
+              "credits": 20,
+              "upkeep": 0
+            },
+            "wild": {
+              "models": [0, 0, 0, 0],
+              "ratings": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+              "allocation": {"econ": 50, "psych": 0, "labs": 50},
+              "credits": 0,
+              "upkeep": 0
+            }
+          }
+        },
+        "research": {
+          "schema": "research.v1",
+          "players": {
+            "indigo": {
+              "target_id": -1,
+              "accumulated": 0,
+              "owned_tech_ids": [],
+              "mode": "blind",
+              "available_tech_ids": []
+            },
+            "amber": {
+              "target_id": 4,
+              "accumulated": 0,
+              "owned_tech_ids": [1],
+              "mode": "directed",
+              "available_tech_ids": [4, 5]
+            },
+            "wild": {
+              "target_id": -1,
+              "accumulated": 0,
+              "owned_tech_ids": [],
+              "mode": "blind",
+              "available_tech_ids": []
+            }
+          }
+        },
+        "workshop": {
+          "schema": "workshop.v1",
+          "players": {
+            "indigo": [
+              {
+                "slot": 0,
+                "chassis": 0,
+                "weapon": 1,
+                "armor": 1,
+                "reactor": 1,
+                "abilities": [],
+                "prototyped": true,
+                "obsolete": false
+              }
+            ],
+            "amber": [
+              {
+                "slot": 3,
+                "chassis": 1,
+                "weapon": 0,
+                "armor": 1,
+                "reactor": 1,
+                "abilities": [1, 4],
+                "prototyped": false,
+                "obsolete": false
+              }
+            ],
+            "wild": []
+          }
+        },
+        "combat_event": {
+          "schema": "combat_event.v1",
+          "events": [
+            {
+              "attacker": "kite",
+              "defender": "skiff",
+              "domain": "land",
+              "odds": {"attacker": 3, "defender": 2},
+              "modifiers": {"attacker": {"height": 10}, "defender": {"exposure": -5}},
+              "damage": {"attacker": 1, "defender": 3},
+              "casualties": ["skiff"],
+              "retreat": null,
+              "artillery": false,
+              "psi": false,
+              "air": false,
+              "naval": false
+            }
+          ]
+        },
+        "probe_event": {"schema": "probe_event.v1", "events": []},
+        "ecology": {
+          "schema": "ecology.v1",
+          "cities": {"jetty": {"eco_damage": 0}, "kiln": {"eco_damage": 0}},
+          "players": {
+            "indigo": {"clean_minerals": 8},
+            "amber": {"clean_minerals": 8},
+            "wild": {"clean_minerals": 8}
+          },
+          "global_warming_steps": 0,
+          "sea_level_steps": -1,
+          "fungal_blooms": []
+        },
+        "presentation": {"schema": "presentation.v1", "events": []}
+      }
+    },
+    {
+      "id": "works",
+      "after_action": "commission",
+      "state": {
+        "turn": 2,
+        "map": {"width": 4, "height": 2},
+        "players": [
+          {"id": "indigo", "is_human": false},
+          {"id": "amber", "is_human": true},
+          {"id": "wild", "is_human": false}
+        ],
+        "units": [
+          {
+            "id": "kite",
+            "owner": "amber",
+            "x": 2,
+            "y": 0,
+            "prototype": "Scout",
+            "moves_remaining": 0,
+            "damage": 1
+          },
+          {
+            "id": "needle",
+            "owner": "amber",
+            "x": 1,
+            "y": 1,
+            "prototype": "Probe",
+            "moves_remaining": 1
+          },
+          {
+            "id": "crawler",
+            "owner": "amber",
+            "x": 0,
+            "y": 0,
+            "prototype": "Crawler",
+            "moves_remaining": 1
+          }
+        ],
+        "bases": [
+          {
+            "id": "jetty",
+            "owner": "indigo",
+            "x": 2,
+            "y": 0,
+            "population": 1,
+            "resources": {"minerals": 0},
+            "project": "Skiff"
+          },
+          {
+            "id": "kiln",
+            "owner": "amber",
+            "x": 0,
+            "y": 0,
+            "population": 2,
+            "resources": {"minerals": 1},
+            "project": "Beacon"
+          }
+        ],
+        "tiles": {
+          "0,0": {"fungus": false},
+          "2,0": {"fungus": false},
+          "1,1": {"fungus": false},
+          "3,1": {"fungus": false}
+        },
+        "diplomacy": {
+          "schema": "diplomacy.v1",
+          "player_order": ["indigo", "amber", "wild"],
+          "players": {
+            "indigo": {
+              "pact": 0,
+              "treaty": 0,
+              "vendetta": 0,
+              "truce": 0,
+              "commlink": 2,
+              "infiltrator": 0,
+              "relations": {
+                "amber": {"friction": 0, "commerce": 0},
+                "wild": {"friction": -1, "commerce": 0}
+              }
+            },
+            "amber": {
+              "pact": 0,
+              "treaty": 0,
+              "vendetta": 0,
+              "truce": 0,
+              "commlink": 1,
+              "infiltrator": 0,
+              "relations": {
+                "indigo": {"friction": 0, "commerce": 0},
+                "wild": {"friction": -1, "commerce": 0}
+              }
+            },
+            "wild": {
+              "pact": 0,
+              "treaty": 0,
+              "vendetta": 0,
+              "truce": 0,
+              "commlink": 0,
+              "infiltrator": 0,
+              "relations": {
+                "indigo": {"friction": 0, "commerce": 0},
+                "amber": {"friction": 0, "commerce": 0}
+              }
+            }
+          },
+          "sunspots_turns": 0
+        },
+        "council": {
+          "schema": "council.v1",
+          "phase": "idle",
+          "governor": null,
+          "winner": null,
+          "proposal": null,
+          "seats": {},
+          "cooldowns": {}
+        },
+        "social_engineering": {
+          "schema": "social_engineering.v1",
+          "players": {
+            "indigo": {
+              "models": [0, 0, 0, 0],
+              "ratings": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+              "allocation": {"econ": 50, "psych": 0, "labs": 50},
+              "credits": 20,
+              "upkeep": 0
+            },
+            "amber": {
+              "models": [1, 0, 0, 0],
+              "ratings": [1, 0, 0, 0, 0, 0, 0, -1, 0, 1, 0],
+              "allocation": {"econ": 40, "psych": 10, "labs": 50},
+              "credits": 8,
+              "upkeep": 1
+            },
+            "wild": {
+              "models": [0, 0, 0, 0],
+              "ratings": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+              "allocation": {"econ": 50, "psych": 0, "labs": 50},
+              "credits": 0,
+              "upkeep": 0
+            }
+          }
+        },
+        "research": {
+          "schema": "research.v1",
+          "players": {
+            "indigo": {
+              "target_id": -1,
+              "accumulated": 0,
+              "owned_tech_ids": [],
+              "mode": "blind",
+              "available_tech_ids": []
+            },
+            "amber": {
+              "target_id": 4,
+              "accumulated": 3,
+              "owned_tech_ids": [1],
+              "mode": "directed",
+              "available_tech_ids": [4, 5]
+            },
+            "wild": {
+              "target_id": -1,
+              "accumulated": 0,
+              "owned_tech_ids": [],
+              "mode": "blind",
+              "available_tech_ids": []
+            }
+          }
+        },
+        "workshop": {
+          "schema": "workshop.v1",
+          "players": {
+            "indigo": [
+              {
+                "slot": 0,
+                "chassis": 0,
+                "weapon": 1,
+                "armor": 1,
+                "reactor": 1,
+                "abilities": [],
+                "prototyped": true,
+                "obsolete": false
+              }
+            ],
+            "amber": [
+              {
+                "slot": 3,
+                "chassis": 1,
+                "weapon": 0,
+                "armor": 1,
+                "reactor": 1,
+                "abilities": [1, 4],
+                "prototyped": true,
+                "obsolete": false
+              }
+            ],
+            "wild": []
+          }
+        },
+        "combat_event": {"schema": "combat_event.v1", "events": []},
+        "probe_event": {"schema": "probe_event.v1", "events": []},
+        "ecology": {
+          "schema": "ecology.v1",
+          "cities": {"jetty": {"eco_damage": 0}, "kiln": {"eco_damage": 0}},
+          "players": {
+            "indigo": {"clean_minerals": 8},
+            "amber": {"clean_minerals": 8},
+            "wild": {"clean_minerals": 8}
+          },
+          "global_warming_steps": 0,
+          "sea_level_steps": -1,
+          "fungal_blooms": []
+        },
+        "presentation": {"schema": "presentation.v1", "events": []}
+      }
+    },
+    {
+      "id": "ballot",
+      "after_action": "call-vote",
+      "state": {
+        "turn": 3,
+        "map": {"width": 4, "height": 2},
+        "players": [
+          {"id": "indigo", "is_human": false},
+          {"id": "amber", "is_human": true},
+          {"id": "wild", "is_human": false}
+        ],
+        "units": [
+          {
+            "id": "kite",
+            "owner": "amber",
+            "x": 2,
+            "y": 0,
+            "prototype": "Scout",
+            "moves_remaining": 0,
+            "damage": 1
+          },
+          {
+            "id": "needle",
+            "owner": "amber",
+            "x": 1,
+            "y": 1,
+            "prototype": "Probe",
+            "moves_remaining": 1
+          },
+          {
+            "id": "crawler",
+            "owner": "amber",
+            "x": 0,
+            "y": 0,
+            "prototype": "Crawler",
+            "moves_remaining": 1
+          }
+        ],
+        "bases": [
+          {
+            "id": "jetty",
+            "owner": "indigo",
+            "x": 2,
+            "y": 0,
+            "population": 1,
+            "resources": {"minerals": 0},
+            "project": "Skiff"
+          },
+          {
+            "id": "kiln",
+            "owner": "amber",
+            "x": 0,
+            "y": 0,
+            "population": 2,
+            "resources": {"minerals": 1},
+            "project": "Beacon"
+          }
+        ],
+        "tiles": {
+          "0,0": {"fungus": false},
+          "2,0": {"fungus": false},
+          "1,1": {"fungus": false},
+          "3,1": {"fungus": false}
+        },
+        "diplomacy": {
+          "schema": "diplomacy.v1",
+          "player_order": ["indigo", "amber", "wild"],
+          "players": {
+            "indigo": {
+              "pact": 0,
+              "treaty": 0,
+              "vendetta": 0,
+              "truce": 0,
+              "commlink": 2,
+              "infiltrator": 0,
+              "relations": {
+                "amber": {"friction": 0, "commerce": 0},
+                "wild": {"friction": -1, "commerce": 0}
+              }
+            },
+            "amber": {
+              "pact": 0,
+              "treaty": 0,
+              "vendetta": 0,
+              "truce": 0,
+              "commlink": 1,
+              "infiltrator": 0,
+              "relations": {
+                "indigo": {"friction": 0, "commerce": 0},
+                "wild": {"friction": -1, "commerce": 0}
+              }
+            },
+            "wild": {
+              "pact": 0,
+              "treaty": 0,
+              "vendetta": 0,
+              "truce": 0,
+              "commlink": 0,
+              "infiltrator": 0,
+              "relations": {
+                "indigo": {"friction": 0, "commerce": 0},
+                "amber": {"friction": 0, "commerce": 0}
+              }
+            }
+          },
+          "sunspots_turns": 0
+        },
+        "council": {
+          "schema": "council.v1",
+          "phase": "voting",
+          "governor": null,
+          "winner": null,
+          "proposal": "harbor-dues",
+          "seats": {"amber": {"weight": 2, "vote": "yes"}, "indigo": {"weight": 1, "vote": null}},
+          "cooldowns": {}
+        },
+        "social_engineering": {
+          "schema": "social_engineering.v1",
+          "players": {
+            "indigo": {
+              "models": [0, 0, 0, 0],
+              "ratings": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+              "allocation": {"econ": 50, "psych": 0, "labs": 50},
+              "credits": 20,
+              "upkeep": 0
+            },
+            "amber": {
+              "models": [1, 0, 0, 0],
+              "ratings": [1, 0, 0, 0, 0, 0, 0, -1, 0, 1, 0],
+              "allocation": {"econ": 40, "psych": 10, "labs": 50},
+              "credits": 8,
+              "upkeep": 1
+            },
+            "wild": {
+              "models": [0, 0, 0, 0],
+              "ratings": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+              "allocation": {"econ": 50, "psych": 0, "labs": 50},
+              "credits": 0,
+              "upkeep": 0
+            }
+          }
+        },
+        "research": {
+          "schema": "research.v1",
+          "players": {
+            "indigo": {
+              "target_id": -1,
+              "accumulated": 0,
+              "owned_tech_ids": [],
+              "mode": "blind",
+              "available_tech_ids": []
+            },
+            "amber": {
+              "target_id": 4,
+              "accumulated": 3,
+              "owned_tech_ids": [1],
+              "mode": "directed",
+              "available_tech_ids": [4, 5]
+            },
+            "wild": {
+              "target_id": -1,
+              "accumulated": 0,
+              "owned_tech_ids": [],
+              "mode": "blind",
+              "available_tech_ids": []
+            }
+          }
+        },
+        "workshop": {
+          "schema": "workshop.v1",
+          "players": {
+            "indigo": [
+              {
+                "slot": 0,
+                "chassis": 0,
+                "weapon": 1,
+                "armor": 1,
+                "reactor": 1,
+                "abilities": [],
+                "prototyped": true,
+                "obsolete": false
+              }
+            ],
+            "amber": [
+              {
+                "slot": 3,
+                "chassis": 1,
+                "weapon": 0,
+                "armor": 1,
+                "reactor": 1,
+                "abilities": [1, 4],
+                "prototyped": true,
+                "obsolete": false
+              }
+            ],
+            "wild": []
+          }
+        },
+        "combat_event": {"schema": "combat_event.v1", "events": []},
+        "probe_event": {"schema": "probe_event.v1", "events": []},
+        "ecology": {
+          "schema": "ecology.v1",
+          "cities": {"jetty": {"eco_damage": 0}, "kiln": {"eco_damage": 0}},
+          "players": {
+            "indigo": {"clean_minerals": 8},
+            "amber": {"clean_minerals": 8},
+            "wild": {"clean_minerals": 8}
+          },
+          "global_warming_steps": 0,
+          "sea_level_steps": -1,
+          "fungal_blooms": []
+        },
+        "presentation": {
+          "schema": "presentation.v1",
+          "events": [
+            {
+              "channel": "dialog",
+              "id": "ballot-box",
+              "at_ms": 20,
+              "kind": "open",
+              "text": "Harbor dues?"
+            },
+            {
+              "channel": "widget",
+              "id": "aye",
+              "at_ms": 20,
+              "kind": "create",
+              "text": "Aye",
+              "focused": true,
+              "selected": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "accord",
+      "after_action": "ratify",
+      "state": {
+        "turn": 3,
+        "map": {"width": 4, "height": 2},
+        "players": [
+          {"id": "indigo", "is_human": false},
+          {"id": "amber", "is_human": true},
+          {"id": "wild", "is_human": false}
+        ],
+        "units": [
+          {
+            "id": "kite",
+            "owner": "amber",
+            "x": 2,
+            "y": 0,
+            "prototype": "Scout",
+            "moves_remaining": 0,
+            "damage": 1
+          },
+          {
+            "id": "needle",
+            "owner": "amber",
+            "x": 1,
+            "y": 1,
+            "prototype": "Probe",
+            "moves_remaining": 1
+          },
+          {
+            "id": "crawler",
+            "owner": "amber",
+            "x": 0,
+            "y": 0,
+            "prototype": "Crawler",
+            "moves_remaining": 1
+          }
+        ],
+        "bases": [
+          {
+            "id": "jetty",
+            "owner": "indigo",
+            "x": 2,
+            "y": 0,
+            "population": 1,
+            "resources": {"minerals": 0},
+            "project": "Skiff"
+          },
+          {
+            "id": "kiln",
+            "owner": "amber",
+            "x": 0,
+            "y": 0,
+            "population": 2,
+            "resources": {"minerals": 1},
+            "project": "Beacon"
+          }
+        ],
+        "tiles": {
+          "0,0": {"fungus": false},
+          "2,0": {"fungus": false},
+          "1,1": {"fungus": false},
+          "3,1": {"fungus": false}
+        },
+        "diplomacy": {
+          "schema": "diplomacy.v1",
+          "player_order": ["indigo", "amber", "wild"],
+          "players": {
+            "indigo": {
+              "pact": 0,
+              "treaty": 2,
+              "vendetta": 0,
+              "truce": 0,
+              "commlink": 2,
+              "infiltrator": 0,
+              "relations": {
+                "amber": {"friction": 0, "commerce": 0},
+                "wild": {"friction": -1, "commerce": 0}
+              }
+            },
+            "amber": {
+              "pact": 0,
+              "treaty": 1,
+              "vendetta": 0,
+              "truce": 0,
+              "commlink": 1,
+              "infiltrator": 1,
+              "relations": {
+                "indigo": {"friction": 1, "commerce": 2},
+                "wild": {"friction": -1, "commerce": 0}
+              }
+            },
+            "wild": {
+              "pact": 0,
+              "treaty": 0,
+              "vendetta": 0,
+              "truce": 0,
+              "commlink": 0,
+              "infiltrator": 0,
+              "relations": {
+                "indigo": {"friction": 0, "commerce": 0},
+                "amber": {"friction": 0, "commerce": 0}
+              }
+            }
+          },
+          "sunspots_turns": 0
+        },
+        "council": {
+          "schema": "council.v1",
+          "phase": "resolved",
+          "governor": "indigo",
+          "winner": null,
+          "proposal": "harbor-dues",
+          "seats": {"amber": {"weight": 2, "vote": "yes"}, "indigo": {"weight": 1, "vote": "abstain"}},
+          "cooldowns": {"harbor-dues": 4}
+        },
+        "social_engineering": {
+          "schema": "social_engineering.v1",
+          "players": {
+            "indigo": {
+              "models": [0, 0, 0, 0],
+              "ratings": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+              "allocation": {"econ": 50, "psych": 0, "labs": 50},
+              "credits": 20,
+              "upkeep": 0
+            },
+            "amber": {
+              "models": [1, 0, 0, 0],
+              "ratings": [1, 0, 0, 0, 0, 0, 0, -1, 0, 1, 0],
+              "allocation": {"econ": 40, "psych": 10, "labs": 50},
+              "credits": 6,
+              "upkeep": 1
+            },
+            "wild": {
+              "models": [0, 0, 0, 0],
+              "ratings": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+              "allocation": {"econ": 50, "psych": 0, "labs": 50},
+              "credits": 0,
+              "upkeep": 0
+            }
+          }
+        },
+        "research": {
+          "schema": "research.v1",
+          "players": {
+            "indigo": {
+              "target_id": -1,
+              "accumulated": 0,
+              "owned_tech_ids": [],
+              "mode": "blind",
+              "available_tech_ids": []
+            },
+            "amber": {
+              "target_id": 4,
+              "accumulated": 3,
+              "owned_tech_ids": [1],
+              "mode": "directed",
+              "available_tech_ids": [4, 5]
+            },
+            "wild": {
+              "target_id": -1,
+              "accumulated": 0,
+              "owned_tech_ids": [],
+              "mode": "blind",
+              "available_tech_ids": []
+            }
+          }
+        },
+        "workshop": {
+          "schema": "workshop.v1",
+          "players": {
+            "indigo": [
+              {
+                "slot": 0,
+                "chassis": 0,
+                "weapon": 1,
+                "armor": 1,
+                "reactor": 1,
+                "abilities": [],
+                "prototyped": true,
+                "obsolete": false
+              }
+            ],
+            "amber": [
+              {
+                "slot": 3,
+                "chassis": 1,
+                "weapon": 0,
+                "armor": 1,
+                "reactor": 1,
+                "abilities": [1, 4],
+                "prototyped": true,
+                "obsolete": false
+              }
+            ],
+            "wild": []
+          }
+        },
+        "combat_event": {"schema": "combat_event.v1", "events": []},
+        "probe_event": {
+          "schema": "probe_event.v1",
+          "events": [
+            {
+              "actor": "needle",
+              "target": "jetty",
+              "action": "gather-intel",
+              "energy_cost": 2,
+              "morale": -1,
+              "success": true,
+              "caught": false,
+              "escaped": true
+            }
+          ]
+        },
+        "ecology": {
+          "schema": "ecology.v1",
+          "cities": {"jetty": {"eco_damage": 0}, "kiln": {"eco_damage": 0}},
+          "players": {
+            "indigo": {"clean_minerals": 8},
+            "amber": {"clean_minerals": 8},
+            "wild": {"clean_minerals": 8}
+          },
+          "global_warming_steps": 0,
+          "sea_level_steps": -1,
+          "fungal_blooms": []
+        },
+        "presentation": {
+          "schema": "presentation.v1",
+          "events": [
+            {
+              "channel": "widget",
+              "id": "aye",
+              "at_ms": 30,
+              "kind": "update",
+              "text": "Aye",
+              "focused": true,
+              "selected": true
+            },
+            {
+              "channel": "widget",
+              "id": "aye",
+              "at_ms": 31,
+              "kind": "destroy",
+              "text": "",
+              "focused": false,
+              "selected": false
+            },
+            {
+              "channel": "dialog",
+              "id": "ballot-box",
+              "at_ms": 31,
+              "kind": "close",
+              "text": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bloom",
+      "after_action": "outbreak",
+      "state": {
+        "turn": 4,
+        "map": {"width": 4, "height": 2},
+        "players": [
+          {"id": "indigo", "is_human": false},
+          {"id": "amber", "is_human": true},
+          {"id": "wild", "is_human": false}
+        ],
+        "units": [
+          {
+            "id": "kite",
+            "owner": "amber",
+            "x": 2,
+            "y": 0,
+            "prototype": "Scout",
+            "moves_remaining": 0,
+            "damage": 1
+          },
+          {
+            "id": "needle",
+            "owner": "amber",
+            "x": 1,
+            "y": 1,
+            "prototype": "Probe",
+            "moves_remaining": 1
+          },
+          {
+            "id": "crawler",
+            "owner": "amber",
+            "x": 0,
+            "y": 0,
+            "prototype": "Crawler",
+            "moves_remaining": 1
+          },
+          {
+            "id": "spore",
+            "owner": "wild",
+            "x": 3,
+            "y": 1,
+            "prototype": "Drifter",
+            "moves_remaining": 1
+          }
+        ],
+        "bases": [
+          {
+            "id": "jetty",
+            "owner": "indigo",
+            "x": 2,
+            "y": 0,
+            "population": 1,
+            "resources": {"minerals": 0},
+            "project": "Skiff"
+          },
+          {
+            "id": "kiln",
+            "owner": "amber",
+            "x": 0,
+            "y": 0,
+            "population": 2,
+            "resources": {"minerals": 1},
+            "project": "Beacon"
+          }
+        ],
+        "tiles": {
+          "0,0": {"fungus": false},
+          "2,0": {"fungus": false},
+          "1,1": {"fungus": true},
+          "3,1": {"fungus": true}
+        },
+        "diplomacy": {
+          "schema": "diplomacy.v1",
+          "player_order": ["indigo", "amber", "wild"],
+          "players": {
+            "indigo": {
+              "pact": 0,
+              "treaty": 2,
+              "vendetta": 0,
+              "truce": 0,
+              "commlink": 2,
+              "infiltrator": 0,
+              "relations": {
+                "amber": {"friction": 0, "commerce": 0},
+                "wild": {"friction": -1, "commerce": 0}
+              }
+            },
+            "amber": {
+              "pact": 0,
+              "treaty": 1,
+              "vendetta": 0,
+              "truce": 0,
+              "commlink": 1,
+              "infiltrator": 1,
+              "relations": {
+                "indigo": {"friction": 1, "commerce": 2},
+                "wild": {"friction": -1, "commerce": 0}
+              }
+            },
+            "wild": {
+              "pact": 0,
+              "treaty": 0,
+              "vendetta": 0,
+              "truce": 0,
+              "commlink": 0,
+              "infiltrator": 0,
+              "relations": {
+                "indigo": {"friction": 0, "commerce": 0},
+                "amber": {"friction": 0, "commerce": 0}
+              }
+            }
+          },
+          "sunspots_turns": 2
+        },
+        "council": {
+          "schema": "council.v1",
+          "phase": "resolved",
+          "governor": "indigo",
+          "winner": null,
+          "proposal": "harbor-dues",
+          "seats": {"amber": {"weight": 2, "vote": "yes"}, "indigo": {"weight": 1, "vote": "abstain"}},
+          "cooldowns": {"harbor-dues": 4}
+        },
+        "social_engineering": {
+          "schema": "social_engineering.v1",
+          "players": {
+            "indigo": {
+              "models": [0, 0, 0, 0],
+              "ratings": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+              "allocation": {"econ": 50, "psych": 0, "labs": 50},
+              "credits": 20,
+              "upkeep": 0
+            },
+            "amber": {
+              "models": [1, 0, 0, 0],
+              "ratings": [1, 0, 0, 0, 0, 0, 0, -1, 0, 1, 0],
+              "allocation": {"econ": 40, "psych": 10, "labs": 50},
+              "credits": 6,
+              "upkeep": 1
+            },
+            "wild": {
+              "models": [0, 0, 0, 0],
+              "ratings": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+              "allocation": {"econ": 50, "psych": 0, "labs": 50},
+              "credits": 0,
+              "upkeep": 0
+            }
+          }
+        },
+        "research": {
+          "schema": "research.v1",
+          "players": {
+            "indigo": {
+              "target_id": -1,
+              "accumulated": 0,
+              "owned_tech_ids": [],
+              "mode": "blind",
+              "available_tech_ids": []
+            },
+            "amber": {
+              "target_id": 5,
+              "accumulated": 0,
+              "owned_tech_ids": [1, 4],
+              "mode": "directed",
+              "available_tech_ids": [5]
+            },
+            "wild": {
+              "target_id": -1,
+              "accumulated": 0,
+              "owned_tech_ids": [],
+              "mode": "blind",
+              "available_tech_ids": []
+            }
+          }
+        },
+        "workshop": {
+          "schema": "workshop.v1",
+          "players": {
+            "indigo": [
+              {
+                "slot": 0,
+                "chassis": 0,
+                "weapon": 1,
+                "armor": 1,
+                "reactor": 1,
+                "abilities": [],
+                "prototyped": true,
+                "obsolete": false
+              }
+            ],
+            "amber": [
+              {
+                "slot": 3,
+                "chassis": 1,
+                "weapon": 0,
+                "armor": 1,
+                "reactor": 1,
+                "abilities": [1, 4],
+                "prototyped": true,
+                "obsolete": false
+              }
+            ],
+            "wild": []
+          }
+        },
+        "combat_event": {
+          "schema": "combat_event.v1",
+          "events": [
+            {
+              "attacker": "spore",
+              "defender": "kite",
+              "domain": "land",
+              "odds": {"attacker": 0, "defender": 1},
+              "modifiers": {"attacker": {}, "defender": {}},
+              "damage": {"attacker": 1, "defender": 0},
+              "casualties": [],
+              "retreat": "spore",
+              "artillery": false,
+              "psi": true,
+              "air": false,
+              "naval": false
+            }
+          ]
+        },
+        "probe_event": {"schema": "probe_event.v1", "events": []},
+        "ecology": {
+          "schema": "ecology.v1",
+          "cities": {"jetty": {"eco_damage": 0}, "kiln": {"eco_damage": 5}},
+          "players": {
+            "indigo": {"clean_minerals": 8},
+            "amber": {"clean_minerals": 7},
+            "wild": {"clean_minerals": 8}
+          },
+          "global_warming_steps": 1,
+          "sea_level_steps": 0,
+          "fungal_blooms": [{"x": 1, "y": 1}, {"x": 3, "y": 1}]
+        },
+        "presentation": {"schema": "presentation.v1", "events": []}
+      }
+    },
+    {
+      "id": "screening",
+      "after_action": "show-report",
+      "state": {
+        "turn": 4,
+        "map": {"width": 4, "height": 2},
+        "players": [
+          {"id": "indigo", "is_human": false},
+          {"id": "amber", "is_human": true},
+          {"id": "wild", "is_human": false}
+        ],
+        "units": [
+          {
+            "id": "kite",
+            "owner": "amber",
+            "x": 2,
+            "y": 0,
+            "prototype": "Scout",
+            "moves_remaining": 0,
+            "damage": 1
+          },
+          {
+            "id": "needle",
+            "owner": "amber",
+            "x": 1,
+            "y": 1,
+            "prototype": "Probe",
+            "moves_remaining": 1
+          },
+          {
+            "id": "crawler",
+            "owner": "amber",
+            "x": 0,
+            "y": 0,
+            "prototype": "Crawler",
+            "moves_remaining": 1
+          },
+          {
+            "id": "spore",
+            "owner": "wild",
+            "x": 3,
+            "y": 1,
+            "prototype": "Drifter",
+            "moves_remaining": 1
+          }
+        ],
+        "bases": [
+          {
+            "id": "jetty",
+            "owner": "indigo",
+            "x": 2,
+            "y": 0,
+            "population": 1,
+            "resources": {"minerals": 0},
+            "project": "Skiff"
+          },
+          {
+            "id": "kiln",
+            "owner": "amber",
+            "x": 0,
+            "y": 0,
+            "population": 2,
+            "resources": {"minerals": 1},
+            "project": "Beacon"
+          }
+        ],
+        "tiles": {
+          "0,0": {"fungus": false},
+          "2,0": {"fungus": false},
+          "1,1": {"fungus": true},
+          "3,1": {"fungus": true}
+        },
+        "diplomacy": {
+          "schema": "diplomacy.v1",
+          "player_order": ["indigo", "amber", "wild"],
+          "players": {
+            "indigo": {
+              "pact": 0,
+              "treaty": 2,
+              "vendetta": 0,
+              "truce": 0,
+              "commlink": 2,
+              "infiltrator": 0,
+              "relations": {
+                "amber": {"friction": 0, "commerce": 0},
+                "wild": {"friction": -1, "commerce": 0}
+              }
+            },
+            "amber": {
+              "pact": 0,
+              "treaty": 1,
+              "vendetta": 0,
+              "truce": 0,
+              "commlink": 1,
+              "infiltrator": 1,
+              "relations": {
+                "indigo": {"friction": 1, "commerce": 2},
+                "wild": {"friction": -1, "commerce": 0}
+              }
+            },
+            "wild": {
+              "pact": 0,
+              "treaty": 0,
+              "vendetta": 0,
+              "truce": 0,
+              "commlink": 0,
+              "infiltrator": 0,
+              "relations": {
+                "indigo": {"friction": 0, "commerce": 0},
+                "amber": {"friction": 0, "commerce": 0}
+              }
+            }
+          },
+          "sunspots_turns": 2
+        },
+        "council": {
+          "schema": "council.v1",
+          "phase": "resolved",
+          "governor": "indigo",
+          "winner": null,
+          "proposal": "harbor-dues",
+          "seats": {"amber": {"weight": 2, "vote": "yes"}, "indigo": {"weight": 1, "vote": "abstain"}},
+          "cooldowns": {"harbor-dues": 4}
+        },
+        "social_engineering": {
+          "schema": "social_engineering.v1",
+          "players": {
+            "indigo": {
+              "models": [0, 0, 0, 0],
+              "ratings": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+              "allocation": {"econ": 50, "psych": 0, "labs": 50},
+              "credits": 20,
+              "upkeep": 0
+            },
+            "amber": {
+              "models": [1, 0, 0, 0],
+              "ratings": [1, 0, 0, 0, 0, 0, 0, -1, 0, 1, 0],
+              "allocation": {"econ": 40, "psych": 10, "labs": 50},
+              "credits": 6,
+              "upkeep": 1
+            },
+            "wild": {
+              "models": [0, 0, 0, 0],
+              "ratings": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+              "allocation": {"econ": 50, "psych": 0, "labs": 50},
+              "credits": 0,
+              "upkeep": 0
+            }
+          }
+        },
+        "research": {
+          "schema": "research.v1",
+          "players": {
+            "indigo": {
+              "target_id": -1,
+              "accumulated": 0,
+              "owned_tech_ids": [],
+              "mode": "blind",
+              "available_tech_ids": []
+            },
+            "amber": {
+              "target_id": 5,
+              "accumulated": 0,
+              "owned_tech_ids": [1, 4],
+              "mode": "directed",
+              "available_tech_ids": [5]
+            },
+            "wild": {
+              "target_id": -1,
+              "accumulated": 0,
+              "owned_tech_ids": [],
+              "mode": "blind",
+              "available_tech_ids": []
+            }
+          }
+        },
+        "workshop": {
+          "schema": "workshop.v1",
+          "players": {
+            "indigo": [
+              {
+                "slot": 0,
+                "chassis": 0,
+                "weapon": 1,
+                "armor": 1,
+                "reactor": 1,
+                "abilities": [],
+                "prototyped": true,
+                "obsolete": false
+              }
+            ],
+            "amber": [
+              {
+                "slot": 3,
+                "chassis": 1,
+                "weapon": 0,
+                "armor": 1,
+                "reactor": 1,
+                "abilities": [1, 4],
+                "prototyped": true,
+                "obsolete": false
+              }
+            ],
+            "wild": []
+          }
+        },
+        "combat_event": {"schema": "combat_event.v1", "events": []},
+        "probe_event": {"schema": "probe_event.v1", "events": []},
+        "ecology": {
+          "schema": "ecology.v1",
+          "cities": {"jetty": {"eco_damage": 0}, "kiln": {"eco_damage": 5}},
+          "players": {
+            "indigo": {"clean_minerals": 8},
+            "amber": {"clean_minerals": 7},
+            "wild": {"clean_minerals": 8}
+          },
+          "global_warming_steps": 1,
+          "sea_level_steps": 0,
+          "fungal_blooms": []
+        },
+        "presentation": {
+          "schema": "presentation.v1",
+          "events": [
+            {
+              "channel": "window",
+              "id": "screen",
+              "at_ms": 100,
+              "kind": "open",
+              "text": "Shore report"
+            },
+            {
+              "channel": "window",
+              "id": "screen",
+              "at_ms": 101,
+              "kind": "update",
+              "text": "High water"
+            },
+            {
+              "channel": "audio",
+              "id": "bell",
+              "at_ms": 101,
+              "kind": "request",
+              "source": "fixture-bell"
+            },
+            {
+              "channel": "music",
+              "id": "theme",
+              "at_ms": 101,
+              "kind": "request",
+              "source": "fixture-theme"
+            },
+            {
+              "channel": "video",
+              "id": "clip",
+              "at_ms": 101,
+              "kind": "request",
+              "source": "fixture-clip"
+            },
+            {
+              "channel": "animation",
+              "id": "fade",
+              "at_ms": 102,
+              "kind": "request",
+              "source": "fixture-fade",
+              "frame": 0,
+              "duration_ms": 8
+            },
+            {
+              "channel": "music",
+              "id": "theme",
+              "at_ms": 102,
+              "kind": "start",
+              "source": "fixture-theme"
+            },
+            {
+              "channel": "animation",
+              "id": "fade",
+              "at_ms": 102,
+              "kind": "start",
+              "source": "fixture-fade",
+              "frame": 0,
+              "duration_ms": 8
+            },
+            {
+              "channel": "audio",
+              "id": "bell",
+              "at_ms": 103,
+              "kind": "start",
+              "source": "fixture-bell"
+            },
+            {
+              "channel": "video",
+              "id": "clip",
+              "at_ms": 104,
+              "kind": "start",
+              "source": "fixture-clip"
+            },
+            {
+              "channel": "animation",
+              "id": "fade",
+              "at_ms": 106,
+              "kind": "frame",
+              "source": "fixture-fade",
+              "frame": 1,
+              "duration_ms": 4
+            },
+            {
+              "channel": "music",
+              "id": "theme",
+              "at_ms": 107,
+              "kind": "pause",
+              "source": "fixture-theme"
+            },
+            {
+              "channel": "animation",
+              "id": "fade",
+              "at_ms": 110,
+              "kind": "end",
+              "source": "fixture-fade",
+              "frame": 1,
+              "duration_ms": 0
+            },
+            {
+              "channel": "audio",
+              "id": "bell",
+              "at_ms": 111,
+              "kind": "end",
+              "source": "fixture-bell"
+            },
+            {
+              "channel": "video",
+              "id": "clip",
+              "at_ms": 111,
+              "kind": "end",
+              "source": "fixture-clip"
+            },
+            {
+              "channel": "music",
+              "id": "theme",
+              "at_ms": 112,
+              "kind": "stop",
+              "source": "fixture-theme"
+            },
+            {"channel": "window", "id": "screen", "at_ms": 112, "kind": "close", "text": ""}
+          ]
+        }
+      }
+    }
+  ]
+}

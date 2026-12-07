@@ -1,0 +1,26 @@
+# Classic Planet Busters and orbital defense
+
+The Classic archive contains 1,300 repeat-2 observations. The 1,156 shared-contract cases match the complete Alien Crossfire output, including RNG state, tile visit order and every reported terrain change. Another 144 cases reach the same diplomacy results in two edition-specific faction fixtures. [Classic adapter](planetary_original.py) · [SMAX contract](../combat_tactical/planetary_contract.md) · [Cross-edition tests](../test_classic_smac_ct_planetary_original.py)
+
+| Stage | Cases | Classic execution and observation |
+| --- | ---: | --- |
+| Interception | 144 | Full `shoot` call at `0x515270`. Reads the returned interception decision, ordered orbital roll remainders and sacrifices, pod counts and final CRT seed. |
+| Blast | 844 | Reads plan and reactor at `0x515599`, followed by the post-impact scan at `0x51592c`. Captures the search size, visited coordinates, victim slots and the first removal call or end of scan. |
+| Crater | 167 | Runs the impact loop at `0x5158d0` through the final altitude-lowering return. Reads the center after each pass and every changed field on the map. |
+| Victim dispatch | 145 | Runs victim selection at `0x515a1a` and captures the arguments at the `major_atrocity` call. For each of 144 identified victims, runs the Classic two-party event to its return and queries reputation. |
+
+The generator reuses the synthetic tactical grid and its IDs. The Classic runtime checks the size and SHA-256 of the entire executable before creating the original-program emulator. Each case creates fresh bounded memory and a new CPU. Both recorder runs use Unicorn 2.1.4 with independent adapter processes. [Generator](../generate_classic_smac_ct_planetary.py) · [Recorded outputs](../observations/smac-gog-classic-ct-planetary.json)
+
+## Orbital Defense Pods and Flechette Defense
+
+Faction 1 attacks faction 2 with faction 7 as the uninvolved local player. The computer controls both participants. The fixture varies total and previously used pods, the seed, target coordinates, and horizontal map wrapping. A single distant defender-owned base supplies the report name. The adapter supplies the imported Win32 TLS and last-error services for one initialized thread. The original CRT updates its own seed. An orbital event records the original remainder modulo 100. In `interception-0288`, the remainder was 38, the defense sacrificed a pod and the final total and used counters were both zero.
+
+The expansion grid has 2,160 additional cases with a Flechette site. For each, the offline test compares the SMAX archive to the corresponding Classic no-site control with the same pods, used count, seed, target and wrap setting. Each of these Classic controls also has an exactly matching no-site SMAX observation. Adding the facility produced an actual Flechette roll in 682 SMAX cases and changed whether the strike was intercepted in 88. In SMAX `interception-0036`, a defender-owned facility at the target intercepted with remainder 38 and zero pods. Both editions' no-site control `interception-0000` let the strike through, with initial seed zero preserved. The 2,160 site contrasts are outside the shared-contract equality count.
+
+## Blast, crater and attribution
+
+The launch-side design supplies the original search radius and position count on a 16×16 staggered map. The search frame represents the state after missile consumption and presentation. It contains at most one base or unit, whose coordinates are fixed for both flat and cylindrical cases. The original issues its tile queries in order. With a reactor-4 buster centered at (8, 8), it reports 81 search positions, visits 79 tiles on the flat map and makes 80 visits to 79 distinct tiles on the cylinder. On reaching an occupant the trace stops before calling the removal routine. `target_slot` identifies that pending removal, and the two victim slots report the caller's ownership state at the same instant.
+
+Crater cases use a separate unoccupied 12×8 map. The original lowers the supplied center zero to four times. Each pass records its level, contour and resulting seed. Final tile changes use staggered map coordinates and include only fields differing from the synthetic input, with all seven faction-visible item masks retained when they change. `crater-3344` ends with central level 2, contour 70, and cleared road, mine and faction-visible improvements. The endpoint precedes climate regeneration. [Synthetic terrain profiles and output units](../combat_tactical/crater-contract.md) · [Classic terrain fixture](planetary_crater.py)
+
+When both retained owners are absent, the dispatch is `[1, -1]` and the trace ends. The other 144 events use the versioned Classic terrestrial atrocity contract. The SMAX diplomacy fixture has an alien actor. Across those analogous inputs the dispatched pair and all nine subsequent diplomacy fields agree, including reputation, sanction balance, atrocity counters and directed diplomacy flags. These 144 comparisons appear separately from identical-world results. Human responses, animations, occupied-tile destruction, climate recalculation and the subsequent turn remain outside the observed stages. [Classic diplomacy conditions](../classic_smac_deep/diplomacy.md)

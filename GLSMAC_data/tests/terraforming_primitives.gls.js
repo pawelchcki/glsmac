@@ -71,6 +71,21 @@ behavior.scenario('Mine and Solar coexist with independent infrastructure in bot
 	}
 });
 
+behavior.scenario('Building a Sensor Array on a forest preserves its yield improvement and owner', () => {
+	const f = fixture('sensor',false); const tm = f.game.get_tm();
+	const before = tm.get_terrain_state(2,2);
+	before.terraforming.forest = true; before.terraforming_owners.forest = f.owner.id + 0;
+	f.with_write(() => { tm.apply_terrain([{x:2,y:2,terraforming:before.terraforming,terraforming_owners:before.terraforming_owners}],[]); });
+	const prior = f.terrain_snapshot();
+	test.assert(!#include('../default/game/terraforming').needs_confirmation(f.game,f.former,'sensor'));
+	const receipt = f.command('sensor');
+	const planted = tm.get_terrain_state(2,2);
+	test.assert(planted.terraforming.forest && planted.terraforming.sensor);
+	test.assert(planted.terraforming_owners.forest == f.owner.id && planted.terraforming_owners.sensor == f.owner.id);
+	f.with_write(() => { command.rollback(receipt); });
+	test.assert(f.terrain_snapshot() == prior);
+});
+
 behavior.scenario('Forest Fungus and Borehole retain documented destruction of infrastructure while preserving roads and tubes', () => {
 	const f = fixture('mine',false); const tm = f.game.get_tm();
 	for (action of ['forest','plant_fungus','borehole']) {

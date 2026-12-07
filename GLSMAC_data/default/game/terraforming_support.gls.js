@@ -1,6 +1,7 @@
 // Local consequences the present engine can represent. Native construction
 // owners are an application model; imported unknown ownership stays unknown.
 // Territory transfer, fog, collateral damage and aircraft fuel remain separate.
+const friendly = #include('./pact').friendly;
 const integer = (row) => {
 	if (#sizeof(row) < 1) { throw Error('Missing terrain support coefficient'); }
 	const text = #trim(row[0]); let number = 0;
@@ -30,7 +31,7 @@ const coverage = (game,owner,tile) => {
 	const result = []; const tm = game.get_tm();
 	for (point of range(game,tile)) {
 		const state = tm.get_terrain_state(point.x,point.y);
-		if (state.terraforming.sensor && state.terraforming_owners.sensor == owner) { result :+ {x:point.x + 0,y:point.y + 0,owner:owner + 0}; }
+		if (state.terraforming.sensor && friendly(game,owner,state.terraforming_owners.sensor)) { result :+ {x:point.x + 0,y:point.y + 0,owner:state.terraforming_owners.sensor + 0}; }
 	}
 	return result;
 };
@@ -55,14 +56,16 @@ return {
 		if (!#is_defined(game.get)) { return 0.0; }
 		const rules = game.get('terraforming_support_rules'); if (!#is_defined(rules)) { return 0.0; }
 		const tile = unit.get_tile(); const state = game.get_tm().get_terrain_state(tile.x,tile.y);
+		const city = tile.get_base();
+		if (city != null && friendly(game,unit.owner,city.get_owner().id)) { return rules.repair_bonus + 0.0; }
 		if (unit.is_land && state.terraforming.bunker) { return rules.repair_bonus + 0.0; }
-		if (unit.is_air && state.terraforming.airbase && state.terraforming_owners.airbase == unit.owner) { return rules.repair_bonus + 0.0; }
+		if (unit.is_air && state.terraforming.airbase && friendly(game,unit.owner,state.terraforming_owners.airbase)) { return rules.repair_bonus + 0.0; }
 		return 0.0;
 	},
 	aerial_site:(game,owner,tile) => {
 		const state = game.get_tm().get_terrain_state(tile.x,tile.y);
 		return {present:state.terraforming.airbase,owner:state.terraforming_owners.airbase,
-			can_refuel:state.terraforming.airbase && state.terraforming_owners.airbase == owner,
+			can_refuel:state.terraforming.airbase && friendly(game,owner,state.terraforming_owners.airbase),
 			fuel_system_supported:false};
 	},
 };
